@@ -22,7 +22,7 @@ s/index.html          the landing page of a shared song or setlist link, see Sha
 assets/site.css       the one stylesheet every page shares
 assets/home.js        the home page's ChordPro example, its slideshows of screenshots and the text size demo, and the placeholder of a screenshot that is missing
 assets/staves.js      the staves of the ChordPro example's sheet music at every transposition, written by engrave.js, see The ChordPro example
-assets/fonts/         Inter, JetBrains Mono, and Noto Sans Hebrew, the fonts the app itself uses, as WOFF2 cut down to Latin and Hebrew, and abc2svg's music font, with their licenses
+assets/fonts/         Inter, JetBrains Mono, and Noto Sans Hebrew, the fonts the app itself uses, as WOFF2 cut down to Latin, Cyrillic, and Hebrew, and abc2svg's music font, with their licenses
 assets/screenshots/   the screenshots of the home page, in a light and a dark version, those of the other languages in a folder per language
 assets/icon.svg       the app icon, for the header and the browser tab
 assets/peter.webp     the photo of the author in the donation card, cropped square to 480 × 480
@@ -60,6 +60,15 @@ pyftsubset NotoSansHebrew-Regular.ttf --unicodes="U+0590-05FF,U+FB1D-FB4F" --lay
 ```
 
 The stylesheet names it after Inter, with the same ranges as its `unicode-range`, so a page with no Hebrew never downloads it.
+
+Cyrillic, which Inter and JetBrains Mono both have, is cut from the same TTF files into faces of its own (`*_cyrillic.woff2`),
+declared under the same family names with the same ranges as their `unicode-range`, so only a page with Cyrillic in it
+(Ukrainian's) downloads them:
+
+```
+pyftsubset inter_regular.ttf --unicodes="U+0400-04FF,U+2116" --layout-features='*' --flavor=woff2 \
+    --output-file=inter_regular_cyrillic.woff2
+```
 
 Every visitor is offered two versions first: on Android, iOS, and iPadOS the app from the store, then the web app; on
 Windows, macOS, and Linux the web app, then the app for that system. A short script in the head of `index.html`, `support/`,
