@@ -43,6 +43,7 @@ LANGUAGES = {
 	"pt": ("Português", "Idioma", "pt_BR"),
 	"ro": ("Română", "Limbă", "ro_RO"),
 	"sk": ("Slovenčina", "Jazyk", "sk_SK"),
+	"uk": ("Українська", "Мова", "uk_UA"),
 }
 # The languages written from the right, whose pages are marked dir="rtl": the stylesheet mirrors the layout from that.
 RIGHT_TO_LEFT = {"he"}

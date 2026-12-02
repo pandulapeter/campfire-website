@@ -167,7 +167,7 @@
 			try { picked = localStorage.getItem("language"); } catch (e) {}
 			// Older browsers still name Hebrew by its retired code, iw.
 			var codes = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }));
-			return codes.filter(function (code) { return /^(cs|de|en|es|fr|he|hu|it|pl|pt|ro|sk)$/.test(code); })[0] || "en";
+			return codes.filter(function (code) { return /^(cs|de|en|es|fr|he|hu|it|pl|pt|ro|sk|uk)$/.test(code); })[0] || "en";
 		}());
 		var texts = {
 			cs: {
@@ -505,6 +505,34 @@
 				aboutLink: "Navštíviť campfire-songbook.com",
 				platform: { android: "Campfire pre Android", ios: "Campfire pre iOS", ipados: "Campfire pre iPadOS", windows: "Campfire pre Windows", macos: "Campfire pre macOS", linux: "Campfire pre Linux", "": "Ak je nainštalovaná v tomto zariadení" },
 				store: { android: "Teraz na Google Play", ios: "Stiahnuť v App Store", windows: "Stiahnuť z Microsoft Store", macos: "Stiahnuť v Mac App Store", linux: "Stiahnuť z GitHubu", "": "Vyber si svoju platformu" }
+			},
+			uk: {
+				song: "Пісня, якою поділилися",
+				setlist: "Сетлист, яким поділилися",
+				untitled: "Поділилися з Campfire",
+				untitledSong: "Пісня без назви",
+				untitledSetlist: "Сетлист без назви",
+				ledeSong: "Відкрий її в Campfire, щоб додати до своїх пісень.",
+				ledeSetlist: "Відкрий його в Campfire, щоб додати сетлист і його пісні до своєї бібліотеки.",
+				newer: "Це посилання створила новіша версія Campfire. Вебзастосунок завжди актуальний, а встановлений застосунок потрібно оновити, щоб він його відкрив.",
+				incomplete: "Це посилання неповне.",
+				askAgain: "Попроси того, хто його надіслав, надіслати його ще раз.",
+				openApp: "Відкрити в застосунку",
+				getApp: "Завантажити застосунок",
+				openWeb: "Відкрити у вебзастосунку",
+				openWebPlain: "Відкрити вебзастосунок",
+				web: "Працює в цьому браузері, без жодного встановлення",
+				notInstalled: "Застосунок не встановлено?",
+				outdated: "Потрібне оновлення?",
+				afterInstall: "Campfire відкриє посилання після встановлення.",
+				copied: "Ми скопіювали посилання, щоб Campfire міг відкрити його після встановлення.",
+				download: "Завантажити файл",
+				downloadHint: "Ти можеш імпортувати його вручну, коли відкриєш застосунок.",
+				inAppBrowser: "Якщо кнопки не працюють, відкрий цю сторінку в браузері.",
+				about: "Campfire – безкоштовний пісенник для текстів і акордів, на кожній платформі й у браузері.",
+				aboutLink: "Відвідати campfire-songbook.com",
+				platform: { android: "Campfire для Android", ios: "Campfire для iOS", ipados: "Campfire для iPadOS", windows: "Campfire для Windows", macos: "Campfire для macOS", linux: "Campfire для Linux", "": "Якщо його встановлено на цьому пристрої" },
+				store: { android: "Доступно в Google Play", ios: "Завантажити в App Store", windows: "Завантажити з Microsoft Store", macos: "Завантажити в Mac App Store", linux: "Завантажити з GitHub", "": "Вибери свою платформу" }
 			}
 		};
 		var text = texts[language];

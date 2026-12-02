@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="uk">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker is a <details>, closed by a click anywhere else or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		(function (d, l) {
+			var languages = ["cs", "de", "en", "es", "fr", "he", "hu", "it", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = d.querySelectorAll(blocks);
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line && !elements[index].closest(".site-header")) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll("details.languages[open]").forEach(function (picker) { if (!picker.contains(event.target)) picker.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll("details.languages[open]").forEach(function (picker) { picker.open = false; picker.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = d.querySelectorAll(blocks)[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Політика конфіденційності – Campfire</title>
+	<meta name="description" content="Як Campfire поводиться з твоїми даними: без облікового запису, без сервера, без реклами й стеження.">
+	<link rel="canonical" href="https://campfire-songbook.com/uk/privacy/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/privacy/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/privacy/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/privacy/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/privacy/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/privacy/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/privacy/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/privacy/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/privacy/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/privacy/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/privacy/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/privacy/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/privacy/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/privacy/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/privacy/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="uk_UA">
+	<meta property="og:url" content="https://campfire-songbook.com/uk/privacy/">
+	<meta property="og:title" content="Політика конфіденційності – Campfire">
+	<meta property="og:description" content="Як Campfire поводиться з твоїми даними: без облікового запису, без сервера, без реклами й стеження.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=c3d3bcef">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire на ноутбуці й телефоні">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="stylesheet" href="../../assets/site.css?v=66930c20">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Доступно в Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Завантажити в App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Завантажити для Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Завантажити для macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Завантажити для Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти до вмісту</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../"><img src="../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Головна навігація">
+			<a class="optional" href="../#download">Завантажити</a>
+			<a class="optional" href="../support/">Підтримка</a>
+			<a class="optional" href="./" aria-current="page">Конфіденційність</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Мова: Українська"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>UK</span></summary>
+				<ul>
+					<li><a href="../../privacy/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../cs/privacy/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../de/privacy/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../es/privacy/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../fr/privacy/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../he/privacy/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../hu/privacy/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../it/privacy/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../../pl/privacy/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../pt/privacy/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../ro/privacy/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../sk/privacy/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="./" hreflang="uk" lang="uk" aria-current="true">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../app/" target="_blank" rel="noopener">Відкрити вебзастосунок</a>
+			<a class="button small for-mobile" href="../#download" data-native>Завантажити застосунок</a>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<h1>Політика конфіденційності</h1>
+		<p>Завантажуючи й використовуючи Campfire, ти автоматично погоджуєшся з цими умовами, тому уважно їх прочитай.</p>
+		<p>Цей застосунок безкоштовно надає Péter Pandula, і він призначений для використання в тому вигляді, в якому є.</p>
+		<p class="updated"><em>Останнє оновлення: 24 листопада 2026 року.</em></p>
+		<h2>Загальний огляд</h2>
+		<p>Ця сторінка інформує тебе про мої правила щодо збирання, використання й розкриття особистої інформації, якщо хтось вирішить користуватися моїм сервісом.</p>
+		<p>Campfire – застосунок для перегляду й редагування текстів пісень та акордів, який працює офлайн. Твої пісні й сетлисти – це звичайні текстові файли <a href="https://www.chordpro.org" target="_blank" rel="noopener">ChordPro</a>, що зберігаються у власному сховищі застосунку на твоєму пристрої, а в браузері – в приватному сховищі браузера для цього сайту. Облікового запису Campfire немає, і мій сервер ніде не задіяний: я ніколи не отримую твоїх пісень, налаштувань чи будь-чого іншого про те, як ти користуєшся застосунком. Campfire під’єднується до інтернету лише для хмарної синхронізації та посилань, якими він ділиться, для відкриття спільного посилання, для обкладинок, для пошуку відомостей про пісню, для завантаження зображення, яке пісня називає за його адресою, і для читання сторінки, яку ти даєш йому за її адресою; усе це описано нижче. Тюнер використовує твій мікрофон, але те, що він чує, ніколи не залишає твій пристрій; це теж описано нижче. Campfire також веде на твоєму пристрої журнал того, що він робив, який потрапляє до мене, лише якщо ти сам мені його надішлеш, як описано в розділі <a href="#log">Журнал застосунку</a>.</p>
+		<p>Campfire не містить реклами, аналітики й жодного стеження.</p>
+		<h2>Збирання й використання інформації</h2>
+		<p>У Campfire не вбудовано жодного засобу збирання даних, тож я свідомо не збираю жодної інформації, що дає змогу встановити особу. Однак зважай на те, що деякі механізми збирання даних мені не підвладні. Наприклад, уже завантажуючи застосунок із Google Play Store, ти автоматично ділишся деякими обмеженими даними про використання та звітами про збої зі мною як розробником, а також із Google. Ти погодився на це, приймаючи ліцензійну угоду Play Services, на яку я ніяк не можу вплинути.</p>
+		<h2>Хмарна синхронізація</h2>
+		<p>Campfire може підтримувати твою бібліотеку однаковою на кількох твоїх власних пристроях, зберігаючи її в хмарній папці, що належить тобі. <strong>Цю функцію вимкнено, доки ти її не ввімкнеш.</strong> Доки ти не підключиш обліковий запис у параметрах застосунку, синхронізація не робить жодних мережевих запитів, і якщо ти його ніколи не підключиш, ніщо в цьому розділі тебе не стосується.</p>
+		<p>Наразі синхронізація підтримує <a href="https://www.dropbox.com/privacy" target="_blank" rel="noopener">Dropbox</a>. Коли ти його підключаєш:</p>
+		<ul>
+			<li><strong>Твої файли потрапляють до твого власного Dropbox, а не до мене.</strong> Пісні й сетлисти передаються безпосередньо між твоїм пристроєм і Dropbox. Я не маю жодного сервера, і жодна копія твоєї бібліотеки ніколи до мене не потрапляє.</li>
+			<li><strong>Campfire бачить лише власну папку.</strong> Застосунок запитує в Dropbox дозвіл «папка застосунку», який обмежує його доступ однією папкою <em>Apps/Campfire Sync</em>, створеною для нього. Решта твого Dropbox застосунку не видна.</li>
+			<li><strong>Синхронізується лише твоя бібліотека й те, як ти її граєш.</strong> Тобто файли твоїх пісень і сетлистів, зображення в піснях і вкладені до них файли, а також – у файлі <em>preferences.json</em> поруч із ними в тій самій папці – транспонування, каподастр, темп, швидкість прокрутки й акценти метронома, які ти задаєш для пісень, аплікатури акордів, вибрані для кожного інструмента й строю, та кольори твоїх тегів. Інші налаштування застосунку, як-от вибрана тема, мова й розмір тексту, синхронізація ніколи не вивантажує: вони лишаються на пристрої, де ти їх задав (хоча власна резервна копія пристрою може перенести їх на новий пристрій, див. <em>Резервна копія пристрою</em> нижче).</li>
+			<li><strong>Що Campfire читає про твій обліковий запис.</strong> Після підключення застосунок запитує в Dropbox відображуване ім’я та адресу електронної пошти облікового запису виключно для того, щоб екран параметрів міг показати, до якого облікового запису йде твоя бібліотека, а також зберігає Dropbox ID облікового запису, щоб упізнавати його й після зміни імені чи адреси пошти. Ці дані зберігаються на твоєму пристрої й більше нікуди не надсилаються.</li>
+			<li><strong>Як відбувається вхід.</strong> Авторизація використовує стандартний процес OAuth 2.0 з PKCE на власній сторінці згоди Dropbox, відкритій у твоєму браузері. Пароль від Dropbox ніколи не вводиться в Campfire і ніколи через нього не проходить. Отримані токени доступу й оновлення зберігаються лише в приватному сховищі застосунку на твоєму пристрої (на Android – зашифровані ключем, який тримає система, на iOS та iPadOS – у системному Keychain) і ніколи нікуди не надсилаються, крім Dropbox.</li>
+			<li><strong>Відключення.</strong> Вибір «Відключити» в параметрах просить Dropbox відкликати токен і видаляє його з твого пристрою. Твої файли лишаються недоторканими – і на пристрої, і в Dropbox, – так само як і твої спільні посилання, які продовжують працювати: якщо хочеш їх прибрати, спершу припини їх поширення. Ти також будь-коли можеш скасувати доступ Campfire на сторінці підключених застосунків свого облікового запису Dropbox.</li>
+		</ul>
+		<p>Усе, що зберігається у твоєму Dropbox, регулюється власною політикою конфіденційності та умовами Dropbox, які стосуються лише тебе й Dropbox. Якщо Campfire у майбутньому отримає підтримку іншого хмарного сервісу, до нього застосовуватимуться ті самі принципи, а цю сторінку буде оновлено, щоб його назвати.</p>
+		<h2 id="links">Посилання на пісні й сетлисти</h2>
+		<p>Піснею чи сетлистом можна поділитися як посиланням, яке може відкрити будь-хто. Щоб створити посилання, потрібна хмарна синхронізація з Dropbox, описана вище; щоб відкрити його, обліковий запис не потрібен.</p>
+		<ul>
+			<li><strong>Поширення кладе загальнодоступну копію у твій власний Dropbox.</strong> Коли ти створюєш посилання, Campfire зберігає пісню або сетлист з його піснями разом з їхніми зображеннями й, до певного обмеження розміру, вкладеними до них файлами як zip-файл у папці <em>shared</em> всередині <em>Apps/Campfire Sync</em> і просить у Dropbox загальнодоступне посилання на нього. Будь-хто, хто має посилання, може завантажити цей файл. Поки синхронізацію підключено, Campfire оновлює файл, коли ти змінюєш пісню чи сетлист, доки ти не припиниш його поширення. Для цього застосунок також просить у Dropbox дозволу створювати й переглядати спільні посилання, який стосується лише його власної папки. Список того, чим ти ділишся, з назвою, назвою файлу, посиланням і днем поширення кожного елемента, зберігається у файлі <em>shared-links.json</em> у тій самій папці, щоб кожен підключений до неї пристрій показував той самий список.</li>
+			<li><strong>Припинення.</strong> <em>Припинити поширення</em> на екрані <em>Поділитися</em> або в <em>Параметри → Бібліотека → Спільні посилання</em> видаляє файл із твого Dropbox, як і видалення пісні чи сетлиста в Campfire. Після цього посилання перестає працювати для всіх. Копії, які люди вже імпортували, належать їм, і Campfire до них не дістається.</li>
+			<li><strong>Відкриття посилання завантажує цей файл із Dropbox.</strong> Застосунок завантажує його безпосередньо з Dropbox, показує тобі, що в ньому, і нічого не записує, доки ти його не імпортуєш. Dropbox бачить звичайне завантаження з інтернет-адреси твого пристрою, і до мене нічого не надсилається.</li>
+			<li><strong>Сторінка посилання нічого не надсилає.</strong> Посилання веде на сторінку цього сайту, яка читає посилання у твоєму браузері. Частина посилання, що називає файл, іде після <em>#</em>, а таку частину браузери ніколи не надсилають на сервер, тож її не бачать ні цей сайт, ні попередній перегляд посилання в месенджері. Сама сторінка нічого не завантажує; її кнопки відкривають Campfire, його магазин, вебзастосунок або завантаження файлу.</li>
+			<li><strong>Встановлення з посилання.</strong> На Android, коли Campfire встановлюють із Google Play через кнопку сторінки, Google Play передає посилання застосунку під час першого запуску. На iOS та iPadOS кнопка сторінки <em>Завантажити застосунок</em> копіює посилання; під час першого запуску Campfire перевіряє, чи містить буфер обміну вебадресу, не читаючи її, і читає її лише тоді, коли ти вибереш <em>Відкрити</em>. Усе, що не є посиланням Campfire, ігнорується.</li>
+		</ul>
+		<h2>Мікрофон і тюнер</h2>
+		<p>У Campfire є тюнер, який слухає твій інструмент через мікрофон. <strong>Ніщо з того, що він чує, не записується, не зберігається й нікуди не надсилається.</strong></p>
+		<ul>
+			<li><strong>Лише коли ти просиш.</strong> Застосунок ніколи не просить мікрофон під час запуску. Він просить його, коли ти сам відкриваєш тюнер (вкладку «Тюнер» або кнопку чи пункт меню тюнера в пісні), або коли ти вибираєш <em>Використати мікрофон</em> на тюнері, який з’явився без твоєї дії, наприклад якщо застосунок знову відкриває його там, де ти зупинився. Android, iOS, iPadOS, macOS і твій браузер спершу просять твого дозволу, і ти будь-коли можеш відкликати його в їхніх налаштуваннях. На комп’ютері, де застосунок не може дізнатися, чи йому дозволено, він запам’ятовує, що ти один раз вибрав кнопку, і відтоді відкриває мікрофон щоразу, коли показано тюнер.</li>
+			<li><strong>Лише поки тюнер на екрані.</strong> Мікрофон відкритий лише тоді, коли показано вкладку «Тюнер» або тюнер поверх пісні, а застосунок на передньому плані. Він закривається, щойно ти залишаєш тюнер, перемикаєшся на інший застосунок чи блокуєш екран, тож індикатор запису на твоєму пристрої світиться саме тоді, коли тюнер слухає.</li>
+			<li><strong>Аналізується на твоєму пристрої, потім відкидається.</strong> Звук обробляється на твоєму пристрої в міру надходження лише для того, щоб визначити висоту зіграної ноти, а потім відкидається. Жодне аудіо чи щось отримане з нього не зберігається, не синхронізується, не потрапляє в резервну копію й не надсилається ні мені, ні будь-кому іншому.</li>
+			<li><strong>Вимкнення.</strong> Перемикач «Тюнер» у параметрах застосунку прибирає тюнер, а з ним і кожен спосіб, яким застосунок міг би попросити мікрофон.</li>
+		</ul>
+		<h2>Обкладинки</h2>
+		<p>Пісня може називати обкладинку альбому, яку слід показувати поруч із нею, у вигляді вебадреси зображення, записаної у власному файлі пісні. Цю адресу вибрав ти або той, хто написав пісню, і Campfire не впливає на те, на який сайт вона вказує.</p>
+		<ul>
+			<li><strong>Показ обкладинки.</strong> Коли пісня з обкладинкою вперше показується, застосунок завантажує зображення з цієї адреси й зберігає копію на твоєму пристрої, щоб не завантажувати його знову. Сайт, що віддає зображення, бачить звичайний запит на нього з інтернет-адреси твого пристрою, як і з браузера. Копії, яких уже не називає жодна пісня, застосунок видаляє, і вони ніколи не синхронізуються й не потрапляють у резервну копію пристрою. Ти будь-коли можеш видалити їх усі, вибравши <em>Кеш обкладинок</em> у розділі <em>Бібліотека</em> в параметрах застосунку.</li>
+			<li><strong>Пошук обкладинки.</strong> Лише коли ти відкриваєш пошук обкладинки для пісні, виконавець, альбом і назва з його полів пошуку надсилаються до <a href="https://musicbrainz.org/doc/About/Privacy_Policy" target="_blank" rel="noopener">MusicBrainz</a> і до <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">iTunes Search API</a> від Apple, а мініатюри знайдених ними записів завантажуються з <a href="https://coverartarchive.org" target="_blank" rel="noopener">Cover Art Archive</a> та від Apple. Нічого іншого про тебе чи твою бібліотеку не надсилається, і облікового запису в жодному з них немає. На ці запити поширюються власні політики конфіденційності цих сервісів.</li>
+			<li><strong>Введення адреси.</strong> Якщо ти сам вводиш адресу зображення, його завантажують із цієї адреси, щоб показати тобі попередній перегляд.</li>
+			<li><strong>Вимкнення.</strong> Перемикач «Обкладинки» в параметрах застосунку вимикає все це: жодна обкладинка не завантажується й не показується, а пошук не пропонується.</li>
+		</ul>
+		<h2>Зображення за посиланнями</h2>
+		<p>Пісня може показувати зображення, наприклад фото своїх нот. Campfire зберігає кожне зображення як файл у твоїй бібліотеці й ніколи не показує його безпосередньо з вебу, тож зображення, яке пісня називає за вебадресою, завантажується один раз і зберігається так само, як зображення, яке ти додаєш зі свого пристрою.</p>
+		<ul>
+			<li><strong>Коли зображення завантажується.</strong> Коли ти додаєш його через <em>За посиланням</em> у редакторі, коли вибираєш <em>Завантажити</em> на зображенні, яке пісня називає, але якого немає в твоїй бібліотеці, і коли імпортуєш пісні, що називають зображення за адресами, – щойно імпорт показує тобі, що він містить. Синхронізація ніколи не завантажує зображення за його адресою.</li>
+			<li><strong>Лише загальнодоступні адреси.</strong> Завантаження відбувається лише із загальнодоступних адрес <em>https</em>, ніколи з адреси у твоїй локальній мережі. Сайт, що віддає зображення, бачить звичайний запит на нього з інтернет-адреси твого пристрою, як і з браузера, і до мене нічого не надсилається.</li>
+			<li><strong>Вимкнення.</strong> Перемикач «Зображення за посиланнями» в параметрах застосунку не дає імпорту завантажувати зображення. <em>За посиланням</em> і <em>Завантажити</em> й далі працюють, бо їх вибираєш ти сам.</li>
+		</ul>
+		<h2>Пошук відомостей про пісню</h2>
+		<p>Поки ти редагуєш відомості про пісню, Campfire може знайти онлайн її виконавця, альбом, рік і авторів.</p>
+		<ul>
+			<li><strong>Лише коли ти просиш.</strong> Нічого не надсилається, доки ти не відкриєш <em>Знайти відомості про пісню онлайн</em> для пісні. Тоді назва, виконавець і альбом із його полів пошуку надсилаються до <a href="https://musicbrainz.org/doc/About/Privacy_Policy" target="_blank" rel="noopener">MusicBrainz</a> і до <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">iTunes Search API</a> від Apple, а в MusicBrainz також запитуються автори знайденого ним запису. Нічого іншого про тебе чи твою бібліотеку не надсилається, і облікового запису в жодному з них немає. На ці запити поширюються власні політики конфіденційності цих сервісів.</li>
+			<li><strong>Нічого не зберігається й нічого не записується, доки ти не збережеш.</strong> Знайдене лише заповнює форму. Файл пісні змінюється тільки тоді, коли ти вибираєш «Зберегти», а результати не зберігаються.</li>
+			<li><strong>Вимкнення.</strong> Перемикач «Дані про пісні онлайн» у параметрах застосунку прибирає пошук.</li>
+		</ul>
+		<h2>Вставлення пісень і поширення</h2>
+		<ul>
+			<li><strong>Буфер обміну читається лише тоді, коли ти вставляєш.</strong> Campfire читає його, коли ти вибираєш <em>Вставити з буфера обміну</em> чи натискаєш Ctrl+V (⌘V на Mac) або <em>Відкрити</em> під час першого запуску після встановлення з посилання на iOS та iPadOS (див. <a href="#links">Посилання на пісні й сетлисти</a>), і ніколи сам по собі. На iOS та iPadOS і в деяких браузерах система спершу питає тебе.</li>
+			<li><strong>Пісні, якими поділилися чи які перетягнули, лишаються на твоєму пристрої.</strong> Текст і файли, якими ти ділишся з Campfire з іншого застосунку на Android, iOS чи iPadOS або які перетягуєш у нього, читаються й перетворюються на твоєму пристрої. Виокремлення пісні зі сторінки чи документа, без меню, реклами, коментарів або верхнього й нижнього колонтитулів друкованої сторінки, теж виконується на твоєму пристрої невеликою моделлю, вбудованою в застосунок. На iOS та iPadOS поширений вміст чекає в папці, спільній для застосунку та його розширення поширення, доки Campfire його не забере, а потім видаляється.</li>
+			<li><strong>Сторінка, прочитана за її адресою.</strong> Коли те, чим ти ділишся чи що вставляєш, – лише адреса сторінки, Campfire один раз читає цю сторінку на твоєму пристрої в системному вебперегляді, прихованому з екрана. Сайт бачить звичайне відвідування з інтернет-адреси твого пристрою, як і з браузера. Читаються лише загальнодоступні адреси <em>https</em>, ніколи адреса у твоїй локальній мережі, і застосунок припиняє спробу через короткий час. Для імпорту зберігається лише текст сторінки: нічого зі сторінки не показується й не зберігається, і до мене нічого не надсилається. Вебзастосунок ніколи не читає сторінок. Перемикач «Сторінки за посиланнями» в параметрах застосунку вимикає це, і тоді адреса, якою поділилися чи яку вставили, ніколи не відкривається.</li>
+			<li><strong>Нічого не зберігається, доки ти не збережеш.</strong> Вставлена пісня чи пісня, якою поділилися, відкривається в редакторі й стає файлом у твоїй бібліотеці лише тоді, коли ти вибираєш «Зберегти». До того редактор зберігає незбережений текст лише на твоєму пристрої, щоб він не загубився, якщо застосунок закриється.</li>
+		</ul>
+		<h2 id="log">Журнал застосунку</h2>
+		<p>Campfire веде журнал того, що він робив останнім часом, щоб, коли щось піде не так, ти міг надіслати його мені, а я – з’ясувати причину. Це не аналітика: журнал лишається на твоєму пристрої, ніщо нікуди не надсилає його саме по собі, і до мене він потрапляє, лише якщо ти вирішиш його надіслати.</p>
+		<ul>
+			<li><strong>Що в ньому.</strong> Коли застосунок запустився, його версія і на якому типі пристрою він працює; які екрани й діалоги ти відкривав, лише за типом (наприклад «відомості про пісню», ніколи не саму пісню); що ти робив, кількома словами, як-от збереження пісні, додавання пісень до сетлиста, зміна налаштування (його назва, а не задане значення), відкриття пошуку (ніколи не введений текст), запуск метронома чи тюнера, імпорт, експорт, поширення та перебіг кожної синхронізації, у кількостях; а також повідомлення, які застосунок пише про свої дії та про помилки і які можуть називати файли твоїх пісень і сетлистів. Кожен рядок містить час, коли його записано. У ньому ніколи немає тексту твоїх пісень, твоїх налаштувань, твого облікового запису Dropbox чи того, що чує тюнер.</li>
+			<li><strong>Де він зберігається.</strong> Лише на твоєму пристрої, у власному сховищі застосунку, і ніколи не синхронізується. Його обмежено приблизно половиною мегабайта, і старіші рядки відкидаються, коли записуються нові.</li>
+			<li><strong>Надсилати його чи ні – вирішуєш ти.</strong> У параметрах рядок журналу на вкладці <em>Про застосунок</em> спершу показує, що містить журнал, а потім, якщо ти продовжиш, додає його до нового листа мені на Android, а на iOS та iPadOS – там, де в застосунку «Пошта» є обліковий запис. Ти можеш прочитати лист і журнал, перш ніж надіслати, або взагалі не надсилати. В інших випадках Campfire пропонує поділитися файлом чи зберегти його, і ти надсилаєш його сам. На комп’ютері твоє ім’я користувача в шляхах до папок, які згадує журнал, замінюється, перш ніж журнал залишить застосунок.</li>
+			<li><strong>Після збою.</strong> На Android, iOS, iPadOS і комп’ютері, якщо застосунок зупинився через помилку, наступного разу, коли ти його відкриєш, він один раз запитає, чи хочеш ти надіслати мені журнал. Вибір <em>Не зараз</em> нічого не надсилає.</li>
+			<li><strong>Якщо ти надішлеш його мені,</strong> я використаю його лише для того, щоб знайти й виправити проблему, з якою ти зіткнувся.</li>
+		</ul>
+		<h2>Резервна копія пристрою</h2>
+		<p>Телефони й планшети Android, iPhone та iPad можуть створювати резервні копії даних застосунків на них і переносити їх на новий пристрій. Якщо це ввімкнено, твоя бібліотека Campfire і налаштування застосунку входять до неї: на Android – у резервну копію Google або пряме перенесення на новий телефон, на iOS та iPadOS – у резервну копію iCloud або перенесення зі старого пристрою. Цю копію створює операційна система відповідно до налаштувань резервного копіювання твого пристрою, а резервна копія зберігається у твоєму власному обліковому записі Google чи Apple згідно з політикою конфіденційності Google чи Apple. Campfire нічого для неї не запитує, і я ніколи її не отримую й не бачу. Ти можеш вимкнути це в налаштуваннях свого пристрою. Обкладинки, журнал застосунку, будь-який незбережений текст і зображення в редакторі, а також поширений вміст, що чекає, поки його забере розширення поширення iOS, до неї не входять. Як і файли, вкладені до твоїх пісень, а на Android – і зображення в них, які могли б перевищити розмір, що Android дозволяє для резервної копії застосунку; на новий пристрій їх переносить синхронізація або експортована бібліотека.</p>
+		<p>Якщо ти користуєшся хмарною синхронізацією, підключення до Dropbox і запис останньої синхронізації не входять до резервної копії на жодному пристрої, тож відновлений чи новий телефон або планшет починає без підключення, і ти знову входиш у Dropbox.</p>
+		<p>На комп’ютері бібліотека й журнал застосунку зберігаються в папці Campfire серед даних застосунків твого облікового запису користувача, і будь-яка резервна копія комп’ютера, як-от Time Machine чи Історія файлів, може їх містити. У браузері бібліотека й журнал зберігаються в сховищі браузера для цього сайту. Вони не входять до жодної резервної копії, а очищення даних сайту їх видаляє.</p>
+		<h2 id="data-deletion">Видалення твоїх даних</h2>
+		<p>У мене немає жодної копії того, що ти зберігаєш у Campfire, тож мені нічого видаляти й надсилати запит не потрібно: кожна копія лежить там, де ти маєш над нею контроль, і ти будь-коли можеш видалити її сам.</p>
+		<ul>
+			<li><strong>Уся твоя бібліотека, із застосунку:</strong> відкрий параметри, перейди на вкладку <em>Бібліотека</em>, у розділі <em>На цьому пристрої</em> вибери рядок, що показує, скільки в тебе пісень і сетлистів, введи <em>DELETE</em> і підтвердь. Кожну пісню й сетлист буде видалено з пристрою. <strong>Якщо підключено синхронізацію з Dropbox, це також видалить їх із твоєї папки <em>Apps/Campfire Sync</em> і з усіх інших синхронізованих з нею пристроїв</strong>; діалог попереджає про це, перш ніж ти підтвердиш. Щоб видалити їх лише з цього пристрою, спершу вибери «Відключити». Копії обкладинок видаляються на тому самому екрані через <em>Кеш обкладинок</em>. Видалення бібліотеки також припиняє поширення всіх пісень і сетлистів, тож усі твої посилання перестають працювати.</li>
+			<li><strong>Твої спільні посилання, із застосунку:</strong> у параметрах пункт <em>Припинити всі поширення</em> в розділі <em>Спільні посилання</em> вкладки «Бібліотека» видаляє кожну спільну копію з твого Dropbox, і кожне посилання перестає працювати. Твоя бібліотека лишається як є.</li>
+			<li><strong>Усе на твоєму пристрої:</strong> видали застосунок, і це прибере з пристрою бібліотеку, налаштування, обкладинки, журнал застосунку й підключення до Dropbox. У браузері те саме робить очищення даних сайту.</li>
+			<li><strong>У твоєму Dropbox, якщо ти користувався синхронізацією:</strong> видалення бібліотеки під час підключення, як описано вище, прибирає твої пісні й сетлисти з папки <em>Apps/Campfire Sync</em>, лишаючи тільки файл <em>preferences.json</em> з вибраними тобою аплікатурами акордів і кольорами тегів і, якщо ти колись чимось ділився, список <em>shared-links.json</em>, на той час порожній. Щоб прибрати все, вибери «Відключити» в параметрах застосунку, а потім видали папку <em>Apps/Campfire Sync</em> у Dropbox. Ти також можеш скасувати доступ Campfire на сторінці підключених застосунків свого облікового запису Dropbox.</li>
+			<li><strong>У резервній копії твого пристрою:</strong> видали резервну копію або вимкни резервне копіювання для застосунку в налаштуваннях пристрою чи у своєму обліковому записі Google або iCloud.</li>
+		</ul>
+		<p>Якщо щось незрозуміло, <a href="mailto:pandulapeter@gmail.com?Subject=Campfire" target="_top">напиши мені</a>, і я допоможу.</p>
+		<h2 id="website">Цей сайт</h2>
+		<p>Цей сайт не встановлює файлів cookie і також не містить реклами, аналітики й стеження.</p>
+		<ul>
+			<li><strong>Твоя мова.</strong> Коли ти вибираєш мову в меню вгорі сторінки, твій браузер запам’ятовує її, тож наступного разу сайт відкривається цією мовою. Вибір зберігається в сховищі браузера для цього сайту, ніколи нікуди не надсилається й забувається, коли ти очищаєш дані сайту. Доки ти її не вибереш, сайт використовує мову твого браузера.</li>
+			<li><strong>Хостинг.</strong> Сайт розміщено на GitHub Pages. Як і будь-який вебсервер, він бачить інтернет-адресу твого пристрою, коли твій браузер завантажує сторінку, і GitHub записує її в журнал з міркувань безпеки відповідно до <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub General Privacy Statement</a>. Я нічого з цього не отримую.</li>
+		</ul>
+		<h2>Конфіденційність дітей</h2>
+		<p>Ці сервіси не призначені для осіб, молодших за 13 років. Я свідомо не збираю інформації, що дає змогу встановити особу, від дітей, молодших за 13 років. Якщо ти батько, мати чи опікун і знаєш, що твоя дитина надала мені особисту інформацію, зв’яжися зі мною, щоб я міг ужити необхідних заходів.</p>
+		<h2>Зміни до цієї Політики конфіденційності</h2>
+		<p>Я можу час від часу оновлювати свою Політику конфіденційності. Тож раджу періодично переглядати цю сторінку щодо змін. Я повідомлятиму про будь-які зміни, публікуючи нову Політику конфіденційності на цій сторінці. Ці зміни набувають чинності одразу після публікації. Кожна попередня версія, разом із тим, що й коли змінилося, є в <a href="https://github.com/pandulapeter/campfire-website/commits/main/privacy/index.html" target="_blank" rel="noopener">історії цієї сторінки на GitHub</a>.</p>
+		<h2>Зв’язатися зі мною</h2>
+		<p>Якщо маєш будь-які запитання чи пропозиції щодо моєї Політики конфіденційності, не вагайся <a href="mailto:pandulapeter@gmail.com?Subject=Campfire" target="_top">написати мені</a>.</p>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Вихідний код</a>
+			<ul class="language-links" translate="no" aria-label="Мова">
+				<li><a href="../../privacy/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../cs/privacy/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../de/privacy/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../es/privacy/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../fr/privacy/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../he/privacy/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../hu/privacy/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../it/privacy/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../../pl/privacy/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../pt/privacy/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../ro/privacy/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../sk/privacy/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="./" hreflang="uk" lang="uk" aria-current="true">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>
