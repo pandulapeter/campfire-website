@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="sk">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker is a <details>, closed by a click anywhere else or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		(function (d, l) {
+			var languages = ["cs", "de", "en", "es", "fr", "he", "hu", "it", "pl", "pt", "ro", "sk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = d.querySelectorAll(blocks);
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line && !elements[index].closest(".site-header")) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll("details.languages[open]").forEach(function (picker) { if (!picker.contains(event.target)) picker.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll("details.languages[open]").forEach(function (picker) { picker.open = false; picker.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = d.querySelectorAll(blocks)[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Podpora – Campfire</title>
+	<meta name="description" content="Odpovede na časté otázky o Campfire a kontakt.">
+	<link rel="canonical" href="https://campfire-songbook.com/sk/support/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/support/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/support/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/support/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/support/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/support/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/support/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/support/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="sk_SK">
+	<meta property="og:url" content="https://campfire-songbook.com/sk/support/">
+	<meta property="og:title" content="Podpora – Campfire">
+	<meta property="og:description" content="Odpovede na časté otázky o Campfire a kontakt.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=c3d3bcef">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire na notebooku a telefóne">
+	<meta name="twitter:card" content="summary_large_image">
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		"mainEntity": [
+			{
+				"@type": "Question",
+				"name": "Je Campfire zadarmo?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Áno. Nemá reklamy, predplatné, nákupy v aplikácii ani obmedzenie počtu piesní a nemusíš si zakladať žiadny účet. Je open source pod licenciou Mozilla Public License 2.0, so zdrojovým kódom na GitHube, a jeho vývoj udržiavajú dary."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Na akých platformách Campfire funguje?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Android, iOS, iPadOS, Windows, macOS a Linux a tiež v akomkoľvek modernom prehliadači, bez inštalácie. Všade je to tá istá aplikácia a knižnica synchronizovaná cez Dropbox zostáva na všetkých rovnaká. Verzia v prehliadači dostáva nové funkcie ako prvá a ostatné ju môžu o pár dní doháňať. Sekcia na stiahnutie obsahuje odkazy na všetky verzie."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Funguje Campfire offline?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Áno. Tvoje piesne a setlisty sú uložené v zariadení, takže všetko, čo používaš na pódiu, funguje bez pripojenia, vrátane metronómu a ladičky. Webová aplikácia sa offline otvorí tiež, keď už bola raz otvorená online. Pripojenie je potrebné len na synchronizáciu cez Dropbox, zdieľané odkazy, načítanie stránky z jej odkazu, stiahnutie obrázka z jeho odkazu a vyhľadanie údajov o piesni a obalov."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ako znova prejdem úvodnými otázkami?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "V Nastavenia → O aplikácii zvoľ v časti Pomoc položku Nastaviť Campfire znova a krok za krokom si vyber vzhľad, nástroj, zápis akordov a funkcie."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Môžem skryť časti aplikácie, ktoré nepoužívam?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Áno. Nastavenia → Funkcie zapína a vypína piesne, setlisty, prílohy, náhodný výber, metronóm, ladičku, karty Akordy a Stupnice, obaly, podrobnosti o piesni online, obrázky z odkazov a stránky z odkazov. Akordy piesne a jej diagramy akordov sa zapínajú na karte Pieseň v nastaveniach. Vypnutím sa funkcia len skryje: nič sa neodstráni a po opätovnom zapnutí sa vráti tak, ako bola."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ako pridám piesne?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Sú štyri spôsoby: Vloženie: skopíruj akordy a text piesne z akejkoľvek webovej stránky, nech sú akokoľvek neusporiadané, a v zozname piesní zvoľ v ponuke Nová pieseň položku Vložiť zo schránky alebo tam stlač Ctrl+V (⌘V na Macu). Campfire text upraví do podoby piesne, vynechá ponuky, reklamy a komentáre stránky a otvorí ju v editore: skontroluj názov a interpreta a potom ulož. Ak vynechal priveľa, zvoľ Použiť celú stránku. Zdieľanie: v Androide, iOS a iPadOS nazdieľaj do Campfire stránku s akordmi z prehliadača, jej text alebo súbor z inej aplikácie. Stránka zdieľaná alebo vložená len ako odkaz sa načíta v tvojom zariadení, aj na počítači; webová aplikácia ju načítať nevie, takže tam namiesto toho skopíruj text stránky. Import: zvoľ Importovať piesne, dokumenty alebo archívy zip… na karte Knižnica v nastaveniach alebo pretiahni súbory do aplikácie. Campfire načíta súbory ChordPro (.cho, .chopro, .chordpro, .crd, .chord a .pro), obyčajné súbory .txt, dokumenty PDF a Word .docx, archívy zip, ktoré ich obsahujú, a zálohy exportované z iných spevníkových aplikácií. Skôr než sa čokoľvek zapíše, uvidíš, čo import obsahuje, môžeš niektoré súbory vynechať a vybrať, či sa pieseň, ktorej názov je už obsadený, očísluje, alebo nahradí tvoju. Písanie: vytvor pieseň v editore, ktorý je súčasťou aplikácie."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Môžem si preniesť knižnicu z inej spevníkovej aplikácie?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Áno. Campfire importuje zálohy a súbory piesní iných spevníkových aplikácií, napríklad zálohy .sbpbackup, sety .sbp, súbory .onsong a piesne z exportov JSON, a tiež melódie ABC a súbory ChordPro z akejkoľvek aplikácie. Ak dáš veľa súborov do archívu zip, prenesieš ich naraz. Z každej piesne sa stane súbor ChordPro a zo setov setlisty."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Môžem importovať akordy z PDF alebo Wordu?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Áno. Importuj súbor .pdf alebo .docx cez výber súborov, pretiahnutím alebo v archíve zip; v Androide, iOS a iPadOS ho môžeš do Campfire aj nazdieľať. Rovnakým prevodom prejdú aj obyčajné textové súbory a text, ktorý vložíš alebo nazdieľaš. Campfire vytiahne text a čo najlepšie sa pokúsi umiestniť akordy nad text piesne a rozpoznať časti, názov a pokyny na hranie. Všetko sa deje v tvojom zariadení, bez online služby: malý model zabudovaný v aplikácii vynechá to, čo nie je pieseň, napríklad hlavičku a pätu vytlačenej strany. Pôvodný dokument sa neuchováva. Výsledkom je obyčajná pieseň v tvojej knižnici a správa o importe ti povie, koľko piesní sa previedlo. Oplatí sa ich skontrolovať v editore, najmä keď je pôvodné rozloženie nezvyčajné. Dokument s viacerými jasne nadpísanými piesňami sa môže rozdeliť na viac piesní. Naskenované strany, chránené PDF a staré súbory .doc sa načítať nedajú: použi PDF s textom, ktorý sa dá označiť, alebo ulož súbor Wordu ako .docx. Načítať sa dá aj PDF vytvorené v Campfire, ale zachová sa z neho len to, čo je vytlačené, takže na presun piesní medzi knižnicami ich zdieľaj ako súbory ChordPro alebo zip."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Odstránil som ukážkové piesne a chcem ich späť.",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Zvoľ Pridať ukážkovú knižnicu na karte Knižnica v nastaveniach."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ako zmením viac piesní naraz?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Otvor ponuku jednej z nich (ťukni na jej tri bodky, podrž na nej prst alebo na ňu na počítači klikni pravým tlačidlom) a zvoľ Vybrať viac. Zaškrtni ďalšie alebo použi Vybrať všetko na to, čo ukazuje vyhľadávanie a filtre, a potom ich označ štítkami, pridaj do setlistov, nastav im jazyk alebo ich nazdieľaj spolu. Keď skončíš, zvoľ Hotovo. Piesne sa nikdy neodstraňujú hromadne."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ako doplním album, rok alebo autorov piesne?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "V ponuke piesne zvoľ Upraviť údaje o piesni a potom Nájsť údaje o piesni online. Campfire vyhľadá v MusicBrainz a iTunes nahrávky zodpovedajúce názvu a interpretovi a Doplniť skopíruje tú, ktorú vyberieš, do formulára; nič sa nezmení, kým neuložíš. Ak ti to nemá byť ponúkané, vypni Podrobnosti o piesni online v Nastavenia → Funkcie."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ako pošlem setlist kapele?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Nazdieľaj ho ako odkaz. V ponuke setlistu zvoľ Zdieľať setlist, vyber Odkaz, potom Vytvoriť odkaz a pošli odkaz alebo ukáž jeho QR kód. Otvoriť ho môže ktokoľvek: s nainštalovaným Campfire sa otvorí import, ktorý ukáže setlist a jeho piesne skôr, než sa čokoľvek pridá; bez Campfire im stránka odkazu pomôže získať aplikáciu do zariadenia alebo otvorí setlist vo webovej aplikácii. Jednotlivá pieseň sa zdieľa rovnako, cez Zdieľať pieseň. Odkazy sa vytvárajú z tvojho Dropboxu, takže pri prvom ťa Campfire požiada o jeho pripojenie, čím sa zároveň synchronizuje tvoja knižnica. Odkaz vždy ponúka najnovšiu verziu: keď zmeníš setlist alebo jeho piesne, spoluhráči otvoria ten istý odkaz znova a aktualizujú si svoje kópie. Nastavenia → Zdieľanie zobrazuje všetko, čo zdieľaš, a Zastaviť zdieľanie odkaz vypne."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Funguje Campfire s pedálom na otáčanie strán?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Áno. Spáruj pedál s telefónom, tabletom alebo počítačom: fungujú pedály, ktoré posielajú šípky, aj tie, ktoré posielajú Page Up a Page Down. Hore a dole sa posúvaš piesňou a v setliste vľavo a vpravo prejdeš na predchádzajúcu a ďalšiu pieseň. Klávesnica robí to isté a Ctrl+/ (⌘/ na Macu) zobrazí všetky klávesové skratky."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Pre ktoré nástroje sú diagramy akordov?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Gitara, ukulele, mandolína, banjo a klávesy, v štandardnom ladení aj v ďalších ladeniach, ktoré aplikácia pre každý nástroj ponúka, napríklad drop D alebo open G na gitare. Nástroj a ladenie vyberieš ťuknutím na ich názvy vedľa diagramov akordov ktorejkoľvek piesne alebo na karte Akordy: je to jedna voľba pre celú aplikáciu a používa ju aj ladička. Sedem- a osemstrunové gitary, basgitary a husle majú ladičku, ale nie diagramy akordov. Ak chceš akord hrať inak, ťukni naň v piesni alebo na karte Akordy a vyber iný hmat. Ten, ktorý zvolíš, sa použije v každej piesni, ak si pieseň nedefinuje vlastný."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Prečo tabulatúra vyzerá inak ako tá, ktorú som importoval?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Tabulatúry sa prenesú na tvoj nástroj a ladenie, o oktávu vyššie alebo nižšie tam, kde by tón vyšiel mimo hmatníka, a riadok pod tabulatúrou povie, čo sa zmenilo. Pieseň s tabulatúrami pre viac nástrojov ukáže len tú pre tvoj. Keď máš vybrané klávesy alebo husle, tabulatúry sú skryté; pri voľbe Iný sa zobrazia tak, ako sú zapísané. Súbor piesne sa nikdy nemení."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ako používať ladičku?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Otvor Ladičku (je pod Nástroje, keď nie je miesto pre všetky karty) a vyber svoj nástroj a jeho ladenie. Keď ju otvoríš ťuknutím, prvýkrát požiada o použitie mikrofónu; inak ťukni na Použiť mikrofón. Hraj vždy jednu strunu: zobrazí sa tón, ktorý hráš, a o koľko centov je nižšie alebo vyššie, a každá struna sa odškrtne, len čo je naladená. Ťuknutím na strunu si namiesto toho vypočuješ jej tón. Ladička je aj tlačidlo vedľa diagramov akordov každej piesne alebo v ponuke piesne tam, kde sa diagramy nezobrazujú, takže môžeš ladiť bez toho, aby si pieseň opustil. Je to jeden nástroj pre celú aplikáciu, takže diagramy akordov sa riadia tou istou voľbou. Ak tvoja kapela neladí na A = 440 Hz, referenčnú výšku tónu môžeš na karte nastaviť od 415 do 466 Hz."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ladička ma nepočuje.",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Campfire potrebuje tvoje povolenie na používanie mikrofónu. Ak si ho zamietol, ťukni na ladičke na Otvoriť nastavenia alebo Opýtať sa znova a povoľ ho; v prehliadači povoľ mikrofón v nastaveniach stránky vedľa adresy. Ak mikrofón používa hovor alebo iná aplikácia, najprv ich ukonči. Ak ladička hlási, že nepočuje vôbec nič, skontroluj, či mikrofón nie je stlmený, a na počítači, či je v nastaveniach zvuku systému vybraný správny vstup. Vo Windows môžu vylepšenia zvuku odstrániť držaný tón ako šum: ťukni na ladičke na Otvoriť nastavenia zvuku a vypni ich pre svoj mikrofón. Referenčné tóny sa dajú prehrať aj bez mikrofónu."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Nahráva ma ladička?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Nie. Zvuk sa analyzuje v tvojom zariadení hneď, ako prichádza, a potom sa zahodí: nič sa nenahráva, neukladá ani nikam neposiela. Mikrofón je zapnutý, len kým je ladička na obrazovke a aplikácia v popredí, takže indikátor nahrávania v systéme svieti presne vtedy. Ak ju nikdy nepoužívaš, vypni Ladička v Nastavenia → Funkcie a Campfire o mikrofón vôbec nepožiada."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Kde sú uložené moje piesne?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "V tvojom zariadení, vo vlastnom úložisku aplikácie. Campfire nemá účet ani server: tvoje piesne nikdy neopustia zariadenie, pokiaľ ich nenazdieľaš, neexportuješ alebo nezapneš synchronizáciu."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ako zálohujem knižnicu alebo ju presuniem do iného zariadenia?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Sú dva spôsoby: Export: v nastaveniach zvoľ Exportovať knižnicu ako zip a ulož archív, kam chceš. Importuj ho v druhom zariadení alebo si ho nechaj ako zálohu. Jednotlivé piesne a setlisty sa namiesto toho zdieľajú z ich vlastných ponúk. Synchronizácia: pripoj v nastaveniach svoj účet Dropbox a Campfire bude udržiavať knižnicu rovnakú na všetkých pripojených zariadeniach, v reálnom čase: zmena urobená v jednom sa do niekoľkých sekúnd objaví v ostatných, ktoré majú Campfire otvorený. Synchronizácia je vypnutá, kým ju nezapneš."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ako funguje synchronizácia a čo Campfire vidí v mojom Dropboxe?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Campfire má prístup len k svojmu vlastnému priečinku Apps/Campfire Sync a k ničomu inému v tvojom Dropboxe. Súbory putujú priamo medzi tvojím zariadením a Dropboxom. Voľba Odpojiť v nastaveniach zastaví synchronizáciu bez toho, aby sa čokoľvek odstránilo, či už v zariadení, alebo v Dropboxe. Podrobnosti nájdeš v zásadách ochrany súkromia."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Synchronizácia sa pýta, či odstrániť súbory. Čo mám urobiť?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Campfire sa spýta skôr, než vykoná synchronizáciu, ktorá by naraz odstránila veľa tvojich súborov, pretože to zvyčajne znamená, že sa priečinok omylom presunul alebo vyprázdnil. Ak si ich nechcel odstrániť, zvoľ možnosť, ktorá ich zachová, a skopírujú sa späť."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ako odstránim svoje údaje?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ak chceš odstrániť celú knižnicu, otvor nastavenia, prejdi na kartu Knižnica a v časti V tomto zariadení ťukni na riadok, ktorý ukazuje, koľko máš piesní a setlistov, potom napíš DELETE a potvrď. Ak je pripojená synchronizácia cez Dropbox, odstránia sa tým tvoje piesne a setlisty aj z priečinka Apps/Campfire Sync a zo všetkých ostatných zariadení, ktoré sa s ním synchronizujú, takže ak chceš vyčistiť len toto zariadenie, zvoľ najprv Odpojiť. Ťuknutím na Vyrovnávacia pamäť obalov na tej istej obrazovke odstrániš obrázky obalov uložené v zariadení. Odinštalovaním aplikácie sa zo zariadenia odstráni všetko. Ak si používal synchronizáciu a knižnicu si predtým neodstránil, odstráň aj priečinok Apps/Campfire Sync vo svojom Dropboxe. Nemám žiadnu kópiu tvojich údajov, takže nemám čo odstrániť."
+				}
+			}
+		]
+	}
+	</script>
+	<link rel="icon" href="../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="stylesheet" href="../../assets/site.css?v=6d46d4b9">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Teraz na Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Stiahnuť v App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Stiahnuť pre Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Stiahnuť pre macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Stiahnuť pre Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Preskočiť na obsah</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../"><img src="../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Hlavná navigácia">
+			<a class="optional" href="../#download">Stiahnuť</a>
+			<a class="optional" href="./" aria-current="page">Podpora</a>
+			<a class="optional" href="../privacy/">Súkromie</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Jazyk: Slovenčina"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>SK</span></summary>
+				<ul>
+					<li><a href="../../support/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../cs/support/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../de/support/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../es/support/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../fr/support/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../he/support/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../hu/support/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../it/support/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../../pl/support/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../pt/support/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../ro/support/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="./" hreflang="sk" lang="sk" aria-current="true">Slovenčina</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../app/" target="_blank" rel="noopener">Otvoriť webovú aplikáciu</a>
+			<a class="button small for-mobile" href="../#download" data-native>Stiahnuť aplikáciu</a>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<h1>Podpora</h1>
+		<p>Campfire je bezplatná aplikácia na zobrazovanie a úpravu textov a akordov piesní, dostupná pre Android, iOS, iPadOS, macOS, Windows, Linux aj na webe. Táto stránka odpovedá na najčastejšie otázky a hovorí, ako ma kontaktovať, ak tá tvoja medzi nimi nie je.</p>
+		<div class="contact">
+		<h2>Kontaktuj ma</h2>
+		<p>Ak máš otázku, našiel si problém alebo máš nápad pre aplikáciu, <a href="mailto:pandulapeter@gmail.com?Subject=Campfire%20support" target="_top">napíš mi e-mail na pandulapeter@gmail.com</a>. Uveď, prosím, zariadenie a verziu Campfire, ktorú používaš (nájdeš ju na karte O aplikácii v nastaveniach aplikácie). Čítam každú správu a zvyčajne odpovedám do niekoľkých dní.</p>
+		<p>Ak máš účet na GitHube, môžeš tiež <a href="https://github.com/pandulapeter/campfire/issues" target="_blank" rel="noopener">nahlásiť problém na GitHube</a>, kde je aj zdrojový kód aplikácie.</p>
+		</div>
+		<h2 id="faq">Časté otázky</h2>
+		<h3 class="topic">Začíname</h3>
+		<details>
+			<summary><h4>Je Campfire zadarmo?</h4></summary>
+			<p>Áno. Nemá reklamy, predplatné, nákupy v aplikácii ani obmedzenie počtu piesní a nemusíš si zakladať žiadny účet. Je open source pod licenciou <a href="https://mozilla.org/MPL/2.0/" target="_blank" rel="noopener">Mozilla Public License 2.0</a>, so <a href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener">zdrojovým kódom na GitHube</a>, a jeho vývoj udržiavajú dary.</p>
+		</details>
+		<details>
+			<summary><h4>Na akých platformách Campfire funguje?</h4></summary>
+			<p>Android, iOS, iPadOS, Windows, macOS a Linux a tiež v akomkoľvek modernom prehliadači, bez inštalácie. Všade je to tá istá aplikácia a knižnica synchronizovaná cez Dropbox zostáva na všetkých rovnaká. Verzia v prehliadači dostáva nové funkcie ako prvá a ostatné ju môžu o pár dní doháňať. <a href="../#download">Sekcia na stiahnutie</a> obsahuje odkazy na všetky verzie.</p>
+		</details>
+		<details>
+			<summary><h4>Funguje Campfire offline?</h4></summary>
+			<p>Áno. Tvoje piesne a setlisty sú uložené v zariadení, takže všetko, čo používaš na pódiu, funguje bez pripojenia, vrátane metronómu a ladičky. Webová aplikácia sa offline otvorí tiež, keď už bola raz otvorená online. Pripojenie je potrebné len na synchronizáciu cez Dropbox, zdieľané odkazy, načítanie stránky z jej odkazu, stiahnutie obrázka z jeho odkazu a vyhľadanie údajov o piesni a obalov.</p>
+		</details>
+		<details>
+			<summary><h4>Ako znova prejdem úvodnými otázkami?</h4></summary>
+			<p>V <em>Nastavenia → O aplikácii</em> zvoľ v časti <em>Pomoc</em> položku <em>Nastaviť Campfire znova</em> a krok za krokom si vyber vzhľad, nástroj, zápis akordov a funkcie.</p>
+		</details>
+		<details>
+			<summary><h4>Môžem skryť časti aplikácie, ktoré nepoužívam?</h4></summary>
+			<p>Áno. <em>Nastavenia → Funkcie</em> zapína a vypína piesne, setlisty, prílohy, náhodný výber, metronóm, ladičku, karty <em>Akordy</em> a <em>Stupnice</em>, obaly, podrobnosti o piesni online, obrázky z odkazov a stránky z odkazov. Akordy piesne a jej diagramy akordov sa zapínajú na karte <em>Pieseň</em> v nastaveniach. Vypnutím sa funkcia len skryje: nič sa neodstráni a po opätovnom zapnutí sa vráti tak, ako bola.</p>
+		</details>
+		<h3 class="topic">Pridávanie piesní</h3>
+		<details>
+			<summary><h4>Ako pridám piesne?</h4></summary>
+			<p>Sú štyri spôsoby:</p>
+			<ul>
+				<li><strong>Vloženie:</strong> skopíruj akordy a text piesne z akejkoľvek webovej stránky, nech sú akokoľvek neusporiadané, a v zozname piesní zvoľ v ponuke <em>Nová pieseň</em> položku <em>Vložiť zo schránky</em> alebo tam stlač Ctrl+V (⌘V na Macu). Campfire text upraví do podoby piesne, vynechá ponuky, reklamy a komentáre stránky a otvorí ju v editore: skontroluj názov a interpreta a potom ulož. Ak vynechal priveľa, zvoľ <em>Použiť celú stránku</em>.</li>
+				<li><strong>Zdieľanie:</strong> v Androide, iOS a iPadOS nazdieľaj do Campfire stránku s akordmi z prehliadača, jej text alebo súbor z inej aplikácie. Stránka zdieľaná alebo vložená len ako odkaz sa načíta v tvojom zariadení, aj na počítači; webová aplikácia ju načítať nevie, takže tam namiesto toho skopíruj text stránky.</li>
+				<li><strong>Import:</strong> zvoľ <em>Importovať piesne, dokumenty alebo archívy zip…</em> na karte <em>Knižnica</em> v nastaveniach alebo pretiahni súbory do aplikácie. Campfire načíta súbory <a href="https://www.chordpro.org" target="_blank" rel="noopener">ChordPro</a> (<em>.cho</em>, <em>.chopro</em>, <em>.chordpro</em>, <em>.crd</em>, <em>.chord</em> a <em>.pro</em>), obyčajné súbory <em>.txt</em>, dokumenty PDF a Word <em>.docx</em>, archívy zip, ktoré ich obsahujú, a zálohy exportované z iných spevníkových aplikácií. Skôr než sa čokoľvek zapíše, uvidíš, čo import obsahuje, môžeš niektoré súbory vynechať a vybrať, či sa pieseň, ktorej názov je už obsadený, očísluje, alebo nahradí tvoju.</li>
+				<li><strong>Písanie:</strong> vytvor pieseň v editore, ktorý je súčasťou aplikácie.</li>
+			</ul>
+		</details>
+		<details>
+			<summary><h4>Môžem si preniesť knižnicu z inej spevníkovej aplikácie?</h4></summary>
+			<p>Áno. Campfire importuje zálohy a súbory piesní iných spevníkových aplikácií, napríklad zálohy <em>.sbpbackup</em>, sety <em>.sbp</em>, súbory <em>.onsong</em> a piesne z exportov JSON, a tiež melódie ABC a súbory ChordPro z akejkoľvek aplikácie. Ak dáš veľa súborov do archívu zip, prenesieš ich naraz. Z každej piesne sa stane súbor ChordPro a zo setov setlisty.</p>
+		</details>
+		<details>
+			<summary><h4>Môžem importovať akordy z PDF alebo Wordu?</h4></summary>
+			<p>Áno. Importuj súbor <em>.pdf</em> alebo <em>.docx</em> cez výber súborov, pretiahnutím alebo v archíve zip; v Androide, iOS a iPadOS ho môžeš do Campfire aj nazdieľať. Rovnakým prevodom prejdú aj obyčajné textové súbory a text, ktorý vložíš alebo nazdieľaš. Campfire vytiahne text a čo najlepšie sa pokúsi umiestniť akordy nad text piesne a rozpoznať časti, názov a pokyny na hranie. Všetko sa deje v tvojom zariadení, bez online služby: malý model zabudovaný v aplikácii vynechá to, čo nie je pieseň, napríklad hlavičku a pätu vytlačenej strany. Pôvodný dokument sa neuchováva.</p>
+			<p>Výsledkom je obyčajná pieseň v tvojej knižnici a správa o importe ti povie, koľko piesní sa previedlo. Oplatí sa ich skontrolovať v editore, najmä keď je pôvodné rozloženie nezvyčajné. Dokument s viacerými jasne nadpísanými piesňami sa môže rozdeliť na viac piesní. Naskenované strany, chránené PDF a staré súbory <em>.doc</em> sa načítať nedajú: použi PDF s textom, ktorý sa dá označiť, alebo ulož súbor Wordu ako <em>.docx</em>. Načítať sa dá aj PDF vytvorené v Campfire, ale zachová sa z neho len to, čo je vytlačené, takže na presun piesní medzi knižnicami ich zdieľaj ako súbory ChordPro alebo zip.</p>
+		</details>
+		<details>
+			<summary><h4>Odstránil som ukážkové piesne a chcem ich späť.</h4></summary>
+			<p>Zvoľ <em>Pridať ukážkovú knižnicu</em> na karte <em>Knižnica</em> v nastaveniach.</p>
+		</details>
+		<h3 class="topic">Správa piesní a setlistov</h3>
+		<details>
+			<summary><h4>Ako zmením viac piesní naraz?</h4></summary>
+			<p>Otvor ponuku jednej z nich (ťukni na jej tri bodky, podrž na nej prst alebo na ňu na počítači klikni pravým tlačidlom) a zvoľ <em>Vybrať viac</em>. Zaškrtni ďalšie alebo použi <em>Vybrať všetko</em> na to, čo ukazuje vyhľadávanie a filtre, a potom ich označ štítkami, pridaj do setlistov, nastav im jazyk alebo ich nazdieľaj spolu. Keď skončíš, zvoľ <em>Hotovo</em>. Piesne sa nikdy neodstraňujú hromadne.</p>
+		</details>
+		<details>
+			<summary><h4>Ako doplním album, rok alebo autorov piesne?</h4></summary>
+			<p>V ponuke piesne zvoľ <em>Upraviť údaje o piesni</em> a potom <em>Nájsť údaje o piesni online</em>. Campfire vyhľadá v MusicBrainz a iTunes nahrávky zodpovedajúce názvu a interpretovi a <em>Doplniť</em> skopíruje tú, ktorú vyberieš, do formulára; nič sa nezmení, kým neuložíš. Ak ti to nemá byť ponúkané, vypni <em>Podrobnosti o piesni online</em> v <em>Nastavenia → Funkcie</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Ako pošlem setlist kapele?</h4></summary>
+			<p>Nazdieľaj ho ako odkaz. V ponuke setlistu zvoľ <em>Zdieľať setlist</em>, vyber <em>Odkaz</em>, potom <em>Vytvoriť odkaz</em> a pošli odkaz alebo ukáž jeho QR kód. Otvoriť ho môže ktokoľvek: s nainštalovaným Campfire sa otvorí import, ktorý ukáže setlist a jeho piesne skôr, než sa čokoľvek pridá; bez Campfire im stránka odkazu pomôže získať aplikáciu do zariadenia alebo otvorí setlist vo webovej aplikácii. Jednotlivá pieseň sa zdieľa rovnako, cez <em>Zdieľať pieseň</em>.</p>
+			<p>Odkazy sa vytvárajú z tvojho Dropboxu, takže pri prvom ťa Campfire požiada o jeho pripojenie, čím sa zároveň synchronizuje tvoja knižnica. Odkaz vždy ponúka najnovšiu verziu: keď zmeníš setlist alebo jeho piesne, spoluhráči otvoria ten istý odkaz znova a aktualizujú si svoje kópie. <em>Nastavenia → Zdieľanie</em> zobrazuje všetko, čo zdieľaš, a <em>Zastaviť zdieľanie</em> odkaz vypne.</p>
+		</details>
+		<h3 class="topic">Hranie</h3>
+		<details>
+			<summary><h4>Funguje Campfire s pedálom na otáčanie strán?</h4></summary>
+			<p>Áno. Spáruj pedál s telefónom, tabletom alebo počítačom: fungujú pedály, ktoré posielajú šípky, aj tie, ktoré posielajú Page Up a Page Down. Hore a dole sa posúvaš piesňou a v setliste vľavo a vpravo prejdeš na predchádzajúcu a ďalšiu pieseň. Klávesnica robí to isté a Ctrl+/ (⌘/ na Macu) zobrazí všetky klávesové skratky.</p>
+		</details>
+		<details>
+			<summary><h4>Pre ktoré nástroje sú diagramy akordov?</h4></summary>
+			<p>Gitara, ukulele, mandolína, banjo a klávesy, v štandardnom ladení aj v ďalších ladeniach, ktoré aplikácia pre každý nástroj ponúka, napríklad drop D alebo open G na gitare. Nástroj a ladenie vyberieš ťuknutím na ich názvy vedľa diagramov akordov ktorejkoľvek piesne alebo na karte <em>Akordy</em>: je to jedna voľba pre celú aplikáciu a používa ju aj ladička. Sedem- a osemstrunové gitary, basgitary a husle majú ladičku, ale nie diagramy akordov.</p>
+			<p>Ak chceš akord hrať inak, ťukni naň v piesni alebo na karte <em>Akordy</em> a vyber iný hmat. Ten, ktorý zvolíš, sa použije v každej piesni, ak si pieseň nedefinuje vlastný.</p>
+		</details>
+		<details>
+			<summary><h4>Prečo tabulatúra vyzerá inak ako tá, ktorú som importoval?</h4></summary>
+			<p>Tabulatúry sa prenesú na tvoj nástroj a ladenie, o oktávu vyššie alebo nižšie tam, kde by tón vyšiel mimo hmatníka, a riadok pod tabulatúrou povie, čo sa zmenilo. Pieseň s tabulatúrami pre viac nástrojov ukáže len tú pre tvoj. Keď máš vybrané klávesy alebo husle, tabulatúry sú skryté; pri voľbe <em>Iný</em> sa zobrazia tak, ako sú zapísané. Súbor piesne sa nikdy nemení.</p>
+		</details>
+		<h3 class="topic">Ladička</h3>
+		<details>
+			<summary><h4>Ako používať ladičku?</h4></summary>
+			<p>Otvor <em>Ladičku</em> (je pod <em>Nástroje</em>, keď nie je miesto pre všetky karty) a vyber svoj nástroj a jeho ladenie. Keď ju otvoríš ťuknutím, prvýkrát požiada o použitie mikrofónu; inak ťukni na <em>Použiť mikrofón</em>. Hraj vždy jednu strunu: zobrazí sa tón, ktorý hráš, a o koľko centov je nižšie alebo vyššie, a každá struna sa odškrtne, len čo je naladená. Ťuknutím na strunu si namiesto toho vypočuješ jej tón. Ladička je aj tlačidlo vedľa diagramov akordov každej piesne alebo v ponuke piesne tam, kde sa diagramy nezobrazujú, takže môžeš ladiť bez toho, aby si pieseň opustil. Je to jeden nástroj pre celú aplikáciu, takže diagramy akordov sa riadia tou istou voľbou.</p>
+			<p>Ak tvoja kapela neladí na A = 440 Hz, referenčnú výšku tónu môžeš na karte nastaviť od 415 do 466 Hz.</p>
+		</details>
+		<details>
+			<summary><h4>Ladička ma nepočuje.</h4></summary>
+			<p>Campfire potrebuje tvoje povolenie na používanie mikrofónu. Ak si ho zamietol, ťukni na ladičke na <em>Otvoriť nastavenia</em> alebo <em>Opýtať sa znova</em> a povoľ ho; v prehliadači povoľ mikrofón v nastaveniach stránky vedľa adresy. Ak mikrofón používa hovor alebo iná aplikácia, najprv ich ukonči. Ak ladička hlási, že nepočuje vôbec nič, skontroluj, či mikrofón nie je stlmený, a na počítači, či je v nastaveniach zvuku systému vybraný správny vstup. Vo Windows môžu vylepšenia zvuku odstrániť držaný tón ako šum: ťukni na ladičke na <em>Otvoriť nastavenia zvuku</em> a vypni ich pre svoj mikrofón. Referenčné tóny sa dajú prehrať aj bez mikrofónu.</p>
+		</details>
+		<details>
+			<summary><h4>Nahráva ma ladička?</h4></summary>
+			<p>Nie. Zvuk sa analyzuje v tvojom zariadení hneď, ako prichádza, a potom sa zahodí: nič sa nenahráva, neukladá ani nikam neposiela. Mikrofón je zapnutý, len kým je ladička na obrazovke a aplikácia v popredí, takže indikátor nahrávania v systéme svieti presne vtedy. Ak ju nikdy nepoužívaš, vypni <em>Ladička</em> v <em>Nastavenia → Funkcie</em> a Campfire o mikrofón vôbec nepožiada.</p>
+		</details>
+		<h3 class="topic">Úložisko, synchronizácia a zálohovanie</h3>
+		<details>
+			<summary><h4>Kde sú uložené moje piesne?</h4></summary>
+			<p>V tvojom zariadení, vo vlastnom úložisku aplikácie. Campfire nemá účet ani server: tvoje piesne nikdy neopustia zariadenie, pokiaľ ich nenazdieľaš, neexportuješ alebo nezapneš synchronizáciu.</p>
+		</details>
+		<details>
+			<summary><h4>Ako zálohujem knižnicu alebo ju presuniem do iného zariadenia?</h4></summary>
+			<p>Sú dva spôsoby:</p>
+			<ul>
+				<li><strong>Export:</strong> v nastaveniach zvoľ <em>Exportovať knižnicu ako zip</em> a ulož archív, kam chceš. Importuj ho v druhom zariadení alebo si ho nechaj ako zálohu. Jednotlivé piesne a setlisty sa namiesto toho zdieľajú z ich vlastných ponúk.</li>
+				<li><strong>Synchronizácia:</strong> pripoj v nastaveniach svoj účet Dropbox a Campfire bude udržiavať knižnicu rovnakú na všetkých pripojených zariadeniach, v reálnom čase: zmena urobená v jednom sa do niekoľkých sekúnd objaví v ostatných, ktoré majú Campfire otvorený. Synchronizácia je vypnutá, kým ju nezapneš.</li>
+			</ul>
+		</details>
+		<details>
+			<summary><h4>Ako funguje synchronizácia a čo Campfire vidí v mojom Dropboxe?</h4></summary>
+			<p>Campfire má prístup len k svojmu vlastnému priečinku <em>Apps/Campfire Sync</em> a k ničomu inému v tvojom Dropboxe. Súbory putujú priamo medzi tvojím zariadením a Dropboxom. Voľba <em>Odpojiť</em> v nastaveniach zastaví synchronizáciu bez toho, aby sa čokoľvek odstránilo, či už v zariadení, alebo v Dropboxe. Podrobnosti nájdeš v <a href="../privacy/">zásadách ochrany súkromia</a>.</p>
+		</details>
+		<details>
+			<summary><h4>Synchronizácia sa pýta, či odstrániť súbory. Čo mám urobiť?</h4></summary>
+			<p>Campfire sa spýta skôr, než vykoná synchronizáciu, ktorá by naraz odstránila veľa tvojich súborov, pretože to zvyčajne znamená, že sa priečinok omylom presunul alebo vyprázdnil. Ak si ich nechcel odstrániť, zvoľ možnosť, ktorá ich zachová, a skopírujú sa späť.</p>
+		</details>
+		<details>
+			<summary><h4>Ako odstránim svoje údaje?</h4></summary>
+			<p>Ak chceš odstrániť celú knižnicu, otvor nastavenia, prejdi na kartu <em>Knižnica</em> a v časti <em>V tomto zariadení</em> ťukni na riadok, ktorý ukazuje, koľko máš piesní a setlistov, potom napíš <em>DELETE</em> a potvrď. Ak je pripojená synchronizácia cez Dropbox, odstránia sa tým tvoje piesne a setlisty aj z priečinka <em>Apps/Campfire Sync</em> a zo všetkých ostatných zariadení, ktoré sa s ním synchronizujú, takže ak chceš vyčistiť len toto zariadenie, zvoľ najprv <em>Odpojiť</em>. Ťuknutím na <em>Vyrovnávacia pamäť obalov</em> na tej istej obrazovke odstrániš obrázky obalov uložené v zariadení.</p>
+			<p>Odinštalovaním aplikácie sa zo zariadenia odstráni všetko. Ak si používal synchronizáciu a knižnicu si predtým neodstránil, odstráň aj priečinok <em>Apps/Campfire Sync</em> vo svojom Dropboxe. Nemám žiadnu kópiu tvojich údajov, takže nemám čo odstrániť.</p>
+		</details>
+		<h2>Súkromie</h2>
+		<p>Campfire neobsahuje žiadne reklamy, analytiku ani sledovanie a to, čo počuje ladička, nikdy neopustí tvoje zariadenie. Viac informácií nájdeš v <a href="../privacy/">zásadách ochrany súkromia</a>.</p>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Zdrojový kód</a>
+			<ul class="language-links" translate="no" aria-label="Jazyk">
+				<li><a href="../../support/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../cs/support/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../de/support/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../es/support/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../fr/support/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../he/support/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../hu/support/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../it/support/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../../pl/support/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../pt/support/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../ro/support/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="./" hreflang="sk" lang="sk" aria-current="true">Slovenčina</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>

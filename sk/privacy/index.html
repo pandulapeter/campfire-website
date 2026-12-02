@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="sk">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker is a <details>, closed by a click anywhere else or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		(function (d, l) {
+			var languages = ["cs", "de", "en", "es", "fr", "he", "hu", "it", "pl", "pt", "ro", "sk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = d.querySelectorAll(blocks);
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line && !elements[index].closest(".site-header")) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll("details.languages[open]").forEach(function (picker) { if (!picker.contains(event.target)) picker.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll("details.languages[open]").forEach(function (picker) { picker.open = false; picker.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = d.querySelectorAll(blocks)[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Zásady ochrany súkromia – Campfire</title>
+	<meta name="description" content="Ako Campfire zaobchádza s tvojimi údajmi: žiadny účet, žiadny server a žiadne reklamy ani sledovanie.">
+	<link rel="canonical" href="https://campfire-songbook.com/sk/privacy/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/privacy/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/privacy/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/privacy/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/privacy/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/privacy/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/privacy/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/privacy/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/privacy/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/privacy/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/privacy/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/privacy/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/privacy/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/privacy/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="sk_SK">
+	<meta property="og:url" content="https://campfire-songbook.com/sk/privacy/">
+	<meta property="og:title" content="Zásady ochrany súkromia – Campfire">
+	<meta property="og:description" content="Ako Campfire zaobchádza s tvojimi údajmi: žiadny účet, žiadny server a žiadne reklamy ani sledovanie.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=c3d3bcef">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire na notebooku a telefóne">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="stylesheet" href="../../assets/site.css?v=6d46d4b9">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Teraz na Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Stiahnuť v App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Stiahnuť pre Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Stiahnuť pre macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Stiahnuť pre Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Preskočiť na obsah</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../"><img src="../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Hlavná navigácia">
+			<a class="optional" href="../#download">Stiahnuť</a>
+			<a class="optional" href="../support/">Podpora</a>
+			<a class="optional" href="./" aria-current="page">Súkromie</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Jazyk: Slovenčina"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>SK</span></summary>
+				<ul>
+					<li><a href="../../privacy/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../cs/privacy/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../de/privacy/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../es/privacy/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../fr/privacy/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../he/privacy/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../hu/privacy/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../it/privacy/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../../pl/privacy/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../pt/privacy/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../ro/privacy/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="./" hreflang="sk" lang="sk" aria-current="true">Slovenčina</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../app/" target="_blank" rel="noopener">Otvoriť webovú aplikáciu</a>
+			<a class="button small for-mobile" href="../#download" data-native>Stiahnuť aplikáciu</a>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<h1>Zásady ochrany súkromia</h1>
+		<p>Stiahnutím a používaním Campfire sa na teba tieto podmienky automaticky vzťahujú; preto by si si ich mal pozorne prečítať.</p>
+		<p>Túto aplikáciu ti bezplatne poskytuje Péter Pandula a je určená na používanie v stave, v akom je.</p>
+		<p class="updated"><em>Posledná aktualizácia: 24. novembra 2026.</em></p>
+		<h2>Všeobecný prehľad</h2>
+		<p>Táto stránka ťa informuje o mojich zásadách zhromažďovania, používania a zverejňovania osobných údajov, ak sa niekto rozhodne používať moju službu.</p>
+		<p>Campfire je aplikácia na zobrazovanie a úpravu textov a akordov piesní, ktorá funguje offline. Tvoje piesne a setlisty sú obyčajné textové súbory <a href="https://www.chordpro.org" target="_blank" rel="noopener">ChordPro</a> uložené vo vlastnom úložisku aplikácie v tvojom zariadení a na webe v súkromnom úložisku tvojho prehliadača pre túto stránku. Neexistuje žiadny účet Campfire a nikde nie je zapojený žiadny môj server: nikdy nedostávam tvoje piesne, tvoje nastavenia ani nič iné o tom, ako aplikáciu používaš. Campfire sa pripája na internet len kvôli cloudovej synchronizácii a odkazom, ktoré zdieľa, kvôli otvoreniu zdieľaného odkazu, kvôli obalom, kvôli vyhľadaniu údajov o piesni, kvôli stiahnutiu obrázka, ktorý pieseň uvádza jeho adresou, a kvôli načítaniu stránky, ktorú mu zadáš jej adresou, ako je opísané nižšie. Ladička používa tvoj mikrofón, ale to, čo počuje, nikdy neopustí tvoje zariadenie, ako je tiež opísané nižšie. Campfire si navyše v tvojom zariadení vedie záznam o tom, čo robil, ktorý sa ku mne dostane, len ak mi ho sám pošleš, ako je opísané v časti <a href="#log">Záznam aplikácie</a>.</p>
+		<p>Campfire neobsahuje žiadne reklamy, žiadnu analytiku a žiadne sledovanie akéhokoľvek druhu.</p>
+		<h2>Zhromažďovanie a používanie informácií</h2>
+		<p>Campfire nemá integrované žiadne riešenie na zhromažďovanie údajov; preto zámerne nezhromažďujem žiadne osobné identifikačné údaje. Maj však na pamäti, že niektoré mechanizmy zhromažďovania údajov sú mimo mojej kontroly. Napríklad už len stiahnutím aplikácie z Obchodu Google Play automaticky zdieľaš niektoré obmedzené údaje o používaní a záznamy o zlyhaniach so mnou ako vývojárom a tiež so spoločnosťou Google. Súhlasil si s tým pri prijatí licenčnej zmluvy služieb Play, nad ktorou nemám vôbec žiadnu kontrolu.</p>
+		<h2>Cloudová synchronizácia</h2>
+		<p>Campfire môže udržiavať tvoju knižnicu rovnakú na viacerých tvojich zariadeniach tak, že ju uloží do cloudového priečinka, ktorý patrí tebe. <strong>Táto funkcia je vypnutá, kým ju nezapneš.</strong> Kým v nastaveniach aplikácie nepripojíš účet, synchronizácia neodosiela vôbec žiadne sieťové požiadavky, a ak žiadny nikdy nepripojíš, nič z tejto časti sa na teba nevzťahuje.</p>
+		<p>Synchronizácia momentálne podporuje <a href="https://www.dropbox.com/privacy" target="_blank" rel="noopener">Dropbox</a>. Keď ho pripojíš:</p>
+		<ul>
+			<li><strong>Tvoje súbory idú do tvojho vlastného Dropboxu, nie ku mne.</strong> Piesne a setlisty sa prenášajú priamo medzi tvojím zariadením a Dropboxom. Neprevádzkujem žiadny server a žiadna kópia tvojej knižnice sa ku mne nikdy nedostane.</li>
+			<li><strong>Campfire vidí len svoj vlastný priečinok.</strong> Aplikácia žiada od Dropboxu povolenie „priečinok aplikácie“, ktoré obmedzuje jej prístup na jediný priečinok s názvom <em>Apps/Campfire Sync</em>, vytvorený pre ňu. Zvyšok tvojho Dropboxu je pre aplikáciu neviditeľný.</li>
+			<li><strong>Synchronizuje sa len tvoja knižnica a to, ako ju hráš.</strong> To znamená tvoje súbory piesní a setlistov, obrázky v tvojich piesňach a súbory k nim priložené a v súbore <em>preferences.json</em> vedľa nich v tom istom priečinku transpozícia, kapodaster, tempo, rýchlosť posúvania a dôrazy metronómu, ktoré si nastavíš pre piesne, hmaty akordov, ktoré si zvolíš pre každý nástroj a ladenie, a farby tvojich štítkov. Ostatné nastavenia aplikácie, napríklad zvolený motív, jazyk a veľkosť písma, synchronizácia nikdy nenahráva a zostávajú v zariadení, kde si ich nastavil (do nového zariadenia ich však môže preniesť vlastné zálohovanie tvojho zariadenia, pozri <em>Zálohovanie zariadenia</em> nižšie).</li>
+			<li><strong>Čo Campfire číta o tvojom účte.</strong> Po pripojení si aplikácia vyžiada od Dropboxu zobrazované meno a e-mailovú adresu účtu, výlučne preto, aby ti obrazovka nastavení mohla ukázať, do ktorého účtu tvoja knižnica smeruje, a uchováva si Dropbox ID účtu, aby účet rozpoznala aj potom, čo zmeníš jeho meno alebo e-mailovú adresu. Tieto údaje sa uchovávajú v tvojom zariadení a nikdy sa nikam inam neposielajú.</li>
+			<li><strong>Ako funguje prihlásenie.</strong> Autorizácia používa štandardný postup OAuth 2.0 s PKCE na vlastnej stránke Dropboxu na udelenie súhlasu, otvorenej v tvojom prehliadači. Heslo k Dropboxu sa nikdy nezadáva do Campfire a nikdy ním neprechádza. Výsledné prístupové a obnovovacie tokeny sú uložené len v súkromnom úložisku aplikácie v tvojom zariadení (v Androide zašifrované kľúčom, ktorý uchováva systém, v iOS a iPadOS v systémovej Kľúčenke) a nikdy sa neposielajú nikam inam ako do Dropboxu.</li>
+			<li><strong>Odpojenie.</strong> Voľba „Odpojiť“ v nastaveniach požiada Dropbox o zrušenie tokenu a odstráni ho z tvojho zariadenia. Tvoje súbory zostanú nedotknuté, v zariadení aj v Dropboxe, a rovnako aj tvoje zdieľané odkazy, ktoré budú naďalej fungovať: ak ich chceš zrušiť, najprv ich prestaň zdieľať. Prístup Campfire môžeš kedykoľvek odobrať aj na stránke pripojených aplikácií vo svojom účte Dropbox.</li>
+		</ul>
+		<p>Na všetko, čo je uložené v tvojom Dropboxe, sa vzťahujú vlastné zásady ochrany súkromia a podmienky Dropboxu, ktoré sú medzi tebou a Dropboxom. Ak by Campfire v budúcnosti získal podporu inej cloudovej služby, budú sa na ňu vzťahovať tie isté zásady a táto stránka sa aktualizuje, aby ju uviedla.</p>
+		<h2 id="links">Odkazy na piesne a setlisty</h2>
+		<p>Pieseň alebo setlist sa dá nazdieľať ako odkaz, ktorý môže otvoriť ktokoľvek. Na vytvorenie odkazu je potrebná cloudová synchronizácia cez Dropbox, opísaná vyššie; na jeho otvorenie nie je potrebný žiadny účet.</p>
+		<ul>
+			<li><strong>Zdieľanie uloží verejnú kópiu do tvojho vlastného Dropboxu.</strong> Keď vytvoríš odkaz, Campfire uloží pieseň alebo setlist s jeho piesňami spolu s ich obrázkami a, do určitého limitu veľkosti, so súbormi k nim priloženými ako súbor zip do priečinka <em>shared</em> v <em>Apps/Campfire Sync</em> a požiada Dropbox o verejný odkaz naň. Tento súbor si môže stiahnuť ktokoľvek, kto má odkaz. Kým je synchronizácia pripojená, Campfire súbor aktualizuje podľa toho, ako meníš pieseň alebo setlist, až kým ho neprestaneš zdieľať. Na to aplikácia žiada od Dropboxu aj povolenie vytvárať a zobrazovať zdieľané odkazy, ktoré sa vzťahuje len na jej vlastný priečinok. Zoznam toho, čo zdieľaš, s názvom, názvom súboru, odkazom a dňom zdieľania každej položky, sa uchováva v súbore <em>shared-links.json</em> v tom istom priečinku, aby každé zariadenie, ktoré je k nemu pripojené, ukazovalo ten istý zoznam.</li>
+			<li><strong>Zastavenie.</strong> <em>Zastaviť zdieľanie</em> na obrazovke <em>Zdieľať</em> alebo v <em>Nastavenia → Zdieľanie</em> odstráni súbor z tvojho Dropboxu a rovnako aj odstránenie piesne alebo setlistu v Campfire. Odkaz potom prestane fungovať pre všetkých. Kópie, ktoré si ľudia už importovali, patria im a Campfire sa k nim nedostane.</li>
+			<li><strong>Otvorenie odkazu stiahne tento súbor z Dropboxu.</strong> Aplikácia ho stiahne priamo z Dropboxu, ukáže ti, čo obsahuje, a nič nezapíše, kým ho neimportuješ. Dropbox vidí bežné sťahovanie z internetovej adresy tvojho zariadenia a ku mne sa nič neposiela.</li>
+			<li><strong>Stránka odkazu nič neposiela.</strong> Odkaz vedie na stránku tohto webu, ktorá odkaz prečíta v tvojom prehliadači. Časť odkazu, ktorá určuje súbor, je za znakom <em>#</em>, ktorý prehliadače nikdy neposielajú na server, takže ju nevidí ani tento web, ani náhľad odkazu v komunikátore. Stránka sama nič nesťahuje; jej tlačidlá otvoria Campfire, jeho obchod, webovú aplikáciu alebo stiahnutie súboru.</li>
+			<li><strong>Inštalácia z odkazu.</strong> Keď sa v Androide Campfire nainštaluje z Google Play cez tlačidlo na stránke, Google Play odovzdá odkaz aplikácii pri jej prvom spustení. V iOS a iPadOS tlačidlo <em>Stiahnuť aplikáciu</em> na stránke skopíruje odkaz; pri prvom spustení Campfire skontroluje, či schránka obsahuje webovú adresu, bez toho, aby ju prečítal, a prečíta ju, len ak ťukneš na <em>Otvoriť</em>. Čokoľvek, čo nie je odkaz Campfire, sa ignoruje.</li>
+		</ul>
+		<h2>Mikrofón a ladička</h2>
+		<p>Campfire má ladičku, ktorá cez mikrofón počúva tvoj nástroj. <strong>Nič z toho, čo počuje, sa nenahráva, neuchováva ani nikam neposiela.</strong></p>
+		<ul>
+			<li><strong>Len keď o to požiadaš.</strong> Aplikácia nikdy nežiada o mikrofón pri spustení. Požiada oň, keď ťukneš na otvorenie ladičky (karta Ladička alebo tlačidlo či položka ponuky ladičky pri piesni), alebo keď ťukneš na <em>Použiť mikrofón</em> na ladičke, ktorá sa zobrazila bez ťuknutia, napríklad keď ju aplikácia znova otvorí tam, kde si skončil. Android, iOS, iPadOS, macOS a tvoj prehliadač ťa najprv požiadajú o povolenie, ktoré môžeš kedykoľvek odvolať v ich nastaveniach. Na počítači, kde aplikácia nevie zistiť, či má povolenie, si zapamätá, že si raz ťukol na tlačidlo, a odvtedy otvára mikrofón vždy, keď sa ladička zobrazí.</li>
+			<li><strong>Len kým je ladička na obrazovke.</strong> Mikrofón je otvorený, len kým je zobrazená karta Ladička alebo ladička nad piesňou a aplikácia je v popredí. Zavrie sa, len čo ladičku opustíš, prepneš do inej aplikácie alebo zamkneš obrazovku, takže indikátor nahrávania v tvojom zariadení svieti presne vtedy, keď ladička počúva.</li>
+			<li><strong>Analyzované v tvojom zariadení, potom zahodené.</strong> Zvuk sa spracúva v tvojom zariadení hneď, ako prichádza, len na zistenie výšky hraného tónu, a potom sa zahodí. Žiadny zvuk ani nič z neho odvodené sa neukladá, nesynchronizuje, nezahŕňa do zálohy ani neposiela mne alebo komukoľvek inému.</li>
+			<li><strong>Vypnutie.</strong> Prepínač „Ladička“ v nastaveniach aplikácie odstráni ladičku a s ňou aj každý spôsob, akým by aplikácia mohla žiadať o mikrofón.</li>
+		</ul>
+		<h2>Obaly</h2>
+		<p>Pieseň môže uvádzať obal albumu, ktorý sa zobrazí vedľa nej, ako webovú adresu obrázka zapísanú priamo v súbore piesne. Adresu si zvolil ty alebo ten, kto pieseň napísal, a Campfire nemá vplyv na to, na ktorú webovú stránku smeruje.</p>
+		<ul>
+			<li><strong>Zobrazenie obalu.</strong> Keď sa pieseň s obalom zobrazí prvýkrát, aplikácia stiahne obrázok z tejto adresy a ponechá si jeho kópiu v tvojom zariadení, aby sa nesťahoval znova. Webová stránka, ktorá obrázok poskytuje, vidí bežnú požiadavku naň z internetovej adresy tvojho zariadenia, rovnako ako z prehliadača. Kópie, ktoré už žiadna pieseň neuvádza, aplikácia odstráni a nikdy sa nesynchronizujú ani nezahŕňajú do zálohy tvojho zariadenia. Všetky ich môžeš kedykoľvek odstrániť ťuknutím na <em>Vyrovnávacia pamäť obalov</em> v časti <em>Knižnica</em> v nastaveniach aplikácie.</li>
+			<li><strong>Vyhľadávanie obalu.</strong> Len keď otvoríš vyhľadávanie obalu pre pieseň, interpret, album a názov z jeho vyhľadávacích polí sa pošlú do <a href="https://musicbrainz.org/doc/About/Privacy_Policy" target="_blank" rel="noopener">MusicBrainz</a> a do <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">iTunes Search API</a> od Apple a miniatúry nájdených albumov sa stiahnu z <a href="https://coverartarchive.org" target="_blank" rel="noopener">Cover Art Archive</a> a od Apple. Nič iné o tebe ani o tvojej knižnici sa neposiela a u žiadnej z týchto služieb nemáš účet. Na tieto požiadavky sa vzťahujú vlastné zásady ochrany súkromia týchto služieb.</li>
+			<li><strong>Zadanie adresy.</strong> Ak sám zadáš adresu obrázka, stiahne sa z tejto adresy, aby sa ti zobrazil náhľad.</li>
+			<li><strong>Vypnutie.</strong> Prepínač „Obaly“ v nastaveniach aplikácie toto všetko vypne: žiadny obal sa nestiahne ani nezobrazí a vyhľadávanie sa neponúka.</li>
+		</ul>
+		<h2>Obrázky z odkazov</h2>
+		<p>Pieseň môže zobrazovať obrázky, napríklad fotku svojich nôt. Campfire uchováva každý obrázok ako súbor v tvojej knižnici a nikdy ho nezobrazuje priamo z webu, takže obrázok, ktorý pieseň uvádza jeho webovou adresou, sa raz stiahne a uchová ako obrázok, ktorý pridáš zo svojho zariadenia.</p>
+		<ul>
+			<li><strong>Kedy sa obrázok stiahne.</strong> Keď ho pridáš cez <em>Z odkazu</em> v editore, keď ťukneš na <em>Stiahnuť</em> pri obrázku, ktorý pieseň uvádza, ale tvoja knižnica ho nemá, a keď importuješ piesne, ktoré uvádzajú obrázky ich adresami, v čase, keď ti import ukazuje, čo obsahuje. Synchronizácia nikdy nesťahuje obrázok z jeho adresy.</li>
+			<li><strong>Len verejné adresy.</strong> Sťahuje sa len z verejných adries <em>https</em>, nikdy z adresy v tvojej lokálnej sieti. Webová stránka, ktorá obrázok poskytuje, vidí bežnú požiadavku naň z internetovej adresy tvojho zariadenia, rovnako ako z prehliadača, a ku mne sa nič neposiela.</li>
+			<li><strong>Vypnutie.</strong> Prepínač „Obrázky z odkazov“ v nastaveniach aplikácie zabráni importom sťahovať obrázky. <em>Z odkazu</em> a <em>Stiahnuť</em> fungujú ďalej, pretože na ne ťukáš sám.</li>
+		</ul>
+		<h2>Vyhľadávanie údajov o piesni</h2>
+		<p>Kým upravuješ údaje o piesni, Campfire môže online vyhľadať jej interpreta, album, rok a autorov.</p>
+		<ul>
+			<li><strong>Len keď o to požiadaš.</strong> Nič sa neposiela, kým pre pieseň neotvoríš <em>Nájsť údaje o piesni online</em>. Potom sa názov, interpret a album z jeho vyhľadávacích polí pošlú do <a href="https://musicbrainz.org/doc/About/Privacy_Policy" target="_blank" rel="noopener">MusicBrainz</a> a do <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">iTunes Search API</a> od Apple a MusicBrainz sa navyše opýta na autorov nahrávky, ktorú našiel. Nič iné o tebe ani o tvojej knižnici sa neposiela a u žiadnej z týchto služieb nemáš účet. Na tieto požiadavky sa vzťahujú vlastné zásady ochrany súkromia týchto služieb.</li>
+			<li><strong>Nič sa neuchováva a nič sa nezapíše, kým neuložíš.</strong> To, čo vyhľadávanie nájde, len vyplní formulár. Súbor piesne sa zmení až vtedy, keď ťukneš na Uložiť, a výsledky sa neukladajú.</li>
+			<li><strong>Vypnutie.</strong> Prepínač „Podrobnosti o piesni online“ v nastaveniach aplikácie vyhľadávanie odstráni.</li>
+		</ul>
+		<h2>Vkladanie a zdieľanie piesní</h2>
+		<ul>
+			<li><strong>Schránka sa číta, len keď vkladáš.</strong> Campfire ju prečíta, keď ťukneš na <em>Vložiť zo schránky</em> alebo stlačíš Ctrl+V (⌘V na Macu), alebo na <em>Otvoriť</em> pri prvom spustení po inštalácii z odkazu v iOS a iPadOS (pozri <a href="#links">Odkazy na piesne a setlisty</a>), nikdy sám od seba. V iOS a iPadOS a v niektorých prehliadačoch sa ťa systém najprv opýta.</li>
+			<li><strong>Zdieľané a pretiahnuté piesne zostávajú v tvojom zariadení.</strong> Text a súbory, ktoré do Campfire nazdieľaš z inej aplikácie v Androide, iOS alebo iPadOS alebo doň pretiahneš, sa načítajú a prevedú v tvojom zariadení. Aj vybratie piesne zo stránky alebo dokumentu, pri ktorom sa vynechajú ponuky, reklamy, komentáre či hlavička a päta vytlačenej strany, prebieha v tvojom zariadení, a to pomocou malého modelu zabudovaného v aplikácii. V iOS a iPadOS čaká zdieľaný obsah v priečinku, ktorý má aplikácia spoločný so svojím rozšírením na zdieľanie, kým si ho Campfire neprevezme, a potom sa odstráni.</li>
+			<li><strong>Stránka načítaná z jej adresy.</strong> Keď je to, čo nazdieľaš alebo vložíš, len adresa stránky, Campfire túto stránku raz načíta v tvojom zariadení, v systémovom webovom zobrazení, ktoré zostáva mimo obrazovky. Webová stránka vidí bežnú návštevu z internetovej adresy tvojho zariadenia, rovnako ako z prehliadača. Načítavajú sa len verejné adresy <em>https</em>, nikdy adresa v tvojej lokálnej sieti, a aplikácia to po krátkom čase vzdá. Na import sa uchová len text stránky: nič zo stránky sa nezobrazuje ani neukladá a ku mne sa nič neposiela. Webová aplikácia stránky nikdy nenačítava. Prepínač „Stránky z odkazov“ v nastaveniach aplikácie toto vypne a nazdieľaná alebo vložená adresa sa potom nikdy neotvorí.</li>
+			<li><strong>Nič sa neuloží, kým to neuložíš.</strong> Vložená alebo nazdieľaná pieseň sa otvorí v editore a súborom v tvojej knižnici sa stane, až keď ťukneš na Uložiť. Dovtedy editor uchováva neuložený text len v tvojom zariadení, aby sa nestratil, ak sa aplikácia zavrie.</li>
+		</ul>
+		<h2 id="log">Záznam aplikácie</h2>
+		<p>Campfire si vedie záznam o tom, čo v poslednom čase robil, aby si mi ho mohol poslať, keď sa niečo pokazí, a ja som mohol zistiť prečo. Nejde o analytiku: zostáva v tvojom zariadení, nič ho nikam samo neposiela a ku mne sa dostane, len ak sa ho rozhodneš poslať.</p>
+		<ul>
+			<li><strong>Čo obsahuje.</strong> Kedy sa aplikácia spustila, jej verziu a na akom druhu zariadenia beží; ktoré obrazovky a dialógy si otvoril, len podľa druhu (napríklad „podrobnosti piesne“, nikdy pieseň samotnú); čo si robil, niekoľkými slovami, napríklad uloženie piesne, pridanie piesní do setlistu, zmenu nastavenia (jeho názov, nie hodnotu, na ktorú si ho nastavil), otvorenie vyhľadávania (nikdy to, čo si napísal), spustenie metronómu alebo ladičky, import, export, zdieľanie a priebeh každej synchronizácie v počtoch; a správy, ktoré aplikácia píše o tom, čo robila, a o chybách, ktoré môžu uvádzať súbory tvojich piesní a setlistov. Každý riadok nesie čas, kedy bol zapísaný. Nikdy neobsahuje text tvojich piesní, tvoje nastavenia, tvoj účet Dropbox ani to, čo počuje ladička.</li>
+			<li><strong>Kde sa uchováva.</strong> Len v tvojom zariadení, vo vlastnom úložisku aplikácie, nikdy sa nesynchronizuje. Je obmedzený na približne pol megabajtu a staršie riadky sa pri zapisovaní nových zahadzujú.</li>
+			<li><strong>Poslať ho je na tebe.</strong> V nastaveniach riadok záznamu na karte <em>O aplikácii</em> najprv ukáže, čo záznam obsahuje, a potom ho, ak pokračuješ, priloží k novému e-mailu pre mňa v Androide a v iOS a iPadOS tam, kde má aplikácia Mail nastavený účet. E-mail aj záznam si môžeš pred odoslaním prečítať alebo ho vôbec neposlať. Inde Campfire ponúkne súbor nazdieľať alebo uložiť a pošleš ho sám. Na počítači sa tvoje používateľské meno v cestách k priečinkom, ktoré záznam uvádza, nahradí skôr, než záznam opustí aplikáciu.</li>
+			<li><strong>Po zlyhaní.</strong> Ak sa aplikácia v Androide, iOS, iPadOS alebo na počítači zastavila pre chybu, pri ďalšom otvorení sa ťa raz opýta, či mi chceš poslať záznam. Voľba <em>Teraz nie</em> nič neposiela.</li>
+			<li><strong>Ak mi ho pošleš,</strong> použijem ho len na nájdenie a opravu problému, na ktorý si narazil.</li>
+		</ul>
+		<h2>Zálohovanie zariadenia</h2>
+		<p>Telefóny a tablety s Androidom, iPhony a iPady môžu zálohovať údaje aplikácií, ktoré sú na nich, a presunúť ich do nového zariadenia. Ak to máš zapnuté, tvoja knižnica Campfire a nastavenia aplikácie sú jeho súčasťou: v Androide v tvojej zálohe Google alebo pri priamom prenose do nového telefónu, v iOS a iPadOS v tvojej zálohe iCloud alebo pri prenose zo starého zariadenia. Túto kópiu vytvára operačný systém podľa nastavení zálohovania tvojho zariadenia a záloha sa ukladá v tvojom vlastnom účte Google alebo Apple podľa zásad ochrany súkromia spoločnosti Google alebo Apple. Campfire o ňu nežiada a ja ju nikdy nedostanem ani neuvidím. Vypnúť ju môžeš v nastaveniach zariadenia. Obrázky obalov, záznam aplikácie, akýkoľvek neuložený text a obrázky v editore a zdieľaný obsah, ktorý čaká na prevzatie z rozšírenia na zdieľanie v iOS, sú z nej vynechané. Rovnako aj súbory priložené k tvojim piesňam a v Androide aj obrázky v nich, ktoré by mohli prekročiť veľkosť, akú Android povoľuje pre zálohu aplikácie; do nového zariadenia ich prenesie synchronizácia alebo exportovaná knižnica.</p>
+		<p>Ak používaš cloudovú synchronizáciu, pripojenie k Dropboxu a záznam o poslednej synchronizácii sú zo zálohy vynechané na každom zariadení, takže obnovený alebo nový telefón či tablet začne odpojený a do Dropboxu sa prihlásiš znova.</p>
+		<p>Na počítači sa knižnica a záznam aplikácie uchovávajú v priečinku Campfire medzi údajmi aplikácií tvojho používateľského účtu a akákoľvek záloha počítača, napríklad Time Machine alebo História súborov, ich môže obsahovať. Na webe sú knižnica a záznam v úložisku tvojho prehliadača pre túto stránku. Nie sú súčasťou žiadnej zálohy a vymazaním údajov stránky sa odstránia.</p>
+		<h2 id="data-deletion">Odstránenie tvojich údajov</h2>
+		<p>Nemám žiadnu kópiu ničoho, čo v Campfire uchovávaš, takže nemám čo odstrániť a nemusíš posielať žiadnu žiadosť: každá kópia je na mieste, ktoré máš pod kontrolou, a môžeš ju kedykoľvek odstrániť sám.</p>
+		<ul>
+			<li><strong>Celá knižnica, z aplikácie:</strong> otvor nastavenia, prejdi na kartu <em>Knižnica</em>, v časti <em>V tomto zariadení</em> ťukni na riadok, ktorý ukazuje, koľko máš piesní a setlistov, napíš <em>DELETE</em> a potvrď. Každá pieseň a každý setlist sa zo zariadenia odstráni. <strong>Ak je pripojená synchronizácia cez Dropbox, odstránia sa tým aj z tvojho priečinka <em>Apps/Campfire Sync</em> a zo všetkých ostatných zariadení, ktoré sa s ním synchronizujú</strong>; dialóg to pred potvrdením povie. Ak ich chceš odstrániť len z tohto zariadenia, najprv zvoľ „Odpojiť“. Kópie obrázkov obalov sa odstraňujú na tej istej obrazovke cez <em>Vyrovnávacia pamäť obalov</em>. Odstránením knižnice sa zároveň zastaví zdieľanie každej piesne a každého setlistu, takže všetky tvoje odkazy prestanú fungovať.</li>
+			<li><strong>Tvoje zdieľané odkazy, z aplikácie:</strong> v nastaveniach na karte <em>Zdieľanie</em> voľba <em>Zastaviť zdieľanie všetkého</em> odstráni z tvojho Dropboxu každú zdieľanú kópiu a každý odkaz prestane fungovať. Tvoja knižnica zostane, ako je.</li>
+			<li><strong>Všetko v tvojom zariadení:</strong> odinštaluj aplikáciu, čím sa zo zariadenia odstráni knižnica, nastavenia, obrázky obalov, záznam aplikácie a pripojenie k Dropboxu. Na webe urobí to isté vymazanie údajov stránky v prehliadači.</li>
+			<li><strong>V tvojom Dropboxe, ak si používal synchronizáciu:</strong> odstránenie knižnice počas pripojenia, ako je opísané vyššie, odstráni tvoje piesne a setlisty z priečinka <em>Apps/Campfire Sync</em> a ponechá v ňom len súbor <em>preferences.json</em> s hmatmi akordov a farbami štítkov, ktoré si zvolil, a ak si niekedy niečo zdieľal, aj zoznam <em>shared-links.json</em>, vtedy už prázdny. Ak chceš odstrániť všetko, zvoľ v nastaveniach aplikácie „Odpojiť“ a potom odstráň priečinok <em>Apps/Campfire Sync</em> v Dropboxe. Prístup Campfire môžeš odobrať aj na stránke pripojených aplikácií vo svojom účte Dropbox.</li>
+			<li><strong>V zálohe tvojho zariadenia:</strong> odstráň zálohu alebo vypni zálohovanie aplikácie v nastaveniach zariadenia alebo vo svojom účte Google či iCloud.</li>
+		</ul>
+		<p>Ak ti niečo nie je jasné, <a href="mailto:pandulapeter@gmail.com?Subject=Campfire" target="_top">kontaktuj ma</a> a pomôžem ti.</p>
+		<h2 id="website">Táto webová stránka</h2>
+		<p>Táto webová stránka nenastavuje žiadne cookies a neobsahuje ani žiadne reklamy, analytiku či sledovanie.</p>
+		<ul>
+			<li><strong>Tvoj jazyk.</strong> Keď si vyberieš jazyk z ponuky v hornej časti stránky, tvoj prehliadač si ho zapamätá, takže sa stránka nabudúce otvorí v tomto jazyku. Voľba sa uchováva v úložisku tvojho prehliadača pre túto stránku, nikdy sa nikam neposiela a zabudne sa, keď vymažeš údaje stránky. Kým si žiadny nevyberieš, stránka sa riadi jazykom tvojho prehliadača.</li>
+			<li><strong>Hosting.</strong> Webovú stránku hostí GitHub Pages. Ako každý webový server vidí internetovú adresu tvojho zariadenia, keď tvoj prehliadač načíta stránku, a GitHub ju zaznamenáva na bezpečnostné účely podľa dokumentu <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub General Privacy Statement</a>. Ja nedostávam nič z toho.</li>
+		</ul>
+		<h2>Ochrana súkromia detí</h2>
+		<p>Tieto služby nie sú určené nikomu mladšiemu ako 13 rokov. Vedome nezhromažďujem osobné identifikačné údaje od detí mladších ako 13 rokov. Ak si rodič alebo zákonný zástupca a vieš, že mi tvoje dieťa poskytlo osobné údaje, kontaktuj ma, prosím, aby som mohol urobiť potrebné kroky.</p>
+		<h2>Zmeny týchto zásad ochrany súkromia</h2>
+		<p>Svoje zásady ochrany súkromia môžem z času na čas aktualizovať. Preto ti odporúčam pravidelne kontrolovať túto stránku, či nedošlo k zmenám. O všetkých zmenách ťa budem informovať zverejnením nových zásad ochrany súkromia na tejto stránke. Zmeny nadobúdajú účinnosť hneď po ich zverejnení. Každá predchádzajúca verzia, spolu s tým, čo a kedy sa zmenilo, je v <a href="https://github.com/pandulapeter/campfire-website/commits/main/privacy/index.html" target="_blank" rel="noopener">histórii tejto stránky na GitHube</a>.</p>
+		<h2>Kontaktuj ma</h2>
+		<p>Ak máš akékoľvek otázky alebo návrhy k mojim zásadám ochrany súkromia, neváhaj ma <a href="mailto:pandulapeter@gmail.com?Subject=Campfire" target="_top">kontaktovať</a>.</p>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Zdrojový kód</a>
+			<ul class="language-links" translate="no" aria-label="Jazyk">
+				<li><a href="../../privacy/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../cs/privacy/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../de/privacy/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../es/privacy/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../fr/privacy/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../he/privacy/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../hu/privacy/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../it/privacy/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../../pl/privacy/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../pt/privacy/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../ro/privacy/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="./" hreflang="sk" lang="sk" aria-current="true">Slovenčina</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>

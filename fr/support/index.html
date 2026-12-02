@@ -11,7 +11,7 @@
 		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
 		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
 		(function (d, l) {
-			var languages = ["cs", "de", "en", "es", "fr", "he", "hu", "it", "pl", "pt", "ro"];
+			var languages = ["cs", "de", "en", "es", "fr", "he", "hu", "it", "pl", "pt", "ro", "sk"];
 			var picked = null;
 			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
 			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
@@ -78,6 +78,7 @@
 	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/support/">
 	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/">
 	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/support/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/support/">
 	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/">
 	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
 	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
@@ -340,6 +341,7 @@
 					<li><a href="../../pl/support/" hreflang="pl" lang="pl">Polski</a></li>
 					<li><a href="../../pt/support/" hreflang="pt" lang="pt">Português</a></li>
 					<li><a href="../../ro/support/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../sk/support/" hreflang="sk" lang="sk">Slovenčina</a></li>
 				</ul>
 			</details>
 			<a class="button small for-desktop" href="../../app/" target="_blank" rel="noopener">Ouvrir l’app web</a>
@@ -491,6 +493,7 @@
 				<li><a href="../../pl/support/" hreflang="pl" lang="pl">Polski</a></li>
 				<li><a href="../../pt/support/" hreflang="pt" lang="pt">Português</a></li>
 				<li><a href="../../ro/support/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../sk/support/" hreflang="sk" lang="sk">Slovenčina</a></li>
 			</ul>
 		</div>
 	</footer>

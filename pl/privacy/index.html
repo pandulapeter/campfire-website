@@ -11,7 +11,7 @@
 		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
 		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
 		(function (d, l) {
-			var languages = ["cs", "de", "en", "es", "fr", "he", "hu", "it", "pl", "pt", "ro"];
+			var languages = ["cs", "de", "en", "es", "fr", "he", "hu", "it", "pl", "pt", "ro", "sk"];
 			var picked = null;
 			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
 			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
@@ -78,6 +78,7 @@
 	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/privacy/">
 	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/privacy/">
 	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/privacy/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/privacy/">
 	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/privacy/">
 	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
 	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
@@ -148,6 +149,7 @@
 					<li><a href="./" hreflang="pl" lang="pl" aria-current="true">Polski</a></li>
 					<li><a href="../../pt/privacy/" hreflang="pt" lang="pt">Português</a></li>
 					<li><a href="../../ro/privacy/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../sk/privacy/" hreflang="sk" lang="sk">Slovenčina</a></li>
 				</ul>
 			</details>
 			<a class="button small for-desktop" href="../../app/" target="_blank" rel="noopener">Otwórz aplikację internetową</a>
@@ -279,6 +281,7 @@
 				<li><a href="./" hreflang="pl" lang="pl" aria-current="true">Polski</a></li>
 				<li><a href="../../pt/privacy/" hreflang="pt" lang="pt">Português</a></li>
 				<li><a href="../../ro/privacy/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../sk/privacy/" hreflang="sk" lang="sk">Slovenčina</a></li>
 			</ul>
 		</div>
 	</footer>

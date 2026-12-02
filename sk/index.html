@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="sk">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker is a <details>, closed by a click anywhere else or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		(function (d, l) {
+			var languages = ["cs", "de", "en", "es", "fr", "he", "hu", "it", "pl", "pt", "ro", "sk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = d.querySelectorAll(blocks);
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line && !elements[index].closest(".site-header")) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll("details.languages[open]").forEach(function (picker) { if (!picker.contains(event.target)) picker.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll("details.languages[open]").forEach(function (picker) { picker.open = false; picker.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = d.querySelectorAll(blocks)[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Campfire: Spevník a akordy</title>
+	<meta name="description" content="Bezplatný spevník na texty a akordy so setlistami, diagramami akordov, metronómom a ladičkou. Funguje offline na telefónoch, tabletoch aj počítačoch.">
+	<link rel="canonical" href="https://campfire-songbook.com/sk/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="sk_SK">
+	<meta property="og:url" content="https://campfire-songbook.com/sk/">
+	<meta property="og:title" content="Campfire: Spevník a akordy">
+	<meta property="og:description" content="Bezplatný spevník na tvoje texty a akordy s diagramami akordov a stupnicami pre tvoj nástroj, setlistami, metronómom nastaveným na tempo každej piesne a ladičkou. Funguje offline na telefónoch, tabletoch aj počítačoch, s voliteľnou synchronizáciou cez Dropbox v reálnom čase.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=c3d3bcef">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire na notebooku a telefóne">
+	<meta name="twitter:card" content="summary_large_image">
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "WebSite",
+				"@id": "https://campfire-songbook.com/#website",
+				"url": "https://campfire-songbook.com/",
+				"name": "Campfire",
+				"alternateName": "Campfire Songbook",
+				"publisher": {"@id": "https://campfire-songbook.com/#author"}
+			},
+			{
+				"@type": "Person",
+				"@id": "https://campfire-songbook.com/#author",
+				"name": "Péter Pandula",
+				"url": "https://pandulapeter.com",
+				"sameAs": ["https://github.com/pandulapeter"]
+			},
+			{
+				"@type": "SoftwareApplication",
+				"@id": "https://campfire-songbook.com/#app",
+				"name": "Campfire",
+				"alternateName": "Campfire Songbook",
+				"url": "https://campfire-songbook.com/",
+				"description": "Bezplatný spevník na tvoje texty a akordy s diagramami akordov a stupnicami pre tvoj nástroj, setlistami, metronómom nastaveným na tempo každej piesne a ladičkou. Funguje offline na telefónoch, tabletoch aj počítačoch, s voliteľnou synchronizáciou cez Dropbox v reálnom čase.",
+				"applicationCategory": "MusicApplication",
+				"operatingSystem": "Android, iOS, iPadOS, Windows, macOS, Linux, Web",
+				"offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+				"isAccessibleForFree": true,
+				"license": "https://mozilla.org/MPL/2.0/",
+				"image": "https://campfire-songbook.com/assets/og-image.jpg?v=c3d3bcef",
+				"screenshot": [
+					"https://campfire-songbook.com/assets/screenshots/laptop-setlists-light.webp?v=0c7d0055",
+					"https://campfire-songbook.com/assets/screenshots/tablet-song-light.webp?v=a62334f2",
+					"https://campfire-songbook.com/assets/screenshots/phone-songs-light.webp?v=2b3b120f"
+				],
+				"featureList": [
+					"Texty a akordy vo formáte ChordPro",
+					"Diagramy akordov pre gitaru, ukulele, mandolínu, banjo a klávesy",
+					"Stupnice",
+					"Setlisty",
+					"Metronóm",
+					"Ladička",
+					"Import z PDF, Wordu a obyčajného textu",
+					"Funguje offline",
+					"Synchronizácia cez Dropbox v reálnom čase"
+				],
+				"author": {"@id": "https://campfire-songbook.com/#author"},
+				"sameAs": [
+					"https://play.google.com/store/apps/details?id=com.pandulapeter.campfire",
+					"https://apps.apple.com/app/id6815160850",
+					"https://apps.microsoft.com/detail/9MSR62F288M1",
+					"https://github.com/pandulapeter/campfire"
+				]
+			}
+		]
+	}
+	</script>
+	<link rel="icon" href="../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../assets/icon-192.png?v=0f2be8ac">
+	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="../assets/site.css?v=6d46d4b9">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Teraz na Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Stiahnuť v App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Stiahnuť pre Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Stiahnuť pre macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Stiahnuť pre Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Preskočiť na obsah</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="./"><img src="../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Hlavná navigácia">
+			<a class="optional" href="#download">Stiahnuť</a>
+			<a class="optional" href="support/">Podpora</a>
+			<a class="optional" href="privacy/">Súkromie</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Jazyk: Slovenčina"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>SK</span></summary>
+				<ul>
+					<li><a href="../" hreflang="en" lang="en">English</a></li>
+					<li><a href="../cs/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../he/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../hu/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../ro/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="./" hreflang="sk" lang="sk" aria-current="true">Slovenčina</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../app/" target="_blank" rel="noopener">Otvoriť webovú aplikáciu</a>
+			<a class="button small for-mobile" href="#download" data-native>Stiahnuť aplikáciu</a>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main id="main">
+		<div class="hero">
+			<p class="cue">Piesne&nbsp;<span>·</span> Setlisty&nbsp;<span>·</span> Metronóm&nbsp;<span>·</span> Ladička&nbsp;<span>·</span> Akordy&nbsp;<span>·</span> Stupnice</p>
+			<div>
+				<h1>Bezplatný spevník na tvoje texty a akordy.</h1>
+				<p class="lede">Campfire ti pomôže usporiadať repertoár a mať ho vždy pripravený na skúšku aj na pódium, nech hráš z akejkoľvek obrazovky.</p>
+				<div class="actions">
+					<a class="button for-desktop" href="../app/" target="_blank" rel="noopener">Otvoriť v prehliadači</a>
+					<a class="button tonal for-desktop" href="#download" data-native data-native-label>Stiahnuť</a>
+					<a class="button for-mobile" href="#download" data-native data-native-label>Stiahnuť aplikáciu</a>
+					<a class="button tonal for-mobile" href="../app/" target="_blank" rel="noopener">Otvoriť v prehliadači</a>
+				</div>
+				<p class="all-platforms"><a href="#download"><span>Zobraziť všetky verzie</span></a></p>
+			</div>
+			<div class="stage">
+				<div class="laptop"><div class="lid"><picture class="screen">
+					<source srcset="../assets/screenshots/laptop-setlists-dark.webp?v=65144435" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/laptop-setlists-light.webp?v=0c7d0055" width="1200" height="753" fetchpriority="high" alt="Setlisty na MacBooku, každý so svojimi piesňami, ich tóninou, tempom a dĺžkou a s celkovou dĺžkou setu.">
+				</picture></div><div class="base"></div></div>
+				<div class="tablet"><div class="frame"><picture class="screen">
+					<source srcset="../assets/screenshots/tablet-song-dark.webp?v=67f50e6c" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/tablet-song-light.webp?v=a62334f2" width="1200" height="900" alt="Pieseň na iPade, jej diagramy akordov a slohy v stĺpcoch.">
+				</picture></div></div>
+				<div class="phone"><div class="frame"><picture class="screen">
+					<source srcset="../assets/screenshots/phone-songs-dark.webp?v=bc88d450" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/phone-songs-light.webp?v=2b3b120f" width="450" height="978" alt="Zoznam piesní na iPhone, zoskupený podľa interpretov, so štítkami pri každej piesni.">
+				</picture></div></div>
+			</div>
+		</div>
+
+		<ul class="highlights">
+			<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M1 18.5h15"/><rect x="18" y="9" width="5" height="10" rx="1.2"/></svg><h2>Každá platforma</h2><p>Android, iOS, iPadOS, Windows, macOS, Linux a prehliadač.</p></li>
+			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/><circle cx="12" cy="19.5" r="1"/></svg><h2>Funguje offline</h2><p>Piesne sú uložené v tvojom zariadení, takže miesto bez signálu nie je problém.</p></li>
+			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.9-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h2>Prehľadné rozhranie</h2><p>Na obrazovke nie je nič okrem piesne. Svetlý, tmavý alebo sépiový motív vo farbe, ktorú si vyberieš.</p></li>
+			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><h2>Bez reklám, bez účtu</h2><p>A tiež bez sledovania, predplatného, nákupov v aplikácii či obmedzenia počtu piesní.</p></li>
+		</ul>
+
+		<section class="split reverse media-wide" aria-labelledby="playing-title">
+			<div>
+				<h2 id="playing-title">Stĺpce podľa veľkosti písma</h2>
+				<p class="lead">Nastav si písmo tak veľké, ako potrebuješ, aby si ho prečítal zo stojana, a pieseň sa rozloží do toľkých stĺpcov, koľko sa pri tejto veľkosti zmestí.</p>
+				<ul class="points">
+					<li>Otáčaj strany ťuknutím alebo pedálom na otáčanie strán, po celej strane alebo po jednom stĺpci.</li>
+					<li>Diagramy akordov sú pod piesňou, na širokej obrazovke vedľa nej, a rozsvietia sa pri časti, ktorú práve čítaš.</li>
+					<li>Automatické posúvanie prehrá pieseň v jednom stĺpci podľa jej dĺžky, rýchlosťou, ktorú si môžeš upraviť.</li>
+					<li>Režim len s textom skryje akordy pre spevákov.</li>
+				</ul>
+			</div>
+			<div>
+				<div class="laptop"><div class="lid"><div class="slides demo" id="text-size-slides">
+					<picture class="screen">
+						<source srcset="../assets/screenshots/laptop-song-100-dark.webp?v=13c672d7" media="(prefers-color-scheme: dark)">
+						<img src="../assets/screenshots/laptop-song-100-light.webp?v=461ffe6a" width="1200" height="753" loading="lazy" alt="Pieseň na MacBooku s predvolenou veľkosťou písma, rozložená do štyroch stĺpcov vedľa diagramov jej akordov.">
+					</picture>
+					<picture class="screen" aria-hidden="true">
+						<source data-srcset="../assets/screenshots/laptop-song-120-dark.webp?v=2b3b7cd7" media="(prefers-color-scheme: dark)">
+						<img data-src="../assets/screenshots/laptop-song-120-light.webp?v=0a85bfdc" width="1200" height="753" loading="lazy" alt="Tá istá pieseň s písmom na 120 %, v troch stĺpcoch.">
+					</picture>
+					<picture class="screen" aria-hidden="true">
+						<source data-srcset="../assets/screenshots/laptop-song-150-dark.webp?v=bdba8f5e" media="(prefers-color-scheme: dark)">
+						<img data-src="../assets/screenshots/laptop-song-150-light.webp?v=ed564962" width="1200" height="753" loading="lazy" alt="Tá istá pieseň s písmom na 150 %, v troch stĺpcoch.">
+					</picture>
+					<picture class="screen" aria-hidden="true">
+						<source data-srcset="../assets/screenshots/laptop-song-200-dark.webp?v=4119a563" media="(prefers-color-scheme: dark)">
+						<img data-src="../assets/screenshots/laptop-song-200-light.webp?v=1d11332e" width="1200" height="753" loading="lazy" alt="Tá istá pieseň s písmom na 200 %, v dvoch stĺpcoch.">
+					</picture>
+				</div></div><div class="base"></div></div>
+				<div class="slider" role="group" aria-label="Veľkosť písma">
+					<span class="slider-label" id="text-size-label">Veľkosť písma zmeníš posuvníkom</span>
+					<input type="range" min="0" max="3" step="1" value="0" aria-labelledby="text-size-label" aria-controls="text-size-slides" aria-valuetext="100%" data-values="100%,120%,150%,200%">
+				</div>
+			</div>
+		</section>
+
+		<section class="split media-wide" aria-labelledby="editor-title">
+			<div>
+				<h2 id="editor-title">Import a úpravy</h2>
+				<p class="lead">Prines si piesne, ktoré už máš, z akejkoľvek webovej stránky alebo súboru a dolaď ich v editore.</p>
+				<ul class="points">
+					<li>Vlož pieseň z akejkoľvek webovej stránky alebo len nazdieľaj odkaz na stránku a prenesie sa iba pieseň.</li>
+					<li>Importuj textové súbory, PDF, dokumenty Word, archívy zip a zálohy z iných aplikácií.</li>
+					<li>Editor upozorní na chyby a počas písania ukazuje živý náhľad.</li>
+					<li>Pridaj k piesni obrázky, napríklad fotku nôt, a prilož PDF, nahrávku alebo video.</li>
+					<li>Vyhľadaj album, rok, autorov a obal piesne online.</li>
+				</ul>
+			</div>
+			<div>
+				<div class="laptop"><div class="lid"><picture class="screen">
+					<source srcset="../assets/screenshots/laptop-import-dark.webp?v=b28d6c48" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/laptop-import-light.webp?v=7bfcf222" width="1200" height="753" loading="lazy" alt="Importovaná pieseň v editore na MacBooku s označenou chybou a živým náhľadom vedľa.">
+				</picture></div><div class="base"></div></div>
+			</div>
+		</section>
+
+		<section class="split reverse media-wide" aria-labelledby="setlists-title">
+			<div>
+				<h2 id="setlists-title">Setlisty a zdieľanie</h2>
+				<p class="lead">Prehraj set po poradí, ďalšia pieseň je vždy na jedno ťuknutie.</p>
+				<ul class="points">
+					<li>Setlist si pamätá tóninu, kapodaster a tempo každej svojej piesne.</li>
+					<li>Aplikácia odpočítava dni do koncertu a sčíta celkovú dĺžku setu.</li>
+					<li>Vytlač piesne alebo celý set z PDF, aj s poradím piesní.</li>
+					<li>Pošli set ostatným používateľom Campfire ako súbor zip alebo ako odkaz s QR kódom, ktorý stačí naskenovať.</li>
+				</ul>
+			</div>
+			<div class="pair">
+				<div class="tablet"><div class="frame"><picture class="screen">
+					<source srcset="../assets/screenshots/tablet-export-dark.webp?v=7ba579cd" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/tablet-export-light.webp?v=e6a9d652" width="1200" height="900" loading="lazy" alt="Pieseň zdieľaná ako PDF na iPade, náhľad jej strany vedľa možností.">
+				</picture></div></div>
+				<div class="phone"><div class="frame"><picture class="screen">
+					<source srcset="../assets/screenshots/phone-setlist-dark.webp?v=13df6db4" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/phone-setlist-light.webp?v=e64a40c2" width="450" height="978" loading="lazy" alt="Setlist na iPhone s tóninou, tempom a dĺžkou každej piesne, celkovou dĺžkou a počtom dní do koncertu.">
+				</picture></div></div>
+			</div>
+		</section>
+
+		<section class="split media-wide" aria-labelledby="metronome-title">
+			<div>
+				<h2 id="metronome-title">Metronóm a ladička</h2>
+				<p class="lead">Každá pieseň si pamätá svoje tempo, takt a zdôraznené doby, takže klikanie spustíš z obrazovky piesne jedným ťuknutím.</p>
+				<ul class="points">
+					<li>V sete sa tempo od ďalšieho taktu prepne na tempo ďalšej piesne.</li>
+					<li>Dodrží aj zmeny tempa zapísané v piesni.</li>
+					<li>Ladička sa otvorí nad piesňou, ktorú ideš hrať, a odškrtne každú strunu, len čo je naladená.</li>
+					<li>Zvuk sa analyzuje v tvojom zariadení a nikdy sa nenahráva.</li>
+				</ul>
+			</div>
+			<div>
+				<div class="slides" id="practice-slides">
+					<div class="pair flip">
+						<div class="tablet"><div class="frame"><picture class="screen">
+							<source srcset="../assets/screenshots/tablet-song-metronome-dark.webp?v=d1177936" media="(prefers-color-scheme: dark)">
+							<img src="../assets/screenshots/tablet-song-metronome-light.webp?v=d0c96805" width="1200" height="900" loading="lazy" alt="Pieseň na iPade s hrajúcim metronómom.">
+						</picture><span class="beats" style="--beats-light: url(/assets/screenshots/tablet-song-metronome-beats-light.webp?v=ab2ba59d); --beats-dark: url(/assets/screenshots/tablet-song-metronome-beats-dark.webp?v=6d6857d1)" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
+						<div class="phone"><div class="frame"><picture class="screen">
+							<source srcset="../assets/screenshots/phone-metronome-dark.webp?v=a19ebe7f" media="(prefers-color-scheme: dark)">
+							<img src="../assets/screenshots/phone-metronome-light.webp?v=cc5e981b" width="450" height="978" loading="lazy" alt="Karta Metronóm na iPhone s tempom, dobami taktu a nastaveniami.">
+						</picture><span class="beats" style="--beats-light: url(/assets/screenshots/phone-metronome-beats-light.webp?v=a5022665); --beats-dark: url(/assets/screenshots/phone-metronome-beats-dark.webp?v=2e91ddf5)" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
+					</div>
+					<div class="pair flip" aria-hidden="true">
+						<div class="tablet"><div class="frame"><picture class="screen">
+							<source srcset="../assets/screenshots/tablet-song-tuner-dark.webp?v=e3dee6ac" media="(prefers-color-scheme: dark)">
+							<img src="../assets/screenshots/tablet-song-tuner-light.webp?v=c24cb08c" width="1200" height="900" loading="lazy" alt="Pieseň na iPade s otvorenou ladičkou nad ňou, hlboká struna E gitary znie o 9 centov vyššie.">
+						</picture></div></div>
+						<div class="phone"><div class="frame"><picture class="screen">
+							<source srcset="../assets/screenshots/phone-tuner-dark.webp?v=cdcc8fc9" media="(prefers-color-scheme: dark)">
+							<img src="../assets/screenshots/phone-tuner-light.webp?v=0f6b9b45" width="450" height="978" loading="lazy" alt="Karta Ladička na iPhone, struna A gitary znie o 14 centov nižšie a hlboká struna E je už naladená.">
+						</picture></div></div>
+					</div>
+				</div>
+				<div class="slides-nav" role="group" aria-label="Snímky obrazovky"><span>
+					<button type="button" aria-controls="practice-slides" aria-pressed="true">Metronóm</button>
+					<button type="button" aria-controls="practice-slides" aria-pressed="false">Ladička</button>
+				</span></div>
+			</div>
+		</section>
+
+		<section class="split reverse media-wide" aria-labelledby="instrument-title">
+			<div>
+				<h2 id="instrument-title">Akordy a stupnice</h2>
+				<p class="lead">Vyber si nástroj raz a diagramy akordov každej piesne sa nakreslia preň: gitara, ukulele, mandolína, banjo alebo klávesy.</p>
+				<ul class="points">
+					<li>Diagramy aj tabulatúry sa riadia ladením, v ktorom hráš, od drop D po open G.</li>
+					<li>Prehľadávaj databázu akordov podľa tóniny alebo názvu a pozri si odporúčané stupnice ku každému akordu.</li>
+					<li>Karta Stupnice nakreslí každú stupnicu a modus v ktorejkoľvek tónine, od pentatoniky a blues po bebop, symetrické stupnice a stupnice z celého sveta, na akomkoľvek hmatníku v akomkoľvek ladení alebo na klávesoch.</li>
+					<li>Každá pieseň navrhne stupnice, ktoré k nej sedia, a miesta, kde prejsť na inú.</li>
+				</ul>
+			</div>
+			<div>
+				<div class="slides" id="instrument-slides">
+					<div class="pair">
+						<div class="tablet"><div class="frame"><picture class="screen">
+							<source srcset="../assets/screenshots/tablet-song-chord-shape-dark.webp?v=11a7ede2" media="(prefers-color-scheme: dark)">
+							<img src="../assets/screenshots/tablet-song-chord-shape-light.webp?v=58c3541e" width="1200" height="900" loading="lazy" alt="I’m Gonna Be (500 Miles) na iPade s hmatmi akordu B na gitare ponúknutými nad piesňou.">
+						</picture></div></div>
+						<div class="phone"><div class="frame"><picture class="screen">
+							<source srcset="../assets/screenshots/phone-chords-dark.webp?v=11fcb917" media="(prefers-color-scheme: dark)">
+							<img src="../assets/screenshots/phone-chords-light.webp?v=7b16090e" width="450" height="978" loading="lazy" alt="Karta Akordy na iPhone s akordmi tóniny C na ukulele.">
+						</picture></div></div>
+					</div>
+					<div class="pair" aria-hidden="true">
+						<div class="tablet"><div class="frame"><picture class="screen">
+							<source srcset="../assets/screenshots/tablet-song-scales-dark.webp?v=70c92cc3" media="(prefers-color-scheme: dark)">
+							<img src="../assets/screenshots/tablet-song-scales-light.webp?v=20ce46b1" width="1200" height="900" loading="lazy" alt="I'm Gonna Be (500 Miles) na iPade s navrhnutými stupnicami pod piesňou a stupnicou E dur nakreslenou nad ňou na krku gitary.">
+						</picture></div></div>
+						<div class="phone"><div class="frame"><picture class="screen">
+							<source srcset="../assets/screenshots/phone-scales-dark.webp?v=6bd7f882" media="(prefers-color-scheme: dark)">
+							<img src="../assets/screenshots/phone-scales-light.webp?v=b9480b90" width="450" height="978" loading="lazy" alt="Karta Stupnice na iPhone s bežnými stupnicami tóniny A na gitare.">
+						</picture></div></div>
+					</div>
+				</div>
+				<div class="slides-nav" role="group" aria-label="Snímky obrazovky"><span>
+					<button type="button" aria-controls="instrument-slides" aria-pressed="true">Akordy</button>
+					<button type="button" aria-controls="instrument-slides" aria-pressed="false">Stupnice</button>
+				</span></div>
+			</div>
+		</section>
+
+		<section class="band" aria-labelledby="chords-title">
+			<h2 id="chords-title">Zápis</h2>
+			<p class="lead">Zobraz akordy ako písmená, v nemeckom či latinskom zápise, ako nashvillské čísla alebo rímske číslice, v ktorejkoľvek tónine. Melódie zapísané v <a href="https://www.abcnotation.com" target="_blank" rel="noopener">notácii ABC</a> sa vykreslia ako noty a tabulatúry posúvajú pražce spolu s tóninou. Pod tým všetkým je každá pieseň obyčajný textový súbor <a href="https://www.chordpro.org" target="_blank" rel="noopener">ChordPro</a>, takže nie si na nič viazaný. Vyskúšaj si to na príklade nižšie.</p>
+			<div class="chordpro">
+				<div class="source">
+					<pre id="chordpro-source"># Zdrojový súbor .cho
+{title: Amazing Grace}
+{artist: John Newton}
+{key: G}
+{start_of_abc}
+X:1
+M:3/4
+K:G
+D2|"G"G4BG|"G7"B4A2|"C"G4E2|
+w:A-ma-zing_ grace how sweet the
+"G"D4D2|G4BG|"Em"B4A2|"D"d6|]
+w:sound that saved a_ wretch like me
+{end_of_abc}
+{start_of_verse}
+I [G]once was [G7]lost, but [C]now am [G]found
+Was [G]blind, but [D7]now I [G]see
+{end_of_verse}
+{start_of_tab: Outro}
+   G       C       D7      G
+G|-------|-------|-------|----|
+D|-5-----|-----5-|---7---|----|
+A|---5---|---7---|-5---9-|-10-|
+E|-----7-|-8-----|-------|----|
+{end_of_tab}</pre>
+				</div>
+				<span class="conversion-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
+				<div class="rendered">
+					<div class="song-heading">
+						<div translate="no">
+							<p class="song-title">Amazing Grace</p>
+							<p class="song-artist">John Newton</p>
+						</div>
+						<span class="transpose" role="group" aria-label="Transponovať príklad" hidden>
+							<button type="button" data-step="-1" aria-label="Transponovať nadol">−</button>
+							<button type="button" class="reset" id="transpose-value" aria-label="Zrušiť transpozíciu" aria-live="polite">-3 · E</button>
+							<button type="button" data-step="1" aria-label="Transponovať nahor">+</button>
+						</span>
+						<span class="notation" role="group" aria-label="Zápis akordov v príklade" hidden>
+							<button type="button" data-notation="standard" aria-pressed="true">Štandardný</button>
+							<button type="button" data-notation="german" aria-pressed="false">Nemecký</button>
+							<button type="button" data-notation="latin" aria-pressed="false">Latinský</button>
+							<button type="button" data-notation="nashville" aria-pressed="false">Nashville</button>
+							<button type="button" data-notation="roman" aria-pressed="false">Rímsky</button>
+						</span>
+					</div>
+					<div class="sheet" id="chordpro-sheet"><p class="section-label" data-section="abc">Noty</p><div class="staff" translate="no"><svg viewBox="0 0 460 81.36"><defs><path id="stdef" fill="none" stroke="currentColor" d="m0 0h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0"/></defs><use x="0.0" y="47.0" href="#stdef"/><path fill="none" stroke="currentColor" stroke-width="1" d="M76.7 53.0m-6.11 0h12.22m333.26 0h12.22"/><path fill="none" stroke="currentColor" stroke-width="1" d="M112.5 47.0v-24.0M238.9 47.0v-24.0M348.5 47.0v-24.0M458.0 47.0v-24.0"/><path d="m185.2 21.0l30.9 4.1v3.2l-30.9 -4.1z"/><text x="4.0,25.0,30.5,36.0,41.5,53.0,53.0,73.0,121.5,178.3,208.5,252.1,308.9,361.7,418.5"y="41.0,23.0,32.0,20.0,29.0,29.0,41.0,56.0,47.0,41.0,47.0,41.0,44.0,47.0,53.0">&#xe050;&#xe262;&#xe262;&#xe262;&#xe262;&#xe083;&#xe084;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a3;&#xe0a4;</text><path fill="none" stroke="currentColor" d="M80.2 56.0v-21.0M128.8 47.0v-21.0M185.5 41.0v-19.0M215.7 47.0v-21.0M259.4 41.0v-21.0M316.1 44.0v-21.0M369.0 47.0v-21.0M425.7 53.0v-21.0"/><g transform="translate(0,47.0)"><text class="lyr" x="72.0" y="28.5">A</text><text class="lyr" x="97.63" y="28.49">-</text><text class="lyr" x="115.5" y="28.5">ma</text><text class="lyr" x="152.54" y="28.49">-</text><text class="lyr" x="169.1" y="28.5">zing</text><path fill="none" stroke="currentColor" stroke-width="0.8" d="m204.4 27.5h17.6"/><text class="lyr" x="241.9" y="28.5">grace</text><text class="lyr" x="299.7" y="28.5">how</text><text class="lyr" x="351.5" y="28.5">sweet</text><text class="lyr" x="412.4" y="28.5">the</text><text class="gch" x="121.0" y="-32.5">E</text><text class="gch" x="248.1" y="-32.5">E7</text><text class="gch" x="361.2" y="-32.5">A</text></g></svg><svg viewBox="0 0 460 87.36"><g transform="translate(0.0, 53.0)"><path fill="none" stroke="currentColor" d="m0 0h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9"/></g><path fill="none" stroke="currentColor" stroke-width="1" d="M66.0 59.0m-6.50 0h13.00m42.49 0h12.22"/><path fill="none" stroke="currentColor" stroke-width="1" d="M155.9 53.0v-24.0M283.3 53.0v-24.0M390.2 53.0v-24.0M444.9 53.0v-24.0"/><path fill="none" stroke="currentColor" stroke-width="3" d="M449.4 53.0v-24.0"/><path d="m231.1 27.0l30.0 4.1v3.2l-30.0 -4.1z"/><text x="4.0,25.0,30.5,36.0,41.5,62.2,117.4,169.1,224.3,253.6,296.5,351.7,399.1,408.5"y="47.0,29.0,38.0,26.0,35.0,62.0,62.0,53.0,47.0,53.0,47.0,50.0,41.0,38.0">&#xe050;&#xe262;&#xe262;&#xe262;&#xe262;&#xe0a3;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a3;&#xe1e7;</text><path fill="none" stroke="currentColor" d="M69.5 62.0v-21.0M124.6 62.0v-21.0M176.4 53.0v-21.0M231.5 47.0v-19.0M260.8 53.0v-21.0M303.8 47.0v-21.0M358.9 50.0v-21.0M406.4 41.0v-21.0"/><g transform="translate(0,53.0)"><text class="lyr" x="52.0" y="28.5">sound</text><text class="lyr" x="109.4" y="28.5">that</text><text class="lyr" x="158.9" y="28.5">saved</text><text class="lyr" x="224.1" y="28.5">a</text><path fill="none" stroke="currentColor" stroke-width="0.8" d="m236.9 27.5h30.2"/><text class="lyr" x="286.3" y="28.5">wretch</text><text class="lyr" x="344.8" y="28.5">like</text><text class="lyr" x="393.2" y="28.5">me</text><text class="gch" x="61.7" y="-38.5">E</text><text class="gch" x="292.3" y="-38.5">C&#x266f;m</text><text class="gch" x="398.7" y="-38.5">B</text></g></svg></div><p class="section-label" data-section="verse">Sloha</p><div class="line" translate="no"><span class="segment"><b></b>I </span><span class="segment"><b>E</b>once was </span><span class="segment"><b>E7</b>lost, but </span><span class="segment"><b>A</b>now am </span><span class="segment"><b>E</b>found</span></div><div class="line" translate="no"><span class="segment"><b></b>Was </span><span class="segment"><b>E</b>blind, but </span><span class="segment"><b>B7</b>now I </span><span class="segment"><b>E</b>see</span></div><p class="section-label" translate="no">Outro</p><div class="tab" translate="no"><svg viewBox="0 0 260.4 58.8" style="width: 16.27em"><text class="chord" x="26.0" y="12">E</text><text class="chord" x="95.5" y="12">A</text><text class="chord" x="164.9" y="12">B7</text><text class="chord" x="234.4" y="12">E</text><text class="string" x="10.0" y="28.0">G</text><path d="M13.0 24.0H256.1"></path><text class="string" x="10.0" y="37.6">D</text><path d="M13.0 33.6H256.1"></path><text class="string" x="10.0" y="47.2">A</text><path d="M13.0 43.2H256.1"></path><text class="string" x="10.0" y="56.8">E</text><path d="M13.0 52.8H256.1"></path><path d="M13.0 24V52.8"></path><path d="M82.5 24V52.8"></path><path d="M151.9 24V52.8"></path><path d="M221.3 24V52.8"></path><path d="M256.1 24V52.8"></path><text class="fret" x="30.4" y="37.6">2</text><text class="fret" x="134.5" y="37.6">2</text><text class="fret" x="186.6" y="37.6">4</text><text class="fret" x="47.7" y="47.2">2</text><text class="fret" x="117.2" y="47.2">4</text><text class="fret" x="169.3" y="47.2">2</text><text class="fret" x="204.0" y="47.2">6</text><text class="fret" x="238.7" y="47.2">7</text><text class="fret" x="65.1" y="56.8">4</text><text class="fret" x="99.8" y="56.8">5</text></svg></div></div>
+				</div>
+			</div>
+		</section>
+
+		<section id="features" aria-labelledby="features-title">
+			<h2 id="features-title">Čo ešte v ňom nájdeš</h2>
+			<p class="lead">Všetko, čo spevník potrebuje, a nič, čo by ti prekážalo.</p>
+			<ul class="features">
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
+					<h3>Hľadanie a filtre</h3>
+					<p>Hľadaj podľa názvu, interpreta alebo štítku, najbližšie zhody sú na začiatku, a filtruj podľa jazyka. Vyber viac piesní naraz a pridaj ich do setlistu alebo ich nazdieľaj.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v7l10 10 8-8L11 3H4a1 1 0 0 0-1 1Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
+					<h3>Štítky</h3>
+					<p>Označ piesne vlastnými štítkami v 14 farbách, aj viac naraz, a zobraz piesne, ktoré majú niektorý alebo všetky zo zvolených štítkov. Štítky sa ukladajú do súborov piesní.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18m-4-4 4 4-4 4M21 17H3m4-4-4 4 4 4"/></svg>
+					<h3>Zdieľanie</h3>
+					<p>Posielaj piesne a setlisty muzikantom, s ktorými hráš, ako súbor zip alebo ako odkaz, ktorý otvorí každý používateľ Campfire.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 0 0-14-3L3 9m0-5v5h5M4 15a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg>
+					<h3>Synchronizácia cez Dropbox v reálnom čase</h3>
+					<p>Uprav pieseň na notebooku a o chvíľu uvidíš zmenu na telefóne, pričom všetko je uložené v tvojom vlastnom priečinku v Dropboxe.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+					<h3>Režim len na čítanie</h3>
+					<p>Jednoduchý prepínač zamkne úpravy na pódiu, takže náhodné ťuknutie nezmení pieseň ani setlist uprostred setu.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2"/></svg>
+					<h3>Skry, čo nepoužívaš</h3>
+					<p>Vypni funkcie, ktoré nepotrebuješ, a Campfire ich skryje, aby zostal jednoduchý a nič ťa nerozptyľovalo.</p>
+				</li>
+			</ul>
+		</section>
+
+		<section id="download" aria-labelledby="download-title">
+			<h2 id="download-title">Získaj Campfire</h2>
+			<p class="lead">Rovnaká aplikácia na každej platforme aj v prehliadači, bez inštalácie.</p>
+			<div class="platforms">
+				<a href="https://play.google.com/store/apps/details?id=com.pandulapeter.campfire" target="_blank" rel="noopener">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="google-play"><path d="M4 5.5Q4 2.5 6.6 4l11.3 6.5q2.6 1.5 0 3L6.6 20Q4 21.5 4 18.5Z"/></clipPath></defs><g clip-path="url(#google-play)"><path fill="#4285F4" d="M4 2.5 12.6 12 4 21.5Z"/><path fill="#34A853" d="M4 2.5 14.2 8.4 12.6 12Z"/><path fill="#EA4335" d="M4 21.5 12.6 12l1.6 3.6Z"/><path fill="#FBBC04" d="m14.2 8.4 6.3 3.6-6.3 3.6-1.6-3.6Z"/></g></svg>
+					<span><strong>Android</strong>Google Play</span>
+				</a>
+				<a href="https://apps.apple.com/app/id6815160850" target="_blank" rel="noopener">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="app-store" x2="0" y2="1"><stop offset="0" stop-color="#1AC4FC"/><stop offset="1" stop-color="#1D6FF2"/></linearGradient></defs><rect width="24" height="24" rx="5.4" fill="url(#app-store)"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M10.9 6l6.5 11.3M13.1 6l-4.8 8.4m-1.1 2-.7 1.2M6 14.4h7.9m2 0H18"/></svg>
+					<span><strong>iOS a iPadOS</strong>App Store</span>
+				</a>
+				<a href="../app/" target="_blank" rel="noopener">
+					<img src="../assets/icon.svg?v=8ba29e56" width="40" height="40" alt="">
+					<span><strong>Prehliadač</strong>Bez inštalácie</span>
+				</a>
+				<a href="https://apps.microsoft.com/detail/9MSR62F288M1" target="_blank" rel="noopener">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#8A8886" stroke-width="1.6" d="M8.5 7.5V6a3.5 3.5 0 0 1 7 0v1.5"/><rect x="2.8" y="7" width="18.4" height="15" rx="2.4" fill="#F3F2F1" stroke="#C8C6C4" stroke-width=".8"/><path fill="#F25022" d="M7.6 10.2h4v4h-4z"/><path fill="#7FBA00" d="M12.4 10.2h4v4h-4z"/><path fill="#00A4EF" d="M7.6 15h4v4h-4z"/><path fill="#FFB900" d="M12.4 15h4v4h-4z"/></svg>
+					<span><strong>Windows</strong>Microsoft Store</span>
+				</a>
+				<a href="https://apps.apple.com/app/id6815160850" target="_blank" rel="noopener">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.4" fill="url(#app-store)"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M10.9 6l6.5 11.3M13.1 6l-4.8 8.4m-1.1 2-.7 1.2M6 14.4h7.9m2 0H18"/></svg>
+					<span><strong>macOS</strong>Mac App Store</span>
+				</a>
+				<a href="https://github.com/pandulapeter/campfire/releases/latest" target="_blank" rel="noopener">
+					<svg class="github" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+					<span><strong>Linux</strong>GitHub</span>
+				</a>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="coffee">
+			<a href="https://pandulapeter.com" target="_blank" rel="noopener" aria-label="Webová stránka Pétera Pandulu"><img src="../assets/peter.webp?v=70634f3d" width="480" height="480" loading="lazy" alt="Péter hrá na elektrickej gitare na pódiu."></a>
+			<div>
+				<h2>Nech táborák horí ďalej</h2>
+				<p>Ahoj, som Péter. Campfire je aplikácia, akú som chcel mať na vlastnom notovom stojane, a tak je práca na nej už roky mojou srdcovou záležitosťou. Je bezplatná a <a href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener">open source</a> a taká aj zostane. Ak si získala miesto aj na tvojom stojane, káva mi pomôže pokračovať.</p>
+			</div>
+			<a class="button" href="https://buymeacoffee.com/pandulapeter" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V8Zm13 1h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5v2.5M11 2.5v2.5M14 2.5v2.5"/></svg>Kúp mi kávu</a>
+		</div>
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<nav aria-label="Päta stránky">
+				<a href="support/">Podpora</a>
+				<a href="privacy/">Súkromie</a>
+				<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Zdrojový kód</a>
+			</nav>
+			<ul class="language-links" translate="no" aria-label="Jazyk">
+				<li><a href="../" hreflang="en" lang="en">English</a></li>
+				<li><a href="../cs/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../he/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../hu/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../ro/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="./" hreflang="sk" lang="sk" aria-current="true">Slovenčina</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+<script src="../assets/staves.js?v=70125646"></script>
+<script src="../assets/home.js?v=be57286c"></script>
+</body>
+</html>

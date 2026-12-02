@@ -167,7 +167,7 @@
 			try { picked = localStorage.getItem("language"); } catch (e) {}
 			// Older browsers still name Hebrew by its retired code, iw.
 			var codes = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }));
-			return codes.filter(function (code) { return /^(cs|de|en|es|fr|he|hu|it|pl|pt|ro)$/.test(code); })[0] || "en";
+			return codes.filter(function (code) { return /^(cs|de|en|es|fr|he|hu|it|pl|pt|ro|sk)$/.test(code); })[0] || "en";
 		}());
 		var texts = {
 			cs: {
@@ -477,6 +477,34 @@
 				aboutLink: "Vizitează campfire-songbook.com",
 				platform: { android: "Campfire pentru Android", ios: "Campfire pentru iOS", ipados: "Campfire pentru iPadOS", windows: "Campfire pentru Windows", macos: "Campfire pentru macOS", linux: "Campfire pentru Linux", "": "Dacă aplicația e instalată pe acest dispozitiv" },
 				store: { android: "Descarcă de pe Google Play", ios: "Descarcă din App Store", windows: "Descarcă din Microsoft Store", macos: "Descarcă din Mac App Store", linux: "Descarcă de pe GitHub", "": "Alege-ți platforma" }
+			},
+			sk: {
+				song: "Zdieľaná pieseň",
+				setlist: "Zdieľaný setlist",
+				untitled: "Zdieľané z Campfire",
+				untitledSong: "Pieseň bez názvu",
+				untitledSetlist: "Setlist bez názvu",
+				ledeSong: "Otvor ju v Campfire a pridaj si ju k svojim piesňam.",
+				ledeSetlist: "Otvor ho v Campfire a pridaj si setlist aj jeho piesne do svojej knižnice.",
+				newer: "Tento odkaz vytvorila novšia verzia Campfire. Webová aplikácia je vždy aktuálna, nainštalovanú aplikáciu treba aktualizovať, aby ho otvorila.",
+				incomplete: "Tento odkaz je neúplný.",
+				askAgain: "Popros toho, kto ti ho poslal, aby ho poslal znova.",
+				openApp: "Otvoriť v aplikácii",
+				getApp: "Stiahnuť aplikáciu",
+				openWeb: "Otvoriť vo webovej aplikácii",
+				openWebPlain: "Otvoriť webovú aplikáciu",
+				web: "Funguje v tomto prehliadači, bez akejkoľvek inštalácie",
+				notInstalled: "Nemáš ju nainštalovanú?",
+				outdated: "Potrebuješ aktualizáciu?",
+				afterInstall: "Campfire odkaz otvorí po inštalácii.",
+				copied: "Odkaz sme skopírovali, aby ho Campfire mohol po inštalácii otvoriť.",
+				download: "Stiahnuť súbor",
+				downloadHint: "Po otvorení aplikácie ho môžeš importovať aj ručne.",
+				inAppBrowser: "Ak tlačidlá nefungujú, otvor túto stránku v prehliadači.",
+				about: "Campfire je bezplatný spevník s textami a akordmi pre každú platformu aj do prehliadača.",
+				aboutLink: "Navštíviť campfire-songbook.com",
+				platform: { android: "Campfire pre Android", ios: "Campfire pre iOS", ipados: "Campfire pre iPadOS", windows: "Campfire pre Windows", macos: "Campfire pre macOS", linux: "Campfire pre Linux", "": "Ak je nainštalovaná v tomto zariadení" },
+				store: { android: "Teraz na Google Play", ios: "Stiahnuť v App Store", windows: "Stiahnuť z Microsoft Store", macos: "Stiahnuť v Mac App Store", linux: "Stiahnuť z GitHubu", "": "Vyber si svoju platformu" }
 			}
 		};
 		var text = texts[language];
