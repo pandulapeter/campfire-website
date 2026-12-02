@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="nl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker is a <details>, closed by a click anywhere else or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		(function (d, l) {
+			var languages = ["cs", "de", "en", "es", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = d.querySelectorAll(blocks);
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line && !elements[index].closest(".site-header")) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll("details.languages[open]").forEach(function (picker) { if (!picker.contains(event.target)) picker.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll("details.languages[open]").forEach(function (picker) { picker.open = false; picker.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = d.querySelectorAll(blocks)[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Privacybeleid – Campfire</title>
+	<meta name="description" content="Hoe Campfire met je gegevens omgaat: geen account, geen server en geen advertenties of tracking.">
+	<link rel="canonical" href="https://campfire-songbook.com/nl/privacy/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/privacy/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/privacy/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/privacy/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/privacy/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/privacy/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/privacy/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/privacy/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/privacy/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/privacy/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/privacy/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/privacy/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/privacy/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/privacy/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/privacy/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/privacy/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="nl_NL">
+	<meta property="og:url" content="https://campfire-songbook.com/nl/privacy/">
+	<meta property="og:title" content="Privacybeleid – Campfire">
+	<meta property="og:description" content="Hoe Campfire met je gegevens omgaat: geen account, geen server en geen advertenties of tracking.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=c3d3bcef">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire op een laptop en een telefoon">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="stylesheet" href="../../assets/site.css?v=66930c20">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Ontdek het op Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Download in de App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Downloaden voor Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Downloaden voor macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Downloaden voor Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../"><img src="../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Hoofdmenu">
+			<a class="optional" href="../#download">Downloaden</a>
+			<a class="optional" href="../support/">Ondersteuning</a>
+			<a class="optional" href="./" aria-current="page">Privacy</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>NL</span></summary>
+				<ul>
+					<li><a href="../../privacy/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../cs/privacy/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../de/privacy/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../es/privacy/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../fr/privacy/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../he/privacy/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../hu/privacy/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../it/privacy/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="./" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li>
+					<li><a href="../../pl/privacy/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../pt/privacy/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../ro/privacy/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../sk/privacy/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="../../uk/privacy/" hreflang="uk" lang="uk">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../app/" target="_blank" rel="noopener">Open de web-app</a>
+			<a class="button small for-mobile" href="../#download" data-native>Download de app</a>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<h1>Privacybeleid</h1>
+		<p>Door Campfire te downloaden en te gebruiken, zijn deze voorwaarden automatisch op je van toepassing; zorg er daarom voor dat je ze zorgvuldig leest.</p>
+		<p>Deze applicatie wordt je kosteloos aangeboden door Péter Pandula en is bedoeld voor gebruik zoals ze is.</p>
+		<p class="updated"><em>Laatst bijgewerkt: 24 november 2026.</em></p>
+		<h2>Algemeen overzicht</h2>
+		<p>Deze pagina informeert je over mijn beleid voor het verzamelen, gebruiken en openbaar maken van persoonsgegevens als iemand besluit mijn dienst te gebruiken.</p>
+		<p>Campfire is een app voor het bekijken en bewerken van songteksten en akkoorden die offline werkt. Je nummers en setlists zijn gewone <a href="https://www.chordpro.org" target="_blank" rel="noopener">ChordPro</a>-tekstbestanden die in de eigen opslag van de app op je apparaat worden bewaard, en op het web in de privéopslag van je browser voor de site. Er is geen Campfire-account en er is nergens een server van mij bij betrokken: ik ontvang nooit je nummers, je instellingen of iets anders over hoe je de app gebruikt. Campfire maakt alleen verbinding met internet voor cloudsynchronisatie en de links die het deelt, voor het openen van een gedeelde link, voor albumhoezen, voor het opzoeken van nummergegevens, voor het downloaden van een afbeelding die een nummer bij haar adres noemt en voor het lezen van een pagina die je via haar adres opgeeft, allemaal hieronder beschreven. De tuner gebruikt je microfoon, maar wat hij hoort, verlaat je apparaat nooit, zoals ook hieronder beschreven. Campfire houdt ook een logboek bij van wat het op je apparaat heeft gedaan, dat mij alleen bereikt als je het me zelf stuurt, zoals beschreven in <a href="#log">Het logboek van de app</a>.</p>
+		<p>Campfire bevat geen advertenties, geen analytics en geen enkele vorm van tracking.</p>
+		<h2>Verzamelen en gebruiken van gegevens</h2>
+		<p>Campfire heeft geen enkele oplossing voor gegevensverzameling ingebouwd; daarom verzamel ik niet opzettelijk persoonlijk identificeerbare informatie. Houd er echter rekening mee dat sommige mechanismen voor gegevensverzameling buiten mijn controle liggen. Alleen al door de applicatie uit de Google Play Store te downloaden, deel je bijvoorbeeld automatisch beperkte gebruiksgegevens en crashlogboeken met mij, de ontwikkelaar, en met Google. Daarmee ben je akkoord gegaan toen je de licentieovereenkomst van Play Services accepteerde, waarover ik geen enkele controle heb.</p>
+		<h2>Cloudsynchronisatie</h2>
+		<p>Campfire kan je bibliotheek op meerdere van je eigen apparaten gelijk houden door die op te slaan in een cloudmap die van jou is. <strong>Dit staat uit totdat je het aanzet.</strong> Totdat je in de instellingen van de app een account verbindt, doet synchronisatie helemaal geen netwerkverzoeken, en als je nooit een account verbindt, is niets in dit gedeelte op jou van toepassing.</p>
+		<p>Synchronisatie ondersteunt momenteel <a href="https://www.dropbox.com/privacy" target="_blank" rel="noopener">Dropbox</a>. Wanneer je die verbindt:</p>
+		<ul>
+			<li><strong>Je bestanden gaan naar je eigen Dropbox, niet naar mij.</strong> De nummers en setlists worden rechtstreeks tussen je apparaat en Dropbox overgezet. Ik beheer geen server, en geen enkele kopie van je bibliotheek bereikt mij ooit.</li>
+			<li><strong>Campfire kan alleen zijn eigen map zien.</strong> De app vraagt de machtiging ‘app folder’ van Dropbox, die de toegang beperkt tot één map met de naam <em>Apps/Campfire Sync</em> die ervoor wordt aangemaakt. De rest van je Dropbox is onzichtbaar voor de app.</li>
+			<li><strong>Alleen je bibliotheek, en hoe je die speelt, wordt gesynchroniseerd.</strong> Dat zijn je nummerbestanden en je setlistbestanden, de afbeeldingen in je nummers en de bestanden die eraan zijn toegevoegd, en, in een bestand <em>preferences.json</em> ernaast in dezelfde map, de transpositie, capo, het tempo, de scrollsnelheid en de metronoomaccenten die je voor de nummers instelt, de akkoordgrepen die je voor elk instrument en elke stemming hebt gekozen, en de kleuren van je tags. Je andere app-instellingen, zoals je gekozen thema, taal en tekstgrootte, worden nooit door synchronisatie geüpload en blijven op het apparaat waar je ze hebt ingesteld (de eigen back-up van je apparaat kan ze wel naar een nieuw apparaat meenemen, zie <em>Back-up van het apparaat</em> hieronder).</li>
+			<li><strong>Wat Campfire over je account leest.</strong> Nadat je verbinding hebt gemaakt, vraagt de app Dropbox om de weergavenaam en het e-mailadres van het account, uitsluitend zodat het instellingenscherm je kan laten zien naar welk account je bibliotheek gaat, en bewaart hij de Dropbox-ID van het account, zodat hij het account nog herkent nadat je de naam of het e-mailadres ervan hebt gewijzigd. Deze gegevens worden op je apparaat bewaard en nooit ergens anders naartoe gestuurd.</li>
+			<li><strong>Hoe inloggen werkt.</strong> Autorisatie gebruikt de standaard OAuth 2.0-flow met PKCE, op de eigen toestemmingspagina van Dropbox die in je browser wordt geopend. Je Dropbox-wachtwoord wordt nooit in Campfire getypt en gaat er nooit doorheen. De access- en refreshtokens die dit oplevert, worden alleen in de privéopslag van de app op je apparaat bewaard (op Android versleuteld met een sleutel die het systeem beheert, op iOS en iPadOS in de Sleutelhanger van het systeem) en worden nooit ergens anders naartoe gestuurd dan naar Dropbox.</li>
+			<li><strong>Verbinding verbreken.</strong> Als je ‘Verbinding verbreken’ kiest in de instellingen, vraagt de app Dropbox het token in te trekken en verwijdert hij het van je apparaat. Je bestanden blijven onaangeroerd, zowel op het apparaat als in je Dropbox, en dat geldt ook voor je gedeelde links, die blijven werken: stop eerst met delen als je wilt dat ze verdwijnen. Je kunt de toegang van Campfire ook op elk moment intrekken via de pagina met verbonden apps van je Dropbox-account.</li>
+		</ul>
+		<p>Alles wat in je Dropbox is opgeslagen, valt onder het eigen privacybeleid en de eigen voorwaarden van Dropbox, die tussen jou en Dropbox gelden. Mocht Campfire in de toekomst een andere clouddienst gaan ondersteunen, dan gelden daarvoor dezelfde principes en wordt deze pagina bijgewerkt om die dienst te noemen.</p>
+		<h2 id="links">Links naar nummers en setlists</h2>
+		<p>Een nummer of setlist kan worden gedeeld als link die iedereen kan openen. Voor het maken van een link is cloudsynchronisatie met Dropbox nodig, zoals hierboven beschreven; voor het openen is geen account nodig.</p>
+		<ul>
+			<li><strong>Delen zet een openbare kopie in je eigen Dropbox.</strong> Wanneer je een link maakt, slaat Campfire het nummer, of de setlist met zijn nummers, samen met hun afbeeldingen en, tot een groottelimiet, de bestanden die eraan zijn toegevoegd, op als zip-bestand in een map <em>shared</em> binnen <em>Apps/Campfire Sync</em>, en vraagt het Dropbox om een openbare link ernaar. Iedereen die de link heeft, kan dat bestand downloaden. Zolang synchronisatie verbonden is, houdt Campfire het bestand bijgewerkt terwijl je het nummer of de setlist wijzigt, totdat je stopt met delen. Hiervoor vraagt de app Dropbox ook om toestemming om gedeelde links te maken en weer te geven, wat alleen voor zijn eigen map geldt. De lijst van wat je deelt, met van elk item de titel, de bestandsnaam, de link en de dag waarop het is gedeeld, wordt bewaard in een bestand <em>shared-links.json</em> in dezelfde map, zodat elk apparaat dat ermee verbonden is dezelfde lijst toont.</li>
+			<li><strong>Stoppen.</strong> <em>Delen stoppen</em>, op het scherm <em>Delen</em> of in <em>Instellingen → Bibliotheek → Gedeelde links</em>, verwijdert het bestand uit je Dropbox, en dat gebeurt ook als je het nummer of de setlist in Campfire verwijdert. De link werkt dan voor niemand meer. Kopieën die mensen al hebben geïmporteerd, zijn van hen, en Campfire kan er niet bij.</li>
+			<li><strong>Een link openen downloadt dat bestand van Dropbox.</strong> De app downloadt het rechtstreeks van Dropbox, laat je zien wat het bevat en schrijft niets weg totdat je het importeert. Dropbox ziet een gewone download vanaf het internetadres van je apparaat, en er wordt niets naar mij gestuurd.</li>
+			<li><strong>De pagina van de link stuurt niets.</strong> Een link leidt naar een pagina op deze website, die de link in je browser leest. Het deel van de link dat het bestand noemt, staat na een <em>#</em>, en browsers sturen dat nooit naar een server, dus noch deze website noch het linkvoorbeeld van een berichtenapp ziet het. De pagina haalt zelf niets op; de knoppen ervan openen Campfire, de bijbehorende store, de web-app of de download van het bestand.</li>
+			<li><strong>Installeren via een link.</strong> Wanneer Campfire op Android via de knop van de pagina vanuit Google Play wordt geïnstalleerd, geeft Google Play de link bij de eerste start aan de app door. Op iOS en iPadOS kopieert de knop <em>Download de app</em> van de pagina de link; bij de eerste start controleert Campfire of het klembord een webadres bevat, zonder het te lezen, en leest het dat alleen als je <em>Openen</em> kiest. Alles wat geen Campfire-link is, wordt genegeerd.</li>
+		</ul>
+		<h2>Microfoon en de tuner</h2>
+		<p>Campfire heeft een tuner die via de microfoon naar je instrument luistert. <strong>Niets wat hij hoort, wordt opgenomen, bewaard of ergens naartoe gestuurd.</strong></p>
+		<ul>
+			<li><strong>Alleen als je erom vraagt.</strong> De app vraagt nooit bij het opstarten om de microfoon. Hij vraagt erom wanneer je de tuner zelf opent (het tabblad Tuner, of de tunerknop of het menu-item van een nummer), of wanneer je <em>Microfoon gebruiken</em> kiest op een tuner die werd getoond zonder dat je hem opende, zoals een tuner die de app weer opent waar je was gebleven. Android, iOS, iPadOS, macOS en je browser vragen eerst om je toestemming, en je kunt die op elk moment intrekken in hun instellingen. Op een computer, waar de app niet kan weten of hij toestemming heeft, onthoudt hij dat je de knop één keer hebt gekozen, en opent hij vanaf dan de microfoon telkens wanneer de tuner wordt getoond.</li>
+			<li><strong>Alleen terwijl de tuner op het scherm staat.</strong> De microfoon is alleen open terwijl het tabblad Tuner of de tuner boven een nummer wordt getoond en de app op de voorgrond is. Hij wordt gesloten zodra je de tuner verlaat, naar een andere app overschakelt of het scherm vergrendelt, dus de opname-indicator van je apparaat brandt precies zolang de tuner luistert.</li>
+			<li><strong>Op je apparaat geanalyseerd en daarna weggegooid.</strong> Het geluid wordt op je apparaat verwerkt zodra het binnenkomt, alleen om de toonhoogte van de gespeelde noot te bepalen, en wordt daarna weggegooid. Geen audio, en niets wat daarvan is afgeleid, wordt opgeslagen, gesynchroniseerd, in een back-up opgenomen of naar mij of iemand anders gestuurd.</li>
+			<li><strong>Uitzetten.</strong> De schakelaar ‘Tuner’ in de instellingen van de app verwijdert de tuner, en daarmee elke manier waarop de app om de microfoon zou kunnen vragen.</li>
+		</ul>
+		<h2>Albumhoezen</h2>
+		<p>Een nummer kan een albumhoes noemen die ernaast wordt getoond, als het webadres van een afbeelding dat in het eigen bestand van het nummer staat. Het adres is gekozen door jou of door wie het nummer heeft geschreven, en Campfire heeft er geen invloed op naar welke website het verwijst.</p>
+		<ul>
+			<li><strong>Een albumhoes tonen.</strong> De eerste keer dat een nummer met een albumhoes wordt getoond, downloadt de app de afbeelding van dat adres en bewaart hij een kopie op je apparaat, zodat die niet opnieuw wordt gedownload. De website die de afbeelding levert, ziet een gewoon verzoek ervoor vanaf het internetadres van je apparaat, zoals vanuit een browser. Kopieën die geen enkel nummer meer noemt, worden door de app verwijderd, en ze worden nooit gesynchroniseerd of in de back-up van je apparaat opgenomen. Je kunt ze allemaal op elk moment verwijderen door <em>Cache van albumhoezen</em> te kiezen onder <em>Bibliotheek</em> in de instellingen van de app.</li>
+			<li><strong>Een albumhoes zoeken.</strong> Alleen wanneer je voor een nummer het zoeken naar een albumhoes opent, worden de artiest, het album en de titel in de zoekvelden naar <a href="https://musicbrainz.org/doc/About/Privacy_Policy" target="_blank" rel="noopener">MusicBrainz</a> en naar Apples <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">iTunes Search API</a> gestuurd, en worden de miniaturen van de gevonden platen gedownload van het <a href="https://coverartarchive.org" target="_blank" rel="noopener">Cover Art Archive</a> en van Apple. Er wordt verder niets over jou of je bibliotheek verstuurd, en je hebt bij geen van beide een account. Die verzoeken vallen onder het eigen privacybeleid van die diensten.</li>
+			<li><strong>Een adres typen.</strong> Als je zelf het adres van een afbeelding invoert, wordt die van dat adres gedownload om je een voorbeeld te tonen.</li>
+			<li><strong>Uitzetten.</strong> De schakelaar ‘Albumhoezen’ in de instellingen van de app zet dit allemaal uit: er wordt geen albumhoes gedownload of getoond en het zoeken wordt niet aangeboden.</li>
+		</ul>
+		<h2>Afbeeldingen uit links</h2>
+		<p>Een nummer kan afbeeldingen tonen, zoals een foto van de bladmuziek. Campfire bewaart elke afbeelding als bestand in je bibliotheek en toont er nooit een rechtstreeks van het web, dus een afbeelding die een nummer bij haar webadres noemt, wordt één keer gedownload en bewaard zoals een afbeelding die je vanaf je apparaat toevoegt.</p>
+		<ul>
+			<li><strong>Wanneer een afbeelding wordt gedownload.</strong> Wanneer je er een toevoegt met <em>Via een link</em> in de editor, wanneer je <em>Downloaden</em> kiest bij een afbeelding die een nummer noemt maar die niet in je bibliotheek staat, en wanneer je nummers importeert die afbeeldingen bij hun adres noemen, op het moment dat de import laat zien wat hij bevat. Synchronisatie downloadt nooit een afbeelding vanaf haar adres.</li>
+			<li><strong>Alleen openbare adressen.</strong> Er wordt alleen gedownload van openbare <em>https</em>-adressen, nooit van een adres op je lokale netwerk. De website die de afbeelding levert, ziet een gewoon verzoek ervoor vanaf het internetadres van je apparaat, zoals vanuit een browser, en er wordt niets naar mij gestuurd.</li>
+			<li><strong>Uitzetten.</strong> De schakelaar ‘Afbeeldingen uit links’ in de instellingen van de app zorgt dat imports geen afbeeldingen meer downloaden. <em>Via een link</em> en <em>Downloaden</em> blijven werken, omdat je die zelf kiest.</li>
+		</ul>
+		<h2>Nummergegevens opzoeken</h2>
+		<p>Terwijl je de gegevens van een nummer bewerkt, kan Campfire online de artiest, het album, het jaar en de songwriters opzoeken.</p>
+		<ul>
+			<li><strong>Alleen als je erom vraagt.</strong> Er wordt niets verstuurd totdat je <em>Gegevens online zoeken</em> voor een nummer opent. Dan worden de titel, de artiest en het album in de zoekvelden naar <a href="https://musicbrainz.org/doc/About/Privacy_Policy" target="_blank" rel="noopener">MusicBrainz</a> en naar Apples <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">iTunes Search API</a> gestuurd, en wordt MusicBrainz ook gevraagd naar de songwriters van een opname die het heeft gevonden. Er wordt verder niets over jou of je bibliotheek verstuurd, en je hebt bij geen van beide een account. Die verzoeken vallen onder het eigen privacybeleid van die diensten.</li>
+			<li><strong>Er wordt niets bewaard, en niets geschreven totdat je opslaat.</strong> Wat het opzoeken vindt, vult alleen het formulier in. Het bestand van het nummer verandert pas wanneer je Opslaan kiest, en de resultaten worden niet bewaard.</li>
+			<li><strong>Uitzetten.</strong> De schakelaar ‘Nummergegevens online’ in de instellingen van de app verwijdert het opzoeken.</li>
+		</ul>
+		<h2>Nummers plakken en delen</h2>
+		<ul>
+			<li><strong>Het klembord wordt alleen gelezen als je plakt.</strong> Campfire leest het wanneer je <em>Plakken vanaf klembord</em> kiest of op Ctrl+V drukt (⌘V op een Mac), of <em>Openen</em> kiest bij de eerste start na installatie via een link op iOS en iPadOS (zie <a href="#links">Links naar nummers en setlists</a>), nooit uit zichzelf. Op iOS en iPadOS, en in sommige browsers, vraagt het systeem het je eerst.</li>
+			<li><strong>Gedeelde en gesleepte nummers blijven op je apparaat.</strong> Tekst en bestanden die je vanuit een andere app op Android, iOS of iPadOS met Campfire deelt, of naar de app sleept, worden op je apparaat gelezen en omgezet. Het nummer uit een pagina of document halen, en de menu’s, advertenties, reacties of de kop- en voettekst van een afgedrukte pagina weglaten, gebeurt ook op je apparaat, door een klein model dat in de app is ingebouwd. Op iOS en iPadOS wacht een gedeeld item in een map die de app en zijn deelextensie gemeenschappelijk hebben, totdat Campfire het heeft opgehaald, en wordt het daarna verwijderd.</li>
+			<li><strong>Een pagina gelezen via haar adres.</strong> Wanneer wat je deelt of plakt alleen het adres van een pagina is, leest Campfire die pagina één keer, op je apparaat, in de eigen webweergave van het systeem, buiten beeld. De website ziet een gewoon bezoek vanaf het internetadres van je apparaat, zoals vanuit een browser. Alleen openbare <em>https</em>-adressen worden gelezen, nooit een adres op je lokale netwerk, en de app geeft het na korte tijd op. Alleen de tekst van de pagina wordt bewaard, voor de import: niets van de pagina wordt getoond of opgeslagen, en er wordt niets naar mij gestuurd. De web-app leest nooit een pagina. De schakelaar ‘Pagina’s uit links’ in de instellingen van de app zet dit uit, en een gedeeld of geplakt adres wordt dan nooit geopend.</li>
+			<li><strong>Er wordt niets opgeslagen totdat je het opslaat.</strong> Een geplakt of gedeeld nummer opent in de editor en wordt pas een bestand in je bibliotheek wanneer je Opslaan kiest. Tot dan bewaart de editor de niet-opgeslagen tekst alleen op je apparaat, zodat die niet verloren gaat als de app wordt gesloten.</li>
+		</ul>
+		<h2 id="log">Het logboek van de app</h2>
+		<p>Campfire houdt een logboek bij van wat het de laatste tijd heeft gedaan, zodat je het me kunt sturen als er iets misgaat en ik kan uitzoeken waarom. Het is geen analytics: het blijft op je apparaat, niets stuurt het uit zichzelf ergens naartoe, en het bereikt mij alleen als je ervoor kiest het te sturen.</p>
+		<ul>
+			<li><strong>Wat het bevat.</strong> Wanneer de app is gestart, de versie ervan en op wat voor apparaat hij draait; welke schermen en dialoogvensters je hebt geopend, alleen naar soort (bijvoorbeeld ‘nummerdetails’, nooit het nummer zelf); wat je hebt gedaan, in een paar woorden, zoals een nummer opslaan, nummers aan een setlist toevoegen, een instelling wijzigen (de naam ervan, niet waarop je die hebt ingesteld), een zoekopdracht openen (nooit wat je hebt getypt), de metronoom of de tuner starten, importeren, exporteren, delen en hoe elke synchronisatie verliep, in aantallen; en de berichten die de app schrijft over wat hij heeft gedaan en over fouten, waarin de bestanden van je nummers en setlists genoemd kunnen worden. Elke regel bevat het tijdstip waarop hij is geschreven. Het bevat nooit de tekst van je nummers, je instellingen, je Dropbox-account of wat de tuner hoort.</li>
+			<li><strong>Waar het wordt bewaard.</strong> Alleen op je apparaat, in de eigen opslag van de app, en het wordt nooit gesynchroniseerd. Het is beperkt tot ongeveer een halve megabyte, en oudere regels vervallen wanneer er nieuwe worden geschreven.</li>
+			<li><strong>Versturen bepaal je zelf.</strong> In de instellingen toont de logboekrij op het tabblad <em>Over</em> eerst wat het logboek bevat en voegt die het daarna, als je doorgaat, toe aan een nieuwe e-mail aan mij, op Android, en op iOS en iPadOS als de app Mail een account heeft. Je kunt de e-mail, en het logboek, lezen voordat je die verstuurt, of helemaal niet versturen. Elders biedt Campfire aan het bestand te delen of op te slaan, en verstuur je het zelf. Op een computer wordt je gebruikersnaam in de mappaden die het logboek noemt vervangen voordat het de app verlaat.</li>
+			<li><strong>Na een crash.</strong> Op Android, iOS, iPadOS en een computer vraagt de app, als hij door een fout is gestopt, de volgende keer dat je hem opent één keer of je mij het logboek wilt sturen. Kies je <em>Niet nu</em>, dan wordt er niets verstuurd.</li>
+			<li><strong>Als je het me stuurt,</strong> gebruik ik het alleen om het probleem dat je tegenkwam te vinden en op te lossen.</li>
+		</ul>
+		<h2>Back-up van het apparaat</h2>
+		<p>Android-telefoons en -tablets, iPhones en iPads kunnen een back-up maken van de gegevens van de apps erop en die naar een nieuw apparaat overzetten. Als je dit hebt aangezet, maken je Campfire-bibliotheek en je app-instellingen er deel van uit: op Android in je Google-back-up of bij een directe overdracht naar een nieuwe telefoon, op iOS en iPadOS in je iCloud-back-up of bij een overdracht vanaf je oude apparaat. Die kopie wordt gemaakt door het besturingssysteem volgens de back-upinstellingen van je apparaat, en een back-up wordt bewaard in je eigen Google- of Apple-account onder het privacybeleid van Google of Apple. Campfire doet er geen verzoek voor, en ik ontvang of zie die nooit. Je kunt dit uitzetten in de instellingen van je apparaat. De afbeeldingen van albumhoezen, het logboek van de app, niet-opgeslagen tekst en afbeeldingen in de editor, en gedeelde items die nog wachten om uit de deelextensie van iOS te worden opgehaald, worden ervan uitgesloten. Dat geldt ook voor de bestanden die aan je nummers zijn toegevoegd, en op Android ook voor de afbeeldingen erin, die de grootte zouden kunnen overschrijden die Android voor de back-up van een app toestaat; synchronisatie of een geëxporteerde bibliotheek neemt ze mee naar een nieuw apparaat.</p>
+		<p>Als je cloudsynchronisatie gebruikt, worden de Dropbox-verbinding en de gegevens over de laatste synchronisatie op elk apparaat uit de back-up gelaten, zodat een teruggezette of nieuwe telefoon of tablet zonder verbinding begint en je opnieuw inlogt bij Dropbox.</p>
+		<p>Op een computer worden de bibliotheek en het logboek van de app bewaard in de map van Campfire tussen de toepassingsgegevens van je gebruikersaccount, en elke back-up die je van de computer maakt, zoals Time Machine of Bestandsgeschiedenis, kan ze bevatten. Op het web staan de bibliotheek en het logboek in de opslag van je browser voor de site. Ze maken geen deel uit van een back-up, en het wissen van de gegevens van de site verwijdert ze.</p>
+		<h2 id="data-deletion">Je gegevens verwijderen</h2>
+		<p>Ik heb geen kopie van iets wat je in Campfire bewaart, dus er is voor mij niets te verwijderen en je hoeft geen verzoek te sturen: elke kopie staat op een plek die jij beheert, en je kunt die zelf op elk moment verwijderen.</p>
+		<ul>
+			<li><strong>Je hele bibliotheek, vanuit de app:</strong> open de instellingen, ga naar het tabblad <em>Bibliotheek</em>, selecteer onder <em>Op dit apparaat</em> de rij die toont hoeveel nummers en setlists je hebt, typ <em>DELETE</em> en bevestig. Elk nummer en elke setlist wordt van het apparaat verwijderd. <strong>Is synchronisatie met Dropbox verbonden, dan worden ze hiermee ook verwijderd uit je map <em>Apps/Campfire Sync</em> en van elk ander apparaat dat ermee gesynchroniseerd is</strong>; het dialoogvenster zegt dat voordat je bevestigt. Wil je ze alleen van dit apparaat verwijderen, kies dan eerst ‘Verbinding verbreken’. De kopieën van de albumhoezen worden op hetzelfde scherm verwijderd, met <em>Cache van albumhoezen</em>. Het verwijderen van de bibliotheek stopt ook het delen van elk nummer en elke setlist, dus al je links werken dan niet meer.</li>
+			<li><strong>Je gedeelde links, vanuit de app:</strong> in de instellingen verwijdert <em>Alles stoppen met delen</em> onder <em>Gedeelde links</em> op het tabblad ‘Bibliotheek’ elke gedeelde kopie uit je Dropbox, en werkt geen enkele link meer. Je bibliotheek blijft zoals hij is.</li>
+			<li><strong>Alles op je apparaat:</strong> verwijder de app, waarmee de bibliotheek, de instellingen, de albumhoezen, het logboek van de app en de Dropbox-verbinding van het apparaat worden verwijderd. Op het web doet het wissen van de gegevens van de site in je browser hetzelfde.</li>
+			<li><strong>In je Dropbox, als je synchronisatie hebt gebruikt:</strong> het verwijderen van je bibliotheek terwijl je verbonden bent, zoals hierboven, verwijdert je nummers en setlists uit de map <em>Apps/Campfire Sync</em>, waarbij alleen het bestand <em>preferences.json</em> met de akkoordgrepen en tagkleuren die je hebt gekozen achterblijft en, als je ooit iets hebt gedeeld, de lijst <em>shared-links.json</em>, die dan leeg is. Om alles te verwijderen, kies je ‘Verbinding verbreken’ in de instellingen van de app en verwijder je daarna de map <em>Apps/Campfire Sync</em> in Dropbox. Je kunt de toegang van Campfire ook intrekken via de pagina met verbonden apps van je Dropbox-account.</li>
+			<li><strong>In de back-up van je apparaat:</strong> verwijder de back-up, of zet de back-up voor de app uit, in de instellingen van je apparaat of in je Google- of iCloud-account.</li>
+		</ul>
+		<p>Als iets onduidelijk is, <a href="mailto:pandulapeter@gmail.com?Subject=Campfire" target="_top">neem dan contact met me op</a>, dan help ik je.</p>
+		<h2 id="website">Deze website</h2>
+		<p>Deze website plaatst geen cookies, en bevat ook geen advertenties, geen analytics en geen tracking.</p>
+		<ul>
+			<li><strong>Je taal.</strong> Als je bovenaan een pagina een taal uit het menu kiest, onthoudt je browser die, zodat de site de volgende keer in die taal opent. De keuze wordt bewaard in de opslag van je browser voor de site, wordt nooit ergens naartoe gestuurd en wordt vergeten wanneer je de gegevens van de site wist. Totdat je er een kiest, volgt de site de taal van je browser.</li>
+			<li><strong>Hosting.</strong> De website wordt gehost door GitHub Pages. Zoals elke webserver ziet die het internetadres van je apparaat wanneer je browser een pagina laadt, en GitHub registreert dit voor beveiligingsdoeleinden, onder het <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub General Privacy Statement</a>. Ik ontvang daar niets van.</li>
+		</ul>
+		<h2>Privacy van kinderen</h2>
+		<p>Deze diensten zijn niet gericht op personen jonger dan 13 jaar. Ik verzamel niet bewust persoonlijk identificeerbare informatie van kinderen jonger dan 13 jaar. Als je ouder of voogd bent en weet dat je kind mij persoonsgegevens heeft verstrekt, neem dan contact met me op, zodat ik de nodige maatregelen kan nemen.</p>
+		<h2>Wijzigingen in dit privacybeleid</h2>
+		<p>Ik kan mijn privacybeleid van tijd tot tijd bijwerken. Daarom raad ik je aan deze pagina regelmatig te bekijken op wijzigingen. Ik breng je op de hoogte van wijzigingen door het nieuwe privacybeleid op deze pagina te plaatsen. Deze wijzigingen gaan direct in nadat ze zijn geplaatst. Elke eerdere versie, met wat er is gewijzigd en wanneer, staat in <a href="https://github.com/pandulapeter/campfire-website/commits/main/privacy/index.html" target="_blank" rel="noopener">de geschiedenis van deze pagina op GitHub</a>.</p>
+		<h2>Neem contact met me op</h2>
+		<p>Als je vragen of suggesties hebt over mijn privacybeleid, <a href="mailto:pandulapeter@gmail.com?Subject=Campfire" target="_top">neem dan gerust contact met me op</a>.</p>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Broncode</a>
+			<ul class="language-links" translate="no" aria-label="Taal">
+				<li><a href="../../privacy/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../cs/privacy/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../de/privacy/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../es/privacy/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../fr/privacy/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../he/privacy/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../hu/privacy/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../it/privacy/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="./" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li>
+				<li><a href="../../pl/privacy/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../pt/privacy/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../ro/privacy/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../sk/privacy/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="../../uk/privacy/" hreflang="uk" lang="uk">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>

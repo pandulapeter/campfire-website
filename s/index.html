@@ -167,7 +167,7 @@
 			try { picked = localStorage.getItem("language"); } catch (e) {}
 			// Older browsers still name Hebrew by its retired code, iw.
 			var codes = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }));
-			return codes.filter(function (code) { return /^(cs|de|en|es|fr|he|hu|it|pl|pt|ro|sk|uk)$/.test(code); })[0] || "en";
+			return codes.filter(function (code) { return /^(cs|de|en|es|fr|he|hu|it|nl|pl|pt|ro|sk|uk)$/.test(code); })[0] || "en";
 		}());
 		var texts = {
 			cs: {
@@ -393,6 +393,34 @@
 				aboutLink: "Visita campfire-songbook.com",
 				platform: { android: "Campfire per Android", ios: "Campfire per iOS", ipados: "Campfire per iPadOS", windows: "Campfire per Windows", macos: "Campfire per macOS", linux: "Campfire per Linux", "": "Se è installata su questo dispositivo" },
 				store: { android: "Disponibile su Google Play", ios: "Scarica su App Store", windows: "Scarica dal Microsoft Store", macos: "Scarica dal Mac App Store", linux: "Scarica da GitHub", "": "Scegli la tua piattaforma" }
+			},
+			nl: {
+				song: "Gedeeld nummer",
+				setlist: "Gedeelde setlist",
+				untitled: "Gedeeld vanuit Campfire",
+				untitledSong: "Nummer zonder titel",
+				untitledSetlist: "Setlist zonder titel",
+				ledeSong: "Open het in Campfire om het aan je nummers toe te voegen.",
+				ledeSetlist: "Open hem in Campfire om de setlist en zijn nummers aan je bibliotheek toe te voegen.",
+				newer: "Deze link is gemaakt met een nieuwere versie van Campfire. De web-app is altijd up-to-date, maar de geïnstalleerde app moet worden bijgewerkt om hem te openen.",
+				incomplete: "Deze link is onvolledig.",
+				askAgain: "Vraag degene die hem heeft gestuurd om hem opnieuw te sturen.",
+				openApp: "Openen in de app",
+				getApp: "Download de app",
+				openWeb: "Openen in de web-app",
+				openWebPlain: "Open de web-app",
+				web: "Werkt in deze browser, zonder iets te installeren",
+				notInstalled: "Niet geïnstalleerd?",
+				outdated: "Update nodig?",
+				afterInstall: "Campfire opent de link na de installatie.",
+				copied: "We hebben de link gekopieerd, zodat Campfire hem na de installatie kan openen.",
+				download: "Bestand downloaden",
+				downloadHint: "Je kunt het ook zelf importeren nadat je de app hebt geopend.",
+				inAppBrowser: "Werken de knoppen niet, open deze pagina dan in je browser.",
+				about: "Campfire is een gratis songboek-app voor songteksten en akkoorden, op elk platform en in de browser.",
+				aboutLink: "Naar campfire-songbook.com",
+				platform: { android: "Campfire voor Android", ios: "Campfire voor iOS", ipados: "Campfire voor iPadOS", windows: "Campfire voor Windows", macos: "Campfire voor macOS", linux: "Campfire voor Linux", "": "Als de app op dit apparaat is geïnstalleerd" },
+				store: { android: "Ontdek het op Google Play", ios: "Download in de App Store", windows: "Download in de Microsoft Store", macos: "Download in de Mac App Store", linux: "Download van GitHub", "": "Kies je platform" }
 			},
 			pl: {
 				song: "Udostępniona piosenka",

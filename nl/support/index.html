@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="nl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker is a <details>, closed by a click anywhere else or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		(function (d, l) {
+			var languages = ["cs", "de", "en", "es", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = d.querySelectorAll(blocks);
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line && !elements[index].closest(".site-header")) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll("details.languages[open]").forEach(function (picker) { if (!picker.contains(event.target)) picker.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll("details.languages[open]").forEach(function (picker) { picker.open = false; picker.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = d.querySelectorAll(blocks)[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Ondersteuning – Campfire</title>
+	<meta name="description" content="Antwoorden op veelgestelde vragen over Campfire, en hoe je contact opneemt.">
+	<link rel="canonical" href="https://campfire-songbook.com/nl/support/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/support/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/support/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/support/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/support/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/support/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/support/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/support/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/support/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/support/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="nl_NL">
+	<meta property="og:url" content="https://campfire-songbook.com/nl/support/">
+	<meta property="og:title" content="Ondersteuning – Campfire">
+	<meta property="og:description" content="Antwoorden op veelgestelde vragen over Campfire, en hoe je contact opneemt.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=c3d3bcef">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire op een laptop en een telefoon">
+	<meta name="twitter:card" content="summary_large_image">
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		"mainEntity": [
+			{
+				"@type": "Question",
+				"name": "Is Campfire gratis?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja. Er zijn geen advertenties, abonnementen, in-app-aankopen of limieten op het aantal nummers, en je hoeft geen account aan te maken. Het is open source onder de Mozilla Public License 2.0, met de broncode op GitHub, en donaties houden het draaiende."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Op welke platforms draait Campfire?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Android, iOS, iPadOS, Windows, macOS en Linux, en ook elke moderne browser, zonder iets te installeren. Het is overal dezelfde app, en een bibliotheek die via Dropbox wordt gesynchroniseerd, blijft op al die apparaten gelijk. De browserversie krijgt nieuwe functies als eerste, en de andere kunnen een paar dagen achterlopen. De downloadsectie linkt naar elke versie."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Werkt Campfire offline?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja. Je nummers en setlists worden op je apparaat bewaard, dus alles wat je op het podium gebruikt werkt zonder verbinding, de metronoom en de tuner inbegrepen. De web-app opent ook offline, zodra hij één keer online is geopend. Een verbinding is alleen nodig voor synchronisatie via Dropbox, deellinks, het lezen van een pagina via de link, het downloaden van een afbeelding via de link en het opzoeken van nummergegevens en albumhoezen."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Hoe doorloop ik de instelvragen opnieuw?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Kies Campfire opnieuw instellen onder Hulp in Instellingen → Over om stap voor stap je weergave, instrument, akkoordnotatie en functies te kiezen."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Kan ik de onderdelen van de app verbergen die ik niet gebruik?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja. In Instellingen → Functies zet je de nummers, setlists, bijlagen, willekeurige keuzes, de metronoom, de tuner, de tabbladen Akkoorden en Toonladders, albumhoezen, het online opzoeken van nummergegevens, afbeeldingen uit links en pagina’s uit links aan en uit. De akkoorden van een nummer en de akkoorddiagrammen zet je aan en uit op het tabblad Nummer van de instellingen. Iets uitzetten verbergt het alleen: er wordt niets verwijderd, en het komt terug zoals het was wanneer je het weer aanzet."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Hoe voeg ik nummers toe?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Er zijn vier manieren: Plakken: kopieer de akkoorden en songtekst van een nummer van een willekeurige website, hoe rommelig ook, en kies Plakken vanaf klembord in het menu Nieuw nummer van de lijst met nummers, of druk daar op Ctrl+V (⌘V op een Mac). Campfire maakt van de tekst een net nummer, laat de menu’s, advertenties en reacties van de pagina weg en opent het in de editor: controleer de titel en de artiest en sla het daarna op. Heeft het te veel weggelaten, kies dan Hele pagina gebruiken. Delen: deel op Android, iOS en iPadOS de pagina van een akkoordenschema vanuit je browser, de tekst ervan of een bestand vanuit een andere app met Campfire. Een pagina die alleen als link wordt gedeeld of geplakt, wordt op je apparaat gelezen, ook op een computer; de web-app kan dat niet, dus kopieer daar in plaats daarvan de tekst van de pagina. Importeren: kies Nummers, documenten of zip-archieven importeren… op het tabblad Bibliotheek van de instellingen, of sleep bestanden naar de app. Campfire leest ChordPro-bestanden (.cho, .chopro, .chordpro, .crd, .chord en .pro), platte .txt, pdf- en Word-documenten in .docx, zip-archieven die ze bevatten en back-ups die uit andere songboek-apps zijn geëxporteerd. Voordat er iets wordt opgeslagen, zie je wat de import bevat, kun je bestanden weglaten en kies je of een nummer waarvan de naam al bestaat een volgnummer krijgt of het jouwe vervangt. Schrijven: maak een nummer in de ingebouwde editor van de app."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Kan ik mijn bibliotheek overzetten vanuit een andere songboek-app?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja. Campfire importeert de back-ups en nummerbestanden van andere songboek-apps, zoals .sbpbackup-back-ups, .sbp-sets, .onsong-bestanden en de nummers in JSON-exports, en daarnaast ABC-melodieën en ChordPro-bestanden uit elke app. Zet veel bestanden in een zip-archief om ze in één keer over te zetten. Elk nummer wordt een ChordPro-bestand, en sets worden setlists."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Kan ik een akkoordenschema in pdf of Word importeren?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja. Importeer een .pdf of .docx via de bestandskiezer, door het naar de app te slepen of in een zip-archief; op Android, iOS en iPadOS kun je het ook met Campfire delen. Platte tekstbestanden, en tekst die je plakt of deelt, worden op dezelfde manier omgezet. Campfire haalt de tekst eruit en doet zijn best om de akkoorden boven de songtekst te plaatsen en secties, een titel en speelaanwijzingen te herkennen. Alles gebeurt op je apparaat, zonder onlinedienst: een klein model dat in de app is ingebouwd, laat weg wat niet bij het nummer hoort, zoals de kop- en voettekst van een afgedrukte pagina. Het originele document wordt niet bewaard. Het resultaat is een gewoon nummer in je bibliotheek, en de importmelding vertelt je hoeveel nummers er zijn omgezet. Het loont om ze in de editor na te kijken, vooral als de oorspronkelijke opmaak ongebruikelijk is. Een document met meerdere duidelijk getitelde nummers kan in meerdere nummers worden gesplitst. Gescande pagina’s, beveiligde pdf’s en oude .doc-bestanden kunnen niet worden gelezen: gebruik een pdf met selecteerbare tekst of sla het Word-bestand op als .docx. Een pdf die door Campfire is gemaakt, kan ook weer worden ingelezen, maar die bevat alleen wat is afgedrukt, dus deel nummers als ChordPro- of zip-bestanden om ze tussen bibliotheken over te zetten."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ik heb de demonummers verwijderd en wil ze terug.",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Kies Demobibliotheek toevoegen op het tabblad Bibliotheek van de instellingen."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Hoe wijzig ik veel nummers tegelijk?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Open het menu van een ervan (selecteer de drie puntjes, houd het nummer ingedrukt of open het menu op een computer met de rechtermuisknop) en kies Meerdere selecteren. Vink de andere aan, of gebruik Alles selecteren op wat de zoekopdracht en de filters tonen, en geef ze dan tags, voeg ze toe aan setlists, stel hun taal in of deel ze samen. Kies Klaar als je klaar bent. Nummers worden nooit in bulk verwijderd."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Hoe vul ik het album, het jaar of de songwriters van een nummer in?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Kies Gegevens van het nummer bewerken in het menu van het nummer en daarna Gegevens online zoeken. Campfire doorzoekt MusicBrainz en iTunes naar opnamen die bij de titel en de artiest passen, en Invullen neemt de opname die je kiest over in het formulier; er verandert niets tot je opslaat. Wil je dit liever niet aangeboden krijgen, zet dan Nummergegevens online uit in Instellingen → Functies."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Hoe stuur ik een setlist naar mijn band?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Deel hem als link. Kies Setlist delen in het menu van de setlist, kies Link en daarna Link maken, en stuur de link of laat de QR-code zien. Iedereen kan hem openen: met Campfire geïnstalleerd opent hij de import, die de setlist en zijn nummers toont voordat er iets wordt toegevoegd; zonder Campfire helpt de pagina van de link om de app op hun apparaat te krijgen, of opent die de setlist in de web-app. Een los nummer deel je op dezelfde manier, met Nummer delen. Links worden gemaakt vanuit je Dropbox, dus bij de eerste wordt je gevraagd die te verbinden, waarmee ook je bibliotheek wordt gesynchroniseerd. Een link geeft altijd de nieuwste versie: als je de setlist of de nummers ervan wijzigt, openen je bandleden dezelfde link opnieuw om hun kopie bij te werken. Instellingen → Bibliotheek → Gedeelde links toont alles wat je deelt, en Delen stoppen zorgt dat een link niet meer werkt."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Werkt Campfire met een bladomslagpedaal?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja. Koppel het pedaal aan je telefoon, tablet of computer: pedalen die de pijltjestoetsen sturen en pedalen die Page Up en Page Down sturen, werken allebei. Omhoog en omlaag gaan door het nummer, en in een setlist gaan links en rechts naar het vorige en het volgende nummer. Een toetsenbord doet hetzelfde, en Ctrl+/ (⌘/ op een Mac) toont alle sneltoetsen."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Welke instrumenten krijgen akkoorddiagrammen?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Gitaar, ukelele, mandoline, banjo en keyboard, in standaardstemming en in de andere stemmingen die de app voor elk biedt, zoals drop D of open G op een gitaar. Kies je instrument en stemming door hun namen naast de akkoorddiagrammen van een nummer te selecteren, of op het tabblad Akkoorden: het is één keuze voor de hele app, en de tuner gebruikt die ook. Zeven- en achtsnarige gitaren, basgitaren en viool hebben een tuner maar geen akkoorddiagrammen. Wil je een akkoord anders spelen, selecteer het dan in een nummer of op het tabblad Akkoorden en kies een andere greep. De greep die je kiest, wordt in elk nummer gebruikt, tenzij een nummer zijn eigen greep definieert."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Waarom ziet een tab er anders uit dan de tab die ik heb geïmporteerd?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Tabs worden verplaatst naar jouw instrument en stemming, een octaaf hoger of lager waar een noot buiten de hals zou vallen, en een regel onder de tab vertelt wat er is gedaan. Een nummer met tabs voor meerdere instrumenten toont alleen die voor het jouwe. Met een keyboard of viool gekozen zijn tabs verborgen; met Anders worden ze getoond zoals ze geschreven zijn. Het bestand van het nummer wordt nooit gewijzigd."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Hoe gebruik ik de tuner?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Open de Tuner (onder Tools als er geen ruimte is voor elk tabblad) en kies je instrument en de stemming ervan. Open je hem zelf, dan wordt de eerste keer om toegang tot de microfoon gevraagd; kies anders Microfoon gebruiken. Speel één snaar tegelijk: de noot die je speelt wordt getoond met hoeveel cent die te laag of te hoog is, en elke snaar wordt afgevinkt zodra die gestemd is. Selecteer een snaar om in plaats daarvan de noot te horen. De tuner is ook een knop naast de akkoorddiagrammen van elk nummer, of in het menu van het nummer als die niet worden getoond, zodat je kunt stemmen zonder het nummer te verlaten. Het is één instrument voor de hele app, dus de akkoorddiagrammen volgen dezelfde keuze. De referentietoonhoogte kan op het tabblad worden ingesteld van 415 tot 466 Hz, als je band niet op A = 440 Hz stemt."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "De tuner hoort me niet.",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Campfire heeft je toestemming nodig om de microfoon te gebruiken. Heb je nee gezegd, kies dan Instellingen openen of Opnieuw vragen op de tuner en sta het toe; in een browser sta je de microfoon toe in de site-instellingen naast het adres. Wordt de microfoon gebruikt door een gesprek of een andere app, beëindig dat dan eerst. Zegt de tuner dat hij helemaal niets hoort, controleer dan of de microfoon niet gedempt is, en op een computer of de juiste invoer is gekozen in de geluidsinstellingen van het systeem. Op Windows kunnen audioverbeteringen een aangehouden noot als ruis verwijderen: kies Geluidsinstellingen openen op de tuner en zet ze uit voor je microfoon. De referentietonen kunnen ook zonder microfoon worden afgespeeld."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Neemt de tuner me op?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Nee. Het geluid wordt op je apparaat geanalyseerd zodra het binnenkomt en daarna weggegooid: er wordt niets opgenomen, opgeslagen of ergens naartoe gestuurd. De microfoon staat alleen aan terwijl de tuner op het scherm staat en de app op de voorgrond is, dus de opname-indicator van je systeem brandt precies dan. Gebruik je hem nooit, zet dan Tuner uit in Instellingen → Functies, en Campfire vraagt helemaal nooit om de microfoon."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Waar worden mijn nummers bewaard?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Op je apparaat, in de eigen opslag van de app. Campfire heeft geen account en geen server: je nummers verlaten je apparaat nooit, tenzij je ze deelt of exporteert, of synchronisatie aanzet."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Hoe maak ik een back-up van mijn bibliotheek of zet ik die over naar een ander apparaat?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Er zijn twee manieren: Exporteren: kies Bibliotheek exporteren als zip in de instellingen en sla het archief op waar je maar wilt. Importeer dat archief op het andere apparaat, of bewaar het als back-up. Losse nummers en setlists deel je in plaats daarvan vanuit hun eigen menu. Synchroniseren: verbind je Dropbox-account in de instellingen, en Campfire houdt de bibliotheek in realtime gelijk op elk apparaat dat ermee verbonden is: een wijziging op het ene apparaat verschijnt binnen enkele seconden op de andere waarop Campfire open is. Synchronisatie staat uit totdat je die aanzet."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Hoe werkt synchronisatie, en wat kan Campfire in mijn Dropbox zien?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Campfire heeft alleen toegang tot zijn eigen map, Apps/Campfire Sync, en tot niets anders in je Dropbox. De bestanden gaan rechtstreeks tussen je apparaat en Dropbox. Verbinding verbreken in de instellingen stopt de synchronisatie zonder iets te verwijderen, op je apparaat noch in Dropbox. Het privacybeleid bevat de details."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Een synchronisatie vraagt of bestanden moeten worden verwijderd. Wat moet ik doen?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Campfire vraagt het voordat een synchronisatie wordt uitgevoerd die veel van je bestanden tegelijk zou verwijderen, omdat dat meestal betekent dat een map per ongeluk is verplaatst of leeggemaakt. Wilde je ze niet verwijderen, kies dan de optie die ze bewaart, en ze worden teruggezet."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Hoe verwijder ik mijn gegevens?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Om je hele bibliotheek te verwijderen, open je de instellingen, ga je naar het tabblad Bibliotheek, selecteer je onder Op dit apparaat de rij die toont hoeveel nummers en setlists je hebt, typ je DELETE en bevestig je. Is synchronisatie met Dropbox verbonden, dan worden je nummers en setlists hiermee ook verwijderd uit de map Apps/Campfire Sync en van elk ander apparaat dat ermee gesynchroniseerd is, dus kies eerst Verbinding verbreken als je alleen dit apparaat wilt leegmaken. Met Cache van albumhoezen op hetzelfde scherm verwijder je de albumhoezen die op het apparaat worden bewaard. Als je de app verwijdert, wordt alles van het apparaat gewist. Heb je synchronisatie gebruikt zonder eerst je bibliotheek te verwijderen, verwijder dan ook de map Apps/Campfire Sync in je Dropbox. Ik heb geen kopie van je gegevens, dus er is voor mij niets te verwijderen."
+				}
+			}
+		]
+	}
+	</script>
+	<link rel="icon" href="../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="stylesheet" href="../../assets/site.css?v=66930c20">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Ontdek het op Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Download in de App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Downloaden voor Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Downloaden voor macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Downloaden voor Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../"><img src="../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Hoofdmenu">
+			<a class="optional" href="../#download">Downloaden</a>
+			<a class="optional" href="./" aria-current="page">Ondersteuning</a>
+			<a class="optional" href="../privacy/">Privacy</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>NL</span></summary>
+				<ul>
+					<li><a href="../../support/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../cs/support/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../de/support/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../es/support/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../fr/support/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../he/support/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../hu/support/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../it/support/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="./" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li>
+					<li><a href="../../pl/support/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../pt/support/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../ro/support/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../sk/support/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="../../uk/support/" hreflang="uk" lang="uk">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../app/" target="_blank" rel="noopener">Open de web-app</a>
+			<a class="button small for-mobile" href="../#download" data-native>Download de app</a>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<h1>Ondersteuning</h1>
+		<p>Campfire is een gratis app voor het bekijken en bewerken van songteksten en akkoorden, beschikbaar voor Android, iOS, iPadOS, macOS, Windows, Linux en het web. Deze pagina beantwoordt de meest gestelde vragen en vertelt je hoe je mij bereikt als jouw vraag er niet bij staat.</p>
+		<div class="contact">
+		<h2>Neem contact met me op</h2>
+		<p>Heb je een vraag, een probleem gevonden of een idee voor de app, <a href="mailto:pandulapeter@gmail.com?Subject=Campfire%20support" target="_top">stuur me dan een e-mail via pandulapeter@gmail.com</a>. Vermeld het apparaat en de versie van Campfire die je gebruikt (die vind je op het tabblad Over in de instellingen van de app). Ik lees elk bericht en antwoord meestal binnen een paar dagen.</p>
+		<p>Heb je een GitHub-account, dan kun je ook <a href="https://github.com/pandulapeter/campfire/issues" target="_blank" rel="noopener">een probleem melden op GitHub</a>, waar ook de broncode van de app staat.</p>
+		</div>
+		<h2 id="faq">Veelgestelde vragen</h2>
+		<h3 class="topic">Aan de slag</h3>
+		<details>
+			<summary><h4>Is Campfire gratis?</h4></summary>
+			<p>Ja. Er zijn geen advertenties, abonnementen, in-app-aankopen of limieten op het aantal nummers, en je hoeft geen account aan te maken. Het is open source onder de <a href="https://mozilla.org/MPL/2.0/" target="_blank" rel="noopener">Mozilla Public License 2.0</a>, met de <a href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener">broncode op GitHub</a>, en donaties houden het draaiende.</p>
+		</details>
+		<details>
+			<summary><h4>Op welke platforms draait Campfire?</h4></summary>
+			<p>Android, iOS, iPadOS, Windows, macOS en Linux, en ook elke moderne browser, zonder iets te installeren. Het is overal dezelfde app, en een bibliotheek die via Dropbox wordt gesynchroniseerd, blijft op al die apparaten gelijk. De browserversie krijgt nieuwe functies als eerste, en de andere kunnen een paar dagen achterlopen. De <a href="../#download">downloadsectie</a> linkt naar elke versie.</p>
+		</details>
+		<details>
+			<summary><h4>Werkt Campfire offline?</h4></summary>
+			<p>Ja. Je nummers en setlists worden op je apparaat bewaard, dus alles wat je op het podium gebruikt werkt zonder verbinding, de metronoom en de tuner inbegrepen. De web-app opent ook offline, zodra hij één keer online is geopend. Een verbinding is alleen nodig voor synchronisatie via Dropbox, deellinks, het lezen van een pagina via de link, het downloaden van een afbeelding via de link en het opzoeken van nummergegevens en albumhoezen.</p>
+		</details>
+		<details>
+			<summary><h4>Hoe doorloop ik de instelvragen opnieuw?</h4></summary>
+			<p>Kies <em>Campfire opnieuw instellen</em> onder <em>Hulp</em> in <em>Instellingen → Over</em> om stap voor stap je weergave, instrument, akkoordnotatie en functies te kiezen.</p>
+		</details>
+		<details>
+			<summary><h4>Kan ik de onderdelen van de app verbergen die ik niet gebruik?</h4></summary>
+			<p>Ja. In <em>Instellingen → Functies</em> zet je de nummers, setlists, bijlagen, willekeurige keuzes, de metronoom, de tuner, de tabbladen <em>Akkoorden</em> en <em>Toonladders</em>, albumhoezen, het online opzoeken van nummergegevens, afbeeldingen uit links en pagina’s uit links aan en uit. De akkoorden van een nummer en de akkoorddiagrammen zet je aan en uit op het tabblad <em>Nummer</em> van de instellingen. Iets uitzetten verbergt het alleen: er wordt niets verwijderd, en het komt terug zoals het was wanneer je het weer aanzet.</p>
+		</details>
+		<h3 class="topic">Nummers toevoegen</h3>
+		<details>
+			<summary><h4>Hoe voeg ik nummers toe?</h4></summary>
+			<p>Er zijn vier manieren:</p>
+			<ul>
+				<li><strong>Plakken:</strong> kopieer de akkoorden en songtekst van een nummer van een willekeurige website, hoe rommelig ook, en kies <em>Plakken vanaf klembord</em> in het menu <em>Nieuw nummer</em> van de lijst met nummers, of druk daar op Ctrl+V (⌘V op een Mac). Campfire maakt van de tekst een net nummer, laat de menu’s, advertenties en reacties van de pagina weg en opent het in de editor: controleer de titel en de artiest en sla het daarna op. Heeft het te veel weggelaten, kies dan <em>Hele pagina gebruiken</em>.</li>
+				<li><strong>Delen:</strong> deel op Android, iOS en iPadOS de pagina van een akkoordenschema vanuit je browser, de tekst ervan of een bestand vanuit een andere app met Campfire. Een pagina die alleen als link wordt gedeeld of geplakt, wordt op je apparaat gelezen, ook op een computer; de web-app kan dat niet, dus kopieer daar in plaats daarvan de tekst van de pagina.</li>
+				<li><strong>Importeren:</strong> kies <em>Nummers, documenten of zip-archieven importeren…</em> op het tabblad <em>Bibliotheek</em> van de instellingen, of sleep bestanden naar de app. Campfire leest <a href="https://www.chordpro.org" target="_blank" rel="noopener">ChordPro</a>-bestanden (<em>.cho</em>, <em>.chopro</em>, <em>.chordpro</em>, <em>.crd</em>, <em>.chord</em> en <em>.pro</em>), platte <em>.txt</em>, pdf- en Word-documenten in <em>.docx</em>, zip-archieven die ze bevatten en back-ups die uit andere songboek-apps zijn geëxporteerd. Voordat er iets wordt opgeslagen, zie je wat de import bevat, kun je bestanden weglaten en kies je of een nummer waarvan de naam al bestaat een volgnummer krijgt of het jouwe vervangt.</li>
+				<li><strong>Schrijven:</strong> maak een nummer in de ingebouwde editor van de app.</li>
+			</ul>
+		</details>
+		<details>
+			<summary><h4>Kan ik mijn bibliotheek overzetten vanuit een andere songboek-app?</h4></summary>
+			<p>Ja. Campfire importeert de back-ups en nummerbestanden van andere songboek-apps, zoals <em>.sbpbackup</em>-back-ups, <em>.sbp</em>-sets, <em>.onsong</em>-bestanden en de nummers in JSON-exports, en daarnaast ABC-melodieën en ChordPro-bestanden uit elke app. Zet veel bestanden in een zip-archief om ze in één keer over te zetten. Elk nummer wordt een ChordPro-bestand, en sets worden setlists.</p>
+		</details>
+		<details>
+			<summary><h4>Kan ik een akkoordenschema in pdf of Word importeren?</h4></summary>
+			<p>Ja. Importeer een <em>.pdf</em> of <em>.docx</em> via de bestandskiezer, door het naar de app te slepen of in een zip-archief; op Android, iOS en iPadOS kun je het ook met Campfire delen. Platte tekstbestanden, en tekst die je plakt of deelt, worden op dezelfde manier omgezet. Campfire haalt de tekst eruit en doet zijn best om de akkoorden boven de songtekst te plaatsen en secties, een titel en speelaanwijzingen te herkennen. Alles gebeurt op je apparaat, zonder onlinedienst: een klein model dat in de app is ingebouwd, laat weg wat niet bij het nummer hoort, zoals de kop- en voettekst van een afgedrukte pagina. Het originele document wordt niet bewaard.</p>
+			<p>Het resultaat is een gewoon nummer in je bibliotheek, en de importmelding vertelt je hoeveel nummers er zijn omgezet. Het loont om ze in de editor na te kijken, vooral als de oorspronkelijke opmaak ongebruikelijk is. Een document met meerdere duidelijk getitelde nummers kan in meerdere nummers worden gesplitst. Gescande pagina’s, beveiligde pdf’s en oude <em>.doc</em>-bestanden kunnen niet worden gelezen: gebruik een pdf met selecteerbare tekst of sla het Word-bestand op als <em>.docx</em>. Een pdf die door Campfire is gemaakt, kan ook weer worden ingelezen, maar die bevat alleen wat is afgedrukt, dus deel nummers als ChordPro- of zip-bestanden om ze tussen bibliotheken over te zetten.</p>
+		</details>
+		<details>
+			<summary><h4>Ik heb de demonummers verwijderd en wil ze terug.</h4></summary>
+			<p>Kies <em>Demobibliotheek toevoegen</em> op het tabblad <em>Bibliotheek</em> van de instellingen.</p>
+		</details>
+		<h3 class="topic">Nummers en setlists beheren</h3>
+		<details>
+			<summary><h4>Hoe wijzig ik veel nummers tegelijk?</h4></summary>
+			<p>Open het menu van een ervan (selecteer de drie puntjes, houd het nummer ingedrukt of open het menu op een computer met de rechtermuisknop) en kies <em>Meerdere selecteren</em>. Vink de andere aan, of gebruik <em>Alles selecteren</em> op wat de zoekopdracht en de filters tonen, en geef ze dan tags, voeg ze toe aan setlists, stel hun taal in of deel ze samen. Kies <em>Klaar</em> als je klaar bent. Nummers worden nooit in bulk verwijderd.</p>
+		</details>
+		<details>
+			<summary><h4>Hoe vul ik het album, het jaar of de songwriters van een nummer in?</h4></summary>
+			<p>Kies <em>Gegevens van het nummer bewerken</em> in het menu van het nummer en daarna <em>Gegevens online zoeken</em>. Campfire doorzoekt MusicBrainz en iTunes naar opnamen die bij de titel en de artiest passen, en <em>Invullen</em> neemt de opname die je kiest over in het formulier; er verandert niets tot je opslaat. Wil je dit liever niet aangeboden krijgen, zet dan <em>Nummergegevens online</em> uit in <em>Instellingen → Functies</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Hoe stuur ik een setlist naar mijn band?</h4></summary>
+			<p>Deel hem als link. Kies <em>Setlist delen</em> in het menu van de setlist, kies <em>Link</em> en daarna <em>Link maken</em>, en stuur de link of laat de QR-code zien. Iedereen kan hem openen: met Campfire geïnstalleerd opent hij de import, die de setlist en zijn nummers toont voordat er iets wordt toegevoegd; zonder Campfire helpt de pagina van de link om de app op hun apparaat te krijgen, of opent die de setlist in de web-app. Een los nummer deel je op dezelfde manier, met <em>Nummer delen</em>.</p>
+			<p>Links worden gemaakt vanuit je Dropbox, dus bij de eerste wordt je gevraagd die te verbinden, waarmee ook je bibliotheek wordt gesynchroniseerd. Een link geeft altijd de nieuwste versie: als je de setlist of de nummers ervan wijzigt, openen je bandleden dezelfde link opnieuw om hun kopie bij te werken. <em>Instellingen → Bibliotheek → Gedeelde links</em> toont alles wat je deelt, en <em>Delen stoppen</em> zorgt dat een link niet meer werkt.</p>
+		</details>
+		<h3 class="topic">Spelen</h3>
+		<details>
+			<summary><h4>Werkt Campfire met een bladomslagpedaal?</h4></summary>
+			<p>Ja. Koppel het pedaal aan je telefoon, tablet of computer: pedalen die de pijltjestoetsen sturen en pedalen die Page Up en Page Down sturen, werken allebei. Omhoog en omlaag gaan door het nummer, en in een setlist gaan links en rechts naar het vorige en het volgende nummer. Een toetsenbord doet hetzelfde, en Ctrl+/ (⌘/ op een Mac) toont alle sneltoetsen.</p>
+		</details>
+		<details>
+			<summary><h4>Welke instrumenten krijgen akkoorddiagrammen?</h4></summary>
+			<p>Gitaar, ukelele, mandoline, banjo en keyboard, in standaardstemming en in de andere stemmingen die de app voor elk biedt, zoals drop D of open G op een gitaar. Kies je instrument en stemming door hun namen naast de akkoorddiagrammen van een nummer te selecteren, of op het tabblad <em>Akkoorden</em>: het is één keuze voor de hele app, en de tuner gebruikt die ook. Zeven- en achtsnarige gitaren, basgitaren en viool hebben een tuner maar geen akkoorddiagrammen.</p>
+			<p>Wil je een akkoord anders spelen, selecteer het dan in een nummer of op het tabblad <em>Akkoorden</em> en kies een andere greep. De greep die je kiest, wordt in elk nummer gebruikt, tenzij een nummer zijn eigen greep definieert.</p>
+		</details>
+		<details>
+			<summary><h4>Waarom ziet een tab er anders uit dan de tab die ik heb geïmporteerd?</h4></summary>
+			<p>Tabs worden verplaatst naar jouw instrument en stemming, een octaaf hoger of lager waar een noot buiten de hals zou vallen, en een regel onder de tab vertelt wat er is gedaan. Een nummer met tabs voor meerdere instrumenten toont alleen die voor het jouwe. Met een keyboard of viool gekozen zijn tabs verborgen; met <em>Anders</em> worden ze getoond zoals ze geschreven zijn. Het bestand van het nummer wordt nooit gewijzigd.</p>
+		</details>
+		<h3 class="topic">Tuner</h3>
+		<details>
+			<summary><h4>Hoe gebruik ik de tuner?</h4></summary>
+			<p>Open de <em>Tuner</em> (onder <em>Tools</em> als er geen ruimte is voor elk tabblad) en kies je instrument en de stemming ervan. Open je hem zelf, dan wordt de eerste keer om toegang tot de microfoon gevraagd; kies anders <em>Microfoon gebruiken</em>. Speel één snaar tegelijk: de noot die je speelt wordt getoond met hoeveel cent die te laag of te hoog is, en elke snaar wordt afgevinkt zodra die gestemd is. Selecteer een snaar om in plaats daarvan de noot te horen. De tuner is ook een knop naast de akkoorddiagrammen van elk nummer, of in het menu van het nummer als die niet worden getoond, zodat je kunt stemmen zonder het nummer te verlaten. Het is één instrument voor de hele app, dus de akkoorddiagrammen volgen dezelfde keuze.</p>
+			<p>De referentietoonhoogte kan op het tabblad worden ingesteld van 415 tot 466 Hz, als je band niet op A = 440 Hz stemt.</p>
+		</details>
+		<details>
+			<summary><h4>De tuner hoort me niet.</h4></summary>
+			<p>Campfire heeft je toestemming nodig om de microfoon te gebruiken. Heb je nee gezegd, kies dan <em>Instellingen openen</em> of <em>Opnieuw vragen</em> op de tuner en sta het toe; in een browser sta je de microfoon toe in de site-instellingen naast het adres. Wordt de microfoon gebruikt door een gesprek of een andere app, beëindig dat dan eerst. Zegt de tuner dat hij helemaal niets hoort, controleer dan of de microfoon niet gedempt is, en op een computer of de juiste invoer is gekozen in de geluidsinstellingen van het systeem. Op Windows kunnen audioverbeteringen een aangehouden noot als ruis verwijderen: kies <em>Geluidsinstellingen openen</em> op de tuner en zet ze uit voor je microfoon. De referentietonen kunnen ook zonder microfoon worden afgespeeld.</p>
+		</details>
+		<details>
+			<summary><h4>Neemt de tuner me op?</h4></summary>
+			<p>Nee. Het geluid wordt op je apparaat geanalyseerd zodra het binnenkomt en daarna weggegooid: er wordt niets opgenomen, opgeslagen of ergens naartoe gestuurd. De microfoon staat alleen aan terwijl de tuner op het scherm staat en de app op de voorgrond is, dus de opname-indicator van je systeem brandt precies dan. Gebruik je hem nooit, zet dan <em>Tuner</em> uit in <em>Instellingen → Functies</em>, en Campfire vraagt helemaal nooit om de microfoon.</p>
+		</details>
+		<h3 class="topic">Opslag, synchronisatie en back-up</h3>
+		<details>
+			<summary><h4>Waar worden mijn nummers bewaard?</h4></summary>
+			<p>Op je apparaat, in de eigen opslag van de app. Campfire heeft geen account en geen server: je nummers verlaten je apparaat nooit, tenzij je ze deelt of exporteert, of synchronisatie aanzet.</p>
+		</details>
+		<details>
+			<summary><h4>Hoe maak ik een back-up van mijn bibliotheek of zet ik die over naar een ander apparaat?</h4></summary>
+			<p>Er zijn twee manieren:</p>
+			<ul>
+				<li><strong>Exporteren:</strong> kies <em>Bibliotheek exporteren als zip</em> in de instellingen en sla het archief op waar je maar wilt. Importeer dat archief op het andere apparaat, of bewaar het als back-up. Losse nummers en setlists deel je in plaats daarvan vanuit hun eigen menu.</li>
+				<li><strong>Synchroniseren:</strong> verbind je Dropbox-account in de instellingen, en Campfire houdt de bibliotheek in realtime gelijk op elk apparaat dat ermee verbonden is: een wijziging op het ene apparaat verschijnt binnen enkele seconden op de andere waarop Campfire open is. Synchronisatie staat uit totdat je die aanzet.</li>
+			</ul>
+		</details>
+		<details>
+			<summary><h4>Hoe werkt synchronisatie, en wat kan Campfire in mijn Dropbox zien?</h4></summary>
+			<p>Campfire heeft alleen toegang tot zijn eigen map, <em>Apps/Campfire Sync</em>, en tot niets anders in je Dropbox. De bestanden gaan rechtstreeks tussen je apparaat en Dropbox. <em>Verbinding verbreken</em> in de instellingen stopt de synchronisatie zonder iets te verwijderen, op je apparaat noch in Dropbox. Het <a href="../privacy/">privacybeleid</a> bevat de details.</p>
+		</details>
+		<details>
+			<summary><h4>Een synchronisatie vraagt of bestanden moeten worden verwijderd. Wat moet ik doen?</h4></summary>
+			<p>Campfire vraagt het voordat een synchronisatie wordt uitgevoerd die veel van je bestanden tegelijk zou verwijderen, omdat dat meestal betekent dat een map per ongeluk is verplaatst of leeggemaakt. Wilde je ze niet verwijderen, kies dan de optie die ze bewaart, en ze worden teruggezet.</p>
+		</details>
+		<details>
+			<summary><h4>Hoe verwijder ik mijn gegevens?</h4></summary>
+			<p>Om je hele bibliotheek te verwijderen, open je de instellingen, ga je naar het tabblad <em>Bibliotheek</em>, selecteer je onder <em>Op dit apparaat</em> de rij die toont hoeveel nummers en setlists je hebt, typ je <em>DELETE</em> en bevestig je. Is synchronisatie met Dropbox verbonden, dan worden je nummers en setlists hiermee ook verwijderd uit de map <em>Apps/Campfire Sync</em> en van elk ander apparaat dat ermee gesynchroniseerd is, dus kies eerst <em>Verbinding verbreken</em> als je alleen dit apparaat wilt leegmaken. Met <em>Cache van albumhoezen</em> op hetzelfde scherm verwijder je de albumhoezen die op het apparaat worden bewaard.</p>
+			<p>Als je de app verwijdert, wordt alles van het apparaat gewist. Heb je synchronisatie gebruikt zonder eerst je bibliotheek te verwijderen, verwijder dan ook de map <em>Apps/Campfire Sync</em> in je Dropbox. Ik heb geen kopie van je gegevens, dus er is voor mij niets te verwijderen.</p>
+		</details>
+		<h2>Privacy</h2>
+		<p>Campfire bevat geen advertenties, geen analytics en geen tracking, en wat de tuner hoort, verlaat je apparaat nooit. Lees het <a href="../privacy/">privacybeleid</a> voor meer informatie.</p>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Broncode</a>
+			<ul class="language-links" translate="no" aria-label="Taal">
+				<li><a href="../../support/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../cs/support/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../de/support/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../es/support/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../fr/support/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../he/support/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../hu/support/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../it/support/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="./" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li>
+				<li><a href="../../pl/support/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../pt/support/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../ro/support/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../sk/support/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="../../uk/support/" hreflang="uk" lang="uk">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>
