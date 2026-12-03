@@ -167,7 +167,7 @@
 			try { picked = localStorage.getItem("language"); } catch (e) {}
 			// Older browsers still name Hebrew by its retired code, iw.
 			var codes = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }));
-			return codes.filter(function (code) { return /^(cs|de|en|es|fr|he|hu|it|nl|pl|pt|ro|sk|uk)$/.test(code); })[0] || "en";
+			return codes.filter(function (code) { return /^(cs|de|el|en|es|fr|he|hu|it|nl|pl|pt|ro|sk|uk)$/.test(code); })[0] || "en";
 		}());
 		var texts = {
 			cs: {
@@ -225,6 +225,34 @@
 				aboutLink: "Zu campfire-songbook.com",
 				platform: { android: "Campfire für Android", ios: "Campfire für iOS", ipados: "Campfire für iPadOS", windows: "Campfire für Windows", macos: "Campfire für macOS", linux: "Campfire für Linux", "": "Falls es auf diesem Gerät installiert ist" },
 				store: { android: "Jetzt bei Google Play", ios: "Laden im App Store", windows: "Aus dem Microsoft Store laden", macos: "Laden im Mac App Store", linux: "Von GitHub herunterladen", "": "Wähle deine Plattform" }
+			},
+			el: {
+				song: "Κοινόχρηστο τραγούδι",
+				setlist: "Κοινόχρηστη setlist",
+				untitled: "Κοινοποιήθηκε από το Campfire",
+				untitledSong: "Τραγούδι χωρίς τίτλο",
+				untitledSetlist: "Setlist χωρίς τίτλο",
+				ledeSong: "Άνοιξέ το στο Campfire για να το προσθέσεις στα τραγούδια σου.",
+				ledeSetlist: "Άνοιξέ την στο Campfire για να προσθέσεις τη setlist και τα τραγούδια της στη βιβλιοθήκη σου.",
+				newer: "Αυτός ο σύνδεσμος δημιουργήθηκε με νεότερη έκδοση του Campfire. Η εφαρμογή web είναι πάντα ενημερωμένη, αλλά η εγκατεστημένη εφαρμογή πρέπει να ενημερωθεί για να τον ανοίξει.",
+				incomplete: "Αυτός ο σύνδεσμος δεν είναι πλήρης.",
+				askAgain: "Ζήτησε από όποιον τον έστειλε να τον στείλει ξανά.",
+				openApp: "Άνοιγμα στην εφαρμογή",
+				getApp: "Λήψη εφαρμογής",
+				openWeb: "Άνοιγμα στην εφαρμογή web",
+				openWebPlain: "Άνοιγμα εφαρμογής web",
+				web: "Λειτουργεί σε αυτόν τον browser, χωρίς εγκατάσταση",
+				notInstalled: "Δεν είναι εγκατεστημένη;",
+				outdated: "Χρειάζεται ενημέρωση;",
+				afterInstall: "Το Campfire ανοίγει τον σύνδεσμο μετά την εγκατάσταση.",
+				copied: "Αντιγράψαμε τον σύνδεσμο, ώστε το Campfire να μπορεί να τον ανοίξει μετά την εγκατάσταση.",
+				download: "Λήψη του αρχείου",
+				downloadHint: "Μπορείς επίσης να το εισαγάγεις από την εφαρμογή, αφού την ανοίξεις.",
+				inAppBrowser: "Αν τα κουμπιά δεν κάνουν τίποτα, άνοιξε αυτή τη σελίδα στον browser σου.",
+				about: "Το Campfire είναι μια δωρεάν εφαρμογή για στίχους και συγχορδίες, σε κάθε πλατφόρμα και στον browser.",
+				aboutLink: "Μετάβαση στο campfire-songbook.com",
+				platform: { android: "Campfire για Android", ios: "Campfire για iOS", ipados: "Campfire για iPadOS", windows: "Campfire για Windows", macos: "Campfire για macOS", linux: "Campfire για Linux", "": "Αν είναι εγκατεστημένη σε αυτή τη συσκευή" },
+				store: { android: "Απόκτησέ το στο Google Play", ios: "Λήψη από το App Store", windows: "Λήψη από το Microsoft Store", macos: "Λήψη από το Mac App Store", linux: "Λήψη από το GitHub", "": "Επίλεξε την πλατφόρμα σου" }
 			},
 			en: {
 				song: "Shared song",

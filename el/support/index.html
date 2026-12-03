@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="el">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker is a <details>, closed by a click anywhere else or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		(function (d, l) {
+			var languages = ["cs", "de", "el", "en", "es", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = d.querySelectorAll(blocks);
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line && !elements[index].closest(".site-header")) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll("details.languages[open]").forEach(function (picker) { if (!picker.contains(event.target)) picker.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll("details.languages[open]").forEach(function (picker) { picker.open = false; picker.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = d.querySelectorAll(blocks)[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Υποστήριξη – Campfire</title>
+	<meta name="description" content="Απαντήσεις σε συχνές ερωτήσεις για το Campfire και τρόποι επικοινωνίας.">
+	<link rel="canonical" href="https://campfire-songbook.com/el/support/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/">
+	<link rel="alternate" hreflang="el" href="https://campfire-songbook.com/el/support/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/support/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/support/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/support/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/support/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/support/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/support/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/support/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/support/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/support/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="el_GR">
+	<meta property="og:url" content="https://campfire-songbook.com/el/support/">
+	<meta property="og:title" content="Υποστήριξη – Campfire">
+	<meta property="og:description" content="Απαντήσεις σε συχνές ερωτήσεις για το Campfire και τρόποι επικοινωνίας.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=6387831d">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Το Campfire σε φορητό υπολογιστή και κινητό">
+	<meta name="twitter:card" content="summary_large_image">
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		"mainEntity": [
+			{
+				"@type": "Question",
+				"name": "Είναι δωρεάν το Campfire;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ναι. Δεν έχει διαφημίσεις, συνδρομή, αγορές εντός εφαρμογής ή όριο τραγουδιών, ούτε λογαριασμό που πρέπει να δημιουργήσεις. Είναι ανοιχτού κώδικα με την άδεια Mozilla Public License 2.0, με τον πηγαίο κώδικά του στο GitHub, και συντηρείται από δωρεές."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Σε ποιες πλατφόρμες λειτουργεί το Campfire;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Σε Android, iOS, iPadOS, Windows, macOS και Linux, καθώς και σε κάθε σύγχρονο browser, χωρίς καμία εγκατάσταση. Είναι παντού η ίδια εφαρμογή, και μια βιβλιοθήκη που συγχρονίζεται μέσω Dropbox μένει ίδια σε όλες. Η έκδοση για browser παίρνει πρώτη τις νέες λειτουργίες, και οι άλλες μπορεί να χρειαστούν λίγες ημέρες για να την προλάβουν. Στην ενότητα λήψης θα βρεις συνδέσμους για κάθε έκδοση."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Λειτουργεί το Campfire εκτός σύνδεσης;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ναι. Τα τραγούδια και οι setlist σου αποθηκεύονται στη συσκευή σου, οπότε όλα όσα χρησιμοποιείς στη σκηνή λειτουργούν χωρίς σύνδεση, μαζί με τον μετρονόμο και το κουρδιστήρι. Και η εφαρμογή web ανοίγει εκτός σύνδεσης, αφού ανοίξει μία φορά με σύνδεση. Η σύνδεση χρειάζεται μόνο για τον συγχρονισμό μέσω Dropbox, τους κοινόχρηστους συνδέσμους, την ανάγνωση μιας σελίδας από τον σύνδεσμό της, τη λήψη μιας εικόνας από τον σύνδεσμό της και την αναζήτηση στοιχείων τραγουδιών και εξωφύλλων."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Πώς ξαναβλέπω τις ερωτήσεις της αρχικής ρύθμισης;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Επίλεξε Ρύθμιση από την αρχή κάτω από τη Βοήθεια στις Ρυθμίσεις → Σχετικά, για να διαλέξεις βήμα βήμα την εμφάνιση, το όργανο, τη γραφή συγχορδιών και τις λειτουργίες που θέλεις."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Μπορώ να κρύψω τα μέρη της εφαρμογής που δεν χρησιμοποιώ;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ναι. Στις Ρυθμίσεις → Λειτουργίες ενεργοποιείς και απενεργοποιείς τα τραγούδια, τις setlist, τα συνημμένα, τις τυχαίες επιλογές, τον μετρονόμο, το κουρδιστήρι, τις καρτέλες Συγχορδίες και Κλίμακες, τα εξώφυλλα, την αναζήτηση στοιχείων τραγουδιών στο διαδίκτυο, τις εικόνες από συνδέσμους και τις σελίδες από συνδέσμους. Οι συγχορδίες ενός τραγουδιού και τα διαγράμματά τους ρυθμίζονται στην καρτέλα Τραγούδι των ρυθμίσεων. Η απενεργοποίηση απλώς κρύβει κάτι: τίποτα δεν διαγράφεται, και όλα επιστρέφουν όπως ήταν όταν τα ενεργοποιήσεις ξανά."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Πώς προσθέτω τραγούδια;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Υπάρχουν τέσσερις τρόποι: Επικόλληση: αντίγραψε τις συγχορδίες και τους στίχους ενός τραγουδιού από οποιονδήποτε ιστότοπο, όσο ακατάστατα κι αν είναι, και επίλεξε Επικόλληση από το πρόχειρο στο μενού Νέο τραγούδι της λίστας τραγουδιών, ή πάτησε εκεί Ctrl+V (⌘V σε Mac). Το Campfire συμμαζεύει το κείμενο σε τραγούδι, αφήνοντας έξω τα μενού, τις διαφημίσεις και τα σχόλια της σελίδας, και το ανοίγει στον επεξεργαστή: έλεγξε τον τίτλο και τον καλλιτέχνη και μετά κάνε αποθήκευση. Αν άφησε έξω πάρα πολλά, επίλεξε Χρήση όλης της σελίδας. Κοινοποίηση: σε Android, iOS και iPadOS, κοινοποίησε στο Campfire τη σελίδα ενός φύλλου συγχορδιών από τον browser σου, το κείμενό της ή ένα αρχείο από άλλη εφαρμογή. Μια σελίδα που κοινοποιείται ή επικολλάται μόνο ως σύνδεσμος διαβάζεται στη συσκευή σου, και στον υπολογιστή· η εφαρμογή web δεν μπορεί να τη διαβάσει, οπότε εκεί αντίγραψε το κείμενο της σελίδας. Εισαγωγή: επίλεξε Εισαγωγή τραγουδιών, εγγράφων ή αρχείων zip… στην καρτέλα Βιβλιοθήκη των ρυθμίσεων, ή σύρε αρχεία πάνω στην εφαρμογή. Το Campfire διαβάζει αρχεία ChordPro (.cho, .chopro, .chordpro, .crd, .chord και .pro), απλά .txt, έγγραφα PDF και Word .docx, αρχεία zip που τα περιέχουν, και αντίγραφα ασφαλείας από άλλες εφαρμογές τραγουδιών. Πριν γραφτεί οτιδήποτε, βλέπεις τι περιέχει η εισαγωγή, μπορείς να αφήσεις αρχεία έξω, και επιλέγεις αν ένα τραγούδι με όνομα που υπάρχει ήδη θα αριθμηθεί ή θα αντικαταστήσει το δικό σου. Γράψιμο: δημιούργησε ένα τραγούδι στον ενσωματωμένο επεξεργαστή της εφαρμογής."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Μπορώ να μεταφέρω τη βιβλιοθήκη μου από άλλη εφαρμογή τραγουδιών;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ναι. Το Campfire εισάγει τα αντίγραφα ασφαλείας και τα αρχεία τραγουδιών άλλων εφαρμογών, όπως αντίγραφα .sbpbackup, σετ .sbp, αρχεία .onsong και τα τραγούδια σε εξαγωγές JSON, μαζί με μελωδίες ABC και αρχεία ChordPro από οποιαδήποτε εφαρμογή. Βάλε πολλά αρχεία σε ένα αρχείο zip για να τα φέρεις όλα με τη μία. Κάθε τραγούδι γίνεται αρχείο ChordPro, και τα σετ γίνονται setlist."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Μπορώ να εισαγάγω ένα φύλλο συγχορδιών σε PDF ή Word;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ναι. Κάνε εισαγωγή ενός .pdf ή .docx από την επιλογή αρχείων, με μεταφορά και απόθεση ή μέσα σε αρχείο zip· σε Android, iOS και iPadOS μπορείς και να το κοινοποιήσεις στο Campfire. Τα απλά αρχεία κειμένου, καθώς και το κείμενο που επικολλάς ή κοινοποιείς, μετατρέπονται με τον ίδιο τρόπο. Το Campfire εξάγει το κείμενο και κάνει ό,τι καλύτερο μπορεί για να τοποθετήσει τις συγχορδίες πάνω από τους στίχους και να αναγνωρίσει μέρη, έναν τίτλο και οδηγίες εκτέλεσης. Όλα γίνονται στη συσκευή σου, χωρίς διαδικτυακή υπηρεσία: ένα μικρό μοντέλο ενσωματωμένο στην εφαρμογή αφήνει έξω ό,τι δεν είναι το τραγούδι, όπως την κεφαλίδα και το υποσέλιδο μιας τυπωμένης σελίδας. Το αρχικό έγγραφο δεν διατηρείται. Το αποτέλεσμα είναι ένα κανονικό τραγούδι στη βιβλιοθήκη σου, και το μήνυμα της εισαγωγής σου λέει πόσα τραγούδια μετατράπηκαν. Αξίζει να τα ελέγξεις στον επεξεργαστή, ειδικά όταν η αρχική διάταξη είναι ασυνήθιστη. Ένα έγγραφο με πολλά τραγούδια που έχουν σαφείς τίτλους μπορεί να χωριστεί σε πολλά τραγούδια. Σαρωμένες σελίδες, προστατευμένα PDF και παλιά αρχεία .doc δεν διαβάζονται: χρησιμοποίησε ένα PDF με κείμενο που επιλέγεται ή αποθήκευσε το αρχείο Word ως .docx. Μπορεί να διαβαστεί ξανά και ένα PDF που έφτιαξε το Campfire, αλλά κρατά μόνο ό,τι είναι τυπωμένο, οπότε για να μεταφέρεις τραγούδια από τη μία βιβλιοθήκη στην άλλη κοινοποίησέ τα ως αρχεία ChordPro ή zip."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Διέγραψα τα τραγούδια επίδειξης και τα θέλω πίσω.",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Επίλεξε Προσθήκη βιβλιοθήκης επίδειξης στην καρτέλα Βιβλιοθήκη των ρυθμίσεων."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Πώς αλλάζω πολλά τραγούδια μαζί;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Άνοιξε το μενού ενός από αυτά (πάτησε τις τρεις τελείες του, πάτησέ το παρατεταμένα ή κάνε δεξί κλικ πάνω του σε υπολογιστή) και επίλεξε Επιλογή πολλών. Τσέκαρε τα υπόλοιπα, ή χρησιμοποίησε την Επιλογή όλων σε όσα δείχνουν η αναζήτηση και τα φίλτρα, και μετά βάλε τους ετικέτες, πρόσθεσέ τα σε setlist, όρισε τη γλώσσα τους ή κοινοποίησέ τα μαζί. Όταν τελειώσεις, επίλεξε Τέλος. Τα τραγούδια δεν διαγράφονται ποτέ μαζικά."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Πώς συμπληρώνω το άλμπουμ, το έτος ή τους δημιουργούς ενός τραγουδιού;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Επίλεξε Επεξεργασία στοιχείων στο μενού του τραγουδιού και μετά Εύρεση στοιχείων στο διαδίκτυο. Το Campfire ψάχνει στο MusicBrainz και στο iTunes ηχογραφήσεις που ταιριάζουν με τον τίτλο και τον καλλιτέχνη, και η Συμπλήρωση αντιγράφει στη φόρμα αυτήν που διαλέγεις· τίποτα δεν αλλάζει μέχρι να κάνεις αποθήκευση. Αν προτιμάς να μη σου το προτείνει, απενεργοποίησε τα Στοιχεία τραγουδιών online στις Ρυθμίσεις → Λειτουργίες."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Πώς στέλνω μια setlist στην μπάντα μου;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Κοινοποίησέ την ως σύνδεσμο. Επίλεξε Κοινοποίηση setlist στο μενού της setlist, διάλεξε Σύνδεσμος και μετά Δημιουργία συνδέσμου, και στείλε τον σύνδεσμο ή δείξε τον κωδικό QR του. Μπορεί να τον ανοίξει ο καθένας: με το Campfire εγκατεστημένο ανοίγει η εισαγωγή, που δείχνει τη setlist και τα τραγούδια της πριν προστεθεί οτιδήποτε· χωρίς το Campfire, η σελίδα του συνδέσμου βοηθά να εγκατασταθεί στη συσκευή ή ανοίγει τη setlist στην εφαρμογή web. Ένα μεμονωμένο τραγούδι κοινοποιείται με τον ίδιο τρόπο, με την Κοινοποίηση τραγουδιού. Οι σύνδεσμοι δημιουργούνται από το δικό σου Dropbox, οπότε ο πρώτος σού ζητά να το συνδέσεις, κάτι που συγχρονίζει και τη βιβλιοθήκη σου. Ένας σύνδεσμος δίνει πάντα την τελευταία εκδοχή: όταν αλλάζεις τη setlist ή τα τραγούδια της, τα μέλη της μπάντας σου ανοίγουν ξανά τον ίδιο σύνδεσμο για να ενημερώσουν τα αντίγραφά τους. Στις Ρυθμίσεις → Βιβλιοθήκη → Κοινόχρηστοι σύνδεσμοι βλέπεις όλα όσα κοινοποιείς, και με τη Διακοπή κοινοποίησης ένας σύνδεσμος παύει να λειτουργεί."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Λειτουργεί το Campfire με πεντάλ αλλαγής σελίδας;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ναι. Σύνδεσε το πεντάλ με το κινητό, το tablet ή τον υπολογιστή σου: λειτουργούν και τα πεντάλ που στέλνουν τα βελάκια και όσα στέλνουν Page Up και Page Down. Με το πάνω και το κάτω προχωράς μέσα στο τραγούδι, και σε μια setlist με το αριστερό και το δεξί πηγαίνεις στο προηγούμενο και στο επόμενο τραγούδι. Το ίδιο κάνει και ένα πληκτρολόγιο, και το Ctrl+/ (⌘/ σε Mac) δείχνει όλες τις συντομεύσεις πληκτρολογίου."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Για ποια όργανα υπάρχουν διαγράμματα συγχορδιών;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Για κιθάρα, γιουκαλίλι, μαντολίνο, μπάντζο και πλήκτρα, στο τυπικό κούρδισμα και στα άλλα κουρδίσματα που προσφέρει η εφαρμογή για το καθένα, όπως drop D ή open G στην κιθάρα. Διάλεξε το όργανο και το κούρδισμά σου πατώντας τα ονόματά τους δίπλα στα διαγράμματα συγχορδιών οποιουδήποτε τραγουδιού ή στην καρτέλα Συγχορδίες: είναι μία επιλογή για όλη την εφαρμογή, και τη χρησιμοποιεί και το κουρδιστήρι. Οι επτάχορδες και οκτάχορδες κιθάρες, τα μπάσα και το βιολί έχουν κουρδιστήρι αλλά όχι διαγράμματα συγχορδιών. Για να παίξεις μια συγχορδία αλλιώς, πάτησέ τη σε ένα τραγούδι ή στην καρτέλα Συγχορδίες και διάλεξε άλλο σχήμα. Αυτό που διαλέγεις χρησιμοποιείται σε κάθε τραγούδι, εκτός αν ένα τραγούδι ορίζει το δικό του."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Γιατί μια ταμπλατούρα φαίνεται διαφορετική από αυτή που εισήγαγα;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Οι ταμπλατούρες μεταφέρονται στο όργανο και το κούρδισμά σου, μία οκτάβα πάνω ή κάτω όπου μια νότα θα έβγαινε από το μπράτσο, και μια γραμμή κάτω από την ταμπλατούρα λέει τι έγινε. Ένα τραγούδι με ταμπλατούρες για πολλά όργανα δείχνει μόνο αυτή για το δικό σου. Με πλήκτρα ή βιολί οι ταμπλατούρες κρύβονται· με το Άλλο εμφανίζονται όπως είναι γραμμένες. Το αρχείο του τραγουδιού δεν αλλάζει ποτέ."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Πώς χρησιμοποιώ το κουρδιστήρι;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Άνοιξε το Κουρδιστήρι (μέσα στα Εργαλεία όταν δεν υπάρχει χώρος για όλες τις καρτέλες) και διάλεξε το όργανό σου και το κούρδισμά του. Όταν το ανοίγεις με ένα άγγιγμα, την πρώτη φορά ζητά να χρησιμοποιήσει το μικρόφωνο· αλλιώς πάτησε Χρήση μικροφώνου. Παίξε μία χορδή τη φορά: εμφανίζεται η νότα που παίζεις και πόσα σεντ είναι χαμηλά ή ψηλά, και κάθε χορδή τσεκάρεται μόλις κουρδιστεί. Πάτησε μια χορδή για να ακούσεις τη νότα της. Το κουρδιστήρι είναι επίσης ένα κουμπί δίπλα στα διαγράμματα συγχορδιών κάθε τραγουδιού, ή στο μενού του τραγουδιού όπου αυτά δεν εμφανίζονται, οπότε μπορείς να κουρδίσεις χωρίς να βγεις από το τραγούδι. Το όργανο είναι ένα για όλη την εφαρμογή, οπότε την ίδια επιλογή ακολουθούν και τα διαγράμματα συγχορδιών. Ο τόνος αναφοράς ρυθμίζεται στην καρτέλα από 415 έως 466 Hz, αν η μπάντα σου δεν κουρδίζει στο A = 440 Hz."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Το κουρδιστήρι δεν με ακούει.",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Το Campfire χρειάζεται την άδειά σου για να χρησιμοποιήσει το μικρόφωνο. Αν αρνήθηκες, πάτησε Άνοιγμα ρυθμίσεων ή Νέο αίτημα στο κουρδιστήρι και δώσε την άδεια· σε browser, επίτρεψε το μικρόφωνο στις ρυθμίσεις ιστοτόπου δίπλα στη διεύθυνση. Αν το μικρόφωνο χρησιμοποιείται από μια κλήση ή άλλη εφαρμογή, τερμάτισέ την πρώτα. Αν το κουρδιστήρι λέει ότι δεν ακούγεται τίποτα, έλεγξε ότι το μικρόφωνο δεν είναι σε σίγαση και, σε υπολογιστή, ότι είναι επιλεγμένη η σωστή είσοδος στις ρυθμίσεις ήχου του συστήματος. Στα Windows, οι «Βελτιώσεις ήχου» μπορεί να αφαιρούν μια παρατεταμένη νότα ως θόρυβο: πάτησε Άνοιγμα ρυθμίσεων ήχου στο κουρδιστήρι και απενεργοποίησέ τες για το μικρόφωνό σου. Οι τόνοι αναφοράς ακούγονται και χωρίς μικρόφωνο."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Με ηχογραφεί το κουρδιστήρι;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Όχι. Ο ήχος αναλύεται στη συσκευή σου τη στιγμή που φτάνει και μετά απορρίπτεται: τίποτα δεν ηχογραφείται, δεν αποθηκεύεται και δεν στέλνεται πουθενά. Το μικρόφωνο είναι ανοιχτό μόνο όσο το κουρδιστήρι είναι στην οθόνη και η εφαρμογή σε πρώτο πλάνο, οπότε η ένδειξη εγγραφής του συστήματός σου είναι αναμμένη ακριβώς τότε. Αν δεν το χρησιμοποιείς ποτέ, απενεργοποίησε το Κουρδιστήρι στις Ρυθμίσεις → Λειτουργίες και το Campfire δεν θα ζητήσει ποτέ το μικρόφωνο."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Πού αποθηκεύονται τα τραγούδια μου;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Στη συσκευή σου, μέσα στον αποθηκευτικό χώρο της ίδιας της εφαρμογής. Το Campfire δεν έχει λογαριασμό ούτε διακομιστή: τα τραγούδια σου δεν φεύγουν ποτέ από τη συσκευή σου, εκτός αν τα κοινοποιήσεις ή τα εξαγάγεις, ή αν ενεργοποιήσεις τον συγχρονισμό."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Πώς κρατώ αντίγραφο της βιβλιοθήκης μου ή πώς τη μεταφέρω σε άλλη συσκευή;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Υπάρχουν δύο τρόποι: Εξαγωγή: επίλεξε Εξαγωγή βιβλιοθήκης ως zip στις ρυθμίσεις και αποθήκευσε το αρχείο όπου θέλεις. Κάνε εισαγωγή αυτού του αρχείου στην άλλη συσκευή, ή κράτησέ το ως αντίγραφο ασφαλείας. Τα μεμονωμένα τραγούδια και οι setlist κοινοποιούνται από τα δικά τους μενού. Συγχρονισμός: σύνδεσε τον λογαριασμό σου στο Dropbox από τις ρυθμίσεις, και το Campfire κρατά τη βιβλιοθήκη ίδια σε κάθε συσκευή που είναι συνδεδεμένη με αυτόν, σε πραγματικό χρόνο: μια αλλαγή που γίνεται στη μία εμφανίζεται μέσα σε δευτερόλεπτα στις άλλες που έχουν ανοιχτό το Campfire. Ο συγχρονισμός είναι ανενεργός μέχρι να τον ενεργοποιήσεις."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Πώς λειτουργεί ο συγχρονισμός, και τι μπορεί να δει το Campfire στο Dropbox μου;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Το Campfire έχει πρόσβαση μόνο στον δικό του φάκελο, Apps/Campfire Sync, και σε τίποτα άλλο στο Dropbox σου. Τα αρχεία μεταφέρονται απευθείας ανάμεσα στη συσκευή σου και το Dropbox. Η Αποσύνδεση στις ρυθμίσεις σταματά τον συγχρονισμό χωρίς να διαγράψει τίποτα, ούτε στη συσκευή σου ούτε στο Dropbox. Τις λεπτομέρειες θα τις βρεις στην πολιτική απορρήτου."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ένας συγχρονισμός ρωτά αν θα διαγράψει αρχεία. Τι να κάνω;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Το Campfire ρωτά πριν εκτελέσει έναν συγχρονισμό που θα διέγραφε πολλά αρχεία σου μαζί, γιατί αυτό συνήθως σημαίνει ότι ένας φάκελος μετακινήθηκε ή άδειασε κατά λάθος. Αν δεν ήθελες να τα διαγράψεις, διάλεξε την επιλογή που τα κρατά, και θα αντιγραφούν ξανά πίσω."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Πώς διαγράφω τα δεδομένα μου;",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Για να διαγράψεις όλη τη βιβλιοθήκη σου, άνοιξε τις ρυθμίσεις, πήγαινε στην καρτέλα Βιβλιοθήκη και, κάτω από το Σε αυτή τη συσκευή, πάτησε τη γραμμή που δείχνει πόσα τραγούδια και setlist έχεις, γράψε DELETE και επιβεβαίωσε. Αν ο συγχρονισμός με το Dropbox είναι συνδεδεμένος, αυτό διαγράφει τα τραγούδια και τις setlist σου και από τον φάκελο Apps/Campfire Sync και από κάθε άλλη συσκευή που συγχρονίζεται με αυτόν, οπότε επίλεξε πρώτα Αποσύνδεση αν θέλεις να αδειάσεις μόνο αυτή τη συσκευή. Η Προσωρινή μνήμη εξωφύλλων στην ίδια οθόνη διαγράφει τα εξώφυλλα που διατηρούνται στη συσκευή. Η απεγκατάσταση της εφαρμογής αφαιρεί τα πάντα από τη συσκευή. Αν χρησιμοποίησες τον συγχρονισμό χωρίς να διαγράψεις πρώτα τη βιβλιοθήκη σου, διάγραψε και τον φάκελο Apps/Campfire Sync στο Dropbox σου. Δεν έχω κανένα αντίγραφο των δεδομένων σου, οπότε δεν υπάρχει τίποτα να διαγράψω εγώ."
+				}
+			}
+		]
+	}
+	</script>
+	<link rel="icon" href="../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="stylesheet" href="../../assets/site.css?v=b487c47f">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Απόκτησέ το στο Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Λήψη από το App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Λήψη για Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Λήψη για macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Λήψη για Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../"><img src="../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Κύριο μενού">
+			<a class="optional" href="../#download">Λήψη</a>
+			<a class="optional" href="./" aria-current="page">Υποστήριξη</a>
+			<a class="optional" href="../privacy/">Απόρρητο</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Γλώσσα: Ελληνικά"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>EL</span></summary>
+				<ul>
+					<li><a href="../../support/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../cs/support/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../de/support/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="./" hreflang="el" lang="el" aria-current="true">Ελληνικά</a></li>
+					<li><a href="../../es/support/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../fr/support/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../he/support/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../hu/support/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../it/support/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../../nl/support/" hreflang="nl" lang="nl">Nederlands</a></li>
+					<li><a href="../../pl/support/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../pt/support/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../ro/support/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../sk/support/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="../../uk/support/" hreflang="uk" lang="uk">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../app/" target="_blank" rel="noopener">Άνοιγμα εφαρμογής web</a>
+			<a class="button small for-mobile" href="../#download" data-native>Λήψη εφαρμογής</a>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<h1>Υποστήριξη</h1>
+		<p>Το Campfire είναι μια δωρεάν εφαρμογή για προβολή και επεξεργασία στίχων και συγχορδιών, διαθέσιμη για Android, iOS, iPadOS, macOS, Windows, Linux και στο web. Αυτή η σελίδα απαντά στις πιο συχνές ερωτήσεις και σου λέει πώς να επικοινωνήσεις μαζί μου αν η δική σου δεν είναι ανάμεσά τους.</p>
+		<div class="contact">
+		<h2>Επικοινωνία</h2>
+		<p>Αν έχεις κάποια ερώτηση, βρήκες ένα πρόβλημα ή έχεις μια ιδέα για την εφαρμογή, <a href="mailto:pandulapeter@gmail.com?Subject=Campfire%20support" target="_top">στείλε μου email στο pandulapeter@gmail.com</a>. Ανάφερε τη συσκευή και την έκδοση του Campfire που χρησιμοποιείς (θα τη βρεις στην καρτέλα «Σχετικά» των ρυθμίσεων της εφαρμογής). Διαβάζω κάθε μήνυμα και συνήθως απαντώ μέσα σε λίγες ημέρες.</p>
+		<p>Αν έχεις λογαριασμό στο GitHub, μπορείς επίσης να <a href="https://github.com/pandulapeter/campfire/issues" target="_blank" rel="noopener">αναφέρεις ένα πρόβλημα στο GitHub</a>, όπου βρίσκεται και ο πηγαίος κώδικας της εφαρμογής.</p>
+		</div>
+		<h2 id="faq">Συχνές ερωτήσεις</h2>
+		<h3 class="topic">Πρώτα βήματα</h3>
+		<details>
+			<summary><h4>Είναι δωρεάν το Campfire;</h4></summary>
+			<p>Ναι. Δεν έχει διαφημίσεις, συνδρομή, αγορές εντός εφαρμογής ή όριο τραγουδιών, ούτε λογαριασμό που πρέπει να δημιουργήσεις. Είναι ανοιχτού κώδικα με την άδεια <a href="https://mozilla.org/MPL/2.0/" target="_blank" rel="noopener">Mozilla Public License 2.0</a>, με τον <a href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener">πηγαίο κώδικά του στο GitHub</a>, και συντηρείται από δωρεές.</p>
+		</details>
+		<details>
+			<summary><h4>Σε ποιες πλατφόρμες λειτουργεί το Campfire;</h4></summary>
+			<p>Σε Android, iOS, iPadOS, Windows, macOS και Linux, καθώς και σε κάθε σύγχρονο browser, χωρίς καμία εγκατάσταση. Είναι παντού η ίδια εφαρμογή, και μια βιβλιοθήκη που συγχρονίζεται μέσω Dropbox μένει ίδια σε όλες. Η έκδοση για browser παίρνει πρώτη τις νέες λειτουργίες, και οι άλλες μπορεί να χρειαστούν λίγες ημέρες για να την προλάβουν. Στην <a href="../#download">ενότητα λήψης</a> θα βρεις συνδέσμους για κάθε έκδοση.</p>
+		</details>
+		<details>
+			<summary><h4>Λειτουργεί το Campfire εκτός σύνδεσης;</h4></summary>
+			<p>Ναι. Τα τραγούδια και οι setlist σου αποθηκεύονται στη συσκευή σου, οπότε όλα όσα χρησιμοποιείς στη σκηνή λειτουργούν χωρίς σύνδεση, μαζί με τον μετρονόμο και το κουρδιστήρι. Και η εφαρμογή web ανοίγει εκτός σύνδεσης, αφού ανοίξει μία φορά με σύνδεση. Η σύνδεση χρειάζεται μόνο για τον συγχρονισμό μέσω Dropbox, τους κοινόχρηστους συνδέσμους, την ανάγνωση μιας σελίδας από τον σύνδεσμό της, τη λήψη μιας εικόνας από τον σύνδεσμό της και την αναζήτηση στοιχείων τραγουδιών και εξωφύλλων.</p>
+		</details>
+		<details>
+			<summary><h4>Πώς ξαναβλέπω τις ερωτήσεις της αρχικής ρύθμισης;</h4></summary>
+			<p>Επίλεξε <em>Ρύθμιση από την αρχή</em> κάτω από τη <em>Βοήθεια</em> στις <em>Ρυθμίσεις → Σχετικά</em>, για να διαλέξεις βήμα βήμα την εμφάνιση, το όργανο, τη γραφή συγχορδιών και τις λειτουργίες που θέλεις.</p>
+		</details>
+		<details>
+			<summary><h4>Μπορώ να κρύψω τα μέρη της εφαρμογής που δεν χρησιμοποιώ;</h4></summary>
+			<p>Ναι. Στις <em>Ρυθμίσεις → Λειτουργίες</em> ενεργοποιείς και απενεργοποιείς τα τραγούδια, τις setlist, τα συνημμένα, τις τυχαίες επιλογές, τον μετρονόμο, το κουρδιστήρι, τις καρτέλες <em>Συγχορδίες</em> και <em>Κλίμακες</em>, τα εξώφυλλα, την αναζήτηση στοιχείων τραγουδιών στο διαδίκτυο, τις εικόνες από συνδέσμους και τις σελίδες από συνδέσμους. Οι συγχορδίες ενός τραγουδιού και τα διαγράμματά τους ρυθμίζονται στην καρτέλα <em>Τραγούδι</em> των ρυθμίσεων. Η απενεργοποίηση απλώς κρύβει κάτι: τίποτα δεν διαγράφεται, και όλα επιστρέφουν όπως ήταν όταν τα ενεργοποιήσεις ξανά.</p>
+		</details>
+		<h3 class="topic">Προσθήκη τραγουδιών</h3>
+		<details>
+			<summary><h4>Πώς προσθέτω τραγούδια;</h4></summary>
+			<p>Υπάρχουν τέσσερις τρόποι:</p>
+			<ul>
+				<li><strong>Επικόλληση:</strong> αντίγραψε τις συγχορδίες και τους στίχους ενός τραγουδιού από οποιονδήποτε ιστότοπο, όσο ακατάστατα κι αν είναι, και επίλεξε <em>Επικόλληση από το πρόχειρο</em> στο μενού <em>Νέο τραγούδι</em> της λίστας τραγουδιών, ή πάτησε εκεί Ctrl+V (⌘V σε Mac). Το Campfire συμμαζεύει το κείμενο σε τραγούδι, αφήνοντας έξω τα μενού, τις διαφημίσεις και τα σχόλια της σελίδας, και το ανοίγει στον επεξεργαστή: έλεγξε τον τίτλο και τον καλλιτέχνη και μετά κάνε αποθήκευση. Αν άφησε έξω πάρα πολλά, επίλεξε <em>Χρήση όλης της σελίδας</em>.</li>
+				<li><strong>Κοινοποίηση:</strong> σε Android, iOS και iPadOS, κοινοποίησε στο Campfire τη σελίδα ενός φύλλου συγχορδιών από τον browser σου, το κείμενό της ή ένα αρχείο από άλλη εφαρμογή. Μια σελίδα που κοινοποιείται ή επικολλάται μόνο ως σύνδεσμος διαβάζεται στη συσκευή σου, και στον υπολογιστή· η εφαρμογή web δεν μπορεί να τη διαβάσει, οπότε εκεί αντίγραψε το κείμενο της σελίδας.</li>
+				<li><strong>Εισαγωγή:</strong> επίλεξε <em>Εισαγωγή τραγουδιών, εγγράφων ή αρχείων zip…</em> στην καρτέλα <em>Βιβλιοθήκη</em> των ρυθμίσεων, ή σύρε αρχεία πάνω στην εφαρμογή. Το Campfire διαβάζει αρχεία <a href="https://www.chordpro.org" target="_blank" rel="noopener">ChordPro</a> (<em>.cho</em>, <em>.chopro</em>, <em>.chordpro</em>, <em>.crd</em>, <em>.chord</em> και <em>.pro</em>), απλά <em>.txt</em>, έγγραφα PDF και Word <em>.docx</em>, αρχεία zip που τα περιέχουν, και αντίγραφα ασφαλείας από άλλες εφαρμογές τραγουδιών. Πριν γραφτεί οτιδήποτε, βλέπεις τι περιέχει η εισαγωγή, μπορείς να αφήσεις αρχεία έξω, και επιλέγεις αν ένα τραγούδι με όνομα που υπάρχει ήδη θα αριθμηθεί ή θα αντικαταστήσει το δικό σου.</li>
+				<li><strong>Γράψιμο:</strong> δημιούργησε ένα τραγούδι στον ενσωματωμένο επεξεργαστή της εφαρμογής.</li>
+			</ul>
+		</details>
+		<details>
+			<summary><h4>Μπορώ να μεταφέρω τη βιβλιοθήκη μου από άλλη εφαρμογή τραγουδιών;</h4></summary>
+			<p>Ναι. Το Campfire εισάγει τα αντίγραφα ασφαλείας και τα αρχεία τραγουδιών άλλων εφαρμογών, όπως αντίγραφα <em>.sbpbackup</em>, σετ <em>.sbp</em>, αρχεία <em>.onsong</em> και τα τραγούδια σε εξαγωγές JSON, μαζί με μελωδίες ABC και αρχεία ChordPro από οποιαδήποτε εφαρμογή. Βάλε πολλά αρχεία σε ένα αρχείο zip για να τα φέρεις όλα με τη μία. Κάθε τραγούδι γίνεται αρχείο ChordPro, και τα σετ γίνονται setlist.</p>
+		</details>
+		<details>
+			<summary><h4>Μπορώ να εισαγάγω ένα φύλλο συγχορδιών σε PDF ή Word;</h4></summary>
+			<p>Ναι. Κάνε εισαγωγή ενός <em>.pdf</em> ή <em>.docx</em> από την επιλογή αρχείων, με μεταφορά και απόθεση ή μέσα σε αρχείο zip· σε Android, iOS και iPadOS μπορείς και να το κοινοποιήσεις στο Campfire. Τα απλά αρχεία κειμένου, καθώς και το κείμενο που επικολλάς ή κοινοποιείς, μετατρέπονται με τον ίδιο τρόπο. Το Campfire εξάγει το κείμενο και κάνει ό,τι καλύτερο μπορεί για να τοποθετήσει τις συγχορδίες πάνω από τους στίχους και να αναγνωρίσει μέρη, έναν τίτλο και οδηγίες εκτέλεσης. Όλα γίνονται στη συσκευή σου, χωρίς διαδικτυακή υπηρεσία: ένα μικρό μοντέλο ενσωματωμένο στην εφαρμογή αφήνει έξω ό,τι δεν είναι το τραγούδι, όπως την κεφαλίδα και το υποσέλιδο μιας τυπωμένης σελίδας. Το αρχικό έγγραφο δεν διατηρείται.</p>
+			<p>Το αποτέλεσμα είναι ένα κανονικό τραγούδι στη βιβλιοθήκη σου, και το μήνυμα της εισαγωγής σου λέει πόσα τραγούδια μετατράπηκαν. Αξίζει να τα ελέγξεις στον επεξεργαστή, ειδικά όταν η αρχική διάταξη είναι ασυνήθιστη. Ένα έγγραφο με πολλά τραγούδια που έχουν σαφείς τίτλους μπορεί να χωριστεί σε πολλά τραγούδια. Σαρωμένες σελίδες, προστατευμένα PDF και παλιά αρχεία <em>.doc</em> δεν διαβάζονται: χρησιμοποίησε ένα PDF με κείμενο που επιλέγεται ή αποθήκευσε το αρχείο Word ως <em>.docx</em>. Μπορεί να διαβαστεί ξανά και ένα PDF που έφτιαξε το Campfire, αλλά κρατά μόνο ό,τι είναι τυπωμένο, οπότε για να μεταφέρεις τραγούδια από τη μία βιβλιοθήκη στην άλλη κοινοποίησέ τα ως αρχεία ChordPro ή zip.</p>
+		</details>
+		<details>
+			<summary><h4>Διέγραψα τα τραγούδια επίδειξης και τα θέλω πίσω.</h4></summary>
+			<p>Επίλεξε <em>Προσθήκη βιβλιοθήκης επίδειξης</em> στην καρτέλα <em>Βιβλιοθήκη</em> των ρυθμίσεων.</p>
+		</details>
+		<h3 class="topic">Διαχείριση τραγουδιών και setlist</h3>
+		<details>
+			<summary><h4>Πώς αλλάζω πολλά τραγούδια μαζί;</h4></summary>
+			<p>Άνοιξε το μενού ενός από αυτά (πάτησε τις τρεις τελείες του, πάτησέ το παρατεταμένα ή κάνε δεξί κλικ πάνω του σε υπολογιστή) και επίλεξε <em>Επιλογή πολλών</em>. Τσέκαρε τα υπόλοιπα, ή χρησιμοποίησε την <em>Επιλογή όλων</em> σε όσα δείχνουν η αναζήτηση και τα φίλτρα, και μετά βάλε τους ετικέτες, πρόσθεσέ τα σε setlist, όρισε τη γλώσσα τους ή κοινοποίησέ τα μαζί. Όταν τελειώσεις, επίλεξε <em>Τέλος</em>. Τα τραγούδια δεν διαγράφονται ποτέ μαζικά.</p>
+		</details>
+		<details>
+			<summary><h4>Πώς συμπληρώνω το άλμπουμ, το έτος ή τους δημιουργούς ενός τραγουδιού;</h4></summary>
+			<p>Επίλεξε <em>Επεξεργασία στοιχείων</em> στο μενού του τραγουδιού και μετά <em>Εύρεση στοιχείων στο διαδίκτυο</em>. Το Campfire ψάχνει στο MusicBrainz και στο iTunes ηχογραφήσεις που ταιριάζουν με τον τίτλο και τον καλλιτέχνη, και η <em>Συμπλήρωση</em> αντιγράφει στη φόρμα αυτήν που διαλέγεις· τίποτα δεν αλλάζει μέχρι να κάνεις αποθήκευση. Αν προτιμάς να μη σου το προτείνει, απενεργοποίησε τα <em>Στοιχεία τραγουδιών online</em> στις <em>Ρυθμίσεις → Λειτουργίες</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Πώς στέλνω μια setlist στην μπάντα μου;</h4></summary>
+			<p>Κοινοποίησέ την ως σύνδεσμο. Επίλεξε <em>Κοινοποίηση setlist</em> στο μενού της setlist, διάλεξε <em>Σύνδεσμος</em> και μετά <em>Δημιουργία συνδέσμου</em>, και στείλε τον σύνδεσμο ή δείξε τον κωδικό QR του. Μπορεί να τον ανοίξει ο καθένας: με το Campfire εγκατεστημένο ανοίγει η εισαγωγή, που δείχνει τη setlist και τα τραγούδια της πριν προστεθεί οτιδήποτε· χωρίς το Campfire, η σελίδα του συνδέσμου βοηθά να εγκατασταθεί στη συσκευή ή ανοίγει τη setlist στην εφαρμογή web. Ένα μεμονωμένο τραγούδι κοινοποιείται με τον ίδιο τρόπο, με την <em>Κοινοποίηση τραγουδιού</em>.</p>
+			<p>Οι σύνδεσμοι δημιουργούνται από το δικό σου Dropbox, οπότε ο πρώτος σού ζητά να το συνδέσεις, κάτι που συγχρονίζει και τη βιβλιοθήκη σου. Ένας σύνδεσμος δίνει πάντα την τελευταία εκδοχή: όταν αλλάζεις τη setlist ή τα τραγούδια της, τα μέλη της μπάντας σου ανοίγουν ξανά τον ίδιο σύνδεσμο για να ενημερώσουν τα αντίγραφά τους. Στις <em>Ρυθμίσεις → Βιβλιοθήκη → Κοινόχρηστοι σύνδεσμοι</em> βλέπεις όλα όσα κοινοποιείς, και με τη <em>Διακοπή κοινοποίησης</em> ένας σύνδεσμος παύει να λειτουργεί.</p>
+		</details>
+		<h3 class="topic">Παίξιμο</h3>
+		<details>
+			<summary><h4>Λειτουργεί το Campfire με πεντάλ αλλαγής σελίδας;</h4></summary>
+			<p>Ναι. Σύνδεσε το πεντάλ με το κινητό, το tablet ή τον υπολογιστή σου: λειτουργούν και τα πεντάλ που στέλνουν τα βελάκια και όσα στέλνουν Page Up και Page Down. Με το πάνω και το κάτω προχωράς μέσα στο τραγούδι, και σε μια setlist με το αριστερό και το δεξί πηγαίνεις στο προηγούμενο και στο επόμενο τραγούδι. Το ίδιο κάνει και ένα πληκτρολόγιο, και το Ctrl+/ (⌘/ σε Mac) δείχνει όλες τις συντομεύσεις πληκτρολογίου.</p>
+		</details>
+		<details>
+			<summary><h4>Για ποια όργανα υπάρχουν διαγράμματα συγχορδιών;</h4></summary>
+			<p>Για κιθάρα, γιουκαλίλι, μαντολίνο, μπάντζο και πλήκτρα, στο τυπικό κούρδισμα και στα άλλα κουρδίσματα που προσφέρει η εφαρμογή για το καθένα, όπως drop D ή open G στην κιθάρα. Διάλεξε το όργανο και το κούρδισμά σου πατώντας τα ονόματά τους δίπλα στα διαγράμματα συγχορδιών οποιουδήποτε τραγουδιού ή στην καρτέλα <em>Συγχορδίες</em>: είναι μία επιλογή για όλη την εφαρμογή, και τη χρησιμοποιεί και το κουρδιστήρι. Οι επτάχορδες και οκτάχορδες κιθάρες, τα μπάσα και το βιολί έχουν κουρδιστήρι αλλά όχι διαγράμματα συγχορδιών.</p>
+			<p>Για να παίξεις μια συγχορδία αλλιώς, πάτησέ τη σε ένα τραγούδι ή στην καρτέλα <em>Συγχορδίες</em> και διάλεξε άλλο σχήμα. Αυτό που διαλέγεις χρησιμοποιείται σε κάθε τραγούδι, εκτός αν ένα τραγούδι ορίζει το δικό του.</p>
+		</details>
+		<details>
+			<summary><h4>Γιατί μια ταμπλατούρα φαίνεται διαφορετική από αυτή που εισήγαγα;</h4></summary>
+			<p>Οι ταμπλατούρες μεταφέρονται στο όργανο και το κούρδισμά σου, μία οκτάβα πάνω ή κάτω όπου μια νότα θα έβγαινε από το μπράτσο, και μια γραμμή κάτω από την ταμπλατούρα λέει τι έγινε. Ένα τραγούδι με ταμπλατούρες για πολλά όργανα δείχνει μόνο αυτή για το δικό σου. Με πλήκτρα ή βιολί οι ταμπλατούρες κρύβονται· με το <em>Άλλο</em> εμφανίζονται όπως είναι γραμμένες. Το αρχείο του τραγουδιού δεν αλλάζει ποτέ.</p>
+		</details>
+		<h3 class="topic">Κουρδιστήρι</h3>
+		<details>
+			<summary><h4>Πώς χρησιμοποιώ το κουρδιστήρι;</h4></summary>
+			<p>Άνοιξε το <em>Κουρδιστήρι</em> (μέσα στα <em>Εργαλεία</em> όταν δεν υπάρχει χώρος για όλες τις καρτέλες) και διάλεξε το όργανό σου και το κούρδισμά του. Όταν το ανοίγεις με ένα άγγιγμα, την πρώτη φορά ζητά να χρησιμοποιήσει το μικρόφωνο· αλλιώς πάτησε <em>Χρήση μικροφώνου</em>. Παίξε μία χορδή τη φορά: εμφανίζεται η νότα που παίζεις και πόσα σεντ είναι χαμηλά ή ψηλά, και κάθε χορδή τσεκάρεται μόλις κουρδιστεί. Πάτησε μια χορδή για να ακούσεις τη νότα της. Το κουρδιστήρι είναι επίσης ένα κουμπί δίπλα στα διαγράμματα συγχορδιών κάθε τραγουδιού, ή στο μενού του τραγουδιού όπου αυτά δεν εμφανίζονται, οπότε μπορείς να κουρδίσεις χωρίς να βγεις από το τραγούδι. Το όργανο είναι ένα για όλη την εφαρμογή, οπότε την ίδια επιλογή ακολουθούν και τα διαγράμματα συγχορδιών.</p>
+			<p>Ο τόνος αναφοράς ρυθμίζεται στην καρτέλα από 415 έως 466 Hz, αν η μπάντα σου δεν κουρδίζει στο A = 440 Hz.</p>
+		</details>
+		<details>
+			<summary><h4>Το κουρδιστήρι δεν με ακούει.</h4></summary>
+			<p>Το Campfire χρειάζεται την άδειά σου για να χρησιμοποιήσει το μικρόφωνο. Αν αρνήθηκες, πάτησε <em>Άνοιγμα ρυθμίσεων</em> ή <em>Νέο αίτημα</em> στο κουρδιστήρι και δώσε την άδεια· σε browser, επίτρεψε το μικρόφωνο στις ρυθμίσεις ιστοτόπου δίπλα στη διεύθυνση. Αν το μικρόφωνο χρησιμοποιείται από μια κλήση ή άλλη εφαρμογή, τερμάτισέ την πρώτα. Αν το κουρδιστήρι λέει ότι δεν ακούγεται τίποτα, έλεγξε ότι το μικρόφωνο δεν είναι σε σίγαση και, σε υπολογιστή, ότι είναι επιλεγμένη η σωστή είσοδος στις ρυθμίσεις ήχου του συστήματος. Στα Windows, οι «Βελτιώσεις ήχου» μπορεί να αφαιρούν μια παρατεταμένη νότα ως θόρυβο: πάτησε <em>Άνοιγμα ρυθμίσεων ήχου</em> στο κουρδιστήρι και απενεργοποίησέ τες για το μικρόφωνό σου. Οι τόνοι αναφοράς ακούγονται και χωρίς μικρόφωνο.</p>
+		</details>
+		<details>
+			<summary><h4>Με ηχογραφεί το κουρδιστήρι;</h4></summary>
+			<p>Όχι. Ο ήχος αναλύεται στη συσκευή σου τη στιγμή που φτάνει και μετά απορρίπτεται: τίποτα δεν ηχογραφείται, δεν αποθηκεύεται και δεν στέλνεται πουθενά. Το μικρόφωνο είναι ανοιχτό μόνο όσο το κουρδιστήρι είναι στην οθόνη και η εφαρμογή σε πρώτο πλάνο, οπότε η ένδειξη εγγραφής του συστήματός σου είναι αναμμένη ακριβώς τότε. Αν δεν το χρησιμοποιείς ποτέ, απενεργοποίησε το <em>Κουρδιστήρι</em> στις <em>Ρυθμίσεις → Λειτουργίες</em> και το Campfire δεν θα ζητήσει ποτέ το μικρόφωνο.</p>
+		</details>
+		<h3 class="topic">Αποθήκευση, συγχρονισμός και αντίγραφα ασφαλείας</h3>
+		<details>
+			<summary><h4>Πού αποθηκεύονται τα τραγούδια μου;</h4></summary>
+			<p>Στη συσκευή σου, μέσα στον αποθηκευτικό χώρο της ίδιας της εφαρμογής. Το Campfire δεν έχει λογαριασμό ούτε διακομιστή: τα τραγούδια σου δεν φεύγουν ποτέ από τη συσκευή σου, εκτός αν τα κοινοποιήσεις ή τα εξαγάγεις, ή αν ενεργοποιήσεις τον συγχρονισμό.</p>
+		</details>
+		<details>
+			<summary><h4>Πώς κρατώ αντίγραφο της βιβλιοθήκης μου ή πώς τη μεταφέρω σε άλλη συσκευή;</h4></summary>
+			<p>Υπάρχουν δύο τρόποι:</p>
+			<ul>
+				<li><strong>Εξαγωγή:</strong> επίλεξε <em>Εξαγωγή βιβλιοθήκης ως zip</em> στις ρυθμίσεις και αποθήκευσε το αρχείο όπου θέλεις. Κάνε εισαγωγή αυτού του αρχείου στην άλλη συσκευή, ή κράτησέ το ως αντίγραφο ασφαλείας. Τα μεμονωμένα τραγούδια και οι setlist κοινοποιούνται από τα δικά τους μενού.</li>
+				<li><strong>Συγχρονισμός:</strong> σύνδεσε τον λογαριασμό σου στο Dropbox από τις ρυθμίσεις, και το Campfire κρατά τη βιβλιοθήκη ίδια σε κάθε συσκευή που είναι συνδεδεμένη με αυτόν, σε πραγματικό χρόνο: μια αλλαγή που γίνεται στη μία εμφανίζεται μέσα σε δευτερόλεπτα στις άλλες που έχουν ανοιχτό το Campfire. Ο συγχρονισμός είναι ανενεργός μέχρι να τον ενεργοποιήσεις.</li>
+			</ul>
+		</details>
+		<details>
+			<summary><h4>Πώς λειτουργεί ο συγχρονισμός, και τι μπορεί να δει το Campfire στο Dropbox μου;</h4></summary>
+			<p>Το Campfire έχει πρόσβαση μόνο στον δικό του φάκελο, <em>Apps/Campfire Sync</em>, και σε τίποτα άλλο στο Dropbox σου. Τα αρχεία μεταφέρονται απευθείας ανάμεσα στη συσκευή σου και το Dropbox. Η <em>Αποσύνδεση</em> στις ρυθμίσεις σταματά τον συγχρονισμό χωρίς να διαγράψει τίποτα, ούτε στη συσκευή σου ούτε στο Dropbox. Τις λεπτομέρειες θα τις βρεις στην <a href="../privacy/">πολιτική απορρήτου</a>.</p>
+		</details>
+		<details>
+			<summary><h4>Ένας συγχρονισμός ρωτά αν θα διαγράψει αρχεία. Τι να κάνω;</h4></summary>
+			<p>Το Campfire ρωτά πριν εκτελέσει έναν συγχρονισμό που θα διέγραφε πολλά αρχεία σου μαζί, γιατί αυτό συνήθως σημαίνει ότι ένας φάκελος μετακινήθηκε ή άδειασε κατά λάθος. Αν δεν ήθελες να τα διαγράψεις, διάλεξε την επιλογή που τα κρατά, και θα αντιγραφούν ξανά πίσω.</p>
+		</details>
+		<details>
+			<summary><h4>Πώς διαγράφω τα δεδομένα μου;</h4></summary>
+			<p>Για να διαγράψεις όλη τη βιβλιοθήκη σου, άνοιξε τις ρυθμίσεις, πήγαινε στην καρτέλα <em>Βιβλιοθήκη</em> και, κάτω από το <em>Σε αυτή τη συσκευή</em>, πάτησε τη γραμμή που δείχνει πόσα τραγούδια και setlist έχεις, γράψε <em>DELETE</em> και επιβεβαίωσε. Αν ο συγχρονισμός με το Dropbox είναι συνδεδεμένος, αυτό διαγράφει τα τραγούδια και τις setlist σου και από τον φάκελο <em>Apps/Campfire Sync</em> και από κάθε άλλη συσκευή που συγχρονίζεται με αυτόν, οπότε επίλεξε πρώτα <em>Αποσύνδεση</em> αν θέλεις να αδειάσεις μόνο αυτή τη συσκευή. Η <em>Προσωρινή μνήμη εξωφύλλων</em> στην ίδια οθόνη διαγράφει τα εξώφυλλα που διατηρούνται στη συσκευή.</p>
+			<p>Η απεγκατάσταση της εφαρμογής αφαιρεί τα πάντα από τη συσκευή. Αν χρησιμοποίησες τον συγχρονισμό χωρίς να διαγράψεις πρώτα τη βιβλιοθήκη σου, διάγραψε και τον φάκελο <em>Apps/Campfire Sync</em> στο Dropbox σου. Δεν έχω κανένα αντίγραφο των δεδομένων σου, οπότε δεν υπάρχει τίποτα να διαγράψω εγώ.</p>
+		</details>
+		<h2>Απόρρητο</h2>
+		<p>Το Campfire δεν περιέχει διαφημίσεις, στατιστικά χρήσης ή παρακολούθηση, και ό,τι ακούει το κουρδιστήρι δεν φεύγει ποτέ από τη συσκευή σου. Για περισσότερες πληροφορίες διάβασε την <a href="../privacy/">πολιτική απορρήτου</a>.</p>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Πηγαίος κώδικας</a>
+			<ul class="language-links" translate="no" aria-label="Γλώσσα">
+				<li><a href="../../support/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../cs/support/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../de/support/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="./" hreflang="el" lang="el" aria-current="true">Ελληνικά</a></li>
+				<li><a href="../../es/support/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../fr/support/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../he/support/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../hu/support/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../it/support/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../../nl/support/" hreflang="nl" lang="nl">Nederlands</a></li>
+				<li><a href="../../pl/support/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../pt/support/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../ro/support/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../sk/support/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="../../uk/support/" hreflang="uk" lang="uk">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>

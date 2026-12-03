@@ -34,6 +34,7 @@ LANGUAGES = {
 	"en": ("English", "Language", "en_US"),
 	"cs": ("Čeština", "Jazyk", "cs_CZ"),
 	"de": ("Deutsch", "Sprache", "de_DE"),
+	"el": ("Ελληνικά", "Γλώσσα", "el_GR"),
 	"es": ("Español", "Idioma", "es_ES"),
 	"fr": ("Français", "Langue", "fr_FR"),
 	"he": ("עברית", "שפה", "he_IL"),
