@@ -22,7 +22,7 @@ s/index.html          the landing page of a shared song or setlist link, see Sha
 assets/site.css       the one stylesheet every page shares
 assets/home.js        the home page's ChordPro example, its slideshows of screenshots and the text size demo, and the placeholder of a screenshot that is missing
 assets/staves.js      the staves of the ChordPro example's sheet music at every transposition, written by engrave.js, see The ChordPro example
-assets/fonts/         Inter, JetBrains Mono, and Noto Sans Hebrew, the fonts the app itself uses, as WOFF2 cut down to Latin, Cyrillic, and Hebrew, and abc2svg's music font, with their licenses
+assets/fonts/         Inter, JetBrains Mono, and Noto Sans Hebrew, the fonts the app itself uses, as WOFF2 cut down to Latin, Cyrillic, Greek, and Hebrew, and abc2svg's music font, with their licenses
 assets/screenshots/   the screenshots of the home page, in a light and a dark version, those of the other languages in a folder per language
 assets/icon.svg       the app icon, for the header and the browser tab
 assets/peter.webp     the photo of the author in the donation card, cropped square to 480 × 480
@@ -68,6 +68,14 @@ declared under the same family names with the same ranges as their `unicode-rang
 ```
 pyftsubset inter_regular.ttf --unicodes="U+0400-04FF,U+2116" --layout-features='*' --flavor=woff2 \
     --output-file=inter_regular_cyrillic.woff2
+```
+
+Greek is cut the same way into `*_greek.woff2`. Neither font has the accented letters of old Greek (U+1F00-1FFF), which the
+modern language does without:
+
+```
+pyftsubset inter_regular.ttf --unicodes="U+0370-03FF" --layout-features='*' --flavor=woff2 \
+    --output-file=inter_regular_greek.woff2
 ```
 
 Every visitor is offered two versions first: on Android, iOS, and iPadOS the app from the store, then the web app; on

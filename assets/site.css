@@ -3,8 +3,8 @@
 
 /* The fonts are cut down to the Latin letters, punctuation and arrows, and compressed as WOFF2. Hebrew, which Inter and
    JetBrains Mono lack, is drawn in Noto Sans Hebrew, as in the app, cut down to the Hebrew letters and points; its
-   unicode-range keeps a page with no Hebrew in it from downloading it. Cyrillic, which both have, is cut into faces of
-   its own, with a unicode-range of their own for the same reason. */
+   unicode-range keeps a page with no Hebrew in it from downloading it. Cyrillic and Greek, which both have, are cut
+   into faces of their own, with a unicode-range of their own for the same reason. */
 @font-face { font-family: Inter; src: url("fonts/inter_regular.woff2?v=0b354d6b") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Inter; src: url("fonts/inter_bold.woff2?v=676dbe48") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular.woff2?v=05f8eec0") format("woff2"); font-weight: 400; font-display: swap; }
@@ -13,6 +13,10 @@
 @font-face { font-family: Inter; src: url("fonts/inter_bold_cyrillic.woff2?v=7917eab7") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0400-04FF, U+2116; }
 @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular_cyrillic.woff2?v=7b1d71a5") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0400-04FF, U+2116; }
 @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold_cyrillic.woff2?v=47a50f3a") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0400-04FF, U+2116; }
+@font-face { font-family: Inter; src: url("fonts/inter_regular_greek.woff2?v=b0400d2e") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0370-03FF; }
+@font-face { font-family: Inter; src: url("fonts/inter_bold_greek.woff2?v=7edc690b") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0370-03FF; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular_greek.woff2?v=72dd9da0") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0370-03FF; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold_greek.woff2?v=57909506") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0370-03FF; }
 @font-face { font-family: "Noto Sans Hebrew"; src: url("fonts/noto_sans_hebrew_regular.woff2?v=5bf74a22") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
 @font-face { font-family: "Noto Sans Hebrew"; src: url("fonts/noto_sans_hebrew_bold.woff2?v=43803ef7") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
 /* abc2svg's music font, cut down to the symbols the example's staves use, which are drawn with nothing in their place
