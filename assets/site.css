@@ -39,7 +39,6 @@
 	--outline-variant: #C9C3D9;
 	--chord: #A04F03;
 	--band: #E9E1FC;
-	--band-card: #F5F0FE;
 	--sans: Inter, "Noto Sans Hebrew", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	--mono: "JetBrains Mono", "Noto Sans Hebrew", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
@@ -60,7 +59,6 @@
 		--outline-variant: #494456;
 		--chord: #FE851E;
 		--band: #2A2140;
-		--band-card: #201A30;
 	}
 }
 
@@ -170,7 +168,7 @@ html:not([data-mobile]) .for-mobile, html[data-mobile] .for-desktop { display: n
 .cue { margin: 0 0 14px; font: 700 13px/1.4 var(--mono); letter-spacing: 0.04em; word-spacing: 2px; text-transform: uppercase; color: var(--chord); text-wrap: balance; }
 .cue span { color: var(--muted); font-weight: 400; }
 
-/* The hero stands on a band across the whole window, drawn like the one of the Notation section (see .band). */
+/* The hero stands on a band across the whole window, drawn by a shadow beyond its sides that is cut to its height. */
 .hero { display: grid; grid-template-columns: 9fr 10fr; gap: 32px; align-items: center; padding: 64px 0 72px; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
 /* The cue runs above both columns, where every language has room for it on one line, 14px above the heading. */
 .hero > .cue { grid-column: 1 / -1; margin-bottom: -18px; }
@@ -342,40 +340,33 @@ section > .lead { max-width: none; text-wrap: wrap; }
 .chordpro { display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); }
 .chordpro > div { padding: 16px 24px 20px; min-width: 0; border: 1px solid var(--outline-variant); border-radius: 20px; }
 .chordpro .source { background: var(--container-low); }
-/* The example is the one part of the page to try out, so it stands on a band of its own that runs across the whole
-   window, drawn by a shadow beyond the section's sides that is cut to its height. On the band, the file lies on a
-   tinted card and the result on one of the page's color, told apart from the band by color alone, without outlines. */
-.band { margin-top: 64px; padding-block: 64px; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
-.band + section { padding-top: 72px; }
-.band .chordpro > div { border-color: transparent; }
-.band .chordpro .source { background: var(--band-card); }
-.band .chordpro .rendered { background: var(--background); }
 .conversion-arrow { display: grid; place-items: center; color: var(--primary); }
 .conversion-arrow svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 [dir="rtl"] .conversion-arrow svg { transform: scaleX(-1); }
-.chordpro pre { margin: 0; font: 13px/1.7 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; direction: ltr; }
+.chordpro pre { margin: 0; font: 12px/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; direction: ltr; }
 .chordpro pre .directive { color: var(--primary); }
 .chordpro pre .chord { color: var(--chord); }
-.song-heading { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 12px; margin-bottom: 12px; }
+.song-heading { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 8px 12px; margin-bottom: 8px; }
 .song-heading > div { flex: 1 1 140px; }
-.song-title { font-weight: 700; font-size: 16px; margin: 0; }
-.song-artist { color: var(--muted); font-size: 14px; margin: 4px 0 0; }
-.sheet { font-size: 15px; direction: ltr; }
-.sheet .section-label { color: var(--primary); font-size: 13px; font-weight: 700; margin: 0 0 4px; }
+.song-title { font-weight: 700; font-size: 15px; line-height: 1.4; margin: 0; }
+.song-artist { color: var(--muted); font-size: 13px; line-height: 1.4; margin: 0; }
+.sheet { font-size: 13px; line-height: 1.4; direction: ltr; }
+.sheet .section-label { color: var(--primary); font-size: 12px; font-weight: 700; margin: 0 0 4px; }
 .sheet .line { display: flex; flex-wrap: wrap; margin-bottom: 4px; }
 .sheet .segment { display: inline-flex; flex-direction: column; white-space: pre; }
 .sheet .segment b { color: var(--chord); font-weight: 700; padding-inline-end: 1ch; }
 /* Keep unchorded words aligned with the lyrics under the chords. */
 .sheet .segment b:empty::before { content: "\200B"; }
-.sheet .section-label:not(:first-child) { margin-top: 16px; }
+.sheet .section-label:not(:first-child) { margin-top: 12px; }
 /* The staves abc2svg engraved (see engrave.js), styled the way the app draws them: the music symbols in abc2svg's music
    font, the words in the page's, chord symbols bold in the chords' color and as large as the lyrics, which the 16 units of
-   a staff 460 wide are in the example's column. */
+   a staff 460 wide are at 28.75em. */
+.staff { max-width: 28.75em; }
 .staff svg { display: block; width: 100%; height: auto; overflow: visible; font: 24px "abc2svg music"; fill: currentColor; stroke-width: 0.7; }
 .staff text { white-space: pre; }
 .staff .gch { font: 700 16px var(--sans); fill: var(--chord); }
 .staff .lyr { font: 16px var(--sans); }
-.sheet .abc { margin: 0; font: 13px/1.7 var(--mono); white-space: pre-wrap; }
+.sheet .abc { margin: 0; font: 12px/1.5 var(--mono); white-space: pre-wrap; }
 /* The tab, in SVG units of 16 to the lyrics' em (see TabEngraving.kt in the app's repository). A fret number breaks the
    string under it with an outline in the background's color. */
 .tab svg { display: block; max-width: 100%; overflow: visible; fill: currentColor; stroke: currentColor; stroke-width: 0.7; }
@@ -396,6 +387,8 @@ section > .lead { max-width: none; text-wrap: wrap; }
 @media (hover: hover) and (pointer: fine) { .transpose button:hover, :is(.notation, .slides-nav) button[aria-pressed="false"]:hover { background: color-mix(in srgb, var(--on-background) 8%, transparent); } }
 .transpose button:active, :is(.notation, .slides-nav) button[aria-pressed="false"]:active { background: color-mix(in srgb, var(--on-background) 12%, transparent); }
 @media (hover: none) { .transpose button:active, :is(.notation, .slides-nav) button[aria-pressed="false"]:active { background: color-mix(in srgb, var(--on-background) 18%, transparent); } }
+/* A mouse needs less room than a finger. */
+@media (hover: hover) and (pointer: fine) { .transpose button, .notation button { height: 32px; } }
 .file-note { color: var(--muted); max-width: 48em; margin: 16px 0 0; }
 
 /* The rest of the features, in the same open layout and line icons as the highlights */
@@ -451,8 +444,6 @@ section > .lead { max-width: none; text-wrap: wrap; }
 	.stage { width: 100%; max-width: 520px; margin: 0 auto; }
 	section { padding-top: 88px; scroll-margin-top: -48px; }
 	section:has(.slider) + section { padding-top: 48px; }
-	.band { margin-top: 56px; padding-block: 48px; }
-	.band + section { padding-top: 56px; }
 	.highlights { grid-template-columns: 1fr 1fr; }
 	.features { grid-template-columns: 1fr 1fr; gap: 28px 32px; }
 	.chordpro { grid-template-columns: 1fr; }
@@ -486,7 +477,6 @@ section > .lead { max-width: none; text-wrap: wrap; }
 	.features h3, .features p { margin-inline-start: 44px; }
 	.features p { font-size: 15px; }
 	.chordpro > div { padding: 16px; }
-	.sheet { font-size: 14px; }
 	.file-note { font-size: 15px; }
 }
 
