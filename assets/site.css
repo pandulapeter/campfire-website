@@ -170,13 +170,15 @@ html:not([data-mobile]) .for-mobile, html[data-mobile] .for-desktop { display: n
 .cue { margin: 0 0 14px; font: 700 13px/1.4 var(--mono); letter-spacing: 0.04em; word-spacing: 2px; text-transform: uppercase; color: var(--chord); text-wrap: balance; }
 .cue span { color: var(--muted); font-weight: 400; }
 
-.hero { display: grid; grid-template-columns: 9fr 10fr; gap: 32px; align-items: center; padding: 64px 0 56px; }
+/* The hero stands on a band across the whole window, drawn like the one of the Notation section (see .band). */
+.hero { display: grid; grid-template-columns: 9fr 10fr; gap: 32px; align-items: center; padding: 64px 0 72px; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
 /* The cue runs above both columns, where every language has room for it on one line, 14px above the heading. */
 .hero > .cue { grid-column: 1 / -1; margin-bottom: -18px; }
 .hero h1 { font-size: clamp(36px, 5.2vw, 58px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 24px; }
 .hero .lede { font-size: 19px; color: var(--muted); margin: 0 0 28px; max-width: 30em; }
 .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero .button { min-height: 48px; padding: 0 28px; font-size: 16px; }
+.hero .button.tonal { background: var(--background); }
 .all-platforms { margin: 16px 0 0; font-size: 15px; }
 .all-platforms a { display: inline-flex; align-items: center; column-gap: 0.35em; color: var(--muted); text-decoration: none; }
 .all-platforms a span { text-decoration: underline; }
@@ -282,7 +284,7 @@ html:not([data-os]) .all-platforms { display: none; }
 .stage .phone { position: absolute; bottom: 0; inset-inline-start: 55%; width: 22%; }
 
 /* What Campfire is about, right under the hero */
-.highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 32px; margin: 0; padding: 32px 0 0; list-style: none; border-top: 1px solid var(--outline-variant); }
+.highlights { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px 32px; margin: 0; padding: 56px 0 0; list-style: none; }
 .highlights svg, .features svg { display: block; width: 28px; height: 28px; margin-bottom: 12px; color: var(--primary); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .highlights circle { fill: currentColor; stroke: none; }
 /* The icons, headings and texts of a row line up, even when only one of its headings takes two lines. */
