@@ -1,5 +1,8 @@
 {
+	"android": {"version": "5.8.1"},
 	"ios": {"version": "5.8.1"},
 	"macos": {"version": "5.8.1"},
-	"linux": {"version": "5.8.1"}
+	"windows": {"version": "5.8.1"},
+	"linux": {"version": "5.8.1"},
+	"web": {"version": "5.8.1"}
 }
