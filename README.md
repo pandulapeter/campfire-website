@@ -20,7 +20,7 @@ i18n/                 the translations of the English pages' texts, one file per
 s/index.html          the landing page of a shared song or setlist link, see Shared links
 .well-known/          assetlinks.json and apple-app-site-association, which let the Android and iOS apps open those links
 assets/site.css       the one stylesheet every page shares
-assets/home.js        the home page's ChordPro example, its slideshows of screenshots and the text size demo, and the placeholder of a screenshot that is missing
+assets/home.js        the home page's ChordPro example, its slideshows of screenshots, the text size demo, the placeholder of a screenshot that is missing, and the versions of the download section
 assets/staves.js      the staves of the ChordPro example's sheet music at every transposition, written by engrave.js, see The ChordPro example
 assets/fonts/         Inter, JetBrains Mono, and Noto Sans Hebrew, the fonts the app itself uses, as WOFF2 cut down to Latin, Cyrillic, Greek, and Hebrew, and abc2svg's music font, with their licenses
 assets/screenshots/   the screenshots of the home page, in a light and a dark version, those of the other languages in a folder per language
@@ -35,7 +35,7 @@ llms.txt              a plain-text summary of the app and its links, for AI assi
 sitemap.xml           the pages search engines should list: the home page, support, and privacy, in every language, written by localize.py
 localize.py           writes the pages of the other languages from the English ones and their translations, see Languages
 engrave.js            engraves the ChordPro example's sheet music with the app's abc2svg, see The ChordPro example
-stamp.py              writes the versions into the home page, runs localize.py, marks the links to every file in assets/ with the file's hash, and writes the support pages' FAQ for search engines, see Publishing
+stamp.py              runs localize.py, marks the links to every file in assets/ with the file's hash, and writes the support pages' FAQ for search engines, see Publishing
 .githooks/pre-commit  runs stamp.py before every commit
 ```
 
@@ -109,13 +109,17 @@ A scheduled workflow in the app's repository asks each store, GitHub, and the we
 writes the file, which must keep this shape. A channel it could not check is left out, and its button then shows no
 version at all, never a stale or guessed one.
 
-The versions are written into the pages, not fetched, so the site asks nothing of anyone to show them. `stamp.py` finds
-each link marked `data-platform` (`android`, `ios`, `web`, `windows`, `macos`, or `linux`) in `index.html` and writes,
-after its texts, `<small class="version"><span>Version</span> <bdi dir="ltr" translate="no">5.8.1</bdi></small>`, or
-removes it when the file names no version; running it again changes nothing. It does so before `localize.py` writes the
-other languages, which translate the label, *Version*, as a text of its own and leave the number alone, so a new version
-never needs a new translation, and the number reads from the left on the Hebrew page too. Whatever changes the file must
-run `stamp.py` and commit the pages with it: the pre-commit hook does so here, a workflow without the hook runs it itself.
+Each button is a link marked `data-platform` (`android`, `ios`, `web`, `windows`, `macos`, or `linux`) holding
+`<small class="version"><span>Version</span> <bdi dir="ltr" translate="no"></bdi></small>`. The label is translated as a
+text of its own and the number is never part of a translation, so a new version needs no new translation, and the number
+reads from the left on the Hebrew page too. `home.js` fetches `/latest/versions.json` once as the page loads, asking past
+the browser's cache (GitHub Pages and Cloudflare still keep it for about 10 minutes), fills in each button's number, and
+fades its line in. A channel the file does not name, or a file that does not arrive, leaves that line hidden. The line
+keeps its room while hidden, so the buttons never change size; without JavaScript no version shows.
+
+The same workflow also writes files under `latest/<platform>/` (`latest/android/5.8.1.json`, …), which the apps ask for
+to learn whether they are current, and those requests are counted as launches of the app. The site must never ask for
+any of them: `/latest/versions.json` is the only file under `latest/` it may request.
 
 ## The ChordPro example
 
