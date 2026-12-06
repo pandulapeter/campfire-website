@@ -28,6 +28,9 @@ document.addEventListener("click", function (event) {
 	// i and C is b3 or bIII. A bass note is a number in both, as in the app.
 	var degrees = ["1", "b2", "2", "b3", "3", "4", "#4", "5", "b6", "6", "b7", "7"];
 	var numerals = ["I", "bII", "II", "bIII", "III", "IV", "#IV", "V", "bVI", "VI", "bVII", "VII"];
+	// Sargam counts from the key's own note too, Sa being its tonic: a komal swara in small letters, tivra Ma as Ma#,
+	// and the rest of the chord as written, so in A minor Am is Sam and C is ga.
+	var swaras = ["Sa", "re", "Re", "ga", "Ga", "Ma", "Ma#", "Pa", "dha", "Dha", "ni", "Ni"];
 	var sourceElement = document.getElementById("chordpro-source");
 	var sheet = document.getElementById("chordpro-sheet");
 	var value = document.getElementById("transpose-value");
@@ -55,6 +58,11 @@ document.addEventListener("click", function (event) {
 	function transposeChord(chord, notation) {
 		return chord.replace(/^([A-G][b#]?)(.*?)(?:\/([A-G][b#]?))?$/, function (_, root, rest, bass) {
 			function note(name) { return escape(noteName((indices[name] + offset + 120) % 12, notation)); }
+			if (notation === "sargam") {
+				// The chord and the key move together, so the swara stays the same whatever the transposition.
+				var swara = function (name) { return swaras[(indices[name] - indices[key.charAt(0)] + 120) % 12]; };
+				return swara(root) + escape(rest) + (bass ? "/" + swara(bass) : "");
+			}
 			if (notation === "nashville" || notation === "roman") {
 				// The chord and the key move together, so the step stays the same whatever the transposition.
 				var degree = (indices[root] - indices[key.charAt(0)] + 120) % 12;
@@ -191,8 +199,8 @@ document.addEventListener("click", function (event) {
 		sheet.innerHTML = html;
 		state.offset = offset;
 		state.notation = notation;
-		// Keys stay in letters under Nashville numbers and Roman numerals, which mean nothing without one.
-		value.textContent = (offset > 0 ? "+" : "") + offset + " · " + signs(transposeChord(key, notation === "nashville" || notation === "roman" ? "standard" : notation));
+		// Keys stay in letters under Nashville numbers, Roman numerals, and Sargam, which mean nothing without one.
+		value.textContent = (offset > 0 ? "+" : "") + offset + " · " + signs(transposeChord(key, notation === "nashville" || notation === "roman" || notation === "sargam" ? "standard" : notation));
 	}
 
 	var sourceEnvironment = null;
@@ -218,7 +226,18 @@ document.addEventListener("click", function (event) {
 			.replace(/\[[^\]]*\]/g, '<span class="chord">$&</span>');
 	}).join("\n");
 	document.querySelector(".transpose").hidden = false;
-	document.querySelector(".notation").hidden = false;
+	var notations = document.querySelector(".notation");
+	notations.hidden = false;
+	// Six buttons that do not fit in one row break into two rows of three, rather than leaving the last one alone on a
+	// row of its own; whether they fit depends on the language and the width, so it is measured.
+	function balanceNotations() {
+		notations.classList.remove("rows");
+		var buttons = notations.children;
+		if (buttons[buttons.length - 1].offsetTop !== buttons[0].offsetTop) notations.classList.add("rows");
+	}
+	balanceNotations();
+	addEventListener("resize", balanceNotations);
+	if (document.fonts) document.fonts.ready.then(balanceNotations);
 	document.querySelectorAll(".notation button").forEach(function (button, _, buttons) {
 		button.setAttribute("aria-pressed", button.dataset.notation === notation);
 		button.addEventListener("click", function () {

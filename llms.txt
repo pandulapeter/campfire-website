@@ -11,7 +11,7 @@ Campfire is made by Péter Pandula and licensed under the Mozilla Public License
 - Metronome: each song stores its tempo, time signature, and accented beats, and in a set the tempo switches to the next song's on the next bar.
 - Tuner: six-, seven-, eight-, and twelve-string guitar, four- and five-string bass, ukulele, mandolin, banjo, and violin, in many tunings, with a reference pitch from 415 to 466 Hz. The sound is analyzed on the device and never recorded.
 - Sheet music: melodies written in ABC notation are drawn as staff notation, transposed with the song, in its chord notation, and printed in the PDF.
-- Chords and scales: diagrams follow the instrument's tuning, every chord has alternative shapes, and the Scales tab draws every scale and mode in any key. Every song suggests the scales that fit it, and where to switch to another. Chords can be shown as letters, German, Latin, Nashville numbers, or Roman numerals.
+- Chords and scales: diagrams follow the instrument's tuning, every chord has alternative shapes, and the Scales tab draws every scale and mode in any key. Every song suggests the scales that fit it, and where to switch to another. Chords can be shown as letters, German, Latin, Nashville numbers, Roman numerals, or Sargam (Sa Re Ga Ma Pa Dha Ni).
 - Privacy: no analytics or tracking, and no server: songs leave the device only when shared, exported, or synced.
 
 ## Links
