@@ -117,8 +117,8 @@ the browser's cache (GitHub Pages and Cloudflare still keep it for about 10 minu
 fades its line in. A channel the file does not name, or a file that does not arrive, leaves that line hidden. The line
 keeps its room while hidden, so the buttons never change size; without JavaScript no version shows.
 
-The same workflow also writes files under `latest/<platform>/` (`latest/android/5.8.1.json`, …), which the apps ask for
-to learn whether they are current, and those requests are counted as launches of the app. The site must never ask for
+The same workflow also writes files under `latest/<platform>/` (`latest/android/5.8.1.json`, …), which every version of the app,
+the web app included, asks for at most once a day to learn whether it is current, and those requests are counted, in daily totals, as the devices using the app. The site must never ask for
 any of them: `/latest/versions.json` is the only file under `latest/` it may request.
 
 ## The ChordPro example
