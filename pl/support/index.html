@@ -119,6 +119,14 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Skąd mam wiedzieć, że wyszła nowa wersja?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Campfire ci powie. Najwyżej raz dziennie sprawdza, czy wyszła nowsza wersja, a jeśli tak, proponuje otwarcie jej strony w sklepie, a na Linuksie jej wydania na GitHubie. Na Androidzie, gdy aplikacja jest zainstalowana z Google Play, aktualizację proponuje samo Google Play, a aplikacja internetowa aktualizuje się sama. Sprawdzanie wysyła tylko platformę i wersję aplikacji, jak opisuje polityka prywatności, a wyłączysz je przełącznikiem Sprawdzanie aktualizacji w Ustawienia → Funkcje."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Czy Campfire działa offline?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -138,7 +146,7 @@
 				"name": "Czy mogę ukryć części aplikacji, których nie używam?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Tak. W Ustawienia → Funkcje włączysz i wyłączysz piosenki, setlisty, załączniki, losowy wybór, metronom, tuner, karty Akordy i Skale, okładki, wyszukiwanie szczegółów piosenki w sieci, obrazy z linków i strony z linków. Akordy piosenki i jej diagramy akordów włączysz na karcie Piosenka w ustawieniach. Wyłączenie czegoś tylko to ukrywa: nic nie jest usuwane, a po ponownym włączeniu wszystko wraca takie, jak było."
+					"text": "Tak. W Ustawienia → Funkcje włączysz i wyłączysz piosenki, setlisty, załączniki, losowy wybór, metronom, tuner, karty Akordy i Skale, okładki, wyszukiwanie szczegółów piosenki w sieci, obrazy z linków, strony z linków i sprawdzanie aktualizacji. Akordy piosenki i jej diagramy akordów włączysz na karcie Piosenka w ustawieniach. Wyłączenie czegoś tylko to ukrywa: nic nie jest usuwane, a po ponownym włączeniu wszystko wraca takie, jak było."
 				}
 			},
 			{
@@ -376,6 +384,10 @@
 			<p>Na Androidzie, iOS, iPadOS, Windows, macOS i Linuksie, a także w każdej nowoczesnej przeglądarce, bez instalowania czegokolwiek. Wszędzie to ta sama aplikacja, a biblioteka synchronizowana przez Dropbox jest taka sama na każdej z nich. Wersja przeglądarkowa dostaje nowe funkcje jako pierwsza, a pozostałe mogą potrzebować kilku dni, żeby ją dogonić. W <a href="../#download">sekcji pobierania</a> są linki do wszystkich wersji.</p>
 		</details>
 		<details>
+			<summary><h4>Skąd mam wiedzieć, że wyszła nowa wersja?</h4></summary>
+			<p>Campfire ci powie. Najwyżej raz dziennie sprawdza, czy wyszła nowsza wersja, a jeśli tak, proponuje otwarcie jej strony w sklepie, a na Linuksie jej wydania na GitHubie. Na Androidzie, gdy aplikacja jest zainstalowana z Google Play, aktualizację proponuje samo Google Play, a aplikacja internetowa aktualizuje się sama. Sprawdzanie wysyła tylko platformę i wersję aplikacji, jak opisuje <a href="../privacy/#update-check">polityka prywatności</a>, a wyłączysz je przełącznikiem <em>Sprawdzanie aktualizacji</em> w <em>Ustawienia → Funkcje</em>.</p>
+		</details>
+		<details>
 			<summary><h4>Czy Campfire działa offline?</h4></summary>
 			<p>Tak. Twoje piosenki i setlisty są zapisane na urządzeniu, więc wszystko, czego używasz na scenie, działa bez połączenia, łącznie z metronomem i tunerem. Aplikacja internetowa też otwiera się offline, o ile raz została otwarta online. Połączenie jest potrzebne tylko do synchronizacji z Dropboksem, udostępnianych linków, odczytania strony z jej linku, pobrania obrazu z jego linku oraz wyszukiwania szczegółów piosenek i okładek.</p>
 		</details>
@@ -385,7 +397,7 @@
 		</details>
 		<details>
 			<summary><h4>Czy mogę ukryć części aplikacji, których nie używam?</h4></summary>
-			<p>Tak. W <em>Ustawienia → Funkcje</em> włączysz i wyłączysz piosenki, setlisty, załączniki, losowy wybór, metronom, tuner, karty <em>Akordy</em> i <em>Skale</em>, okładki, wyszukiwanie szczegółów piosenki w sieci, obrazy z linków i strony z linków. Akordy piosenki i jej diagramy akordów włączysz na karcie <em>Piosenka</em> w ustawieniach. Wyłączenie czegoś tylko to ukrywa: nic nie jest usuwane, a po ponownym włączeniu wszystko wraca takie, jak było.</p>
+			<p>Tak. W <em>Ustawienia → Funkcje</em> włączysz i wyłączysz piosenki, setlisty, załączniki, losowy wybór, metronom, tuner, karty <em>Akordy</em> i <em>Skale</em>, okładki, wyszukiwanie szczegółów piosenki w sieci, obrazy z linków, strony z linków i sprawdzanie aktualizacji. Akordy piosenki i jej diagramy akordów włączysz na karcie <em>Piosenka</em> w ustawieniach. Wyłączenie czegoś tylko to ukrywa: nic nie jest usuwane, a po ponownym włączeniu wszystko wraca takie, jak było.</p>
 		</details>
 		<h3 class="topic">Dodawanie piosenek</h3>
 		<details>
@@ -480,7 +492,7 @@
 			<p>Odinstalowanie aplikacji usuwa wszystko z urządzenia. Jeśli synchronizacja była włączona, a biblioteka nie została wcześniej usunięta, usuń też folder <em>Apps/Campfire Sync</em> w swoim Dropboksie. Nie mam żadnej kopii twoich danych, więc nie mam czego usuwać.</p>
 		</details>
 		<h2>Prywatność</h2>
-		<p>Campfire nie zawiera reklam, analityki ani śledzenia, a to, co słyszy tuner, nigdy nie opuszcza twojego urządzenia. Więcej informacji znajdziesz w <a href="../privacy/">polityce prywatności</a>.</p>
+		<p>Campfire nie zawiera reklam ani śledzenia, jego <a href="../privacy/#update-check">sprawdzanie aktualizacji</a> raz dziennie wysyła tylko platformę i wersję aplikacji, a to, co słyszy tuner, nigdy nie opuszcza twojego urządzenia. Więcej informacji znajdziesz w <a href="../privacy/">polityce prywatności</a>.</p>
 	</main>
 
 	<footer class="site-footer">
