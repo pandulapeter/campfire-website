@@ -28,13 +28,14 @@ assets/icon.svg       the app icon, for the header and the browser tab
 assets/peter.webp     the photo of the author in the donation card, cropped square to 480 × 480
 assets/icon-192.png   the Play Store icon (`app/android/appIcon.png` in the app's repository), for home screens
 assets/demo-cover.png the cover of the app's demo songs, a copy of `app/android/appIcon.png` in the app's repository
+latest/versions.json  the version each channel serves, shown under its button in the download section, written by a workflow in the app's repository, see Versions
 CNAME                 the custom domain, managed by GitHub Pages
 robots.txt            points search engines to the sitemap
 llms.txt              a plain-text summary of the app and its links, for AI assistants (llmstxt.org)
 sitemap.xml           the pages search engines should list: the home page, support, and privacy, in every language, written by localize.py
 localize.py           writes the pages of the other languages from the English ones and their translations, see Languages
 engrave.js            engraves the ChordPro example's sheet music with the app's abc2svg, see The ChordPro example
-stamp.py              runs localize.py, marks the links to every file in assets/ with the file's hash, and writes the support pages' FAQ for search engines, see Publishing
+stamp.py              writes the versions into the home page, runs localize.py, marks the links to every file in assets/ with the file's hash, and writes the support pages' FAQ for search engines, see Publishing
 .githooks/pre-commit  runs stamp.py before every commit
 ```
 
@@ -95,6 +96,26 @@ each beat lit, side by side on a transparent strip, and the stylesheet fades the
 its own. The screenshots of the other languages are in `assets/screenshots/<language>/` under the same names. One that
 is not there is shown in English, which is how a screenshot with nothing translated in it is kept: once. `og-image.jpg` (1200 × 630) is the preview image for links shared on
 social media.
+
+## Versions
+
+Each button of the home page's download section shows the version its channel serves, from `latest/versions.json`:
+
+```
+{"android": {"version": "5.8.1"}, "ios": {"version": "5.8.1"}, "macos": {"version": "5.8.1"}, "windows": {"version": "5.8.1"}, "linux": {"version": "5.8.1"}, "web": {"version": "5.8.1"}}
+```
+
+A scheduled workflow in the app's repository asks each store, GitHub, and the web app's deployment what they serve and
+writes the file, which must keep this shape. A channel it could not check is left out, and its button then shows no
+version at all, never a stale or guessed one.
+
+The versions are written into the pages, not fetched, so the site asks nothing of anyone to show them. `stamp.py` finds
+each link marked `data-platform` (`android`, `ios`, `web`, `windows`, `macos`, or `linux`) in `index.html` and writes,
+after its texts, `<small class="version"><span>Version</span> <bdi dir="ltr" translate="no">5.8.1</bdi></small>`, or
+removes it when the file names no version; running it again changes nothing. It does so before `localize.py` writes the
+other languages, which translate the label, *Version*, as a text of its own and leave the number alone, so a new version
+never needs a new translation, and the number reads from the left on the Hebrew page too. Whatever changes the file must
+run `stamp.py` and commit the pages with it: the pre-commit hook does so here, a workflow without the hook runs it itself.
 
 ## The ChordPro example
 

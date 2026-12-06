@@ -4,7 +4,9 @@
 # The stylesheet goes first, as the fonts it links change its own hash. It also writes the questions and answers of the
 # support page, in every language, into that page's FAQPage structured data for search engines, so the two never
 # disagree. It writes the pages of the other languages with localize.py first, handing it both, so that each of them is
-# written once, finished. Run it from anywhere before committing.
+# written once, finished. Before that, it writes the version each channel serves, from latest/versions.json, under every
+# button of the home page's download section marked data-platform, so localize.py carries them into every language; a
+# channel the file does not name gets no version at all. Run it from anywhere before committing.
 import hashlib
 import html
 import json
@@ -20,6 +22,23 @@ root = pathlib.Path(__file__).resolve().parent
 pages = [root / "assets/site.css", root / "index.html", root / "support/index.html", root / "privacy/index.html",
          root / "404.html", root / "s/index.html"]
 link = re.compile(r'(?P<path>(?:https://campfire-songbook\.com/|/|(?:\.\./)*)?(?:assets/)?[\w./-]+\.(?:css|js|webp|png|jpg|svg|woff2))(?:\?v=\w+)?(?=["\')\s,])')
+
+platform_link = re.compile(r'<a [^>]*\bdata-platform="(?P<platform>\w+)".*?</a>', re.S)
+# The button's texts, then its version or nothing: the label is translated as a text of its own, the number never is.
+version_line = re.compile(r'(?P<texts><span><strong>.*?</strong>[^<]*</span>)(?:<small class="version">.*?</small>)?(?=</span>)', re.S)
+
+def with_versions(text):
+	versions = json.loads((root / "latest/versions.json").read_text())
+	def replace(match):
+		version = versions.get(match["platform"], {}).get("version")
+		if version is not None and not re.fullmatch(r"[\w.+-]+", version):
+			sys.exit(f"stamp.py: latest/versions.json names {match['platform']}'s version as {version!r}, which is no version.")
+		line = f'<small class="version"><span>Version</span> <bdi dir="ltr" translate="no">{version}</bdi></small>' if version else ""
+		updated, count = version_line.subn(lambda texts: texts["texts"] + line, match[0], count=1)
+		if not count:
+			sys.exit(f"stamp.py: the {match['platform']} button of index.html has no <span><span><strong>…</strong>…</span></span> for its version.")
+		return updated
+	return platform_link.sub(replace, text)
 
 def stamped(page, text):
 	def replace(match):
@@ -67,6 +86,10 @@ def update(page, describe):
 		print(describe, page.relative_to(root))
 
 update(pages[0], "Stamped")
+home = root / "index.html"
+if (versioned := with_versions(home.read_text())) != home.read_text():
+	home.write_text(versioned)
+	print("Wrote the versions into index.html")
 localize.main(finish=finished)
 for page in pages[1:]:
 	update(page, "Stamped")
