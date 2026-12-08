@@ -114,7 +114,7 @@
 				"name": "Na jakich platformach działa Campfire?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Na Androidzie, iOS, iPadOS, Windows, macOS i Linuksie, a także w każdej nowoczesnej przeglądarce, bez instalowania czegokolwiek. Wszędzie to ta sama aplikacja, a biblioteka synchronizowana przez Dropbox lub Dysk Google jest taka sama na każdej z nich. Wersja przeglądarkowa dostaje nowe funkcje jako pierwsza, a pozostałe mogą potrzebować kilku dni, żeby ją dogonić. W sekcji pobierania są linki do wszystkich wersji."
+					"text": "Na Androidzie, iOS, iPadOS, Windows, macOS i Linuksie, a także w każdej nowoczesnej przeglądarce, bez instalowania czegokolwiek. Wszędzie to ta sama aplikacja, a biblioteka synchronizowana przez twoją własną chmurę jest taka sama na każdej z nich. Wersja przeglądarkowa dostaje nowe funkcje jako pierwsza, a pozostałe mogą potrzebować kilku dni, żeby ją dogonić. W sekcji pobierania są linki do wszystkich wersji."
 				}
 			},
 			{
@@ -202,7 +202,7 @@
 				"name": "Jak wysłać setlistę zespołowi?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Udostępnij ją jako link. Wybierz Udostępnij setlistę w menu setlisty, wybierz Link, a potem Utwórz link, i wyślij link albo pokaż jego kod QR. Każdy może go otworzyć: jeśli ma Campfire, otworzy się import, który pokaże setlistę i jej piosenki, zanim cokolwiek zostanie dodane; bez Campfire strona linku pomoże zainstalować aplikację na urządzeniu albo otworzy setlistę w aplikacji internetowej. Pojedynczą piosenkę udostępnia się tak samo, przez Udostępnij piosenkę. Linki są tworzone w twoim Dropboksie lub na Dysku Google, więc przy pierwszym linku aplikacja poprosi o połączenie jednej z tych usług, co przy okazji synchronizuje twoją bibliotekę. Link zawsze prowadzi do najnowszej wersji: gdy zmienisz setlistę lub jej piosenki, członkowie zespołu otwierają ten sam link jeszcze raz, żeby zaktualizować swoje kopie. Ustawienia → Biblioteka → Udostępnione linki pokazuje wszystko, co udostępniasz, a Zakończ udostępnianie sprawia, że link przestaje działać."
+					"text": "Udostępnij ją jako link. Wybierz Udostępnij setlistę w menu setlisty, wybierz Link, a potem Utwórz link, i wyślij link albo pokaż jego kod QR. Każdy może go otworzyć: jeśli ma Campfire, otworzy się import, który pokaże setlistę i jej piosenki, zanim cokolwiek zostanie dodane; bez Campfire strona linku pomoże zainstalować aplikację na urządzeniu albo otworzy setlistę w aplikacji internetowej. Pojedynczą piosenkę udostępnia się tak samo, przez Udostępnij piosenkę. Link to kopia przechowywana w chmurze, z którą synchronizuje się twoja biblioteka, więc przy pierwszym linku aplikacja poprosi o połączenie Dropboksa lub Dysku Google, co przy okazji włącza synchronizację. Link zawsze prowadzi do najnowszej wersji: gdy zmienisz setlistę lub jej piosenki, członkowie zespołu otwierają ten sam link jeszcze raz, żeby zaktualizować swoje kopie. Ustawienia → Biblioteka → Udostępnione linki pokazuje wszystko, co udostępniasz, a Zakończ udostępnianie sprawia, że link przestaje działać."
 				}
 			},
 			{
@@ -266,23 +266,31 @@
 				"name": "Jak zrobić kopię zapasową biblioteki albo przenieść ją na inne urządzenie?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Są dwa sposoby: Eksport: wybierz Eksportuj bibliotekę jako zip w ustawieniach i zapisz archiwum, gdzie chcesz. Zaimportuj je na drugim urządzeniu albo zachowaj jako kopię zapasową. Pojedyncze piosenki i setlisty udostępnia się natomiast z ich własnych menu. Synchronizacja: połącz konto Dropbox lub Dysku Google w ustawieniach, a Campfire będzie utrzymywać taką samą bibliotekę na każdym połączonym z nim urządzeniu: zmiana wprowadzona na jednym pojawia się na pozostałych, na których Campfire jest otwarty, w ciągu kilku sekund przy Dropboksie i w ciągu około 30 sekund przy Dysku Google. Synchronizacja jest wyłączona, dopóki jej nie włączysz."
+					"text": "Są dwa sposoby: Eksport: wybierz Eksportuj bibliotekę jako zip w ustawieniach i zapisz archiwum, gdzie chcesz. Zaimportuj je na drugim urządzeniu albo zachowaj jako kopię zapasową. Pojedyncze piosenki i setlisty udostępnia się natomiast z ich własnych menu. Synchronizacja: połącz w ustawieniach swoją własną chmurę, Dropbox lub Dysk Google, a Campfire będzie utrzymywać taką samą bibliotekę na każdym połączonym z nią urządzeniu: zmiana wprowadzona na jednym pojawia się na pozostałych, na których Campfire jest otwarty, w ciągu kilku sekund przy Dropboksie i w ciągu około 30 sekund przy Dysku Google. Synchronizacja jest wyłączona, dopóki jej nie włączysz."
 				}
 			},
 			{
 				"@type": "Question",
-				"name": "Jak działa synchronizacja i co Campfire widzi w moim Dropboksie lub na Dysku Google?",
+				"name": "Jak działa synchronizacja i co Campfire widzi w mojej chmurze?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Łączysz jedną z tych dwóch usług. W Dropboksie Campfire ma dostęp tylko do własnego folderu, Apps/Campfire Sync, i do niczego więcej. Na Dysku Google ma dostęp tylko do plików, które sam utworzył, w folderze Campfire Sync w sekcji Mój dysk. Pliki trafiają bezpośrednio z twojego urządzenia do Dropboksa lub na Dysk Google i z powrotem. Wybranie Rozłącz w ustawieniach zatrzymuje synchronizację bez usuwania czegokolwiek, ani na urządzeniu, ani w chmurze. Szczegóły znajdziesz w polityce prywatności."
+					"text": "Campfire nie ma własnego serwera: twoja biblioteka jest przechowywana w chmurze, którą już masz, a w ustawieniach wybierasz którą: Dropbox lub Dysk Google, jedną naraz. Pliki trafiają bezpośrednio z twoich urządzeń do tej usługi i z powrotem, a Campfire widzi tam tylko to, co jego: w Dropboksie własny folder, Apps/Campfire Sync, i nic więcej; na Dysku Google tylko pliki, które sam utworzył, w folderze Campfire Sync w sekcji Mój dysk. Wybranie Rozłącz w ustawieniach zatrzymuje synchronizację bez usuwania czegokolwiek, ani na urządzeniu, ani w chmurze. Szczegóły dla każdej usługi znajdziesz w polityce prywatności."
 				}
 			},
 			{
 				"@type": "Question",
-				"name": "Co warto wiedzieć o synchronizacji z Dyskiem Google?",
+				"name": "Dropbox czy Dysk Google: czym się różnią?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Kilka rzeczy działa inaczej niż w Dropboksie: Folder to kopia do przeglądania. Campfire dostaje jedno uprawnienie: do plików, które sam tworzy. Jego folder Campfire Sync w sekcji Mój dysk służy do przeglądania, nie do dodawania ani edytowania piosenek: Campfire nigdy nie widzi pliku, który sam tam umieścisz, a jeśli inna aplikacja edytuje tam piosenkę, zastępując jej plik, piosenka znika z Campfire, choć zostaje na twoim Dysku Google. Dodawaj i edytuj piosenki w Campfire. Wcześniejsze wersje czekają w koszu. Każda wersja piosenki zastąpiona przez zmianę zostaje w koszu na twoim Dysku Google przez 30 dni. Przywrócenie z kosza całego folderu przywraca też piosenki usunięte w tym czasie. Zmiany docierają nieco później. Gdy Campfire jest otwarty, zmiana wprowadzona na innym urządzeniu dociera w ciągu około 30 sekund. W Dropboksie dociera od razu. Rozłączenie dotyczy jednego urządzenia. Rozłącz zapomina konto tylko na tym urządzeniu, a pozostałe twoje urządzenia pozostają połączone. Aby zakończyć połączenie wszędzie, usuń Campfire Sync z połączeń z aplikacjami innych firm na swoim koncie Google. Android wymaga Usług Google Play. Na urządzeniu z Androidem bez Usług Google Play Dysk Google nie jest dostępny. Dropbox jest."
+					"text": "Obie usługi przechowują tę samą bibliotekę, razem z obrazami i załącznikami, i w obu można tworzyć udostępnione linki. Kilka rzeczy działa jednak inaczej z Dyskiem Google: Folder to kopia do przeglądania. Campfire dostaje jedno uprawnienie: do plików, które sam tworzy. Jego folder Campfire Sync w sekcji Mój dysk służy do przeglądania, nie do dodawania ani edytowania piosenek: Campfire nigdy nie widzi pliku, który sam tam umieścisz, a jeśli inna aplikacja edytuje tam piosenkę, zastępując jej plik, piosenka znika z Campfire, choć zostaje na twoim Dysku Google. Dodawaj i edytuj piosenki w Campfire. Wcześniejsze wersje czekają w koszu. Każda wersja piosenki zastąpiona przez zmianę zostaje w koszu na twoim Dysku Google przez 30 dni. Przywrócenie z kosza całego folderu przywraca też piosenki usunięte w tym czasie. Zmiany docierają nieco później. Gdy Campfire jest otwarty, zmiana wprowadzona na innym urządzeniu dociera w ciągu około 30 sekund. W Dropboksie dociera od razu. Rozłączenie dotyczy jednego urządzenia. Rozłącz zapomina konto tylko na tym urządzeniu, a pozostałe twoje urządzenia pozostają połączone. Aby zakończyć połączenie wszędzie, usuń Campfire Sync z połączeń z aplikacjami innych firm na swoim koncie Google. Android wymaga Usług Google Play. Na urządzeniu z Androidem bez Usług Google Play Dysk Google nie jest dostępny. Dropbox jest."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Czy mogę przejść na drugą usługę?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Tak. Wybierz Rozłącz w ustawieniach, potem Przenieś do innej usługi i połącz tę drugą: twoja biblioteka zsynchronizuje się tam z tego urządzenia. Twoje pozostałe urządzenia, które nadal synchronizują się ze starą usługą, dostaną informację o przeniesieniu, więc na każdym z nich też możesz się rozłączyć i połączyć nową usługę. Ze starej usługi nic nie zostaje usunięte."
 				}
 			},
 			{
@@ -298,7 +306,7 @@
 				"name": "Jak usunąć moje dane?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Aby usunąć całą bibliotekę, otwórz ustawienia, przejdź na kartę Biblioteka i w sekcji Na tym urządzeniu stuknij wiersz pokazujący, ile masz piosenek i setlist, a potem wpisz DELETE i potwierdź. Jeśli synchronizacja jest połączona, usuwa to też twoje piosenki i setlisty z folderu Campfire Sync w twoim Dropboksie lub na Dysku Google i ze wszystkich innych zsynchronizowanych z nim urządzeń, więc jeśli chcesz wyczyścić tylko to urządzenie, najpierw wybierz Rozłącz. Stuknięcie Pamięć podręczna okładek na tym samym ekranie usuwa okładki przechowywane na urządzeniu. Odinstalowanie aplikacji usuwa wszystko z urządzenia. Jeśli synchronizacja była włączona, a biblioteka nie została wcześniej usunięta, usuń też folder Campfire Sync w swoim Dropboksie (w Apps) lub na Dysku Google (w sekcji Mój dysk). Nie mam żadnej kopii twoich danych, więc nie mam czego usuwać."
+					"text": "Aby usunąć całą bibliotekę, otwórz ustawienia, przejdź na kartę Biblioteka i w sekcji Na tym urządzeniu stuknij wiersz pokazujący, ile masz piosenek i setlist, a potem wpisz DELETE i potwierdź. Jeśli synchronizacja jest połączona, usuwa to też twoje piosenki i setlisty z folderu Campfire Sync w twojej chmurze i ze wszystkich innych zsynchronizowanych z nią urządzeń, więc jeśli chcesz wyczyścić tylko to urządzenie, najpierw wybierz Rozłącz. Stuknięcie Pamięć podręczna okładek na tym samym ekranie usuwa okładki przechowywane na urządzeniu. Odinstalowanie aplikacji usuwa wszystko z urządzenia. Jeśli synchronizacja była włączona, a biblioteka nie została wcześniej usunięta, usuń też folder Campfire Sync z usługi, z którą była synchronizowana: w Dropboksie jest w Apps, na Dysku Google w sekcji Mój dysk. Nie mam żadnej kopii twoich danych, więc nie mam czego usuwać."
 				}
 			}
 		]
@@ -389,7 +397,7 @@
 		</details>
 		<details>
 			<summary><h4>Na jakich platformach działa Campfire?</h4></summary>
-			<p>Na Androidzie, iOS, iPadOS, Windows, macOS i Linuksie, a także w każdej nowoczesnej przeglądarce, bez instalowania czegokolwiek. Wszędzie to ta sama aplikacja, a biblioteka synchronizowana przez Dropbox lub Dysk Google jest taka sama na każdej z nich. Wersja przeglądarkowa dostaje nowe funkcje jako pierwsza, a pozostałe mogą potrzebować kilku dni, żeby ją dogonić. W <a href="../#download">sekcji pobierania</a> są linki do wszystkich wersji.</p>
+			<p>Na Androidzie, iOS, iPadOS, Windows, macOS i Linuksie, a także w każdej nowoczesnej przeglądarce, bez instalowania czegokolwiek. Wszędzie to ta sama aplikacja, a biblioteka synchronizowana przez twoją własną chmurę jest taka sama na każdej z nich. Wersja przeglądarkowa dostaje nowe funkcje jako pierwsza, a pozostałe mogą potrzebować kilku dni, żeby ją dogonić. W <a href="../#download">sekcji pobierania</a> są linki do wszystkich wersji.</p>
 		</details>
 		<details>
 			<summary><h4>Skąd mam wiedzieć, że wyszła nowa wersja?</h4></summary>
@@ -443,7 +451,7 @@
 		<details>
 			<summary><h4>Jak wysłać setlistę zespołowi?</h4></summary>
 			<p>Udostępnij ją jako link. Wybierz <em>Udostępnij setlistę</em> w menu setlisty, wybierz <em>Link</em>, a potem <em>Utwórz link</em>, i wyślij link albo pokaż jego kod QR. Każdy może go otworzyć: jeśli ma Campfire, otworzy się import, który pokaże setlistę i jej piosenki, zanim cokolwiek zostanie dodane; bez Campfire strona linku pomoże zainstalować aplikację na urządzeniu albo otworzy setlistę w aplikacji internetowej. Pojedynczą piosenkę udostępnia się tak samo, przez <em>Udostępnij piosenkę</em>.</p>
-			<p>Linki są tworzone w twoim Dropboksie lub na Dysku Google, więc przy pierwszym linku aplikacja poprosi o połączenie jednej z tych usług, co przy okazji synchronizuje twoją bibliotekę. Link zawsze prowadzi do najnowszej wersji: gdy zmienisz setlistę lub jej piosenki, członkowie zespołu otwierają ten sam link jeszcze raz, żeby zaktualizować swoje kopie. <em>Ustawienia → Biblioteka → Udostępnione linki</em> pokazuje wszystko, co udostępniasz, a <em>Zakończ udostępnianie</em> sprawia, że link przestaje działać.</p>
+			<p>Link to kopia przechowywana w chmurze, z którą synchronizuje się twoja biblioteka, więc przy pierwszym linku aplikacja poprosi o połączenie Dropboksa lub Dysku Google, co przy okazji włącza synchronizację. Link zawsze prowadzi do najnowszej wersji: gdy zmienisz setlistę lub jej piosenki, członkowie zespołu otwierają ten sam link jeszcze raz, żeby zaktualizować swoje kopie. <em>Ustawienia → Biblioteka → Udostępnione linki</em> pokazuje wszystko, co udostępniasz, a <em>Zakończ udostępnianie</em> sprawia, że link przestaje działać.</p>
 		</details>
 		<h3 class="topic">Granie</h3>
 		<details>
@@ -483,16 +491,16 @@
 			<p>Są dwa sposoby:</p>
 			<ul>
 				<li><strong>Eksport:</strong> wybierz <em>Eksportuj bibliotekę jako zip</em> w ustawieniach i zapisz archiwum, gdzie chcesz. Zaimportuj je na drugim urządzeniu albo zachowaj jako kopię zapasową. Pojedyncze piosenki i setlisty udostępnia się natomiast z ich własnych menu.</li>
-				<li><strong>Synchronizacja:</strong> połącz konto Dropbox lub Dysku Google w ustawieniach, a Campfire będzie utrzymywać taką samą bibliotekę na każdym połączonym z nim urządzeniu: zmiana wprowadzona na jednym pojawia się na pozostałych, na których Campfire jest otwarty, w ciągu kilku sekund przy Dropboksie i w ciągu około 30 sekund przy Dysku Google. Synchronizacja jest wyłączona, dopóki jej nie włączysz.</li>
+				<li><strong>Synchronizacja:</strong> połącz w ustawieniach swoją własną chmurę, Dropbox lub Dysk Google, a Campfire będzie utrzymywać taką samą bibliotekę na każdym połączonym z nią urządzeniu: zmiana wprowadzona na jednym pojawia się na pozostałych, na których Campfire jest otwarty, w ciągu kilku sekund przy Dropboksie i w ciągu około 30 sekund przy Dysku Google. Synchronizacja jest wyłączona, dopóki jej nie włączysz.</li>
 			</ul>
 		</details>
 		<details>
-			<summary><h4>Jak działa synchronizacja i co Campfire widzi w moim Dropboksie lub na Dysku Google?</h4></summary>
-			<p>Łączysz jedną z tych dwóch usług. W Dropboksie Campfire ma dostęp tylko do własnego folderu, <em>Apps/Campfire Sync</em>, i do niczego więcej. Na Dysku Google ma dostęp tylko do plików, które sam utworzył, w folderze <em>Campfire Sync</em> w sekcji Mój dysk. Pliki trafiają bezpośrednio z twojego urządzenia do Dropboksa lub na Dysk Google i z powrotem. Wybranie <em>Rozłącz</em> w ustawieniach zatrzymuje synchronizację bez usuwania czegokolwiek, ani na urządzeniu, ani w chmurze. Szczegóły znajdziesz w <a href="../privacy/">polityce prywatności</a>.</p>
+			<summary><h4>Jak działa synchronizacja i co Campfire widzi w mojej chmurze?</h4></summary>
+			<p>Campfire nie ma własnego serwera: twoja biblioteka jest przechowywana w chmurze, którą już masz, a w ustawieniach wybierasz którą: Dropbox lub Dysk Google, jedną naraz. Pliki trafiają bezpośrednio z twoich urządzeń do tej usługi i z powrotem, a Campfire widzi tam tylko to, co jego: w Dropboksie własny folder, <em>Apps/Campfire Sync</em>, i nic więcej; na Dysku Google tylko pliki, które sam utworzył, w folderze <em>Campfire Sync</em> w sekcji Mój dysk. Wybranie <em>Rozłącz</em> w ustawieniach zatrzymuje synchronizację bez usuwania czegokolwiek, ani na urządzeniu, ani w chmurze. Szczegóły dla każdej usługi znajdziesz w <a href="../privacy/">polityce prywatności</a>.</p>
 		</details>
 		<details>
-			<summary><h4>Co warto wiedzieć o synchronizacji z Dyskiem Google?</h4></summary>
-			<p>Kilka rzeczy działa inaczej niż w Dropboksie:</p>
+			<summary><h4>Dropbox czy Dysk Google: czym się różnią?</h4></summary>
+			<p>Obie usługi przechowują tę samą bibliotekę, razem z obrazami i załącznikami, i w obu można tworzyć udostępnione linki. Kilka rzeczy działa jednak inaczej z Dyskiem Google:</p>
 			<ul>
 				<li><strong>Folder to kopia do przeglądania.</strong> Campfire dostaje jedno uprawnienie: do plików, które sam tworzy. Jego folder <em>Campfire Sync</em> w sekcji Mój dysk służy do przeglądania, nie do dodawania ani edytowania piosenek: Campfire nigdy nie widzi pliku, który sam tam umieścisz, a jeśli inna aplikacja edytuje tam piosenkę, zastępując jej plik, piosenka znika z Campfire, choć zostaje na twoim Dysku Google. Dodawaj i edytuj piosenki w Campfire.</li>
 				<li><strong>Wcześniejsze wersje czekają w koszu.</strong> Każda wersja piosenki zastąpiona przez zmianę zostaje w koszu na twoim Dysku Google przez 30 dni. Przywrócenie z kosza całego folderu przywraca też piosenki usunięte w tym czasie.</li>
@@ -502,13 +510,17 @@
 			</ul>
 		</details>
 		<details>
+			<summary><h4>Czy mogę przejść na drugą usługę?</h4></summary>
+			<p>Tak. Wybierz <em>Rozłącz</em> w ustawieniach, potem <em>Przenieś do innej usługi</em> i połącz tę drugą: twoja biblioteka zsynchronizuje się tam z tego urządzenia. Twoje pozostałe urządzenia, które nadal synchronizują się ze starą usługą, dostaną informację o przeniesieniu, więc na każdym z nich też możesz się rozłączyć i połączyć nową usługę. Ze starej usługi nic nie zostaje usunięte.</p>
+		</details>
+		<details>
 			<summary><h4>Synchronizacja pyta, czy usunąć pliki. Co zrobić?</h4></summary>
 			<p>Campfire pyta przed przeprowadzeniem synchronizacji, która usunęłaby wiele twoich plików naraz, bo zwykle oznacza to, że folder został przypadkiem przeniesiony lub opróżniony. Jeśli usunięcie nie było zamierzone, wybierz opcję, która je zachowuje, a pliki zostaną skopiowane z powrotem.</p>
 		</details>
 		<details>
 			<summary><h4>Jak usunąć moje dane?</h4></summary>
-			<p>Aby usunąć całą bibliotekę, otwórz ustawienia, przejdź na kartę <em>Biblioteka</em> i w sekcji <em>Na tym urządzeniu</em> stuknij wiersz pokazujący, ile masz piosenek i setlist, a potem wpisz <em>DELETE</em> i potwierdź. Jeśli synchronizacja jest połączona, usuwa to też twoje piosenki i setlisty z folderu <em>Campfire Sync</em> w twoim Dropboksie lub na Dysku Google i ze wszystkich innych zsynchronizowanych z nim urządzeń, więc jeśli chcesz wyczyścić tylko to urządzenie, najpierw wybierz <em>Rozłącz</em>. Stuknięcie <em>Pamięć podręczna okładek</em> na tym samym ekranie usuwa okładki przechowywane na urządzeniu.</p>
-			<p>Odinstalowanie aplikacji usuwa wszystko z urządzenia. Jeśli synchronizacja była włączona, a biblioteka nie została wcześniej usunięta, usuń też folder <em>Campfire Sync</em> w swoim Dropboksie (w <em>Apps</em>) lub na Dysku Google (w sekcji Mój dysk). Nie mam żadnej kopii twoich danych, więc nie mam czego usuwać.</p>
+			<p>Aby usunąć całą bibliotekę, otwórz ustawienia, przejdź na kartę <em>Biblioteka</em> i w sekcji <em>Na tym urządzeniu</em> stuknij wiersz pokazujący, ile masz piosenek i setlist, a potem wpisz <em>DELETE</em> i potwierdź. Jeśli synchronizacja jest połączona, usuwa to też twoje piosenki i setlisty z folderu <em>Campfire Sync</em> w twojej chmurze i ze wszystkich innych zsynchronizowanych z nią urządzeń, więc jeśli chcesz wyczyścić tylko to urządzenie, najpierw wybierz <em>Rozłącz</em>. Stuknięcie <em>Pamięć podręczna okładek</em> na tym samym ekranie usuwa okładki przechowywane na urządzeniu.</p>
+			<p>Odinstalowanie aplikacji usuwa wszystko z urządzenia. Jeśli synchronizacja była włączona, a biblioteka nie została wcześniej usunięta, usuń też folder <em>Campfire Sync</em> z usługi, z którą była synchronizowana: w Dropboksie jest w <em>Apps</em>, na Dysku Google w sekcji Mój dysk. Nie mam żadnej kopii twoich danych, więc nie mam czego usuwać.</p>
 		</details>
 		<h2>Prywatność</h2>
 		<p>Campfire nie zawiera reklam ani śledzenia, jego codzienne <a href="../privacy/#update-check">sprawdzanie aktualizacji</a> nie wysyła nic o tobie i jest liczone tylko w sumach, a to, co słyszy tuner, nigdy nie opuszcza twojego urządzenia. Więcej informacji znajdziesz w <a href="../privacy/">polityce prywatności</a>.</p>

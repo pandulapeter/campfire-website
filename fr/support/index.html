@@ -114,7 +114,7 @@
 				"name": "Sur quelles plateformes Campfire fonctionne-t-il ?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Android, iOS, iPadOS, Windows, macOS et Linux, ainsi que n’importe quel navigateur récent, sans rien installer. C’est la même app partout, et une bibliothèque synchronisée via Dropbox ou Google Drive reste identique sur chacune. La version navigateur reçoit les nouvelles fonctionnalités en premier, et les autres peuvent mettre quelques jours à suivre. La section Téléchargement donne le lien de chaque version."
+					"text": "Android, iOS, iPadOS, Windows, macOS et Linux, ainsi que n’importe quel navigateur récent, sans rien installer. C’est la même app partout, et une bibliothèque synchronisée via ton propre stockage cloud reste identique sur chacune. La version navigateur reçoit les nouvelles fonctionnalités en premier, et les autres peuvent mettre quelques jours à suivre. La section Téléchargement donne le lien de chaque version."
 				}
 			},
 			{
@@ -202,7 +202,7 @@
 				"name": "Comment envoyer une setlist à mon groupe ?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Partage-la sous forme de lien. Choisis Partager la setlist dans le menu de la setlist, choisis Lien, puis Créer le lien, et envoie le lien ou montre son code QR. N’importe qui peut l’ouvrir : si Campfire est installé, le lien ouvre l’import, qui affiche la setlist et ses chansons avant d’ajouter quoi que ce soit ; sans Campfire, la page du lien aide à l’installer sur l’appareil, ou ouvre la setlist dans l’app web. Une chanson seule se partage de la même façon, avec Partager la chanson. Les liens sont créés dans ton Dropbox ou ton Google Drive : le premier te demande donc de connecter l’un des deux, ce qui synchronise aussi ta bibliothèque. Un lien donne toujours la dernière version : quand tu modifies la setlist ou ses chansons, les membres de ton groupe rouvrent le même lien pour mettre à jour leurs copies. Réglages → Bibliothèque → Liens partagés liste tout ce que tu partages, et Arrêter le partage désactive un lien."
+					"text": "Partage-la sous forme de lien. Choisis Partager la setlist dans le menu de la setlist, choisis Lien, puis Créer le lien, et envoie le lien ou montre son code QR. N’importe qui peut l’ouvrir : si Campfire est installé, le lien ouvre l’import, qui affiche la setlist et ses chansons avant d’ajouter quoi que ce soit ; sans Campfire, la page du lien aide à l’installer sur l’appareil, ou ouvre la setlist dans l’app web. Une chanson seule se partage de la même façon, avec Partager la chanson. Un lien est une copie conservée dans le stockage cloud avec lequel ta bibliothèque se synchronise : le premier te demande donc de connecter Dropbox ou Google Drive, ce qui active aussi la synchronisation. Un lien donne toujours la dernière version : quand tu modifies la setlist ou ses chansons, les membres de ton groupe rouvrent le même lien pour mettre à jour leurs copies. Réglages → Bibliothèque → Liens partagés liste tout ce que tu partages, et Arrêter le partage désactive un lien."
 				}
 			},
 			{
@@ -266,23 +266,31 @@
 				"name": "Comment sauvegarder ma bibliothèque ou la transférer sur un autre appareil ?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Il y a deux façons : Exporter : choisis Exporter la bibliothèque en zip dans les réglages et enregistre l’archive où tu veux. Importe cette archive sur l’autre appareil, ou garde-la comme sauvegarde. Les chansons et setlists individuelles se partagent plutôt depuis leurs propres menus. Synchroniser : connecte ton compte Dropbox ou Google Drive dans les réglages, et Campfire garde la même bibliothèque sur tous les appareils qui y sont connectés : une modification faite sur l’un apparaît sur les autres où Campfire est ouvert, en quelques secondes avec Dropbox et en 30 secondes environ avec Google Drive. La synchronisation reste désactivée tant que tu ne l’actives pas."
+					"text": "Il y a deux façons : Exporter : choisis Exporter la bibliothèque en zip dans les réglages et enregistre l’archive où tu veux. Importe cette archive sur l’autre appareil, ou garde-la comme sauvegarde. Les chansons et setlists individuelles se partagent plutôt depuis leurs propres menus. Synchroniser : connecte ton propre stockage cloud dans les réglages, Dropbox ou Google Drive, et Campfire garde la même bibliothèque sur tous les appareils qui y sont connectés : une modification faite sur l’un apparaît sur les autres où Campfire est ouvert, en quelques secondes avec Dropbox et en 30 secondes environ avec Google Drive. La synchronisation reste désactivée tant que tu ne l’actives pas."
 				}
 			},
 			{
 				"@type": "Question",
-				"name": "Comment fonctionne la synchronisation, et que peut voir Campfire dans mon Dropbox ou mon Google Drive ?",
+				"name": "Comment fonctionne la synchronisation, et que peut voir Campfire dans mon stockage cloud ?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Tu connectes l’un des deux. Dans Dropbox, Campfire n’a accès qu’à son propre dossier, Apps/Campfire Sync, et à rien d’autre. Dans Google Drive, il n’a accès qu’aux fichiers qu’il a créés lui-même, dans un dossier Campfire Sync de Mon Drive. Les fichiers transitent directement entre ton appareil et Dropbox ou Google Drive. Choisir Déconnecter dans les réglages arrête la synchronisation sans rien supprimer, ni sur ton appareil ni dans le cloud. La politique de confidentialité donne les détails."
+					"text": "Campfire n’a pas de serveur à lui : ta bibliothèque est conservée dans un stockage cloud que tu as déjà, et tu choisis lequel dans les réglages, Dropbox ou Google Drive, un seul à la fois. Les fichiers transitent directement entre tes appareils et ce service, et Campfire n’y voit que ce qui lui appartient : dans Dropbox, son propre dossier, Apps/Campfire Sync, et rien d’autre ; dans Google Drive, uniquement les fichiers qu’il a créés lui-même, dans un dossier Campfire Sync de Mon Drive. Choisir Déconnecter dans les réglages arrête la synchronisation sans rien supprimer, ni sur ton appareil ni dans le cloud. La politique de confidentialité donne les détails pour chaque service."
 				}
 			},
 			{
 				"@type": "Question",
-				"name": "Que faut-il savoir sur la synchronisation avec Google Drive ?",
+				"name": "Dropbox ou Google Drive : quelles différences ?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Quelques points fonctionnent autrement qu’avec Dropbox : Le dossier est une copie à consulter. Campfire reçoit une seule autorisation, pour les fichiers qu’il crée lui-même. Son dossier Campfire Sync dans Mon Drive est là pour être consulté, pas pour y ajouter ou modifier des chansons : Campfire ne voit jamais un fichier que tu y places toi-même, et si une autre app y modifie une chanson en remplaçant son fichier, la chanson disparaît de Campfire, même si elle reste dans ton Google Drive. Ajoute et modifie tes chansons dans Campfire. Les versions précédentes attendent dans la corbeille. Chaque version d’une chanson remplacée par une modification reste 30 jours dans la corbeille de ton Google Drive. Restaurer tout le dossier depuis la corbeille ramène aussi les chansons supprimées pendant ce temps. Les modifications mettent un peu plus de temps à arriver. Tant que Campfire est ouvert, une modification faite sur un autre appareil arrive en 30 secondes environ. Avec Dropbox, elle arrive aussitôt. La déconnexion vaut pour un seul appareil. Déconnecter oublie le compte sur cet appareil uniquement, et tes autres appareils restent connectés. Pour mettre fin à la connexion partout, retire Campfire Sync des connexions à des tiers de ton compte Google. Android a besoin des services Google Play. Sur un appareil Android sans services Google Play, Google Drive n’est pas proposé. Dropbox, si."
+					"text": "Les deux conservent la même bibliothèque, images et pièces jointes comprises, et les deux permettent de créer des liens partagés. Quelques points fonctionnent autrement avec Google Drive : Le dossier est une copie à consulter. Campfire reçoit une seule autorisation, pour les fichiers qu’il crée lui-même. Son dossier Campfire Sync dans Mon Drive est là pour être consulté, pas pour y ajouter ou modifier des chansons : Campfire ne voit jamais un fichier que tu y places toi-même, et si une autre app y modifie une chanson en remplaçant son fichier, la chanson disparaît de Campfire, même si elle reste dans ton Google Drive. Ajoute et modifie tes chansons dans Campfire. Les versions précédentes attendent dans la corbeille. Chaque version d’une chanson remplacée par une modification reste 30 jours dans la corbeille de ton Google Drive. Restaurer tout le dossier depuis la corbeille ramène aussi les chansons supprimées pendant ce temps. Les modifications mettent un peu plus de temps à arriver. Tant que Campfire est ouvert, une modification faite sur un autre appareil arrive en 30 secondes environ. Avec Dropbox, elle arrive aussitôt. La déconnexion vaut pour un seul appareil. Déconnecter oublie le compte sur cet appareil uniquement, et tes autres appareils restent connectés. Pour mettre fin à la connexion partout, retire Campfire Sync des connexions à des tiers de ton compte Google. Android a besoin des services Google Play. Sur un appareil Android sans services Google Play, Google Drive n’est pas proposé. Dropbox, si."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Puis-je passer à l’autre service ?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Oui. Choisis Déconnecter dans les réglages, puis Passer à un autre service, et connecte l’autre : ta bibliothèque s’y synchronise depuis cet appareil. Tes autres appareils encore synchronisés avec l’ancien service sont prévenus du changement, pour que tu puisses aussi déconnecter chacun d’eux et y connecter le nouveau. Rien n’est supprimé de l’ancien service."
 				}
 			},
 			{
@@ -298,7 +306,7 @@
 				"name": "Comment supprimer mes données ?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Pour supprimer toute ta bibliothèque, ouvre les réglages, va dans l’onglet Bibliothèque et, sous Sur cet appareil, touche la ligne qui indique combien de chansons et de setlists tu as, puis saisis DELETE et confirme. Si la synchronisation est connectée, cela supprime aussi tes chansons et setlists du dossier Campfire Sync de ton Dropbox ou de ton Google Drive et de tous les autres appareils synchronisés avec lui : choisis donc d’abord Déconnecter si tu veux seulement vider cet appareil. Toucher Cache des pochettes sur le même écran supprime les images de pochettes conservées sur l’appareil. Désinstaller l’app supprime tout de l’appareil. Si tu as utilisé la synchronisation sans supprimer d’abord ta bibliothèque, supprime aussi le dossier Campfire Sync de ton Dropbox (dans Apps) ou de ton Google Drive (dans Mon Drive). Je ne détiens aucune copie de tes données : je n’ai donc rien à supprimer."
+					"text": "Pour supprimer toute ta bibliothèque, ouvre les réglages, va dans l’onglet Bibliothèque et, sous Sur cet appareil, touche la ligne qui indique combien de chansons et de setlists tu as, puis saisis DELETE et confirme. Si la synchronisation est connectée, cela supprime aussi tes chansons et setlists du dossier Campfire Sync de ton stockage cloud et de tous les autres appareils synchronisés avec lui : choisis donc d’abord Déconnecter si tu veux seulement vider cet appareil. Toucher Cache des pochettes sur le même écran supprime les images de pochettes conservées sur l’appareil. Désinstaller l’app supprime tout de l’appareil. Si tu as utilisé la synchronisation sans supprimer d’abord ta bibliothèque, supprime aussi le dossier Campfire Sync du service avec lequel tu synchronisais : dans Dropbox, il se trouve dans Apps, dans Google Drive, dans Mon Drive. Je ne détiens aucune copie de tes données : je n’ai donc rien à supprimer."
 				}
 			}
 		]
@@ -389,7 +397,7 @@
 		</details>
 		<details>
 			<summary><h4>Sur quelles plateformes Campfire fonctionne-t-il ?</h4></summary>
-			<p>Android, iOS, iPadOS, Windows, macOS et Linux, ainsi que n’importe quel navigateur récent, sans rien installer. C’est la même app partout, et une bibliothèque synchronisée via Dropbox ou Google Drive reste identique sur chacune. La version navigateur reçoit les nouvelles fonctionnalités en premier, et les autres peuvent mettre quelques jours à suivre. La <a href="../#download">section Téléchargement</a> donne le lien de chaque version.</p>
+			<p>Android, iOS, iPadOS, Windows, macOS et Linux, ainsi que n’importe quel navigateur récent, sans rien installer. C’est la même app partout, et une bibliothèque synchronisée via ton propre stockage cloud reste identique sur chacune. La version navigateur reçoit les nouvelles fonctionnalités en premier, et les autres peuvent mettre quelques jours à suivre. La <a href="../#download">section Téléchargement</a> donne le lien de chaque version.</p>
 		</details>
 		<details>
 			<summary><h4>Comment savoir qu’une nouvelle version est sortie ?</h4></summary>
@@ -443,7 +451,7 @@
 		<details>
 			<summary><h4>Comment envoyer une setlist à mon groupe ?</h4></summary>
 			<p>Partage-la sous forme de lien. Choisis <em>Partager la setlist</em> dans le menu de la setlist, choisis <em>Lien</em>, puis <em>Créer le lien</em>, et envoie le lien ou montre son code QR. N’importe qui peut l’ouvrir : si Campfire est installé, le lien ouvre l’import, qui affiche la setlist et ses chansons avant d’ajouter quoi que ce soit ; sans Campfire, la page du lien aide à l’installer sur l’appareil, ou ouvre la setlist dans l’app web. Une chanson seule se partage de la même façon, avec <em>Partager la chanson</em>.</p>
-			<p>Les liens sont créés dans ton Dropbox ou ton Google Drive : le premier te demande donc de connecter l’un des deux, ce qui synchronise aussi ta bibliothèque. Un lien donne toujours la dernière version : quand tu modifies la setlist ou ses chansons, les membres de ton groupe rouvrent le même lien pour mettre à jour leurs copies. <em>Réglages → Bibliothèque → Liens partagés</em> liste tout ce que tu partages, et <em>Arrêter le partage</em> désactive un lien.</p>
+			<p>Un lien est une copie conservée dans le stockage cloud avec lequel ta bibliothèque se synchronise : le premier te demande donc de connecter Dropbox ou Google Drive, ce qui active aussi la synchronisation. Un lien donne toujours la dernière version : quand tu modifies la setlist ou ses chansons, les membres de ton groupe rouvrent le même lien pour mettre à jour leurs copies. <em>Réglages → Bibliothèque → Liens partagés</em> liste tout ce que tu partages, et <em>Arrêter le partage</em> désactive un lien.</p>
 		</details>
 		<h3 class="topic">Sur scène</h3>
 		<details>
@@ -483,16 +491,16 @@
 			<p>Il y a deux façons :</p>
 			<ul>
 				<li><strong>Exporter :</strong> choisis <em>Exporter la bibliothèque en zip</em> dans les réglages et enregistre l’archive où tu veux. Importe cette archive sur l’autre appareil, ou garde-la comme sauvegarde. Les chansons et setlists individuelles se partagent plutôt depuis leurs propres menus.</li>
-				<li><strong>Synchroniser :</strong> connecte ton compte Dropbox ou Google Drive dans les réglages, et Campfire garde la même bibliothèque sur tous les appareils qui y sont connectés : une modification faite sur l’un apparaît sur les autres où Campfire est ouvert, en quelques secondes avec Dropbox et en 30 secondes environ avec Google Drive. La synchronisation reste désactivée tant que tu ne l’actives pas.</li>
+				<li><strong>Synchroniser :</strong> connecte ton propre stockage cloud dans les réglages, Dropbox ou Google Drive, et Campfire garde la même bibliothèque sur tous les appareils qui y sont connectés : une modification faite sur l’un apparaît sur les autres où Campfire est ouvert, en quelques secondes avec Dropbox et en 30 secondes environ avec Google Drive. La synchronisation reste désactivée tant que tu ne l’actives pas.</li>
 			</ul>
 		</details>
 		<details>
-			<summary><h4>Comment fonctionne la synchronisation, et que peut voir Campfire dans mon Dropbox ou mon Google Drive ?</h4></summary>
-			<p>Tu connectes l’un des deux. Dans Dropbox, Campfire n’a accès qu’à son propre dossier, <em>Apps/Campfire Sync</em>, et à rien d’autre. Dans Google Drive, il n’a accès qu’aux fichiers qu’il a créés lui-même, dans un dossier <em>Campfire Sync</em> de Mon Drive. Les fichiers transitent directement entre ton appareil et Dropbox ou Google Drive. Choisir <em>Déconnecter</em> dans les réglages arrête la synchronisation sans rien supprimer, ni sur ton appareil ni dans le cloud. La <a href="../privacy/">politique de confidentialité</a> donne les détails.</p>
+			<summary><h4>Comment fonctionne la synchronisation, et que peut voir Campfire dans mon stockage cloud ?</h4></summary>
+			<p>Campfire n’a pas de serveur à lui : ta bibliothèque est conservée dans un stockage cloud que tu as déjà, et tu choisis lequel dans les réglages, Dropbox ou Google Drive, un seul à la fois. Les fichiers transitent directement entre tes appareils et ce service, et Campfire n’y voit que ce qui lui appartient : dans Dropbox, son propre dossier, <em>Apps/Campfire Sync</em>, et rien d’autre ; dans Google Drive, uniquement les fichiers qu’il a créés lui-même, dans un dossier <em>Campfire Sync</em> de Mon Drive. Choisir <em>Déconnecter</em> dans les réglages arrête la synchronisation sans rien supprimer, ni sur ton appareil ni dans le cloud. La <a href="../privacy/">politique de confidentialité</a> donne les détails pour chaque service.</p>
 		</details>
 		<details>
-			<summary><h4>Que faut-il savoir sur la synchronisation avec Google Drive ?</h4></summary>
-			<p>Quelques points fonctionnent autrement qu’avec Dropbox :</p>
+			<summary><h4>Dropbox ou Google Drive : quelles différences ?</h4></summary>
+			<p>Les deux conservent la même bibliothèque, images et pièces jointes comprises, et les deux permettent de créer des liens partagés. Quelques points fonctionnent autrement avec Google Drive :</p>
 			<ul>
 				<li><strong>Le dossier est une copie à consulter.</strong> Campfire reçoit une seule autorisation, pour les fichiers qu’il crée lui-même. Son dossier <em>Campfire Sync</em> dans Mon Drive est là pour être consulté, pas pour y ajouter ou modifier des chansons : Campfire ne voit jamais un fichier que tu y places toi-même, et si une autre app y modifie une chanson en remplaçant son fichier, la chanson disparaît de Campfire, même si elle reste dans ton Google Drive. Ajoute et modifie tes chansons dans Campfire.</li>
 				<li><strong>Les versions précédentes attendent dans la corbeille.</strong> Chaque version d’une chanson remplacée par une modification reste 30 jours dans la corbeille de ton Google Drive. Restaurer tout le dossier depuis la corbeille ramène aussi les chansons supprimées pendant ce temps.</li>
@@ -502,13 +510,17 @@
 			</ul>
 		</details>
 		<details>
+			<summary><h4>Puis-je passer à l’autre service ?</h4></summary>
+			<p>Oui. Choisis <em>Déconnecter</em> dans les réglages, puis <em>Passer à un autre service</em>, et connecte l’autre : ta bibliothèque s’y synchronise depuis cet appareil. Tes autres appareils encore synchronisés avec l’ancien service sont prévenus du changement, pour que tu puisses aussi déconnecter chacun d’eux et y connecter le nouveau. Rien n’est supprimé de l’ancien service.</p>
+		</details>
+		<details>
 			<summary><h4>Une synchronisation me demande s’il faut supprimer des fichiers. Que faire ?</h4></summary>
 			<p>Campfire demande confirmation avant d’effectuer une synchronisation qui supprimerait beaucoup de tes fichiers d’un coup, car cela signifie généralement qu’un dossier a été déplacé ou vidé par erreur. Si tu ne voulais pas les supprimer, choisis l’option qui les conserve : ils seront recopiés.</p>
 		</details>
 		<details>
 			<summary><h4>Comment supprimer mes données ?</h4></summary>
-			<p>Pour supprimer toute ta bibliothèque, ouvre les réglages, va dans l’onglet <em>Bibliothèque</em> et, sous <em>Sur cet appareil</em>, touche la ligne qui indique combien de chansons et de setlists tu as, puis saisis <em>DELETE</em> et confirme. Si la synchronisation est connectée, cela supprime aussi tes chansons et setlists du dossier <em>Campfire Sync</em> de ton Dropbox ou de ton Google Drive et de tous les autres appareils synchronisés avec lui : choisis donc d’abord <em>Déconnecter</em> si tu veux seulement vider cet appareil. Toucher <em>Cache des pochettes</em> sur le même écran supprime les images de pochettes conservées sur l’appareil.</p>
-			<p>Désinstaller l’app supprime tout de l’appareil. Si tu as utilisé la synchronisation sans supprimer d’abord ta bibliothèque, supprime aussi le dossier <em>Campfire Sync</em> de ton Dropbox (dans <em>Apps</em>) ou de ton Google Drive (dans Mon Drive). Je ne détiens aucune copie de tes données : je n’ai donc rien à supprimer.</p>
+			<p>Pour supprimer toute ta bibliothèque, ouvre les réglages, va dans l’onglet <em>Bibliothèque</em> et, sous <em>Sur cet appareil</em>, touche la ligne qui indique combien de chansons et de setlists tu as, puis saisis <em>DELETE</em> et confirme. Si la synchronisation est connectée, cela supprime aussi tes chansons et setlists du dossier <em>Campfire Sync</em> de ton stockage cloud et de tous les autres appareils synchronisés avec lui : choisis donc d’abord <em>Déconnecter</em> si tu veux seulement vider cet appareil. Toucher <em>Cache des pochettes</em> sur le même écran supprime les images de pochettes conservées sur l’appareil.</p>
+			<p>Désinstaller l’app supprime tout de l’appareil. Si tu as utilisé la synchronisation sans supprimer d’abord ta bibliothèque, supprime aussi le dossier <em>Campfire Sync</em> du service avec lequel tu synchronisais : dans Dropbox, il se trouve dans <em>Apps</em>, dans Google Drive, dans Mon Drive. Je ne détiens aucune copie de tes données : je n’ai donc rien à supprimer.</p>
 		</details>
 		<h2>Confidentialité</h2>
 		<p>Campfire ne contient ni publicité ni pistage, sa <a href="../privacy/#update-check">recherche quotidienne de mises à jour</a> n’envoie rien sur toi et n’est comptée qu’en totaux, et ce qu’entend l’accordeur ne quitte jamais ton appareil. Lis la <a href="../privacy/">politique de confidentialité</a> pour en savoir plus.</p>

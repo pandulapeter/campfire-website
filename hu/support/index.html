@@ -114,7 +114,7 @@
 				"name": "Milyen platformokon fut a Campfire?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Androidon, iOS-en, iPadOS-en, Windowson, macOS-en és Linuxon, valamint bármelyik modern böngészőben, telepítés nélkül. Mindegyiken ugyanaz az alkalmazás, és a Dropboxon vagy a Google Drive-on keresztül szinkronizált könyvtár mindegyiken ugyanaz marad. Az új funkciók először a böngészős verzióba kerülnek, a többi néhány napon belül utoléri. A letöltési részben minden verzió linkje megtalálható."
+					"text": "Androidon, iOS-en, iPadOS-en, Windowson, macOS-en és Linuxon, valamint bármelyik modern böngészőben, telepítés nélkül. Mindegyiken ugyanaz az alkalmazás, és a saját felhőtárhelyeden keresztül szinkronizált könyvtár mindegyiken ugyanaz marad. Az új funkciók először a böngészős verzióba kerülnek, a többi néhány napon belül utoléri. A letöltési részben minden verzió linkje megtalálható."
 				}
 			},
 			{
@@ -202,7 +202,7 @@
 				"name": "Hogyan küldhetek el egy listát a zenekaromnak?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Oszd meg linkként. Válaszd a lista menüjében a Lista megosztása, majd a Link és a Link létrehozása lehetőséget, és küldd el a linket, vagy mutasd meg a QR-kódját. Bárki megnyithatja: ha telepítve van a Campfire, az importálás nyílik meg, amely megmutatja a listát és a dalait, mielőtt bármi bekerülne; Campfire nélkül a link oldala segít letölteni az alkalmazást, vagy megnyitja a listát a webes alkalmazásban. Egy dalt ugyanígy oszthatsz meg, a Dal megosztása lehetőséggel. A linkek a Dropboxodból vagy a Google Drive-odból készülnek, ezért az elsőnél csatlakoztatnod kell az egyiket, ami a könyvtáradat is szinkronizálja. A link mindig a legfrissebb verziót adja: ha módosítod a listát vagy a dalait, a zenésztársaid ugyanazt a linket újra megnyitva frissíthetik a saját példányukat. A Beállítások → Könyvtár → Megosztott linkek alatt minden megosztásod látható, a Megosztás leállítása pedig megszünteti a link működését."
+					"text": "Oszd meg linkként. Válaszd a lista menüjében a Lista megosztása, majd a Link és a Link létrehozása lehetőséget, és küldd el a linket, vagy mutasd meg a QR-kódját. Bárki megnyithatja: ha telepítve van a Campfire, az importálás nyílik meg, amely megmutatja a listát és a dalait, mielőtt bármi bekerülne; Campfire nélkül a link oldala segít letölteni az alkalmazást, vagy megnyitja a listát a webes alkalmazásban. Egy dalt ugyanígy oszthatsz meg, a Dal megosztása lehetőséggel. A link egy olyan példány, amelyet az a felhőtárhely őriz, amellyel a könyvtárad szinkronizál, ezért az elsőnél csatlakoztatnod kell a Dropboxot vagy a Google Drive-ot, ami a szinkronizálást is bekapcsolja. A link mindig a legfrissebb verziót adja: ha módosítod a listát vagy a dalait, a zenésztársaid ugyanazt a linket újra megnyitva frissíthetik a saját példányukat. A Beállítások → Könyvtár → Megosztott linkek alatt minden megosztásod látható, a Megosztás leállítása pedig megszünteti a link működését."
 				}
 			},
 			{
@@ -266,23 +266,31 @@
 				"name": "Hogyan menthetem el a könyvtáramat, vagy vihetem át egy másik eszközre?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Kétféleképpen: Exportálás: válaszd a beállításokban a Könyvtár exportálása zipként lehetőséget, és mentsd az archívumot, ahová szeretnéd. Importáld a másik eszközön, vagy tartsd meg biztonsági mentésként. Az egyes dalokat és listákat inkább a saját menüjükből oszthatod meg. Szinkronizálás: csatlakoztasd a Dropbox- vagy Google Drive-fiókodat a beállításokban, és a Campfire azonosan tartja a könyvtárat minden hozzá csatlakoztatott eszközön: az egyiken végzett módosítás megjelenik a többin, amelyeken nyitva van a Campfire, Dropboxszal másodperceken belül, Google Drive-val nagyjából 30 másodpercen belül. A szinkronizálás addig ki van kapcsolva, amíg be nem kapcsolod."
+					"text": "Kétféleképpen: Exportálás: válaszd a beállításokban a Könyvtár exportálása zipként lehetőséget, és mentsd az archívumot, ahová szeretnéd. Importáld a másik eszközön, vagy tartsd meg biztonsági mentésként. Az egyes dalokat és listákat inkább a saját menüjükből oszthatod meg. Szinkronizálás: csatlakoztasd a saját felhőtárhelyedet a beállításokban, a Dropboxot vagy a Google Drive-ot, és a Campfire azonosan tartja a könyvtárat minden hozzá csatlakoztatott eszközön: az egyiken végzett módosítás megjelenik a többin, amelyeken nyitva van a Campfire, Dropboxszal másodperceken belül, Google Drive-val nagyjából 30 másodpercen belül. A szinkronizálás addig ki van kapcsolva, amíg be nem kapcsolod."
 				}
 			},
 			{
 				"@type": "Question",
-				"name": "Hogyan működik a szinkronizálás, és mit lát a Campfire a Dropboxomból vagy a Google Drive-omból?",
+				"name": "Hogyan működik a szinkronizálás, és mit lát a Campfire a felhőtárhelyemből?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "A kettő közül az egyiket csatlakoztatod. A Dropboxban a Campfire csak a saját mappájához, az Apps/Campfire Sync mappához fér hozzá, máshoz nem. A Google Drive-ban csak az általa létrehozott fájlokhoz fér hozzá, a Saját meghajtón lévő Campfire Sync mappában. A fájlok közvetlenül az eszközöd és a Dropbox vagy a Google Drive között mozognak. Ha a beállításokban a Leválasztás lehetőséget választod, a szinkronizálás leáll, de semmi sem törlődik, sem az eszközödön, sem a felhőben. A részleteket az adatvédelmi irányelvek tartalmazzák."
+					"text": "A Campfire-nek nincs saját szervere: a könyvtáradat egy már meglévő felhőtárhelyed őrzi, és a beállításokban te választod ki, melyik legyen, a Dropbox vagy a Google Drive, egyszerre csak az egyik. A fájlok közvetlenül az eszközeid és az adott szolgáltatás között mozognak, és a Campfire ott csak azt látja, ami az övé: a Dropboxban a saját mappáját, az Apps/Campfire Sync mappát, és semmi mást; a Google Drive-ban csak az általa létrehozott fájlokat, a Saját meghajtón lévő Campfire Sync mappában. Ha a beállításokban a Leválasztás lehetőséget választod, a szinkronizálás leáll, de semmi sem törlődik, sem az eszközödön, sem a felhőben. Az egyes szolgáltatások részleteit az adatvédelmi irányelvek tartalmazzák."
 				}
 			},
 			{
 				"@type": "Question",
-				"name": "Mit érdemes tudni a Google Drive-os szinkronizálásról?",
+				"name": "Dropbox vagy Google Drive: mi a különbség?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Néhány dolog másképp működik, mint a Dropboxnál: A mappa nézegetésre szolgáló másolat. A Campfire egyetlen engedélyt kap, az általa létrehozott fájlokhoz. A Saját meghajtón lévő Campfire Sync mappája arra való, hogy belenézz, nem arra, hogy dalokat adj hozzá vagy szerkessz benne: a Campfire sosem látja az oda saját kezűleg tett fájlokat, és ha egy másik alkalmazás úgy szerkeszt ott egy dalt, hogy lecseréli a fájlját, a dal eltűnik a Campfire-ből, bár a Google Drive-odban megmarad. A dalaidat a Campfire-ben add hozzá és szerkeszd. A korábbi változatok a kukában várnak. Egy dal minden változata, amelyet egy módosítás lecserél, 30 napig a Google Drive-od kukájában marad. Ha az egész mappát visszaállítod a kukából, az ez idő alatt törölt dalok is visszakerülnek. A változások kicsit később érkeznek meg. Amíg a Campfire nyitva van, egy másik eszközön végzett módosítás nagyjából 30 másodpercen belül megérkezik. Dropboxszal azonnal. A leválasztás egy eszközre szól. A Leválasztás csak azon az eszközön felejti el a fiókot, a többi eszközöd csatlakoztatva marad. Ha mindenhol meg akarod szüntetni a kapcsolatot, távolítsd el a Campfire Sync-et a Google-fiókod harmadik féltől származó kapcsolatai közül. Androidon kellenek a Google Play-szolgáltatások. Google Play-szolgáltatások nélküli androidos eszközön a Google Drive nem érhető el. A Dropbox igen."
+					"text": "Mindkettő ugyanazt a könyvtárat őrzi, a képeivel és csatolt fájljaival együtt, és mindkettővel készíthetsz megosztott linkeket. Néhány dolog másképp működik a Google Drive-val: A mappa nézegetésre szolgáló másolat. A Campfire egyetlen engedélyt kap, az általa létrehozott fájlokhoz. A Saját meghajtón lévő Campfire Sync mappája arra való, hogy belenézz, nem arra, hogy dalokat adj hozzá vagy szerkessz benne: a Campfire sosem látja az oda saját kezűleg tett fájlokat, és ha egy másik alkalmazás úgy szerkeszt ott egy dalt, hogy lecseréli a fájlját, a dal eltűnik a Campfire-ből, bár a Google Drive-odban megmarad. A dalaidat a Campfire-ben add hozzá és szerkeszd. A korábbi változatok a kukában várnak. Egy dal minden változata, amelyet egy módosítás lecserél, 30 napig a Google Drive-od kukájában marad. Ha az egész mappát visszaállítod a kukából, az ez idő alatt törölt dalok is visszakerülnek. A változások kicsit később érkeznek meg. Amíg a Campfire nyitva van, egy másik eszközön végzett módosítás nagyjából 30 másodpercen belül megérkezik. Dropboxszal azonnal. A leválasztás egy eszközre szól. A Leválasztás csak azon az eszközön felejti el a fiókot, a többi eszközöd csatlakoztatva marad. Ha mindenhol meg akarod szüntetni a kapcsolatot, távolítsd el a Campfire Sync-et a Google-fiókod harmadik féltől származó kapcsolatai közül. Androidon kellenek a Google Play-szolgáltatások. Google Play-szolgáltatások nélküli androidos eszközön a Google Drive nem érhető el. A Dropbox igen."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Átválthatok a másik szolgáltatásra?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Igen. Válaszd a beállításokban a Leválasztás, majd az Áthelyezés másik szolgáltatásba lehetőséget, és csatlakoztasd a másikat: a könyvtárad erről az eszközről oda szinkronizálódik. A többi eszközöd, amely még a régi szolgáltatással szinkronizál, értesül az áthelyezésről, így azokon is leválaszthatod a régit, és csatlakoztathatod az újat. A régi szolgáltatásból semmi sem törlődik."
 				}
 			},
 			{
@@ -298,7 +306,7 @@
 				"name": "Hogyan törölhetem az adataimat?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "A teljes könyvtárad törléséhez nyisd meg a beállításokat, lépj a Könyvtár fülre, és az Ezen az eszközön részben koppints arra a sorra, amely a dalaid és listáid számát mutatja, majd írd be, hogy DELETE, és erősítsd meg. Ha a szinkronizálás csatlakoztatva van, ez a dalaidat és listáidat a Dropboxod vagy a Google Drive-od Campfire Sync mappájából és minden vele szinkronizált eszközről is törli, ezért ha csak ezt az eszközt szeretnéd üríteni, előbb válaszd a Leválasztás lehetőséget. Ugyanezen a képernyőn a Borítóképek gyorsítótára sorra koppintva törölheted az eszközön tárolt borítóképeket. Az alkalmazás eltávolítása mindent töröl az eszközről. Ha használtad a szinkronizálást, és nem törölted előbb a könyvtáradat, a Campfire Sync mappát is töröld a Dropboxodban (az Apps mappában) vagy a Google Drive-odban (a Saját meghajtón). Nekem nincs másolatom az adataidról, így nincs mit törölnöm."
+					"text": "A teljes könyvtárad törléséhez nyisd meg a beállításokat, lépj a Könyvtár fülre, és az Ezen az eszközön részben koppints arra a sorra, amely a dalaid és listáid számát mutatja, majd írd be, hogy DELETE, és erősítsd meg. Ha a szinkronizálás csatlakoztatva van, ez a dalaidat és listáidat a felhőtárhelyed Campfire Sync mappájából és minden vele szinkronizált eszközről is törli, ezért ha csak ezt az eszközt szeretnéd üríteni, előbb válaszd a Leválasztás lehetőséget. Ugyanezen a képernyőn a Borítóképek gyorsítótára sorra koppintva törölheted az eszközön tárolt borítóképeket. Az alkalmazás eltávolítása mindent töröl az eszközről. Ha használtad a szinkronizálást, és nem törölted előbb a könyvtáradat, a Campfire Sync mappát is töröld abból a szolgáltatásból, amellyel szinkronizáltál: a Dropboxban az Apps mappában, a Google Drive-ban a Saját meghajtón található. Nekem nincs másolatom az adataidról, így nincs mit törölnöm."
 				}
 			}
 		]
@@ -389,7 +397,7 @@
 		</details>
 		<details>
 			<summary><h4>Milyen platformokon fut a Campfire?</h4></summary>
-			<p>Androidon, iOS-en, iPadOS-en, Windowson, macOS-en és Linuxon, valamint bármelyik modern böngészőben, telepítés nélkül. Mindegyiken ugyanaz az alkalmazás, és a Dropboxon vagy a Google Drive-on keresztül szinkronizált könyvtár mindegyiken ugyanaz marad. Az új funkciók először a böngészős verzióba kerülnek, a többi néhány napon belül utoléri. A <a href="../#download">letöltési részben</a> minden verzió linkje megtalálható.</p>
+			<p>Androidon, iOS-en, iPadOS-en, Windowson, macOS-en és Linuxon, valamint bármelyik modern böngészőben, telepítés nélkül. Mindegyiken ugyanaz az alkalmazás, és a saját felhőtárhelyeden keresztül szinkronizált könyvtár mindegyiken ugyanaz marad. Az új funkciók először a böngészős verzióba kerülnek, a többi néhány napon belül utoléri. A <a href="../#download">letöltési részben</a> minden verzió linkje megtalálható.</p>
 		</details>
 		<details>
 			<summary><h4>Honnan tudom meg, hogy új verzió jelent meg?</h4></summary>
@@ -443,7 +451,7 @@
 		<details>
 			<summary><h4>Hogyan küldhetek el egy listát a zenekaromnak?</h4></summary>
 			<p>Oszd meg linkként. Válaszd a lista menüjében a <em>Lista megosztása</em>, majd a <em>Link</em> és a <em>Link létrehozása</em> lehetőséget, és küldd el a linket, vagy mutasd meg a QR-kódját. Bárki megnyithatja: ha telepítve van a Campfire, az importálás nyílik meg, amely megmutatja a listát és a dalait, mielőtt bármi bekerülne; Campfire nélkül a link oldala segít letölteni az alkalmazást, vagy megnyitja a listát a webes alkalmazásban. Egy dalt ugyanígy oszthatsz meg, a <em>Dal megosztása</em> lehetőséggel.</p>
-			<p>A linkek a Dropboxodból vagy a Google Drive-odból készülnek, ezért az elsőnél csatlakoztatnod kell az egyiket, ami a könyvtáradat is szinkronizálja. A link mindig a legfrissebb verziót adja: ha módosítod a listát vagy a dalait, a zenésztársaid ugyanazt a linket újra megnyitva frissíthetik a saját példányukat. A <em>Beállítások → Könyvtár → Megosztott linkek</em> alatt minden megosztásod látható, a <em>Megosztás leállítása</em> pedig megszünteti a link működését.</p>
+			<p>A link egy olyan példány, amelyet az a felhőtárhely őriz, amellyel a könyvtárad szinkronizál, ezért az elsőnél csatlakoztatnod kell a Dropboxot vagy a Google Drive-ot, ami a szinkronizálást is bekapcsolja. A link mindig a legfrissebb verziót adja: ha módosítod a listát vagy a dalait, a zenésztársaid ugyanazt a linket újra megnyitva frissíthetik a saját példányukat. A <em>Beállítások → Könyvtár → Megosztott linkek</em> alatt minden megosztásod látható, a <em>Megosztás leállítása</em> pedig megszünteti a link működését.</p>
 		</details>
 		<h3 class="topic">Játék közben</h3>
 		<details>
@@ -483,16 +491,16 @@
 			<p>Kétféleképpen:</p>
 			<ul>
 				<li><strong>Exportálás:</strong> válaszd a beállításokban a <em>Könyvtár exportálása zipként</em> lehetőséget, és mentsd az archívumot, ahová szeretnéd. Importáld a másik eszközön, vagy tartsd meg biztonsági mentésként. Az egyes dalokat és listákat inkább a saját menüjükből oszthatod meg.</li>
-				<li><strong>Szinkronizálás:</strong> csatlakoztasd a Dropbox- vagy Google Drive-fiókodat a beállításokban, és a Campfire azonosan tartja a könyvtárat minden hozzá csatlakoztatott eszközön: az egyiken végzett módosítás megjelenik a többin, amelyeken nyitva van a Campfire, Dropboxszal másodperceken belül, Google Drive-val nagyjából 30 másodpercen belül. A szinkronizálás addig ki van kapcsolva, amíg be nem kapcsolod.</li>
+				<li><strong>Szinkronizálás:</strong> csatlakoztasd a saját felhőtárhelyedet a beállításokban, a Dropboxot vagy a Google Drive-ot, és a Campfire azonosan tartja a könyvtárat minden hozzá csatlakoztatott eszközön: az egyiken végzett módosítás megjelenik a többin, amelyeken nyitva van a Campfire, Dropboxszal másodperceken belül, Google Drive-val nagyjából 30 másodpercen belül. A szinkronizálás addig ki van kapcsolva, amíg be nem kapcsolod.</li>
 			</ul>
 		</details>
 		<details>
-			<summary><h4>Hogyan működik a szinkronizálás, és mit lát a Campfire a Dropboxomból vagy a Google Drive-omból?</h4></summary>
-			<p>A kettő közül az egyiket csatlakoztatod. A Dropboxban a Campfire csak a saját mappájához, az <em>Apps/Campfire Sync</em> mappához fér hozzá, máshoz nem. A Google Drive-ban csak az általa létrehozott fájlokhoz fér hozzá, a Saját meghajtón lévő <em>Campfire Sync</em> mappában. A fájlok közvetlenül az eszközöd és a Dropbox vagy a Google Drive között mozognak. Ha a beállításokban a <em>Leválasztás</em> lehetőséget választod, a szinkronizálás leáll, de semmi sem törlődik, sem az eszközödön, sem a felhőben. A részleteket az <a href="../privacy/">adatvédelmi irányelvek</a> tartalmazzák.</p>
+			<summary><h4>Hogyan működik a szinkronizálás, és mit lát a Campfire a felhőtárhelyemből?</h4></summary>
+			<p>A Campfire-nek nincs saját szervere: a könyvtáradat egy már meglévő felhőtárhelyed őrzi, és a beállításokban te választod ki, melyik legyen, a Dropbox vagy a Google Drive, egyszerre csak az egyik. A fájlok közvetlenül az eszközeid és az adott szolgáltatás között mozognak, és a Campfire ott csak azt látja, ami az övé: a Dropboxban a saját mappáját, az <em>Apps/Campfire Sync</em> mappát, és semmi mást; a Google Drive-ban csak az általa létrehozott fájlokat, a Saját meghajtón lévő <em>Campfire Sync</em> mappában. Ha a beállításokban a <em>Leválasztás</em> lehetőséget választod, a szinkronizálás leáll, de semmi sem törlődik, sem az eszközödön, sem a felhőben. Az egyes szolgáltatások részleteit az <a href="../privacy/">adatvédelmi irányelvek</a> tartalmazzák.</p>
 		</details>
 		<details>
-			<summary><h4>Mit érdemes tudni a Google Drive-os szinkronizálásról?</h4></summary>
-			<p>Néhány dolog másképp működik, mint a Dropboxnál:</p>
+			<summary><h4>Dropbox vagy Google Drive: mi a különbség?</h4></summary>
+			<p>Mindkettő ugyanazt a könyvtárat őrzi, a képeivel és csatolt fájljaival együtt, és mindkettővel készíthetsz megosztott linkeket. Néhány dolog másképp működik a Google Drive-val:</p>
 			<ul>
 				<li><strong>A mappa nézegetésre szolgáló másolat.</strong> A Campfire egyetlen engedélyt kap, az általa létrehozott fájlokhoz. A Saját meghajtón lévő <em>Campfire Sync</em> mappája arra való, hogy belenézz, nem arra, hogy dalokat adj hozzá vagy szerkessz benne: a Campfire sosem látja az oda saját kezűleg tett fájlokat, és ha egy másik alkalmazás úgy szerkeszt ott egy dalt, hogy lecseréli a fájlját, a dal eltűnik a Campfire-ből, bár a Google Drive-odban megmarad. A dalaidat a Campfire-ben add hozzá és szerkeszd.</li>
 				<li><strong>A korábbi változatok a kukában várnak.</strong> Egy dal minden változata, amelyet egy módosítás lecserél, 30 napig a Google Drive-od kukájában marad. Ha az egész mappát visszaállítod a kukából, az ez idő alatt törölt dalok is visszakerülnek.</li>
@@ -502,13 +510,17 @@
 			</ul>
 		</details>
 		<details>
+			<summary><h4>Átválthatok a másik szolgáltatásra?</h4></summary>
+			<p>Igen. Válaszd a beállításokban a <em>Leválasztás</em>, majd az <em>Áthelyezés másik szolgáltatásba</em> lehetőséget, és csatlakoztasd a másikat: a könyvtárad erről az eszközről oda szinkronizálódik. A többi eszközöd, amely még a régi szolgáltatással szinkronizál, értesül az áthelyezésről, így azokon is leválaszthatod a régit, és csatlakoztathatod az újat. A régi szolgáltatásból semmi sem törlődik.</p>
+		</details>
+		<details>
 			<summary><h4>Egy szinkronizálás megkérdezi, hogy töröljön-e fájlokat. Mit tegyek?</h4></summary>
 			<p>A Campfire rákérdez, mielőtt olyan szinkronizálást hajtana végre, amely egyszerre sok fájlodat törölné, mert ez általában azt jelenti, hogy egy mappát véletlenül áthelyeztek vagy kiürítettek. Ha nem akartad törölni őket, válaszd azt a lehetőséget, amely megtartja őket, és visszamásolódnak.</p>
 		</details>
 		<details>
 			<summary><h4>Hogyan törölhetem az adataimat?</h4></summary>
-			<p>A teljes könyvtárad törléséhez nyisd meg a beállításokat, lépj a <em>Könyvtár</em> fülre, és az <em>Ezen az eszközön</em> részben koppints arra a sorra, amely a dalaid és listáid számát mutatja, majd írd be, hogy <em>DELETE</em>, és erősítsd meg. Ha a szinkronizálás csatlakoztatva van, ez a dalaidat és listáidat a Dropboxod vagy a Google Drive-od <em>Campfire Sync</em> mappájából és minden vele szinkronizált eszközről is törli, ezért ha csak ezt az eszközt szeretnéd üríteni, előbb válaszd a <em>Leválasztás</em> lehetőséget. Ugyanezen a képernyőn a <em>Borítóképek gyorsítótára</em> sorra koppintva törölheted az eszközön tárolt borítóképeket.</p>
-			<p>Az alkalmazás eltávolítása mindent töröl az eszközről. Ha használtad a szinkronizálást, és nem törölted előbb a könyvtáradat, a <em>Campfire Sync</em> mappát is töröld a Dropboxodban (az <em>Apps</em> mappában) vagy a Google Drive-odban (a Saját meghajtón). Nekem nincs másolatom az adataidról, így nincs mit törölnöm.</p>
+			<p>A teljes könyvtárad törléséhez nyisd meg a beállításokat, lépj a <em>Könyvtár</em> fülre, és az <em>Ezen az eszközön</em> részben koppints arra a sorra, amely a dalaid és listáid számát mutatja, majd írd be, hogy <em>DELETE</em>, és erősítsd meg. Ha a szinkronizálás csatlakoztatva van, ez a dalaidat és listáidat a felhőtárhelyed <em>Campfire Sync</em> mappájából és minden vele szinkronizált eszközről is törli, ezért ha csak ezt az eszközt szeretnéd üríteni, előbb válaszd a <em>Leválasztás</em> lehetőséget. Ugyanezen a képernyőn a <em>Borítóképek gyorsítótára</em> sorra koppintva törölheted az eszközön tárolt borítóképeket.</p>
+			<p>Az alkalmazás eltávolítása mindent töröl az eszközről. Ha használtad a szinkronizálást, és nem törölted előbb a könyvtáradat, a <em>Campfire Sync</em> mappát is töröld abból a szolgáltatásból, amellyel szinkronizáltál: a Dropboxban az <em>Apps</em> mappában, a Google Drive-ban a Saját meghajtón található. Nekem nincs másolatom az adataidról, így nincs mit törölnöm.</p>
 		</details>
 		<h2>Adatvédelem</h2>
 		<p>A Campfire nem tartalmaz reklámot és követést, a napi <a href="../privacy/#update-check">frissítéskeresés</a> semmit sem küld el rólad, és csak összesítve számít, amit pedig a hangoló hall, sosem hagyja el az eszközödet. További információt az <a href="../privacy/">adatvédelmi irányelvekben</a> találsz.</p>
