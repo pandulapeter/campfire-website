@@ -79,7 +79,11 @@
 			var maxTitleBytes = 120;
 			var address = /^(?:https:\/\/campfire-songbook\.com\/(?:s|app)\/(?:\?[^#\s]*)?#|campfire:\/\/s\/)?(\S+)$/;
 			var versionOne = /^1\.(song|setlist)\.([a-z2-7]{16})\.([A-Za-z0-9_-]{1,64})\.([A-Za-z0-9_-]{1,64})\.((?:[A-Za-z0-9_~-]|%[0-9A-Fa-f]{2})*)$/;
+			var googleDrive = /^2\.gdrive\.(song|setlist)\.([a-z2-7]{16})\.([A-Za-z0-9_-]{20,64})\.((?:[A-Za-z0-9_~-]|%[0-9A-Fa-f]{2})*)$/;
 			var laterVersion = /^([1-9][0-9]{0,5})\.[A-Za-z0-9._~%-]+$/;
+			// The API key Google Drive's direct download is asked with: the Links project's, restricted to this site. Until
+			// it is set, a Google Drive link offers no direct download, only the ways to open it.
+			var googleDriveKey = "";
 
 			// The title is percent-encoded UTF-8 of at most 120 bytes, and a title that is not valid UTF-8 makes no link.
 			function decodeTitle(encoded) {
@@ -119,8 +123,19 @@
 						download: "https://dl.dropboxusercontent.com/scl/fi/" + parts[3] + "/" + parts[2] + ".zip?rlkey=" + parts[4] + "&dl=1"
 					};
 				}
+				var drive = googleDrive.exec(payload);
+				if (drive) {
+					var driveTitle = decodeTitle(drive[4]);
+					if (driveTitle === null) return null;
+					return {
+						version: 2, payload: payload, kind: drive[1], title: driveTitle,
+						download: googleDriveKey ? "https://www.googleapis.com/drive/v3/files/" + drive[3] + "?alt=media&key=" + encodeURIComponent(googleDriveKey) : null
+					};
+				}
+				// A Google Drive payload that does not match is no link, as in the app; another service is a later version's.
+				if (payload.indexOf("2.gdrive.") === 0) return null;
 				var later = laterVersion.exec(payload);
-				return later && Number(later[1]) > 1 ? { version: Number(later[1]), payload: payload } : null;
+				return later && Number(later[1]) > 1 ? { version: Number(later[1]), payload: payload, later: true } : null;
 			}
 
 			var link = parse(location.hash.slice(1));
@@ -673,7 +688,7 @@
 			choices(getApp, external(choice("globe", text.openWebPlain, text.web, "../app/")));
 			return;
 		}
-		var readable = link.version === 1;
+		var readable = !link.later;
 		var setlist = readable && link.kind === "setlist";
 		d.getElementById("kind").textContent = !readable ? "Campfire" : setlist ? text.setlist : text.song;
 		var title = !readable ? text.untitled : link.title || (setlist ? text.untitledSetlist : text.untitledSong);
@@ -714,7 +729,7 @@
 			});
 		}
 
-		if (readable) {
+		if (readable && link.download) {
 			var file = element("div", "file");
 			var download = element("a", "download");
 			download.href = link.download;

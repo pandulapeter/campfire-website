@@ -149,7 +149,8 @@ pyftsubset abc2svg.ttf --unicodes="U+E050,U+E083,U+E084,U+E0A3,U+E0A4,U+E1E7,U+E
 ## Shared links
 
 The app shares a song or setlist as `https://campfire-songbook.com/s/#<payload>`, where the payload names a zip in the
-sharer's Dropbox (`ShareLinks.kt` in the app's repository holds the grammar). The payload sits in the fragment, so it
+sharer's Dropbox or Google Drive (`ShareLinks.kt` in the app's repository holds the grammar: version 1 for Dropbox,
+version 2, `2.gdrive.…`, for Google Drive, and any other version or service read as a later version's). The payload sits in the fragment, so it
 never reaches this site's server or a messenger's link preview, which see only the page's Open Graph text.
 
 `s/index.html` reads the fragment with a hand copy of the app's regex, which must stay in step with `ShareLinks.kt`, and
@@ -158,7 +159,9 @@ language picked in the site's picker or else the first of the browser's language
 every language in the page. Two cards come first, in the order the rest of the site uses: the app at
 `campfire://s/<payload>` (on Android an `intent://` address that falls back to Play with the link in the install
 referrer) and the web app at `/app/#<payload>`. A line under them links to the system's store listing (on iOS and iPadOS
-copying the link first, for the app's first launch), then come the file's direct download and a link to the home page.
+copying the link first, for the app's first launch), then come the file's direct download and a link to the home page. A Google Drive file is downloaded with an API key,
+`googleDriveKey` in the page, which stays empty until the app's Links project has one restricted to this site; until
+then a Google Drive link offers no direct download.
 It never tries to tell whether the app is installed: the store line is there for when nothing happened. Its few styles
 of its own are in the page.
 
