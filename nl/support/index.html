@@ -114,7 +114,7 @@
 				"name": "Op welke platforms draait Campfire?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Android, iOS, iPadOS, Windows, macOS en Linux, en ook elke moderne browser, zonder iets te installeren. Het is overal dezelfde app, en een bibliotheek die via Dropbox wordt gesynchroniseerd, blijft op al die apparaten gelijk. De browserversie krijgt nieuwe functies als eerste, en de andere kunnen een paar dagen achterlopen. De downloadsectie linkt naar elke versie."
+					"text": "Android, iOS, iPadOS, Windows, macOS en Linux, en ook elke moderne browser, zonder iets te installeren. Het is overal dezelfde app, en een bibliotheek die via Dropbox of Google Drive wordt gesynchroniseerd, blijft op al die apparaten gelijk. De browserversie krijgt nieuwe functies als eerste, en de andere kunnen een paar dagen achterlopen. De downloadsectie linkt naar elke versie."
 				}
 			},
 			{
@@ -130,7 +130,7 @@
 				"name": "Werkt Campfire offline?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Ja. Je nummers en setlists worden op je apparaat bewaard, dus alles wat je op het podium gebruikt werkt zonder verbinding, de metronoom en de tuner inbegrepen. De web-app opent ook offline, zodra hij één keer online is geopend. Een verbinding is alleen nodig voor synchronisatie via Dropbox, deellinks, het lezen van een pagina via de link, het downloaden van een afbeelding via de link en het opzoeken van nummergegevens en albumhoezen."
+					"text": "Ja. Je nummers en setlists worden op je apparaat bewaard, dus alles wat je op het podium gebruikt werkt zonder verbinding, de metronoom en de tuner inbegrepen. De web-app opent ook offline, zodra hij één keer online is geopend. Een verbinding is alleen nodig voor synchronisatie, deellinks, het lezen van een pagina via de link, het downloaden van een afbeelding via de link en het opzoeken van nummergegevens en albumhoezen."
 				}
 			},
 			{
@@ -202,7 +202,7 @@
 				"name": "Hoe stuur ik een setlist naar mijn band?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Deel hem als link. Kies Setlist delen in het menu van de setlist, kies Link en daarna Link maken, en stuur de link of laat de QR-code zien. Iedereen kan hem openen: met Campfire geïnstalleerd opent hij de import, die de setlist en zijn nummers toont voordat er iets wordt toegevoegd; zonder Campfire helpt de pagina van de link om de app op hun apparaat te krijgen, of opent die de setlist in de web-app. Een los nummer deel je op dezelfde manier, met Nummer delen. Links worden gemaakt vanuit je Dropbox, dus bij de eerste wordt je gevraagd die te verbinden, waarmee ook je bibliotheek wordt gesynchroniseerd. Een link geeft altijd de nieuwste versie: als je de setlist of de nummers ervan wijzigt, openen je bandleden dezelfde link opnieuw om hun kopie bij te werken. Instellingen → Bibliotheek → Gedeelde links toont alles wat je deelt, en Delen stoppen zorgt dat een link niet meer werkt."
+					"text": "Deel hem als link. Kies Setlist delen in het menu van de setlist, kies Link en daarna Link maken, en stuur de link of laat de QR-code zien. Iedereen kan hem openen: met Campfire geïnstalleerd opent hij de import, die de setlist en zijn nummers toont voordat er iets wordt toegevoegd; zonder Campfire helpt de pagina van de link om de app op hun apparaat te krijgen, of opent die de setlist in de web-app. Een los nummer deel je op dezelfde manier, met Nummer delen. Links worden gemaakt vanuit je Dropbox of Google Drive, dus bij de eerste wordt je gevraagd een van de twee te verbinden, waarmee ook je bibliotheek wordt gesynchroniseerd. Een link geeft altijd de nieuwste versie: als je de setlist of de nummers ervan wijzigt, openen je bandleden dezelfde link opnieuw om hun kopie bij te werken. Instellingen → Bibliotheek → Gedeelde links toont alles wat je deelt, en Delen stoppen zorgt dat een link niet meer werkt."
 				}
 			},
 			{
@@ -266,15 +266,23 @@
 				"name": "Hoe maak ik een back-up van mijn bibliotheek of zet ik die over naar een ander apparaat?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Er zijn twee manieren: Exporteren: kies Bibliotheek exporteren als zip in de instellingen en sla het archief op waar je maar wilt. Importeer dat archief op het andere apparaat, of bewaar het als back-up. Losse nummers en setlists deel je in plaats daarvan vanuit hun eigen menu. Synchroniseren: verbind je Dropbox-account in de instellingen, en Campfire houdt de bibliotheek in realtime gelijk op elk apparaat dat ermee verbonden is: een wijziging op het ene apparaat verschijnt binnen enkele seconden op de andere waarop Campfire open is. Synchronisatie staat uit totdat je die aanzet."
+					"text": "Er zijn twee manieren: Exporteren: kies Bibliotheek exporteren als zip in de instellingen en sla het archief op waar je maar wilt. Importeer dat archief op het andere apparaat, of bewaar het als back-up. Losse nummers en setlists deel je in plaats daarvan vanuit hun eigen menu. Synchroniseren: verbind je Dropbox- of Google Drive-account in de instellingen, en Campfire houdt de bibliotheek gelijk op elk apparaat dat ermee verbonden is: een wijziging op het ene apparaat verschijnt op de andere waarop Campfire open is, met Dropbox binnen enkele seconden en met Google Drive binnen ongeveer 30 seconden. Synchronisatie staat uit totdat je die aanzet."
 				}
 			},
 			{
 				"@type": "Question",
-				"name": "Hoe werkt synchronisatie, en wat kan Campfire in mijn Dropbox zien?",
+				"name": "Hoe werkt synchronisatie, en wat kan Campfire in mijn Dropbox of Google Drive zien?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Campfire heeft alleen toegang tot zijn eigen map, Apps/Campfire Sync, en tot niets anders in je Dropbox. De bestanden gaan rechtstreeks tussen je apparaat en Dropbox. Verbinding verbreken in de instellingen stopt de synchronisatie zonder iets te verwijderen, op je apparaat noch in Dropbox. Het privacybeleid bevat de details."
+					"text": "Je verbindt een van de twee. In Dropbox heeft Campfire alleen toegang tot zijn eigen map, Apps/Campfire Sync, en tot niets anders. In Google Drive heeft het alleen toegang tot de bestanden die het zelf heeft gemaakt, in een map Campfire Sync in Mijn Drive. De bestanden gaan rechtstreeks tussen je apparaat en Dropbox of Google Drive. Verbinding verbreken in de instellingen stopt de synchronisatie zonder iets te verwijderen, op je apparaat noch in de cloud. Het privacybeleid bevat de details."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Wat moet ik weten over synchroniseren met Google Drive?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Een paar dingen werken anders dan bij Dropbox: De map is een kopie om naar te kijken. Campfire krijgt één machtiging, voor de bestanden die het zelf maakt. Zijn map Campfire Sync in Mijn Drive is er om in te kijken, niet om nummers aan toe te voegen of in te bewerken: Campfire ziet nooit een bestand dat je er zelf in zet, en als een andere app daar een nummer bewerkt door het bestand te vervangen, verdwijnt het nummer uit Campfire, al blijft het in je Google Drive staan. Voeg je nummers toe en bewerk ze in Campfire. Eerdere versies wachten in de prullenbak. Elke versie van een nummer die door een wijziging wordt vervangen, blijft 30 dagen in de prullenbak van je Google Drive. Als je de hele map uit de prullenbak terugzet, komen ook de nummers terug die in die tijd zijn verwijderd. Wijzigingen komen iets later aan. Zolang Campfire open is, komt een wijziging van een ander apparaat binnen ongeveer 30 seconden aan. Met Dropbox komt die meteen aan. Verbinding verbreken geldt voor één apparaat. Verbinding verbreken vergeet het account alleen op dat apparaat, en je andere apparaten blijven verbonden. Om de verbinding overal te beëindigen, verwijder je Campfire uit de verbindingen met derden van je Google-account. Android heeft Google Play-services nodig. Op een Android-apparaat zonder Google Play-services wordt Google Drive niet aangeboden. Dropbox wel."
 				}
 			},
 			{
@@ -290,7 +298,7 @@
 				"name": "Hoe verwijder ik mijn gegevens?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Om je hele bibliotheek te verwijderen, open je de instellingen, ga je naar het tabblad Bibliotheek, selecteer je onder Op dit apparaat de rij die toont hoeveel nummers en setlists je hebt, typ je DELETE en bevestig je. Is synchronisatie met Dropbox verbonden, dan worden je nummers en setlists hiermee ook verwijderd uit de map Apps/Campfire Sync en van elk ander apparaat dat ermee gesynchroniseerd is, dus kies eerst Verbinding verbreken als je alleen dit apparaat wilt leegmaken. Met Cache van albumhoezen op hetzelfde scherm verwijder je de albumhoezen die op het apparaat worden bewaard. Als je de app verwijdert, wordt alles van het apparaat gewist. Heb je synchronisatie gebruikt zonder eerst je bibliotheek te verwijderen, verwijder dan ook de map Apps/Campfire Sync in je Dropbox. Ik heb geen kopie van je gegevens, dus er is voor mij niets te verwijderen."
+					"text": "Om je hele bibliotheek te verwijderen, open je de instellingen, ga je naar het tabblad Bibliotheek, selecteer je onder Op dit apparaat de rij die toont hoeveel nummers en setlists je hebt, typ je DELETE en bevestig je. Is synchronisatie verbonden, dan worden je nummers en setlists hiermee ook verwijderd uit de map Campfire Sync in je Dropbox of Google Drive en van elk ander apparaat dat ermee gesynchroniseerd is, dus kies eerst Verbinding verbreken als je alleen dit apparaat wilt leegmaken. Met Cache van albumhoezen op hetzelfde scherm verwijder je de albumhoezen die op het apparaat worden bewaard. Als je de app verwijdert, wordt alles van het apparaat gewist. Heb je synchronisatie gebruikt zonder eerst je bibliotheek te verwijderen, verwijder dan ook de map Campfire Sync in je Dropbox (in Apps) of je Google Drive (in Mijn Drive). Ik heb geen kopie van je gegevens, dus er is voor mij niets te verwijderen."
 				}
 			}
 		]
@@ -381,7 +389,7 @@
 		</details>
 		<details>
 			<summary><h4>Op welke platforms draait Campfire?</h4></summary>
-			<p>Android, iOS, iPadOS, Windows, macOS en Linux, en ook elke moderne browser, zonder iets te installeren. Het is overal dezelfde app, en een bibliotheek die via Dropbox wordt gesynchroniseerd, blijft op al die apparaten gelijk. De browserversie krijgt nieuwe functies als eerste, en de andere kunnen een paar dagen achterlopen. De <a href="../#download">downloadsectie</a> linkt naar elke versie.</p>
+			<p>Android, iOS, iPadOS, Windows, macOS en Linux, en ook elke moderne browser, zonder iets te installeren. Het is overal dezelfde app, en een bibliotheek die via Dropbox of Google Drive wordt gesynchroniseerd, blijft op al die apparaten gelijk. De browserversie krijgt nieuwe functies als eerste, en de andere kunnen een paar dagen achterlopen. De <a href="../#download">downloadsectie</a> linkt naar elke versie.</p>
 		</details>
 		<details>
 			<summary><h4>Hoe weet ik dat er een nieuwe versie is?</h4></summary>
@@ -389,7 +397,7 @@
 		</details>
 		<details>
 			<summary><h4>Werkt Campfire offline?</h4></summary>
-			<p>Ja. Je nummers en setlists worden op je apparaat bewaard, dus alles wat je op het podium gebruikt werkt zonder verbinding, de metronoom en de tuner inbegrepen. De web-app opent ook offline, zodra hij één keer online is geopend. Een verbinding is alleen nodig voor synchronisatie via Dropbox, deellinks, het lezen van een pagina via de link, het downloaden van een afbeelding via de link en het opzoeken van nummergegevens en albumhoezen.</p>
+			<p>Ja. Je nummers en setlists worden op je apparaat bewaard, dus alles wat je op het podium gebruikt werkt zonder verbinding, de metronoom en de tuner inbegrepen. De web-app opent ook offline, zodra hij één keer online is geopend. Een verbinding is alleen nodig voor synchronisatie, deellinks, het lezen van een pagina via de link, het downloaden van een afbeelding via de link en het opzoeken van nummergegevens en albumhoezen.</p>
 		</details>
 		<details>
 			<summary><h4>Hoe doorloop ik de instelvragen opnieuw?</h4></summary>
@@ -435,7 +443,7 @@
 		<details>
 			<summary><h4>Hoe stuur ik een setlist naar mijn band?</h4></summary>
 			<p>Deel hem als link. Kies <em>Setlist delen</em> in het menu van de setlist, kies <em>Link</em> en daarna <em>Link maken</em>, en stuur de link of laat de QR-code zien. Iedereen kan hem openen: met Campfire geïnstalleerd opent hij de import, die de setlist en zijn nummers toont voordat er iets wordt toegevoegd; zonder Campfire helpt de pagina van de link om de app op hun apparaat te krijgen, of opent die de setlist in de web-app. Een los nummer deel je op dezelfde manier, met <em>Nummer delen</em>.</p>
-			<p>Links worden gemaakt vanuit je Dropbox, dus bij de eerste wordt je gevraagd die te verbinden, waarmee ook je bibliotheek wordt gesynchroniseerd. Een link geeft altijd de nieuwste versie: als je de setlist of de nummers ervan wijzigt, openen je bandleden dezelfde link opnieuw om hun kopie bij te werken. <em>Instellingen → Bibliotheek → Gedeelde links</em> toont alles wat je deelt, en <em>Delen stoppen</em> zorgt dat een link niet meer werkt.</p>
+			<p>Links worden gemaakt vanuit je Dropbox of Google Drive, dus bij de eerste wordt je gevraagd een van de twee te verbinden, waarmee ook je bibliotheek wordt gesynchroniseerd. Een link geeft altijd de nieuwste versie: als je de setlist of de nummers ervan wijzigt, openen je bandleden dezelfde link opnieuw om hun kopie bij te werken. <em>Instellingen → Bibliotheek → Gedeelde links</em> toont alles wat je deelt, en <em>Delen stoppen</em> zorgt dat een link niet meer werkt.</p>
 		</details>
 		<h3 class="topic">Spelen</h3>
 		<details>
@@ -475,12 +483,23 @@
 			<p>Er zijn twee manieren:</p>
 			<ul>
 				<li><strong>Exporteren:</strong> kies <em>Bibliotheek exporteren als zip</em> in de instellingen en sla het archief op waar je maar wilt. Importeer dat archief op het andere apparaat, of bewaar het als back-up. Losse nummers en setlists deel je in plaats daarvan vanuit hun eigen menu.</li>
-				<li><strong>Synchroniseren:</strong> verbind je Dropbox-account in de instellingen, en Campfire houdt de bibliotheek in realtime gelijk op elk apparaat dat ermee verbonden is: een wijziging op het ene apparaat verschijnt binnen enkele seconden op de andere waarop Campfire open is. Synchronisatie staat uit totdat je die aanzet.</li>
+				<li><strong>Synchroniseren:</strong> verbind je Dropbox- of Google Drive-account in de instellingen, en Campfire houdt de bibliotheek gelijk op elk apparaat dat ermee verbonden is: een wijziging op het ene apparaat verschijnt op de andere waarop Campfire open is, met Dropbox binnen enkele seconden en met Google Drive binnen ongeveer 30 seconden. Synchronisatie staat uit totdat je die aanzet.</li>
 			</ul>
 		</details>
 		<details>
-			<summary><h4>Hoe werkt synchronisatie, en wat kan Campfire in mijn Dropbox zien?</h4></summary>
-			<p>Campfire heeft alleen toegang tot zijn eigen map, <em>Apps/Campfire Sync</em>, en tot niets anders in je Dropbox. De bestanden gaan rechtstreeks tussen je apparaat en Dropbox. <em>Verbinding verbreken</em> in de instellingen stopt de synchronisatie zonder iets te verwijderen, op je apparaat noch in Dropbox. Het <a href="../privacy/">privacybeleid</a> bevat de details.</p>
+			<summary><h4>Hoe werkt synchronisatie, en wat kan Campfire in mijn Dropbox of Google Drive zien?</h4></summary>
+			<p>Je verbindt een van de twee. In Dropbox heeft Campfire alleen toegang tot zijn eigen map, <em>Apps/Campfire Sync</em>, en tot niets anders. In Google Drive heeft het alleen toegang tot de bestanden die het zelf heeft gemaakt, in een map <em>Campfire Sync</em> in Mijn Drive. De bestanden gaan rechtstreeks tussen je apparaat en Dropbox of Google Drive. <em>Verbinding verbreken</em> in de instellingen stopt de synchronisatie zonder iets te verwijderen, op je apparaat noch in de cloud. Het <a href="../privacy/">privacybeleid</a> bevat de details.</p>
+		</details>
+		<details>
+			<summary><h4>Wat moet ik weten over synchroniseren met Google Drive?</h4></summary>
+			<p>Een paar dingen werken anders dan bij Dropbox:</p>
+			<ul>
+				<li><strong>De map is een kopie om naar te kijken.</strong> Campfire krijgt één machtiging, voor de bestanden die het zelf maakt. Zijn map <em>Campfire Sync</em> in Mijn Drive is er om in te kijken, niet om nummers aan toe te voegen of in te bewerken: Campfire ziet nooit een bestand dat je er zelf in zet, en als een andere app daar een nummer bewerkt door het bestand te vervangen, verdwijnt het nummer uit Campfire, al blijft het in je Google Drive staan. Voeg je nummers toe en bewerk ze in Campfire.</li>
+				<li><strong>Eerdere versies wachten in de prullenbak.</strong> Elke versie van een nummer die door een wijziging wordt vervangen, blijft 30 dagen in de prullenbak van je Google Drive. Als je de hele map uit de prullenbak terugzet, komen ook de nummers terug die in die tijd zijn verwijderd.</li>
+				<li><strong>Wijzigingen komen iets later aan.</strong> Zolang Campfire open is, komt een wijziging van een ander apparaat binnen ongeveer 30 seconden aan. Met Dropbox komt die meteen aan.</li>
+				<li><strong>Verbinding verbreken geldt voor één apparaat.</strong> <em>Verbinding verbreken</em> vergeet het account alleen op dat apparaat, en je andere apparaten blijven verbonden. Om de verbinding overal te beëindigen, verwijder je Campfire uit de <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">verbindingen met derden van je Google-account</a>.</li>
+				<li><strong>Android heeft Google Play-services nodig.</strong> Op een Android-apparaat zonder Google Play-services wordt Google Drive niet aangeboden. Dropbox wel.</li>
+			</ul>
 		</details>
 		<details>
 			<summary><h4>Een synchronisatie vraagt of bestanden moeten worden verwijderd. Wat moet ik doen?</h4></summary>
@@ -488,8 +507,8 @@
 		</details>
 		<details>
 			<summary><h4>Hoe verwijder ik mijn gegevens?</h4></summary>
-			<p>Om je hele bibliotheek te verwijderen, open je de instellingen, ga je naar het tabblad <em>Bibliotheek</em>, selecteer je onder <em>Op dit apparaat</em> de rij die toont hoeveel nummers en setlists je hebt, typ je <em>DELETE</em> en bevestig je. Is synchronisatie met Dropbox verbonden, dan worden je nummers en setlists hiermee ook verwijderd uit de map <em>Apps/Campfire Sync</em> en van elk ander apparaat dat ermee gesynchroniseerd is, dus kies eerst <em>Verbinding verbreken</em> als je alleen dit apparaat wilt leegmaken. Met <em>Cache van albumhoezen</em> op hetzelfde scherm verwijder je de albumhoezen die op het apparaat worden bewaard.</p>
-			<p>Als je de app verwijdert, wordt alles van het apparaat gewist. Heb je synchronisatie gebruikt zonder eerst je bibliotheek te verwijderen, verwijder dan ook de map <em>Apps/Campfire Sync</em> in je Dropbox. Ik heb geen kopie van je gegevens, dus er is voor mij niets te verwijderen.</p>
+			<p>Om je hele bibliotheek te verwijderen, open je de instellingen, ga je naar het tabblad <em>Bibliotheek</em>, selecteer je onder <em>Op dit apparaat</em> de rij die toont hoeveel nummers en setlists je hebt, typ je <em>DELETE</em> en bevestig je. Is synchronisatie verbonden, dan worden je nummers en setlists hiermee ook verwijderd uit de map <em>Campfire Sync</em> in je Dropbox of Google Drive en van elk ander apparaat dat ermee gesynchroniseerd is, dus kies eerst <em>Verbinding verbreken</em> als je alleen dit apparaat wilt leegmaken. Met <em>Cache van albumhoezen</em> op hetzelfde scherm verwijder je de albumhoezen die op het apparaat worden bewaard.</p>
+			<p>Als je de app verwijdert, wordt alles van het apparaat gewist. Heb je synchronisatie gebruikt zonder eerst je bibliotheek te verwijderen, verwijder dan ook de map <em>Campfire Sync</em> in je Dropbox (in <em>Apps</em>) of je Google Drive (in Mijn Drive). Ik heb geen kopie van je gegevens, dus er is voor mij niets te verwijderen.</p>
 		</details>
 		<h2>Privacy</h2>
 		<p>Campfire bevat geen advertenties en geen tracking, het dagelijkse <a href="../privacy/#update-check">controleren op updates</a> stuurt niets over jou mee en telt alleen in totalen mee, en wat de tuner hoort, verlaat je apparaat nooit. Lees het <a href="../privacy/">privacybeleid</a> voor meer informatie.</p>

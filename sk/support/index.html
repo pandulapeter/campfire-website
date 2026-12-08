@@ -114,7 +114,7 @@
 				"name": "Na akých platformách Campfire funguje?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Android, iOS, iPadOS, Windows, macOS a Linux a tiež v akomkoľvek modernom prehliadači, bez inštalácie. Všade je to tá istá aplikácia a knižnica synchronizovaná cez Dropbox zostáva na všetkých rovnaká. Verzia v prehliadači dostáva nové funkcie ako prvá a ostatné ju môžu o pár dní doháňať. Sekcia na stiahnutie obsahuje odkazy na všetky verzie."
+					"text": "Android, iOS, iPadOS, Windows, macOS a Linux a tiež v akomkoľvek modernom prehliadači, bez inštalácie. Všade je to tá istá aplikácia a knižnica synchronizovaná cez Dropbox alebo Disk Google zostáva na všetkých rovnaká. Verzia v prehliadači dostáva nové funkcie ako prvá a ostatné ju môžu o pár dní doháňať. Sekcia na stiahnutie obsahuje odkazy na všetky verzie."
 				}
 			},
 			{
@@ -130,7 +130,7 @@
 				"name": "Funguje Campfire offline?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Áno. Tvoje piesne a setlisty sú uložené v zariadení, takže všetko, čo používaš na pódiu, funguje bez pripojenia, vrátane metronómu a ladičky. Webová aplikácia sa offline otvorí tiež, keď už bola raz otvorená online. Pripojenie je potrebné len na synchronizáciu cez Dropbox, zdieľané odkazy, načítanie stránky z jej odkazu, stiahnutie obrázka z jeho odkazu a vyhľadanie údajov o piesni a obalov."
+					"text": "Áno. Tvoje piesne a setlisty sú uložené v zariadení, takže všetko, čo používaš na pódiu, funguje bez pripojenia, vrátane metronómu a ladičky. Webová aplikácia sa offline otvorí tiež, keď už bola raz otvorená online. Pripojenie je potrebné len na synchronizáciu, zdieľané odkazy, načítanie stránky z jej odkazu, stiahnutie obrázka z jeho odkazu a vyhľadanie údajov o piesni a obalov."
 				}
 			},
 			{
@@ -202,7 +202,7 @@
 				"name": "Ako pošlem setlist kapele?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Nazdieľaj ho ako odkaz. V ponuke setlistu zvoľ Zdieľať setlist, vyber Odkaz, potom Vytvoriť odkaz a pošli odkaz alebo ukáž jeho QR kód. Otvoriť ho môže ktokoľvek: s nainštalovaným Campfire sa otvorí import, ktorý ukáže setlist a jeho piesne skôr, než sa čokoľvek pridá; bez Campfire im stránka odkazu pomôže získať aplikáciu do zariadenia alebo otvorí setlist vo webovej aplikácii. Jednotlivá pieseň sa zdieľa rovnako, cez Zdieľať pieseň. Odkazy sa vytvárajú z tvojho Dropboxu, takže pri prvom ťa Campfire požiada o jeho pripojenie, čím sa zároveň synchronizuje tvoja knižnica. Odkaz vždy ponúka najnovšiu verziu: keď zmeníš setlist alebo jeho piesne, spoluhráči otvoria ten istý odkaz znova a aktualizujú si svoje kópie. Nastavenia → Knižnica → Zdieľané odkazy zobrazuje všetko, čo zdieľaš, a Zastaviť zdieľanie odkaz vypne."
+					"text": "Nazdieľaj ho ako odkaz. V ponuke setlistu zvoľ Zdieľať setlist, vyber Odkaz, potom Vytvoriť odkaz a pošli odkaz alebo ukáž jeho QR kód. Otvoriť ho môže ktokoľvek: s nainštalovaným Campfire sa otvorí import, ktorý ukáže setlist a jeho piesne skôr, než sa čokoľvek pridá; bez Campfire im stránka odkazu pomôže získať aplikáciu do zariadenia alebo otvorí setlist vo webovej aplikácii. Jednotlivá pieseň sa zdieľa rovnako, cez Zdieľať pieseň. Odkazy sa vytvárajú z tvojho Dropboxu alebo Disku Google, takže pri prvom ťa Campfire požiada o pripojenie jedného z nich, čím sa zároveň synchronizuje tvoja knižnica. Odkaz vždy ponúka najnovšiu verziu: keď zmeníš setlist alebo jeho piesne, spoluhráči otvoria ten istý odkaz znova a aktualizujú si svoje kópie. Nastavenia → Knižnica → Zdieľané odkazy zobrazuje všetko, čo zdieľaš, a Zastaviť zdieľanie odkaz vypne."
 				}
 			},
 			{
@@ -266,15 +266,23 @@
 				"name": "Ako zálohujem knižnicu alebo ju presuniem do iného zariadenia?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Sú dva spôsoby: Export: v nastaveniach zvoľ Exportovať knižnicu ako zip a ulož archív, kam chceš. Importuj ho v druhom zariadení alebo si ho nechaj ako zálohu. Jednotlivé piesne a setlisty sa namiesto toho zdieľajú z ich vlastných ponúk. Synchronizácia: pripoj v nastaveniach svoj účet Dropbox a Campfire bude udržiavať knižnicu rovnakú na všetkých pripojených zariadeniach, v reálnom čase: zmena urobená v jednom sa do niekoľkých sekúnd objaví v ostatných, ktoré majú Campfire otvorený. Synchronizácia je vypnutá, kým ju nezapneš."
+					"text": "Sú dva spôsoby: Export: v nastaveniach zvoľ Exportovať knižnicu ako zip a ulož archív, kam chceš. Importuj ho v druhom zariadení alebo si ho nechaj ako zálohu. Jednotlivé piesne a setlisty sa namiesto toho zdieľajú z ich vlastných ponúk. Synchronizácia: pripoj v nastaveniach svoj účet Dropbox alebo Disk Google a Campfire bude udržiavať knižnicu rovnakú na všetkých pripojených zariadeniach: zmena urobená v jednom sa objaví v ostatných, ktoré majú Campfire otvorený, pri Dropboxe do niekoľkých sekúnd a pri Disku Google približne do 30 sekúnd. Synchronizácia je vypnutá, kým ju nezapneš."
 				}
 			},
 			{
 				"@type": "Question",
-				"name": "Ako funguje synchronizácia a čo Campfire vidí v mojom Dropboxe?",
+				"name": "Ako funguje synchronizácia a čo Campfire vidí v mojom Dropboxe alebo na Disku Google?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Campfire má prístup len k svojmu vlastnému priečinku Apps/Campfire Sync a k ničomu inému v tvojom Dropboxe. Súbory putujú priamo medzi tvojím zariadením a Dropboxom. Voľba Odpojiť v nastaveniach zastaví synchronizáciu bez toho, aby sa čokoľvek odstránilo, či už v zariadení, alebo v Dropboxe. Podrobnosti nájdeš v zásadách ochrany súkromia."
+					"text": "Pripájaš jeden z nich. V Dropboxe má Campfire prístup len k svojmu vlastnému priečinku Apps/Campfire Sync a k ničomu inému. Na Disku Google má prístup len k súborom, ktoré sám vytvoril, v priečinku Campfire Sync v sekcii Môj disk. Súbory putujú priamo medzi tvojím zariadením a Dropboxom alebo Diskom Google. Voľba Odpojiť v nastaveniach zastaví synchronizáciu bez toho, aby sa čokoľvek odstránilo, či už v zariadení, alebo v cloude. Podrobnosti nájdeš v zásadách ochrany súkromia."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Čo je dobré vedieť o synchronizácii s Diskom Google?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Niekoľko vecí funguje inak ako pri Dropboxe: Priečinok je kópia na pozeranie. Campfire dostane jediné povolenie, k súborom, ktoré sám vytvorí. Jeho priečinok Campfire Sync v sekcii Môj disk slúži na pozeranie, nie na pridávanie či úpravu piesní: súbor, ktorý tam vložíš sám, Campfire nikdy neuvidí, a ak iná aplikácia upraví pieseň tak, že nahradí jej súbor, pieseň z Campfire zmizne, hoci na tvojom Disku Google zostane. Piesne pridávaj a upravuj v Campfire. Staršie verzie čakajú v koši. Každá verzia piesne, ktorú zmena nahradí, zostane 30 dní v koši na tvojom Disku Google. Obnovenie celého priečinka z koša vráti aj piesne odstránené počas tohto času. Zmeny prídu o niečo neskôr. Keď je Campfire otvorený, zmena z iného zariadenia príde približne do 30 sekúnd. Pri Dropboxe príde hneď. Odpojenie platí pre jedno zariadenie. Odpojiť zabudne účet len v tom zariadení a tvoje ostatné zariadenia zostanú pripojené. Ak chceš pripojenie ukončiť všade, odober Campfire z pripojení tretích strán vo svojom účte Google. Android potrebuje služby Google Play. V zariadení s Androidom bez služieb Google Play sa Disk Google neponúka. Dropbox áno."
 				}
 			},
 			{
@@ -290,7 +298,7 @@
 				"name": "Ako odstránim svoje údaje?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Ak chceš odstrániť celú knižnicu, otvor nastavenia, prejdi na kartu Knižnica a v časti V tomto zariadení ťukni na riadok, ktorý ukazuje, koľko máš piesní a setlistov, potom napíš DELETE a potvrď. Ak je pripojená synchronizácia cez Dropbox, odstránia sa tým tvoje piesne a setlisty aj z priečinka Apps/Campfire Sync a zo všetkých ostatných zariadení, ktoré sa s ním synchronizujú, takže ak chceš vyčistiť len toto zariadenie, zvoľ najprv Odpojiť. Ťuknutím na Vyrovnávacia pamäť obalov na tej istej obrazovke odstrániš obrázky obalov uložené v zariadení. Odinštalovaním aplikácie sa zo zariadenia odstráni všetko. Ak si používal synchronizáciu a knižnicu si predtým neodstránil, odstráň aj priečinok Apps/Campfire Sync vo svojom Dropboxe. Nemám žiadnu kópiu tvojich údajov, takže nemám čo odstrániť."
+					"text": "Ak chceš odstrániť celú knižnicu, otvor nastavenia, prejdi na kartu Knižnica a v časti V tomto zariadení ťukni na riadok, ktorý ukazuje, koľko máš piesní a setlistov, potom napíš DELETE a potvrď. Ak je pripojená synchronizácia, odstránia sa tým tvoje piesne a setlisty aj z priečinka Campfire Sync v tvojom Dropboxe alebo na Disku Google a zo všetkých ostatných zariadení, ktoré sa s ním synchronizujú, takže ak chceš vyčistiť len toto zariadenie, zvoľ najprv Odpojiť. Ťuknutím na Vyrovnávacia pamäť obalov na tej istej obrazovke odstrániš obrázky obalov uložené v zariadení. Odinštalovaním aplikácie sa zo zariadenia odstráni všetko. Ak si používal synchronizáciu a knižnicu si predtým neodstránil, odstráň aj priečinok Campfire Sync vo svojom Dropboxe (v Apps) alebo na Disku Google (v sekcii Môj disk). Nemám žiadnu kópiu tvojich údajov, takže nemám čo odstrániť."
 				}
 			}
 		]
@@ -381,7 +389,7 @@
 		</details>
 		<details>
 			<summary><h4>Na akých platformách Campfire funguje?</h4></summary>
-			<p>Android, iOS, iPadOS, Windows, macOS a Linux a tiež v akomkoľvek modernom prehliadači, bez inštalácie. Všade je to tá istá aplikácia a knižnica synchronizovaná cez Dropbox zostáva na všetkých rovnaká. Verzia v prehliadači dostáva nové funkcie ako prvá a ostatné ju môžu o pár dní doháňať. <a href="../#download">Sekcia na stiahnutie</a> obsahuje odkazy na všetky verzie.</p>
+			<p>Android, iOS, iPadOS, Windows, macOS a Linux a tiež v akomkoľvek modernom prehliadači, bez inštalácie. Všade je to tá istá aplikácia a knižnica synchronizovaná cez Dropbox alebo Disk Google zostáva na všetkých rovnaká. Verzia v prehliadači dostáva nové funkcie ako prvá a ostatné ju môžu o pár dní doháňať. <a href="../#download">Sekcia na stiahnutie</a> obsahuje odkazy na všetky verzie.</p>
 		</details>
 		<details>
 			<summary><h4>Ako sa dozviem o novej verzii?</h4></summary>
@@ -389,7 +397,7 @@
 		</details>
 		<details>
 			<summary><h4>Funguje Campfire offline?</h4></summary>
-			<p>Áno. Tvoje piesne a setlisty sú uložené v zariadení, takže všetko, čo používaš na pódiu, funguje bez pripojenia, vrátane metronómu a ladičky. Webová aplikácia sa offline otvorí tiež, keď už bola raz otvorená online. Pripojenie je potrebné len na synchronizáciu cez Dropbox, zdieľané odkazy, načítanie stránky z jej odkazu, stiahnutie obrázka z jeho odkazu a vyhľadanie údajov o piesni a obalov.</p>
+			<p>Áno. Tvoje piesne a setlisty sú uložené v zariadení, takže všetko, čo používaš na pódiu, funguje bez pripojenia, vrátane metronómu a ladičky. Webová aplikácia sa offline otvorí tiež, keď už bola raz otvorená online. Pripojenie je potrebné len na synchronizáciu, zdieľané odkazy, načítanie stránky z jej odkazu, stiahnutie obrázka z jeho odkazu a vyhľadanie údajov o piesni a obalov.</p>
 		</details>
 		<details>
 			<summary><h4>Ako znova prejdem úvodnými otázkami?</h4></summary>
@@ -435,7 +443,7 @@
 		<details>
 			<summary><h4>Ako pošlem setlist kapele?</h4></summary>
 			<p>Nazdieľaj ho ako odkaz. V ponuke setlistu zvoľ <em>Zdieľať setlist</em>, vyber <em>Odkaz</em>, potom <em>Vytvoriť odkaz</em> a pošli odkaz alebo ukáž jeho QR kód. Otvoriť ho môže ktokoľvek: s nainštalovaným Campfire sa otvorí import, ktorý ukáže setlist a jeho piesne skôr, než sa čokoľvek pridá; bez Campfire im stránka odkazu pomôže získať aplikáciu do zariadenia alebo otvorí setlist vo webovej aplikácii. Jednotlivá pieseň sa zdieľa rovnako, cez <em>Zdieľať pieseň</em>.</p>
-			<p>Odkazy sa vytvárajú z tvojho Dropboxu, takže pri prvom ťa Campfire požiada o jeho pripojenie, čím sa zároveň synchronizuje tvoja knižnica. Odkaz vždy ponúka najnovšiu verziu: keď zmeníš setlist alebo jeho piesne, spoluhráči otvoria ten istý odkaz znova a aktualizujú si svoje kópie. <em>Nastavenia → Knižnica → Zdieľané odkazy</em> zobrazuje všetko, čo zdieľaš, a <em>Zastaviť zdieľanie</em> odkaz vypne.</p>
+			<p>Odkazy sa vytvárajú z tvojho Dropboxu alebo Disku Google, takže pri prvom ťa Campfire požiada o pripojenie jedného z nich, čím sa zároveň synchronizuje tvoja knižnica. Odkaz vždy ponúka najnovšiu verziu: keď zmeníš setlist alebo jeho piesne, spoluhráči otvoria ten istý odkaz znova a aktualizujú si svoje kópie. <em>Nastavenia → Knižnica → Zdieľané odkazy</em> zobrazuje všetko, čo zdieľaš, a <em>Zastaviť zdieľanie</em> odkaz vypne.</p>
 		</details>
 		<h3 class="topic">Hranie</h3>
 		<details>
@@ -475,12 +483,23 @@
 			<p>Sú dva spôsoby:</p>
 			<ul>
 				<li><strong>Export:</strong> v nastaveniach zvoľ <em>Exportovať knižnicu ako zip</em> a ulož archív, kam chceš. Importuj ho v druhom zariadení alebo si ho nechaj ako zálohu. Jednotlivé piesne a setlisty sa namiesto toho zdieľajú z ich vlastných ponúk.</li>
-				<li><strong>Synchronizácia:</strong> pripoj v nastaveniach svoj účet Dropbox a Campfire bude udržiavať knižnicu rovnakú na všetkých pripojených zariadeniach, v reálnom čase: zmena urobená v jednom sa do niekoľkých sekúnd objaví v ostatných, ktoré majú Campfire otvorený. Synchronizácia je vypnutá, kým ju nezapneš.</li>
+				<li><strong>Synchronizácia:</strong> pripoj v nastaveniach svoj účet Dropbox alebo Disk Google a Campfire bude udržiavať knižnicu rovnakú na všetkých pripojených zariadeniach: zmena urobená v jednom sa objaví v ostatných, ktoré majú Campfire otvorený, pri Dropboxe do niekoľkých sekúnd a pri Disku Google približne do 30 sekúnd. Synchronizácia je vypnutá, kým ju nezapneš.</li>
 			</ul>
 		</details>
 		<details>
-			<summary><h4>Ako funguje synchronizácia a čo Campfire vidí v mojom Dropboxe?</h4></summary>
-			<p>Campfire má prístup len k svojmu vlastnému priečinku <em>Apps/Campfire Sync</em> a k ničomu inému v tvojom Dropboxe. Súbory putujú priamo medzi tvojím zariadením a Dropboxom. Voľba <em>Odpojiť</em> v nastaveniach zastaví synchronizáciu bez toho, aby sa čokoľvek odstránilo, či už v zariadení, alebo v Dropboxe. Podrobnosti nájdeš v <a href="../privacy/">zásadách ochrany súkromia</a>.</p>
+			<summary><h4>Ako funguje synchronizácia a čo Campfire vidí v mojom Dropboxe alebo na Disku Google?</h4></summary>
+			<p>Pripájaš jeden z nich. V Dropboxe má Campfire prístup len k svojmu vlastnému priečinku <em>Apps/Campfire Sync</em> a k ničomu inému. Na Disku Google má prístup len k súborom, ktoré sám vytvoril, v priečinku <em>Campfire Sync</em> v sekcii Môj disk. Súbory putujú priamo medzi tvojím zariadením a Dropboxom alebo Diskom Google. Voľba <em>Odpojiť</em> v nastaveniach zastaví synchronizáciu bez toho, aby sa čokoľvek odstránilo, či už v zariadení, alebo v cloude. Podrobnosti nájdeš v <a href="../privacy/">zásadách ochrany súkromia</a>.</p>
+		</details>
+		<details>
+			<summary><h4>Čo je dobré vedieť o synchronizácii s Diskom Google?</h4></summary>
+			<p>Niekoľko vecí funguje inak ako pri Dropboxe:</p>
+			<ul>
+				<li><strong>Priečinok je kópia na pozeranie.</strong> Campfire dostane jediné povolenie, k súborom, ktoré sám vytvorí. Jeho priečinok <em>Campfire Sync</em> v sekcii Môj disk slúži na pozeranie, nie na pridávanie či úpravu piesní: súbor, ktorý tam vložíš sám, Campfire nikdy neuvidí, a ak iná aplikácia upraví pieseň tak, že nahradí jej súbor, pieseň z Campfire zmizne, hoci na tvojom Disku Google zostane. Piesne pridávaj a upravuj v Campfire.</li>
+				<li><strong>Staršie verzie čakajú v koši.</strong> Každá verzia piesne, ktorú zmena nahradí, zostane 30 dní v koši na tvojom Disku Google. Obnovenie celého priečinka z koša vráti aj piesne odstránené počas tohto času.</li>
+				<li><strong>Zmeny prídu o niečo neskôr.</strong> Keď je Campfire otvorený, zmena z iného zariadenia príde približne do 30 sekúnd. Pri Dropboxe príde hneď.</li>
+				<li><strong>Odpojenie platí pre jedno zariadenie.</strong> <em>Odpojiť</em> zabudne účet len v tom zariadení a tvoje ostatné zariadenia zostanú pripojené. Ak chceš pripojenie ukončiť všade, odober Campfire z <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">pripojení tretích strán vo svojom účte Google</a>.</li>
+				<li><strong>Android potrebuje služby Google Play.</strong> V zariadení s Androidom bez služieb Google Play sa Disk Google neponúka. Dropbox áno.</li>
+			</ul>
 		</details>
 		<details>
 			<summary><h4>Synchronizácia sa pýta, či odstrániť súbory. Čo mám urobiť?</h4></summary>
@@ -488,8 +507,8 @@
 		</details>
 		<details>
 			<summary><h4>Ako odstránim svoje údaje?</h4></summary>
-			<p>Ak chceš odstrániť celú knižnicu, otvor nastavenia, prejdi na kartu <em>Knižnica</em> a v časti <em>V tomto zariadení</em> ťukni na riadok, ktorý ukazuje, koľko máš piesní a setlistov, potom napíš <em>DELETE</em> a potvrď. Ak je pripojená synchronizácia cez Dropbox, odstránia sa tým tvoje piesne a setlisty aj z priečinka <em>Apps/Campfire Sync</em> a zo všetkých ostatných zariadení, ktoré sa s ním synchronizujú, takže ak chceš vyčistiť len toto zariadenie, zvoľ najprv <em>Odpojiť</em>. Ťuknutím na <em>Vyrovnávacia pamäť obalov</em> na tej istej obrazovke odstrániš obrázky obalov uložené v zariadení.</p>
-			<p>Odinštalovaním aplikácie sa zo zariadenia odstráni všetko. Ak si používal synchronizáciu a knižnicu si predtým neodstránil, odstráň aj priečinok <em>Apps/Campfire Sync</em> vo svojom Dropboxe. Nemám žiadnu kópiu tvojich údajov, takže nemám čo odstrániť.</p>
+			<p>Ak chceš odstrániť celú knižnicu, otvor nastavenia, prejdi na kartu <em>Knižnica</em> a v časti <em>V tomto zariadení</em> ťukni na riadok, ktorý ukazuje, koľko máš piesní a setlistov, potom napíš <em>DELETE</em> a potvrď. Ak je pripojená synchronizácia, odstránia sa tým tvoje piesne a setlisty aj z priečinka <em>Campfire Sync</em> v tvojom Dropboxe alebo na Disku Google a zo všetkých ostatných zariadení, ktoré sa s ním synchronizujú, takže ak chceš vyčistiť len toto zariadenie, zvoľ najprv <em>Odpojiť</em>. Ťuknutím na <em>Vyrovnávacia pamäť obalov</em> na tej istej obrazovke odstrániš obrázky obalov uložené v zariadení.</p>
+			<p>Odinštalovaním aplikácie sa zo zariadenia odstráni všetko. Ak si používal synchronizáciu a knižnicu si predtým neodstránil, odstráň aj priečinok <em>Campfire Sync</em> vo svojom Dropboxe (v <em>Apps</em>) alebo na Disku Google (v sekcii Môj disk). Nemám žiadnu kópiu tvojich údajov, takže nemám čo odstrániť.</p>
 		</details>
 		<h2>Súkromie</h2>
 		<p>Campfire neobsahuje žiadne reklamy ani sledovanie, jeho denná <a href="../privacy/#update-check">kontrola aktualizácií</a> o tebe nič neposiela a započítava sa len do súhrnných čísel a to, čo počuje ladička, nikdy neopustí tvoje zariadenie. Viac informácií nájdeš v <a href="../privacy/">zásadách ochrany súkromia</a>.</p>

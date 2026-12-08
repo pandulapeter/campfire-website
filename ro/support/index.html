@@ -114,7 +114,7 @@
 				"name": "Pe ce platforme funcționează Campfire?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Android, iOS, iPadOS, Windows, macOS și Linux, precum și în orice browser modern, fără nimic de instalat. Peste tot e aceeași aplicație, iar o bibliotecă sincronizată prin Dropbox rămâne la fel pe toate. Versiunea pentru browser primește prima funcțiile noi, iar celelalte pot avea nevoie de câteva zile ca s-o ajungă din urmă. Secțiunea de descărcare are linkuri către toate versiunile."
+					"text": "Android, iOS, iPadOS, Windows, macOS și Linux, precum și în orice browser modern, fără nimic de instalat. Peste tot e aceeași aplicație, iar o bibliotecă sincronizată prin Dropbox sau Google Drive rămâne la fel pe toate. Versiunea pentru browser primește prima funcțiile noi, iar celelalte pot avea nevoie de câteva zile ca s-o ajungă din urmă. Secțiunea de descărcare are linkuri către toate versiunile."
 				}
 			},
 			{
@@ -130,7 +130,7 @@
 				"name": "Campfire funcționează offline?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Da. Cântecele și listele tale sunt stocate pe dispozitiv, așa că tot ce folosești pe scenă merge fără conexiune, inclusiv metronomul și acordorul. Și aplicația web se deschide offline, după ce a fost deschisă o dată online. Conexiunea e necesară doar pentru sincronizarea Dropbox, linkurile de partajare, citirea unei pagini din linkul ei, descărcarea unei imagini din linkul ei și căutarea detaliilor și copertelor cântecelor."
+					"text": "Da. Cântecele și listele tale sunt stocate pe dispozitiv, așa că tot ce folosești pe scenă merge fără conexiune, inclusiv metronomul și acordorul. Și aplicația web se deschide offline, după ce a fost deschisă o dată online. Conexiunea e necesară doar pentru sincronizare, linkurile de partajare, citirea unei pagini din linkul ei, descărcarea unei imagini din linkul ei și căutarea detaliilor și copertelor cântecelor."
 				}
 			},
 			{
@@ -202,7 +202,7 @@
 				"name": "Cum îi trimit o listă trupei mele?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Partajeaz-o ca link. Alege Partajează lista din meniul listei, selectează Link, apoi Creează link și trimite linkul sau arată codul lui QR. Oricine îl poate deschide: dacă are Campfire instalat, se deschide importul, care arată lista și cântecele ei înainte să se adauge ceva; fără Campfire, pagina linkului îl ajută să-l instaleze pe dispozitivul lui sau deschide lista în aplicația web. Un singur cântec se partajează la fel, cu Partajează cântecul. Linkurile sunt create din Dropboxul tău, așa că la primul ți se cere să-l conectezi, ceea ce îți și sincronizează biblioteca. Un link duce mereu la cea mai nouă versiune: când modifici lista sau cântecele ei, colegii de trupă deschid din nou același link ca să-și actualizeze copiile. Setări → Bibliotecă → Linkuri partajate arată tot ce partajezi, iar Oprește partajarea face ca un link să nu mai funcționeze."
+					"text": "Partajeaz-o ca link. Alege Partajează lista din meniul listei, selectează Link, apoi Creează link și trimite linkul sau arată codul lui QR. Oricine îl poate deschide: dacă are Campfire instalat, se deschide importul, care arată lista și cântecele ei înainte să se adauge ceva; fără Campfire, pagina linkului îl ajută să-l instaleze pe dispozitivul lui sau deschide lista în aplicația web. Un singur cântec se partajează la fel, cu Partajează cântecul. Linkurile sunt create din Dropboxul sau Google Drive-ul tău, așa că la primul ți se cere să conectezi unul dintre ele, ceea ce îți și sincronizează biblioteca. Un link duce mereu la cea mai nouă versiune: când modifici lista sau cântecele ei, colegii de trupă deschid din nou același link ca să-și actualizeze copiile. Setări → Bibliotecă → Linkuri partajate arată tot ce partajezi, iar Oprește partajarea face ca un link să nu mai funcționeze."
 				}
 			},
 			{
@@ -266,15 +266,23 @@
 				"name": "Cum îmi fac backup la bibliotecă sau cum o mut pe alt dispozitiv?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Există două moduri: Export: alege Exportă biblioteca ca zip din setări și salvează arhiva unde vrei. Importă arhiva pe celălalt dispozitiv sau păstreaz-o ca backup. Cântecele și listele individuale se partajează în schimb din propriile meniuri. Sincronizare: conectează-ți contul Dropbox din setări, iar Campfire păstrează biblioteca la fel pe toate dispozitivele conectate la el, în timp real: o modificare făcută pe unul apare în câteva secunde pe celelalte care au Campfire deschis. Sincronizarea e oprită până o pornești."
+					"text": "Există două moduri: Export: alege Exportă biblioteca ca zip din setări și salvează arhiva unde vrei. Importă arhiva pe celălalt dispozitiv sau păstreaz-o ca backup. Cântecele și listele individuale se partajează în schimb din propriile meniuri. Sincronizare: conectează-ți contul Dropbox sau Google Drive din setări, iar Campfire păstrează biblioteca la fel pe toate dispozitivele conectate la el: o modificare făcută pe unul apare pe celelalte care au Campfire deschis, în câteva secunde cu Dropbox și în aproximativ 30 de secunde cu Google Drive. Sincronizarea e oprită până o pornești."
 				}
 			},
 			{
 				"@type": "Question",
-				"name": "Cum funcționează sincronizarea și ce poate vedea Campfire în Dropboxul meu?",
+				"name": "Cum funcționează sincronizarea și ce poate vedea Campfire în Dropboxul sau în Google Drive-ul meu?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Campfire are acces doar la propriul dosar, Apps/Campfire Sync, și la nimic altceva din Dropboxul tău. Fișierele circulă direct între dispozitivul tău și Dropbox. Dacă alegi Deconectează din setări, sincronizarea se oprește fără să se șteargă nimic, nici pe dispozitiv, nici în Dropbox. Detaliile sunt în politica de confidențialitate."
+					"text": "Conectezi unul dintre cele două. În Dropbox, Campfire are acces doar la propriul dosar, Apps/Campfire Sync, și la nimic altceva. În Google Drive, are acces doar la fișierele create chiar de el, într-un dosar Campfire Sync din Drive-ul meu. Fișierele circulă direct între dispozitivul tău și Dropbox sau Google Drive. Dacă alegi Deconectează din setări, sincronizarea se oprește fără să se șteargă nimic, nici pe dispozitiv, nici în cloud. Detaliile sunt în politica de confidențialitate."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ce ar trebui să știu despre sincronizarea cu Google Drive?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Câteva lucruri funcționează altfel decât la Dropbox: Dosarul e o copie de privit. Campfire primește o singură permisiune, pentru fișierele pe care le creează el însuși. Dosarul său Campfire Sync din Drive-ul meu e acolo ca să te uiți în el, nu ca să adaugi sau să editezi cântece în el: Campfire nu vede niciodată un fișier pus acolo de tine, iar dacă o altă aplicație editează acolo un cântec înlocuindu-i fișierul, cântecul dispare din Campfire, deși rămâne în Google Drive-ul tău. Adaugă și editează-ți cântecele în Campfire. Versiunile anterioare așteaptă în coșul de gunoi. Fiecare versiune a unui cântec pe care o modificare o înlocuiește rămâne 30 de zile în coșul de gunoi al Google Drive-ului tău. Dacă restaurezi tot dosarul din coșul de gunoi, revin și cântecele șterse în acest timp. Modificările ajung puțin mai târziu. Cât timp Campfire e deschis, o modificare făcută pe alt dispozitiv ajunge în aproximativ 30 de secunde. Cu Dropbox, ajunge imediat. Deconectarea e pentru un singur dispozitiv. Deconectează uită contul doar pe acel dispozitiv, iar celelalte dispozitive ale tale rămân conectate. Ca să închei conexiunea peste tot, elimină Campfire din conexiunile terță parte ale Contului tău Google. Android are nevoie de serviciile Google Play. Pe un dispozitiv Android fără serviciile Google Play, Google Drive nu este oferit. Dropbox este."
 				}
 			},
 			{
@@ -290,7 +298,7 @@
 				"name": "Cum îmi șterg datele?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Ca să-ți ștergi toată biblioteca, deschide setările, mergi la fila Bibliotecă și, sub Pe acest dispozitiv, atinge rândul care arată câte cântece și liste ai, apoi scrie DELETE și confirmă. Dacă sincronizarea Dropbox e conectată, astfel se șterg cântecele și listele tale și din dosarul Apps/Campfire Sync și de pe toate celelalte dispozitive sincronizate cu el, așa că alege mai întâi Deconectează dacă vrei să golești doar acest dispozitiv. Dacă atingi Memoria cache a copertelor pe același ecran, se șterg copertele păstrate pe dispozitiv. Dezinstalarea aplicației elimină totul de pe dispozitiv. Dacă ai folosit sincronizarea fără să-ți ștergi mai întâi biblioteca, șterge și dosarul Apps/Campfire Sync din Dropboxul tău. Nu păstrez nicio copie a datelor tale, așa că nu am ce șterge."
+					"text": "Ca să-ți ștergi toată biblioteca, deschide setările, mergi la fila Bibliotecă și, sub Pe acest dispozitiv, atinge rândul care arată câte cântece și liste ai, apoi scrie DELETE și confirmă. Dacă sincronizarea e conectată, astfel se șterg cântecele și listele tale și din dosarul Campfire Sync din Dropboxul sau Google Drive-ul tău și de pe toate celelalte dispozitive sincronizate cu el, așa că alege mai întâi Deconectează dacă vrei să golești doar acest dispozitiv. Dacă atingi Memoria cache a copertelor pe același ecran, se șterg copertele păstrate pe dispozitiv. Dezinstalarea aplicației elimină totul de pe dispozitiv. Dacă ai folosit sincronizarea fără să-ți ștergi mai întâi biblioteca, șterge și dosarul Campfire Sync din Dropboxul tău (din Apps) sau din Google Drive-ul tău (din Drive-ul meu). Nu păstrez nicio copie a datelor tale, așa că nu am ce șterge."
 				}
 			}
 		]
@@ -381,7 +389,7 @@
 		</details>
 		<details>
 			<summary><h4>Pe ce platforme funcționează Campfire?</h4></summary>
-			<p>Android, iOS, iPadOS, Windows, macOS și Linux, precum și în orice browser modern, fără nimic de instalat. Peste tot e aceeași aplicație, iar o bibliotecă sincronizată prin Dropbox rămâne la fel pe toate. Versiunea pentru browser primește prima funcțiile noi, iar celelalte pot avea nevoie de câteva zile ca s-o ajungă din urmă. <a href="../#download">Secțiunea de descărcare</a> are linkuri către toate versiunile.</p>
+			<p>Android, iOS, iPadOS, Windows, macOS și Linux, precum și în orice browser modern, fără nimic de instalat. Peste tot e aceeași aplicație, iar o bibliotecă sincronizată prin Dropbox sau Google Drive rămâne la fel pe toate. Versiunea pentru browser primește prima funcțiile noi, iar celelalte pot avea nevoie de câteva zile ca s-o ajungă din urmă. <a href="../#download">Secțiunea de descărcare</a> are linkuri către toate versiunile.</p>
 		</details>
 		<details>
 			<summary><h4>Cum aflu că a apărut o versiune nouă?</h4></summary>
@@ -389,7 +397,7 @@
 		</details>
 		<details>
 			<summary><h4>Campfire funcționează offline?</h4></summary>
-			<p>Da. Cântecele și listele tale sunt stocate pe dispozitiv, așa că tot ce folosești pe scenă merge fără conexiune, inclusiv metronomul și acordorul. Și aplicația web se deschide offline, după ce a fost deschisă o dată online. Conexiunea e necesară doar pentru sincronizarea Dropbox, linkurile de partajare, citirea unei pagini din linkul ei, descărcarea unei imagini din linkul ei și căutarea detaliilor și copertelor cântecelor.</p>
+			<p>Da. Cântecele și listele tale sunt stocate pe dispozitiv, așa că tot ce folosești pe scenă merge fără conexiune, inclusiv metronomul și acordorul. Și aplicația web se deschide offline, după ce a fost deschisă o dată online. Conexiunea e necesară doar pentru sincronizare, linkurile de partajare, citirea unei pagini din linkul ei, descărcarea unei imagini din linkul ei și căutarea detaliilor și copertelor cântecelor.</p>
 		</details>
 		<details>
 			<summary><h4>Cum parcurg din nou întrebările de configurare?</h4></summary>
@@ -435,7 +443,7 @@
 		<details>
 			<summary><h4>Cum îi trimit o listă trupei mele?</h4></summary>
 			<p>Partajeaz-o ca link. Alege <em>Partajează lista</em> din meniul listei, selectează <em>Link</em>, apoi <em>Creează link</em> și trimite linkul sau arată codul lui QR. Oricine îl poate deschide: dacă are Campfire instalat, se deschide importul, care arată lista și cântecele ei înainte să se adauge ceva; fără Campfire, pagina linkului îl ajută să-l instaleze pe dispozitivul lui sau deschide lista în aplicația web. Un singur cântec se partajează la fel, cu <em>Partajează cântecul</em>.</p>
-			<p>Linkurile sunt create din Dropboxul tău, așa că la primul ți se cere să-l conectezi, ceea ce îți și sincronizează biblioteca. Un link duce mereu la cea mai nouă versiune: când modifici lista sau cântecele ei, colegii de trupă deschid din nou același link ca să-și actualizeze copiile. <em>Setări → Bibliotecă → Linkuri partajate</em> arată tot ce partajezi, iar <em>Oprește partajarea</em> face ca un link să nu mai funcționeze.</p>
+			<p>Linkurile sunt create din Dropboxul sau Google Drive-ul tău, așa că la primul ți se cere să conectezi unul dintre ele, ceea ce îți și sincronizează biblioteca. Un link duce mereu la cea mai nouă versiune: când modifici lista sau cântecele ei, colegii de trupă deschid din nou același link ca să-și actualizeze copiile. <em>Setări → Bibliotecă → Linkuri partajate</em> arată tot ce partajezi, iar <em>Oprește partajarea</em> face ca un link să nu mai funcționeze.</p>
 		</details>
 		<h3 class="topic">Cântatul</h3>
 		<details>
@@ -475,12 +483,23 @@
 			<p>Există două moduri:</p>
 			<ul>
 				<li><strong>Export:</strong> alege <em>Exportă biblioteca ca zip</em> din setări și salvează arhiva unde vrei. Importă arhiva pe celălalt dispozitiv sau păstreaz-o ca backup. Cântecele și listele individuale se partajează în schimb din propriile meniuri.</li>
-				<li><strong>Sincronizare:</strong> conectează-ți contul Dropbox din setări, iar Campfire păstrează biblioteca la fel pe toate dispozitivele conectate la el, în timp real: o modificare făcută pe unul apare în câteva secunde pe celelalte care au Campfire deschis. Sincronizarea e oprită până o pornești.</li>
+				<li><strong>Sincronizare:</strong> conectează-ți contul Dropbox sau Google Drive din setări, iar Campfire păstrează biblioteca la fel pe toate dispozitivele conectate la el: o modificare făcută pe unul apare pe celelalte care au Campfire deschis, în câteva secunde cu Dropbox și în aproximativ 30 de secunde cu Google Drive. Sincronizarea e oprită până o pornești.</li>
 			</ul>
 		</details>
 		<details>
-			<summary><h4>Cum funcționează sincronizarea și ce poate vedea Campfire în Dropboxul meu?</h4></summary>
-			<p>Campfire are acces doar la propriul dosar, <em>Apps/Campfire Sync</em>, și la nimic altceva din Dropboxul tău. Fișierele circulă direct între dispozitivul tău și Dropbox. Dacă alegi <em>Deconectează</em> din setări, sincronizarea se oprește fără să se șteargă nimic, nici pe dispozitiv, nici în Dropbox. Detaliile sunt în <a href="../privacy/">politica de confidențialitate</a>.</p>
+			<summary><h4>Cum funcționează sincronizarea și ce poate vedea Campfire în Dropboxul sau în Google Drive-ul meu?</h4></summary>
+			<p>Conectezi unul dintre cele două. În Dropbox, Campfire are acces doar la propriul dosar, <em>Apps/Campfire Sync</em>, și la nimic altceva. În Google Drive, are acces doar la fișierele create chiar de el, într-un dosar <em>Campfire Sync</em> din Drive-ul meu. Fișierele circulă direct între dispozitivul tău și Dropbox sau Google Drive. Dacă alegi <em>Deconectează</em> din setări, sincronizarea se oprește fără să se șteargă nimic, nici pe dispozitiv, nici în cloud. Detaliile sunt în <a href="../privacy/">politica de confidențialitate</a>.</p>
+		</details>
+		<details>
+			<summary><h4>Ce ar trebui să știu despre sincronizarea cu Google Drive?</h4></summary>
+			<p>Câteva lucruri funcționează altfel decât la Dropbox:</p>
+			<ul>
+				<li><strong>Dosarul e o copie de privit.</strong> Campfire primește o singură permisiune, pentru fișierele pe care le creează el însuși. Dosarul său <em>Campfire Sync</em> din Drive-ul meu e acolo ca să te uiți în el, nu ca să adaugi sau să editezi cântece în el: Campfire nu vede niciodată un fișier pus acolo de tine, iar dacă o altă aplicație editează acolo un cântec înlocuindu-i fișierul, cântecul dispare din Campfire, deși rămâne în Google Drive-ul tău. Adaugă și editează-ți cântecele în Campfire.</li>
+				<li><strong>Versiunile anterioare așteaptă în coșul de gunoi.</strong> Fiecare versiune a unui cântec pe care o modificare o înlocuiește rămâne 30 de zile în coșul de gunoi al Google Drive-ului tău. Dacă restaurezi tot dosarul din coșul de gunoi, revin și cântecele șterse în acest timp.</li>
+				<li><strong>Modificările ajung puțin mai târziu.</strong> Cât timp Campfire e deschis, o modificare făcută pe alt dispozitiv ajunge în aproximativ 30 de secunde. Cu Dropbox, ajunge imediat.</li>
+				<li><strong>Deconectarea e pentru un singur dispozitiv.</strong> <em>Deconectează</em> uită contul doar pe acel dispozitiv, iar celelalte dispozitive ale tale rămân conectate. Ca să închei conexiunea peste tot, elimină Campfire din <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">conexiunile terță parte ale Contului tău Google</a>.</li>
+				<li><strong>Android are nevoie de serviciile Google Play.</strong> Pe un dispozitiv Android fără serviciile Google Play, Google Drive nu este oferit. Dropbox este.</li>
+			</ul>
 		</details>
 		<details>
 			<summary><h4>O sincronizare mă întreabă dacă să șteargă fișiere. Ce fac?</h4></summary>
@@ -488,8 +507,8 @@
 		</details>
 		<details>
 			<summary><h4>Cum îmi șterg datele?</h4></summary>
-			<p>Ca să-ți ștergi toată biblioteca, deschide setările, mergi la fila <em>Bibliotecă</em> și, sub <em>Pe acest dispozitiv</em>, atinge rândul care arată câte cântece și liste ai, apoi scrie <em>DELETE</em> și confirmă. Dacă sincronizarea Dropbox e conectată, astfel se șterg cântecele și listele tale și din dosarul <em>Apps/Campfire Sync</em> și de pe toate celelalte dispozitive sincronizate cu el, așa că alege mai întâi <em>Deconectează</em> dacă vrei să golești doar acest dispozitiv. Dacă atingi <em>Memoria cache a copertelor</em> pe același ecran, se șterg copertele păstrate pe dispozitiv.</p>
-			<p>Dezinstalarea aplicației elimină totul de pe dispozitiv. Dacă ai folosit sincronizarea fără să-ți ștergi mai întâi biblioteca, șterge și dosarul <em>Apps/Campfire Sync</em> din Dropboxul tău. Nu păstrez nicio copie a datelor tale, așa că nu am ce șterge.</p>
+			<p>Ca să-ți ștergi toată biblioteca, deschide setările, mergi la fila <em>Bibliotecă</em> și, sub <em>Pe acest dispozitiv</em>, atinge rândul care arată câte cântece și liste ai, apoi scrie <em>DELETE</em> și confirmă. Dacă sincronizarea e conectată, astfel se șterg cântecele și listele tale și din dosarul <em>Campfire Sync</em> din Dropboxul sau Google Drive-ul tău și de pe toate celelalte dispozitive sincronizate cu el, așa că alege mai întâi <em>Deconectează</em> dacă vrei să golești doar acest dispozitiv. Dacă atingi <em>Memoria cache a copertelor</em> pe același ecran, se șterg copertele păstrate pe dispozitiv.</p>
+			<p>Dezinstalarea aplicației elimină totul de pe dispozitiv. Dacă ai folosit sincronizarea fără să-ți ștergi mai întâi biblioteca, șterge și dosarul <em>Campfire Sync</em> din Dropboxul tău (din <em>Apps</em>) sau din Google Drive-ul tău (din Drive-ul meu). Nu păstrez nicio copie a datelor tale, așa că nu am ce șterge.</p>
 		</details>
 		<h2>Confidențialitate</h2>
 		<p>Campfire nu conține reclame sau urmărire, <a href="../privacy/#update-check">verificarea zilnică a actualizărilor</a> nu trimite nimic despre tine și este numărată doar în totaluri, iar ce aude acordorul nu părăsește niciodată dispozitivul tău. Citește <a href="../privacy/">politica de confidențialitate</a> pentru mai multe informații.</p>

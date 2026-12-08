@@ -114,7 +114,7 @@
 				"name": "¿En qué plataformas funciona Campfire?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Android, iOS, iPadOS, Windows, macOS y Linux, además de cualquier navegador moderno, sin instalar nada. Es la misma app en todas, y una biblioteca sincronizada con Dropbox es idéntica en todas ellas. La versión del navegador recibe primero las novedades, y las demás pueden tardar unos días en ponerse al día. En la sección de descargas están los enlaces a todas las versiones."
+					"text": "Android, iOS, iPadOS, Windows, macOS y Linux, además de cualquier navegador moderno, sin instalar nada. Es la misma app en todas, y una biblioteca sincronizada con Dropbox o Google Drive es idéntica en todas ellas. La versión del navegador recibe primero las novedades, y las demás pueden tardar unos días en ponerse al día. En la sección de descargas están los enlaces a todas las versiones."
 				}
 			},
 			{
@@ -130,7 +130,7 @@
 				"name": "¿Campfire funciona sin conexión?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Sí. Tus canciones y repertorios se guardan en tu dispositivo, así que todo lo que usas en el escenario funciona sin conexión, incluidos el metrónomo y el afinador. La app web también se abre sin conexión, una vez que se ha abierto con conexión. Solo hace falta conexión para la sincronización con Dropbox, los enlaces compartidos, la lectura de una página desde su enlace, la descarga de una imagen desde su enlace y la búsqueda de detalles y portadas de canciones."
+					"text": "Sí. Tus canciones y repertorios se guardan en tu dispositivo, así que todo lo que usas en el escenario funciona sin conexión, incluidos el metrónomo y el afinador. La app web también se abre sin conexión, una vez que se ha abierto con conexión. Solo hace falta conexión para la sincronización, los enlaces compartidos, la lectura de una página desde su enlace, la descarga de una imagen desde su enlace y la búsqueda de detalles y portadas de canciones."
 				}
 			},
 			{
@@ -202,7 +202,7 @@
 				"name": "¿Cómo envío un repertorio a mi banda?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Compártelo como enlace. Elige Compartir repertorio en el menú del repertorio, selecciona Enlace y luego Crear enlace, y envía el enlace o muestra su código QR. Cualquiera puede abrirlo: con Campfire instalado, abre la importación, que muestra el repertorio y sus canciones antes de añadir nada; sin Campfire, la página del enlace ayuda a instalarlo en su dispositivo, o abre el repertorio en la app web. Una sola canción se comparte igual, con Compartir canción. Los enlaces se crean desde tu Dropbox, así que el primero te pide que lo conectes, lo que también sincroniza tu biblioteca. Un enlace siempre da la versión más reciente: cuando cambias el repertorio o sus canciones, tus compañeros de banda vuelven a abrir el mismo enlace para actualizar sus copias. Ajustes → Biblioteca → Enlaces compartidos muestra todo lo que compartes, y Dejar de compartir hace que un enlace deje de funcionar."
+					"text": "Compártelo como enlace. Elige Compartir repertorio en el menú del repertorio, selecciona Enlace y luego Crear enlace, y envía el enlace o muestra su código QR. Cualquiera puede abrirlo: con Campfire instalado, abre la importación, que muestra el repertorio y sus canciones antes de añadir nada; sin Campfire, la página del enlace ayuda a instalarlo en su dispositivo, o abre el repertorio en la app web. Una sola canción se comparte igual, con Compartir canción. Los enlaces se crean desde tu Dropbox o tu Google Drive, así que el primero te pide que conectes uno de los dos, lo que también sincroniza tu biblioteca. Un enlace siempre da la versión más reciente: cuando cambias el repertorio o sus canciones, tus compañeros de banda vuelven a abrir el mismo enlace para actualizar sus copias. Ajustes → Biblioteca → Enlaces compartidos muestra todo lo que compartes, y Dejar de compartir hace que un enlace deje de funcionar."
 				}
 			},
 			{
@@ -266,15 +266,23 @@
 				"name": "¿Cómo hago una copia de seguridad de mi biblioteca o la paso a otro dispositivo?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Hay dos formas: Exportar: elige Exportar biblioteca como zip en los ajustes y guarda el archivo donde quieras. Impórtalo en el otro dispositivo o guárdalo como copia de seguridad. Las canciones y los repertorios sueltos se comparten desde sus propios menús. Sincronizar: conecta tu cuenta de Dropbox en los ajustes y Campfire mantiene la biblioteca igual en todos los dispositivos conectados a ella, en tiempo real: un cambio hecho en uno aparece en segundos en los demás que tengan Campfire abierto. La sincronización está desactivada hasta que la activas."
+					"text": "Hay dos formas: Exportar: elige Exportar biblioteca como zip en los ajustes y guarda el archivo donde quieras. Impórtalo en el otro dispositivo o guárdalo como copia de seguridad. Las canciones y los repertorios sueltos se comparten desde sus propios menús. Sincronizar: conecta tu cuenta de Dropbox o de Google Drive en los ajustes y Campfire mantiene la biblioteca igual en todos los dispositivos conectados a ella: un cambio hecho en uno aparece en los demás que tengan Campfire abierto, en segundos con Dropbox y en unos 30 segundos con Google Drive. La sincronización está desactivada hasta que la activas."
 				}
 			},
 			{
 				"@type": "Question",
-				"name": "¿Cómo funciona la sincronización y qué puede ver Campfire de mi Dropbox?",
+				"name": "¿Cómo funciona la sincronización y qué puede ver Campfire de mi Dropbox o mi Google Drive?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Campfire solo tiene acceso a su propia carpeta, Apps/Campfire Sync, y a nada más de tu Dropbox. Los archivos van directamente entre tu dispositivo y Dropbox. Si eliges Desconectar en los ajustes, la sincronización se detiene sin eliminar nada, ni en tu dispositivo ni en Dropbox. La política de privacidad tiene los detalles."
+					"text": "Conectas uno de los dos. En Dropbox, Campfire solo tiene acceso a su propia carpeta, Apps/Campfire Sync, y a nada más. En Google Drive, solo tiene acceso a los archivos que ha creado él mismo, en una carpeta Campfire Sync en Mi unidad. Los archivos van directamente entre tu dispositivo y Dropbox o Google Drive. Si eliges Desconectar en los ajustes, la sincronización se detiene sin eliminar nada, ni en tu dispositivo ni en la nube. La política de privacidad tiene los detalles."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "¿Qué debo saber sobre la sincronización con Google Drive?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Algunas cosas funcionan de otra manera que con Dropbox: La carpeta es una copia para consultar. Campfire recibe un único permiso, para los archivos que crea él mismo. Su carpeta Campfire Sync en Mi unidad está para consultarla, no para añadir ni editar canciones en ella: Campfire nunca ve un archivo que pongas ahí tú mismo, y si otra app edita allí una canción reemplazando su archivo, la canción desaparece de Campfire, aunque sigue en tu Google Drive. Añade y edita tus canciones en Campfire. Las versiones anteriores esperan en la papelera. Cada versión de una canción que reemplaza un cambio se queda 30 días en la papelera de tu Google Drive. Si restauras toda la carpeta desde la papelera, también vuelven las canciones eliminadas en ese tiempo. Los cambios tardan un poco más en llegar. Mientras Campfire está abierto, un cambio hecho en otro dispositivo llega en unos 30 segundos. Con Dropbox, llega al instante. Desconectar afecta a un solo dispositivo. Desconectar olvida la cuenta solo en ese dispositivo, y tus otros dispositivos siguen conectados. Para terminar la conexión en todos, quita Campfire de las conexiones con terceros de tu cuenta de Google. Android necesita los servicios de Google Play. En un dispositivo Android sin servicios de Google Play, Google Drive no se ofrece. Dropbox sí."
 				}
 			},
 			{
@@ -290,7 +298,7 @@
 				"name": "¿Cómo elimino mis datos?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Para eliminar toda tu biblioteca, abre los ajustes, ve a la pestaña Biblioteca y, en En este dispositivo, toca la fila que muestra cuántas canciones y repertorios tienes; luego escribe DELETE y confirma. Si la sincronización con Dropbox está conectada, también se eliminan tus canciones y repertorios de la carpeta Apps/Campfire Sync y de todos los demás dispositivos sincronizados con ella, así que elige Desconectar antes si solo quieres vaciar este dispositivo. Si tocas Caché de portadas en la misma pantalla, se eliminan las portadas guardadas en el dispositivo. Desinstalar la app elimina todo del dispositivo. Si usaste la sincronización sin eliminar antes tu biblioteca, elimina también la carpeta Apps/Campfire Sync de tu Dropbox. Yo no guardo ninguna copia de tus datos, así que no hay nada que yo tenga que eliminar."
+					"text": "Para eliminar toda tu biblioteca, abre los ajustes, ve a la pestaña Biblioteca y, en En este dispositivo, toca la fila que muestra cuántas canciones y repertorios tienes; luego escribe DELETE y confirma. Si la sincronización está conectada, también se eliminan tus canciones y repertorios de la carpeta Campfire Sync de tu Dropbox o tu Google Drive y de todos los demás dispositivos sincronizados con ella, así que elige Desconectar antes si solo quieres vaciar este dispositivo. Si tocas Caché de portadas en la misma pantalla, se eliminan las portadas guardadas en el dispositivo. Desinstalar la app elimina todo del dispositivo. Si usaste la sincronización sin eliminar antes tu biblioteca, elimina también la carpeta Campfire Sync de tu Dropbox (en Apps) o de tu Google Drive (en Mi unidad). Yo no guardo ninguna copia de tus datos, así que no hay nada que yo tenga que eliminar."
 				}
 			}
 		]
@@ -381,7 +389,7 @@
 		</details>
 		<details>
 			<summary><h4>¿En qué plataformas funciona Campfire?</h4></summary>
-			<p>Android, iOS, iPadOS, Windows, macOS y Linux, además de cualquier navegador moderno, sin instalar nada. Es la misma app en todas, y una biblioteca sincronizada con Dropbox es idéntica en todas ellas. La versión del navegador recibe primero las novedades, y las demás pueden tardar unos días en ponerse al día. En la <a href="../#download">sección de descargas</a> están los enlaces a todas las versiones.</p>
+			<p>Android, iOS, iPadOS, Windows, macOS y Linux, además de cualquier navegador moderno, sin instalar nada. Es la misma app en todas, y una biblioteca sincronizada con Dropbox o Google Drive es idéntica en todas ellas. La versión del navegador recibe primero las novedades, y las demás pueden tardar unos días en ponerse al día. En la <a href="../#download">sección de descargas</a> están los enlaces a todas las versiones.</p>
 		</details>
 		<details>
 			<summary><h4>¿Cómo me entero de una versión nueva?</h4></summary>
@@ -389,7 +397,7 @@
 		</details>
 		<details>
 			<summary><h4>¿Campfire funciona sin conexión?</h4></summary>
-			<p>Sí. Tus canciones y repertorios se guardan en tu dispositivo, así que todo lo que usas en el escenario funciona sin conexión, incluidos el metrónomo y el afinador. La app web también se abre sin conexión, una vez que se ha abierto con conexión. Solo hace falta conexión para la sincronización con Dropbox, los enlaces compartidos, la lectura de una página desde su enlace, la descarga de una imagen desde su enlace y la búsqueda de detalles y portadas de canciones.</p>
+			<p>Sí. Tus canciones y repertorios se guardan en tu dispositivo, así que todo lo que usas en el escenario funciona sin conexión, incluidos el metrónomo y el afinador. La app web también se abre sin conexión, una vez que se ha abierto con conexión. Solo hace falta conexión para la sincronización, los enlaces compartidos, la lectura de una página desde su enlace, la descarga de una imagen desde su enlace y la búsqueda de detalles y portadas de canciones.</p>
 		</details>
 		<details>
 			<summary><h4>¿Cómo repito las preguntas de configuración?</h4></summary>
@@ -435,7 +443,7 @@
 		<details>
 			<summary><h4>¿Cómo envío un repertorio a mi banda?</h4></summary>
 			<p>Compártelo como enlace. Elige <em>Compartir repertorio</em> en el menú del repertorio, selecciona <em>Enlace</em> y luego <em>Crear enlace</em>, y envía el enlace o muestra su código QR. Cualquiera puede abrirlo: con Campfire instalado, abre la importación, que muestra el repertorio y sus canciones antes de añadir nada; sin Campfire, la página del enlace ayuda a instalarlo en su dispositivo, o abre el repertorio en la app web. Una sola canción se comparte igual, con <em>Compartir canción</em>.</p>
-			<p>Los enlaces se crean desde tu Dropbox, así que el primero te pide que lo conectes, lo que también sincroniza tu biblioteca. Un enlace siempre da la versión más reciente: cuando cambias el repertorio o sus canciones, tus compañeros de banda vuelven a abrir el mismo enlace para actualizar sus copias. <em>Ajustes → Biblioteca → Enlaces compartidos</em> muestra todo lo que compartes, y <em>Dejar de compartir</em> hace que un enlace deje de funcionar.</p>
+			<p>Los enlaces se crean desde tu Dropbox o tu Google Drive, así que el primero te pide que conectes uno de los dos, lo que también sincroniza tu biblioteca. Un enlace siempre da la versión más reciente: cuando cambias el repertorio o sus canciones, tus compañeros de banda vuelven a abrir el mismo enlace para actualizar sus copias. <em>Ajustes → Biblioteca → Enlaces compartidos</em> muestra todo lo que compartes, y <em>Dejar de compartir</em> hace que un enlace deje de funcionar.</p>
 		</details>
 		<h3 class="topic">Tocar</h3>
 		<details>
@@ -475,12 +483,23 @@
 			<p>Hay dos formas:</p>
 			<ul>
 				<li><strong>Exportar:</strong> elige <em>Exportar biblioteca como zip</em> en los ajustes y guarda el archivo donde quieras. Impórtalo en el otro dispositivo o guárdalo como copia de seguridad. Las canciones y los repertorios sueltos se comparten desde sus propios menús.</li>
-				<li><strong>Sincronizar:</strong> conecta tu cuenta de Dropbox en los ajustes y Campfire mantiene la biblioteca igual en todos los dispositivos conectados a ella, en tiempo real: un cambio hecho en uno aparece en segundos en los demás que tengan Campfire abierto. La sincronización está desactivada hasta que la activas.</li>
+				<li><strong>Sincronizar:</strong> conecta tu cuenta de Dropbox o de Google Drive en los ajustes y Campfire mantiene la biblioteca igual en todos los dispositivos conectados a ella: un cambio hecho en uno aparece en los demás que tengan Campfire abierto, en segundos con Dropbox y en unos 30 segundos con Google Drive. La sincronización está desactivada hasta que la activas.</li>
 			</ul>
 		</details>
 		<details>
-			<summary><h4>¿Cómo funciona la sincronización y qué puede ver Campfire de mi Dropbox?</h4></summary>
-			<p>Campfire solo tiene acceso a su propia carpeta, <em>Apps/Campfire Sync</em>, y a nada más de tu Dropbox. Los archivos van directamente entre tu dispositivo y Dropbox. Si eliges <em>Desconectar</em> en los ajustes, la sincronización se detiene sin eliminar nada, ni en tu dispositivo ni en Dropbox. La <a href="../privacy/">política de privacidad</a> tiene los detalles.</p>
+			<summary><h4>¿Cómo funciona la sincronización y qué puede ver Campfire de mi Dropbox o mi Google Drive?</h4></summary>
+			<p>Conectas uno de los dos. En Dropbox, Campfire solo tiene acceso a su propia carpeta, <em>Apps/Campfire Sync</em>, y a nada más. En Google Drive, solo tiene acceso a los archivos que ha creado él mismo, en una carpeta <em>Campfire Sync</em> en Mi unidad. Los archivos van directamente entre tu dispositivo y Dropbox o Google Drive. Si eliges <em>Desconectar</em> en los ajustes, la sincronización se detiene sin eliminar nada, ni en tu dispositivo ni en la nube. La <a href="../privacy/">política de privacidad</a> tiene los detalles.</p>
+		</details>
+		<details>
+			<summary><h4>¿Qué debo saber sobre la sincronización con Google Drive?</h4></summary>
+			<p>Algunas cosas funcionan de otra manera que con Dropbox:</p>
+			<ul>
+				<li><strong>La carpeta es una copia para consultar.</strong> Campfire recibe un único permiso, para los archivos que crea él mismo. Su carpeta <em>Campfire Sync</em> en Mi unidad está para consultarla, no para añadir ni editar canciones en ella: Campfire nunca ve un archivo que pongas ahí tú mismo, y si otra app edita allí una canción reemplazando su archivo, la canción desaparece de Campfire, aunque sigue en tu Google Drive. Añade y edita tus canciones en Campfire.</li>
+				<li><strong>Las versiones anteriores esperan en la papelera.</strong> Cada versión de una canción que reemplaza un cambio se queda 30 días en la papelera de tu Google Drive. Si restauras toda la carpeta desde la papelera, también vuelven las canciones eliminadas en ese tiempo.</li>
+				<li><strong>Los cambios tardan un poco más en llegar.</strong> Mientras Campfire está abierto, un cambio hecho en otro dispositivo llega en unos 30 segundos. Con Dropbox, llega al instante.</li>
+				<li><strong>Desconectar afecta a un solo dispositivo.</strong> <em>Desconectar</em> olvida la cuenta solo en ese dispositivo, y tus otros dispositivos siguen conectados. Para terminar la conexión en todos, quita Campfire de las <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">conexiones con terceros de tu cuenta de Google</a>.</li>
+				<li><strong>Android necesita los servicios de Google Play.</strong> En un dispositivo Android sin servicios de Google Play, Google Drive no se ofrece. Dropbox sí.</li>
+			</ul>
 		</details>
 		<details>
 			<summary><h4>Una sincronización pregunta si debe eliminar archivos. ¿Qué hago?</h4></summary>
@@ -488,8 +507,8 @@
 		</details>
 		<details>
 			<summary><h4>¿Cómo elimino mis datos?</h4></summary>
-			<p>Para eliminar toda tu biblioteca, abre los ajustes, ve a la pestaña <em>Biblioteca</em> y, en <em>En este dispositivo</em>, toca la fila que muestra cuántas canciones y repertorios tienes; luego escribe <em>DELETE</em> y confirma. Si la sincronización con Dropbox está conectada, también se eliminan tus canciones y repertorios de la carpeta <em>Apps/Campfire Sync</em> y de todos los demás dispositivos sincronizados con ella, así que elige <em>Desconectar</em> antes si solo quieres vaciar este dispositivo. Si tocas <em>Caché de portadas</em> en la misma pantalla, se eliminan las portadas guardadas en el dispositivo.</p>
-			<p>Desinstalar la app elimina todo del dispositivo. Si usaste la sincronización sin eliminar antes tu biblioteca, elimina también la carpeta <em>Apps/Campfire Sync</em> de tu Dropbox. Yo no guardo ninguna copia de tus datos, así que no hay nada que yo tenga que eliminar.</p>
+			<p>Para eliminar toda tu biblioteca, abre los ajustes, ve a la pestaña <em>Biblioteca</em> y, en <em>En este dispositivo</em>, toca la fila que muestra cuántas canciones y repertorios tienes; luego escribe <em>DELETE</em> y confirma. Si la sincronización está conectada, también se eliminan tus canciones y repertorios de la carpeta <em>Campfire Sync</em> de tu Dropbox o tu Google Drive y de todos los demás dispositivos sincronizados con ella, así que elige <em>Desconectar</em> antes si solo quieres vaciar este dispositivo. Si tocas <em>Caché de portadas</em> en la misma pantalla, se eliminan las portadas guardadas en el dispositivo.</p>
+			<p>Desinstalar la app elimina todo del dispositivo. Si usaste la sincronización sin eliminar antes tu biblioteca, elimina también la carpeta <em>Campfire Sync</em> de tu Dropbox (en <em>Apps</em>) o de tu Google Drive (en Mi unidad). Yo no guardo ninguna copia de tus datos, así que no hay nada que yo tenga que eliminar.</p>
 		</details>
 		<h2>Privacidad</h2>
 		<p>Campfire no contiene publicidad ni seguimiento, su <a href="../privacy/#update-check">búsqueda diaria de actualizaciones</a> no envía nada sobre ti y solo se cuenta en totales, y lo que oye el afinador nunca sale de tu dispositivo. Lee la <a href="../privacy/">política de privacidad</a> para más información.</p>
