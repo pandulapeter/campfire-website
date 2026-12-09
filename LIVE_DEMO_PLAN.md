@@ -122,7 +122,21 @@ Known rough spots: at phone width the loupe covers most of the screen, and sourc
 - **The web build cannot read a page from its address** (no web view), so chapter 1 would be a scripted sequence in
   demo mode, not the real import.
 
-## Rough plan
+## Plan, with stand-ins
+
+1. Agree on round 5's design, chapter by chapter, and on one English sample of the copy.
+2. Settle the small-screen layout (see Open questions); the stand-ins are HTML, so they can lay out for a phone.
+3. Move the walkthrough from `mockup/` into the home page: its styles into `site.css`, its script into `assets/`, and
+   `extract.py` and `engrave.js` beside the root `engrave.js`, writing into `assets/`. `stamp.py` then stamps the new
+   files as it does the others.
+4. Translate: the copy through `localize.py`, and the app's words in the screens from its `strings.xml` in each
+   language, extracted the same way (the README's rule for UI names). The stand-ins then show each language without
+   new screenshots.
+5. A real link to Amazing Grace shared from the app, for the QR code.
+6. Compare each stand-in against `:tools:screenshots` renders of the same state, which the app's release already
+   produces, and adjust what drifted.
+
+## Rough plan, for the embedded app (not pursued)
 
 ### Before anything else
 
