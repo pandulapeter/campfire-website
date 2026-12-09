@@ -62,6 +62,7 @@ wanted = [
 	"backing_steps_quarters", "backing_steps_eighths", "backing_pattern_length", "backing_hold", "instrument_guitar",
 	"instrument_bass", "instrument_ukulele", "instrument_tuning_standard", "metronome_sound_hi_hat", "backing_organ",
 	"setlists_countdown", "song_details_section_abc", "song_details_section_tab", "song_editor_section_intro",
+	"song_details_scales_over",
 ]
 ui = {key: english[key] for key in wanted if key in english}
 ui.update({key: value for key, value in english.items() if key.startswith("scale_") and "_family" not in key and not key.startswith("scale_family")})
@@ -73,6 +74,16 @@ def directives(text):
 
 
 amazing = (library / "songs/john_newton-amazing_grace.cho").read_text()
+# The library's copy holds the first two verses. The hymn's other four (Newton's third to fifth, 1779, and the verse
+# sung last since 1829, all public domain) are added in the same chords, so the song fills a screen as a long one does.
+assert amazing.rstrip().endswith("{end_of_verse}")
+more_verses = [
+	["Through [G]many [G7]dangers, [C]toils, and [G]snares", "I have already [D]come;", "'Tis [G]grace hath [G7]brought me [C]safe thus [G]far,", "And [Em]grace will [D]lead me [G]home."],
+	["The [G]Lord has [G7]promised [C]good to [G]me,", "His word my hope se[D]cures;", "He [G]will my [G7]shield and [C]portion [G]be", "As [Em]long as [D]life en[G]dures."],
+	["Yea, [G]when this [G7]flesh and [C]heart shall [G]fail,", "And mortal life shall [D]cease,", "I [G]shall pos[G7]sess, with[C]in the [G]veil,", "A [Em]life of [D]joy and [G]peace."],
+	["When [G]we've been [G7]there ten [C]thousand [G]years,", "Bright shining as the [D]sun,", "We've [G]no less [G7]days to [C]sing God's [G]praise", "Than [Em]when we'd [D]first be[G]gun."],
+]
+amazing = amazing.rstrip() + "".join("\n\n{start_of_verse}\n" + "\n".join(verse) + "\n{end_of_verse}" for verse in more_verses) + "\n"
 home_on_the_range = (resources / "files/demo/traditional_american-home_on_the_range_my_western_home.cho").read_text()
 rising_sun = (resources / "files/demo/traditional_american-house_of_the_rising_sun.cho").read_text()
 
@@ -82,12 +93,29 @@ def without_notes(text):
 	return "\n".join(line for line in text.split("\n") if not line.startswith("#") and not line.startswith("{meta: cover"))
 
 
-# The library the store screenshots show, sorted by artist as they are: title, artist, key, tempo, and time.
+# The library the store screenshots show, sorted by artist as they are: title, artist, key, tempo, time, the file, its
+# language, its tags, and its cover. A cover is the file the app caches it in, named by the SHA-256 of its address
+# (CoverArtRepositoryImpl.kt), copied into mockup/covers/ as a JPEG.
+import hashlib
+import shutil
+covers_in = app / "tools/screenshots/library/covers"
+covers_out = here / "covers"
+covers_out.mkdir(exist_ok=True)
 rows = []
 for file in sorted((library / "songs").glob("*.cho")):
-	meta = directives(file.read_text())
+	text = file.read_text()
+	meta = directives(text)
+	cover = re.search(r"^\{meta: cover (https?://\S+)\}$", text, re.M)
+	cover_name = ""
+	if cover:
+		name = hashlib.sha256(cover[1].strip().encode()).hexdigest()
+		if (covers_in / name).is_file():
+			shutil.copyfile(covers_in / name, covers_out / (name + ".jpg"))
+			cover_name = name + ".jpg"
+	meta["tags"] = re.findall(r"^\{tag: (.*?)\}$", text, re.M)
+	meta["cover"] = cover_name
 	language = re.search(r"^\{meta: language (\w+)\}$", file.read_text(), re.M)
-	rows.append([meta.get("title", file.stem), meta.get("artist", ""), meta.get("key", ""), meta.get("tempo", ""), meta.get("time", ""), file.name, language[1] if language else ""])
+	rows.append([meta.get("title", file.stem), meta.get("artist", ""), meta.get("key", ""), meta.get("tempo", ""), meta.get("time", ""), file.name, language[1] if language else "", meta["tags"], meta["cover"]])
 rows.sort(key=lambda row: (row[1].lower(), row[0].lower()))
 by_file = {row[5]: row for row in rows}
 
@@ -123,6 +151,23 @@ for scale_id, family, semitones, degrees, rest in re.findall(r'scale\(\s*"(\w+)"
 	scales.append({"id": scale_id, "family": family, "semitones": [int(s) for s in semitones.split()], "degrees": degrees.split(), "name": english.get("scale_" + scale_id, scale_id), "aliases": aliases})
 
 
+# ---------- Icons: the app's own vector drawables, as SVG path data on their viewport ----------
+icons = {}
+for xml in sorted((resources / "drawable").glob("ic_*.xml")):
+	text = xml.read_text()
+	box = re.search(r'viewportWidth="([\d.]+)"\s+android:viewportHeight="([\d.]+)"', text)
+	parts = re.findall(r'<path\b(.*?)/>', text, re.S)
+	if not box or not parts:
+		continue
+	icons[xml.stem[3:]] = {"box": [float(box[1]), float(box[2])], "paths": [
+		{"d": re.search(r'pathData="([^"]+)"', part)[1], "fill": bool(re.search(r'fillColor=', part)), "stroke": (re.search(r'strokeWidth="([\d.]+)"', part) or [None, None])[1]}
+		for part in parts if 'pathData="' in part]}
+
+# The tags' colors (TagColor.kt) and which color the screenshot library gives each tag.
+tag_colors = {name.lower(): ["#" + light, "#" + dark] for name, light, dark in re.findall(r'(\w+)\("\w+", light = Color\(0xFF(\w{6})\), dark = Color\(0xFF(\w{6})\)\)', (app / "presentation/design-system/src/commonMain/kotlin/com/pandulapeter/campfire/presentation/ui/components/labels/TagColor.kt").read_text())}
+preferences = json.loads((app / "tools/screenshots/library/preferences/preferences.json").read_text())
+
+
 data = {
 	"source": "Copied from the app's repository by mockup/extract.py; do not edit by hand.",
 	"schemes": schemes,
@@ -133,12 +178,15 @@ data = {
 		"houseOfTheRisingSun": without_notes(rising_sun),
 	},
 	# Only the songs in English, as the store screenshots filter the list.
-	"library": [row[:5] for row in rows if row[6] == "en"],
+	"library": [row[:5] + row[7:9] for row in rows if row[6] == "en"],
 	"librarySize": len(rows),
 	"setlist": setlist,
 	"styles": styles,
 	"guitar": shapes,
 	"scales": scales,
+	"icons": icons,
+	"covers": {"amazingGrace": by_file["john_newton-amazing_grace.cho"][8]},
+	"tagColors": {tag: tag_colors.get(color) for tag, color in preferences.get("tagColors", {}).items()},
 }
 (here / "campfire-data.js").write_text("// Written by extract.py from the app's repository: what the walkthrough mockup shows of the app.\nvar CAMPFIRE = " + json.dumps(data, ensure_ascii=False, indent="\t") + ";\n")
 print(f"Wrote mockup/campfire-data.js: {len(schemes)} palettes, {len(ui)} strings, {len(rows)} songs, {len(styles)} styles, {len(shapes)} chord shapes, {len(scales)} scales.")

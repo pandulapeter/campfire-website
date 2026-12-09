@@ -83,14 +83,14 @@ html, body { overflow-x: clip; }
 .device .base::before { content: ""; position: absolute; top: 0; left: 43%; width: 14%; height: 40%; border-radius: 0 0 8px 8px; background: #D3D1D8; }
 @media (prefers-color-scheme: dark) { .device .base::before { background: #1D1B20; } }
 .device .screen { position: relative; width: 100%; height: 100%; border-radius: var(--sr); overflow: hidden; background: var(--background); transition: border-radius 0.6s, --logical 0.6s cubic-bezier(.4,0,.2,1); container-type: size; --u: calc(100cqw / var(--logical)); cursor: default; user-select: none; -webkit-user-select: none; }
-.device[data-shape="phone"] .screen { --logical: 400; }
-.device[data-shape="tablet"] .screen { --logical: 1050; }
-.device[data-shape="laptop"] .screen { --logical: 1280; }
+.device[data-shape="phone"] .screen { --logical: 440; }
+.device[data-shape="tablet"] .screen { --logical: 1376; }
+.device[data-shape="laptop"] .screen { --logical: 1470; }
 .device[data-shape="phone"] .screen::after { content: ""; position: absolute; z-index: 9; top: 1.6%; left: 50%; width: 28%; height: 3.8%; transform: translateX(-50%); border-radius: 99px; background: #000; transition: opacity 0.3s; }
 .device:not([data-shape="phone"]) .screen::after { opacity: 0; }
 .layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s; pointer-events: none; }
 .layer.on { opacity: 1; pointer-events: auto; }
-.layer picture, .layer img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top center; }
+.layer > picture, .layer > picture img, .layer > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top center; }
 .layer.hero-shot { z-index: 7; opacity: 1; transition: transform 0.45s cubic-bezier(.2,0,0,1); pointer-events: none; }
 /* The hero's screenshot leaves as the app's own back navigation would, uncovering the library. */
 .layer.hero-shot.gone { transform: translateX(100%); }
@@ -543,6 +543,92 @@ html, body { overflow-x: clip; }
 .sv.ticking .sv-dock .dots i:nth-child(2), .sv.ticking .mt-beats i:nth-child(2) { animation-delay: calc(var(--bar, 2.25s) / 3); }
 .sv.ticking .sv-dock .dots i:nth-child(3), .sv.ticking .mt-beats i:nth-child(3) { animation-delay: calc(var(--bar, 2.25s) * 2 / 3); }
 .sheet.link .qr { background: #fff; }
+
+/* ---------- Round 6: the song details screen as the app lays it out (feature-song-details, song-view) ---------- */
+.ap-song { font-family: var(--sans); }
+.ap-song .ic { width: calc(var(--u) * 24); height: calc(var(--u) * 24); fill: currentColor; flex: none; }
+.ap-bar { flex: none; display: flex; align-items: center; height: calc(var(--u) * 64); padding: 0 calc(var(--u) * 4); color: var(--on-background); }
+.device[data-shape="phone"] .ap-bar { margin-top: calc(var(--u) * 50); }
+.ap-ib { display: grid; place-items: center; width: calc(var(--u) * 48); height: calc(var(--u) * 48); flex: none; border-radius: 50%; }
+.ap-star { margin-inline-end: calc(var(--u) * -12); }
+.ap-cover { flex: none; width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: calc(var(--u) * 8); background: center / cover; margin-inline-end: calc(var(--u) * 12); }
+.ap-title { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ap-title b { display: flex; align-items: center; gap: calc(var(--u) * 2); font: 500 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); letter-spacing: 0.01em; white-space: nowrap; }
+.ap-title b .ic.chev { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+.ap-title > span { font-size: calc(var(--u) * 12); line-height: calc(var(--u) * 16); color: var(--muted); letter-spacing: 0.03em; }
+.ap-key { display: inline-flex; align-items: baseline; gap: calc(var(--u) * 3); margin-inline-end: calc(var(--u) * 4); padding: calc(var(--u) * 8); border-radius: calc(var(--u) * 12); box-shadow: inset 0 0 0 1px var(--outline-variant); white-space: nowrap; }
+.ap-key small { font: 500 calc(var(--u) * 11)/calc(var(--u) * 16) var(--sans); color: var(--muted); }
+.ap-key b { font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--chord); }
+.ap-main { flex: 1; min-height: 0; display: flex; }
+.ap-left { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ap-song .sv-body { flex: 1; min-height: 0; overflow: hidden; padding: calc(var(--u) * 5) calc(var(--u) * 8) 0 calc(var(--u) * 20); }
+.ap-song .sv-cols { height: 100%; column-width: calc(var(--u) * 384 * var(--ts)); column-gap: calc(var(--u) * 16); column-fill: auto; font-size: calc(var(--u) * 16 * var(--ts)); line-height: 1.5; letter-spacing: 0.031em; color: var(--on-background); }
+.ap-song .sv-sec { break-inside: avoid; margin: 0 0 calc(var(--u) * 16 * var(--ts)); }
+.ap-pill { display: inline-flex; align-items: center; gap: calc(var(--u) * 4 * var(--ts)); margin: calc(var(--u) * 2) 0 calc(var(--u) * 4 * var(--ts)) calc(var(--u) * -12); padding: calc(var(--u) * 6 * var(--ts)) calc(var(--u) * 12 * var(--ts)); border-radius: calc(var(--u) * 16 * var(--ts)); background: var(--container-high); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgb(0 0 0 / 0.18); color: var(--primary); font: 500 calc(var(--u) * 14 * var(--ts))/calc(var(--u) * 20 * var(--ts)) var(--sans); letter-spacing: 0.007em; }
+.ap-pill .ic { width: calc(var(--u) * 20 * var(--ts)); height: calc(var(--u) * 20 * var(--ts)); }
+.ap-pill .ic.up { transform: rotate(180deg); }
+.ap-line { display: flex; flex-wrap: wrap; margin-bottom: 0.2em; }
+.ap-seg { display: inline-flex; flex-direction: column; }
+.ap-seg b { align-self: flex-start; min-height: 1.25em; line-height: 1.25em; padding-inline-end: 0.25em; color: var(--chord); font-weight: 700; transition: background-color 0.15s; }
+.ap-seg > span { white-space: pre; }
+/* The grid's bars */
+.ap-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 0.32em; margin-top: 0.15em; }
+.ap-gbar { position: relative; display: flex; align-items: stretch; height: 2.15em; border-radius: 0.27em; box-shadow: inset 0 0 0 1px var(--outline-variant); background: var(--container-low); color: var(--chord); font-weight: 700; transition: background-color 0.15s; }
+.ap-gbar.now { background: var(--primary-container); }
+.ap-gseg { display: flex; align-items: center; padding: 0 0.36em; box-sizing: border-box; }
+.ap-gseg + .ap-gseg { box-shadow: inset 1px 0 0 var(--container-highest); }
+.ap-gseg .hold { flex: 1; height: 0.09em; margin-inline-start: 0.3em; background: color-mix(in srgb, var(--chord) 35%, transparent); }
+.ap-gbar .rpt { flex: none; width: 0.3em; height: 100%; fill: var(--outline); margin-inline-start: 0.08em; }
+.ap-gbar .rpt.end { margin: 0 0.08em 0 0; }
+.ap-gx { margin-inline-start: 0.28em; color: var(--muted); }
+/* Sheet music and tabs */
+.ap-song .sv-staff { max-width: calc(var(--u) * 460 * var(--ts)); margin: 0; color: var(--on-background); }
+.ap-song .sv-tab { margin: 0; font: inherit; white-space: normal; overflow: visible; }
+.ap-song .tab { display: block; max-width: 100%; height: auto; margin-bottom: calc(var(--u) * 10 * var(--ts)); overflow: visible; }
+.tab .str { fill: none; stroke: var(--muted); stroke-linecap: square; }
+.tab .fret { font: 700 11.2px var(--sans); font-variant-numeric: tabular-nums; fill: var(--on-background); text-anchor: middle; }
+.tab .sname { font: 400 11.2px var(--sans); fill: var(--on-background); text-anchor: middle; }
+.tab .tch { font: 700 16px var(--sans); fill: var(--chord); }
+/* The scales under the song */
+.ap-scalebar { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 8); padding: calc(var(--u) * 8); border-radius: calc(var(--u) * 16) calc(var(--u) * 16) 0 0; background: var(--container); overflow: hidden; white-space: nowrap; }
+.ap-scalebar span { display: inline-flex; align-items: center; height: calc(var(--u) * 32); padding: 0 calc(var(--u) * 16); border-radius: calc(var(--u) * 8); box-shadow: inset 0 0 0 1px var(--outline-variant); font: 500 calc(var(--u) * 14)/1 var(--sans); color: var(--on-background); }
+.ap-scalebar span.on { background: var(--secondary-container); box-shadow: none; }
+.ap-scalebar em { font: 500 calc(var(--u) * 14)/1 var(--sans); font-style: normal; color: var(--muted); }
+/* The dock's side panel */
+.ap-panel { flex: none; display: flex; flex-direction: column; gap: calc(var(--u) * 8); width: calc(var(--u) * 176); box-sizing: border-box; padding: calc(var(--u) * 8); border-radius: calc(var(--u) * 16) 0 0 0; background: var(--container); color: var(--on-background); }
+.ap-inst { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--u) * 6) calc(var(--u) * 6) calc(var(--u) * 6) calc(var(--u) * 10); border-radius: calc(var(--u) * 16); box-shadow: inset 0 0 0 1px var(--outline-variant); }
+.ap-inst > span:first-child { display: flex; flex-direction: column; align-items: center; flex: 1; }
+.ap-inst b { font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); }
+.ap-inst b.s { font-size: calc(var(--u) * 12); }
+.ap-inst i { align-self: stretch; height: 1px; margin: calc(var(--u) * 4) calc(var(--u) * 8); background: var(--outline-variant); }
+.ap-round { display: grid; place-items: center; width: calc(var(--u) * 44); height: calc(var(--u) * 44); flex: none; border-radius: 50%; background: var(--secondary-container); color: var(--on-secondary-container); }
+.ap-round.primary, #ap-tuner { background: var(--primary); color: var(--on-primary); }
+.ap-diagrams { display: grid; grid-template-columns: repeat(2, calc(var(--u) * 64)); gap: calc(var(--u) * 8); justify-content: center; align-content: start; }
+.ap-dcell { display: flex; flex-direction: column; align-items: center; }
+.ap-dcell b { font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--chord); }
+.ap-dcell .dg { width: calc(var(--u) * 56); height: calc(var(--u) * 70); }
+.dg path { fill: none; stroke: var(--on-background); }
+.dg .dot { fill: var(--on-background); }
+.dg .dot.root { fill: var(--chord); }
+.dg .open { fill: none; stroke: var(--on-background); }
+.dg .open.root { stroke: var(--chord); }
+.dg path.mute { stroke: var(--muted); }
+.dg .base { fill: var(--muted); font-family: var(--sans); text-anchor: end; }
+.ap-tempo { position: static; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 8); padding: calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 12); border-radius: calc(var(--u) * 16); box-shadow: inset 0 0 0 1px var(--outline-variant); background: none; }
+.ap-tl { display: flex; flex-direction: column; gap: calc(var(--u) * 6); }
+.ap-tl b { font: 500 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); white-space: nowrap; }
+.ap-tempo .dots { display: flex; gap: calc(var(--u) * 2); width: calc(var(--u) * 48); }
+.ap-tempo .dots i { flex: 1; width: auto; height: calc(var(--u) * 12); border-radius: calc(var(--u) * 2); background: color-mix(in srgb, var(--chord) 30%, transparent); }
+.ap-tempo .dots i:first-child { background: color-mix(in srgb, var(--chord) 50%, transparent); }
+/* On a phone the dock is two rows under the song: the scales, then the instrument, the diagrams, and the tempo. */
+.device[data-shape="phone"] .ap-main { flex-direction: column; }
+.device[data-shape="phone"] .ap-song .sv-body { padding-inline: calc(var(--u) * 20) calc(var(--u) * 8); }
+.device[data-shape="phone"] .ap-scalebar { border-radius: calc(var(--u) * 16) calc(var(--u) * 16) 0 0; }
+.device[data-shape="phone"] .ap-panel { width: auto; flex-direction: row; align-items: center; border-radius: 0; padding: 0 calc(var(--u) * 8) calc(var(--u) * 30); }
+.device[data-shape="phone"] .ap-inst { flex-direction: column; gap: calc(var(--u) * 6); padding: calc(var(--u) * 6); }
+.device[data-shape="phone"] .ap-inst > span:first-child { display: none; }
+.device[data-shape="phone"] .ap-diagrams { display: flex; flex: 1; min-width: 0; overflow: hidden; }
+.device[data-shape="phone"] .ap-tempo { margin: 0; flex-direction: column; padding: calc(var(--u) * 8); }
 </style>
 </head>
 <body>
@@ -788,6 +874,7 @@ html, body { overflow-x: clip; }
 
 <script src="campfire-data.js"></script>
 <script src="campfire-staves.js"></script>
+<script src="app-ui.js"></script>
 <script>
 // The link the QR code and "Open the link" lead to. To be replaced by a real link to Amazing Grace, shared from the app.
 var SHARE_LINK = "https://campfire-songbook.com/app/";
@@ -1082,34 +1169,45 @@ function qrSVG(text) {
 	function barHTML(beats) {
 		return beats.map(function (b) { return b === "." ? '<span class="hold">·</span>' : '<span class="c" data-c="' + b + '">' + b + '</span>'; }).join("");
 	}
+	// The song details screen, laid out as the app lays it out (feature-song-details, song-view): the app bar, the song in
+	// columns, the scales under it, and the dock's side panel (or, on a phone, its rows under the song).
+	var coverSrc = "assets/demo-cover.png";
+	function sectionHead(name) { return '<span class="ap-pill">' + (name ? '<span>' + esc(name) + '</span>' : '') + APP.icon("expand", "up") + '</span>'; }
+	function lyricLine(line) {
+		var h = '<div class="ap-line">', parts = line.split("[");
+		if (parts[0]) h += '<span class="ap-seg"><b></b><span>' + esc(parts[0]) + '</span></span>';
+		parts.slice(1).forEach(function (p) { var q = p.split("]"); h += '<span class="ap-seg"><b class="c" data-c="' + esc(q[0]) + '" data-live="tools">' + esc(q[0]) + '</b><span>' + (esc(q[1] || "") || "&nbsp;") + '</span></span>'; });
+		return h + '</div>';
+	}
 	function songHTML() {
-		var h = '<div class="sv" id="sv"><div class="sv-bar"><span class="back">←</span><span class="sv-art">A</span><span class="sv-title"><b>' + esc(meta.title) + '</b><span>' + esc(meta.artist) + '</span></span>' +
-			'<span class="sv-key">' + ui("song_details_dock_key_short", '<b class="k">' + songKey + '</b>') + '</span><span class="sv-key sv-size">A<small>A</small> <b id="sv-size-v">100%</b></span><span class="sv-icon sv-share" id="sv-share">' + icon.share + '</span><span class="sv-icon">⋮</span></div><div class="sv-body"><div class="sv-cols" id="sv-cols" data-live="read">';
-		// The song's sections in the file's order, as the app lays them out: the intro's grid, the sheet music, the tab, the verses.
+		var h = '<div class="sv ap-song" id="sv"><div class="ap-bar">' +
+			'<span class="ap-ib">' + APP.icon("back") + '</span><span class="ap-cover" style="background-image:url(' + coverSrc + ')"></span>' +
+			'<span class="ap-title"><b>' + esc(meta.title) + APP.icon("expand", "chev") + '</b><span>' + esc(meta.artist) + '</span></span>' +
+			'<span class="ap-key sv-key"><small>Key of</small><b class="k">' + songKey + '</b></span>' +
+			'<span class="ap-ib ap-star">' + APP.icon("setlists_outline") + '</span><span class="ap-ib sv-size" id="sv-more">' + APP.icon("more") + '</span></div>' +
+			'<div class="ap-main"><div class="ap-left"><div class="sv-body"><div class="sv-cols" id="sv-cols" data-live="read">';
+		var counts = {}, seen = {};
+		amazing.sections.forEach(function (sec) { counts[sec.kind] = (counts[sec.kind] || 0) + 1; });
+		// The song's sections in the file's order. Verses are numbered, as the screenshots' preference has them.
 		amazing.sections.forEach(function (sec) {
+			seen[sec.kind] = (seen[sec.kind] || 0) + 1;
+			var n = counts[sec.kind] > 1 ? " " + seen[sec.kind] : "";
 			if (sec.kind === "grid") {
-				h += '<div class="sv-sec"><span class="sv-label">' + UI.song_editor_section_intro + '</span><span class="sv-gridplay">▶</span><div class="sv-grid"><span class="sv-rep">𝄆</span>';
-				gridBars.forEach(function (beats, i) { h += '<div class="sv-bar-cell" data-bar="' + i + '">' + barHTML(beats) + '</div>'; });
-				h += '<span class="sv-rep">𝄇<small>×' + gridRepeat + '</small></span></div></div>';
+				h += '<div class="sv-sec">' + sectionHead(UI.song_editor_section_intro) + APP.gridHTML(gridBars, gridRepeat) + '</div>';
 			} else if (sec.kind === "abc") {
-				h += '<div class="sv-sec"><span class="sv-label">' + UI.song_details_section_abc + '</span><div class="staff sv-staff" id="sv-staff" translate="no"></div></div>';
+				h += '<div class="sv-sec">' + sectionHead(UI.song_details_section_abc) + '<div class="staff sv-staff" id="sv-staff" translate="no"></div></div>';
 			} else if (sec.kind === "tab") {
-				h += '<div class="sv-sec"><span class="sv-label">' + esc(sec.label || UI.song_details_section_tab) + '</span><pre class="sv-tab" data-tab="' + esc(sec.lines.join("\n")) + '"></pre></div>';
+				h += '<div class="sv-sec">' + sectionHead(sec.label || UI.song_details_section_tab) + '<div class="sv-tab" data-tab="' + esc(sec.lines.join("\n")) + '"></div></div>';
 			} else if (sec.kind === "verse") {
-				h += '<div class="sv-sec">';
-				sec.lines.filter(function (l) { return l.trim(); }).forEach(function (line) {
-					h += '<div class="sv-line">';
-					var parts = line.split("[");
-					if (parts[0]) h += '<span class="sv-seg"><b></b>' + esc(parts[0]) + '</span>';
-					parts.slice(1).forEach(function (p) { var q = p.split("]"); h += '<span class="sv-seg"><b class="c" data-c="' + q[0] + '" data-live="tools">' + q[0] + '</b>' + esc(q[1] || " ") + '</span>'; });
-					h += '</div>';
-				});
+				h += '<div class="sv-sec">' + sectionHead((sec.label || "Verse") + n);
+				sec.lines.filter(function (l) { return l.trim(); }).forEach(function (line) { h += lyricLine(line); });
 				h += '</div>';
 			}
 		});
-		h += '</div><span class="sv-page" id="sv-page"></span></div>';
-		h += '<div class="sv-scales" id="sv-scales"></div>';
-		h += '<div class="sv-dock"><span id="dock-bpm">♩ ' + songTempo + '</span><span class="dots">' + beatDots() + '</span><span class="pl">▶</span></div>';
+		h += '</div><span class="sv-page" id="sv-page"></span></div><div class="ap-scalebar" id="sv-scales"></div></div>';
+		h += '<aside class="ap-panel"><div class="ap-inst"><span><b>' + UI.instrument_guitar + '</b><i></i><b class="s">' + UI.instrument_tuning_standard + '</b></span><span class="ap-round" id="ap-tuner">' + APP.icon("tuner") + '</span></div>' +
+			'<div class="ap-diagrams" id="ap-diagrams"></div>' +
+			'<div class="ap-tempo sv-dock"><span class="ap-tl"><b id="dock-bpm">' + ui("song_details_tempo", songTempo) + '</b><span class="dots">' + beatDots() + '</span></span><span class="ap-round primary sv-gridplay pl">' + APP.icon("play") + '</span></div></aside></div>';
 		h += '<div class="scrim"></div>';
 		h += '<div class="sheet chords"><h5>' + UI.chords + ' <small>' + UI.instrument_guitar + ' · ' + UI.instrument_tuning_standard + '</small></h5><p class="sub">Tap a chord in the song to see it here.</p><div class="shapes" id="shapes-row"></div></div>';
 		h += '<div class="sheet scales"><h5 id="scale-title">G major</h5><p class="sub" id="scale-sub"></p><div class="scale-notes" id="scale-notes"></div><div id="fretboard"></div><div class="chips" id="scale-chips"></div></div>';
@@ -1214,10 +1312,10 @@ function qrSVG(text) {
 
 	// ---------- Transposition, scales, and everything that follows the key ----------
 	var selectedChord = songChords[0], scaleKind = 0, bpm = songTempo, refHz = 440;
-	// The scales the app suggests for a song at home in a major key, in the order it offers them (the home scale, the
-	// pentatonic sharing its third, the blues), then the Mixolydian the G7 leading to C asks for.
+	// The scales the app suggests for Amazing Grace, as its current render shows them: the home scale, its pentatonic and
+	// hexatonic, then "Over G7" the Mixolydian. The third item names the chord the last one is for.
 	var scaleById = {}; CAMPFIRE.scales.forEach(function (s) { scaleById[s.id] = s; });
-	var suggested = [["major", 0], ["major_pentatonic", 0], ["major_blues", 0], ["mixolydian", 0]];
+	var suggested = [["major", 0], ["major_pentatonic", 0], ["major_hexatonic", 0], ["mixolydian", 0, "G7"]];
 	function scaleDefs() {
 		var root = keyIndex();
 		return suggested.map(function (x) { var s = scaleById[x[0]]; return { id: s.id, name: spell(root + x[1]) + " " + s.name, root: (root + x[1]) % 12, steps: s.semitones, degrees: s.degrees, aliases: s.aliases }; });
@@ -1230,14 +1328,23 @@ function qrSVG(text) {
 			return third === 4 && fifth === 7 ? "" : third === 3 && fifth === 7 ? "m" : third === 3 && fifth === 6 ? "dim" : "+";
 		});
 	}
+	// The dock's diagrams: the song's chords at this transposition, each its first shape in the app's guitar table.
+	function chordShape(pc, q) { return CAMPFIRE.guitar[ascii[pc] + q] || CAMPFIRE.guitar[asciiSharp[pc] + q] || CAMPFIRE.guitar[asciiFlat[pc] + q]; }
+	function renderPanel() {
+		$("ap-diagrams").innerHTML = songChords.map(function (c) {
+			var m = /^([A-G])(.*)$/.exec(c), pc = (idx[m[1]] + offset + 24) % 12;
+			return '<span class="ap-dcell"><b class="c" data-c="' + c + '">' + tr(c) + '</b>' + APP.diagramSVG(chordShape(pc, m[2]), pc) + '</span>';
+		}).join("");
+	}
 	function renderShapes() {
+		renderPanel();
 		var h = "";
 		songChords.forEach(function (c) { var m = /^([A-G])(.*)$/.exec(c); h += '<div class="shape' + (c === selectedChord ? " sel" : "") + '"><b>' + tr(c) + '</b>' + diagram((idx[m[1]] + offset + 24) % 12, m[2]) + '</div>'; });
 		$("shapes-row").innerHTML = h;
 	}
 	function renderScale() {
 		var defs = scaleDefs(), sc = defs[scaleKind], notes = sc.steps.map(function (s) { return spell(sc.root + s); });
-		$("sv-scales").innerHTML = defs.map(function (x, i) { return '<span' + (i === scaleKind ? ' class="on"' : '') + '>' + x.name + '</span>'; }).join("");
+		$("sv-scales").innerHTML = defs.map(function (x, i) { return (suggested[i][2] ? '<em>' + esc(ui("song_details_scales_over", tr(suggested[i][2]))) + '</em>' : '') + '<span' + (i === scaleKind ? ' class="on"' : '') + '>' + x.name + '</span>'; }).join("");
 		$("scale-title").innerHTML = sc.name + (sc.aliases.length ? ' <small>' + esc(ui("scales_also_called", sc.aliases.join(", "))) + '</small>' : '');
 		$("scale-sub").textContent = sc.id === "major" ? ui("scales_relative_minor", spell(sc.root + 9) + " " + scaleById.natural_minor.name) + "." : sc.degrees.join(" ");
 		$("scale-notes").innerHTML = notes.map(function (n) { return "<span>" + n + "</span>"; }).join("");
@@ -1261,14 +1368,18 @@ function qrSVG(text) {
 		var staff = $("sv-staff");
 		if (staff && typeof CAMPFIRE_STAVES !== "undefined") staff.innerHTML = CAMPFIRE_STAVES[offset];
 		if (staff) staff.querySelectorAll(".gch").forEach(function (g) { g.textContent = g.textContent.replace(/#/g, "♯").replace(/([A-G])b/g, "$1♭"); });
-		screen.querySelectorAll(".sv-tab").forEach(function (pre) {
-			var lines = pre.dataset.tab.split("\n"), low = 0;
-			lines.forEach(function (l) { if (/\|/.test(l)) l.replace(/\d+/g, function (n) { low = Math.min(low, +n + offset); }); });
+		// The tab engraved as the app engraves it, its frets moved on the neck (an octave up where one would fall below the
+		// nut), its tuning left alone, and its chords named as the song's are.
+		screen.querySelectorAll(".sv-tab").forEach(function (box) {
+			var lines = box.dataset.tab.split("\n"), low = 0;
+			lines.forEach(function (l) { if (/^[a-zA-Z]?\|/.test(l)) l.replace(/\d+/g, function (n) { low = Math.min(low, +n + offset); }); });
 			var shift = offset + (low < 0 ? 12 : 0);
-			pre.innerHTML = lines.map(function (l) {
-				if (/^[a-zA-Z]\|/.test(l)) return esc(l.replace(/\d+/g, function (n) { return String(+n + shift); }));
-				return l.replace(/\S+/g, function (c) { return /^[A-G]/.test(c) ? '<b class="c" data-c="' + c + '">' + tr(c) + '</b>' : esc(c); });
-			}).join("\n");
+			// Systems of whole bars: each paragraph of the tab (its chord line and six strings) engraved on its own.
+			var systems = [], cur = [];
+			lines.forEach(function (l) { if (!l.trim()) { if (cur.length) systems.push(cur); cur = []; } else cur.push(/^[a-zA-Z]?\|/.test(l) ? l.replace(/\d+/g, function (n) { var v = String(+n + shift); return v; }) : l); });
+			if (cur.length) systems.push(cur);
+			box.innerHTML = systems.map(function (sys) { return APP.tabSVG(sys, tr); }).join("");
+			box.querySelectorAll(".tch").forEach(function (c) { c.classList.add("c"); });
 		});
 	}
 	function retranspose() {
@@ -1279,7 +1390,7 @@ function qrSVG(text) {
 	}
 	function setBpm(v) {
 		bpm = clamp(v, 40, 220);
-		$("dock-bpm").textContent = "♩ " + bpm; $("mt-bpm").textContent = bpm;
+		$("dock-bpm").textContent = ui("song_details_tempo", bpm); $("mt-bpm").textContent = bpm;
 		var bar = (3 * 60 / bpm) + "s";
 		sv.style.setProperty("--bar", bar); col.style.setProperty("--bar", bar);
 	}
@@ -1332,7 +1443,8 @@ function qrSVG(text) {
 	}
 	function setPlaying(on) {
 		playing = on; clearInterval(timer);
-		screen.querySelectorAll(".sv-gridplay, .gb-play").forEach(function (p) { p.textContent = on ? "■" : "▶"; });
+		screen.querySelectorAll(".gb-play").forEach(function (p) { p.textContent = on ? "■" : "▶"; });
+		screen.querySelectorAll(".sv-gridplay").forEach(function (p) { p.innerHTML = APP.icon(on ? "stop" : "play"); });
 		sv.classList.toggle("ticking", on || sheet === "metronome");
 		if (on) { tick(); timer = setInterval(tick, 60000 / songTempo / (groove.res / beatsPerBar)); }
 		else { tickNo = 0; gridCells.forEach(function (c) { c.classList.remove("now"); }); stepCells.forEach(function (c) { c.classList.remove("now"); }); }
@@ -1369,7 +1481,7 @@ function qrSVG(text) {
 		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">Transpose</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">Key of <b>' + spell(7 + offset) + '</b><small>' + (offset ? "Written in G" : "As written") + '</small></span>' + lbtn("key+", "+") + '</div>' };
 		if (key === "tools" && tab === "scales") return { key: "scales", target: $("sv-scales"), html: '<p class="loupe-label">Scales that fit this song</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
 		if (key === "tools" && tab === "metronome") return { key: "metro", target: sv.querySelector(".sv-dock"), html: '<p class="loupe-label">Metronome</p><div class="loupe-row">' + lbtn("bpm-", "−") + '<span class="lval">♩ ' + bpm + '<small>3/4 · BPM</small></span>' + lbtn("bpm+", "+") + '</div><div class="loupe-row" style="margin-top:12px"><span class="lbeats"><i></i><i></i><i></i></span>' + lbtn("metro", metroOn ? "■" : "▶", "primary") + '</div>', after: function () { loupe.classList.toggle("ticking-l", metroOn); } };
-		if (key === "tools" && tab === "tuner") return { key: "tuner", target: $("tuner-ref"), html: '<p class="loupe-label">Reference pitch</p><div class="loupe-row">' + lbtn("hz-", "−") + '<span class="lval">A4 = <b>' + refHz + '</b> Hz<small>415 to 466 Hz</small></span>' + lbtn("hz+", "+") + '</div>' };
+		if (key === "tools" && tab === "tuner") return { key: "tuner", target: $("ap-tuner"), html: '<p class="loupe-label">Reference pitch</p><div class="loupe-row">' + lbtn("hz-", "−") + '<span class="lval">A4 = <b>' + refHz + '</b> Hz<small>415 to 466 Hz</small></span>' + lbtn("hz+", "+") + '</div>' };
 		if (key === "backing") return { key: "backing", target: screen.querySelector(tab === "groove" ? ".gb-play" : ".sv-gridplay"), html: '<p class="loupe-label">Backing</p><div class="loupe-row">' + lbtn("play", playing ? "■ Stop" : "▶ Play", "primary") + '<span class="lval">' + esc(styles[styleNo].name) + '<small>' + songTime + ' · ' + ui("song_details_tempo", songTempo) + '</small></span></div><div class="loupe-row" style="margin-top:12px">' + lbtn("style-", "‹") + '<span class="lval"><small>' + UI.backing_style + ' · ' + (styleNo + 1) + ' of ' + styles.length + ' in ' + songTime + '</small></span>' + lbtn("style+", "›") + '</div>' };
 		if (key === "share" && tab === "link" && shareStage >= 2) return { key: "qr", target: $("qr-small"), html: '<p class="loupe-label">Amazing Grace</p><div class="qr-big">' + qrSVG(SHARE_LINK) + '</div><div class="loupe-row"><a class="lbtn primary" href="' + esc(SHARE_LINK) + '" target="_blank" rel="noopener">Open the link</a></div><p class="hint">Scan it with your phone’s camera.</p>' };
 		return null;
@@ -1391,7 +1503,7 @@ function qrSVG(text) {
 	});
 	function applySize() {
 		var ts = textSizes[sizeIndex];
-		sv.style.setProperty("--ts", ts); $("sv-size-v").textContent = Math.round(ts * 100) + "%";
+		sv.style.setProperty("--ts", ts);
 		requestAnimationFrame(function () { showPage(); placeLoupe(); });
 	}
 	function refreshLoupe(force) {
@@ -1600,14 +1712,16 @@ function qrSVG(text) {
 		var pal = CAMPFIRE.schemes[name], c = pal[scheme], dark = scheme === "dark";
 		return "--primary:" + c.primary + ";--on-primary:" + c.onPrimary + ";--primary-container:" + c.primaryContainer + ";--on-primary-container:" + c.onPrimaryContainer +
 			";--background:" + c.surface + ";--container-low:" + c.surfaceContainerLow + ";--container:" + c.surfaceContainer + ";--container-high:" + c.surfaceContainerHigh +
+			";--secondary-container:" + c.secondaryContainer + ";--on-secondary-container:" + c.onSecondaryContainer + ";--container-highest:" + c.surfaceContainerHighest + ";--outline:" + c.outline +
 			";--chord:" + pal.chord[dark ? 1 : 0] + ";--on-background:" + c.onSurface + ";--muted:" + c.onSurfaceVariant + ";--outline-variant:" + c.outlineVariant +
 			";--band:color-mix(in srgb," + c.primaryContainer + " " + (dark ? 30 : 60) + "%," + c.surface + ");";
 	}
-	var accentNow = null;
+	var accentNow;
 	function applyAccent(name) {
 		if (name === accentNow) return;
 		accentNow = name;
-		$("theme-style").textContent = name ? ":root{" + vars(name, "light") + "}@media (prefers-color-scheme: dark){:root{" + vars(name, "dark") + "}}" : "";
+		var n = name || "Campfire";
+		$("theme-style").textContent = ":root{" + vars(n, "light") + "}@media (prefers-color-scheme: dark){:root{" + vars(n, "dark") + "}}";
 	}
 
 	// ---------- Sizing the device to its shape ----------

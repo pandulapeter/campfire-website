@@ -55,7 +55,7 @@ changes:
 Still invented: the chords website, the copied text (Scarborough Fair, as no third public domain song is in the app),
 the backup's file name, the share link (`SHARE_LINK`), and the order of suggested scales (G major, its major pentatonic,
 its major blues, then G Mixolydian for the G7), worked out from the rules in `chordpro/scales/CLAUDE.md`, not by the
-app. The root `engrave.js` still names `abc/` in the app's repository, which has moved to `libs/abc/`.
+app.
 
 Decided in the reviews of rounds 3 and 4:
 
