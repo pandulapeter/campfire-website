@@ -39,7 +39,7 @@ html, body { overflow-x: clip; }
 .hero::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vmax; background: var(--band); }
 .hero .stage { isolation: auto; }
 .stage .tablet, .stage .phone { z-index: 30; will-change: transform, opacity; }
-@media (min-width: 861px) { .stage .laptop { visibility: hidden; } }
+@media (min-width: 861px) { .stage .tablet { visibility: hidden; } }
 
 /* The tour: chapters on the left, the device pinned on the right. */
 .tour { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; }
@@ -91,7 +91,9 @@ html, body { overflow-x: clip; }
 .layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s; pointer-events: none; }
 .layer.on { opacity: 1; pointer-events: auto; }
 .layer picture, .layer img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top center; }
-.layer.hero-shot { z-index: 7; opacity: 1; transition: none; pointer-events: none; }
+.layer.hero-shot { z-index: 7; opacity: 1; transition: transform 0.45s cubic-bezier(.2,0,0,1); pointer-events: none; }
+/* The hero's screenshot leaves as the app's own back navigation would, uncovering the library. */
+.layer.hero-shot.gone { transform: translateX(100%); }
 
 /* Only what a chapter shows can be touched in the device; everything else looks the same and stays put. */
 .screen [data-live] { pointer-events: none; }
@@ -556,11 +558,11 @@ html, body { overflow-x: clip; }
 			</div>
 		</div>
 		<div class="stage" id="stage">
-			<div class="laptop"><div class="lid" id="hero-lid"><picture class="screen">
+			<div class="laptop"><div class="lid"><picture class="screen">
 				<source srcset="assets/screenshots/laptop-setlists-dark.webp" media="(prefers-color-scheme: dark)">
 				<img src="assets/screenshots/laptop-setlists-light.webp" width="1200" height="753" alt="">
 			</picture></div><div class="base"></div></div>
-			<div class="tablet"><div class="frame"><picture class="screen">
+			<div class="tablet"><div class="frame" id="hero-frame"><picture class="screen">
 				<source srcset="assets/screenshots/tablet-song-dark.webp" media="(prefers-color-scheme: dark)">
 				<img src="assets/screenshots/tablet-song-light.webp" width="1200" height="900" alt="A song on an iPad, its chord diagrams and verses in columns.">
 			</picture></div></div>
@@ -574,7 +576,7 @@ html, body { overflow-x: clip; }
 	<div class="tour" id="tour">
 		<div class="device-col" id="device-col">
 			<div class="device-slot" id="device-slot">
-				<div class="device" id="device" data-shape="laptop">
+				<div class="device" id="device" data-shape="tablet">
 					<div class="screen" id="screen" aria-hidden="true">
 						<span class="chip" id="chip"></span>
 					</div>
@@ -587,7 +589,7 @@ html, body { overflow-x: clip; }
 		</div>
 
 		<div class="tour-copy">
-			<article class="chapter" data-key="import" data-accent="Teal" data-shape="laptop" data-screen="lib" data-tab="web">
+			<article class="chapter" data-key="import" data-accent="Teal" data-shape="tablet" data-screen="lib" data-tab="web">
 				<h2>Bring your songs in</h2>
 				<div class="tabs auto" role="tablist" data-tabs="import">
 					<button type="button" role="tab" data-tab="web" aria-selected="true">Web pages</button>
@@ -602,17 +604,6 @@ html, body { overflow-x: clip; }
 				<div class="panel" data-panel="cho" hidden><p class="lead">ChordPro files come in as they are, since every Campfire song is one: a plain text file nothing is locked into.</p></div>
 				<div class="panel" data-panel="backup" hidden><p class="lead">Move a whole library from another songbook app’s backup, such as .sbpbackup and .onsong files, with its sets.</p></div>
 				<p class="mock-note"><b>Mockup:</b> the tabs play one after another while the chapter is in view; pick one to jump to it. The chords site is invented.</p>
-			</article>
-
-			<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
-				<h2>The visual editor</h2>
-				<p class="lead">Fix a song where it stands on the page: drag a chord onto the syllable it belongs to, and type the lyrics around it.</p>
-				<ul class="points">
-					<li>Tap above a syllable to add a chord, or tap a chord to change it.</li>
-					<li>Rename, repeat, reorder, and duplicate sections.</li>
-					<li>The ChordPro text is one tap away, and every edit can be undone.</li>
-				</ul>
-				<p class="mock-note"><b>Try it:</b> the C landed on the wrong word. Drag it in the magnified line.</p>
 			</article>
 
 			<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song">
@@ -632,6 +623,17 @@ html, body { overflow-x: clip; }
 					</div>
 				</div>
 				<p class="mock-note"><b>Try it:</b> the text size in the magnified control, and a tap on the song to turn the page.</p>
+			</article>
+
+			<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+				<h2>The visual editor</h2>
+				<p class="lead">Fix a song where it stands on the page: drag a chord onto the syllable it belongs to, and type the lyrics around it.</p>
+				<ul class="points">
+					<li>Tap above a syllable to add a chord, or tap a chord to change it.</li>
+					<li>Rename, repeat, reorder, and duplicate sections.</li>
+					<li>The ChordPro text is one tap away, and every edit can be undone.</li>
+				</ul>
+				<p class="mock-note"><b>Try it:</b> the C landed on the wrong word. Drag it in the magnified line.</p>
 			</article>
 
 			<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
@@ -855,7 +857,7 @@ function qrSVG(text) {
 (function () {
 	var d = document;
 	var device = d.getElementById("device"), slot = d.getElementById("device-slot"), screen = d.getElementById("screen"), col = d.getElementById("device-col");
-	var chip = d.getElementById("chip"), tour = d.getElementById("tour"), after = d.getElementById("after"), heroLid = d.getElementById("hero-lid");
+	var chip = d.getElementById("chip"), tour = d.getElementById("tour"), after = d.getElementById("after"), heroFrame = d.getElementById("hero-frame");
 	var chapters = [].slice.call(d.querySelectorAll(".chapter"));
 	var byKey = {}; chapters.forEach(function (c) { byKey[c.dataset.key] = c; });
 	var narrowQuery = matchMedia("(max-width: 860px)"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
@@ -1070,6 +1072,10 @@ function qrSVG(text) {
 		el.className = "layer"; el.dataset.screen = key; el.innerHTML = layers[key];
 		screen.insertBefore(el, chip);
 	});
+	var heroShot = d.createElement("div");
+	heroShot.className = "layer hero-shot";
+	heroShot.innerHTML = pic("tablet-song");
+	screen.insertBefore(heroShot, chip);
 	var sv = $("sv"), lib = $("lib"), cols = $("sv-cols"), srcWeb = $("src-web");
 	libReset(); renderEdLine();
 
@@ -1336,7 +1342,7 @@ function qrSVG(text) {
 		if (cardState === "fly") { x = dv.left - c.left + dv.width * 0.35 - w / 2; y = dv.top - c.top + dv.height * 0.12; }
 		else if (cardState === "drag") { x = dv.left - c.left + dv.width * 0.55 - w / 2; y = dv.top - c.top + dv.height * 0.45 - h / 2; }
 		else if (narrow) { x = 10; y = dv.bottom - c.top - h - 8; }
-		else { x = dv.left - c.left - w * 0.38; y = dv.top - c.top + dv.height * 0.28; }
+		else { x = Math.max(dv.left - c.left - w * 0.38, -16); y = dv.top - c.top + dv.height * 0.28; }
 		activeCard.style.left = x + "px"; activeCard.style.top = y + "px";
 		cursor.style.left = (x + w * 0.62) + "px"; cursor.style.top = (y + h * 0.55) + "px";
 	}
@@ -1473,7 +1479,7 @@ function qrSVG(text) {
 		var end = tour.getBoundingClientRect().top + scrollY - 73;
 		morphT = clamp(scrollY / Math.max(1, end), 0, 1);
 		var e = morphT < 0.5 ? 2 * morphT * morphT : 1 - Math.pow(-2 * morphT + 2, 2) / 2;
-		var lid = heroLid.getBoundingClientRect(), box = slot.getBoundingClientRect();
+		var lid = heroFrame.getBoundingClientRect(), box = slot.getBoundingClientRect();
 		var W = parseFloat(device.style.width), H = parseFloat(device.style.height);
 		var left = box.left + box.width / 2 - W / 2, top = box.top + box.height / 2 - H / 2, s = lid.width / W, k = 1 - e;
 		device.style.transform = k > 0.001 ? "translate(" + (lid.left - left) * k + "px," + (lid.top - top) * k + "px) scale(" + (s + (1 - s) * e) + ")" : "";
@@ -1490,6 +1496,7 @@ function qrSVG(text) {
 		var inTour = narrowQuery.matches ? tour.getBoundingClientRect().top < 120 : morphT >= 0.98;
 		inTour = inTour && after.getBoundingClientRect().top > innerHeight * 0.6;
 		applyAccent(inTour ? active.dataset.accent : null);
+		heroShot.classList.toggle("gone", morphT >= 0.98);
 		var importLive = inTour && active === byKey.import;
 		if (importLive && !importRunning) importStart(byKey.import.dataset.tab);
 		if (!importLive && importRunning) importStop();
@@ -1514,7 +1521,7 @@ function qrSVG(text) {
 		screen.dataset.ch = key;
 		if (device.dataset.shape !== sc[1]) { device.dataset.shape = sc[1]; page = 0; }
 		fit();
-		screen.querySelectorAll(".layer").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
+		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
 		if (key === "tools") setSheet(current.dataset.tab);
 		else if (!(key === "share" && current.dataset.tab === "link")) setSheet(null);
 		sv.style.setProperty("--ts", key === "read" ? textSizes[sizeIndex] : 1);

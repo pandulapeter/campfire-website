@@ -34,8 +34,10 @@ Everything in the device is an HTML stand-in, except the PDF export, a screensho
 
 Decided in the reviews of rounds 3 and 4:
 
-- The hero stays as on the live site. Its laptop is the tour's device from the start, showing the library, and slides
-  out of the hero as it scrolls; the tablet and phone stay behind and scroll away with it. No screen fades into another.
+- The hero stays as on the live site. Its tablet is the tour's device and slides out of the hero as it scrolls; the
+  laptop and phone stay behind and scroll away with it. It keeps the hero's screenshot, with its sheet music and tab,
+  until the first chapter, where the screenshot leaves as the app's back navigation would, uncovering the library. The
+  device becomes a laptop in the second chapter. No screen fades into another.
 - The cue: Setlists, Metronome, Tuner, Chords, Scales, Backing.
 - The whole site changes accent per chapter, in the visitor's light or dark scheme; the hero and everything after the
   tour keep Campfire's own colors. No theme chapter.
@@ -49,10 +51,11 @@ Decided in the reviews of rounds 3 and 4:
 
 Chapters as of round 4:
 
-1. Bring your songs in: tabs that play one after another (web pages, copied text, PDF and Word, ChordPro, other apps'
+1. Bring your songs in, on the tablet: tabs that play one after another (web pages, copied text, PDF and Word, ChordPro, other apps'
    backups), each source a window that goes into the library.
-2. The visual editor: a chord on the wrong word, dragged onto the right syllable in the loupe.
-3. Columns that follow your text size: text size in the loupe, device pills in the copy, tap to turn the page.
+2. Columns that follow your text size: the device becomes a laptop; text size in the loupe, device pills in the copy,
+   tap to turn the page.
+3. The visual editor: a chord on the wrong word, dragged onto the right syllable in the loupe.
 4. A musician's toolbox: tabs for chords (transpose in the loupe), scales (the song's suggested scales), metronome
    (tempo and start), and tuner (reference pitch); the copy changes with the tab.
 5. Backing tracks: tabs for the song's grid and the Groovebox, the playhead running across both.
