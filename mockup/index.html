@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Campfire: home page mockup, round 3</title>
+<title>Campfire: home page mockup, round 4</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <style id="theme-style"></style>
@@ -333,6 +333,7 @@ html, body { overflow-x: clip; }
 .layer:not(.on) .gb-steps { transform: translateY(-30%); opacity: 0; }
 .layer:not(.on) .gb-lane-wrap { transform: translateY(40%); }
 
+
 @media (prefers-reduced-motion: reduce) {
 	:root { transition: none; }
 	.device, .device .screen, .device .base, .layer, .chip, .chapter, .junk, .late, .importer, .web .browser-only, .gb-steps, .gb-lane-wrap, .sheet, .scrim, .sv-cols { transition: none !important; }
@@ -361,6 +362,171 @@ html, body { overflow-x: clip; }
 	.chapter .points { font-size: 15px; }
 	.layer.hero-shot { display: none; }
 }
+
+/* ---------- Round 4 ---------- */
+/* The hero's tablet and phone stay where they are and scroll away with the hero. */
+.stage .tablet, .stage .phone { will-change: auto; }
+
+/* Tabs in the copy, with the text under them changing with the tab. An automatic tab shows its time running out. */
+.tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; margin: 0 0 20px; padding: 4px; border-radius: 22px; background: var(--container-high); font-size: 13px; }
+.tabs button { position: relative; overflow: hidden; height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: none; color: var(--on-background); font: inherit; font-weight: 700; cursor: pointer; }
+.tabs button[aria-selected="true"] { background: var(--primary-container); color: var(--on-primary-container); }
+@media (hover: hover) and (pointer: fine) { .tabs button[aria-selected="false"]:hover { background: color-mix(in srgb, var(--on-background) 8%, transparent); } }
+.tabs.auto button[aria-selected="true"]::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 2px; border-radius: 1px; background: currentColor; opacity: 0.5; transform-origin: left; animation: run var(--dur, 6s) linear forwards; }
+@keyframes run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.panel[hidden] { display: none; }
+.panel .lead { margin-top: 0; }
+
+/* The library, as the app shows it */
+.lib { position: absolute; inset: 0; display: flex; background: var(--background); color: var(--on-background); font-family: var(--sans); }
+.lib-rail { flex: none; width: calc(var(--u) * 84); padding-top: calc(var(--u) * 22); display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 18); background: var(--container-low); font-size: calc(var(--u) * 11); font-weight: 700; color: var(--muted); }
+.lib-rail span { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 5); }
+.lib-rail i { width: calc(var(--u) * 52); height: calc(var(--u) * 30); border-radius: calc(var(--u) * 15); display: grid; place-items: center; font-style: normal; font-size: calc(var(--u) * 16); }
+.lib-rail span.on { color: var(--on-background); }
+.lib-rail span.on i { background: var(--primary-container); color: var(--on-primary-container); }
+.lib-main { position: relative; flex: 1; min-width: 0; padding: calc(var(--u) * 20) calc(var(--u) * 26); overflow: hidden; }
+.device[data-shape="phone"] .lib-rail { display: none; }
+.device[data-shape="phone"] .lib-main { padding-top: calc(var(--u) * 54); }
+.lib-top { display: flex; align-items: center; gap: calc(var(--u) * 14); margin-bottom: calc(var(--u) * 18); }
+.lib-top h3 { margin: 0; font-size: calc(var(--u) * 26); letter-spacing: -0.02em; }
+.lib-top small { color: var(--muted); font-size: calc(var(--u) * 13); margin-inline-end: auto; white-space: nowrap; }
+.lib-search { width: calc(var(--u) * 260); padding: calc(var(--u) * 9) calc(var(--u) * 14); border-radius: calc(var(--u) * 20); background: var(--container-high); color: var(--muted); font-size: calc(var(--u) * 13); }
+.lib-add { padding: calc(var(--u) * 9) calc(var(--u) * 18); border-radius: calc(var(--u) * 20); background: var(--primary); color: var(--on-primary); font-weight: 700; font-size: calc(var(--u) * 13); white-space: nowrap; }
+.lib-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--u) * 340), 1fr)); gap: calc(var(--u) * 8) calc(var(--u) * 14); }
+.lib-row { display: flex; align-items: center; gap: calc(var(--u) * 12); padding: calc(var(--u) * 8); border-radius: calc(var(--u) * 12); transition: background-color 1.2s; }
+.lib-row.new { background: var(--primary-container); color: var(--on-primary-container); transition: none; animation: rowin 0.45s cubic-bezier(.2,0,0,1); }
+@keyframes rowin { from { opacity: 0; transform: translateY(calc(var(--u) * -10)); } }
+.lib-art { flex: none; width: calc(var(--u) * 44); height: calc(var(--u) * 44); border-radius: calc(var(--u) * 8); display: grid; place-items: center; font-weight: 700; font-size: calc(var(--u) * 17); color: #fff; background: var(--art); }
+.lib-row .t { flex: 1; min-width: 0; line-height: 1.25; }
+.lib-row .t b { display: block; font-size: calc(var(--u) * 15); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lib-row .t span { font-size: calc(var(--u) * 12); color: var(--muted); }
+.lib-row.new .t span { color: inherit; opacity: 0.8; }
+.lib-row .key { font-size: calc(var(--u) * 12); font-weight: 700; color: var(--chord); }
+.lib .importer { bottom: calc(var(--u) * 40); }
+.lib.importing .importer { transform: none; opacity: 1; }
+.drop { position: absolute; z-index: 5; inset: calc(var(--u) * 14); display: grid; place-items: center; border-radius: calc(var(--u) * 20); border: calc(var(--u) * 3) dashed var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); font-weight: 700; font-size: calc(var(--u) * 22); opacity: 0; transition: opacity 0.25s; pointer-events: none; }
+.lib.dropping .drop { opacity: 1; }
+.progress { position: absolute; z-index: 6; left: 50%; bottom: calc(var(--u) * 40); width: calc(var(--u) * 480); max-width: 90%; translate: -50% 0; padding: calc(var(--u) * 18) calc(var(--u) * 22); border-radius: calc(var(--u) * 20); background: var(--container-low); box-shadow: 0 calc(var(--u) * 10) calc(var(--u) * 40) rgb(0 0 0 / 0.25); font-size: calc(var(--u) * 15); font-weight: 700; opacity: 0; transform: translateY(40%); transition: opacity 0.3s, transform 0.4s cubic-bezier(.2,0,0,1); }
+.progress i { display: block; height: calc(var(--u) * 6); margin-top: calc(var(--u) * 10); border-radius: calc(var(--u) * 3); background: var(--container-high); overflow: hidden; }
+.progress i::after { content: ""; display: block; height: 100%; width: var(--done, 0%); background: var(--primary); transition: width 0.25s; }
+.lib.restoring .progress { opacity: 1; transform: none; }
+
+/* The things songs come in from, as small windows beside the device: clearly something else than this page. */
+.src { position: absolute; z-index: 25; width: var(--w, 300px); container-type: inline-size; opacity: 0; transform: translateY(16px) scale(0.96); transition: opacity 0.35s, transform 0.5s cubic-bezier(.2,0,0,1), left 0.7s cubic-bezier(.5,0,.3,1), top 0.7s cubic-bezier(.5,0,.3,1); pointer-events: none; }
+.src.on { opacity: 1; transform: none; }
+.src.fly { opacity: 0; transform: scale(0.2); transition: opacity 0.5s 0.15s, transform 0.6s cubic-bezier(.5,0,.75,0), left 0.6s cubic-bezier(.5,0,.75,0), top 0.6s cubic-bezier(.5,0,.75,0); }
+.src.drag { transform: scale(0.72) rotate(-3deg); }
+.src-label { margin: 0 0 6px; font: 700 11px/1.3 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.src-win { --u: calc(100cqw / 1000); overflow: hidden; border-radius: 10px; background: #fff; color: #222; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12), 0 18px 40px -12px rgb(0 0 0 / 0.45); }
+.src-win .web { position: relative; inset: auto; height: calc(var(--u) * 700); }
+.src-bar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; background: #ECECEE; border-bottom: 1px solid #D6D6DA; font: 700 11px var(--sans); color: #555; }
+.src-bar i { width: 8px; height: 8px; border-radius: 50%; background: #C4C4C8; }
+.src-bar span { margin-left: 6px; }
+.src-text { margin: 0; padding: 12px 14px; font: 12px/1.45 "SF Mono", Menlo, Consolas, monospace; color: #222; white-space: pre; overflow: hidden; }
+.src-text mark { background: #B5D3FF; color: inherit; }
+.src-text .cp { color: #8A3FA0; }
+.src-text .ch { color: #1A5FB4; font-weight: 700; }
+.src-pdf { padding: 18px 22px 22px; font: 12px/1.5 Georgia, "Times New Roman", serif; color: #222; }
+.src-pdf h6 { margin: 0 0 2px; font: 700 17px Georgia, serif; letter-spacing: 0; }
+.src-pdf small { display: block; margin-bottom: 12px; color: #777; }
+.src-pdf p { margin: 0 0 8px; white-space: pre; }
+.src-pdf b { color: #222; }
+.src-file { display: flex; align-items: center; gap: 14px; padding: 18px; }
+.src-file .doc { flex: none; position: relative; width: 52px; height: 64px; border-radius: 6px; background: #E8E4F4; box-shadow: inset 0 0 0 1px #CFC8E2; }
+.src-file .doc::after { content: "ZIP"; position: absolute; left: 6px; right: 6px; bottom: 8px; padding: 2px 0; border-radius: 3px; background: #6E5BC9; color: #fff; font: 700 10px var(--sans); text-align: center; }
+.src-file b { display: block; font: 700 14px var(--sans); }
+.src-file span { font: 12px var(--sans); color: #666; }
+.src-copied { position: absolute; right: 12px; top: 34px; padding: 3px 10px; border-radius: 6px; background: #222; color: #fff; font: 700 11px var(--sans); opacity: 0; transition: opacity 0.2s; }
+.src.copied .src-copied { opacity: 1; }
+.cursor { position: absolute; z-index: 26; width: 22px; height: 22px; pointer-events: none; opacity: 0; transition: opacity 0.2s, left 0.7s cubic-bezier(.5,0,.3,1), top 0.7s cubic-bezier(.5,0,.3,1); }
+.cursor.on { opacity: 1; }
+.cursor svg { width: 100%; height: 100%; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.4)); }
+
+/* The loupe: a magnified, working copy of one part of the app's UI, tied to where it sits in the device. */
+.ring { position: absolute; z-index: 24; border-radius: 12px; box-shadow: 0 0 0 3px var(--primary), 0 0 0 9px color-mix(in srgb, var(--primary) 22%, transparent); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.ring.on { opacity: 1; }
+.wire { position: absolute; z-index: 24; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
+.wire.on { opacity: 1; }
+.wire line { stroke: var(--primary); stroke-width: 2; stroke-dasharray: 4 5; }
+.loupe { position: absolute; z-index: 26; min-width: 220px; max-width: 400px; padding: 16px 18px 18px; border-radius: 24px; background: var(--background); color: var(--on-background); box-shadow: 0 0 0 2px var(--primary), 0 24px 48px -16px rgb(0 0 0 / 0.4); opacity: 0; transform: scale(0.92); transition: opacity 0.3s, transform 0.35s cubic-bezier(.2,0,0,1); pointer-events: none; font-family: var(--sans); }
+.loupe.on { opacity: 1; transform: none; pointer-events: auto; }
+.loupe-label { margin: 0 0 12px; font: 700 11px/1.3 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary); }
+.loupe-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.lbtn { min-width: 52px; height: 52px; padding: 0 14px; border: 0; border-radius: 26px; background: var(--container-high); color: var(--on-background); font: 700 20px var(--sans); cursor: pointer; }
+.lbtn.primary { background: var(--primary); color: var(--on-primary); }
+.lbtn:active { transform: scale(0.95); }
+@media (hover: hover) and (pointer: fine) { .lbtn:hover { filter: brightness(0.95); } }
+.lval { min-width: 5.5em; text-align: center; font-size: 20px; font-weight: 700; }
+.lval small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
+.lval b { color: var(--chord); }
+.lchips { display: flex; flex-direction: column; gap: 8px; }
+.lchips button { height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--container-high); color: var(--on-background); font: 700 15px var(--sans); text-align: start; cursor: pointer; }
+.lchips button[aria-pressed="true"] { background: var(--primary-container); color: var(--on-primary-container); }
+.lbeats { display: flex; gap: 6px; }
+.lbeats i { width: 22px; height: 10px; border-radius: 5px; background: var(--outline-variant); }
+.ticking-l .lbeats i { animation: tick var(--bar, 2.25s) infinite; }
+.ticking-l .lbeats i:nth-child(1) { --lit: var(--chord); }
+.ticking-l .lbeats i:nth-child(2) { animation-delay: calc(var(--bar, 2.25s) / 3); }
+.ticking-l .lbeats i:nth-child(3) { animation-delay: calc(var(--bar, 2.25s) * 2 / 3); }
+.loupe .qr-big { display: block; width: 184px; height: 184px; margin: 0 auto 12px; border-radius: 12px; overflow: hidden; }
+.loupe .qr-big svg { display: block; width: 100%; height: 100%; }
+.loupe .hint { margin: 10px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
+.loupe a.lbtn { display: inline-flex; align-items: center; text-decoration: none; font-size: 15px; }
+
+/* The visual editor: chords as chips over the syllables, dragged into place */
+.ed { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--background); color: var(--on-background); font-family: var(--sans); }
+.ed-bar { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 12); height: calc(var(--u) * 60); padding: 0 calc(var(--u) * 18); border-bottom: 1px solid var(--outline-variant); font-size: calc(var(--u) * 15); }
+.device[data-shape="phone"] .ed-bar { margin-top: calc(var(--u) * 44); }
+.ed-bar b { margin-inline-end: auto; font-size: calc(var(--u) * 17); }
+.ed-seg { display: inline-flex; padding: calc(var(--u) * 3); border-radius: calc(var(--u) * 16); background: var(--container-high); font-size: calc(var(--u) * 13); font-weight: 700; }
+.ed-seg span { padding: calc(var(--u) * 5) calc(var(--u) * 12); border-radius: calc(var(--u) * 13); }
+.ed-seg span.on { background: var(--primary-container); color: var(--on-primary-container); }
+.ed-done { padding: calc(var(--u) * 8) calc(var(--u) * 18); border-radius: calc(var(--u) * 18); background: var(--primary); color: var(--on-primary); font-weight: 700; font-size: calc(var(--u) * 13); }
+.ed-body { flex: 1; padding: calc(var(--u) * 20) calc(var(--u) * 28); font-size: calc(var(--u) * 20); }
+.ed-label { display: inline-block; margin-bottom: calc(var(--u) * 10); padding: calc(var(--u) * 3) calc(var(--u) * 10); border-radius: calc(var(--u) * 8); background: var(--container-high); color: var(--primary); font-size: calc(var(--u) * 14); }
+.ed-line { position: relative; display: flex; flex-wrap: wrap; margin-bottom: calc(var(--u) * 14); padding-top: 1.7em; white-space: pre; }
+.ed-line .syl { position: relative; }
+.ed-line .chip-c { position: absolute; top: -1.65em; left: 0; padding: 0 0.35em; border-radius: 0.3em; background: color-mix(in srgb, var(--chord) 16%, transparent); color: var(--chord); font-weight: 700; font-size: 0.85em; line-height: 1.5; white-space: nowrap; transition: background-color 0.3s; }
+.ed-line .chip-c.moved { background: var(--primary-container); color: var(--on-primary-container); }
+.ed-line.focus { border-radius: calc(var(--u) * 10); box-shadow: 0 0 0 calc(var(--u) * 8) color-mix(in srgb, var(--primary) 8%, transparent); background: color-mix(in srgb, var(--primary) 8%, transparent); }
+/* In the loupe: the same line, large, with chords that can be dragged */
+.ld-line { position: relative; display: flex; flex-wrap: wrap; padding: 34px 4px 6px; font-size: 22px; white-space: pre; user-select: none; -webkit-user-select: none; touch-action: none; }
+.ld-line .syl { position: relative; border-radius: 4px; transition: background-color 0.15s; }
+.ld-line .syl.target { background: color-mix(in srgb, var(--primary) 18%, transparent); }
+.ld-chip { position: absolute; top: 0; padding: 2px 9px; border-radius: 8px; background: color-mix(in srgb, var(--chord) 16%, var(--background)); color: var(--chord); font: 700 17px var(--sans); cursor: grab; touch-action: none; white-space: nowrap; box-shadow: 0 0 0 1px color-mix(in srgb, var(--chord) 35%, transparent); transition: left 0.25s cubic-bezier(.2,0,0,1), box-shadow 0.2s; }
+.ld-chip.dragging { cursor: grabbing; transition: none; z-index: 2; box-shadow: 0 6px 16px -4px rgb(0 0 0 / 0.35), 0 0 0 2px var(--chord); }
+.ld-chip.wrong { animation: nudge 1.4s ease-in-out infinite; }
+@keyframes nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
+.ghost-hand { position: absolute; z-index: 3; width: 26px; height: 26px; pointer-events: none; opacity: 0; transition: opacity 0.2s; }
+.ghost-hand.on { opacity: 1; }
+
+@media (max-width: 860px) {
+	.src { --w: 46%; }
+	.loupe { max-width: calc(100% - 24px); padding: 12px 14px 14px; border-radius: 18px; }
+	.lbtn { min-width: 44px; height: 44px; font-size: 18px; }
+	.loupe .qr-big { width: 150px; height: 150px; }
+	.wire { display: none; }
+	.ld-line { font-size: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.src, .loupe, .ring, .wire, .ld-chip, .lib-row, .progress, .drop, .cursor { transition: none !important; animation: none !important; }
+}
+.tabs.auto button.paused::after { animation: none; transform: scaleX(0); }
+.sv[data-sheet="share"] .sheet.share, .sv[data-sheet="link"] .sheet.link { transform: none; }
+.sv .sheet.share, .sv .sheet.link { width: min(calc(var(--u) * 600), 100%); }
+.sv-size small { font-size: 0.75em; }
+.sv-share svg { display: block; width: calc(var(--u) * 18); height: calc(var(--u) * 18); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sv-share { display: grid; place-items: center; width: calc(var(--u) * 34); height: calc(var(--u) * 34); border-radius: 50%; transition: background-color 0.2s; }
+.sv-share.press { background: var(--container-high); }
+.device[data-shape="phone"] .sv-size, .device[data-shape="phone"] .sv-art { display: none; }
+.sv-scales { position: absolute; z-index: 5; left: calc(var(--u) * 14); bottom: calc(var(--u) * 14); display: none; flex-direction: column; gap: calc(var(--u) * 6); font-size: calc(var(--u) * 13); font-weight: 700; }
+.sv[data-sheet="scales"] .sv-scales { display: flex; }
+.sv-scales span { padding: calc(var(--u) * 6) calc(var(--u) * 12); border-radius: calc(var(--u) * 10); background: var(--container-high); }
+.sv-scales span.on { background: var(--primary-container); color: var(--on-primary-container); }
+.sv.ticking .sv-dock .dots i, .sv.ticking .mt-beats i { animation-duration: var(--bar, 2.25s); }
+.sv.ticking .sv-dock .dots i:nth-child(2), .sv.ticking .mt-beats i:nth-child(2) { animation-delay: calc(var(--bar, 2.25s) / 3); }
+.sv.ticking .sv-dock .dots i:nth-child(3), .sv.ticking .mt-beats i:nth-child(3) { animation-delay: calc(var(--bar, 2.25s) * 2 / 3); }
+.sheet.link .qr { background: #fff; }
 </style>
 </head>
 <body>
@@ -379,7 +545,7 @@ html, body { overflow-x: clip; }
 <div class="wrap">
 <main id="main">
 	<div class="hero">
-		<p class="mock-banner">Design mockup, round 3. The device shows HTML stand-ins where the live app would run in demo mode.</p>
+		<p class="mock-banner">Design mockup, round 4. The device shows HTML stand-ins where the live app would run in demo mode.</p>
 		<p class="cue">Setlists&nbsp;<span>·</span> Metronome&nbsp;<span>·</span> Tuner&nbsp;<span>·</span> Chords&nbsp;<span>·</span> Scales&nbsp;<span>·</span> Backing</p>
 		<div>
 			<h1>A free songbook for your lyrics and chords.</h1>
@@ -415,21 +581,38 @@ html, body { overflow-x: clip; }
 					<div class="base"></div>
 				</div>
 			</div>
+			<svg class="wire" id="wire" aria-hidden="true"><line id="wire-line"/></svg>
+			<div class="ring" id="ring"></div>
+			<div class="loupe" id="loupe"></div>
 		</div>
 
 		<div class="tour-copy">
-			<article class="chapter" data-key="web" data-accent="Teal" data-shape="laptop" data-screen="web">
-				<h2>From a web page</h2>
-				<p class="lead">Found a song on a chords site? Paste the page’s address into Campfire, or share the page to it, and only the song comes in.</p>
-				<ol class="steps" id="web-steps">
-					<li>Copy the page’s address</li>
-					<li>Paste it into Campfire</li>
-					<li>The song is left, chords above the right syllables</li>
-				</ol>
+			<article class="chapter" data-key="import" data-accent="Teal" data-shape="laptop" data-screen="lib" data-tab="web">
+				<h2>Bring your songs in</h2>
+				<div class="tabs auto" role="tablist" data-tabs="import">
+					<button type="button" role="tab" data-tab="web" aria-selected="true">Web pages</button>
+					<button type="button" role="tab" data-tab="clip" aria-selected="false">Copied text</button>
+					<button type="button" role="tab" data-tab="doc" aria-selected="false">PDF and Word</button>
+					<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
+					<button type="button" role="tab" data-tab="backup" aria-selected="false">Other apps</button>
+				</div>
+				<div class="panel" data-panel="web"><p class="lead">Paste the address of a song on any chords site, or share the page to Campfire. Its menus, ads, and comments are left out, on your device.</p></div>
+				<div class="panel" data-panel="clip" hidden><p class="lead">Copy chords and lyrics from anywhere and paste them in. The chords stay above the right syllables, and the sections keep their names.</p></div>
+				<div class="panel" data-panel="doc" hidden><p class="lead">Open a PDF, a Word document, or a plain text file, or drop it onto the window, and the song is read out of it.</p></div>
+				<div class="panel" data-panel="cho" hidden><p class="lead">ChordPro files come in as they are, since every Campfire song is one: a plain text file nothing is locked into.</p></div>
+				<div class="panel" data-panel="backup" hidden><p class="lead">Move a whole library from another songbook app’s backup, such as .sbpbackup and .onsong files, with its sets.</p></div>
+				<p class="mock-note"><b>Mockup:</b> the tabs play one after another while the chapter is in view; pick one to jump to it. The chords site is invented.</p>
+			</article>
+
+			<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+				<h2>The visual editor</h2>
+				<p class="lead">Fix a song where it stands on the page: drag a chord onto the syllable it belongs to, and type the lyrics around it.</p>
 				<ul class="points">
-					<li>Text files, PDFs, Word documents, zip archives, and backups from other apps come in too.</li>
+					<li>Tap above a syllable to add a chord, or tap a chord to change it.</li>
+					<li>Rename, repeat, reorder, and duplicate sections.</li>
+					<li>The ChordPro text is one tap away, and every edit can be undone.</li>
 				</ul>
-				<p class="mock-note"><b>Mockup:</b> plays by itself while the chapter is in view, and starts over. The site is invented, and its ads are grey boxes.</p>
+				<p class="mock-note"><b>Try it:</b> the C landed on the wrong word. Drag it in the magnified line.</p>
 			</article>
 
 			<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song">
@@ -441,13 +624,6 @@ html, body { overflow-x: clip; }
 					<li>A lyrics-only mode hides the chords for singers.</li>
 				</ul>
 				<div class="controls">
-					<span class="control-label">Text size</span>
-					<div class="pills" id="sizes">
-						<button type="button" data-size="1" aria-pressed="true">100%</button>
-						<button type="button" data-size="1.2" aria-pressed="false">120%</button>
-						<button type="button" data-size="1.5" aria-pressed="false">150%</button>
-						<button type="button" data-size="2" aria-pressed="false">200%</button>
-					</div>
 					<span class="control-label">Screen</span>
 					<div class="pills" id="shapes">
 						<button type="button" data-shape="laptop" aria-pressed="true">Laptop</button>
@@ -455,82 +631,99 @@ html, body { overflow-x: clip; }
 						<button type="button" data-shape="phone" aria-pressed="false">Phone</button>
 					</div>
 				</div>
-				<p class="mock-note"><b>In the device:</b> tap the song to turn the page. Nothing else responds.</p>
+				<p class="mock-note"><b>Try it:</b> the text size in the magnified control, and a tap on the song to turn the page.</p>
 			</article>
 
-			<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-sheet="chords">
-				<h2>Chords, scales, metronome, and tuner</h2>
-				<p class="lead">Transpose a song, and its chord diagrams follow, drawn for your instrument: guitar, ukulele, mandolin, banjo, or keyboard.</p>
-				<ul class="points">
-					<li>Every song suggests the scales that fit it.</li>
-					<li>The metronome starts at the song’s own tempo, time signature, and accents.</li>
-					<li>The tuner ticks off each string once it’s in tune, and never records.</li>
-				</ul>
-				<div class="controls">
-					<span class="transpose" role="group" aria-label="Transpose">
-						<button type="button" data-step="-1" aria-label="Transpose down">−</button>
-						<button type="button" class="reset" id="transpose-value" aria-label="Reset transposition">0 · G</button>
-						<button type="button" data-step="1" aria-label="Transpose up">+</button>
-					</span>
-					<div class="pills" id="tool-pills">
-						<button type="button" data-sheet="chords" aria-pressed="true">Chords</button>
-						<button type="button" data-sheet="scales" aria-pressed="false">Scales</button>
-						<button type="button" data-sheet="metronome" aria-pressed="false">Metronome</button>
-						<button type="button" data-sheet="tuner" aria-pressed="false">Tuner</button>
-					</div>
+			<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
+				<h2>A musician’s toolbox</h2>
+				<div class="tabs" role="tablist" data-tabs="tools">
+					<button type="button" role="tab" data-tab="chords" aria-selected="true">Chords</button>
+					<button type="button" role="tab" data-tab="scales" aria-selected="false">Scales</button>
+					<button type="button" role="tab" data-tab="metronome" aria-selected="false">Metronome</button>
+					<button type="button" role="tab" data-tab="tuner" aria-selected="false">Tuner</button>
 				</div>
-				<p class="mock-note"><b>In the device:</b> tap a chord in the song for its shape, the key for its scales, the dock for the metronome.</p>
+				<div class="panel" data-panel="chords">
+					<p class="lead">Every chord’s diagram, drawn for your instrument and its tuning: guitar, ukulele, mandolin, banjo, or keyboard.</p>
+					<ul class="points">
+						<li>Transpose, and the chords, diagrams, and sheet music follow.</li>
+						<li>Every chord has alternative shapes.</li>
+						<li>Letters, German, Latin, Nashville numbers, Roman numerals, or Sargam.</li>
+					</ul>
+				</div>
+				<div class="panel" data-panel="scales" hidden>
+					<p class="lead">Every song suggests the scales that fit it, and where to switch to another.</p>
+					<ul class="points">
+						<li>Every scale and mode, in any key, on your instrument.</li>
+						<li>With the chords that belong to each scale.</li>
+					</ul>
+				</div>
+				<div class="panel" data-panel="metronome" hidden>
+					<p class="lead">Each song stores its tempo, time signature, and accented beats, so the click starts with one tap.</p>
+					<ul class="points">
+						<li>In a set, the tempo switches to the next song’s on the next bar.</li>
+					</ul>
+				</div>
+				<div class="panel" data-panel="tuner" hidden>
+					<p class="lead">Ticks off each string once it’s in tune. The sound is analyzed on your device and never recorded.</p>
+					<ul class="points">
+						<li>Guitars of six to twelve strings, bass, ukulele, mandolin, banjo, and violin, in many tunings.</li>
+						<li>A reference pitch from 415 to 466 Hz.</li>
+					</ul>
+				</div>
+				<p class="mock-note"><b>Try it:</b> the magnified control works, and chords in the song can be tapped.</p>
 			</article>
 
-			<article class="chapter" data-key="backing" data-accent="Green" data-shape="tablet" data-screen="song">
+			<article class="chapter" data-key="backing" data-accent="Green" data-shape="tablet" data-screen="song" data-tab="song">
 				<h2>Backing tracks</h2>
-				<p class="lead">Write a song’s chords as a grid, bar by bar, and Campfire plays a band under them, synthesized on your device.</p>
-				<ul class="points">
-					<li>Built-in styles from boom-chuck and bluegrass to reggae, swing, bossa nova, and a worship pad, in 4/4, 3/4, and 6/8.</li>
-					<li>Start it from the song’s screen, and the bar being played lights up.</li>
-					<li>The mixer remembers how loud each instrument plays on each device, so you can leave out the part you play yourself.</li>
-				</ul>
-				<div class="controls">
-					<button type="button" class="play-big" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Play</span></button>
+				<div class="tabs" role="tablist" data-tabs="backing">
+					<button type="button" role="tab" data-tab="song" aria-selected="true">From the song</button>
+					<button type="button" role="tab" data-tab="groove" aria-selected="false">The Groovebox</button>
 				</div>
-				<p class="mock-note"><b>Mockup:</b> silent. Keep scrolling while it plays; the Groovebox picks it up.</p>
+				<div class="panel" data-panel="song">
+					<p class="lead">Write a song’s chords as a grid, bar by bar, and Campfire plays a band under them, synthesized on your device.</p>
+					<ul class="points">
+						<li>Built-in styles from boom-chuck and bluegrass to reggae, swing, bossa nova, and a worship pad, in 4/4, 3/4, and 6/8.</li>
+						<li>The bar being played lights up.</li>
+						<li>The mixer remembers each instrument’s level per device, so you can leave out your own part.</li>
+					</ul>
+				</div>
+				<div class="panel" data-panel="groove" hidden>
+					<p class="lead">Open the style behind a backing and change it while it loops. Every change is heard from the next beat.</p>
+					<ul class="points">
+						<li>A step grid with a row per track, each with its instrument, mute, solo, and volume.</li>
+						<li>Under it, the chords as a chart of named sections, with repeat signs.</li>
+						<li>Save a groove of your own, or start a new song from it.</li>
+					</ul>
+				</div>
+				<p class="mock-note"><b>Try it:</b> Play in the magnified control; in the Groovebox, tap the Kick and Hi-hat steps. Silent in the mockup.</p>
 			</article>
 
-			<article class="chapter" data-key="groove" data-accent="Pink" data-shape="laptop" data-screen="groove">
-				<h2>The Groovebox</h2>
-				<p class="lead">Open the style behind a backing and change it while it loops. Every change is heard from the next beat.</p>
-				<ul class="points">
-					<li>A step grid with a row per track, each with its instrument, mute, solo, and volume.</li>
-					<li>Under it, the chords as a chart of named sections, such as Verse, Chorus, and Bridge, with repeat signs.</li>
-					<li>Save a groove of your own, or start a new song from it.</li>
-				</ul>
-				<div class="controls">
-					<button type="button" class="play-big" data-play><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Play</span></button>
-				</div>
-				<p class="mock-note"><b>In the device:</b> tap a step to switch it on or off, and the play button.</p>
-			</article>
-
-			<article class="chapter" data-key="share" data-accent="Red" data-shape="phone" data-screen="setlist">
+			<article class="chapter" data-key="share" data-accent="Red" data-shape="phone" data-screen="setlist" data-tab="setlist">
 				<h2>Setlists and sharing</h2>
-				<p class="lead">Play through a set in order, with the next song always one tap away.</p>
-				<ul class="points">
-					<li>A setlist stores the key, capo, and tempo of each of its songs, and adds up the running time.</li>
-					<li>Print a song or a set as a PDF.</li>
-					<li>Share it as a link or a QR code, through your Dropbox or Google Drive.</li>
-				</ul>
-				<div class="controls">
-					<div class="pills" id="set-pills">
-						<button type="button" data-mode="setlist" aria-pressed="true">Setlist</button>
-						<button type="button" data-mode="link" aria-pressed="false">Share as a link</button>
-						<button type="button" data-mode="pdf" aria-pressed="false">Print to PDF</button>
-					</div>
+				<div class="tabs" role="tablist" data-tabs="share">
+					<button type="button" role="tab" data-tab="setlist" aria-selected="true">Setlists</button>
+					<button type="button" role="tab" data-tab="link" aria-selected="false">Share as a link</button>
+					<button type="button" role="tab" data-tab="pdf" aria-selected="false">Print to PDF</button>
 				</div>
-				<ol class="steps" id="share-steps" hidden>
-					<li>Share the set as a link</li>
-					<li>Send it, or let them scan the code</li>
-					<li>It opens in Campfire, or in the browser</li>
-				</ol>
-				<p class="mock-note"><b>In the device:</b> tap a song to make it the current one. The PDF is a screenshot of another song.</p>
+				<div class="panel" data-panel="setlist">
+					<p class="lead">Play through a set in order, with the next song always one tap away.</p>
+					<ul class="points">
+						<li>Each song’s key, capo, and tempo for this set.</li>
+						<li>A countdown to the gig, and the running time.</li>
+					</ul>
+				</div>
+				<div class="panel" data-panel="link" hidden>
+					<p class="lead">Share a song or a set as a link or a QR code, kept in your own Dropbox or Google Drive. Opening it needs no account.</p>
+					<ol class="steps" id="share-steps">
+						<li>Share the song as a link</li>
+						<li>Send it, or show the code</li>
+						<li>Scan it: Amazing Grace opens in Campfire or in the browser</li>
+					</ol>
+				</div>
+				<div class="panel" data-panel="pdf" hidden>
+					<p class="lead">Print a song or a whole set as a PDF, with its chord diagrams and sheet music.</p>
+				</div>
+				<p class="mock-note"><b>Mockup:</b> the QR code is real and scannable. The PDF is a screenshot of another song.</p>
 			</article>
 		</div>
 	</div>
@@ -544,7 +737,7 @@ html, body { overflow-x: clip; }
 				<li><h3>Tags</h3><p>Your own tags in 14 colors, saved in the song files.</p></li>
 				<li><h3>Sync through your own cloud</h3><p>Dropbox or Google Drive, straight from your devices.</p></li>
 				<li><h3>Light, dark, or sepia</h3><p>In the accent color you pick.</p></li>
-				<li><h3>ChordPro underneath</h3><p>Every song is a plain text file, so nothing is locked in.</p></li>
+				<li><h3>Pictures and attachments</h3><p>A photo of the sheet music on the page, a recording kept with the song.</p></li>
 				<li><h3>Read-only mode</h3><p>Locks editing on stage, so a stray tap can’t change a song.</p></li>
 			</ul>
 		</section>
@@ -578,22 +771,97 @@ html, body { overflow-x: clip; }
 </div>
 
 <script>
+// The link the QR code and "Open the link" lead to. To be replaced by a real link to Amazing Grace, shared from the app.
+var SHARE_LINK = "https://campfire-songbook.com/app/";
+</script>
+<script>
+// A small QR code encoder: byte mode, error correction level M, versions 1 to 10, mask 0.
+function qrMatrix(text) {
+	var bytes = Array.from(new TextEncoder().encode(text));
+	var ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BLOCKS = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+	function rawModules(v) { var r = (16 * v + 128) * v + 64; if (v >= 2) { var n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; }
+	function dataCodewords(v) { return Math.floor(rawModules(v) / 8) - ECC[v] * BLOCKS[v]; }
+	var ver = 1;
+	while (ver <= 10 && 4 + (ver < 10 ? 8 : 16) + bytes.length * 8 > dataCodewords(ver) * 8) ver++;
+	if (ver > 10) throw new Error("Too long for a version 10 code");
+	var bits = [];
+	function put(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+	put(4, 4); put(bytes.length, ver < 10 ? 8 : 16); bytes.forEach(function (b) { put(b, 8); });
+	var cap = dataCodewords(ver) * 8;
+	put(0, Math.min(4, cap - bits.length));
+	put(0, (8 - bits.length % 8) % 8);
+	for (var pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+	var data = [];
+	for (var i = 0; i < bits.length; i += 8) { var b = 0; for (var j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+	function mul(x, y) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; }
+	function divisor(deg) { var r = []; for (var i = 0; i < deg - 1; i++) r.push(0); r.push(1); var root = 1; for (i = 0; i < deg; i++) { for (var j = 0; j < r.length; j++) { r[j] = mul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; }
+	function remainder(dat, div) { var r = div.map(function () { return 0; }); dat.forEach(function (b) { var f = b ^ r.shift(); r.push(0); div.forEach(function (c, i) { r[i] ^= mul(c, f); }); }); return r; }
+	var nb = BLOCKS[ver], el = ECC[ver], raw = Math.floor(rawModules(ver) / 8), nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = divisor(el), blocks = [];
+	for (var k = 0, bi = 0; bi < nb; bi++) { var dat = data.slice(k, k + shortLen - el + (bi < nShort ? 0 : 1)); k += dat.length; var ecc = remainder(dat, div); if (bi < nShort) dat.push(0); blocks.push(dat.concat(ecc)); }
+	var all = [];
+	for (i = 0; i < blocks[0].length; i++) blocks.forEach(function (blk, j) { if (i !== shortLen - el || j >= nShort) all.push(blk[i]); });
+	var size = ver * 4 + 17, m = [], fn = [];
+	for (i = 0; i < size; i++) { m.push(new Array(size).fill(false)); fn.push(new Array(size).fill(false)); }
+	function set(x, y, dark) { m[y][x] = dark; fn[y][x] = true; }
+	for (i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+	[[3, 3], [size - 4, 3], [3, size - 4]].forEach(function (p) {
+		for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) { var d = Math.max(Math.abs(dx), Math.abs(dy)), x = p[0] + dx, y = p[1] + dy; if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, d !== 2 && d !== 4); }
+	});
+	if (ver > 1) {
+		var na = Math.floor(ver / 7) + 2, step = Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2, pos = [6];
+		for (var p = size - 7; pos.length < na; p -= step) pos.splice(1, 0, p);
+		pos.forEach(function (a, ai) { pos.forEach(function (b, bj) {
+			if ((ai === 0 && bj === 0) || (ai === 0 && bj === na - 1) || (ai === na - 1 && bj === 0)) return;
+			for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) set(a + dx, b + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+		}); });
+	}
+	var mask = 0;
+	(function format() {
+		var dat = (0 << 3) | mask, rem = dat; // level M is 00
+		for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+		var f = ((dat << 10) | rem) ^ 0x5412;
+		function bit(i) { return ((f >>> i) & 1) !== 0; }
+		for (i = 0; i <= 5; i++) set(8, i, bit(i));
+		set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+		for (i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+		for (i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i));
+		for (i = 8; i < 15; i++) set(8, size - 15 + i, bit(i));
+		set(8, size - 8, true);
+	}());
+	if (ver >= 7) {
+		var rem = ver; for (i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+		var vb = (ver << 12) | rem;
+		for (i = 0; i < 18; i++) { var bt = ((vb >>> i) & 1) !== 0, a = size - 11 + i % 3, c = Math.floor(i / 3); set(a, c, bt); set(c, a, bt); }
+	}
+	var n = 0;
+	for (var right = size - 1; right >= 1; right -= 2) {
+		if (right === 6) right = 5;
+		for (var vert = 0; vert < size; vert++) for (j = 0; j < 2; j++) {
+			var x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+			if (!fn[y][x] && n < all.length * 8) { m[y][x] = ((all[n >>> 3] >>> (7 - (n & 7))) & 1) !== 0; n++; }
+		}
+	}
+	for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (!fn[y][x] && (x + y) % 2 === 0) m[y][x] = !m[y][x];
+	return m;
+}
+function qrSVG(text) {
+	var m = qrMatrix(text), s = m.length, q = 2, d = "";
+	m.forEach(function (row, y) { row.forEach(function (on, x) { if (on) d += "M" + (x + q) + " " + (y + q) + "h1v1h-1z"; }); });
+	return '<svg viewBox="0 0 ' + (s + 2 * q) + ' ' + (s + 2 * q) + '" shape-rendering="crispEdges" aria-hidden="true"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+}
+
+</script>
+<script>
 (function () {
 	var d = document;
-	var device = d.getElementById("device");
-	var slot = d.getElementById("device-slot");
-	var screen = d.getElementById("screen");
-	var col = d.getElementById("device-col");
-	var chip = d.getElementById("chip");
-	var tour = d.getElementById("tour");
-	var after = d.getElementById("after");
-	var heroLid = d.getElementById("hero-lid");
-	var heroTablet = d.querySelector(".stage .tablet"), heroPhone = d.querySelector(".stage .phone");
+	var device = d.getElementById("device"), slot = d.getElementById("device-slot"), screen = d.getElementById("screen"), col = d.getElementById("device-col");
+	var chip = d.getElementById("chip"), tour = d.getElementById("tour"), after = d.getElementById("after"), heroLid = d.getElementById("hero-lid");
 	var chapters = [].slice.call(d.querySelectorAll(".chapter"));
 	var byKey = {}; chapters.forEach(function (c) { byKey[c.dataset.key] = c; });
-	var narrowQuery = matchMedia("(max-width: 860px)");
-	var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+	var narrowQuery = matchMedia("(max-width: 860px)"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
 	function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+	function $(id) { return d.getElementById(id); }
+	function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
 	// ---------- The song: Amazing Grace (John Newton, 1779), in G, 3/4 ----------
 	var verses = [
@@ -605,30 +873,25 @@ html, body { overflow-x: clip; }
 	];
 	var gridBars = ["G", "G7", "C", "G", "G", "G", "D", "D", "G", "G7", "C", "G", "Em", "D", "G", "G"];
 	var songChords = ["G", "G7", "C", "D", "Em"];
-
-	var sharps = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"];
-	var flats = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"];
+	var sharps = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"], flats = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"];
 	var idx = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 	var offset = 0;
 	function keyIndex() { return (7 + offset + 24) % 12; }
-	function useFlats() { return [5, 10, 3, 8, 1].indexOf(keyIndex()) !== -1; }
-	function spell(i) { return (useFlats() ? flats : sharps)[(i + 24) % 12]; }
+	function spell(i) { return ([5, 10, 3, 8, 1].indexOf(keyIndex()) !== -1 ? flats : sharps)[(i + 24) % 12]; }
 	function tr(chord) { var m = /^([A-G])(.*)$/.exec(chord); return spell(idx[m[1]] + offset) + m[2]; }
 
-	// ---------- Chord shapes for guitar: open shapes where there are any, else a barre ----------
+	// ---------- Guitar chord shapes: open where there is one, else a barre ----------
 	var open = { "C": [-1,3,2,0,1,0], "C7": [-1,3,2,3,1,0], "D": [-1,-1,0,2,3,2], "D7": [-1,-1,0,2,1,2], "Dm": [-1,-1,0,2,3,1], "E": [0,2,2,1,0,0], "E7": [0,2,0,1,0,0], "Em": [0,2,2,0,0,0],
 		"G": [3,2,0,0,0,3], "G7": [3,2,0,0,0,1], "A": [-1,0,2,2,2,0], "A7": [-1,0,2,0,2,0], "Am": [-1,0,2,2,1,0], "B7": [-1,2,1,2,0,2] };
 	var eShape = { "": [0,2,2,1,0,0], "m": [0,2,2,0,0,0], "7": [0,2,0,1,0,0] }, aShape = { "": [-1,0,2,2,2,0], "m": [-1,0,2,2,1,0], "7": [-1,0,2,0,2,0] };
 	function shapeOf(pc, q) {
-		var plain = sharps[pc] + q;
-		if (open[plain]) return { frets: open[plain] };
-		var fe = (pc - 4 + 12) % 12, fa = (pc - 9 + 12) % 12;
-		var useE = fe <= fa, f = useE ? fe : fa, base = (useE ? eShape : aShape)[q];
-		return { frets: base.map(function (x) { return x < 0 ? -1 : x + f; }), barre: f, from: useE ? 0 : 1 };
+		if (open[sharps[pc] + q]) return { frets: open[sharps[pc] + q] };
+		var fe = (pc - 4 + 12) % 12, fa = (pc - 9 + 12) % 12, useE = fe <= fa, f = useE ? fe : fa;
+		return { frets: (useE ? eShape : aShape)[q].map(function (x) { return x < 0 ? -1 : x + f; }), barre: f, from: useE ? 0 : 1 };
 	}
-	function diagram(name, pc, q) {
+	function diagram(pc, q) {
 		var s = shapeOf(pc, q), fr = s.frets, played = fr.filter(function (x) { return x > 0; });
-		var lo = Math.min.apply(null, played), first = Math.max.apply(null, played) > 4 ? lo : 1;
+		var first = Math.max.apply(null, played) > 4 ? Math.min.apply(null, played) : 1;
 		var x0 = 14, dx = 12, y0 = 16, dy = 14, h = '<svg viewBox="0 0 88 96" aria-hidden="true">';
 		for (var i = 0; i < 6; i++) h += '<line x1="' + (x0 + i * dx) + '" y1="' + y0 + '" x2="' + (x0 + i * dx) + '" y2="' + (y0 + 4 * dy) + '"/>';
 		for (var j = 0; j <= 4; j++) h += '<line class="' + (j === 0 && first === 1 ? "nut" : "") + '" x1="' + x0 + '" y1="' + (y0 + j * dy) + '" x2="' + (x0 + 5 * dx) + '" y2="' + (y0 + j * dy) + '"/>';
@@ -643,19 +906,106 @@ html, body { overflow-x: clip; }
 		return h + '</svg>';
 	}
 
-	// ---------- The screens ----------
 	var icon = {
 		share: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4m-7.6 6.8 7.6 4.4"/></svg>',
 		link: '<svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>',
 		zip: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M11 3v2m0 2v2m0 2v2m-1 2h2v3h-2z"/></svg>',
 		pdf: '<svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><path d="M7 14h10v7H7z"/></svg>',
-		app: '<svg viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>',
-		web: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>'
+		cursor: '<svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg>'
 	};
+
+	// ---------- The library ----------
+	var artColors = ["#6E5BC9", "#2E7D6B", "#B5543C", "#3C6090", "#8A5A00", "#874B6D", "#4F6B2E", "#5D5D6E"];
+	var baseSongs = [["Black Is the Color", "Traditional", "Am"], ["Loch Lomond", "Traditional", "D"], ["Molly Malone", "Traditional", "C"], ["Red River Valley", "Traditional", "G"],
+		["Shenandoah", "Traditional", "D"], ["Skye Boat Song", "Traditional", "G"], ["The Parting Glass", "Traditional", "Em"], ["Will the Circle Be Unbroken", "Ada R. Habershon", "G"]];
+	function rowHTML(s, n, isNew) {
+		return '<div class="lib-row' + (isNew ? " new" : "") + '"><span class="lib-art" style="--art:' + artColors[n % artColors.length] + '">' + s[0].replace(/^The /, "").charAt(0) + '</span><span class="t"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></span><span class="key">' + s[2] + '</span></div>';
+	}
+	var libCount = 0;
+	function libHTML() {
+		return '<div class="lib" id="lib"><div class="lib-rail"><span class="on"><i>♪</i>Songs</span><span><i>☰</i>Sets</span><span><i>♩</i>Backing</span><span><i>⚙</i>Settings</span></div>' +
+			'<div class="lib-main"><div class="lib-top"><h3>Songs</h3><small id="lib-count"></small><span class="lib-search">Search</span><span class="lib-add">+ Import</span></div><div class="lib-list" id="lib-list"></div>' +
+			'<div class="importer"><img src="assets/icon.svg" alt=""><span class="field" id="import-field">Paste a web address</span><span class="go" id="import-go">Import</span></div>' +
+			'<div class="drop">Drop to import</div><div class="progress" id="progress">Importing a backup<i></i></div></div></div>';
+	}
+	function libReset() {
+		var list = $("lib-list"), h = "";
+		baseSongs.forEach(function (s, i) { h += rowHTML(s, i, false); });
+		list.innerHTML = h; libCount = 212; $("lib-count").textContent = libCount + " songs";
+	}
+	function addRow(s) {
+		var list = $("lib-list"), tmp = d.createElement("div");
+		tmp.innerHTML = rowHTML(s, list.children.length + 3, true);
+		var row = tmp.firstChild;
+		list.insertBefore(row, list.firstChild);
+		if (list.children.length > 16) list.removeChild(list.lastChild);
+		libCount++; $("lib-count").textContent = libCount + " songs";
+		setTimeout(function () { row.classList.remove("new"); }, 1600);
+	}
+
+	// ---------- The things songs come in from ----------
+	function webHTML() {
+		var song = "[Verse 1]\n   <b>G</b>       <b>G7</b>        <b>C</b>        <b>G</b>\nAmazing grace, how sweet the sound\n     <b>G</b>                <b>D</b>\nThat saved a wretch like me;\n  <b>G</b>         <b>G7</b>       <b>C</b>        <b>G</b>\nI once was lost, but now am found,\n    <b>Em</b>        <b>D</b>      <b>G</b>\nWas blind, but now I see.";
+		return '<div class="web" id="src-web"><div class="br-top browser-only"><span class="dots"><i></i><i></i><i></i></span><div class="url"><span>chords-and-tabs.example/t/traditional/amazing-grace</span><b class="copied-tag">Copied</b></div></div>' +
+			'<div class="wp"><div class="wp-head junk" style="--rot:-2deg"><span class="wp-logo">chords-and-tabs.example</span><span class="n"></span><span class="n"></span><span class="s"></span></div>' +
+			'<div class="ad leader junk" style="--rot:3deg">Ad · 970 × 90</div>' +
+			'<div class="wp-main"><div><div class="crumbs junk">Home › Tabs › T › Traditional</div><h1 class="wp-title">AMAZING GRACE Chords (ver 3)</h1>' +
+			'<div class="rating junk" style="--rot:-3deg">★★★★☆ 1,204 ratings · Difficulty: novice</div>' +
+			'<div class="ad inline junk" style="--rot:5deg">Ad · Play along with video</div><pre class="wp-song">' + song + '</pre></div>' +
+			'<div class="wp-side junk" style="--rot:6deg"><div class="ad box">Ad · 300 × 250</div><div class="wp-list"><b>Top tabs this week</b><i></i><i></i><i></i><i></i></div></div></div>' +
+			'<div class="junk" style="--rot:-8deg"><div class="video ad late p2">Ad ▶ 0:15</div></div>' +
+			'<div class="junk" style="--rot:0deg"><div class="cookie late p1">We value your privacy. We and our 847 partners use cookies.<em>Manage options</em><b>Accept all</b></div></div>' +
+			'<div class="junk" style="--rot:-4deg"><div class="late p3"><div class="modal-back"></div><div class="modal"><span class="x">×</span><h4>Never miss a new tab</h4><p>The week’s most popular chords in your inbox.</p><div class="in"></div><div class="go">Subscribe</div></div></div></div></div></div>';
+	}
+	var sources = {
+		web: { label: "A chords website", song: ["Amazing Grace", "Traditional", "G"], html: function () { return '<div class="src-win">' + webHTML() + '</div>'; } },
+		clip: { label: "Text you copied", song: ["Scarborough Fair", "Traditional", "Am"], html: function () {
+			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>Notes</span></div><b class="src-copied">Copied</b><pre class="src-text" id="clip-text">Scarborough Fair\n\nAm             G        Am\nAre you going to Scarborough Fair?\nC        Am   D     Am\nParsley, sage, rosemary, and thyme;\nAm          C         G\nRemember me to one who lives there,\n Am      G        Am\nShe once was a true love of mine.</pre></div>'; } },
+		doc: { label: "A PDF", song: ["The Water Is Wide", "Traditional", "C"], html: function () {
+			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>the-water-is-wide.pdf</span></div><div class="src-pdf"><h6>The Water Is Wide</h6><small>Traditional · Capo 2</small><p><b>C           F       C</b>\nThe water is wide, I can’t cross o’er,</p><p><b>    Am      Dm      G</b>\nAnd neither have I wings to fly.</p><p><b>   C       F       C</b>\nGive me a boat that can carry two,</p></div></div>'; } },
+		cho: { label: "A ChordPro file", song: ["Danny Boy", "Frederic Weatherly", "C"], html: function () {
+			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>danny-boy.cho</span></div><pre class="src-text"><span class="cp">{title: Danny Boy}\n{artist: Frederic Weatherly}\n{key: C}\n\n{start_of_verse}</span>\nOh [<span class="ch">C</span>]Danny boy, the [<span class="ch">C7</span>]pipes, the pipes are [<span class="ch">F</span>]calling\nFrom [<span class="ch">C</span>]glen to glen, and [<span class="ch">Am</span>]down the mountain [<span class="ch">G</span>]side.\n<span class="cp">{end_of_verse}</span></pre></div>'; } },
+		backup: { label: "Another app’s backup", html: function () {
+			return '<div class="src-win"><div class="src-file"><span class="doc"></span><div><b>Library.sbpbackup</b><span>36 songs · 4 sets</span></div></div></div>'; } }
+	};
+	var cards = {};
+	Object.keys(sources).forEach(function (key) {
+		var c = d.createElement("div");
+		c.className = "src"; c.dataset.src = key;
+		c.innerHTML = '<p class="src-label">' + sources[key].label + '</p>' + sources[key].html();
+		col.appendChild(c); cards[key] = c;
+	});
+	var cursor = d.createElement("div"); cursor.className = "cursor"; cursor.innerHTML = icon.cursor; col.appendChild(cursor);
+
+	// ---------- The visual editor ----------
+	var edLine = { syl: ["A", "ma", "zing ", "grace, ", "how ", "sweet ", "the ", "sound"], chords: [[1, "G"], [3, "G7"], [4, "C"], [7, "G"]], moved: -1 };
+	function edLineHTML(cls) {
+		var h = "";
+		edLine.syl.forEach(function (s, i) {
+			var c = edLine.chords.filter(function (x) { return x[0] === i; })[0];
+			h += '<span class="syl" data-i="' + i + '">' + (c ? '<span class="' + cls + (edLine.chords.indexOf(c) === edLine.moved ? " moved" : "") + '">' + tr(c[1]) + '</span>' : "") + esc(s) + '</span>';
+		});
+		return h;
+	}
+	function editorHTML() {
+		var rest = verses[0].slice(1), h = '<div class="ed"><div class="ed-bar"><span>←</span><b>Amazing Grace</b><span class="ed-seg"><span>Text</span><span class="on">Visual</span><span>Preview</span></span><span>↶</span><span class="ed-done">Done</span></div><div class="ed-body"><span class="ed-label">Verse 1</span>';
+		h += '<div class="ed-line focus" id="ed-line1"></div>';
+		rest.forEach(function (line) {
+			h += '<div class="ed-line">';
+			var parts = line.split("[");
+			if (parts[0]) h += '<span class="syl">' + esc(parts[0]) + '</span>';
+			parts.slice(1).forEach(function (p) { var q = p.split("]"); h += '<span class="syl"><span class="chip-c c" data-c="' + q[0] + '">' + q[0] + '</span>' + esc(q[1] || " ") + '</span>'; });
+			h += '</div>';
+		});
+		return h + '<span class="ed-label">Verse 2</span><div class="ed-line"><span class="syl">’Twas </span><span class="syl"><span class="chip-c c" data-c="G">G</span>grace that </span><span class="syl"><span class="chip-c c" data-c="G7">G7</span>taught my </span><span class="syl"><span class="chip-c c" data-c="C">C</span>heart to </span><span class="syl"><span class="chip-c c" data-c="G">G</span>fear,</span></div></div></div>';
+	}
+	function renderEdLine() { $("ed-line1").innerHTML = edLineHTML("chip-c"); }
+
+	// ---------- The song view, with its sheets ----------
 	function songHTML() {
 		var h = '<div class="sv" id="sv"><div class="sv-bar"><span class="back">←</span><span class="sv-art">A</span><span class="sv-title"><b>Amazing Grace</b><span>Traditional</span></span>' +
-			'<span class="sv-key" data-live="tools" data-open="scales">Key of <b class="k">G</b></span><span class="sv-icon">☆</span><span class="sv-icon">⋮</span></div><div class="sv-body"><div class="sv-cols" id="sv-cols" data-live="read">';
-		h += '<div class="sv-sec"><span class="sv-label">Grid</span><span class="sv-gridplay" data-live="backing">▶</span><div class="sv-grid">';
+			'<span class="sv-key">Key of <b class="k">G</b></span><span class="sv-key sv-size">A<small>A</small> <b id="sv-size-v">100%</b></span><span class="sv-icon sv-share" id="sv-share">' + icon.share + '</span><span class="sv-icon">⋮</span></div><div class="sv-body"><div class="sv-cols" id="sv-cols" data-live="read">';
+		h += '<div class="sv-sec"><span class="sv-label">Grid</span><span class="sv-gridplay">▶</span><div class="sv-grid">';
 		gridBars.forEach(function (c, i) { h += '<div class="sv-bar-cell" data-bar="' + i + '"><span class="c" data-c="' + c + '">' + c + '</span></div>'; });
 		h += '</div></div>';
 		verses.forEach(function (v, n) {
@@ -670,70 +1020,38 @@ html, body { overflow-x: clip; }
 			h += '</div>';
 		});
 		h += '</div><span class="sv-page" id="sv-page"></span></div>';
-		h += '<div class="sv-dock" data-live="tools backing"><span>♩ 80</span><span class="dots"><i></i><i></i><i></i></span><span class="pl">▶</span></div>';
-		h += '<div class="scrim" data-live="tools" data-close></div>';
-		h += '<div class="sheet chords"><h5>Chords in this song <small>Guitar · Standard</small></h5><span class="x" data-live="tools" data-close>×</span><p class="sub">Tap a chord in the song to see it here.</p><div class="shapes" id="shapes-row"></div></div>';
-		h += '<div class="sheet scales"><h5 id="scale-title">G major</h5><span class="x" data-live="tools" data-close>×</span><p class="sub" id="scale-sub"></p><div class="scale-notes" id="scale-notes"></div><div id="fretboard"></div><div class="chips" id="scale-chips"></div></div>';
-		h += '<div class="sheet metronome"><h5>Metronome <small>From the song</small></h5><span class="x" data-live="tools" data-close>×</span><p class="sub">The first beat of each bar is accented.</p><div class="mt"><div class="mt-bpm">80<small>BPM · 3/4</small></div><div class="mt-beats"><i></i><i></i><i></i></div><span class="mt-play" data-live="tools" id="mt-play">■</span></div></div>';
-		h += '<div class="sheet tuner"><h5>Tuner <small>Guitar · Standard · A4 = 440 Hz</small></h5><span class="x" data-live="tools" data-close>×</span><div class="tuner-wrap"><div class="gauge"><svg viewBox="0 0 200 112">';
+		h += '<div class="sv-scales" id="sv-scales"></div>';
+		h += '<div class="sv-dock"><span id="dock-bpm">♩ 80</span><span class="dots"><i></i><i></i><i></i></span><span class="pl">▶</span></div>';
+		h += '<div class="scrim"></div>';
+		h += '<div class="sheet chords"><h5>Chords in this song <small>Guitar · Standard</small></h5><p class="sub">Tap a chord in the song to see it here.</p><div class="shapes" id="shapes-row"></div></div>';
+		h += '<div class="sheet scales"><h5 id="scale-title">G major</h5><p class="sub" id="scale-sub"></p><div class="scale-notes" id="scale-notes"></div><div id="fretboard"></div><div class="chips" id="scale-chips"></div></div>';
+		h += '<div class="sheet metronome"><h5>Metronome <small>From the song</small></h5><p class="sub">The first beat of each bar is accented.</p><div class="mt"><div class="mt-bpm"><span id="mt-bpm">80</span><small>BPM · 3/4</small></div><div class="mt-beats"><i></i><i></i><i></i></div><span class="mt-play" id="mt-play">■</span></div></div>';
+		h += '<div class="sheet tuner"><h5>Tuner <small id="tuner-ref">Guitar · Standard · A4 = 440 Hz</small></h5><div class="tuner-wrap"><div class="gauge"><svg viewBox="0 0 200 112">';
 		for (var t = -50; t <= 50; t += 10) { var a = t * 1.4 * Math.PI / 180, r1 = t === 0 ? 70 : 78; h += '<line class="tickm' + (t === 0 ? " mid" : "") + '" x1="' + (100 + Math.sin(a) * r1) + '" y1="' + (100 - Math.cos(a) * r1) + '" x2="' + (100 + Math.sin(a) * 90) + '" y2="' + (100 - Math.cos(a) * 90) + '"/>'; }
 		h += '<line class="needle" id="needle" x1="100" y1="100" x2="100" y2="22"/><circle class="hub" cx="100" cy="100" r="6"/></svg></div><div class="tuner-note" id="tuner-note">E<small id="tuner-cents">−12 cents</small></div></div><div class="strings" id="strings"><span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span></div></div>';
+		h += '<div class="sheet share"><h5>Share</h5><p class="sub">Amazing Grace</p>' +
+			'<div class="share-opt" id="opt-link">' + icon.link + '<div>As a link<span>Through your Dropbox or Google Drive</span></div></div>' +
+			'<div class="share-opt">' + icon.zip + '<div>As a file<span>For other Campfire users</span></div></div>' +
+			'<div class="share-opt">' + icon.pdf + '<div>Print to PDF<span>With its chord diagrams</span></div></div></div>';
+		h += '<div class="sheet link link-sheet"><h5 style="justify-content:center">Amazing Grace</h5><div class="qr" id="qr-small">' + qrSVG(SHARE_LINK) + '</div><p class="addr">' + esc(SHARE_LINK.replace(/^https:\/\//, "")) + '</p><div class="btns"><span>Copy the link</span><span>Send</span></div></div>';
 		return h + '</div>';
-	}
-
-	function webHTML() {
-		var song = "[Verse 1]\n   <b>G</b>       <b>G7</b>        <b>C</b>        <b>G</b>\nAmazing grace, how sweet the sound\n     <b>G</b>                <b>D</b>\nThat saved a wretch like me;\n  <b>G</b>         <b>G7</b>       <b>C</b>        <b>G</b>\nI once was lost, but now am found,\n    <b>Em</b>        <b>D</b>      <b>G</b>\nWas blind, but now I see.\n\n[Verse 2]\n      <b>G</b>          <b>G7</b>        <b>C</b>         <b>G</b>\n’Twas grace that taught my heart to fear,\n    <b>G</b>                  <b>D</b>\nAnd grace my fears relieved;";
-		var url = "https://chords-and-tabs.example/t/traditional/amazing-grace-chords-v3";
-		return '<div class="web" id="web"><div class="br-top browser-only"><span class="dots"><i></i><i></i><i></i></span><div class="url"><span>' + url + '</span><b class="copied-tag">Copied</b></div></div>' +
-			'<div class="wp"><div class="wp-head junk" style="--rot:-2deg"><span class="wp-logo">chords-and-tabs.example</span><span class="n"></span><span class="n"></span><span class="n"></span><span class="s"></span></div>' +
-			'<div class="ad leader junk" style="--rot:3deg">Ad · 970 × 90</div>' +
-			'<div class="wp-main"><div><div class="crumbs junk">Home › Tabs › T › Traditional › Amazing Grace</div><h1 class="wp-title">AMAZING GRACE Chords (ver 3) by Traditional</h1>' +
-			'<div class="rating junk" style="--rot:-3deg">★★★★☆ 1,204 ratings · Difficulty: novice · Tuning: E A D G B E · Capo: none</div>' +
-			'<div class="ad inline junk" style="--rot:5deg">Ad · Play along with video</div><pre class="wp-song">' + song + '</pre></div>' +
-			'<div class="wp-side junk" style="--rot:6deg"><div class="ad box">Ad · 300 × 250</div><div class="wp-list"><b>Top tabs this week</b><i></i><i></i><i></i><i></i><i></i></div><div class="ad tall">Ad · 300 × 600</div></div></div>' +
-			'<div class="junk" style="--rot:-8deg"><div class="video ad late p2">Ad ▶ 0:15</div></div>' +
-			'<div class="junk" style="--rot:0deg"><div class="cookie late p1">We value your privacy. We and our 847 partners use cookies.<em>Manage options</em><b>Accept all</b></div></div>' +
-			'<div class="junk" style="--rot:-4deg"><div class="late p3"><div class="modal-back"></div><div class="modal"><span class="x">×</span><h4>Never miss a new tab</h4><p>Get the week’s most popular chords in your inbox.</p><div class="in"></div><div class="go">Subscribe</div></div></div></div>' +
-			'</div><div class="importer"><img src="assets/icon.svg" alt=""><span class="field" id="import-field">Paste a web address</span><span class="go" id="import-go">Import</span></div></div>';
 	}
 
 	var setRows = [["Wild Mountain Thyme", "D", 92, "3:40"], ["Amazing Grace", "G", 80, "3:10"], ["The Water Is Wide", "C", 72, "4:05"], ["Scarborough Fair", "Am", 104, "3:20"], ["Down by the Salley Gardens", "D", 76, "2:55"], ["Danny Boy", "C", 66, "4:30"]];
-	function qr() {
-		var n = 25, seed = 7, h = '<svg viewBox="0 0 25 25" shape-rendering="crispEdges"><g fill="#1D1A23">';
-		function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
-		function finder(x, y) { return '<path d="M' + x + ' ' + y + 'h7v7h-7z M' + (x + 1) + ' ' + (y + 1) + 'v5h5v-5z" fill-rule="evenodd"/><rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="3" height="3"/>'; }
-		for (var y = 0; y < n; y++) for (var x = 0; x < n; x++) {
-			var inFinder = (x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16);
-			if (!inFinder && rnd() < 0.48) h += '<rect x="' + x + '" y="' + y + '" width="1" height="1"/>';
-		}
-		return h + finder(0, 0) + finder(18, 0) + finder(0, 18) + '</g></svg>';
-	}
 	function setlistHTML() {
-		var h = '<div class="sl" id="sl"><div class="sl-top"><span>←</span><span class="share-btn" id="share-btn">' + icon.share + '</span></div><h4>Friday, the Olive Room</h4><div class="meta">In 3 days · 6 songs · 21:40</div>';
+		var h = '<div class="sl" id="sl"><div class="sl-top"><span>←</span><span class="share-btn">' + icon.share + '</span></div><h4>Friday, the Olive Room</h4><div class="meta">In 3 days · 6 songs · 21:40</div>';
 		setRows.forEach(function (r, i) { h += '<div class="sl-row' + (i === 1 ? " cur" : "") + '" data-live="share"><span class="no">' + (i + 1) + '</span><span class="t"><b>' + r[0] + '</b><span><em' + (r[0] === "Amazing Grace" ? ' class="k"' : '') + '>' + r[1] + '</em> · ♩ ' + r[2] + ' BPM</span></span><span class="len">' + r[3] + '</span></div>'; });
-		h += '<div class="scrim"></div>';
-		h += '<div class="sheet share-sheet"><h5>Share the setlist</h5><p class="sub">Friday, the Olive Room · 6 songs</p>' +
-			'<div class="share-opt" id="opt-link">' + icon.link + '<div>As a link<span>Through your Dropbox or Google Drive</span></div></div>' +
-			'<div class="share-opt">' + icon.zip + '<div>As a zip file<span>For other Campfire users</span></div></div>' +
-			'<div class="share-opt">' + icon.pdf + '<div>Print to PDF<span>Every song, in order</span></div></div></div>';
-		h += '<div class="sheet link-sheet"><h5 style="justify-content:center">Friday, the Olive Room</h5><div class="qr">' + qr() + '</div><p class="addr">campfire-songbook.com/s/#d/x7Kq2…</p><div class="btns"><span>Copy the link</span><span>Send</span></div></div>';
 		return h + '</div>';
 	}
-	function linkPageHTML() {
-		return '<div class="lp"><div class="lp-bar">campfire-songbook.com/s/</div><p class="cue">Shared setlist</p><h4>Friday, the Olive Room</h4><p>Open it in Campfire to add the setlist and its songs to your library.</p>' +
-			'<div class="lp-choice main">' + icon.app + '<div><strong>Open in the app</strong>If it’s installed on this device</div></div>' +
-			'<div class="lp-choice">' + icon.web + '<div><strong>Open in the web app</strong>Runs in this browser, with nothing to install</div></div></div>';
-	}
-
 	var tracks = [["Kick", "a.....h.....", 0], ["Hi-hat", "..h.h...h.h.", 0], ["Bass", "R.....5.....", 0], ["Guitar", "..c.c...c.c.", 0], ["Pad", "~...........", 1]];
 	function grooveHTML() {
-		var h = '<div class="gb"><div class="gb-top"><h3>Backing<small>Amazing Grace</small></h3><span class="gb-pill">Waltz</span><span class="gb-pill">3/4</span><span class="gb-pill">80 BPM</span><span class="gb-pill key">Key of <span class="k">G</span></span><span class="gb-play" data-live="groove">▶</span></div><div class="gb-steps">';
+		var h = '<div class="gb"><div class="gb-top"><h3>Backing<small>Amazing Grace</small></h3><span class="gb-pill">Waltz</span><span class="gb-pill">3/4</span><span class="gb-pill">80 BPM</span><span class="gb-pill key">Key of <span class="k">G</span></span><span class="gb-play">▶</span></div><div class="gb-steps">';
 		tracks.forEach(function (t) {
 			h += '<div class="gb-head' + (t[2] ? " gb-row-muted" : "") + '"><span>' + t[0] + '</span><em' + (t[2] ? ' class="on"' : '') + '>M</em><em>S</em></div>';
 			for (var s = 0; s < 12; s++) {
-				var c = t[1].charAt(s), cls = "gb-cell" + (s % 2 === 0 ? " beat" : "") + (t[2] ? " gb-row-muted" : ""), txt = "", live = !t[2] && "ah.".indexOf(c) !== -1 && (t[0] === "Kick" || t[0] === "Hi-hat");
+				var c = t[1].charAt(s), cls = "gb-cell" + (s % 2 === 0 ? " beat" : "") + (t[2] ? " gb-row-muted" : ""), txt = "", live = !t[2] && (t[0] === "Kick" || t[0] === "Hi-hat");
 				if (c === "a") cls += " acc"; else if (c === "h") cls += " hit"; else if ("R5c~".indexOf(c) !== -1) { cls += " role"; txt = c === "R" ? "1" : c === "5" ? "5" : c === "~" ? "—" : ""; }
-				h += '<div class="' + cls + '" data-step="' + s + '"' + (live ? ' data-live="groove"' : '') + '>' + txt + '</div>';
+				h += '<div class="' + cls + '" data-step="' + s + '"' + (live ? ' data-live="backing"' : '') + '>' + txt + '</div>';
 			}
 		});
 		h += '</div><div class="gb-foot"><span>+ Add track</span><span>2 bars</span><span>Eighths</span></div><div class="gb-lane-wrap"><div class="gb-label">Verse</div>';
@@ -744,83 +1062,81 @@ html, body { overflow-x: clip; }
 		}
 		return h + '</div></div>';
 	}
-	function pic(name) {
-		return '<picture><source srcset="assets/screenshots/' + name + '-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/screenshots/' + name + '-light.webp" alt=""></picture>';
-	}
-	var layers = { web: webHTML(), song: songHTML(), setlist: setlistHTML(), linkpage: linkPageHTML(), pdf: pic("tablet-export"), groove: grooveHTML() };
+	function pic(name) { return '<picture><source srcset="assets/screenshots/' + name + '-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/screenshots/' + name + '-light.webp" alt=""></picture>'; }
+
+	var layers = { lib: libHTML(), editor: editorHTML(), song: songHTML(), setlist: setlistHTML(), pdf: pic("tablet-export"), groove: grooveHTML() };
 	Object.keys(layers).forEach(function (key) {
 		var el = d.createElement("div");
-		el.className = "layer";
-		el.dataset.screen = key;
-		el.innerHTML = layers[key];
+		el.className = "layer"; el.dataset.screen = key; el.innerHTML = layers[key];
 		screen.insertBefore(el, chip);
 	});
-	// The hero's laptop screenshot, over the device's screen until the device has left the hero.
-	var heroShot = d.createElement("div");
-	heroShot.className = "layer hero-shot";
-	heroShot.innerHTML = pic("laptop-setlists");
-	screen.insertBefore(heroShot, chip);
+	var sv = $("sv"), lib = $("lib"), cols = $("sv-cols"), srcWeb = $("src-web");
+	libReset(); renderEdLine();
 
-	var sv = d.getElementById("sv"), web = d.getElementById("web"), sl = d.getElementById("sl"), cols = d.getElementById("sv-cols");
-
-	// ---------- Transposition, and everything that follows it ----------
-	function renderShapes(selected) {
-		var row = d.getElementById("shapes-row"), h = "";
-		songChords.forEach(function (c) {
-			var m = /^([A-G])(.*)$/.exec(c), pc = (idx[m[1]] + offset + 24) % 12, q = m[2];
-			h += '<div class="shape' + (c === selected ? " sel" : "") + '"><b>' + tr(c) + '</b>' + diagram(tr(c), pc, q) + '</div>';
-		});
-		row.innerHTML = h;
+	// ---------- Transposition, scales, and everything that follows the key ----------
+	var selectedChord = "G", scaleKind = 0, bpm = 80, refHz = 440;
+	function scaleDefs() {
+		var root = keyIndex();
+		return [{ name: spell(root) + " major", root: root, steps: [0, 2, 4, 5, 7, 9, 11], qual: ["", "m", "m", "", "", "m", "dim"] },
+			{ name: spell(root) + " major pentatonic", root: root, steps: [0, 2, 4, 7, 9] },
+			{ name: spell(root + 9) + " minor pentatonic", root: (root + 9) % 12, steps: [0, 3, 5, 7, 10] }];
 	}
-	var selectedChord = "G";
+	function renderShapes() {
+		var h = "";
+		songChords.forEach(function (c) { var m = /^([A-G])(.*)$/.exec(c); h += '<div class="shape' + (c === selectedChord ? " sel" : "") + '"><b>' + tr(c) + '</b>' + diagram((idx[m[1]] + offset + 24) % 12, m[2]) + '</div>'; });
+		$("shapes-row").innerHTML = h;
+	}
 	function renderScale() {
-		var root = keyIndex(), steps = [0, 2, 4, 5, 7, 9, 11], notes = steps.map(function (s) { return spell(root + s); });
-		d.getElementById("scale-title").innerHTML = notes[0] + ' major <small>Ionian</small>';
-		d.getElementById("scale-sub").textContent = "Fits the song’s chords. Relative minor: " + spell(root + 9) + " natural minor.";
-		d.getElementById("scale-notes").innerHTML = notes.map(function (n) { return "<span>" + n + "</span>"; }).join("");
-		var qual = ["", "m", "m", "", "", "m", "dim"];
-		d.getElementById("scale-chips").innerHTML = notes.map(function (n, i) { return "<span>" + n + qual[i] + "</span>"; }).join("");
+		var defs = scaleDefs(), sc = defs[scaleKind], notes = sc.steps.map(function (s) { return spell(sc.root + s); });
+		$("sv-scales").innerHTML = defs.map(function (x, i) { return '<span' + (i === scaleKind ? ' class="on"' : '') + '>' + x.name + '</span>'; }).join("");
+		$("scale-title").innerHTML = sc.name + (scaleKind === 0 ? ' <small>Ionian</small>' : '');
+		$("scale-sub").textContent = scaleKind === 0 ? "Fits the whole song. Relative minor: " + spell(sc.root + 9) + " natural minor." : "Fits the whole song, for melodies and solos.";
+		$("scale-notes").innerHTML = notes.map(function (n) { return "<span>" + n + "</span>"; }).join("");
+		$("scale-chips").innerHTML = sc.qual ? notes.map(function (n, i) { return "<span>" + n + sc.qual[i] + "</span>"; }).join("") : "";
 		var strings = [4, 9, 2, 7, 11, 4], frets = 12, w = 300, x0 = 14, fw = (w - x0 - 6) / frets, y0 = 10, sh = 11, h = '<svg class="fretboard" viewBox="0 0 ' + w + ' 84">';
 		for (var f = 0; f <= frets; f++) h += '<line x1="' + (x0 + f * fw) + '" y1="' + y0 + '" x2="' + (x0 + f * fw) + '" y2="' + (y0 + 5 * sh) + '"' + (f === 0 ? ' style="stroke-width:3"' : '') + '/>';
 		for (var s = 0; s < 6; s++) h += '<line class="str" x1="' + x0 + '" y1="' + (y0 + s * sh) + '" x2="' + (x0 + frets * fw) + '" y2="' + (y0 + s * sh) + '"/>';
 		for (s = 0; s < 6; s++) for (f = 0; f <= frets; f++) {
-			var pc = (strings[5 - s] + f) % 12, deg = steps.indexOf((pc - root + 12) % 12);
+			var deg = sc.steps.indexOf(((strings[5 - s] + f) % 12 - sc.root + 12) % 12);
 			if (deg === -1) continue;
 			var cx = f === 0 ? x0 - 7 : x0 + (f - 0.5) * fw, cy = y0 + s * sh;
 			h += '<circle' + (deg === 0 ? ' class="root"' : '') + ' cx="' + cx + '" cy="' + cy + '" r="4.6"/><text' + (deg === 0 ? ' class="root"' : '') + ' x="' + cx + '" y="' + cy + '">' + (deg + 1) + '</text>';
 		}
 		[3, 5, 7, 9, 12].forEach(function (f) { h += '<text class="no" x="' + (x0 + (f - 0.5) * fw) + '" y="' + (y0 + 5 * sh + 12) + '">' + f + '</text>'; });
-		d.getElementById("fretboard").innerHTML = h + '</svg>';
+		$("fretboard").innerHTML = h + '</svg>';
 	}
 	function retranspose() {
 		screen.querySelectorAll(".c").forEach(function (c) { c.textContent = tr(c.dataset.c); });
 		screen.querySelectorAll(".k").forEach(function (k) { k.textContent = spell(7 + offset); });
-		renderShapes(selectedChord);
-		renderScale();
+		renderShapes(); renderScale(); renderEdLine();
+	}
+	function setBpm(v) {
+		bpm = clamp(v, 40, 220);
+		$("dock-bpm").textContent = "♩ " + bpm; $("mt-bpm").textContent = bpm;
+		var bar = (3 * 60 / bpm) + "s";
+		sv.style.setProperty("--bar", bar); col.style.setProperty("--bar", bar);
 	}
 	retranspose();
 
 	// ---------- Sheets over the song ----------
-	var sheet = null;
+	var sheet = null, tunerTimer = null;
 	function setSheet(name) {
+		if (sheet === name) return;
 		sheet = name;
 		if (name) sv.dataset.sheet = name; else delete sv.dataset.sheet;
 		sv.classList.toggle("ticking", name === "metronome" || playing);
-		d.querySelectorAll("#tool-pills button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.sheet === name); });
 		if (name === "tuner") startTuner(); else stopTuner();
 	}
-	var tunerTimer = null;
 	function startTuner() {
 		stopTuner();
-		var names = ["E", "A", "D", "G", "B", "E"], spans = d.querySelectorAll("#strings span"), needle = d.getElementById("needle"), str = 0, k = 0;
-		var path = [-34, -20, -12, -6, 3, -2, 0, 0];
+		var names = ["E", "A", "D", "G", "B", "E"], spans = d.querySelectorAll("#strings span"), needle = $("needle"), str = 0, k = 0, path = [-34, -20, -12, -6, 3, -2, 0, 0];
 		function step() {
 			spans.forEach(function (s, i) { s.classList.toggle("ok", i < str); s.classList.toggle("cur", i === str); });
 			if (str >= 6) { str = 0; k = 0; return; }
 			var c = path[k];
 			needle.style.transform = "rotate(" + (c * 1.4) + "deg)";
-			d.getElementById("tuner-note").firstChild.nodeValue = names[str];
-			d.getElementById("tuner-cents").textContent = c === 0 ? "In tune" : (c > 0 ? "+" : "−") + Math.abs(c) + " cents";
+			$("tuner-note").firstChild.nodeValue = names[str];
+			$("tuner-cents").textContent = c === 0 ? "In tune" : (c > 0 ? "+" : "−") + Math.abs(c) + " cents";
 			if (++k >= path.length) { k = 0; str++; }
 		}
 		step();
@@ -828,146 +1144,285 @@ html, body { overflow-x: clip; }
 	}
 	function stopTuner() { clearInterval(tunerTimer); tunerTimer = null; }
 
-	sv.addEventListener("click", function (e) {
-		var t = e.target;
-		if (current && current.dataset.key === "tools") {
-			if (t.closest("[data-close]")) { setSheet(null); return; }
-			var chord = t.closest("b.c");
-			if (chord) { selectedChord = songChords.indexOf(chord.dataset.c) !== -1 ? chord.dataset.c : selectedChord; renderShapes(selectedChord); setSheet("chords"); current.dataset.sheet = "chords"; return; }
-			if (t.closest(".sv-key")) { setSheet("scales"); current.dataset.sheet = "scales"; return; }
-			if (t.closest(".sv-dock") || t.closest("#mt-play")) { var on = sheet !== "metronome"; setSheet(on ? "metronome" : null); current.dataset.sheet = on ? "metronome" : ""; return; }
-		}
-		if (current && current.dataset.key === "backing" && (t.closest(".sv-gridplay") || t.closest(".sv-dock"))) { setPlaying(!playing); return; }
-		if (current && current.dataset.key === "read" && t.closest("#sv-cols")) turnPage(1);
-	});
-
 	// ---------- Page turns ----------
-	var page = 0;
-	function pageCount() { var gap = parseFloat(getComputedStyle(cols).columnGap) || 0; return Math.max(1, Math.round((cols.scrollWidth + gap) / (cols.clientWidth + gap))); }
+	var page = 0, textSizes = [1, 1.2, 1.5, 2], sizeIndex = 0;
+	function gapOf() { return parseFloat(getComputedStyle(cols).columnGap) || 0; }
+	function pageCount() { var g = gapOf(); return Math.max(1, Math.round((cols.scrollWidth + g) / (cols.clientWidth + g))); }
 	function showPage() {
-		var gap = parseFloat(getComputedStyle(cols).columnGap) || 0, n = pageCount();
-		page = Math.min(page, n - 1);
-		cols.style.transform = page ? "translateX(" + (-(cols.clientWidth + gap) * page) + "px)" : "";
-		d.getElementById("sv-page").textContent = n > 1 ? (page + 1) + " / " + n : "";
+		var n = pageCount(); page = Math.min(page, n - 1);
+		cols.style.transform = page ? "translateX(" + (-(cols.clientWidth + gapOf()) * page) + "px)" : "";
+		$("sv-page").textContent = n > 1 ? (page + 1) + " / " + n : "";
 	}
-	function turnPage(dir) { var n = pageCount(); page = (page + dir + n) % n; showPage(); }
-
-	// ---------- Chapter 1: the flow plays by itself ----------
-	var webSteps = d.querySelectorAll("#web-steps li");
-	var webTimers = [], webRunning = false;
-	function webStep(n) { webSteps.forEach(function (li, i) { li.classList.toggle("on", i === n); li.classList.toggle("done", i < n); }); }
-	function webReset() {
-		webTimers.forEach(clearTimeout); webTimers = [];
-		web.classList.add("instant");
-		web.className = "web instant";
-		d.getElementById("import-field").textContent = "Paste a web address";
-		d.getElementById("import-field").classList.remove("filled");
-		void web.offsetWidth;
-		web.classList.remove("instant");
-		webStep(-1);
-	}
-	function webShowScreen(key) { byKey.web.dataset.screen = key; if (current === byKey.web) render(); }
-	function webFinal() { webReset(); web.classList.add("clean"); webShowScreen("song"); webStep(3); }
-	function webPlay() {
-		webReset(); webRunning = true; webShowScreen("web");
-		var at = function (ms, fn) { webTimers.push(setTimeout(fn, ms)); };
-		at(500, function () { web.classList.add("pop1"); });
-		at(1100, function () { web.classList.add("pop2"); });
-		at(1800, function () { web.classList.add("pop3"); });
-		at(2900, function () { webStep(0); web.classList.add("copied"); });
-		at(4300, function () { webStep(1); web.classList.remove("copied"); web.classList.add("importing"); });
-		at(5000, function () { var f = d.getElementById("import-field"); f.textContent = "chords-and-tabs.example/t/traditional/amazing-grace-chords-v3"; f.classList.add("filled"); });
-		at(5700, function () { d.getElementById("import-go").classList.add("press"); });
-		at(5900, function () { d.getElementById("import-go").classList.remove("press"); web.classList.add("clean"); });
-		at(7100, function () { webStep(2); webShowScreen("song"); });
-		at(11500, function () { webShowScreen("web"); });
-		at(12000, webPlay);
-	}
-	function webStop() { webRunning = false; webReset(); webShowScreen("web"); }
-
-	// ---------- The sharing chapter: setlist, a link, and a PDF ----------
-	var shareSteps = d.getElementById("share-steps"), shareTimers = [];
-	function shareStep(n) { shareSteps.querySelectorAll("li").forEach(function (li, i) { li.classList.toggle("on", i === n); li.classList.toggle("done", i < n); }); }
-	function shareReset() { shareTimers.forEach(clearTimeout); shareTimers = []; sl.classList.remove("sheet-open", "link-open"); d.getElementById("share-btn").classList.remove("press"); d.getElementById("opt-link").classList.remove("press"); shareStep(-1); }
-	function sharePlay() {
-		shareReset(); var ch = byKey.share; ch.dataset.screen = "setlist"; ch.dataset.shape = "phone"; render();
-		var at = function (ms, fn) { shareTimers.push(setTimeout(fn, ms)); };
-		at(700, function () { d.getElementById("share-btn").classList.add("press"); shareStep(0); });
-		at(1000, function () { d.getElementById("share-btn").classList.remove("press"); sl.classList.add("sheet-open"); });
-		at(2200, function () { d.getElementById("opt-link").classList.add("press"); });
-		at(2700, function () { sl.classList.remove("sheet-open"); d.getElementById("opt-link").classList.remove("press"); sl.classList.add("link-open"); shareStep(1); });
-		at(5600, function () { ch.dataset.screen = "linkpage"; render(); shareStep(2); });
-		at(9600, function () { ch.dataset.screen = "setlist"; sl.classList.remove("link-open"); render(); });
-		at(10400, sharePlay);
-	}
-	var shareMode = "setlist";
-	function setShareMode(mode) {
-		shareMode = mode; shareReset();
-		var ch = byKey.share;
-		shareSteps.hidden = mode !== "link";
-		d.querySelectorAll("#set-pills button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === mode); });
-		if (mode === "link") { if (reduced.matches) { ch.dataset.screen = "linkpage"; shareStep(2); render(); } else sharePlay(); }
-		else { ch.dataset.screen = mode === "pdf" ? "pdf" : "setlist"; ch.dataset.shape = mode === "pdf" ? "tablet" : "phone"; render(); }
-	}
-	d.getElementById("set-pills").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) setShareMode(b.dataset.mode); });
-	sl.addEventListener("click", function (e) {
-		var row = e.target.closest(".sl-row");
-		if (row && current === byKey.share && shareMode === "setlist") sl.querySelectorAll(".sl-row").forEach(function (r) { r.classList.toggle("cur", r === row); });
-	});
-
-	// ---------- Controls in the copy ----------
-	function pills(id, onPick) {
-		var group = d.getElementById(id);
-		group.addEventListener("click", function (e) {
-			var b = e.target.closest("button");
-			if (!b) return;
-			group.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-			onPick(b, b.closest(".chapter"));
-			render();
-		});
-	}
-	var textSize = "1";
-	pills("sizes", function (b) { textSize = b.dataset.size; page = 0; });
-	pills("shapes", function (b, ch) { ch.dataset.shape = b.dataset.shape; page = 0; });
-	pills("tool-pills", function (b, ch) { ch.dataset.sheet = b.dataset.sheet; });
-	d.querySelectorAll(".transpose button").forEach(function (b) {
-		b.addEventListener("click", function () {
-			offset = b.dataset.step ? clamp(offset + +b.dataset.step, -11, 11) : 0;
-			d.getElementById("transpose-value").textContent = (offset > 0 ? "+" : "") + offset + " · " + spell(7 + offset);
-			retranspose();
-			render();
-		});
-	});
 
 	// ---------- The backing's playhead, shared by the song's grid and the Groovebox ----------
 	var playing = false, tickNo = 0, timer = null;
-	var gridCells = screen.querySelectorAll(".sv-bar-cell, .gb-lane div");
-	var stepCells = screen.querySelectorAll(".gb-cell");
+	var gridCells = screen.querySelectorAll(".sv-bar-cell, .gb-lane div"), stepCells = screen.querySelectorAll(".gb-cell");
 	function tick() {
 		var bar = Math.floor(tickNo / 6) % 16, step = tickNo % 12;
 		gridCells.forEach(function (c) { c.classList.toggle("now", +c.dataset.bar === bar); });
 		stepCells.forEach(function (c) { c.classList.toggle("now", +c.dataset.step === step); });
 		tickNo++;
 	}
-	var playButtons = d.querySelectorAll("[data-play]");
 	function setPlaying(on) {
-		playing = on;
-		clearInterval(timer);
-		playButtons.forEach(function (b) {
-			b.querySelector("span").textContent = on ? "Stop" : "Play";
-			b.querySelector("svg").innerHTML = on ? '<path d="M6 5h12v14H6z"/>' : '<path d="M7 4.5v15l12-7.5z"/>';
-		});
-		screen.querySelectorAll(".sv-gridplay, .gb-play, .sv-dock .pl").forEach(function (p) { p.textContent = on ? "■" : "▶"; });
+		playing = on; clearInterval(timer);
+		screen.querySelectorAll(".sv-gridplay, .gb-play").forEach(function (p) { p.textContent = on ? "■" : "▶"; });
 		sv.classList.toggle("ticking", on || sheet === "metronome");
 		if (on) { tick(); timer = setInterval(tick, 60000 / 80 / 2); }
 		else { tickNo = 0; gridCells.forEach(function (c) { c.classList.remove("now"); }); stepCells.forEach(function (c) { c.classList.remove("now"); }); }
+		refreshLoupe();
 	}
-	playButtons.forEach(function (b) { b.addEventListener("click", function () { setPlaying(!playing); }); });
-	d.querySelector(".gb").addEventListener("click", function (e) {
-		if (current !== byKey.groove) return;
-		if (e.target.closest(".gb-play")) { setPlaying(!playing); return; }
-		var cell = e.target.closest(".gb-cell[data-live]");
-		if (cell) { if (cell.classList.contains("acc")) cell.classList.remove("acc"); else cell.classList.toggle("hit"); }
+
+	// ---------- Taps inside the device: only what the chapter shows ----------
+	screen.addEventListener("click", function (e) {
+		var t = e.target, key = current && current.dataset.key;
+		if (key === "read" && t.closest("#sv-cols")) { var n = pageCount(); page = (page + 1) % n; showPage(); }
+		if (key === "tools") {
+			var ch = t.closest("b.c");
+			if (ch) { if (songChords.indexOf(ch.dataset.c) !== -1) selectedChord = ch.dataset.c; renderShapes(); selectTab("tools", "chords"); }
+		}
+		if (key === "backing") {
+			var cell = t.closest(".gb-cell[data-live]");
+			if (cell) { if (cell.classList.contains("acc")) cell.classList.remove("acc"); else cell.classList.toggle("hit"); }
+		}
+		if (key === "share" && current.dataset.tab === "setlist") {
+			var row = t.closest(".sl-row");
+			if (row) $("sl").querySelectorAll(".sl-row").forEach(function (r) { r.classList.toggle("cur", r === row); });
+		}
+	});
+
+	// ---------- The loupe ----------
+	var loupe = $("loupe"), ring = $("ring"), wire = $("wire"), wireLine = $("wire-line"), loupeKey = null, loupeTarget = null;
+	function lbtn(act, label, cls) { return '<button type="button" class="lbtn' + (cls ? " " + cls : "") + '" data-act="' + act + '">' + label + '</button>'; }
+	function loupeSpec() {
+		if (!current || morphT < 0.98) return null;
+		var key = current.dataset.key, tab = current.dataset.tab;
+		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">Drag the chords</p><div class="ld-line" id="ld-line"></div><p class="hint" id="ld-hint"></p>', bind: bindEditor };
+		if (key === "read") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">Text size</p><div class="loupe-row">' + lbtn("size-", "A−") + '<span class="lval" id="lv">' + Math.round(textSizes[sizeIndex] * 100) + '%<small>' + textCols() + '</small></span>' + lbtn("size+", "A+") + '</div>' };
+		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">Transpose</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">Key of <b>' + spell(7 + offset) + '</b><small>' + (offset ? "Written in G" : "As written") + '</small></span>' + lbtn("key+", "+") + '</div>' };
+		if (key === "tools" && tab === "scales") return { key: "scales", target: $("sv-scales"), html: '<p class="loupe-label">Scales that fit this song</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
+		if (key === "tools" && tab === "metronome") return { key: "metro", target: sv.querySelector(".sv-dock"), html: '<p class="loupe-label">Metronome</p><div class="loupe-row">' + lbtn("bpm-", "−") + '<span class="lval">♩ ' + bpm + '<small>3/4 · BPM</small></span>' + lbtn("bpm+", "+") + '</div><div class="loupe-row" style="margin-top:12px"><span class="lbeats"><i></i><i></i><i></i></span>' + lbtn("metro", metroOn ? "■" : "▶", "primary") + '</div>', after: function () { loupe.classList.toggle("ticking-l", metroOn); } };
+		if (key === "tools" && tab === "tuner") return { key: "tuner", target: $("tuner-ref"), html: '<p class="loupe-label">Reference pitch</p><div class="loupe-row">' + lbtn("hz-", "−") + '<span class="lval">A4 = <b>' + refHz + '</b> Hz<small>415 to 466 Hz</small></span>' + lbtn("hz+", "+") + '</div>' };
+		if (key === "backing") return { key: "backing", target: screen.querySelector(tab === "groove" ? ".gb-play" : ".sv-gridplay"), html: '<p class="loupe-label">Backing</p><div class="loupe-row">' + lbtn("play", playing ? "■ Stop" : "▶ Play", "primary") + '<span class="lval">Waltz<small>3/4 · 80 BPM</small></span></div>' };
+		if (key === "share" && tab === "link" && shareStage >= 2) return { key: "qr", target: $("qr-small"), html: '<p class="loupe-label">Amazing Grace</p><div class="qr-big">' + qrSVG(SHARE_LINK) + '</div><div class="loupe-row"><a class="lbtn primary" href="' + esc(SHARE_LINK) + '" target="_blank" rel="noopener">Open the link</a></div><p class="hint">Scan it with your phone’s camera.</p>' };
+		return null;
+	}
+	function textCols() { return textSizes[sizeIndex] === 1 ? "As many columns as fit" : "Fewer, larger columns"; }
+	var metroOn = true;
+	loupe.addEventListener("click", function (e) {
+		var b = e.target.closest("[data-act]"); if (!b) return;
+		var a = b.dataset.act;
+		if (a === "size-" || a === "size+") { sizeIndex = clamp(sizeIndex + (a === "size+" ? 1 : -1), 0, textSizes.length - 1); page = 0; applySize(); }
+		if (a === "key-" || a === "key+") { offset = clamp(offset + (a === "key+" ? 1 : -1), -11, 11); retranspose(); }
+		if (a === "scale") { scaleKind = +b.dataset.i; renderScale(); }
+		if (a === "bpm-" || a === "bpm+") setBpm(bpm + (a === "bpm+" ? 4 : -4));
+		if (a === "metro") { metroOn = !metroOn; sv.classList.toggle("ticking", metroOn || playing); }
+		if (a === "hz-" || a === "hz+") { refHz = clamp(refHz + (a === "hz+" ? 1 : -1), 415, 466); $("tuner-ref").textContent = "Guitar · Standard · A4 = " + refHz + " Hz"; }
+		if (a === "play") setPlaying(!playing);
+		refreshLoupe(); chipFor();
+	});
+	function applySize() {
+		var ts = textSizes[sizeIndex];
+		sv.style.setProperty("--ts", ts); $("sv-size-v").textContent = Math.round(ts * 100) + "%";
+		requestAnimationFrame(function () { showPage(); placeLoupe(); });
+	}
+	function refreshLoupe(force) {
+		var spec = loupeSpec();
+		if (!spec) { loupeKey = null; loupeTarget = null; [loupe, ring, wire].forEach(function (x) { x.classList.remove("on"); }); return; }
+		loupeTarget = spec.target;
+		if (spec.key === "editor" && loupeKey === "editor" && !force) { placeLoupe(); return; }
+		loupeKey = spec.key;
+		loupe.style.maxWidth = spec.wide ? "480px" : "";
+		loupe.innerHTML = spec.html;
+		if (spec.bind) spec.bind();
+		if (spec.after) spec.after();
+		[loupe, ring, wire].forEach(function (x) { x.classList.add("on"); });
+		placeLoupe();
+	}
+	function placeLoupe() {
+		if (!loupeTarget) return;
+		var c = col.getBoundingClientRect(), t = loupeTarget.getBoundingClientRect(), dv = screen.getBoundingClientRect();
+		var pad = 6, lw = loupe.offsetWidth, lh = loupe.offsetHeight;
+		ring.style.left = (t.left - c.left - pad) + "px"; ring.style.top = (t.top - c.top - pad) + "px";
+		ring.style.width = (t.width + 2 * pad) + "px"; ring.style.height = (t.height + 2 * pad) + "px";
+		var x, y, wx1, wy1, wx2, wy2;
+		if (narrowQuery.matches) {
+			x = (c.width - lw) / 2; y = dv.bottom - c.top - lh - 10;
+			if (t.bottom - c.top > y - 10) y = dv.top - c.top + 10;
+		} else {
+			// Beside the device where there is room for it, otherwise overlapping its edge.
+			var beside = dv.left - c.left - lw - 28, right = dv.right - c.left + 28;
+			var over = beside < -24 && right + lw > c.width + 72;
+			x = !over ? (beside >= -24 ? beside : right) : Math.max(dv.left - c.left - lw * 0.42, -16);
+			y = clamp(t.top + t.height / 2 - c.top - lh / 2, Math.min(dv.top - c.top + 10, 0), Math.max(dv.bottom - c.top - lh - 10, 0));
+			// Over the device, the loupe takes the half the target is not in.
+			if (over) y = t.top + t.height / 2 > dv.top + dv.height / 2 ? dv.top - c.top + 16 : dv.bottom - c.top - lh - 16;
+			if (x === right) { wx1 = t.right - c.left + pad; wy1 = t.top - c.top + t.height / 2; wx2 = x; wy2 = y + lh / 2; }
+			else if (!over && t.left - c.left - pad < x + lw + 24) {
+				var below = t.bottom - c.top + 36;
+				y = below + lh < dv.bottom - c.top ? below : t.top - c.top - lh - 36;
+				x = clamp(t.left - c.left + t.width / 2 - lw / 2, dv.left - c.left - lw * 0.42, dv.right - c.left - lw * 0.6);
+				wx1 = t.left - c.left + t.width / 2; wy1 = y > t.top - c.top ? t.bottom - c.top + pad : t.top - c.top - pad;
+				wx2 = x + lw / 2; wy2 = y > t.top - c.top ? y : y + lh;
+			} else if (over) { wx1 = t.left - c.left + t.width / 2; wy1 = y < t.top - c.top ? t.top - c.top - pad : t.bottom - c.top + pad; wx2 = clamp(wx1, x + 24, x + lw - 24); wy2 = y < t.top - c.top ? y + lh : y; }
+			else { wx1 = t.left - c.left - pad; wy1 = t.top - c.top + t.height / 2; wx2 = x + lw; wy2 = y + lh / 2; }
+			wireLine.setAttribute("x1", wx1); wireLine.setAttribute("y1", wy1); wireLine.setAttribute("x2", wx2); wireLine.setAttribute("y2", wy2);
+		}
+		loupe.style.left = x + "px"; loupe.style.top = y + "px";
+	}
+	function followLoupe(ms) { var end = performance.now() + ms; (function f() { placeLoupe(); placeCard(); if (performance.now() < end) requestAnimationFrame(f); }()); }
+
+	// The editor's line in the loupe: chords dragged onto syllables, written back to the line in the device.
+	function bindEditor() {
+		var line = $("ld-line");
+		line.innerHTML = edLine.syl.map(function (s, i) { return '<span class="syl" data-i="' + i + '">' + esc(s) + '</span>'; }).join("");
+		var syls = [].slice.call(line.querySelectorAll(".syl"));
+		function hint() {
+			var c = edLine.chords[2];
+			$("ld-hint").textContent = c[0] === 5 ? "That’s it. The chord stays on its syllable when you transpose." : "The " + tr(c[1]) + " belongs on “sweet”.";
+		}
+		function place() {
+			line.querySelectorAll(".ld-chip").forEach(function (x) { x.remove(); });
+			edLine.chords.forEach(function (c, n) {
+				var el = d.createElement("span");
+				el.className = "ld-chip" + (n === 2 && c[0] !== 5 ? " wrong" : "");
+				el.textContent = tr(c[1]); el.dataset.n = n;
+				el.style.left = syls[c[0]].offsetLeft + "px";
+				line.appendChild(el);
+				drag(el, n);
+			});
+			hint(); renderEdLine();
+		}
+		function nearest(x) { var best = 0, bd = 1e9; syls.forEach(function (s, i) { var dd = Math.abs(s.offsetLeft - x); if (dd < bd) { bd = dd; best = i; } }); return best; }
+		function drag(el, n) {
+			el.addEventListener("pointerdown", function (e) {
+				e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add("dragging"); el.classList.remove("wrong");
+				var start = e.clientX, left0 = el.offsetLeft, target = edLine.chords[n][0];
+				function move(ev) {
+					var x = left0 + ev.clientX - start; el.style.left = x + "px";
+					target = nearest(x); syls.forEach(function (s, i) { s.classList.toggle("target", i === target); });
+				}
+				function up() {
+					el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
+					syls.forEach(function (s) { s.classList.remove("target"); });
+					var taken = edLine.chords.some(function (c, m) { return m !== n && c[0] === target; });
+					if (!taken) { edLine.chords[n][0] = target; edLine.moved = n; }
+					place();
+				}
+				el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+			});
+		}
+		requestAnimationFrame(place);
+	}
+
+	// ---------- Chapter 1: songs coming in from everywhere, one source after another ----------
+	var srcOrder = ["web", "clip", "doc", "cho", "backup"], srcDur = { web: 8000, clip: 6500, doc: 5500, cho: 5500, backup: 7000 };
+	var importTimers = [], importRunning = false, activeCard = null, cardState = "";
+	function at(list, ms, fn) { list.push(setTimeout(fn, ms)); }
+	function clearImport() {
+		importTimers.forEach(clearTimeout); importTimers = [];
+		Object.keys(cards).forEach(function (k) { cards[k].className = "src"; });
+		cursor.classList.remove("on");
+		lib.classList.remove("importing", "dropping", "restoring");
+		srcWeb.className = "web instant"; void srcWeb.offsetWidth; srcWeb.classList.remove("instant");
+		$("import-field").textContent = "Paste a web address"; $("import-field").classList.remove("filled");
+		activeCard = null; cardState = "";
+	}
+	function placeCard() {
+		if (!activeCard) return;
+		var c = col.getBoundingClientRect(), dv = screen.getBoundingClientRect(), narrow = narrowQuery.matches;
+		var w = narrow ? c.width * 0.5 : clamp(dv.width * 0.42, 220, 330);
+		activeCard.style.setProperty("--w", w + "px");
+		var h = activeCard.offsetHeight, x, y;
+		if (cardState === "fly") { x = dv.left - c.left + dv.width * 0.35 - w / 2; y = dv.top - c.top + dv.height * 0.12; }
+		else if (cardState === "drag") { x = dv.left - c.left + dv.width * 0.55 - w / 2; y = dv.top - c.top + dv.height * 0.45 - h / 2; }
+		else if (narrow) { x = 10; y = dv.bottom - c.top - h - 8; }
+		else { x = dv.left - c.left - w * 0.38; y = dv.top - c.top + dv.height * 0.28; }
+		activeCard.style.left = x + "px"; activeCard.style.top = y + "px";
+		cursor.style.left = (x + w * 0.62) + "px"; cursor.style.top = (y + h * 0.55) + "px";
+	}
+	function cardTo(state) { cardState = state; activeCard.classList.toggle("drag", state === "drag"); activeCard.classList.toggle("fly", state === "fly"); placeCard(); }
+	function runSource(key) {
+		clearImport();
+		if (key === "web") libReset();
+		setTabUI("import", key, true);
+		var T = importTimers, card = cards[key], s = sources[key];
+		activeCard = card; cardState = ""; placeCard();
+		at(T, 50, function () { card.classList.add("on"); });
+		var imported = function () { if (s.song) { addRow(s.song); flashChip("Imported: " + s.song[0]); } };
+		if (key === "web") {
+			at(T, 500, function () { srcWeb.classList.add("pop1"); });
+			at(T, 900, function () { srcWeb.classList.add("pop2"); });
+			at(T, 1300, function () { srcWeb.classList.add("pop3"); });
+			at(T, 2200, function () { srcWeb.classList.add("copied"); });
+			at(T, 3200, function () { srcWeb.classList.remove("copied"); lib.classList.add("importing"); });
+			at(T, 3800, function () { var f = $("import-field"); f.textContent = "chords-and-tabs.example/t/traditional/amazing-grace"; f.classList.add("filled"); });
+			at(T, 4500, function () { $("import-go").classList.add("press"); });
+			at(T, 4700, function () { $("import-go").classList.remove("press"); srcWeb.classList.add("clean"); lib.classList.remove("importing"); });
+			at(T, 5600, function () { cardTo("fly"); });
+			at(T, 6100, imported);
+		} else if (key === "clip") {
+			at(T, 900, function () { $("clip-text").innerHTML = "<mark>" + $("clip-text").textContent.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</mark>"; });
+			at(T, 1700, function () { card.classList.add("copied"); });
+			at(T, 2600, function () { card.classList.remove("copied"); lib.classList.add("importing"); var f = $("import-field"); f.textContent = "Pasted text: Scarborough Fair, 8 lines"; f.classList.add("filled"); });
+			at(T, 3300, function () { $("import-go").classList.add("press"); });
+			at(T, 3500, function () { $("import-go").classList.remove("press"); lib.classList.remove("importing"); cardTo("fly"); $("clip-text").textContent = $("clip-text").textContent; });
+			at(T, 4000, imported);
+		} else {
+			at(T, 700, function () { cursor.classList.add("on"); });
+			at(T, 1100, function () { cardTo("drag"); lib.classList.add("dropping"); });
+			at(T, 2100, function () { cursor.classList.remove("on"); lib.classList.remove("dropping"); cardTo("fly"); });
+			if (key === "backup") {
+				var extra = [["Wild Mountain Thyme", "Traditional", "D"], ["Down by the Salley Gardens", "W. B. Yeats", "D"], ["The Wild Rover", "Traditional", "G"], ["Whiskey in the Jar", "Traditional", "C"], ["The Leaving of Liverpool", "Traditional", "G"], ["Star of the County Down", "Traditional", "Em"]];
+				at(T, 2400, function () { lib.classList.add("restoring"); $("progress").style.setProperty("--done", "0%"); });
+				extra.forEach(function (s2, i) { at(T, 2700 + i * 320, function () { addRow(s2); $("progress").style.setProperty("--done", Math.round((i + 1) / extra.length * 100) + "%"); }); });
+				at(T, 2700 + extra.length * 320 + 300, function () { lib.classList.remove("restoring"); libCount += 30; $("lib-count").textContent = libCount + " songs"; flashChip("Imported 36 songs and 4 sets"); });
+			} else at(T, 2600, imported);
+		}
+		at(T, srcDur[key], function () { runSource(srcOrder[(srcOrder.indexOf(key) + 1) % srcOrder.length]); });
+	}
+	var chipTimer;
+	function flashChip(text) { chip.textContent = text; chip.classList.add("on"); clearTimeout(chipTimer); chipTimer = setTimeout(function () { chip.classList.remove("on"); }, 2200); }
+	function importStart(key) { importRunning = true; if (reduced.matches) { clearImport(); setTabUI("import", key || "web", false); return; } runSource(key || "web"); }
+	function importStop() { importRunning = false; clearImport(); setTabUI("import", "web", false); }
+
+	// ---------- Sharing a song as a link, with a real QR code ----------
+	var shareTimers = [], shareStage = 0;
+	function shareStep(n) { $("share-steps").querySelectorAll("li").forEach(function (li, i) { li.classList.toggle("on", i === n); li.classList.toggle("done", i < n); }); }
+	function shareReset() { shareTimers.forEach(clearTimeout); shareTimers = []; shareStage = 0; $("sv-share").classList.remove("press"); $("opt-link").classList.remove("press"); shareStep(-1); }
+	function sharePlay() {
+		shareReset();
+		if (reduced.matches) { shareStage = 2; setSheet("link"); shareStep(2); refreshLoupe(); return; }
+		setSheet(null);
+		at(shareTimers, 600, function () { $("sv-share").classList.add("press"); shareStep(0); });
+		at(shareTimers, 900, function () { $("sv-share").classList.remove("press"); setSheet("share"); shareStage = 1; });
+		at(shareTimers, 2000, function () { $("opt-link").classList.add("press"); });
+		at(shareTimers, 2400, function () { $("opt-link").classList.remove("press"); setSheet("link"); shareStep(1); });
+		at(shareTimers, 3300, function () { shareStage = 2; shareStep(2); refreshLoupe(); });
+	}
+
+	// ---------- Tabs ----------
+	function setTabUI(chKey, tab, running) {
+		var ch = byKey[chKey]; ch.dataset.tab = tab;
+		var bar = ch.querySelector(".tabs");
+		bar.querySelectorAll("button").forEach(function (b) {
+			var on = b.dataset.tab === tab; b.setAttribute("aria-selected", on);
+			if (on && bar.classList.contains("auto")) { b.style.setProperty("--dur", srcDur[tab] + "ms"); b.style.animation = "none"; b.offsetWidth; b.style.animation = ""; b.classList.toggle("paused", !running); }
+		});
+		ch.querySelectorAll(".panel").forEach(function (p) { p.hidden = p.dataset.panel !== tab; });
+	}
+	function selectTab(chKey, tab) {
+		setTabUI(chKey, tab, chKey === "import" && importRunning);
+		if (chKey === "import" && importRunning) runSource(tab);
+		if (chKey === "share") { shareReset(); if (tab === "link") sharePlay(); }
+		render();
+	}
+	d.querySelectorAll(".tabs").forEach(function (bar) {
+		bar.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) selectTab(bar.dataset.tabs, b.dataset.tab); });
+	});
+	d.getElementById("shapes").addEventListener("click", function (e) {
+		var b = e.target.closest("button"); if (!b) return;
+		this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+		byKey.read.dataset.shape = b.dataset.shape; page = 0; render();
 	});
 
 	// ---------- The site's colors: Campfire's own at the top and the bottom, an accent of its own for each chapter ----------
@@ -982,26 +1437,20 @@ html, body { overflow-x: clip; }
 	var neutrals = { light: { on: "#2B2733", muted: "#625C6E", ov: "#C9C3D9", band: 60 }, dark: { on: "#D6D2DE", muted: "#A8A2B6", ov: "#494456", band: 30 } };
 	function vars(name, scheme) {
 		var c = accents[name][scheme === "dark" ? 1 : 0], n = neutrals[scheme];
-		return "--primary:" + c[0] + ";--on-primary:" + c[1] + ";--primary-container:" + c[2] + ";--on-primary-container:" + c[3] +
-			";--background:" + c[4] + ";--container-low:" + c[5] + ";--container-high:" + c[6] + ";--container:color-mix(in srgb," + c[5] + " 50%," + c[6] + ");--chord:" + c[0] +
-			";--on-background:" + n.on + ";--muted:" + n.muted + ";--outline-variant:" + n.ov + ";--band:color-mix(in srgb," + c[2] + " " + n.band + "%," + c[4] + ");";
+		return "--primary:" + c[0] + ";--on-primary:" + c[1] + ";--primary-container:" + c[2] + ";--on-primary-container:" + c[3] + ";--background:" + c[4] + ";--container-low:" + c[5] + ";--container-high:" + c[6] +
+			";--container:color-mix(in srgb," + c[5] + " 50%," + c[6] + ");--chord:" + c[0] + ";--on-background:" + n.on + ";--muted:" + n.muted + ";--outline-variant:" + n.ov + ";--band:color-mix(in srgb," + c[2] + " " + n.band + "%," + c[4] + ");";
 	}
 	var accentNow = null;
 	function applyAccent(name) {
 		if (name === accentNow) return;
 		accentNow = name;
-		d.getElementById("theme-style").textContent = name ? ":root{" + vars(name, "light") + "}@media (prefers-color-scheme: dark){:root{" + vars(name, "dark") + "}}" : "";
+		$("theme-style").textContent = name ? ":root{" + vars(name, "light") + "}@media (prefers-color-scheme: dark){:root{" + vars(name, "dark") + "}}" : "";
 	}
 
 	// ---------- Sizing the device to its shape ----------
-	var shapes = {
-		phone: { a: 450 / 978, pad: 12, r: 52, sr: 40, max: [340, 700] },
-		tablet: { a: 4 / 3, pad: 18, r: 30, sr: 12, max: [700, 525] },
-		laptop: { a: 1200 / 753, pad: 12, r: 18, sr: 6, max: [760, 477] }
-	};
+	var shapes = { phone: { a: 450 / 978, pad: 12, r: 52, sr: 40, max: [340, 700] }, tablet: { a: 4 / 3, pad: 18, r: 30, sr: 12, max: [700, 525] }, laptop: { a: 1200 / 753, pad: 12, r: 18, sr: 6, max: [760, 477] } };
 	function fit() {
-		var shape = shapes[device.dataset.shape], narrow = narrowQuery.matches;
-		var W, H, pad = narrow ? 0 : shape.pad;
+		var shape = shapes[device.dataset.shape], narrow = narrowQuery.matches, W, H, pad = narrow ? 0 : shape.pad;
 		if (narrow) { W = col.clientWidth - 32; H = Math.min(innerHeight * 0.4, 380); }
 		else { W = col.clientWidth - 16; if (device.dataset.shape === "laptop") W = W / 1.16; H = innerHeight - 73 - 120; }
 		var w = W - 2 * pad, h = H - 2 * pad;
@@ -1017,91 +1466,90 @@ html, body { overflow-x: clip; }
 		col.style.height = narrow ? Math.round(H + 26) + "px" : "";
 	}
 
-	// ---------- The hero's laptop becomes the tour's device ----------
+	// ---------- The hero's laptop is the tour's device: it leaves the hero, and the tablet and phone stay behind ----------
 	var morphT = 1;
 	function morph() {
-		if (narrowQuery.matches) { morphT = 1; device.style.transform = ""; heroTablet.style.cssText = heroPhone.style.cssText = ""; return; }
+		if (narrowQuery.matches) { morphT = 1; device.style.transform = ""; return; }
 		var end = tour.getBoundingClientRect().top + scrollY - 73;
 		morphT = clamp(scrollY / Math.max(1, end), 0, 1);
 		var e = morphT < 0.5 ? 2 * morphT * morphT : 1 - Math.pow(-2 * morphT + 2, 2) / 2;
-		// The device's own size may still be animating, so its place is taken from its target size around the slot's centre.
 		var lid = heroLid.getBoundingClientRect(), box = slot.getBoundingClientRect();
 		var W = parseFloat(device.style.width), H = parseFloat(device.style.height);
-		var left = box.left + box.width / 2 - W / 2, top = box.top + box.height / 2 - H / 2;
-		var s = lid.width / W, k = 1 - e;
+		var left = box.left + box.width / 2 - W / 2, top = box.top + box.height / 2 - H / 2, s = lid.width / W, k = 1 - e;
 		device.style.transform = k > 0.001 ? "translate(" + (lid.left - left) * k + "px," + (lid.top - top) * k + "px) scale(" + (s + (1 - s) * e) + ")" : "";
-		heroShot.style.opacity = clamp(1 - (morphT - 0.35) / 0.35, 0, 1);
-		var away = clamp(morphT * 1.8, 0, 1);
-		heroTablet.style.transform = "translate(" + (-away * 60) + "px," + (away * 80) + "px)";
-		heroPhone.style.transform = "translate(" + (away * 30) + "px," + (away * 120) + "px)";
-		heroTablet.style.opacity = heroPhone.style.opacity = 1 - away;
 	}
 
 	// ---------- Which chapter is being read ----------
 	var current = null;
-	function line() {
-		if (narrowQuery.matches) { var b = col.getBoundingClientRect().bottom; return b + (innerHeight - b) * 0.4; }
-		return innerHeight * 0.55;
-	}
+	function line() { if (narrowQuery.matches) { var b = col.getBoundingClientRect().bottom; return b + (innerHeight - b) * 0.4; } return innerHeight * 0.55; }
 	function pick() {
+		var wasMorph = morphT;
 		morph();
 		var y = line(), active = chapters[0];
 		chapters.forEach(function (c) { if (c.getBoundingClientRect().top < y) active = c; });
-		var inTour = morphT >= 0.98 && after.getBoundingClientRect().top > innerHeight * 0.6;
-		if (narrowQuery.matches) inTour = tour.getBoundingClientRect().top < 120 && after.getBoundingClientRect().top > innerHeight * 0.6;
+		var inTour = narrowQuery.matches ? tour.getBoundingClientRect().top < 120 : morphT >= 0.98;
+		inTour = inTour && after.getBoundingClientRect().top > innerHeight * 0.6;
 		applyAccent(inTour ? active.dataset.accent : null);
-		// The first chapter's flow runs only while it is the one in view, below the hero.
-		var webLive = inTour && active === byKey.web;
-		if (webLive && !webRunning) { if (reduced.matches) webFinal(); else webPlay(); webRunning = true; }
-		if (!webLive && webRunning) webStop();
+		var importLive = inTour && active === byKey.import;
+		if (importLive && !importRunning) importStart(byKey.import.dataset.tab);
+		if (!importLive && importRunning) importStop();
 		if (active !== current) { leave(current); current = active; render(); }
+		else if ((wasMorph >= 0.98) !== (morphT >= 0.98)) refreshLoupe(true);
 	}
 	function leave(ch) {
 		if (!ch) return;
-		if (ch.dataset.key === "share") setShareMode("setlist");
+		if (ch.dataset.key === "share") { shareReset(); setTabUI("share", "setlist", false); }
 		if (ch.dataset.key === "read") page = 0;
 	}
-
+	function screenFor(ch) {
+		var key = ch.dataset.key, tab = ch.dataset.tab;
+		if (key === "backing") return tab === "groove" ? ["groove", "laptop"] : ["song", "tablet"];
+		if (key === "share") return tab === "link" ? ["song", "phone"] : tab === "pdf" ? ["pdf", "tablet"] : ["setlist", "phone"];
+		return [ch.dataset.screen, ch.dataset.shape];
+	}
 	function render() {
 		if (!current) return;
 		chapters.forEach(function (c) { c.classList.toggle("active", c === current); });
-		var key = current.dataset.key, screenKey = current.dataset.screen;
+		var key = current.dataset.key, sc = screenFor(current);
 		screen.dataset.ch = key;
-		if (device.dataset.shape !== current.dataset.shape) { device.dataset.shape = current.dataset.shape; page = 0; }
+		if (device.dataset.shape !== sc[1]) { device.dataset.shape = sc[1]; page = 0; }
 		fit();
-		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === screenKey); });
-		sv.style.setProperty("--ts", key === "web" ? "1" : textSize);
-		setSheet(key === "tools" ? (current.dataset.sheet || null) : null);
+		screen.querySelectorAll(".layer").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
+		if (key === "tools") setSheet(current.dataset.tab);
+		else if (!(key === "share" && current.dataset.tab === "link")) setSheet(null);
+		sv.style.setProperty("--ts", key === "read" ? textSizes[sizeIndex] : 1);
 		if (key !== "read") page = 0;
 		requestAnimationFrame(showPage);
-		var label = "";
-		if (key === "tools" && offset !== 0) label = "Key: G → " + spell(7 + offset);
-		if (key === "read" && textSize !== "1") label = "Text size: " + Math.round(textSize * 100) + "%";
-		if (key === "web" && screenKey === "song") label = "Imported: Amazing Grace";
+		chipFor();
+		refreshLoupe(true);
+		followLoupe(800);
+	}
+	function chipFor() {
+		if (!current || current.dataset.key === "import") return;
+		var label = current.dataset.key === "tools" && offset ? "Key: G → " + spell(7 + offset) : "";
 		if (label) chip.textContent = label;
 		chip.classList.toggle("on", !!label);
 	}
 
 	var queued = false;
-	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; pick(); }); } }, { passive: true });
-	addEventListener("resize", function () { fit(); pick(); showPage(); });
+	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; pick(); placeLoupe(); placeCard(); }); } }, { passive: true });
+	addEventListener("resize", function () { fit(); pick(); showPage(); followLoupe(700); });
 	narrowQuery.addEventListener("change", function () { fit(); pick(); });
-	fit();
-	pick();
+	setBpm(80);
+	setTabUI("import", "web", false);
+	fit(); pick();
 	addEventListener("load", pick);
 	if (d.fonts) d.fonts.ready.then(pick);
 
-	// Review hook: ?ch=N (1 to 6) &play=1 &sheet=scales|metronome|tuner &share=link|pdf
+	// Review hook: ?ch=N (1 to 6) &tab=name
 	var q = new URLSearchParams(location.search);
-	if (q.get("sheet")) byKey.tools.dataset.sheet = q.get("sheet");
-	if (q.get("play")) setPlaying(true);
 	if (q.get("ch")) {
 		var target = chapters[+q.get("ch") - 1];
 		if (target) {
 			var top = target.getBoundingClientRect().top + scrollY;
 			scrollTo(0, narrowQuery.matches ? top - col.offsetHeight - 73 - 12 : top - innerHeight * 0.3 + (target.offsetHeight - innerHeight * 0.4) / 2);
 			pick();
-			if (q.get("share") && target === byKey.share) setShareMode(q.get("share"));
+			if (q.get("tab")) selectTab(target.dataset.key, q.get("tab"));
 		}
 	}
 }());

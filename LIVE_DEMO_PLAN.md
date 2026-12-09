@@ -1,6 +1,6 @@
 # Live demo home page: handover and rough plan
 
-Status on 2026-12-09: concept agreed in principle, three rounds of a static mockup made (round 3 awaiting review), no
+Status on 2026-12-09: concept agreed in principle, four rounds of a static mockup made (round 4 awaiting review), no
 code changed in either repository. This file is a working note, not part of the site; delete it once the work is done or moved elsewhere.
 
 ## The idea
@@ -25,41 +25,43 @@ from a cluttered chords web page to its backing track and the Groovebox.
 
 ## The mockup
 
-`mockup/index.html` (round 3), `mockup/index-v2.html` (round 2), and `mockup/index-v1.html` (round 1), on this branch
+`mockup/index.html` (round 4), with rounds 1 to 3 beside it as `index-v1.html` to `index-v3.html`, on this branch
 (`live-demo-plan`) only, so that neither they nor this file are published with `main`. `mockup/assets` is a symlink to
 `assets/`. Serve the repository locally (`python3 -m http.server`) and open `/mockup/`. `?ch=N` (1 to 6) opens it at a
-chapter; `&play=1`, `&sheet=scales|metronome|tuner`, and `&share=link|pdf` set its state.
+chapter, and `&tab=name` at one of its tabs.
 
-Everything in the device is faked: the song view and its sheets, the setlist, the share flow, the link page, the chords
-site, and the Groovebox are HTML stand-ins; the PDF export is a screenshot of another song; playback is silent. The
-Backing copy was written from `documentation/plans/backing-track.md` in the app's repository and has not been reviewed.
+Everything in the device is an HTML stand-in, except the PDF export, a screenshot of another song; playback is silent.
 
-Round 3, from the review of round 2:
+Decided in the reviews of rounds 3 and 4:
 
-- The live site's hero comes back with its three devices. Scrolling, the laptop moves and grows into the tour's device
-  while the tablet and phone fall away, and its setlists screenshot fades into the chords site.
-- The cue drops Songs and brings back Scales: Setlists, Metronome, Tuner, Chords, Scales, Backing.
-- The whole site changes accent per chapter (Teal, Blue, Orange, Green, Pink, Red), gliding between them, in the
-  visitor's light or dark scheme; the hero and everything after the tour keep Campfire's own colors. The theme chapter is
-  gone; "Light, dark, or sepia" is one line in "What else is in it".
-- Only what a chapter shows can be touched inside the device; everything else looks final and does nothing. This is the
-  model for the live app's demo mode: the director allows a few targets per stop.
+- The hero stays as on the live site. Its laptop is the tour's device from the start, showing the library, and slides
+  out of the hero as it scrolls; the tablet and phone stay behind and scroll away with it. No screen fades into another.
+- The cue: Setlists, Metronome, Tuner, Chords, Scales, Backing.
+- The whole site changes accent per chapter, in the visitor's light or dark scheme; the hero and everything after the
+  tour keep Campfire's own colors. No theme chapter.
+- **The loupe.** What a chapter lets you try is shown magnified beside the device (or over it where there is no room),
+  tied to its place in the app by a ring and a line, and it works: the app's own controls are too small to use there.
+  Everything else in the device looks final and does nothing. In the live version the loupe is the page's, driving
+  the app through the director.
+- Flows that a click would not show well play by themselves: the imports and the share link.
+- Sources of songs are small windows beside the device, labelled, so the invented chords site is not mistaken for
+  Campfire's own page.
 
-Chapters as of round 3:
+Chapters as of round 4:
 
-1. From a web page: plays by itself while in view, and starts over. Popups arrive, the address is copied, Campfire's
-   import bar rises with it pasted, the clutter falls away, and the song is left. Three numbered steps follow along.
-2. Columns that follow your text size: text size and device pills; tap the song to turn the page.
-3. Chords, scales, metronome, and tuner: transpose, and a sheet over the song for each. Chord diagrams follow the
-   transposition; tap a chord, the key, or the dock in the device.
-4. Backing tracks: Play lights the bars of the song's own grid.
-5. The Groovebox: the device widens, the step grid and chord lane come in; steps can be toggled.
-6. Setlists and sharing: Setlist, Share as a link (plays by itself: share sheet, QR code and link, the link page on the
-   other phone), and Print to PDF.
+1. Bring your songs in: tabs that play one after another (web pages, copied text, PDF and Word, ChordPro, other apps'
+   backups), each source a window that goes into the library.
+2. The visual editor: a chord on the wrong word, dragged onto the right syllable in the loupe.
+3. Columns that follow your text size: text size in the loupe, device pills in the copy, tap to turn the page.
+4. A musician's toolbox: tabs for chords (transpose in the loupe), scales (the song's suggested scales), metronome
+   (tempo and start), and tuner (reference pitch); the copy changes with the tab.
+5. Backing tracks: tabs for the song's grid and the Groovebox, the playhead running across both.
+6. Setlists and sharing: tabs for setlists, a link (the share flow ending on a real, scannable QR code in the loupe,
+   with "Open the link"), and PDF. The QR code leads to `SHARE_LINK` at the top of the script, a placeholder until a real
+   link to Amazing Grace is shared from the app.
 7. What else is in it, Get Campfire, and the donation box, abbreviated.
 
-Known rough spots: the fake site and the laptop song view are barely readable at phone width, and the hero morph is off
-below 861px, where the hero stays as it is.
+Known rough spots: at phone width the loupe covers most of the screen, and source windows overlap the library.
 
 ## Open questions
 
