@@ -8,7 +8,7 @@ const path = require("path");
 const vm = require("vm");
 
 const root = __dirname;
-const resources = path.join(path.resolve(process.argv[2] || path.join(root, "../Campfire")), "abc/implementation/src/jvmSharedMain/resources");
+const resources = path.join(path.resolve(process.argv[2] || path.join(root, "../Campfire")), "libs/abc/implementation/src/jvmSharedMain/resources");
 // SVG units across, about as wide as the page draws the example's column at its 15 pixels, which the app's 16 units of
 // text then match.
 const width = 460;
