@@ -1531,7 +1531,7 @@ function qrSVG(text) {
 	function retranspose() {
 		renderNotation();
 		screen.querySelectorAll(".c").forEach(function (c) { c.textContent = tr(c.dataset.c); });
-		screen.querySelectorAll(".k").forEach(function (k) { k.textContent = spell(7 + offset); });
+		screen.querySelectorAll(".k").forEach(function (k) { k.textContent = keyName(spell(keyIndex())); });
 		renderShapes(); renderScale(); renderEdLine();
 	}
 	function setBpm(v) {
@@ -1624,7 +1624,7 @@ function qrSVG(text) {
 		var key = current.dataset.key, tab = current.dataset.tab;
 		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">Drag the chords</p><div class="ld-line" id="ld-line"></div><div class="ld-foot"><p class="hint" id="ld-hint"></p><button type="button" class="lbtn primary" id="ld-save">' + UI.save + '</button></div>', bind: bindEditor };
 		if (key === "read") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">Text size</p><div class="loupe-row">' + lbtn("size-", "A−") + '<span class="lval" id="lv">' + Math.round(textSizes[sizeIndex] * 100) + '%<small>' + textCols() + '</small></span>' + lbtn("size+", "A+") + '</div>' };
-		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">Transpose</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">Key of <b>' + spell(7 + offset) + '</b><small>' + (offset ? "Written in G" : "As written") + '</small></span>' + lbtn("key+", "+") + '</div>' };
+		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">Transpose</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">Key of <b>' + keyName(spell(keyIndex())) + '</b><small>' + (offset ? "Written in " + keyName(meta.key) : "As written") + '</small></span>' + lbtn("key+", "+") + '</div>' };
 		if (key === "tools" && tab === "scales") return { key: "scales", target: $("sv-scales"), html: '<p class="loupe-label">Scales that fit this song</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
 		if (key === "tools" && tab === "metronome") return { key: "metro", target: sv.querySelector(".sv-dock"), html: '<p class="loupe-label">Metronome</p><div class="loupe-row">' + lbtn("bpm-", "−") + '<span class="lval">♩ ' + bpm + '<small>3/4 · BPM</small></span>' + lbtn("bpm+", "+") + '</div><div class="loupe-row" style="margin-top:12px"><span class="lbeats"><i></i><i></i><i></i></span>' + lbtn("metro", metroOn ? "■" : "▶", "primary") + '</div>', after: function () { loupe.classList.toggle("ticking-l", metroOn); } };
 		if (key === "tools" && tab === "tuner") return { key: "tuner", target: $("ap-tuner"), html: '<p class="loupe-label">Reference pitch</p><div class="loupe-row">' + lbtn("hz-", "−") + '<span class="lval">A4 = <b>' + refHz + '</b> Hz<small>415 to 466 Hz</small></span>' + lbtn("hz+", "+") + '</div>' };
@@ -2000,7 +2000,7 @@ function qrSVG(text) {
 	}
 	function chipFor() {
 		if (!current || current.dataset.key === "import") return;
-		var label = current.dataset.key === "tools" && offset ? "Key: G → " + spell(7 + offset) : "";
+		var label = current.dataset.key === "tools" && offset ? "Key: " + keyName(meta.key) + " → " + keyName(spell(keyIndex())) : "";
 		if (label) chip.textContent = label;
 		chip.classList.toggle("on", !!label);
 	}
