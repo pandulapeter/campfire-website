@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Campfire: home page mockup, round 4</title>
+<title>Campfire: home page mockup, round 5</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <style id="theme-style"></style>
@@ -185,7 +185,16 @@ html, body { overflow-x: clip; }
 .sv-line { display: flex; flex-wrap: wrap; margin-bottom: calc(var(--u) * 4 * var(--ts)); }
 .sv-seg { display: inline-flex; flex-direction: column; white-space: pre; }
 .sv-seg b { align-self: flex-start; color: var(--chord); padding-inline-end: 0.6ch; min-height: 1.3em; transition: background-color 0.15s; }
-.sv-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(var(--u) * 5); }
+.sv-grid { display: grid; grid-template-columns: auto repeat(var(--bars, 4), 1fr) auto; align-items: center; gap: calc(var(--u) * 5); }
+.sv-rep { font-size: 1.4em; line-height: 1; color: var(--muted); }
+.sv-rep small { font-size: 0.5em; }
+.sv-grid .sv-bar-cell { display: flex; justify-content: space-around; padding-inline: calc(var(--u) * 4); }
+.sv-bar-cell .hold, .gb-lane .hold { color: var(--muted); font-weight: 400; }
+.gb-lane div { display: flex; justify-content: space-around; }
+.sv-staff { max-width: none; margin: calc(var(--u) * 4) 0; color: var(--on-background); }
+.sv-staff svg { font-size: calc(var(--u) * 24 * var(--ts)); }
+.sv-tab { margin: calc(var(--u) * 4) 0 0; font: calc(var(--u) * 11 * var(--ts))/1.35 var(--mono); color: var(--on-background); white-space: pre; overflow: hidden; }
+.sv-tab b { color: var(--chord); }
 .sv-bar-cell { padding: calc(var(--u) * 6 * var(--ts)) 0; border-radius: calc(var(--u) * 7); box-shadow: inset 0 0 0 1px var(--outline-variant); text-align: center; font-weight: 700; color: var(--chord); transition: background-color 0.15s; }
 .sv-bar-cell.now { background: var(--primary-container); box-shadow: none; color: var(--on-primary-container); }
 .sv-gridplay { display: inline-grid; place-items: center; width: calc(var(--u) * 24 * var(--ts)); height: calc(var(--u) * 24 * var(--ts)); margin-inline-start: calc(var(--u) * 6); border-radius: 50%; background: var(--primary); color: var(--on-primary); font-size: calc(var(--u) * 10 * var(--ts)); vertical-align: top; }
@@ -313,13 +322,16 @@ html, body { overflow-x: clip; }
 .gb-pill { padding: calc(var(--u) * 6) calc(var(--u) * 14); border-radius: calc(var(--u) * 20); background: var(--container-high); font-weight: 700; white-space: nowrap; }
 .gb-pill.key { color: var(--chord); }
 .gb-play { width: calc(var(--u) * 48); height: calc(var(--u) * 48); border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font-size: calc(var(--u) * 14); }
-.gb-steps { display: grid; grid-template-columns: calc(var(--u) * 190) repeat(12, 1fr); gap: calc(var(--u) * 8); align-items: center; transition: transform 0.6s cubic-bezier(.2,0,0,1), opacity 0.6s; }
+.gb-steps { display: grid; grid-template-columns: calc(var(--u) * 190) repeat(var(--steps), 1fr); gap: calc(var(--u) * 8); align-items: center; transition: transform 0.6s cubic-bezier(.2,0,0,1), opacity 0.6s; }
 .gb-head { display: flex; align-items: center; gap: calc(var(--u) * 6); font-weight: 700; }
 .gb-head span { flex: 1; }
 .gb-head em { font-style: normal; width: calc(var(--u) * 30); height: calc(var(--u) * 30); display: grid; place-items: center; border-radius: calc(var(--u) * 6); background: var(--container-high); color: var(--muted); font-size: calc(var(--u) * 12); }
 .gb-head em.on { background: var(--primary-container); color: var(--on-primary-container); }
 .gb-cell { height: calc(var(--u) * 50); border-radius: calc(var(--u) * 7); background: var(--container); display: grid; place-items: center; font-size: calc(var(--u) * 12); font-weight: 700; color: var(--background); transition: background-color 0.15s; }
 .gb-cell.beat { box-shadow: inset calc(var(--u) * 3) 0 0 var(--outline-variant); }
+.gb-cell.bar { box-shadow: inset calc(var(--u) * 5) 0 0 var(--muted); }
+.gb-cell.held { background: color-mix(in srgb, var(--chord) 30%, var(--container)); }
+.gb-cell[data-live] { cursor: pointer; }
 .gb-cell.hit { background: color-mix(in srgb, var(--primary) 50%, var(--container)); }
 .gb-cell.acc { background: var(--primary); }
 .gb-cell.role { background: color-mix(in srgb, var(--chord) 70%, var(--container)); }
@@ -329,7 +341,7 @@ html, body { overflow-x: clip; }
 .gb-foot span { padding: calc(var(--u) * 5) calc(var(--u) * 12); border-radius: calc(var(--u) * 16); box-shadow: inset 0 0 0 1px var(--outline-variant); }
 .gb-lane-wrap { transition: transform 0.6s cubic-bezier(.2,0,0,1); }
 .gb-label { color: var(--primary); font-weight: 700; margin-bottom: calc(var(--u) * 6); }
-.gb-lane { display: grid; grid-template-columns: repeat(8, 1fr); gap: calc(var(--u) * 6); margin-bottom: calc(var(--u) * 6); }
+.gb-lane { display: grid; grid-template-columns: repeat(var(--bars), 1fr); gap: calc(var(--u) * 6); margin-bottom: calc(var(--u) * 6); }
 .gb-lane div { padding: calc(var(--u) * 16) 0; font-size: calc(var(--u) * 20); border-radius: calc(var(--u) * 8); box-shadow: inset 0 0 0 1px var(--outline-variant); text-align: center; font-weight: 700; color: var(--chord); background: var(--container-low); transition: background-color 0.15s; }
 .gb-lane div.now { background: var(--primary-container); color: var(--on-primary-container); box-shadow: none; }
 .layer:not(.on) .gb-steps { transform: translateY(-30%); opacity: 0; }
@@ -547,7 +559,7 @@ html, body { overflow-x: clip; }
 <div class="wrap">
 <main id="main">
 	<div class="hero">
-		<p class="mock-banner">Design mockup, round 4. The device shows HTML stand-ins where the live app would run in demo mode.</p>
+		<p class="mock-banner">Design mockup, round 5. The device shows HTML stand-ins drawn from the app’s own colors, words, songs, styles, chord shapes, and scales.</p>
 		<p class="cue">Setlists&nbsp;<span>·</span> Metronome&nbsp;<span>·</span> Tuner&nbsp;<span>·</span> Chords&nbsp;<span>·</span> Scales&nbsp;<span>·</span> Backing</p>
 		<div>
 			<h1>A free songbook for your lyrics and chords.</h1>
@@ -772,6 +784,8 @@ html, body { overflow-x: clip; }
 </footer>
 </div>
 
+<script src="campfire-data.js"></script>
+<script src="campfire-staves.js"></script>
 <script>
 // The link the QR code and "Open the link" lead to. To be replaced by a real link to Amazing Grace, shared from the app.
 var SHARE_LINK = "https://campfire-songbook.com/app/";
@@ -865,45 +879,68 @@ function qrSVG(text) {
 	function $(id) { return d.getElementById(id); }
 	function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
 
-	// ---------- The song: Amazing Grace (John Newton, 1779), in G, 3/4 ----------
-	var verses = [
-		["A[G]mazing [G7]grace, how [C]sweet the [G]sound", "That [G]saved a wretch like [D]me;", "I [G]once was [G7]lost, but [C]now am [G]found,", "Was [Em]blind, but [D]now I [G]see."],
-		["’Twas [G]grace that [G7]taught my [C]heart to [G]fear,", "And [G]grace my fears re[D]lieved;", "How [G]precious [G7]did that [C]grace ap[G]pear", "The [Em]hour I [D]first be[G]lieved."],
-		["Through [G]many [G7]dangers, [C]toils, and [G]snares", "I [G]have already [D]come;", "’Tis [G]grace hath [G7]brought me [C]safe thus [G]far,", "And [Em]grace will [D]lead me [G]home."],
-		["The [G]Lord has [G7]promised [C]good to [G]me,", "His [G]word my hope se[D]cures;", "He [G]will my [G7]shield and [C]portion [G]be,", "As [Em]long as [D]life en[G]dures."],
-		["Yea, [G]when this [G7]flesh and [C]heart shall [G]fail,", "And [G]mortal life shall [D]cease,", "I [G]shall pos[G7]sess, with[C]in the [G]veil,", "A [Em]life of [D]joy and [G]peace."]
-	];
-	var gridBars = ["G", "G7", "C", "G", "G", "G", "D", "D", "G", "G7", "C", "G", "Em", "D", "G", "G"];
-	var songChords = ["G", "G7", "C", "D", "Em"];
+	// ---------- The song: Amazing Grace, as the app's screenshot library has it (campfire-data.js) ----------
+	function parseSong(text) {
+		var song = { meta: {}, sections: [] }, cur = null;
+		text.split("\n").forEach(function (line) {
+			var m = /^\{(\w+)(?::\s*(.*?))?\}$/.exec(line);
+			if (m) {
+				var name = m[1], value = m[2] || "";
+				if (/^start_of_/.test(name)) { cur = { kind: name.slice(9), label: value, lines: [] }; song.sections.push(cur); }
+				else if (/^end_of_/.test(name)) cur = null;
+				else if (!cur && !(name in song.meta)) song.meta[name] = value;
+				return;
+			}
+			if (cur) cur.lines.push(line);
+		});
+		return song;
+	}
+	var amazing = parseSong(CAMPFIRE.songs.amazingGrace), meta = amazing.meta;
+	function sections(kind) { return amazing.sections.filter(function (s) { return s.kind === kind; }); }
+	var verses = sections("verse").map(function (s) { return s.lines.filter(function (l) { return l.trim(); }); });
+	// The grid's bars as written, |: G . . | G7 . . | C . G | Em D . :| x2: each bar its beats, a dot holding the chord before.
+	var gridLine = sections("grid")[0].lines.join(" ");
+	var gridRepeat = +((/x(\d+)\s*$/.exec(gridLine) || [0, 1])[1]);
+	var gridBars = gridLine.replace(/x\d+\s*$/, "").replace(/[:|]+/g, "|").split("|").map(function (b) { return b.trim(); }).filter(Boolean).map(function (b) { return b.split(/\s+/); });
+	var songChords = [];
+	(gridBars.map(function (b) { return b.join(" "); }).join(" ") + " " + verses.map(function (v) { return v.join(" "); }).join(" ")).replace(/\[([^\]]+)\]|(?:^|\s)([A-G][^\s.]*)/g, function (_, a, b) { var c = a || b; if (c && songChords.indexOf(c) === -1) songChords.push(c); });
+	var songKey = meta.key, songTempo = +meta.tempo, songTime = meta.time, beatsPerBar = +songTime.split("/")[0];
+	var UI = CAMPFIRE.ui;
+	function ui(key, value) { return UI[key].replace(/%1\$[sd]/, value); }
 	var sharps = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"], flats = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"];
 	var idx = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 	var offset = 0;
-	function keyIndex() { return (7 + offset + 24) % 12; }
+	function keyIndex() { return (idx[songKey.charAt(0)] + offset + 24) % 12; }
 	function spell(i) { return ([5, 10, 3, 8, 1].indexOf(keyIndex()) !== -1 ? flats : sharps)[(i + 24) % 12]; }
-	function tr(chord) { var m = /^([A-G])(.*)$/.exec(chord); return spell(idx[m[1]] + offset) + m[2]; }
+	function tr(chord) { var m = /^([A-G])([#b]?)(.*)$/.exec(chord); return spell(idx[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + offset) + m[3]; }
 
-	// ---------- Guitar chord shapes: open where there is one, else a barre ----------
-	var open = { "C": [-1,3,2,0,1,0], "C7": [-1,3,2,3,1,0], "D": [-1,-1,0,2,3,2], "D7": [-1,-1,0,2,1,2], "Dm": [-1,-1,0,2,3,1], "E": [0,2,2,1,0,0], "E7": [0,2,0,1,0,0], "Em": [0,2,2,0,0,0],
-		"G": [3,2,0,0,0,3], "G7": [3,2,0,0,0,1], "A": [-1,0,2,2,2,0], "A7": [-1,0,2,0,2,0], "Am": [-1,0,2,2,1,0], "B7": [-1,2,1,2,0,2] };
-	var eShape = { "": [0,2,2,1,0,0], "m": [0,2,2,0,0,0], "7": [0,2,0,1,0,0] }, aShape = { "": [-1,0,2,2,2,0], "m": [-1,0,2,2,1,0], "7": [-1,0,2,0,2,0] };
+	// ---------- Guitar chord shapes: the first, default shape of each chord in the app's table ----------
+	var ascii = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"], asciiSharp = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"], asciiFlat = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
 	function shapeOf(pc, q) {
-		if (open[sharps[pc] + q]) return { frets: open[sharps[pc] + q] };
-		var fe = (pc - 4 + 12) % 12, fa = (pc - 9 + 12) % 12, useE = fe <= fa, f = useE ? fe : fa;
-		return { frets: (useE ? eShape : aShape)[q].map(function (x) { return x < 0 ? -1 : x + f; }), barre: f, from: useE ? 0 : 1 };
+		var s = CAMPFIRE.guitar[ascii[pc] + q] || CAMPFIRE.guitar[asciiSharp[pc] + q] || CAMPFIRE.guitar[asciiFlat[pc] + q];
+		if (!s) return { frets: [-1, -1, -1, -1, -1, -1], fingers: [0, 0, 0, 0, 0, 0] };
+		// A finger on several strings at the same fret is a barre, drawn as one bar from its first string to its last.
+		var barre = 0, from = 0, to = 0;
+		s.fingers.forEach(function (f, i) {
+			if (f !== 1) return;
+			var same = s.fingers.filter(function (g, j) { return g === 1 && s.frets[j] === s.frets[i]; }).length;
+			if (same > 1 && !barre) { barre = s.frets[i]; from = i; to = s.fingers.lastIndexOf(1); }
+		});
+		return { frets: s.frets, barre: barre, from: from, to: to };
 	}
 	function diagram(pc, q) {
 		var s = shapeOf(pc, q), fr = s.frets, played = fr.filter(function (x) { return x > 0; });
-		var first = Math.max.apply(null, played) > 4 ? Math.min.apply(null, played) : 1;
+		var first = played.length && Math.max.apply(null, played) > 4 ? Math.min.apply(null, played) : 1;
 		var x0 = 14, dx = 12, y0 = 16, dy = 14, h = '<svg viewBox="0 0 88 96" aria-hidden="true">';
 		for (var i = 0; i < 6; i++) h += '<line x1="' + (x0 + i * dx) + '" y1="' + y0 + '" x2="' + (x0 + i * dx) + '" y2="' + (y0 + 4 * dy) + '"/>';
 		for (var j = 0; j <= 4; j++) h += '<line class="' + (j === 0 && first === 1 ? "nut" : "") + '" x1="' + x0 + '" y1="' + (y0 + j * dy) + '" x2="' + (x0 + 5 * dx) + '" y2="' + (y0 + j * dy) + '"/>';
 		if (first > 1) h += '<text x="' + (x0 + 5 * dx + 5) + '" y="' + (y0 + dy * 0.7) + '">' + first + '</text>';
-		if (s.barre) { var by = y0 + (s.barre - first + 0.5) * dy; h += '<rect class="bar" x="' + (x0 + s.from * dx - 4) + '" y="' + (by - 4) + '" width="' + ((5 - s.from) * dx + 8) + '" height="8" rx="4"/>'; }
+		if (s.barre) { var by = y0 + (s.barre - first + 0.5) * dy; h += '<rect class="bar" x="' + (x0 + s.from * dx - 4) + '" y="' + (by - 4) + '" width="' + ((s.to - s.from) * dx + 8) + '" height="8" rx="4"/>'; }
 		fr.forEach(function (f, i) {
 			var x = x0 + i * dx;
 			if (f < 0) h += '<text x="' + (x - 3) + '" y="' + (y0 - 5) + '">×</text>';
 			else if (f === 0) h += '<circle class="o" cx="' + x + '" cy="' + (y0 - 7) + '" r="3"/>';
-			else if (f !== s.barre) h += '<circle class="f" cx="' + x + '" cy="' + (y0 + (f - first + 0.5) * dy) + '" r="4.4"/>';
+			else if (!(s.barre && f === s.barre && i >= s.from && i <= s.to)) h += '<circle class="f" cx="' + x + '" cy="' + (y0 + (f - first + 0.5) * dy) + '" r="4.4"/>';
 		});
 		return h + '</svg>';
 	}
@@ -916,24 +953,41 @@ function qrSVG(text) {
 		cursor: '<svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg>'
 	};
 
+	function keyName(k) { return k.replace(/#/g, "♯").replace(/([A-G])b/g, "$1♭"); }
+	// A line of ChordPro as two lines of text, the chords over the syllables they belong to, as chord sites write songs.
+	function overLyrics(line, bold) {
+		var top = "", text = "";
+		line.split("[").forEach(function (part, i) {
+			var q = i ? part.split("]") : ["", part], chord = q[0], words = q[1] || "";
+			if (chord) { while (top.length < text.length) top += " "; if (top.length > text.length) text += " ".repeat(top.length - text.length); top += chord + " "; }
+			text += words;
+		});
+		top = top.replace(/\s+$/, "");
+		if (bold) top = top.replace(/(\S+)/g, "<b>$1</b>");
+		return (top ? top + "\n" : "") + text;
+	}
+	var risingSun = parseSong(CAMPFIRE.songs.houseOfTheRisingSun), homeOnTheRange = parseSong(CAMPFIRE.songs.homeOnTheRange);
+	function firstVerse(song) { return song.sections.filter(function (s) { return s.kind === "verse"; })[0].lines.filter(function (l) { return l.trim(); }); }
+
 	// ---------- The library ----------
 	var artColors = ["#6E5BC9", "#2E7D6B", "#B5543C", "#3C6090", "#8A5A00", "#874B6D", "#4F6B2E", "#5D5D6E"];
-	var baseSongs = [["Black Is the Color", "Traditional", "Am"], ["Loch Lomond", "Traditional", "D"], ["Molly Malone", "Traditional", "C"], ["Red River Valley", "Traditional", "G"],
-		["Shenandoah", "Traditional", "D"], ["Skye Boat Song", "Traditional", "G"], ["The Parting Glass", "Traditional", "Em"], ["Will the Circle Be Unbroken", "Ada R. Habershon", "G"]];
+	// The library the app's store screenshots show (its English songs, by artist), less the songs the walkthrough imports.
+	var imported = ["Amazing Grace", "House of the Rising Sun", "Home on the Range"].concat(CAMPFIRE.setlist.songs.map(function (s) { return s[0]; }));
+	var baseSongs = CAMPFIRE.library.filter(function (s) { return imported.indexOf(s[0]) === -1; }).slice(0, 16);
 	function rowHTML(s, n, isNew) {
-		return '<div class="lib-row' + (isNew ? " new" : "") + '"><span class="lib-art" style="--art:' + artColors[n % artColors.length] + '">' + s[0].replace(/^The /, "").charAt(0) + '</span><span class="t"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></span><span class="key">' + s[2] + '</span></div>';
+		return '<div class="lib-row' + (isNew ? " new" : "") + '"><span class="lib-art" style="--art:' + artColors[n % artColors.length] + '">' + s[0].replace(/^The /, "").charAt(0) + '</span><span class="t"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></span><span class="key">' + keyName(s[2]) + '</span></div>';
 	}
 	var libCount = 0;
 	function libHTML() {
-		return '<div class="lib" id="lib"><div class="lib-rail"><span class="on"><i>♪</i>Songs</span><span><i>☰</i>Sets</span><span><i>♩</i>Backing</span><span><i>⚙</i>Settings</span></div>' +
-			'<div class="lib-main"><div class="lib-top"><h3>Songs</h3><small id="lib-count"></small><span class="lib-search">Search</span><span class="lib-add">+ Import</span></div><div class="lib-list" id="lib-list"></div>' +
+		return '<div class="lib" id="lib"><div class="lib-rail"><span class="on"><i>♪</i>' + UI.songs + '</span><span><i>☰</i>' + UI.setlists + '</span><span><i>♩</i>' + UI.backing + '</span><span><i>⚙</i>' + UI.settings + '</span></div>' +
+			'<div class="lib-main"><div class="lib-top"><h3>' + UI.songs + '</h3><small id="lib-count"></small><span class="lib-search">' + UI.songs_search + '</span><span class="lib-add">+ ' + UI.import_preview_import + '</span></div><div class="lib-list" id="lib-list"></div>' +
 			'<div class="importer"><img src="assets/icon.svg" alt=""><span class="field" id="import-field">Paste a web address</span><span class="go" id="import-go">Import</span></div>' +
 			'<div class="drop">Drop to import</div><div class="progress" id="progress">Importing a backup<i></i></div></div></div>';
 	}
 	function libReset() {
 		var list = $("lib-list"), h = "";
 		baseSongs.forEach(function (s, i) { h += rowHTML(s, i, false); });
-		list.innerHTML = h; libCount = 212; $("lib-count").textContent = libCount + " songs";
+		list.innerHTML = h; libCount = CAMPFIRE.librarySize - imported.length; $("lib-count").textContent = libCount + " songs";
 	}
 	function addRow(s) {
 		var list = $("lib-list"), tmp = d.createElement("div");
@@ -947,11 +1001,11 @@ function qrSVG(text) {
 
 	// ---------- The things songs come in from ----------
 	function webHTML() {
-		var song = "[Verse 1]\n   <b>G</b>       <b>G7</b>        <b>C</b>        <b>G</b>\nAmazing grace, how sweet the sound\n     <b>G</b>                <b>D</b>\nThat saved a wretch like me;\n  <b>G</b>         <b>G7</b>       <b>C</b>        <b>G</b>\nI once was lost, but now am found,\n    <b>Em</b>        <b>D</b>      <b>G</b>\nWas blind, but now I see.";
-		return '<div class="web" id="src-web"><div class="br-top browser-only"><span class="dots"><i></i><i></i><i></i></span><div class="url"><span>chords-and-tabs.example/t/traditional/amazing-grace</span><b class="copied-tag">Copied</b></div></div>' +
+		var song = "[Verse 1]\n" + verses[0].map(function (l) { return overLyrics(esc(l), true); }).join("\n");
+		return '<div class="web" id="src-web"><div class="br-top browser-only"><span class="dots"><i></i><i></i><i></i></span><div class="url"><span>chords-and-tabs.example/t/john-newton/amazing-grace</span><b class="copied-tag">Copied</b></div></div>' +
 			'<div class="wp"><div class="wp-head junk" style="--rot:-2deg"><span class="wp-logo">chords-and-tabs.example</span><span class="n"></span><span class="n"></span><span class="s"></span></div>' +
 			'<div class="ad leader junk" style="--rot:3deg">Ad · 970 × 90</div>' +
-			'<div class="wp-main"><div><div class="crumbs junk">Home › Tabs › T › Traditional</div><h1 class="wp-title">AMAZING GRACE Chords (ver 3)</h1>' +
+			'<div class="wp-main"><div><div class="crumbs junk">Home › Tabs › J › ' + esc(meta.artist) + '</div><h1 class="wp-title">AMAZING GRACE Chords (ver 3)</h1>' +
 			'<div class="rating junk" style="--rot:-3deg">★★★★☆ 1,204 ratings · Difficulty: novice</div>' +
 			'<div class="ad inline junk" style="--rot:5deg">Ad · Play along with video</div><pre class="wp-song">' + song + '</pre></div>' +
 			'<div class="wp-side junk" style="--rot:6deg"><div class="ad box">Ad · 300 × 250</div><div class="wp-list"><b>Top tabs this week</b><i></i><i></i><i></i><i></i></div></div></div>' +
@@ -960,15 +1014,17 @@ function qrSVG(text) {
 			'<div class="junk" style="--rot:-4deg"><div class="late p3"><div class="modal-back"></div><div class="modal"><span class="x">×</span><h4>Never miss a new tab</h4><p>The week’s most popular chords in your inbox.</p><div class="in"></div><div class="go">Subscribe</div></div></div></div></div></div>';
 	}
 	var sources = {
-		web: { label: "A chords website", song: ["Amazing Grace", "Traditional", "G"], html: function () { return '<div class="src-win">' + webHTML() + '</div>'; } },
+		web: { label: "A chords website", song: [meta.title, meta.artist, meta.key], html: function () { return '<div class="src-win">' + webHTML() + '</div>'; } },
 		clip: { label: "Text you copied", song: ["Scarborough Fair", "Traditional", "Am"], html: function () {
 			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>Notes</span></div><b class="src-copied">Copied</b><pre class="src-text" id="clip-text">Scarborough Fair\n\nAm             G        Am\nAre you going to Scarborough Fair?\nC        Am   D     Am\nParsley, sage, rosemary, and thyme;\nAm          C         G\nRemember me to one who lives there,\n Am      G        Am\nShe once was a true love of mine.</pre></div>'; } },
-		doc: { label: "A PDF", song: ["The Water Is Wide", "Traditional", "C"], html: function () {
-			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>the-water-is-wide.pdf</span></div><div class="src-pdf"><h6>The Water Is Wide</h6><small>Traditional · Capo 2</small><p><b>C           F       C</b>\nThe water is wide, I can’t cross o’er,</p><p><b>    Am      Dm      G</b>\nAnd neither have I wings to fly.</p><p><b>   C       F       C</b>\nGive me a boat that can carry two,</p></div></div>'; } },
-		cho: { label: "A ChordPro file", song: ["Danny Boy", "Frederic Weatherly", "C"], html: function () {
-			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>danny-boy.cho</span></div><pre class="src-text"><span class="cp">{title: Danny Boy}\n{artist: Frederic Weatherly}\n{key: C}\n\n{start_of_verse}</span>\nOh [<span class="ch">C</span>]Danny boy, the [<span class="ch">C7</span>]pipes, the pipes are [<span class="ch">F</span>]calling\nFrom [<span class="ch">C</span>]glen to glen, and [<span class="ch">Am</span>]down the mountain [<span class="ch">G</span>]side.\n<span class="cp">{end_of_verse}</span></pre></div>'; } },
+		doc: { label: "A PDF", song: [risingSun.meta.title, risingSun.meta.artist, risingSun.meta.key], html: function () {
+			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>house-of-the-rising-sun.pdf</span></div><div class="src-pdf"><h6>' + esc(risingSun.meta.title) + '</h6><small>' + esc(risingSun.meta.artist) + ' · ' + risingSun.meta.time + '</small>' + firstVerse(risingSun).map(function (l) { return "<p>" + overLyrics(esc(l), true) + "</p>"; }).join("") + '</div></div>'; } },
+		cho: { label: "A ChordPro file", song: [homeOnTheRange.meta.title, homeOnTheRange.meta.artist, homeOnTheRange.meta.key], html: function () {
+			var m = homeOnTheRange.meta, head = ["title", "artist", "key", "capo", "time"].map(function (k) { return "{" + k + ": " + m[k] + "}"; }).join("\n");
+			var verse = firstVerse(homeOnTheRange).map(function (l) { return esc(l).replace(/\[([^\]]+)\]/g, '[<span class="ch">$1</span>]'); }).join("\n");
+			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>home-on-the-range.cho</span></div><pre class="src-text"><span class="cp">' + esc(head) + '\n\n{start_of_verse: Verse 1}</span>\n' + verse + '\n<span class="cp">{end_of_verse}</span></pre></div>'; } },
 		backup: { label: "Another app’s backup", html: function () {
-			return '<div class="src-win"><div class="src-file"><span class="doc"></span><div><b>Library.sbpbackup</b><span>36 songs · 4 sets</span></div></div></div>'; } }
+			return '<div class="src-win"><div class="src-file"><span class="doc"></span><div><b>Library.sbpbackup</b><span>SongbookPro backup · ' + CAMPFIRE.setlist.songs.length + ' songs · 1 set</span></div></div></div>'; } }
 	};
 	var cards = {};
 	Object.keys(sources).forEach(function (key) {
@@ -980,7 +1036,18 @@ function qrSVG(text) {
 	var cursor = d.createElement("div"); cursor.className = "cursor"; cursor.innerHTML = icon.cursor; col.appendChild(cursor);
 
 	// ---------- The visual editor ----------
-	var edLine = { syl: ["A", "ma", "zing ", "grace, ", "how ", "sweet ", "the ", "sound"], chords: [[1, "G"], [3, "G7"], [4, "C"], [7, "G"]], moved: -1 };
+	// The first line of the first verse as pieces a chord can sit on: its words, and a word split where the file puts a chord.
+	var edLine = (function (line) {
+		var syl = [], chords = [];
+		line.split("[").forEach(function (part, i) {
+			var q = i ? part.split("]") : ["", part];
+			(q[1] || "").split(/(?<=\s)/).forEach(function (w, j) { if (j === 0 && q[0]) chords.push([syl.length, q[0]]); if (w) syl.push(w); });
+		});
+		// The third chord starts a word early, on the word before its own, for the visitor to drag back.
+		var home = chords[2][0];
+		chords[2] = [home - 1, chords[2][1]];
+		return { syl: syl, chords: chords, moved: -1, home: home };
+	}(verses[0][0]));
 	function edLineHTML(cls) {
 		var h = "";
 		edLine.syl.forEach(function (s, i) {
@@ -989,46 +1056,61 @@ function qrSVG(text) {
 		});
 		return h;
 	}
+	function edStatic(line) {
+		var h = '<div class="ed-line">', parts = line.split("[");
+		if (parts[0]) h += '<span class="syl">' + esc(parts[0]) + '</span>';
+		parts.slice(1).forEach(function (p) { var q = p.split("]"); h += '<span class="syl"><span class="chip-c c" data-c="' + q[0] + '">' + q[0] + '</span>' + esc(q[1] || " ") + '</span>'; });
+		return h + '</div>';
+	}
 	function editorHTML() {
-		var rest = verses[0].slice(1), h = '<div class="ed"><div class="ed-bar"><span>←</span><b>Amazing Grace</b><span class="ed-seg"><span>Text</span><span class="on">Visual</span><span>Preview</span></span><span>↶</span><span class="ed-done">Done</span></div><div class="ed-body"><span class="ed-label">Verse 1</span>';
+		var rest = verses[0].slice(1), h = '<div class="ed"><div class="ed-bar"><span>←</span><b>' + esc(meta.title) + '</b><span class="ed-seg"><span>' + UI.backing_view_text + '</span><span class="on">' + UI.backing_view_visual + '</span><span>' + UI.song_editor_preview + '</span></span><span title="' + UI.song_editor_undo + '">↶</span><span class="ed-done">' + UI.done + '</span></div><div class="ed-body"><span class="ed-label">Verse</span>';
 		h += '<div class="ed-line focus" id="ed-line1"></div>';
-		rest.forEach(function (line) {
-			h += '<div class="ed-line">';
-			var parts = line.split("[");
-			if (parts[0]) h += '<span class="syl">' + esc(parts[0]) + '</span>';
-			parts.slice(1).forEach(function (p) { var q = p.split("]"); h += '<span class="syl"><span class="chip-c c" data-c="' + q[0] + '">' + q[0] + '</span>' + esc(q[1] || " ") + '</span>'; });
-			h += '</div>';
-		});
-		return h + '<span class="ed-label">Verse 2</span><div class="ed-line"><span class="syl">’Twas </span><span class="syl"><span class="chip-c c" data-c="G">G</span>grace that </span><span class="syl"><span class="chip-c c" data-c="G7">G7</span>taught my </span><span class="syl"><span class="chip-c c" data-c="C">C</span>heart to </span><span class="syl"><span class="chip-c c" data-c="G">G</span>fear,</span></div></div></div>';
+		rest.forEach(function (line) { h += edStatic(line); });
+		h += '<span class="ed-label">Verse</span>';
+		verses[1].forEach(function (line) { h += edStatic(line); });
+		return h + '</div></div>';
 	}
 	function renderEdLine() { $("ed-line1").innerHTML = edLineHTML("chip-c"); }
 
 	// ---------- The song view, with its sheets ----------
+	function beatDots() { var h = ""; for (var i = 0; i < beatsPerBar; i++) h += "<i></i>"; return h; }
+	// A bar of the grid: each beat a chord or a dot holding the one before, as the file writes it.
+	function barHTML(beats) {
+		return beats.map(function (b) { return b === "." ? '<span class="hold">·</span>' : '<span class="c" data-c="' + b + '">' + b + '</span>'; }).join("");
+	}
 	function songHTML() {
-		var h = '<div class="sv" id="sv"><div class="sv-bar"><span class="back">←</span><span class="sv-art">A</span><span class="sv-title"><b>Amazing Grace</b><span>Traditional</span></span>' +
-			'<span class="sv-key">Key of <b class="k">G</b></span><span class="sv-key sv-size">A<small>A</small> <b id="sv-size-v">100%</b></span><span class="sv-icon sv-share" id="sv-share">' + icon.share + '</span><span class="sv-icon">⋮</span></div><div class="sv-body"><div class="sv-cols" id="sv-cols" data-live="read">';
-		h += '<div class="sv-sec"><span class="sv-label">Grid</span><span class="sv-gridplay">▶</span><div class="sv-grid">';
-		gridBars.forEach(function (c, i) { h += '<div class="sv-bar-cell" data-bar="' + i + '"><span class="c" data-c="' + c + '">' + c + '</span></div>'; });
-		h += '</div></div>';
-		verses.forEach(function (v, n) {
-			h += '<div class="sv-sec"><span class="sv-label">Verse ' + (n + 1) + '</span>';
-			v.forEach(function (line) {
-				h += '<div class="sv-line">';
-				var parts = line.split("[");
-				if (parts[0]) h += '<span class="sv-seg"><b></b>' + parts[0] + '</span>';
-				parts.slice(1).forEach(function (p) { var q = p.split("]"); h += '<span class="sv-seg"><b class="c" data-c="' + q[0] + '" data-live="tools">' + q[0] + '</b>' + (q[1] || " ") + '</span>'; });
+		var h = '<div class="sv" id="sv"><div class="sv-bar"><span class="back">←</span><span class="sv-art">A</span><span class="sv-title"><b>' + esc(meta.title) + '</b><span>' + esc(meta.artist) + '</span></span>' +
+			'<span class="sv-key">' + ui("song_details_dock_key_short", '<b class="k">' + songKey + '</b>') + '</span><span class="sv-key sv-size">A<small>A</small> <b id="sv-size-v">100%</b></span><span class="sv-icon sv-share" id="sv-share">' + icon.share + '</span><span class="sv-icon">⋮</span></div><div class="sv-body"><div class="sv-cols" id="sv-cols" data-live="read">';
+		// The song's sections in the file's order, as the app lays them out: the intro's grid, the sheet music, the tab, the verses.
+		amazing.sections.forEach(function (sec) {
+			if (sec.kind === "grid") {
+				h += '<div class="sv-sec"><span class="sv-label">' + UI.song_editor_section_intro + '</span><span class="sv-gridplay">▶</span><div class="sv-grid"><span class="sv-rep">𝄆</span>';
+				gridBars.forEach(function (beats, i) { h += '<div class="sv-bar-cell" data-bar="' + i + '">' + barHTML(beats) + '</div>'; });
+				h += '<span class="sv-rep">𝄇<small>×' + gridRepeat + '</small></span></div></div>';
+			} else if (sec.kind === "abc") {
+				h += '<div class="sv-sec"><span class="sv-label">' + UI.song_details_section_abc + '</span><div class="staff sv-staff" id="sv-staff" translate="no"></div></div>';
+			} else if (sec.kind === "tab") {
+				h += '<div class="sv-sec"><span class="sv-label">' + esc(sec.label || UI.song_details_section_tab) + '</span><pre class="sv-tab" data-tab="' + esc(sec.lines.join("\n")) + '"></pre></div>';
+			} else if (sec.kind === "verse") {
+				h += '<div class="sv-sec">';
+				sec.lines.filter(function (l) { return l.trim(); }).forEach(function (line) {
+					h += '<div class="sv-line">';
+					var parts = line.split("[");
+					if (parts[0]) h += '<span class="sv-seg"><b></b>' + esc(parts[0]) + '</span>';
+					parts.slice(1).forEach(function (p) { var q = p.split("]"); h += '<span class="sv-seg"><b class="c" data-c="' + q[0] + '" data-live="tools">' + q[0] + '</b>' + esc(q[1] || " ") + '</span>'; });
+					h += '</div>';
+				});
 				h += '</div>';
-			});
-			h += '</div>';
+			}
 		});
 		h += '</div><span class="sv-page" id="sv-page"></span></div>';
 		h += '<div class="sv-scales" id="sv-scales"></div>';
-		h += '<div class="sv-dock"><span id="dock-bpm">♩ 80</span><span class="dots"><i></i><i></i><i></i></span><span class="pl">▶</span></div>';
+		h += '<div class="sv-dock"><span id="dock-bpm">♩ ' + songTempo + '</span><span class="dots">' + beatDots() + '</span><span class="pl">▶</span></div>';
 		h += '<div class="scrim"></div>';
-		h += '<div class="sheet chords"><h5>Chords in this song <small>Guitar · Standard</small></h5><p class="sub">Tap a chord in the song to see it here.</p><div class="shapes" id="shapes-row"></div></div>';
+		h += '<div class="sheet chords"><h5>' + UI.chords + ' <small>' + UI.instrument_guitar + ' · ' + UI.instrument_tuning_standard + '</small></h5><p class="sub">Tap a chord in the song to see it here.</p><div class="shapes" id="shapes-row"></div></div>';
 		h += '<div class="sheet scales"><h5 id="scale-title">G major</h5><p class="sub" id="scale-sub"></p><div class="scale-notes" id="scale-notes"></div><div id="fretboard"></div><div class="chips" id="scale-chips"></div></div>';
-		h += '<div class="sheet metronome"><h5>Metronome <small>From the song</small></h5><p class="sub">The first beat of each bar is accented.</p><div class="mt"><div class="mt-bpm"><span id="mt-bpm">80</span><small>BPM · 3/4</small></div><div class="mt-beats"><i></i><i></i><i></i></div><span class="mt-play" id="mt-play">■</span></div></div>';
-		h += '<div class="sheet tuner"><h5>Tuner <small id="tuner-ref">Guitar · Standard · A4 = 440 Hz</small></h5><div class="tuner-wrap"><div class="gauge"><svg viewBox="0 0 200 112">';
+		h += '<div class="sheet metronome"><h5>' + UI.metronome + ' <small>From the song</small></h5><p class="sub">The first beat of each bar is accented.</p><div class="mt"><div class="mt-bpm"><span id="mt-bpm">' + songTempo + '</span><small>BPM · ' + songTime + '</small></div><div class="mt-beats">' + beatDots() + '</div><span class="mt-play" id="mt-play">■</span></div></div>';
+		h += '<div class="sheet tuner"><h5>' + UI.tuner + ' <small id="tuner-ref">' + UI.instrument_guitar + ' · ' + UI.instrument_tuning_standard + ' · A4 = 440 Hz</small></h5><div class="tuner-wrap"><div class="gauge"><svg viewBox="0 0 200 112">';
 		for (var t = -50; t <= 50; t += 10) { var a = t * 1.4 * Math.PI / 180, r1 = t === 0 ? 70 : 78; h += '<line class="tickm' + (t === 0 ? " mid" : "") + '" x1="' + (100 + Math.sin(a) * r1) + '" y1="' + (100 - Math.cos(a) * r1) + '" x2="' + (100 + Math.sin(a) * 90) + '" y2="' + (100 - Math.cos(a) * 90) + '"/>'; }
 		h += '<line class="needle" id="needle" x1="100" y1="100" x2="100" y2="22"/><circle class="hub" cx="100" cy="100" r="6"/></svg></div><div class="tuner-note" id="tuner-note">E<small id="tuner-cents">−12 cents</small></div></div><div class="strings" id="strings"><span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span></div></div>';
 		h += '<div class="sheet share"><h5>Share</h5><p class="sub">Amazing Grace</p>' +
@@ -1039,30 +1121,77 @@ function qrSVG(text) {
 		return h + '</div>';
 	}
 
-	var setRows = [["Wild Mountain Thyme", "D", 92, "3:40"], ["Amazing Grace", "G", 80, "3:10"], ["The Water Is Wide", "C", 72, "4:05"], ["Scarborough Fair", "Am", 104, "3:20"], ["Down by the Salley Gardens", "D", 76, "2:55"], ["Danny Boy", "C", 66, "4:30"]];
+	var setlist = CAMPFIRE.setlist;
 	function setlistHTML() {
-		var h = '<div class="sl" id="sl"><div class="sl-top"><span>←</span><span class="share-btn">' + icon.share + '</span></div><h4>Friday, the Olive Room</h4><div class="meta">In 3 days · 6 songs · 21:40</div>';
-		setRows.forEach(function (r, i) { h += '<div class="sl-row' + (i === 1 ? " cur" : "") + '" data-live="share"><span class="no">' + (i + 1) + '</span><span class="t"><b>' + r[0] + '</b><span><em' + (r[0] === "Amazing Grace" ? ' class="k"' : '') + '>' + r[1] + '</em> · ♩ ' + r[2] + ' BPM</span></span><span class="len">' + r[3] + '</span></div>'; });
+		var h = '<div class="sl" id="sl"><div class="sl-top"><span>←</span><span class="share-btn">' + icon.share + '</span></div><h4>' + esc(setlist.title) + '</h4><div class="meta">' + setlist.songs.length + ' songs</div><p class="sl-desc">' + esc(setlist.description) + '</p>';
+		setlist.songs.forEach(function (r, i) { h += '<div class="sl-row" data-live="share"><span class="no">' + (i + 1) + '</span><span class="t"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></span><span class="len"><em>' + keyName(r[2]) + '</em>' + (r[3] ? ' · ♩ ' + r[3] : '') + '</span></div>'; });
 		return h + '</div>';
 	}
-	var tracks = [["Kick", "a.....h.....", 0], ["Hi-hat", "..h.h...h.h.", 0], ["Bass", "R.....5.....", 0], ["Guitar", "..c.c...c.c.", 0], ["Pad", "~...........", 1]];
-	function grooveHTML() {
-		var h = '<div class="gb"><div class="gb-top"><h3>Backing<small>Amazing Grace</small></h3><span class="gb-pill">Waltz</span><span class="gb-pill">3/4</span><span class="gb-pill">80 BPM</span><span class="gb-pill key">Key of <span class="k">G</span></span><span class="gb-play">▶</span></div><div class="gb-steps">';
-		tracks.forEach(function (t) {
-			h += '<div class="gb-head' + (t[2] ? " gb-row-muted" : "") + '"><span>' + t[0] + '</span><em' + (t[2] ? ' class="on"' : '') + '>M</em><em>S</em></div>';
-			for (var s = 0; s < 12; s++) {
-				var c = t[1].charAt(s), cls = "gb-cell" + (s % 2 === 0 ? " beat" : "") + (t[2] ? " gb-row-muted" : ""), txt = "", live = !t[2] && (t[0] === "Kick" || t[0] === "Hi-hat");
-				if (c === "a") cls += " acc"; else if (c === "h") cls += " hit"; else if ("R5c~".indexOf(c) !== -1) { cls += " role"; txt = c === "R" ? "1" : c === "5" ? "5" : c === "~" ? "—" : ""; }
-				h += '<div class="' + cls + '" data-step="' + s + '"' + (live ? ' data-live="backing"' : '') + '>' + txt + '</div>';
+	// ---------- The Groovebox: the app's built-in styles written in the song's meter, Waltz first as the app offers them ----------
+	var styles = CAMPFIRE.styles.filter(function (s) { return s.time === songTime; }), styleNo = 0;
+	var drums = ["kick", "snare", "hat", "openhat", "rim", "clap", "lowtom", "midtom", "hightom", "crash", "ride", "shaker", "tambourine", "cowbell"];
+	var instrumentNames = { kick: UI.backing_kick, snare: UI.backing_snare, hat: UI.metronome_sound_hi_hat, bass: UI.instrument_bass, guitar: UI.instrument_guitar, ukulele: UI.instrument_ukulele, pad: UI.backing_pad, keys: UI.backing_keys, organ: UI.backing_organ };
+	// A style as one grid: as many bars as its longest track, each as many steps as its finest bar. A track's bar of fewer
+	// steps puts each on the column it starts at; a shorter track repeats, as the app loops it.
+	function styleGrid(style) {
+		var parsed = style.tracks.map(function (tr) { return { name: tr[0], bars: tr[1].split("|").map(function (b) { return b.trim().split(/\s+/); }) }; });
+		var bars = Math.max.apply(null, parsed.map(function (p) { return p.bars.length; }));
+		var res = Math.max.apply(null, parsed.map(function (p) { return Math.max.apply(null, p.bars.map(function (b) { return b.length; })); }));
+		parsed.forEach(function (p) {
+			p.steps = [];
+			for (var bar = 0; bar < bars; bar++) {
+				var b = p.bars[bar % p.bars.length], cols = [];
+				for (var s = 0; s < res; s++) cols.push("");
+				b.forEach(function (tok, i) { cols[Math.round(i * res / b.length)] = tok; });
+				p.steps = p.steps.concat(cols);
 			}
 		});
-		h += '</div><div class="gb-foot"><span>+ Add track</span><span>2 bars</span><span>Eighths</span></div><div class="gb-lane-wrap"><div class="gb-label">Verse</div>';
-		for (var row = 0; row < 2; row++) {
-			h += '<div class="gb-lane">';
-			gridBars.slice(row * 8, row * 8 + 8).forEach(function (c, i) { h += '<div data-bar="' + (row * 8 + i) + '"><span class="c" data-c="' + c + '">' + c + '</span></div>'; });
-			h += '</div>';
-		}
-		return h + '</div></div>';
+		return { tracks: parsed, bars: bars, res: res, steps: bars * res };
+	}
+	var groove = styleGrid(styles[0]);
+	function cellOf(tok, s, row, live) {
+		var cls = "gb-cell" + (s % groove.res === 0 ? " bar" : "") + (s % (groove.res / beatsPerBar) === 0 ? " beat" : ""), txt = "";
+		if (tok === "X") cls += " acc"; else if (tok === "x" || tok === "u" || tok === "m") cls += " hit";
+		else if (/^[Rr3578]$/.test(tok)) { cls += " role"; txt = tok === "r" ? "R" : tok; }
+		else if (tok === "~") { cls += " role held"; txt = "~"; }
+		else if (tok === "-") cls += " held";
+		return '<div class="' + cls + '" data-step="' + s + '" data-row="' + row + '"' + (live ? ' data-live="backing"' : '') + '>' + txt + '</div>';
+	}
+	function stepsHTML() {
+		var h = '<div class="gb-steps" id="gb-steps" style="--steps:' + groove.steps + '">';
+		groove.tracks.forEach(function (tr, row) {
+			var instrument = tr.name.split(/\s+/).pop();
+			h += '<div class="gb-head"><span>' + esc(instrumentNames[instrument] || tr.name) + '</span><em title="' + UI.backing_track_mute + '">M</em><em title="' + UI.backing_track_solo + '">S</em></div>';
+			tr.steps.forEach(function (tok, s) { h += cellOf(tok, s, row, true); });
+		});
+		return h + '</div>';
+	}
+	function grooveHTML() {
+		var style = styles[styleNo];
+		var h = '<div class="gb"><div class="gb-top"><h3>' + UI.backing + '<small>' + esc(meta.title) + '</small></h3><span class="gb-pill gb-style" id="gb-style">' + esc(style.name) + '</span><span class="gb-pill">' + songTime + '</span><span class="gb-pill">' + ui("song_details_tempo", songTempo) + '</span><span class="gb-pill key">' + ui("song_details_dock_key_short", '<span class="k">' + songKey + '</span>') + '</span><span class="gb-play">▶</span></div>';
+		h += '<div id="gb-steps-wrap">' + stepsHTML() + '</div>';
+		h += '<div class="gb-foot"><span>+ ' + UI.backing_add_track + '</span><span id="gb-bars">' + groove.bars + (groove.bars === 1 ? " bar" : " bars") + '</span><span>' + UI.backing_count_in + '</span></div><div class="gb-lane-wrap"><div class="gb-label">Intro <small>×' + gridRepeat + '</small></div><div class="gb-lane" style="--bars:' + gridBars.length + '">';
+		gridBars.forEach(function (beats, i) { h += '<div data-bar="' + i + '">' + barHTML(beats) + '</div>'; });
+		return h + '</div></div></div>';
+	}
+	// Tapping a step cycles it as the Groovebox does: a drum or a strum through a rest, a hit, and an accent, a note
+	// through the chord's root, third, fifth, and octave.
+	function cycleStep(cell) {
+		var tr = groove.tracks[+cell.dataset.row], s = +cell.dataset.step, tok = tr.steps[s] || ".";
+		var strike = [".", "x", "X"], note = [".", "R", "3", "5", "8"];
+		var list = /^[Rr3578]$/.test(tok) || tr.name === "bass" ? note : strike;
+		var next = list[(list.indexOf(tok) + 1) % list.length];
+		tr.steps[s] = next;
+		cell.outerHTML = cellOf(next, s, +cell.dataset.row, true);
+		stepCells = screen.querySelectorAll(".gb-cell");
+	}
+	function setStyle(n) {
+		styleNo = (n + styles.length) % styles.length; groove = styleGrid(styles[styleNo]);
+		$("gb-steps-wrap").innerHTML = stepsHTML(); $("gb-style").textContent = styles[styleNo].name;
+		$("gb-bars").textContent = groove.bars + (groove.bars === 1 ? " bar" : " bars");
+		stepCells = screen.querySelectorAll(".gb-cell");
+		if (playing) { setPlaying(false); setPlaying(true); }
+		refreshLoupe(true);
 	}
 	function pic(name) { return '<picture><source srcset="assets/screenshots/' + name + '-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/screenshots/' + name + '-light.webp" alt=""></picture>'; }
 
@@ -1080,12 +1209,22 @@ function qrSVG(text) {
 	libReset(); renderEdLine();
 
 	// ---------- Transposition, scales, and everything that follows the key ----------
-	var selectedChord = "G", scaleKind = 0, bpm = 80, refHz = 440;
+	var selectedChord = songChords[0], scaleKind = 0, bpm = songTempo, refHz = 440;
+	// The scales the app suggests for a song at home in a major key, in the order it offers them (the home scale, the
+	// pentatonic sharing its third, the blues), then the Mixolydian the G7 leading to C asks for.
+	var scaleById = {}; CAMPFIRE.scales.forEach(function (s) { scaleById[s.id] = s; });
+	var suggested = [["major", 0], ["major_pentatonic", 0], ["major_blues", 0], ["mixolydian", 0]];
 	function scaleDefs() {
 		var root = keyIndex();
-		return [{ name: spell(root) + " major", root: root, steps: [0, 2, 4, 5, 7, 9, 11], qual: ["", "m", "m", "", "", "m", "dim"] },
-			{ name: spell(root) + " major pentatonic", root: root, steps: [0, 2, 4, 7, 9] },
-			{ name: spell(root + 9) + " minor pentatonic", root: (root + 9) % 12, steps: [0, 3, 5, 7, 10] }];
+		return suggested.map(function (x) { var s = scaleById[x[0]]; return { id: s.id, name: spell(root + x[1]) + " " + s.name, root: (root + x[1]) % 12, steps: s.semitones, degrees: s.degrees, aliases: s.aliases }; });
+	}
+	// The triad on each step of a seven-note scale, named by its third and fifth.
+	function triads(sc) {
+		if (sc.steps.length !== 7) return null;
+		return sc.steps.map(function (st, i) {
+			var third = (sc.steps[(i + 2) % 7] - st + 12) % 12, fifth = (sc.steps[(i + 4) % 7] - st + 12) % 12;
+			return third === 4 && fifth === 7 ? "" : third === 3 && fifth === 7 ? "m" : third === 3 && fifth === 6 ? "dim" : "+";
+		});
 	}
 	function renderShapes() {
 		var h = "";
@@ -1095,10 +1234,11 @@ function qrSVG(text) {
 	function renderScale() {
 		var defs = scaleDefs(), sc = defs[scaleKind], notes = sc.steps.map(function (s) { return spell(sc.root + s); });
 		$("sv-scales").innerHTML = defs.map(function (x, i) { return '<span' + (i === scaleKind ? ' class="on"' : '') + '>' + x.name + '</span>'; }).join("");
-		$("scale-title").innerHTML = sc.name + (scaleKind === 0 ? ' <small>Ionian</small>' : '');
-		$("scale-sub").textContent = scaleKind === 0 ? "Fits the whole song. Relative minor: " + spell(sc.root + 9) + " natural minor." : "Fits the whole song, for melodies and solos.";
+		$("scale-title").innerHTML = sc.name + (sc.aliases.length ? ' <small>' + esc(ui("scales_also_called", sc.aliases.join(", "))) + '</small>' : '');
+		$("scale-sub").textContent = sc.id === "major" ? ui("scales_relative_minor", spell(sc.root + 9) + " " + scaleById.natural_minor.name) + "." : sc.degrees.join(" ");
 		$("scale-notes").innerHTML = notes.map(function (n) { return "<span>" + n + "</span>"; }).join("");
-		$("scale-chips").innerHTML = sc.qual ? notes.map(function (n, i) { return "<span>" + n + sc.qual[i] + "</span>"; }).join("") : "";
+		var q = triads(sc);
+		$("scale-chips").innerHTML = q ? '<p class="sub">' + UI.scales_chords + '</p>' + notes.map(function (n, i) { return "<span>" + n + q[i] + "</span>"; }).join("") : "";
 		var strings = [4, 9, 2, 7, 11, 4], frets = 12, w = 300, x0 = 14, fw = (w - x0 - 6) / frets, y0 = 10, sh = 11, h = '<svg class="fretboard" viewBox="0 0 ' + w + ' 84">';
 		for (var f = 0; f <= frets; f++) h += '<line x1="' + (x0 + f * fw) + '" y1="' + y0 + '" x2="' + (x0 + f * fw) + '" y2="' + (y0 + 5 * sh) + '"' + (f === 0 ? ' style="stroke-width:3"' : '') + '/>';
 		for (var s = 0; s < 6; s++) h += '<line class="str" x1="' + x0 + '" y1="' + (y0 + s * sh) + '" x2="' + (x0 + frets * fw) + '" y2="' + (y0 + s * sh) + '"/>';
@@ -1106,12 +1246,29 @@ function qrSVG(text) {
 			var deg = sc.steps.indexOf(((strings[5 - s] + f) % 12 - sc.root + 12) % 12);
 			if (deg === -1) continue;
 			var cx = f === 0 ? x0 - 7 : x0 + (f - 0.5) * fw, cy = y0 + s * sh;
-			h += '<circle' + (deg === 0 ? ' class="root"' : '') + ' cx="' + cx + '" cy="' + cy + '" r="4.6"/><text' + (deg === 0 ? ' class="root"' : '') + ' x="' + cx + '" y="' + cy + '">' + (deg + 1) + '</text>';
+			h += '<circle' + (deg === 0 ? ' class="root"' : '') + ' cx="' + cx + '" cy="' + cy + '" r="4.6"/><text' + (deg === 0 ? ' class="root"' : '') + ' x="' + cx + '" y="' + cy + '">' + sc.degrees[deg].replace("b", "♭").replace("#", "♯") + '</text>';
 		}
 		[3, 5, 7, 9, 12].forEach(function (f) { h += '<text class="no" x="' + (x0 + (f - 0.5) * fw) + '" y="' + (y0 + 5 * sh + 12) + '">' + f + '</text>'; });
 		$("fretboard").innerHTML = h + '</svg>';
 	}
+	// The staves abc2svg engraved at this transposition, their chord symbols named as the lyrics' are; the tab's frets
+	// moved on the neck, an octave up where one would fall below the nut, its tuning left alone.
+	function renderNotation() {
+		var staff = $("sv-staff");
+		if (staff && typeof CAMPFIRE_STAVES !== "undefined") staff.innerHTML = CAMPFIRE_STAVES[offset];
+		if (staff) staff.querySelectorAll(".gch").forEach(function (g) { g.textContent = g.textContent.replace(/#/g, "♯").replace(/([A-G])b/g, "$1♭"); });
+		screen.querySelectorAll(".sv-tab").forEach(function (pre) {
+			var lines = pre.dataset.tab.split("\n"), low = 0;
+			lines.forEach(function (l) { if (/\|/.test(l)) l.replace(/\d+/g, function (n) { low = Math.min(low, +n + offset); }); });
+			var shift = offset + (low < 0 ? 12 : 0);
+			pre.innerHTML = lines.map(function (l) {
+				if (/^[a-zA-Z]\|/.test(l)) return esc(l.replace(/\d+/g, function (n) { return String(+n + shift); }));
+				return l.replace(/\S+/g, function (c) { return /^[A-G]/.test(c) ? '<b class="c" data-c="' + c + '">' + tr(c) + '</b>' : esc(c); });
+			}).join("\n");
+		});
+	}
 	function retranspose() {
+		renderNotation();
 		screen.querySelectorAll(".c").forEach(function (c) { c.textContent = tr(c.dataset.c); });
 		screen.querySelectorAll(".k").forEach(function (k) { k.textContent = spell(7 + offset); });
 		renderShapes(); renderScale(); renderEdLine();
@@ -1151,7 +1308,7 @@ function qrSVG(text) {
 	function stopTuner() { clearInterval(tunerTimer); tunerTimer = null; }
 
 	// ---------- Page turns ----------
-	var page = 0, textSizes = [1, 1.2, 1.5, 2], sizeIndex = 0;
+	var page = 0, textSizes = [1, 1.25, 1.6, 2], sizeIndex = 0;
 	function gapOf() { return parseFloat(getComputedStyle(cols).columnGap) || 0; }
 	function pageCount() { var g = gapOf(); return Math.max(1, Math.round((cols.scrollWidth + g) / (cols.clientWidth + g))); }
 	function showPage() {
@@ -1164,7 +1321,7 @@ function qrSVG(text) {
 	var playing = false, tickNo = 0, timer = null;
 	var gridCells = screen.querySelectorAll(".sv-bar-cell, .gb-lane div"), stepCells = screen.querySelectorAll(".gb-cell");
 	function tick() {
-		var bar = Math.floor(tickNo / 6) % 16, step = tickNo % 12;
+		var bar = Math.floor(tickNo / groove.res) % gridBars.length, step = tickNo % groove.steps;
 		gridCells.forEach(function (c) { c.classList.toggle("now", +c.dataset.bar === bar); });
 		stepCells.forEach(function (c) { c.classList.toggle("now", +c.dataset.step === step); });
 		tickNo++;
@@ -1173,7 +1330,7 @@ function qrSVG(text) {
 		playing = on; clearInterval(timer);
 		screen.querySelectorAll(".sv-gridplay, .gb-play").forEach(function (p) { p.textContent = on ? "■" : "▶"; });
 		sv.classList.toggle("ticking", on || sheet === "metronome");
-		if (on) { tick(); timer = setInterval(tick, 60000 / 80 / 2); }
+		if (on) { tick(); timer = setInterval(tick, 60000 / songTempo / (groove.res / beatsPerBar)); }
 		else { tickNo = 0; gridCells.forEach(function (c) { c.classList.remove("now"); }); stepCells.forEach(function (c) { c.classList.remove("now"); }); }
 		refreshLoupe();
 	}
@@ -1188,7 +1345,8 @@ function qrSVG(text) {
 		}
 		if (key === "backing") {
 			var cell = t.closest(".gb-cell[data-live]");
-			if (cell) { if (cell.classList.contains("acc")) cell.classList.remove("acc"); else cell.classList.toggle("hit"); }
+			if (cell) cycleStep(cell);
+			if (t.closest("#gb-style")) setStyle(styleNo + 1);
 		}
 		if (key === "share" && current.dataset.tab === "setlist") {
 			var row = t.closest(".sl-row");
@@ -1208,7 +1366,7 @@ function qrSVG(text) {
 		if (key === "tools" && tab === "scales") return { key: "scales", target: $("sv-scales"), html: '<p class="loupe-label">Scales that fit this song</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
 		if (key === "tools" && tab === "metronome") return { key: "metro", target: sv.querySelector(".sv-dock"), html: '<p class="loupe-label">Metronome</p><div class="loupe-row">' + lbtn("bpm-", "−") + '<span class="lval">♩ ' + bpm + '<small>3/4 · BPM</small></span>' + lbtn("bpm+", "+") + '</div><div class="loupe-row" style="margin-top:12px"><span class="lbeats"><i></i><i></i><i></i></span>' + lbtn("metro", metroOn ? "■" : "▶", "primary") + '</div>', after: function () { loupe.classList.toggle("ticking-l", metroOn); } };
 		if (key === "tools" && tab === "tuner") return { key: "tuner", target: $("tuner-ref"), html: '<p class="loupe-label">Reference pitch</p><div class="loupe-row">' + lbtn("hz-", "−") + '<span class="lval">A4 = <b>' + refHz + '</b> Hz<small>415 to 466 Hz</small></span>' + lbtn("hz+", "+") + '</div>' };
-		if (key === "backing") return { key: "backing", target: screen.querySelector(tab === "groove" ? ".gb-play" : ".sv-gridplay"), html: '<p class="loupe-label">Backing</p><div class="loupe-row">' + lbtn("play", playing ? "■ Stop" : "▶ Play", "primary") + '<span class="lval">Waltz<small>3/4 · 80 BPM</small></span></div>' };
+		if (key === "backing") return { key: "backing", target: screen.querySelector(tab === "groove" ? ".gb-play" : ".sv-gridplay"), html: '<p class="loupe-label">Backing</p><div class="loupe-row">' + lbtn("play", playing ? "■ Stop" : "▶ Play", "primary") + '<span class="lval">' + esc(styles[styleNo].name) + '<small>' + songTime + ' · ' + ui("song_details_tempo", songTempo) + '</small></span></div><div class="loupe-row" style="margin-top:12px">' + lbtn("style-", "‹") + '<span class="lval"><small>' + UI.backing_style + ' · ' + (styleNo + 1) + ' of ' + styles.length + ' in ' + songTime + '</small></span>' + lbtn("style+", "›") + '</div>' };
 		if (key === "share" && tab === "link" && shareStage >= 2) return { key: "qr", target: $("qr-small"), html: '<p class="loupe-label">Amazing Grace</p><div class="qr-big">' + qrSVG(SHARE_LINK) + '</div><div class="loupe-row"><a class="lbtn primary" href="' + esc(SHARE_LINK) + '" target="_blank" rel="noopener">Open the link</a></div><p class="hint">Scan it with your phone’s camera.</p>' };
 		return null;
 	}
@@ -1222,8 +1380,9 @@ function qrSVG(text) {
 		if (a === "scale") { scaleKind = +b.dataset.i; renderScale(); }
 		if (a === "bpm-" || a === "bpm+") setBpm(bpm + (a === "bpm+" ? 4 : -4));
 		if (a === "metro") { metroOn = !metroOn; sv.classList.toggle("ticking", metroOn || playing); }
-		if (a === "hz-" || a === "hz+") { refHz = clamp(refHz + (a === "hz+" ? 1 : -1), 415, 466); $("tuner-ref").textContent = "Guitar · Standard · A4 = " + refHz + " Hz"; }
+		if (a === "hz-" || a === "hz+") { refHz = clamp(refHz + (a === "hz+" ? 1 : -1), 415, 466); $("tuner-ref").textContent = UI.instrument_guitar + " · " + UI.instrument_tuning_standard + " · A4 = " + refHz + " Hz"; }
 		if (a === "play") setPlaying(!playing);
+		if (a === "style-" || a === "style+") setStyle(styleNo + (a === "style+" ? 1 : -1));
 		refreshLoupe(); chipFor();
 	});
 	function applySize() {
@@ -1284,7 +1443,7 @@ function qrSVG(text) {
 		var syls = [].slice.call(line.querySelectorAll(".syl"));
 		function hint() {
 			var c = edLine.chords[2];
-			$("ld-hint").textContent = c[0] === 5 ? "That’s it. The chord stays on its syllable when you transpose." : "The " + tr(c[1]) + " belongs on “sweet”.";
+			$("ld-hint").textContent = c[0] === edLine.home ? "That’s it. The chord stays on its syllable when you transpose." : "The " + tr(c[1]) + " belongs on “" + edLine.syl[edLine.home].trim() + "”.";
 		}
 		function place() {
 			line.querySelectorAll(".ld-chip").forEach(function (x) { x.remove(); });
@@ -1378,10 +1537,10 @@ function qrSVG(text) {
 			at(T, 1100, function () { cardTo("drag"); lib.classList.add("dropping"); });
 			at(T, 2100, function () { cursor.classList.remove("on"); lib.classList.remove("dropping"); cardTo("fly"); });
 			if (key === "backup") {
-				var extra = [["Wild Mountain Thyme", "Traditional", "D"], ["Down by the Salley Gardens", "W. B. Yeats", "D"], ["The Wild Rover", "Traditional", "G"], ["Whiskey in the Jar", "Traditional", "C"], ["The Leaving of Liverpool", "Traditional", "G"], ["Star of the County Down", "Traditional", "Em"]];
+				var extra = CAMPFIRE.setlist.songs.slice(0, 6);
 				at(T, 2400, function () { lib.classList.add("restoring"); $("progress").style.setProperty("--done", "0%"); });
 				extra.forEach(function (s2, i) { at(T, 2700 + i * 320, function () { addRow(s2); $("progress").style.setProperty("--done", Math.round((i + 1) / extra.length * 100) + "%"); }); });
-				at(T, 2700 + extra.length * 320 + 300, function () { lib.classList.remove("restoring"); libCount += 30; $("lib-count").textContent = libCount + " songs"; flashChip("Imported 36 songs and 4 sets"); });
+				at(T, 2700 + extra.length * 320 + 300, function () { lib.classList.remove("restoring"); libCount += CAMPFIRE.setlist.songs.length - extra.length; $("lib-count").textContent = libCount + " songs"; flashChip("Imported " + CAMPFIRE.setlist.songs.length + " songs and the setlist " + CAMPFIRE.setlist.title); });
 			} else at(T, 2600, imported);
 		}
 		at(T, srcDur[key], function () { runSource(srcOrder[(srcOrder.indexOf(key) + 1) % srcOrder.length]); });
@@ -1432,19 +1591,13 @@ function qrSVG(text) {
 	});
 
 	// ---------- The site's colors: Campfire's own at the top and the bottom, an accent of its own for each chapter ----------
-	var accents = {
-		Red: [["#904A45", "#FFFFFF", "#FFDAD6", "#73332F", "#FFF8F7", "#FFF0EF", "#F6E4E2"], ["#FFB3AC", "#571E1A", "#73332F", "#FFDAD6", "#1A1110", "#231918", "#322826"]],
-		Orange: [["#8B5000", "#FFFFFF", "#FFDCC2", "#6A3C00", "#FFF8F5", "#FFF1E8", "#F4E5DB"], ["#FFB77C", "#4A2800", "#6A3C00", "#FFDCC2", "#19120D", "#211A15", "#312823"]],
-		Green: [["#3B6939", "#FFFFFF", "#BCF0B4", "#235024", "#F7FBF1", "#F1F5EC", "#E6E9E0"], ["#A1D39A", "#0A390F", "#235024", "#BCF0B4", "#10140F", "#191D17", "#272B25"]],
-		Teal: [["#006B5E", "#FFFFFF", "#9FF2E2", "#005047", "#F4FBF8", "#EFF5F2", "#E3EAE7"], ["#83D5C6", "#003730", "#005047", "#9FF2E2", "#0E1513", "#171D1B", "#252B2A"]],
-		Blue: [["#3C6090", "#FFFFFF", "#D4E3FF", "#224876", "#F9F9FF", "#F3F3FA", "#E7E8EE"], ["#A6C8FF", "#01315E", "#224876", "#D4E3FF", "#111318", "#191C20", "#282A2F"]],
-		Pink: [["#874B6D", "#FFFFFF", "#FFD8EA", "#6B3455", "#FFF8F8", "#FFF0F5", "#F3E4E9"], ["#FBB0D8", "#511D3E", "#6B3455", "#FFD8EA", "#181115", "#211A1D", "#30282B"]]
-	};
-	var neutrals = { light: { on: "#2B2733", muted: "#625C6E", ov: "#C9C3D9", band: 60 }, dark: { on: "#D6D2DE", muted: "#A8A2B6", ov: "#494456", band: 30 } };
+	// The app's own palettes (campfire-data.js), each role as the app's Material scheme names it, the chords in its second accent.
 	function vars(name, scheme) {
-		var c = accents[name][scheme === "dark" ? 1 : 0], n = neutrals[scheme];
-		return "--primary:" + c[0] + ";--on-primary:" + c[1] + ";--primary-container:" + c[2] + ";--on-primary-container:" + c[3] + ";--background:" + c[4] + ";--container-low:" + c[5] + ";--container-high:" + c[6] +
-			";--container:color-mix(in srgb," + c[5] + " 50%," + c[6] + ");--chord:" + c[0] + ";--on-background:" + n.on + ";--muted:" + n.muted + ";--outline-variant:" + n.ov + ";--band:color-mix(in srgb," + c[2] + " " + n.band + "%," + c[4] + ");";
+		var pal = CAMPFIRE.schemes[name], c = pal[scheme], dark = scheme === "dark";
+		return "--primary:" + c.primary + ";--on-primary:" + c.onPrimary + ";--primary-container:" + c.primaryContainer + ";--on-primary-container:" + c.onPrimaryContainer +
+			";--background:" + c.surface + ";--container-low:" + c.surfaceContainerLow + ";--container:" + c.surfaceContainer + ";--container-high:" + c.surfaceContainerHigh +
+			";--chord:" + pal.chord[dark ? 1 : 0] + ";--on-background:" + c.onSurface + ";--muted:" + c.onSurfaceVariant + ";--outline-variant:" + c.outlineVariant +
+			";--band:color-mix(in srgb," + c.primaryContainer + " " + (dark ? 30 : 60) + "%," + c.surface + ");";
 	}
 	var accentNow = null;
 	function applyAccent(name) {
@@ -1542,7 +1695,7 @@ function qrSVG(text) {
 	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; pick(); placeLoupe(); placeCard(); }); } }, { passive: true });
 	addEventListener("resize", function () { fit(); pick(); showPage(); followLoupe(700); });
 	narrowQuery.addEventListener("change", function () { fit(); pick(); });
-	setBpm(80);
+	setBpm(songTempo);
 	setTabUI("import", "web", false);
 	fit(); pick();
 	addEventListener("load", pick);

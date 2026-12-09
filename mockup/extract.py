@@ -1,0 +1,144 @@
+#!/usr/bin/env python3
+# Copies what the walkthrough mockup shows of the app out of the app's repository into campfire-data.js, so that its
+# screens are drawn in the app's own colors, words, songs, styles, chord shapes, and scales rather than in made-up ones.
+# Run it with the app's repository next to this one or named: python3 mockup/extract.py [../Campfire]
+import json
+import pathlib
+import re
+import sys
+
+here = pathlib.Path(__file__).resolve().parent
+app = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else here.parent.parent / "Campfire").resolve()
+theme = app / "presentation/foundation/src/commonMain/kotlin/com/pandulapeter/campfire/presentation/ui/theme"
+resources = app / "presentation/resources/src/commonMain/composeResources"
+chordpro = app / "libs/chordpro/src/commonMain/kotlin/com/pandulapeter/campfire/chordpro"
+library = app / "tools/screenshots/library/library"
+
+
+# ---------- Colors: every palette's light and dark roles, and its second accent (the chords' color) ----------
+def pairs(text):
+	"""Each ColorSchemePair in a file, by the name it is given, as {light: {role: hex}, dark: {...}, chord: [l, d]}."""
+	found = {}
+	for match in re.finditer(r"val (\w+) = ColorSchemePair\((.*?)\n *\)\n", text, re.S):
+		name, body = match[1], match[2]
+		halves = re.split(r"dark = darkColorScheme\(", body)
+		light = dict(re.findall(r"(\w+) = Color\(0xFF([0-9A-Fa-f]{6})\)", halves[0]))
+		dark = dict(re.findall(r"(\w+) = Color\(0xFF([0-9A-Fa-f]{6})\)", halves[1]))
+		accents = {key: light.pop(key, None) or dark.pop(key, None) for key in ("lightSecondAccent", "darkSecondAccent")}
+		light = {k: "#" + v.upper() for k, v in light.items()}
+		dark = {k: "#" + v.upper() for k, v in dark.items()}
+		found[name] = {
+			"light": light,
+			"dark": dark,
+			"chord": ["#" + (accents["lightSecondAccent"] or light["primary"][1:]).upper(), "#" + (accents["darkSecondAccent"] or dark["primary"][1:]).upper()],
+		}
+	return found
+
+
+schemes = {}
+schemes.update({"Campfire": pairs((theme / "CampfireColorScheme.kt").read_text())["CampfireColorScheme"]})
+schemes.update(pairs((theme / "MaterialColorSchemes.kt").read_text()))
+schemes["Orange"] = pairs((theme / "OrangeColorScheme.kt").read_text())["OrangeColorScheme"]
+schemes["Gray"] = pairs((theme / "GrayColorScheme.kt").read_text())["GrayColorScheme"]
+for name, scheme in schemes.items():
+	assert "primary" in scheme["light"] and "surfaceContainerHigh" in scheme["dark"], name
+
+
+# ---------- Words: the app's English strings the screens show ----------
+def strings(language=""):
+	text = (resources / ("values" + ("-" + language if language else "")) / "strings.xml").read_text()
+	return {name: re.sub(r"\\(['\"])", r"\1", value) for name, value in re.findall(r'<string name="(\w+)">(.*?)</string>', text, re.S)}
+
+
+english = strings()
+wanted = [
+	"songs", "setlists", "backing", "settings", "metronome", "tuner", "chords", "scales", "songs_search", "import_files",
+	"import_preview_import", "songs_paste_from_clipboard", "song_details_dock_key_short", "song_details_capo",
+	"song_details_tempo", "song_details_text_size", "backing_view_text", "backing_view_visual", "song_editor_preview",
+	"song_editor_undo", "done", "share_or_export", "print_format", "print_format_link", "print_format_pdf", "share_create",
+	"share_copy", "backing_count_in", "backing_add_track", "backing_track_mute", "backing_track_solo", "backing_style",
+	"backing_groove", "backing_chart", "backing_drums", "backing_pad", "backing_keys", "backing_save_as_song",
+	"scales_chords", "scales_relative_minor", "scales_also_called", "backing_kick", "backing_snare", "backing_tracks",
+	"backing_steps_quarters", "backing_steps_eighths", "backing_pattern_length", "backing_hold", "instrument_guitar",
+	"instrument_bass", "instrument_ukulele", "instrument_tuning_standard", "metronome_sound_hi_hat", "backing_organ",
+	"setlists_countdown", "song_details_section_abc", "song_details_section_tab", "song_editor_section_intro",
+]
+ui = {key: english[key] for key in wanted if key in english}
+ui.update({key: value for key, value in english.items() if key.startswith("scale_") and "_family" not in key and not key.startswith("scale_family")})
+
+
+# ---------- Songs ----------
+def directives(text):
+	return {k: v.strip() for k, v in re.findall(r"^\{(\w+):\s*(.*?)\}$", text, re.M)}
+
+
+amazing = (library / "songs/john_newton-amazing_grace.cho").read_text()
+home_on_the_range = (resources / "files/demo/traditional_american-home_on_the_range_my_western_home.cho").read_text()
+rising_sun = (resources / "files/demo/traditional_american-house_of_the_rising_sun.cho").read_text()
+
+
+def without_notes(text):
+	"""A .cho without the notes for its editors (lines starting with a hash) nor the cover's address."""
+	return "\n".join(line for line in text.split("\n") if not line.startswith("#") and not line.startswith("{meta: cover"))
+
+
+# The library the store screenshots show, sorted by artist as they are: title, artist, key, tempo, and time.
+rows = []
+for file in sorted((library / "songs").glob("*.cho")):
+	meta = directives(file.read_text())
+	language = re.search(r"^\{meta: language (\w+)\}$", file.read_text(), re.M)
+	rows.append([meta.get("title", file.stem), meta.get("artist", ""), meta.get("key", ""), meta.get("tempo", ""), meta.get("time", ""), file.name, language[1] if language else ""])
+rows.sort(key=lambda row: (row[1].lower(), row[0].lower()))
+by_file = {row[5]: row for row in rows}
+
+setlist = json.loads((library / "setlists/friday_night_by_the_lake.setlist.json").read_text())
+setlist = {"title": setlist["title"], "description": setlist.get("description", ""), "date": setlist.get("date"),
+           "songs": [by_file[entry["file"]][:5] for entry in setlist["songs"]]}
+
+
+# ---------- Backing styles, in the order the app offers them ----------
+order = re.findall(r'^\s+"([\w-]+)",$', (app / "presentation/music/src/commonMain/kotlin/com/pandulapeter/campfire/presentation/ui/backing/BuiltInBackingStyles.kt").read_text(), re.M)
+styles = []
+for style_id in order:
+	text = (resources / "files/backing" / (style_id + ".cho")).read_text()
+	head = re.search(r'\{x_campfire_style: name="(.*?)" time="(.*?)"(?: swing="(.*?)")?\}', text)
+	tracks = [[header.strip(), steps.strip()] for header, steps in re.findall(r"\{x_campfire_track:\s*([^:]+):\s*(.*?)\}", text)]
+	styles.append({"id": style_id, "name": head[1], "time": head[2], "swing": head[3], "tracks": tracks})
+
+
+# ---------- Guitar chord shapes: the first, default shape of every chord a song in the walkthrough could need ----------
+table = (chordpro / "voicings/GuitarChordTable.kt").read_text()
+guitar = {}
+for chord, frets, fingers in re.findall(r'"(\S+) frets ([x\d ]+?) fingers ([\d ]+)"', table):
+	if chord not in guitar:
+		guitar[chord] = {"frets": [-1 if f == "x" else int(f) for f in frets.split()], "fingers": [int(f) for f in fingers.split()]}
+roots = ["C", "C#", "Db", "D", "D#", "Eb", "E", "F", "F#", "Gb", "G", "G#", "Ab", "A", "A#", "Bb", "B"]
+shapes = {root + quality: guitar[root + quality] for root in roots for quality in ("", "m", "7") if root + quality in guitar}
+
+
+# ---------- Scales ----------
+scales = []
+for scale_id, family, semitones, degrees, rest in re.findall(r'scale\(\s*"(\w+)", ScaleFamily\.(\w+), "([\d ]+)", "([^"]+)"(.*?)\),?\n', (chordpro / "scales/Scales.kt").read_text(), re.S):
+	aliases = re.findall(r'"([^"]+)"', (re.search(r"listOf\((.*?)\)", rest, re.S) or [None, ""])[1])
+	scales.append({"id": scale_id, "family": family, "semitones": [int(s) for s in semitones.split()], "degrees": degrees.split(), "name": english.get("scale_" + scale_id, scale_id), "aliases": aliases})
+
+
+data = {
+	"source": "Copied from the app's repository by mockup/extract.py; do not edit by hand.",
+	"schemes": schemes,
+	"ui": ui,
+	"songs": {
+		"amazingGrace": without_notes(amazing),
+		"homeOnTheRange": without_notes(home_on_the_range),
+		"houseOfTheRisingSun": without_notes(rising_sun),
+	},
+	# Only the songs in English, as the store screenshots filter the list.
+	"library": [row[:5] for row in rows if row[6] == "en"],
+	"librarySize": len(rows),
+	"setlist": setlist,
+	"styles": styles,
+	"guitar": shapes,
+	"scales": scales,
+}
+(here / "campfire-data.js").write_text("// Written by extract.py from the app's repository: what the walkthrough mockup shows of the app.\nvar CAMPFIRE = " + json.dumps(data, ensure_ascii=False, indent="\t") + ";\n")
+print(f"Wrote mockup/campfire-data.js: {len(schemes)} palettes, {len(ui)} strings, {len(rows)} songs, {len(styles)} styles, {len(shapes)} chord shapes, {len(scales)} scales.")
