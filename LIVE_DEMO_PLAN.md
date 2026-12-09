@@ -1,7 +1,7 @@
 # Live demo home page: handover and rough plan
 
-Status on 2026-12-09: concept agreed in principle, four rounds of a static mockup made (round 4 awaiting review), no
-code changed in either repository. This file is a working note, not part of the site; delete it once the work is done or moved elsewhere.
+Status on 2026-12-10: concept agreed, no embedded app (see below), five rounds of a static mockup made (round 5, the
+first drawn from the app's own data, awaiting review), nothing changed in the app's repository. This file is a working note, not part of the site; delete it once the work is done or moved elsewhere.
 
 ## The idea
 
@@ -22,15 +22,40 @@ from a cluttered chords web page to its backing track and the Groovebox.
 - **Flows play by themselves** where a click would not show them well, such as the import from a web page.
 - **The embedded app is fenced in:** final-looking UI, with only what the chapter shows responding.
 - **Small screens must be supported.** A simpler version there is acceptable.
+- **No embedded app.** Decided after round 4: the device shows HTML stand-ins and screenshots, built from the app's own
+  data so that they look and behave like it. The live app stays one tap away ("Open the web app"). The sections below on
+  the live app's feasibility and its plan are kept as the record of why.
 
 ## The mockup
 
-`mockup/index.html` (round 4), with rounds 1 to 3 beside it as `index-v1.html` to `index-v3.html`, on this branch
+`mockup/index.html` (round 5), with rounds 1 to 4 beside it as `index-v1.html` to `index-v4.html`, on this branch
 (`live-demo-plan`) only, so that neither they nor this file are published with `main`. `mockup/assets` is a symlink to
 `assets/`. Serve the repository locally (`python3 -m http.server`) and open `/mockup/`. `?ch=N` (1 to 6) opens it at a
 chapter, and `&tab=name` at one of its tabs.
 
 Everything in the device is an HTML stand-in, except the PDF export, a screenshot of another song; playback is silent.
+
+Since round 5 the stand-ins are drawn from the app's own data, copied out of its repository (next to this one) by
+`mockup/extract.py` into `mockup/campfire-data.js`, and the song's staves engraved by `mockup/engrave.js` (the app's
+abc2svg, as the root `engrave.js` does for the home page) into `mockup/campfire-staves.js`. Run both after the app
+changes:
+
+- Colors: every palette of `CampfireColorScheme.kt`, `MaterialColorSchemes.kt`, `OrangeColorScheme.kt`, and
+  `GrayColorScheme.kt`, light and dark, with the chords in each palette's second accent.
+- Words: the app's English strings for everything the screens label (Songs, Key of G, Visual, Count-in, …).
+- Amazing Grace as the store screenshots' library has it (`tools/screenshots/library`): its intro grid with its repeat,
+  sheet music, picking tab, and two verses, laid out in the file's order. The library is that library's English songs by
+  artist, and the setlist its "Friday Night by the Lake". The web page imports Amazing Grace; the PDF and the ChordPro
+  file are the app's two demo songs (House of the Rising Sun, Home on the Range).
+- The Groovebox: the built-in styles in the song's meter, in the app's order (Waltz, then Waltz ballad), each track as
+  its `.cho` writes it; a tap cycles a step as the app does.
+- Chord diagrams: the first, default shape of each chord in `GuitarChordTable.kt`. Scales: names, degrees, and other
+  names from `Scales.kt`, the chords in a scale worked out from its steps.
+
+Still invented: the chords website, the copied text (Scarborough Fair, as no third public domain song is in the app),
+the backup's file name, the share link (`SHARE_LINK`), and the order of suggested scales (G major, its major pentatonic,
+its major blues, then G Mixolydian for the G7), worked out from the rules in `chordpro/scales/CLAUDE.md`, not by the
+app. The root `engrave.js` still names `abc/` in the app's repository, which has moved to `libs/abc/`.
 
 Decided in the reviews of rounds 3 and 4:
 
@@ -49,7 +74,7 @@ Decided in the reviews of rounds 3 and 4:
 - Sources of songs are small windows beside the device, labelled, so the invented chords site is not mistaken for
   Campfire's own page.
 
-Chapters as of round 4:
+Chapters as of rounds 4 and 5:
 
 1. Bring your songs in, on the tablet: tabs that play one after another (web pages, copied text, PDF and Word, ChordPro, other apps'
    backups), each source a window that goes into the library.

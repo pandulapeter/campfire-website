@@ -284,6 +284,8 @@ html, body { overflow-x: clip; }
 .sl-row .t span { font-size: calc(var(--u) * 12); color: var(--muted); }
 .sl-row .t span em { font-style: normal; color: var(--chord); font-weight: 700; }
 .sl-row .len { color: var(--muted); font-size: calc(var(--u) * 13); }
+.sl-row .len em { font-style: normal; color: var(--chord); font-weight: 700; }
+.sl-desc { margin: 0 0 calc(var(--u) * 14); color: var(--muted); font-size: calc(var(--u) * 13); line-height: 1.45; }
 .sl .scrim { z-index: 3; }
 .sl.sheet-open .scrim { opacity: 1; }
 .sl .sheet { width: 100%; }
@@ -709,7 +711,7 @@ html, body { overflow-x: clip; }
 						<li>Save a groove of your own, or start a new song from it.</li>
 					</ul>
 				</div>
-				<p class="mock-note"><b>Try it:</b> Play in the magnified control; in the Groovebox, tap the Kick and Hi-hat steps. Silent in the mockup.</p>
+				<p class="mock-note"><b>Try it:</b> play and change the style in the magnified control; in the Groovebox, tap a step to change it. The styles are the app’s own 3/4 ones. Silent in the mockup.</p>
 			</article>
 
 			<article class="chapter" data-key="share" data-accent="Red" data-shape="phone" data-screen="setlist" data-tab="setlist">
@@ -903,7 +905,9 @@ function qrSVG(text) {
 	var gridRepeat = +((/x(\d+)\s*$/.exec(gridLine) || [0, 1])[1]);
 	var gridBars = gridLine.replace(/x\d+\s*$/, "").replace(/[:|]+/g, "|").split("|").map(function (b) { return b.trim(); }).filter(Boolean).map(function (b) { return b.split(/\s+/); });
 	var songChords = [];
-	(gridBars.map(function (b) { return b.join(" "); }).join(" ") + " " + verses.map(function (v) { return v.join(" "); }).join(" ")).replace(/\[([^\]]+)\]|(?:^|\s)([A-G][^\s.]*)/g, function (_, a, b) { var c = a || b; if (c && songChords.indexOf(c) === -1) songChords.push(c); });
+	function addChord(c) { if (c && c !== "." && songChords.indexOf(c) === -1) songChords.push(c); }
+	gridBars.forEach(function (b) { b.forEach(addChord); });
+	verses.forEach(function (v) { v.join(" ").replace(/\[([^\]]+)\]/g, function (_, c) { addChord(c); }); });
 	var songKey = meta.key, songTempo = +meta.tempo, songTime = meta.time, beatsPerBar = +songTime.split("/")[0];
 	var UI = CAMPFIRE.ui;
 	function ui(key, value) { return UI[key].replace(/%1\$[sd]/, value); }
