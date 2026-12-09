@@ -160,8 +160,8 @@ every language in the page. Two cards come first, in the order the rest of the s
 `campfire://s/<payload>` (on Android an `intent://` address that falls back to Play with the link in the install
 referrer) and the web app at `/app/#<payload>`. A line under them links to the system's store listing (on iOS and iPadOS
 copying the link first, for the app's first launch), then come the file's direct download and a link to the home page. A Google Drive file is downloaded with an API key,
-`googleDriveKey` in the page, which stays empty until the app's Links project has one restricted to this site; until
-then a Google Drive link offers no direct download.
+`googleDriveKey` in the page: the "Campfire Links" project's "Campfire website links", which Google accepts only for the
+Drive API and from `https://campfire-songbook.com/*` (the browser's referrer), so a copy of it works nowhere else.
 It never tries to tell whether the app is installed: the store line is there for when nothing happened. Its few styles
 of its own are in the page.
 

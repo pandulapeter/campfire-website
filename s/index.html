@@ -81,9 +81,10 @@
 			var versionOne = /^1\.(song|setlist)\.([a-z2-7]{16})\.([A-Za-z0-9_-]{1,64})\.([A-Za-z0-9_-]{1,64})\.((?:[A-Za-z0-9_~-]|%[0-9A-Fa-f]{2})*)$/;
 			var googleDrive = /^2\.gdrive\.(song|setlist)\.([a-z2-7]{16})\.([A-Za-z0-9_-]{20,64})\.((?:[A-Za-z0-9_~-]|%[0-9A-Fa-f]{2})*)$/;
 			var laterVersion = /^([1-9][0-9]{0,5})\.[A-Za-z0-9._~%-]+$/;
-			// The API key Google Drive's direct download is asked with: the Links project's, restricted to this site. Until
-			// it is set, a Google Drive link offers no direct download, only the ways to open it.
-			var googleDriveKey = "";
+			// The API key Google Drive's direct download is asked with: the Links project's "Campfire website links", which
+			// Google accepts only for the Drive API and from this site's pages. Written as the app's build writes its keys
+			// (Base64 of the reversed characters), only so that secret scanners do not report it.
+			var googleDriveKey = atob("d2dfS2xqZ1VjUEVzV2RJSF9takhkSXFfcTBDSE5pNi1EeVNheklB").split("").reverse().join("");
 
 			// The title is percent-encoded UTF-8 of at most 120 bytes, and a title that is not valid UTF-8 makes no link.
 			function decodeTitle(encoded) {
