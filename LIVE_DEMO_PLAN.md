@@ -1,7 +1,7 @@
 # Live demo home page: handover and rough plan
 
-Status on 2026-12-09: concept agreed in principle, two rounds of a static mockup reviewed, no code changed in either
-repository. This file is a working note, not part of the site; delete it once the work is done or moved elsewhere.
+Status on 2026-12-09: concept agreed in principle, three rounds of a static mockup made (round 3 awaiting review), no
+code changed in either repository. This file is a working note, not part of the site; delete it once the work is done or moved elsewhere.
 
 ## The idea
 
@@ -18,41 +18,51 @@ from a cluttered chords web page to its backing track and the Groovebox.
 - **The device morphs** between phone, tablet, and laptop as chapters change. This was the best-liked part.
 - **Controls live in the page copy** (text size, transpose, Play) and drive the device.
 - **Backing leads into the Groovebox** as one continuous move, the playhead still running.
-- **The theme must not be the first demo.** It moved to the end, and the version tried there was not liked either
-  (see Open questions).
+- **No theme chapter.** The site's colors change per chapter instead, with Campfire's own at the top and the bottom.
+- **Flows play by themselves** where a click would not show them well, such as the import from a web page.
+- **The embedded app is fenced in:** final-looking UI, with only what the chapter shows responding.
 - **Small screens must be supported.** A simpler version there is acceptable.
 
 ## The mockup
 
-`mockup/index.html` (round 2) and `mockup/index-v1.html` (round 1), on this branch (`live-demo-plan`) only, so that
-neither they nor this file are published with `main`. `mockup/assets` is a symlink to `assets/`. Open the file
-directly in Chrome. `?ch=N` (1 to 8) opens it at a chapter; `&clean=1`, `&play=1`, `&live=1`,
-and `&p=0.5` (progress within chapter 8) set its state.
+`mockup/index.html` (round 3), `mockup/index-v2.html` (round 2), and `mockup/index-v1.html` (round 1), on this branch
+(`live-demo-plan`) only, so that neither they nor this file are published with `main`. `mockup/assets` is a symlink to
+`assets/`. Serve the repository locally (`python3 -m http.server`) and open `/mockup/`. `?ch=N` (1 to 6) opens it at a
+chapter; `&play=1`, `&sheet=scales|metronome|tuner`, and `&share=link|pdf` set its state.
 
-Everything in the device is faked: the song view, the setlist, the chords site, and the Groovebox are HTML stand-ins,
-the tuner, chord shapes, and PDF export are existing screenshots of other songs, and playback is silent. The Backing
-copy was written from `documentation/plans/backing-track.md` in the app's repository and has not been reviewed.
+Everything in the device is faked: the song view and its sheets, the setlist, the share flow, the link page, the chords
+site, and the Groovebox are HTML stand-ins; the PDF export is a screenshot of another song; playback is silent. The
+Backing copy was written from `documentation/plans/backing-track.md` in the app's repository and has not been reviewed.
 
-Chapters as of round 2:
+Round 3, from the review of round 2:
 
-1. From a web page: the fake site, "Paste the address", the clutter falls away, and the song is left.
-2. Columns that follow your text size: text size and device pills, the song reflowing.
-3. Chords and key: transpose.
-4. Setlists and sharing.
-5. Metronome and tuner: three beats.
-6. Backing tracks: Play lights the bars of the song's own grid.
-7. The Groovebox: the device widens, the step grid and chord lane come in.
-8. Light, dark, or sepia: the whole page steps through schemes and accents while scrolling. Not liked as it is.
-9. What else is in it, Get Campfire, and the donation box, abbreviated.
+- The live site's hero comes back with its three devices. Scrolling, the laptop moves and grows into the tour's device
+  while the tablet and phone fall away, and its setlists screenshot fades into the chords site.
+- The cue drops Songs and brings back Scales: Setlists, Metronome, Tuner, Chords, Scales, Backing.
+- The whole site changes accent per chapter (Teal, Blue, Orange, Green, Pink, Red), gliding between them, in the
+  visitor's light or dark scheme; the hero and everything after the tour keep Campfire's own colors. The theme chapter is
+  gone; "Light, dark, or sepia" is one line in "What else is in it".
+- Only what a chapter shows can be touched inside the device; everything else looks final and does nothing. This is the
+  model for the live app's demo mode: the director allows a few targets per stop.
 
-Known rough spots: the fake site and the laptop song view are barely readable at phone width, a narrow tablet cuts
-verses off, and the device frame ignores the forced scheme in chapter 8.
+Chapters as of round 3:
+
+1. From a web page: plays by itself while in view, and starts over. Popups arrive, the address is copied, Campfire's
+   import bar rises with it pasted, the clutter falls away, and the song is left. Three numbered steps follow along.
+2. Columns that follow your text size: text size and device pills; tap the song to turn the page.
+3. Chords, scales, metronome, and tuner: transpose, and a sheet over the song for each. Chord diagrams follow the
+   transposition; tap a chord, the key, or the dock in the device.
+4. Backing tracks: Play lights the bars of the song's own grid.
+5. The Groovebox: the device widens, the step grid and chord lane come in; steps can be toggled.
+6. Setlists and sharing: Setlist, Share as a link (plays by itself: share sheet, QR code and link, the link page on the
+   other phone), and Print to PDF.
+7. What else is in it, Get Campfire, and the donation box, abbreviated.
+
+Known rough spots: the fake site and the laptop song view are barely readable at phone width, and the hero morph is off
+below 861px, where the hero stays as it is.
 
 ## Open questions
 
-- **The theme chapter.** Changing the whole site's colors is a good demo, but stepping through them on scroll did not
-  work. To try: a plain row of swatches and Light, Dark, and Sepia buttons with no automatic change; the same as a small
-  aside in the reading chapter and no chapter of its own; or leaving it to "What else is in it".
 - **Small screens.** Options, from most to least ambitious: the device's screen pinned to the top with copy cards
   scrolling beneath (the mockup's approach, which breaks down for laptop-shaped chapters); the same with every chapter
   shown in the phone layout and no morphing; or a simpler page of posters or short clips per chapter with one "Try it in
@@ -86,7 +96,7 @@ verses off, and the device frame ignores the forced scheme in chapter 8.
 
 ### Before anything else
 
-1. Settle the theme chapter and the small-screen layout in the mockup.
+1. Settle the small-screen layout in the mockup.
 2. Spike: load the app in an iframe on a local server with a hacked flag and measure cold load, memory, and behavior in
    in-app browsers on a mid-range phone, and check the audio question. This decides whether the live device is built,
    and for which screens.
