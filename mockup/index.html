@@ -629,6 +629,53 @@ html, body { overflow-x: clip; }
 .device[data-shape="phone"] .ap-inst > span:first-child { display: none; }
 .device[data-shape="phone"] .ap-diagrams { display: flex; flex: 1; min-width: 0; overflow: hidden; }
 .device[data-shape="phone"] .ap-tempo { margin: 0; flex-direction: column; padding: calc(var(--u) * 8); }
+
+/* ---------- The Songs screen as the app lays it out ---------- */
+.ls { font-family: var(--sans); }
+.ls .ic { width: calc(var(--u) * 24); height: calc(var(--u) * 24); fill: currentColor; flex: none; }
+.ls-rail { flex: none; display: flex; flex-direction: column; gap: calc(var(--u) * 4); width: calc(var(--u) * 220); padding: calc(var(--u) * 16) calc(var(--u) * 12); box-sizing: border-box; background: var(--container); color: var(--muted); }
+.ls-rail span { display: flex; align-items: center; height: calc(var(--u) * 56); font: 500 calc(var(--u) * 14)/1 var(--sans); }
+.ls-rail i { display: grid; place-items: center; height: calc(var(--u) * 56); padding: 0 calc(var(--u) * 16); border-radius: calc(var(--u) * 28); }
+.ls-rail span.on { color: var(--on-secondary-container); }
+.ls-rail span.on { background: var(--secondary-container); border-radius: calc(var(--u) * 28); }
+.ls-bottom { display: none; }
+.device[data-shape="phone"] .ls { flex-direction: column-reverse; }
+.device[data-shape="phone"] .ls-rail { display: none; }
+.device[data-shape="phone"] .ls-bottom { flex: none; display: flex; height: calc(var(--u) * 80); padding-bottom: calc(var(--u) * 24); background: var(--container); color: var(--muted); }
+.ls-bottom span { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(var(--u) * 4); font: 500 calc(var(--u) * 12)/1 var(--sans); }
+.ls-bottom i { display: grid; place-items: center; width: calc(var(--u) * 64); height: calc(var(--u) * 32); border-radius: calc(var(--u) * 16); }
+.ls-bottom span.on { color: var(--on-background); }
+.ls-bottom span.on i { background: var(--secondary-container); color: var(--on-secondary-container); }
+.ls .lib-main { padding: 0; min-height: 0; }
+.device[data-shape="phone"] .ls .lib-main { padding-top: calc(var(--u) * 50); }
+.ls-list { position: absolute; inset: 0; overflow: hidden; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; padding: calc(var(--u) * 56) calc(var(--u) * 28) calc(var(--u) * 8) calc(var(--u) * 4); }
+.device[data-shape="phone"] .ls-list { grid-template-columns: 1fr; padding: calc(var(--u) * 106) calc(var(--u) * 4) 0; }
+.ls-head { grid-column: 1 / -1; display: flex; align-items: center; height: calc(var(--u) * 48); padding-inline-start: calc(var(--u) * 12); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--chord); }
+.ls-card { min-width: 0; margin: calc(var(--u) * 4); padding: calc(var(--u) * 8) 0 calc(var(--u) * 8) calc(var(--u) * 8); border-radius: calc(var(--u) * 12); background: var(--container-low); color: var(--on-background); transition: background-color 1s; }
+.ls-card.new { background: var(--primary-container); transition: none; }
+.ls-top { display: flex; align-items: center; min-height: calc(var(--u) * 42); }
+.ls-cover { flex: none; width: calc(var(--u) * 42); height: calc(var(--u) * 42); margin-inline-end: calc(var(--u) * 12); border-radius: calc(var(--u) * 8); overflow: hidden; background: var(--container-highest); }
+.ls-cover { display: grid; place-items: center; color: var(--muted); }
+.ls-cover img { position: static; width: 100%; height: 100%; object-fit: cover; }
+.ls-text { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.ls-text b { font: 400 calc(var(--u) * 16)/calc(var(--u) * 22) var(--sans); letter-spacing: 0.031em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ls-det { display: flex; align-items: center; gap: calc(var(--u) * 8); font: 500 calc(var(--u) * 12)/calc(var(--u) * 16) var(--sans); letter-spacing: 0.04em; color: var(--muted); }
+.ls-det em { font-style: normal; color: var(--chord); }
+.ls-det span { display: inline-flex; align-items: center; gap: calc(var(--u) * 4); }
+.ls-det .ic.mt { width: calc(var(--u) * 14); height: calc(var(--u) * 14); }
+.ls-act { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 4); padding: 0 calc(var(--u) * 8) 0 calc(var(--u) * 4); }
+.ls-labels { display: flex; gap: calc(var(--u) * 4); margin-top: calc(var(--u) * 8); overflow: hidden; white-space: nowrap; }
+.ls-pill { display: inline-flex; align-items: center; gap: calc(var(--u) * 6); height: calc(var(--u) * 24); padding: 0 calc(var(--u) * 8) 0 calc(var(--u) * 6); border-radius: calc(var(--u) * 8); box-shadow: inset 0 0 0 1px var(--outline-variant); font: 500 calc(var(--u) * 12)/1 var(--sans); color: var(--muted); }
+.ls-pill .ic { width: calc(var(--u) * 14); height: calc(var(--u) * 14); }
+.ls-pill .tagfill { fill: var(--tl); }
+.ls-pill.on { background: var(--secondary-container); box-shadow: none; color: var(--on-secondary-container); }
+@media (prefers-color-scheme: dark) { .ls-pill .tagfill { fill: var(--td); } }
+.ls-bar { position: absolute; z-index: 2; top: 0; right: calc(var(--u) * 32); height: calc(var(--u) * 56); display: flex; align-items: center; gap: calc(var(--u) * 8); }
+.device[data-shape="phone"] .ls-bar { top: calc(var(--u) * 50); right: calc(var(--u) * 8); }
+.ls-tools { display: flex; align-items: center; gap: calc(var(--u) * 12); height: calc(var(--u) * 40); padding: 0 calc(var(--u) * 12); border-radius: calc(var(--u) * 20); background: var(--container-high); color: var(--muted); }
+.ls-filter { position: relative; display: grid; }
+.ls-filter i { position: absolute; top: calc(var(--u) * 1); right: calc(var(--u) * 1); width: calc(var(--u) * 6); height: calc(var(--u) * 6); border-radius: 50%; background: var(--primary); }
+.ls-fab { display: grid; place-items: center; width: calc(var(--u) * 48); height: calc(var(--u) * 48); border-radius: 50%; background: var(--primary); color: var(--on-primary); }
 </style>
 </head>
 <body>
@@ -1060,34 +1107,64 @@ function qrSVG(text) {
 	var risingSun = parseSong(CAMPFIRE.songs.houseOfTheRisingSun), homeOnTheRange = parseSong(CAMPFIRE.songs.homeOnTheRange);
 	function firstVerse(song) { return song.sections.filter(function (s) { return s.kind === "verse"; })[0].lines.filter(function (l) { return l.trim(); }); }
 
-	// ---------- The library ----------
-	var artColors = ["#6E5BC9", "#2E7D6B", "#B5543C", "#3C6090", "#8A5A00", "#874B6D", "#4F6B2E", "#5D5D6E"];
-	// The library the app's store screenshots show (its English songs, by artist), less the songs the walkthrough imports.
+	// ---------- The library: the Songs screen as the app lays it out (design-system songCard, shell chrome) ----------
+	// The store screenshots' library (its English songs, sorted by artist, the English filter on), less the songs the
+	// walkthrough imports, which arrive in their places.
 	var imported = ["Amazing Grace", "House of the Rising Sun", "Home on the Range"].concat(CAMPFIRE.setlist.songs.map(function (s) { return s[0]; }));
-	var baseSongs = CAMPFIRE.library.filter(function (s) { return imported.indexOf(s[0]) === -1; }).slice(0, 16);
-	function rowHTML(s, n, isNew) {
-		return '<div class="lib-row' + (isNew ? " new" : "") + '"><span class="lib-art" style="--art:' + artColors[n % artColors.length] + '">' + s[0].replace(/^The /, "").charAt(0) + '</span><span class="t"><b>' + esc(s[0]) + '</b><span>' + esc(s[1]) + '</span></span><span class="key">' + keyName(s[2]) + '</span></div>';
+	var shownSongs = CAMPFIRE.library.filter(function (s) { return imported.indexOf(s[0]) === -1; });
+	var demoCover = "assets/demo-cover.png";
+	function byArtist(a, b) { return a[1].toLowerCase() < b[1].toLowerCase() ? -1 : a[1].toLowerCase() > b[1].toLowerCase() ? 1 : a[0].toLowerCase() < b[0].toLowerCase() ? -1 : 1; }
+	function tempoText(s) { return s[3] ? ui("song_details_tempo", s[3]) + (s[4] && s[4] !== "4/4" ? " · " + s[4] : "") : ""; }
+	// A tag's pill: the label outline, filled in the tag's own color (TagIcon.kt), its light or dark half by the scheme.
+	function tagPill(tag) {
+		var color = CAMPFIRE.tagColors[tag.toLowerCase()], fill = CAMPFIRE.icons.label_fill.paths[0].d, outline = CAMPFIRE.icons.label.paths[0].d;
+		return '<span class="ls-pill"><svg class="ic" viewBox="0 0 24 24"' + (color ? ' style="--tl:' + color[0] + ';--td:' + color[1] + '"' : '') + '>' + (color ? '<path class="tagfill" d="' + fill + '"/>' : '') + '<path d="' + outline + '"/></svg>' + esc(tag) + '</span>';
 	}
+	function cardHTML(s, isNew) {
+		var cover = !s[6] ? "" : s[6].indexOf("/") !== -1 ? s[6] : "covers/" + s[6];
+		var h = '<div class="ls-card' + (isNew ? " new" : "") + '" data-title="' + esc(s[0]) + '"><div class="ls-top">';
+		h += '<span class="ls-cover">' + (cover ? '<img src="' + cover + '" alt="" loading="lazy">' : APP.icon("album")) + '</span>';
+		h += '<span class="ls-text"><b>' + esc(s[0]) + '</b><span class="ls-det">' + (s[2] ? '<em>' + keyName(s[2]) + '</em>' : '') + (s[3] ? '<span>' + APP.icon("metronome_body", "mt") + tempoText(s) + '</span>' : '') + '</span></span>' +
+			'<span class="ls-act">' + APP.icon("setlists_outline") + APP.icon("more") + '</span></div><div class="ls-labels">';
+		(s[5] || []).slice().sort().forEach(function (tag) { h += tagPill(tag); });
+		return h + '<span class="ls-pill on">' + APP.icon("language") + 'English</span></div></div>';
+	}
+	function listHTML(newTitle) {
+		var h = "", artist = null;
+		shownSongs.forEach(function (s) {
+			if (s[1] !== artist) { artist = s[1]; h += '<div class="ls-head">' + esc(artist) + '</div>'; }
+			h += cardHTML(s, s[0] === newTitle);
+		});
+		return h;
+	}
+	var navItems = [["songs", UI.songs], ["setlists", UI.setlists], ["metronome_body", UI.metronome], ["tuner", UI.tuner], ["backing", UI.backing], ["chords", UI.chords], ["scales", UI.scales], ["settings", UI.settings]];
 	var libCount = 0;
 	function libHTML() {
-		return '<div class="lib" id="lib"><div class="lib-rail"><span class="on"><i>♪</i>' + UI.songs + '</span><span><i>☰</i>' + UI.setlists + '</span><span><i>♩</i>' + UI.backing + '</span><span><i>⚙</i>' + UI.settings + '</span></div>' +
-			'<div class="lib-main"><div class="lib-top"><h3>' + UI.songs + '</h3><small id="lib-count"></small><span class="lib-search">' + UI.songs_search + '</span><span class="lib-add">+ ' + UI.import_preview_import + '</span></div><div class="lib-list" id="lib-list"></div>' +
+		return '<div class="lib ls" id="lib"><nav class="ls-rail">' + navItems.map(function (n, i) { return '<span' + (i ? '' : ' class="on"') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>' +
+			'<nav class="ls-bottom">' + [["songs", UI.songs], ["setlists", UI.setlists], ["tools", "Tools"], ["settings", UI.settings]].map(function (n, i) { return '<span' + (i ? '' : ' class="on"') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>' +
+			'<div class="lib-main"><div class="ls-list" id="lib-list"></div><small id="lib-count" hidden></small>' +
+			'<div class="ls-bar"><span class="ls-tools">' + APP.icon("search") + APP.icon("sort") + '<span class="ls-filter">' + APP.icon("filter") + '<i></i></span></span><span class="ls-fab lib-add">' + APP.icon("add") + '</span></div>' +
 			'<div class="importer"><img src="assets/icon.svg" alt=""><span class="field" id="import-field">Paste a web address</span><span class="go" id="import-go">Import</span></div>' +
 			'<div class="drop">Drop to import</div><div class="progress" id="progress">Importing a backup<i></i></div></div></div>';
 	}
 	function libReset() {
-		var list = $("lib-list"), h = "";
-		baseSongs.forEach(function (s, i) { h += rowHTML(s, i, false); });
-		list.innerHTML = h; libCount = CAMPFIRE.librarySize - imported.length; $("lib-count").textContent = libCount + " songs";
+		shownSongs = CAMPFIRE.library.filter(function (s) { return imported.indexOf(s[0]) === -1; });
+		$("lib-list").innerHTML = listHTML(); $("lib-list").scrollTop = 0;
+		libCount = CAMPFIRE.librarySize - imported.length; $("lib-count").textContent = libCount + " songs";
 	}
+	// A song arrives in its place among its artist's, and the list scrolls to it, as the app shows a song it imported.
 	function addRow(s) {
-		var list = $("lib-list"), tmp = d.createElement("div");
-		tmp.innerHTML = rowHTML(s, list.children.length + 3, true);
-		var row = tmp.firstChild;
-		list.insertBefore(row, list.firstChild);
-		if (list.children.length > 16) list.removeChild(list.lastChild);
+		s = s.slice();
+		if (s.length < 7) { while (s.length < 5) s.push(""); s[5] = []; s[6] = demoCover; }
+		if (s[0] === meta.title) { s[3] = meta.tempo; s[4] = meta.time; }
+		if (!shownSongs.some(function (x) { return x[0] === s[0]; })) shownSongs.push(s);
+		shownSongs.sort(byArtist);
+		var list = $("lib-list");
+		list.innerHTML = listHTML(s[0]);
+		var card = list.querySelector('.ls-card.new');
+		if (card) list.scrollTo({ top: Math.max(0, card.offsetTop - list.clientHeight * 0.35), behavior: reduced.matches ? "auto" : "smooth" });
 		libCount++; $("lib-count").textContent = libCount + " songs";
-		setTimeout(function () { row.classList.remove("new"); }, 1600);
+		setTimeout(function () { if (card) card.classList.remove("new"); }, 1800);
 	}
 
 	// ---------- The things songs come in from ----------
