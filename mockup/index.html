@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Campfire: home page mockup, round 5</title>
+<title>Campfire: home page mockup, round 6</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <style id="theme-style"></style>
@@ -676,6 +676,58 @@ html, body { overflow-x: clip; }
 .ls-filter { position: relative; display: grid; }
 .ls-filter i { position: absolute; top: calc(var(--u) * 1); right: calc(var(--u) * 1); width: calc(var(--u) * 6); height: calc(var(--u) * 6); border-radius: 50%; background: var(--primary); }
 .ls-fab { display: grid; place-items: center; width: calc(var(--u) * 48); height: calc(var(--u) * 48); border-radius: 50%; background: var(--primary); color: var(--on-primary); }
+
+/* ---------- The visual editor as the app lays it out ---------- */
+.ae .ic { width: calc(var(--u) * 24); height: calc(var(--u) * 24); fill: currentColor; flex: none; }
+.ae-bar { flex: none; display: flex; align-items: center; height: calc(var(--u) * 64); padding: 0 calc(var(--u) * 4); }
+.device[data-shape="phone"] .ae-bar { margin-top: calc(var(--u) * 50); }
+.ae-bar .ap-ib.off { opacity: 0.38; }
+.ae-bar #ed-save:not(.off) { color: var(--primary); }
+.ae-sync { flex: none; height: calc(var(--u) * 4); overflow: hidden; }
+.ae-sync i { display: block; width: 35%; height: 100%; background: var(--primary); opacity: 0; translate: -100% 0; }
+.ae-sync.on i { opacity: 1; animation: syncbar 1.1s linear infinite; }
+@keyframes syncbar { to { translate: 300% 0; } }
+.ae-ctl { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 12); padding: calc(var(--u) * 4) calc(var(--u) * 16) calc(var(--u) * 8); }
+.ae-step { display: inline-flex; align-items: center; height: calc(var(--u) * 40); border-radius: calc(var(--u) * 20); box-shadow: inset 0 0 0 1px var(--outline-variant); font: 500 calc(var(--u) * 14)/1 var(--sans); }
+.ae-step span { padding: 0 calc(var(--u) * 14); color: var(--muted); font-size: calc(var(--u) * 18); }
+.ae-step b { min-width: calc(var(--u) * 28); text-align: center; color: var(--chord); font-weight: 500; }
+.ae-seg { flex: 1; max-width: calc(var(--u) * 400); display: flex; height: calc(var(--u) * 40); border-radius: calc(var(--u) * 20); box-shadow: inset 0 0 0 1px var(--outline); overflow: hidden; font: 500 calc(var(--u) * 14)/1 var(--sans); }
+.ae-seg span { flex: 1; display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 8); }
+.ae-seg span + span { box-shadow: inset 1px 0 0 var(--outline); }
+.ae-seg span.on { background: var(--secondary-container); color: var(--on-secondary-container); }
+.ae-seg .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
+.ae-body { flex: 1; min-height: 0; overflow: hidden; padding: 0 calc(var(--u) * 16); columns: calc(var(--u) * 420); column-gap: calc(var(--u) * 24); font: 400 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); letter-spacing: 0.031em; }
+.device[data-shape="phone"] .ae-body { columns: auto; }
+.ae-part { break-inside: avoid; margin-bottom: calc(var(--u) * 12); }
+.ae-head { display: flex; align-items: center; gap: calc(var(--u) * 12); height: calc(var(--u) * 48); color: var(--muted); }
+.ae-head b { flex: 1; font: 500 calc(var(--u) * 14)/1 var(--sans); color: var(--on-background); }
+.ae-head .ic { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+.ae-line { position: relative; padding-top: calc(var(--u) * 24); white-space: pre; }
+.ae-at { position: relative; display: inline-block; width: 0; }
+.ae-at b { position: absolute; left: 0; bottom: calc(var(--u) * 22); font-weight: 700; color: var(--chord); white-space: nowrap; }
+.ae-add { display: inline-flex; align-items: center; gap: calc(var(--u) * 8); height: calc(var(--u) * 40); margin-top: calc(var(--u) * 4); font: 500 calc(var(--u) * 14)/1 var(--sans); color: var(--primary); }
+.ae-add .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
+.ld-line:has(.ch) { display: block; white-space: pre; padding-top: 34px; }
+.ld-line .ch { position: relative; }
+.ld-line .ch.end { display: inline-block; width: 1px; }
+.ld-chord { position: absolute; top: 2px; color: var(--chord); font: 700 22px var(--sans); cursor: grab; touch-action: none; }
+.ld-chord.held { visibility: hidden; }
+.ld-chord.wrong { animation: nudge 1.4s ease-in-out infinite; }
+.ld-float { position: absolute; top: 2px; z-index: 2; border-radius: 4px; background: var(--secondary-container); color: var(--on-secondary-container); font: 700 22px var(--sans); pointer-events: none; box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.35); }
+.ld-foot { display: flex; align-items: center; gap: 14px; }
+.ld-foot .hint { flex: 1; margin: 0; }
+.ld-foot .lbtn { font-size: 15px; }
+.ld-foot .lbtn:disabled { opacity: 0.4; cursor: default; }
+.sync-card { position: absolute; z-index: 24; width: var(--w, 170px); opacity: 0; transform: translateY(16px); transition: opacity 0.35s, transform 0.5s cubic-bezier(.2,0,0,1); pointer-events: none; }
+.sync-card.on { opacity: 1; transform: none; }
+.sync-card.over { z-index: 60; }
+.sync-card .src-label { display: table; padding: 2px 6px; border-radius: 4px; background: var(--background); }
+.sync-phone { padding: 5px; border-radius: 22px; background: #1d1b20; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 18px 40px -12px rgb(0 0 0 / 0.5); }
+.sync-screen { --u: calc(100cqw / 440); --ts: 1; container-type: inline-size; position: relative; height: calc(var(--w, 170px) * 1.15); overflow: hidden; border-radius: 17px; background: var(--background); color: var(--on-background); }
+.sync-screen .ap-bar { margin-top: calc(var(--u) * 30); }
+.sync-screen .sv-cols { padding: 0 calc(var(--u) * 20); font-size: calc(var(--u) * 16); line-height: 1.5; letter-spacing: 0.031em; }
+.sync-screen .ap-line.fresh b { animation: fresh 1.6s ease-out; }
+@keyframes fresh { from { background: var(--primary-container); } }
 </style>
 </head>
 <body>
@@ -694,7 +746,7 @@ html, body { overflow-x: clip; }
 <div class="wrap">
 <main id="main">
 	<div class="hero">
-		<p class="mock-banner">Design mockup, round 5. The device shows HTML stand-ins drawn from the app’s own colors, words, songs, styles, chord shapes, and scales.</p>
+		<p class="mock-banner">Design mockup, round 6. The device shows HTML stand-ins laid out as the app lays them out, drawn from its own colors, words, songs, covers, styles, chord shapes, and scales.</p>
 		<p class="cue">Setlists&nbsp;<span>·</span> Metronome&nbsp;<span>·</span> Tuner&nbsp;<span>·</span> Chords&nbsp;<span>·</span> Scales&nbsp;<span>·</span> Backing</p>
 		<div>
 			<h1>A free songbook for your lyrics and chords.</h1>
@@ -774,13 +826,14 @@ html, body { overflow-x: clip; }
 
 			<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
 				<h2>The visual editor</h2>
-				<p class="lead">Fix a song where it stands on the page: drag a chord onto the syllable it belongs to, and type the lyrics around it.</p>
+				<p class="lead">Fix a song where it stands on the page: drag a chord onto the letter it belongs on, and type the lyrics around it.</p>
 				<ul class="points">
-					<li>Tap above a syllable to add a chord, or tap a chord to change it.</li>
+					<li>Tap above a letter to add a chord, or tap a chord to change it.</li>
 					<li>Rename, repeat, reorder, and duplicate sections.</li>
 					<li>The ChordPro text is one tap away, and every edit can be undone.</li>
+					<li>Connect Dropbox or Google Drive, and a saved song reaches your other devices through a folder you own. Campfire has no server.</li>
 				</ul>
-				<p class="mock-note"><b>Try it:</b> the C landed on the wrong word. Drag it in the magnified line.</p>
+				<p class="mock-note"><b>Try it:</b> the C landed two letters early. Drag it onto “sweet” in the magnified line, then save it, and the phone follows a few seconds later, as it does through Dropbox.</p>
 			</article>
 
 			<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
@@ -1203,42 +1256,58 @@ function qrSVG(text) {
 	});
 	var cursor = d.createElement("div"); cursor.className = "cursor"; cursor.innerHTML = icon.cursor; col.appendChild(cursor);
 
-	// ---------- The visual editor ----------
-	// The first line of the first verse as pieces a chord can sit on: its words, and a word split where the file puts a chord.
-	var edLine = (function (line) {
-		var syl = [], chords = [];
-		line.split("[").forEach(function (part, i) {
-			var q = i ? part.split("]") : ["", part];
-			(q[1] || "").split(/(?<=\s)/).forEach(function (w, j) { if (j === 0 && q[0]) chords.push([syl.length, q[0]]); if (w) syl.push(w); });
+	// ---------- The visual editor (feature-song-editor's Visual pane) ----------
+	// A line is its words and its chords, each chord on a character: the app snaps a dragged chord to any letter, not to
+	// whole words. The C of the first line starts two letters early, on the "w" of "how", for the visitor to drag onto "sweet".
+	function lineModel(src) {
+		var text = "", chords = [];
+		src.split("[").forEach(function (part, i) {
+			var q = i ? part.split("]") : [null, part];
+			if (q[0] !== null) chords.push({ at: text.length, name: q[0] });
+			text += q[1] || "";
 		});
-		// The third chord starts a word early, on the word before its own, for the visitor to drag back.
-		var home = chords[2][0];
-		chords[2] = [home - 1, chords[2][1]];
-		return { syl: syl, chords: chords, moved: -1, home: home };
-	}(verses[0][0]));
-	function edLineHTML(cls) {
-		var h = "";
-		edLine.syl.forEach(function (s, i) {
-			var c = edLine.chords.filter(function (x) { return x[0] === i; })[0];
-			h += '<span class="syl" data-i="' + i + '">' + (c ? '<span class="' + cls + (edLine.chords.indexOf(c) === edLine.moved ? " moved" : "") + '">' + tr(c[1]) + '</span>' : "") + esc(s) + '</span>';
-		});
-		return h;
+		return { text: text, chords: chords };
 	}
-	function edStatic(line) {
-		var h = '<div class="ed-line">', parts = line.split("[");
-		if (parts[0]) h += '<span class="syl">' + esc(parts[0]) + '</span>';
-		parts.slice(1).forEach(function (p) { var q = p.split("]"); h += '<span class="syl"><span class="chip-c c" data-c="' + q[0] + '">' + q[0] + '</span>' + esc(q[1] || " ") + '</span>'; });
-		return h + '</div>';
+	function lineSource(m) {
+		var out = "", last = 0;
+		m.chords.slice().sort(function (a, b) { return a.at - b.at; }).forEach(function (c) { out += m.text.slice(last, c.at) + "[" + c.name + "]"; last = c.at; });
+		return out + m.text.slice(last);
+	}
+	var edLine = lineModel(verses[0][0]);
+	var edFix = edLine.chords[2], edHome = edFix.at;
+	edFix.at = edHome - 2;
+	var edSaved = lineSource(edLine), edStart = edSaved, edDirty = false;
+	// A line as the Visual pane draws it: plain bold chords over the left edge of their letter.
+	function edLineHTML(m) {
+		var h = "", last = 0;
+		m.chords.slice().sort(function (a, b) { return a.at - b.at; }).forEach(function (c) {
+			h += esc(m.text.slice(last, c.at)) + '<span class="ae-at"><b class="c" data-c="' + c.name + '">' + tr(c.name) + '</b></span>';
+			last = c.at;
+		});
+		return h + esc(m.text.slice(last));
+	}
+	function partHTML(title, lines, first) {
+		var h = '<div class="ae-part"><div class="ae-head">' + APP.icon("drag") + '<b>' + esc(title) + '</b>' + APP.icon("edit") + '</div>';
+		lines.forEach(function (line, i) { h += '<div class="ae-line"' + (first && !i ? ' id="ed-line1"' : '') + '>' + (first && !i ? "" : edLineHTML(lineModel(line))) + '</div>'; });
+		return h + '<span class="ae-add">' + APP.icon("add") + UI.visual_add_line + '</span></div>';
 	}
 	function editorHTML() {
-		var rest = verses[0].slice(1), h = '<div class="ed"><div class="ed-bar"><span>←</span><b>' + esc(meta.title) + '</b><span class="ed-seg"><span>' + UI.backing_view_text + '</span><span class="on">' + UI.backing_view_visual + '</span><span>' + UI.song_editor_preview + '</span></span><span title="' + UI.song_editor_undo + '">↶</span><span class="ed-done">' + UI.done + '</span></div><div class="ed-body"><span class="ed-label">Verse</span>';
-		h += '<div class="ed-line focus" id="ed-line1"></div>';
-		rest.forEach(function (line) { h += edStatic(line); });
-		h += '<span class="ed-label">Verse</span>';
-		verses[1].forEach(function (line) { h += edStatic(line); });
+		var h = '<div class="ed ae"><div class="ae-bar"><span class="ap-ib">' + APP.icon("close") + '</span><span class="ap-cover" style="background-image:url(' + demoCover + ')"></span>' +
+			'<span class="ap-title"><b>' + esc(meta.title) + '</b><span>' + esc(meta.artist) + '</span></span>' +
+			'<span class="ap-ib off" id="ed-undo" title="' + UI.song_editor_undo + '">' + APP.icon("undo") + '</span><span class="ap-ib off" title="' + UI.song_editor_redo + '">' + APP.icon("redo") + '</span>' +
+			'<span class="ap-ib off" id="ed-save" title="' + UI.save + '">' + APP.icon("save") + '</span><span class="ap-ib">' + APP.icon("more") + '</span></div>' +
+			'<div class="ae-sync" id="ed-sync"><i></i></div>' +
+			'<div class="ae-ctl"><span class="ae-step"><span>−</span><b id="ed-key"></b><span>+</span></span><span class="ae-seg"><span>' + UI.backing_view_text + '</span><span class="on">' + APP.icon("check") + UI.backing_view_visual + '</span><span>' + UI.song_editor_preview + '</span></span></div>' +
+			'<div class="ae-body">';
+		verses.forEach(function (v, i) { h += partHTML(UI.song_editor_section_verse + " " + (i + 1), v, i === 0); });
 		return h + '</div></div>';
 	}
-	function renderEdLine() { $("ed-line1").innerHTML = edLineHTML("chip-c"); }
+	function renderEdLine() {
+		$("ed-line1").innerHTML = edLineHTML(edLine);
+		$("ed-key").textContent = keyName(spell(keyIndex()));
+		$("ed-undo").classList.toggle("off", lineSource(edLine) === edStart);
+		$("ed-save").classList.toggle("off", lineSource(edLine) === edSaved);
+	}
 
 	// ---------- The song view, with its sheets ----------
 	function beatDots() { var h = ""; for (var i = 0; i < beatsPerBar; i++) h += "<i></i>"; return h; }
@@ -1553,7 +1622,7 @@ function qrSVG(text) {
 	function loupeSpec() {
 		if (!current || morphT < 0.98) return null;
 		var key = current.dataset.key, tab = current.dataset.tab;
-		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">Drag the chords</p><div class="ld-line" id="ld-line"></div><p class="hint" id="ld-hint"></p>', bind: bindEditor };
+		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">Drag the chords</p><div class="ld-line" id="ld-line"></div><div class="ld-foot"><p class="hint" id="ld-hint"></p><button type="button" class="lbtn primary" id="ld-save">' + UI.save + '</button></div>', bind: bindEditor };
 		if (key === "read") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">Text size</p><div class="loupe-row">' + lbtn("size-", "A−") + '<span class="lval" id="lv">' + Math.round(textSizes[sizeIndex] * 100) + '%<small>' + textCols() + '</small></span>' + lbtn("size+", "A+") + '</div>' };
 		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">Transpose</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">Key of <b>' + spell(7 + offset) + '</b><small>' + (offset ? "Written in G" : "As written") + '</small></span>' + lbtn("key+", "+") + '</div>' };
 		if (key === "tools" && tab === "scales") return { key: "scales", target: $("sv-scales"), html: '<p class="loupe-label">Scales that fit this song</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
@@ -1627,49 +1696,98 @@ function qrSVG(text) {
 		}
 		loupe.style.left = x + "px"; loupe.style.top = y + "px";
 	}
+	// The device scales and slides as chapters change: keep the ring and the phone on their targets until it settles.
+	if (window.ResizeObserver) new ResizeObserver(function () { placeLoupe(); placeSync(); }).observe(screen);
+	device.addEventListener("transitionend", function () { placeLoupe(); placeSync(); });
+	screen.addEventListener("transitionend", function () { placeLoupe(); placeSync(); });
 	function followLoupe(ms) { var end = performance.now() + ms; (function f() { placeLoupe(); placeCard(); if (performance.now() < end) requestAnimationFrame(f); }()); }
 
-	// The editor's line in the loupe: chords dragged onto syllables, written back to the line in the device.
+	// The editor's line in the loupe, drawn larger. As in the app, a chord at rest is plain text; dragging it hides it where it
+	// was and carries a chip under the pointer, and on release it jumps to the nearest letter. Save sends the line to the phone.
 	function bindEditor() {
-		var line = $("ld-line");
-		line.innerHTML = edLine.syl.map(function (s, i) { return '<span class="syl" data-i="' + i + '">' + esc(s) + '</span>'; }).join("");
-		var syls = [].slice.call(line.querySelectorAll(".syl"));
+		var line = $("ld-line"), floating = null;
 		function hint() {
-			var c = edLine.chords[2];
-			$("ld-hint").textContent = c[0] === edLine.home ? "That’s it. The chord stays on its syllable when you transpose." : "The " + tr(c[1]) + " belongs on “" + edLine.syl[edLine.home].trim() + "”.";
+			var right = edFix.at === edHome, saved = lineSource(edLine) === edSaved;
+			$("ld-hint").textContent = !right ? "The " + tr(edFix.name) + " belongs on the “s” of “sweet”." : saved ? "Saved. Watch the phone." : "That’s it. Now save, and watch the phone.";
+			$("ld-save").disabled = saved;
 		}
 		function place() {
-			line.querySelectorAll(".ld-chip").forEach(function (x) { x.remove(); });
-			edLine.chords.forEach(function (c, n) {
-				var el = d.createElement("span");
-				el.className = "ld-chip" + (n === 2 && c[0] !== 5 ? " wrong" : "");
-				el.textContent = tr(c[1]); el.dataset.n = n;
-				el.style.left = syls[c[0]].offsetLeft + "px";
+			line.innerHTML = edLine.text.split("").map(function (ch, i) { return '<span class="ch" data-i="' + i + '">' + esc(ch) + '</span>'; }).join("") + '<span class="ch end"></span>';
+			var chars = [].slice.call(line.querySelectorAll(".ch"));
+			edLine.chords.forEach(function (c) {
+				var el = d.createElement("b");
+				el.className = "ld-chord" + (c === edFix && c.at !== edHome ? " wrong" : "");
+				el.textContent = tr(c.name);
+				el.style.left = chars[c.at].offsetLeft + "px";
 				line.appendChild(el);
-				drag(el, n);
+				drag(el, c, chars);
 			});
-			hint(); renderEdLine();
+			hint(); renderEdLine(); requestAnimationFrame(placeLoupe);
 		}
-		function nearest(x) { var best = 0, bd = 1e9; syls.forEach(function (s, i) { var dd = Math.abs(s.offsetLeft - x); if (dd < bd) { bd = dd; best = i; } }); return best; }
-		function drag(el, n) {
+		function nearest(x, chars) {
+			var best = 0, bd = 1e9;
+			chars.forEach(function (s, i) { if (i >= edLine.text.length) return; var dd = Math.abs(s.offsetLeft - x); if (dd < bd) { bd = dd; best = i; } });
+			return best;
+		}
+		function drag(el, c, chars) {
 			el.addEventListener("pointerdown", function (e) {
-				e.preventDefault(); el.setPointerCapture(e.pointerId); el.classList.add("dragging"); el.classList.remove("wrong");
-				var start = e.clientX, left0 = el.offsetLeft, target = edLine.chords[n][0];
-				function move(ev) {
-					var x = left0 + ev.clientX - start; el.style.left = x + "px";
-					target = nearest(x); syls.forEach(function (s, i) { s.classList.toggle("target", i === target); });
-				}
-				function up() {
+				e.preventDefault(); el.setPointerCapture(e.pointerId);
+				var start = e.clientX, left0 = el.offsetLeft;
+				el.classList.add("held"); el.classList.remove("wrong");
+				floating = d.createElement("span"); floating.className = "ld-float"; floating.textContent = el.textContent;
+				floating.style.left = left0 + "px"; line.appendChild(floating);
+				function move(ev) { floating.style.left = clamp(left0 + ev.clientX - start, 0, line.clientWidth - floating.offsetWidth) + "px"; }
+				function up(ev) {
 					el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
-					syls.forEach(function (s) { s.classList.remove("target"); });
-					var taken = edLine.chords.some(function (c, m) { return m !== n && c[0] === target; });
-					if (!taken) { edLine.chords[n][0] = target; edLine.moved = n; }
+					var target = nearest(left0 + ev.clientX - start, chars);
+					if (!edLine.chords.some(function (o) { return o !== c && o.at === target; })) { c.at = target; edDirty = true; }
+					floating.remove(); floating = null;
 					place();
 				}
 				el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
 			});
 		}
+		$("ld-save").addEventListener("click", function () { saveEdit(); hint(); });
 		requestAnimationFrame(place);
+	}
+
+	// ---------- Sync: the saved line reaches the phone through the visitor's own cloud folder ----------
+	// As the app does it: the upload runs a moment after Save, with only a thin progress bar while files move, and the phone,
+	// watching the folder, updates the open song in place. Dropbox tells it within a few seconds; Google Drive is polled.
+	var syncCard = d.createElement("div"), phoneLine = verses[0][0], syncTimers = [], syncShow = false;
+	syncCard.className = "sync-card";
+	col.appendChild(syncCard);
+	function phoneHTML() {
+		return '<p class="src-label">Your phone, through Dropbox</p><div class="sync-phone"><div class="sync-screen ap-song">' +
+			'<div class="ap-bar"><span class="ap-ib">' + APP.icon("back") + '</span><span class="ap-title"><b>' + esc(meta.title) + '</b><span>' + esc(meta.artist) + '</span></span></div>' +
+			'<div class="sv-cols">' + sectionHead(UI.song_editor_section_verse + " 1") + '<div id="sync-lines">' + linesHTML() + '</div></div></div></div>';
+	}
+	function linesHTML() { return [phoneLine].concat(verses[0].slice(1)).map(lyricLine).join(""); }
+	function saveEdit() {
+		edSaved = lineSource(edLine); renderEdLine();
+		syncTimers.forEach(clearTimeout); syncTimers = [];
+		var bar = $("ed-sync");
+		syncTimers.push(setTimeout(function () { bar.classList.add("on"); syncShow = true; placeSync(); }, 1000));
+		syncTimers.push(setTimeout(function () { syncShow = false; placeSync(); }, 7000));
+		syncTimers.push(setTimeout(function () { bar.classList.remove("on"); }, 2100));
+		syncTimers.push(setTimeout(function () {
+			phoneLine = edSaved; $("sync-lines").innerHTML = linesHTML();
+			var first = $("sync-lines").firstChild; first.classList.add("fresh");
+			setTimeout(function () { first.classList.remove("fresh"); }, 1600);
+		}, 3200));
+	}
+	function placeSync() {
+		// On a narrow screen the loupe covers the device, so the phone appears over it only while a save travels.
+		var on = current && current.dataset.key === "editor" && morphT > 0.98 && (syncShow || !narrowQuery.matches);
+		syncCard.classList.toggle("over", narrowQuery.matches);
+		syncCard.classList.toggle("on", !!on);
+		if (!on) return;
+		if (!syncCard.firstChild) syncCard.innerHTML = phoneHTML();
+		var c = col.getBoundingClientRect(), dv = screen.getBoundingClientRect(), narrow = narrowQuery.matches;
+		var w = narrow ? c.width * 0.4 : clamp(dv.width * 0.24, 130, 190);
+		syncCard.style.setProperty("--w", w + "px");
+		syncCard.style.left = (narrow ? c.width - w - 8 : Math.min(dv.right - c.left - w * 0.5, c.width - w + 40)) + "px";
+		syncCard.style.top = (narrow ? dv.top - c.top + 8 : dv.top - c.top + dv.height * 0.22) + "px";
 	}
 
 	// ---------- Chapter 1: songs coming in from everywhere, one source after another ----------
@@ -1686,6 +1804,7 @@ function qrSVG(text) {
 		activeCard = null; cardState = "";
 	}
 	function placeCard() {
+		placeSync();
 		if (!activeCard) return;
 		var c = col.getBoundingClientRect(), dv = screen.getBoundingClientRect(), narrow = narrowQuery.matches;
 		var w = narrow ? c.width * 0.5 : clamp(dv.width * 0.42, 220, 330);
@@ -1877,7 +1996,7 @@ function qrSVG(text) {
 		requestAnimationFrame(showPage);
 		chipFor();
 		refreshLoupe(true);
-		followLoupe(800);
+		followLoupe(1500);
 	}
 	function chipFor() {
 		if (!current || current.dataset.key === "import") return;

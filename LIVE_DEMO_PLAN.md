@@ -1,7 +1,7 @@
 # Live demo home page: handover and rough plan
 
-Status on 2026-12-10: concept agreed, no embedded app (see below), five rounds of a static mockup made (round 5, the
-first drawn from the app's own data, awaiting review), nothing changed in the app's repository. This file is a working note, not part of the site; delete it once the work is done or moved elsewhere.
+Status on 2026-12-10: concept agreed, no embedded app (see below), six rounds of a static mockup made (round 6, the
+song page, Songs screen, and visual editor laid out as the app lays them out, awaiting review), nothing changed in the app's repository. This file is a working note, not part of the site; delete it once the work is done or moved elsewhere.
 
 ## The idea
 
@@ -28,7 +28,7 @@ from a cluttered chords web page to its backing track and the Groovebox.
 
 ## The mockup
 
-`mockup/index.html` (round 5), with rounds 1 to 4 beside it as `index-v1.html` to `index-v4.html`, on this branch
+`mockup/index.html` (round 6), with rounds 1 to 4 beside it as `index-v1.html` to `index-v4.html`, on this branch
 (`live-demo-plan`) only, so that neither they nor this file are published with `main`. `mockup/assets` is a symlink to
 `assets/`. Serve the repository locally (`python3 -m http.server`) and open `/mockup/`. `?ch=N` (1 to 6) opens it at a
 chapter, and `&tab=name` at one of its tabs.
@@ -44,7 +44,8 @@ changes:
   `GrayColorScheme.kt`, light and dark, with the chords in each palette's second accent.
 - Words: the app's English strings for everything the screens label (Songs, Key of G, Visual, Count-in, …).
 - Amazing Grace as the store screenshots' library has it (`tools/screenshots/library`): its intro grid with its repeat,
-  sheet music, picking tab, and two verses, laid out in the file's order. The library is that library's English songs by
+  sheet music, picking tab, and verses, laid out in the file's order. `extract.py` adds the hymn's four other public
+  domain verses, in the same chords, so the song fills a laptop's columns. The library is that library's English songs by
   artist, and the setlist its "Friday Night by the Lake". The web page imports Amazing Grace; the PDF and the ChordPro
   file are the app's two demo songs (House of the Rising Sun, Home on the Range).
 - The Groovebox: the built-in styles in the song's meter, in the app's order (Waltz, then Waltz ballad), each track as
@@ -52,10 +53,24 @@ changes:
 - Chord diagrams: the first, default shape of each chord in `GuitarChordTable.kt`. Scales: names, degrees, and other
   names from `Scales.kt`, the chords in a scale worked out from its steps.
 
+Since round 6 the three main screens follow the app's layout code, read from its Compose sources, and the current
+render of Amazing Grace (`tools/screenshots/renders/Website/tablet-song-*.png`), with the devices at the app's own
+widths (440, 1376, and 1470 dp):
+
+- The song page: the app bar with the key chip, the section pills, the grid as rounded bars, the tab engraved as the
+  app engraves it (`mockup/app-ui.js`), the dock's side panel (instrument, diagrams, tempo), and the scales row, which
+  shows the suggestions as the render does. On a phone the dock is two rows under the song.
+- The Songs screen: the rail (the bottom bar on a phone), sorted by artist with the English filter on, as the store
+  screenshot is, and the library's real covers (`mockup/covers/`, copied from the screenshot cache).
+- The visual editor: its app bar, transposition stepper, and Text, Visual, and Preview control, with section heads and
+  plain chords. A dragged chord snaps to any letter, with the app's chip under the pointer, and jumps on release.
+- Sync, in the editor's chapter: Save, then the app's thin progress bar, and a phone beside the laptop updating its
+  open song a few seconds later, as it does through Dropbox. The app shows no "Synced" message, so neither does this.
+
 Still invented: the chords website, the copied text (Scarborough Fair, as no third public domain song is in the app),
-the backup's file name, the share link (`SHARE_LINK`), and the order of suggested scales (G major, its major pentatonic,
-its major blues, then G Mixolydian for the G7), worked out from the rules in `chordpro/scales/CLAUDE.md`, not by the
-app.
+the backup's file name, the share link (`SHARE_LINK`), Amazing Grace's cover (the library's is not in the screenshot
+cache, so the app icon stands in), the editor's Backing workbench (left out, not drawn), and the toolbox's sheets
+(chords, scales, metronome, and tuner), which still need the same rebuild.
 
 Decided in the reviews of rounds 3 and 4:
 
@@ -124,7 +139,7 @@ Known rough spots: at phone width the loupe covers most of the screen, and sourc
 
 ## Plan, with stand-ins
 
-1. Agree on round 5's design, chapter by chapter, and on one English sample of the copy.
+1. Agree on round 6's design, chapter by chapter, and on one English sample of the copy.
 2. Settle the small-screen layout (see Open questions); the stand-ins are HTML, so they can lay out for a phone.
 3. Move the walkthrough from `mockup/` into the home page: its styles into `site.css`, its script into `assets/`, and
    `extract.py` and `engrave.js` beside the root `engrave.js`, writing into `assets/`. `stamp.py` then stamps the new

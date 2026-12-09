@@ -62,7 +62,8 @@ wanted = [
 	"backing_steps_quarters", "backing_steps_eighths", "backing_pattern_length", "backing_hold", "instrument_guitar",
 	"instrument_bass", "instrument_ukulele", "instrument_tuning_standard", "metronome_sound_hi_hat", "backing_organ",
 	"setlists_countdown", "song_details_section_abc", "song_details_section_tab", "song_editor_section_intro",
-	"song_details_scales_over",
+	"song_details_scales_over", "save", "song_editor_redo", "visual_add_line", "song_editor_section_verse",
+	"settings_sync_connect_dropbox", "settings_sync_connect_google_drive", "settings_sync_last_synced_moments_ago",
 ]
 ui = {key: english[key] for key in wanted if key in english}
 ui.update({key: value for key, value in english.items() if key.startswith("scale_") and "_family" not in key and not key.startswith("scale_family")})
