@@ -24,9 +24,9 @@ from a cluttered chords web page to its backing track and the Groovebox.
 
 ## The mockup
 
-`mockup/index.html` (round 2) and `mockup/index-v1.html` (round 1), in this folder on the owner's machine only: the
-folder is listed in `.git/info/exclude`, so it is neither committed nor published. `mockup/assets` is a symlink to
-`assets/`. Open the file directly in Chrome. `?ch=N` (1 to 8) opens it at a chapter; `&clean=1`, `&play=1`, `&live=1`,
+`mockup/index.html` (round 2) and `mockup/index-v1.html` (round 1), on this branch (`live-demo-plan`) only, so that
+neither they nor this file are published with `main`. `mockup/assets` is a symlink to `assets/`. Open the file
+directly in Chrome. `?ch=N` (1 to 8) opens it at a chapter; `&clean=1`, `&play=1`, `&live=1`,
 and `&p=0.5` (progress within chapter 8) set its state.
 
 Everything in the device is faked: the song view, the setlist, the chords site, and the Groovebox are HTML stand-ins,

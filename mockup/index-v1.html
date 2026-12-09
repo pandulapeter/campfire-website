@@ -1,0 +1,605 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campfire: home page mockup</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<style id="accent-style"></style>
+<style>
+/* Mockup only. Builds on the site's own stylesheet. */
+:root { --header: 73px; }
+.mock-banner { margin: 0; padding: 8px 0; font: 12px/1.4 var(--mono); color: var(--muted); }
+.mock-note { font: 12px/1.5 var(--mono); color: var(--muted); margin: 14px 0 0; max-width: 40em; }
+.mock-note b { color: var(--chord); font-weight: 700; }
+
+.hero.short { display: block; padding: 40px 0 56px; }
+.hero.short h1 { max-width: 13em; }
+.hero.short > .cue { margin-bottom: 14px; }
+
+/* The tour: chapters on the left, the device pinned on the right. */
+.tour { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; }
+@media (min-width: 1280px) { .tour { margin-inline-end: -96px; } }
+.tour-copy { grid-column: 1; grid-row: 1; padding: 0 0 20vh; }
+.device-col { grid-column: 2; grid-row: 1; position: sticky; top: var(--header); align-self: start; height: calc(100vh - var(--header)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.chapter { min-height: 88vh; display: flex; flex-direction: column; justify-content: center; transition: opacity 0.4s; }
+.chapter:first-child { min-height: 70vh; }
+.chapter:not(.active) { opacity: 0.4; }
+.chapter h2 { font-size: clamp(26px, 2.8vw, 34px); letter-spacing: -0.025em; margin: 0 0 14px; }
+.chapter .lead { font-size: 18px; }
+.chapter .points { font-size: 16px; }
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.control-label { font-size: 13px; font-weight: 700; flex-basis: 100%; margin-bottom: -4px; }
+
+/* Pills, as the site's slide switchers */
+.pills { display: inline-flex; flex-wrap: wrap; background: var(--container-high); border-radius: 20px; font-size: 13px; }
+.pills button { height: 40px; padding: 0 16px; border: 0; border-radius: 20px; background: none; color: var(--on-background); font: inherit; font-weight: 700; cursor: pointer; }
+.pills button[aria-pressed="true"] { background: var(--primary-container); color: var(--on-primary-container); }
+@media (hover: hover) and (pointer: fine) { .pills button[aria-pressed="false"]:hover { background: color-mix(in srgb, var(--on-background) 8%, transparent); } }
+.controls .transpose { margin: 0; }
+.controls .transpose button.reset { min-width: 9ch; }
+
+/* Accent swatches */
+.swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.swatches button { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px 0 8px; border: 1px solid var(--outline-variant); border-radius: 18px; background: var(--background); color: var(--on-background); font: 700 13px var(--sans); cursor: pointer; }
+.swatches button i { width: 20px; height: 20px; border-radius: 50%; background: var(--sw-l); }
+@media (prefers-color-scheme: dark) { .swatches button i { background: var(--sw-d); } }
+.swatches button[aria-pressed="true"] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
+
+.play-big { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 32px 0 24px; border: 0; border-radius: 28px; background: var(--primary); color: var(--on-primary); font: 700 17px var(--sans); cursor: pointer; }
+.play-big svg { width: 22px; height: 22px; fill: currentColor; }
+
+/* The device. Sizes are set by the script; the frame animates between them. */
+.device { position: relative; --pad: 12px; --r: 48px; --sr: 36px; width: 300px; height: 600px; padding: var(--pad); border-radius: var(--r); background: #ECEBEF; box-shadow: 0 0 0 1px #D3D1D8, inset 0 1px 0 rgb(255 255 255 / 0.6), 0 4px 8px -2px rgb(29 26 35 / 0.2), 0 40px 64px -28px rgb(29 26 35 / 0.28); transition: width 0.6s cubic-bezier(.4,0,.2,1), height 0.6s cubic-bezier(.4,0,.2,1), padding 0.6s, border-radius 0.6s; }
+@media (prefers-color-scheme: dark) { .device { background: #1D1B20; box-shadow: 0 0 0 1px #3A3740, inset 0 1px 0 rgb(255 255 255 / 0.1), 0 4px 8px -2px rgb(0 0 0 / 0.45), 0 40px 64px -28px rgb(0 0 0 / 0.6); } }
+.device[data-shape="laptop"] { padding-bottom: calc(var(--pad) * 1.6); }
+.device .base { position: absolute; left: 50%; top: 100%; width: 116%; height: 14px; transform: translateX(-50%) scaleX(0.6); opacity: 0; border-radius: 0 0 18px 18px / 0 0 12px 12px; background: linear-gradient(#F4F3F6, #E4E3E8 45%, #CFCDD4); box-shadow: 0 0 0 1px #D3D1D8, 0 24px 40px -20px rgb(29 26 35 / 0.3); transition: opacity 0.4s, transform 0.6s; }
+@media (prefers-color-scheme: dark) { .device .base { background: linear-gradient(#4A474F, #2A282E 45%, #18171B); box-shadow: 0 0 0 1px #3A3740; } }
+.device[data-shape="laptop"] .base { opacity: 1; transform: translateX(-50%) scaleX(1); }
+.device .base::before { content: ""; position: absolute; top: 0; left: 43%; width: 14%; height: 40%; border-radius: 0 0 8px 8px; background: #D3D1D8; }
+@media (prefers-color-scheme: dark) { .device .base::before { background: #1D1B20; } }
+.device .screen { position: relative; width: 100%; height: 100%; border-radius: var(--sr); overflow: hidden; background: var(--background); transition: border-radius 0.6s; container-type: size; }
+.device[data-shape="phone"] .screen::after { content: ""; position: absolute; z-index: 5; top: 1.6%; left: 50%; width: 28%; height: 3.8%; transform: translateX(-50%); border-radius: 99px; background: #000; transition: opacity 0.3s; }
+.device:not([data-shape="phone"]) .screen::after { opacity: 0; }
+.layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s; pointer-events: none; }
+.layer.on { opacity: 1; }
+.layer picture, .layer img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top center; }
+.layer picture.hidden { visibility: hidden; }
+
+/* Overlays the page puts on the screen to fake the app's reactions */
+.chip { position: absolute; z-index: 6; top: 12px; left: 50%; transform: translateX(-50%); padding: 6px 14px; border-radius: 16px; background: var(--primary); color: var(--on-primary); font: 700 13px/1.3 var(--sans); white-space: nowrap; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.device[data-shape="phone"] .chip { top: 9%; }
+.chip.on { opacity: 1; }
+.drop { position: absolute; z-index: 6; inset: auto 6% 6% 6%; height: 26%; display: grid; place-items: center; padding: 12px; border: 2px dashed var(--primary); border-radius: 14px; background: color-mix(in srgb, var(--background) 88%, transparent); color: var(--on-background); font: 700 14px/1.4 var(--sans); text-align: center; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.drop.on { opacity: 1; }
+.drop.over { background: var(--primary-container); color: var(--on-primary-container); }
+.live-cover { position: absolute; z-index: 7; inset: 0; display: none; place-items: center; padding: 8%; background: color-mix(in srgb, var(--background) 92%, transparent); text-align: center; font-size: 15px; }
+.live-cover p { margin: 0 0 6px; max-width: 26em; }
+.live-cover small { color: var(--muted); font-family: var(--mono); font-size: 12px; }
+.device.live .live-cover { display: grid; }
+.device.live .drop, .device.live .chip { display: none; }
+.device.live { box-shadow: 0 0 0 2px var(--primary), 0 40px 64px -28px rgb(0 0 0 / 0.3); }
+
+.live-toggle { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 16px; border: 1px solid var(--outline-variant); border-radius: 18px; background: var(--background); color: var(--on-background); font: 700 13px var(--sans); cursor: pointer; }
+.live-toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.live-toggle[aria-pressed="true"] { background: var(--primary-container); color: var(--on-primary-container); border-color: transparent; }
+
+/* Metronome beats, from the site */
+.beats2 { position: absolute; inset: 0; pointer-events: none; }
+.beats2 i { position: absolute; inset: 0; background-size: 400% 100%; background-image: url(assets/screenshots/phone-metronome-beats-light.webp); opacity: 0; animation: beat 2s infinite; }
+@media (prefers-color-scheme: dark) { .beats2 i { background-image: url(assets/screenshots/phone-metronome-beats-dark.webp); } }
+.beats2 i:nth-child(2) { background-position-x: 33.333%; animation-delay: 0.5s; }
+.beats2 i:nth-child(3) { background-position-x: 66.667%; animation-delay: 1s; }
+.beats2 i:nth-child(4) { background-position-x: 100%; animation-delay: 1.5s; }
+
+/* The groovebox stand-in, in units of the screen (cqw) so that it scales with the device */
+.gb { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 2.2cqw; padding: 3cqw; font-size: 1.9cqw; color: var(--on-background); background: var(--background); }
+.gb-top { display: flex; align-items: center; gap: 1.4cqw; }
+.gb-top h3 { margin: 0 auto 0 0; font-size: 3cqw; letter-spacing: -0.01em; }
+.gb-pill { padding: 0.8cqw 1.8cqw; border-radius: 3cqw; background: var(--container-high); font-weight: 700; white-space: nowrap; }
+.gb-pill.key { color: var(--chord); }
+.gb-play { width: 5.6cqw; height: 5.6cqw; border-radius: 50%; background: var(--primary); display: grid; place-items: center; }
+.gb-play svg { width: 2.6cqw; height: 2.6cqw; fill: var(--on-primary); }
+.gb-grid { display: grid; grid-template-columns: 19cqw repeat(16, 1fr); gap: 0.6cqw; align-items: center; }
+.gb-head { display: flex; align-items: center; gap: 0.8cqw; font-weight: 700; }
+.gb-head span { flex: 1; }
+.gb-head em { font-style: normal; width: 3cqw; height: 3cqw; display: grid; place-items: center; border-radius: 0.8cqw; background: var(--container-high); color: var(--muted); font-size: 1.5cqw; }
+.gb-head em.on { background: var(--primary-container); color: var(--on-primary-container); }
+.gb-cell { aspect-ratio: 1; border-radius: 0.8cqw; background: var(--container); }
+.gb-cell.hit { background: color-mix(in srgb, var(--primary) 55%, var(--container)); }
+.gb-cell.acc { background: var(--primary); }
+.gb-cell.role { background: color-mix(in srgb, var(--chord) 60%, var(--container)); display: grid; place-items: center; font-size: 1.3cqw; font-weight: 700; color: var(--background); }
+.gb-cell.now { outline: 0.35cqw solid var(--on-background); outline-offset: -0.1cqw; }
+.gb-row.muted .gb-cell { opacity: 0.35; }
+.gb-vol { grid-column: 1; height: 0.6cqw; border-radius: 0.3cqw; background: var(--container-high); margin-top: -0.4cqw; position: relative; overflow: hidden; }
+.gb-vol b { position: absolute; inset: 0 auto 0 0; background: var(--primary); }
+.gb-label { color: var(--muted); font-weight: 700; margin-bottom: -1cqw; }
+.gb-lane { display: grid; grid-template-columns: repeat(8, 1fr); gap: 0.8cqw; }
+.gb-bar { padding: 1.6cqw 0; border-radius: 1cqw; background: var(--container-low); box-shadow: inset 0 0 0 0.2cqw var(--outline-variant); text-align: center; font-weight: 700; font-size: 2.4cqw; color: var(--chord); }
+.gb-bar.now { background: var(--primary-container); box-shadow: none; }
+.gb-stamp { position: absolute; right: 2cqw; bottom: 1.6cqw; font: 700 1.6cqw var(--mono); color: var(--muted); }
+
+/* The rest of the page, stubbed */
+.after section { padding-top: 88px; }
+.features.compact p { font-size: 15px; }
+
+@media (prefers-reduced-motion: reduce) {
+	.device, .device .screen, .device .base, .layer, .chip, .drop, .chapter { transition: none !important; }
+	.beats2 { display: none; }
+}
+
+/* Narrow: the screen sticks under the header at reduced height, the chapters scroll beneath it as cards. */
+@media (max-width: 860px) {
+	.tour { display: block; }
+	.device-col { position: sticky; top: var(--header); z-index: 20; height: auto; padding: 12px 0 14px; background: var(--background); margin: 0 -16px; gap: 0; }
+	.device { box-shadow: 0 0 0 1px var(--outline-variant) !important; background: var(--outline-variant); }
+	.device .base, .device[data-shape="phone"] .screen::after { display: none; }
+	.live-toggle { position: absolute; right: 16px; bottom: 22px; z-index: 8; height: 32px; padding: 0 12px; font-size: 12px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.15); }
+	.tour-copy { padding: 8px 0 30vh; }
+	.chapter { min-height: 0; display: block; margin: 0 0 48vh; padding: 20px; border-radius: 20px; background: var(--container-low); border: 1px solid var(--outline-variant); }
+	.chapter:first-child { min-height: 0; margin-top: 8px; }
+	.chapter:last-child { margin-bottom: 0; }
+	.chapter:not(.active) { opacity: 1; }
+	.chapter h2 { font-size: 24px; }
+	.chapter .lead { font-size: 16px; }
+	.chapter .points { font-size: 15px; }
+	.hero.short { padding: 24px 0 36px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" href="#"><img src="assets/icon.svg" alt="">Campfire</a>
+		<nav aria-label="Main">
+			<a class="optional" href="#download">Download</a>
+			<a class="optional" href="#">Support</a>
+			<a class="optional" href="#">Privacy</a>
+			<a class="button small" href="#download">Open the web app</a>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+<main id="main">
+	<div class="hero short">
+		<p class="mock-banner">Design mockup. The device below shows screenshots and HTML stand-ins where the live app would run.</p>
+		<p class="cue">Songs&nbsp;<span>·</span> Setlists&nbsp;<span>·</span> Metronome&nbsp;<span>·</span> Tuner&nbsp;<span>·</span> Chords&nbsp;<span>·</span> Scales&nbsp;<span>·</span> Backing</p>
+		<h1>A free songbook for your lyrics and chords.</h1>
+		<p class="lede">Campfire helps you organize your repertoire and keeps it ready for rehearsal and the stage, on whatever screen you play from.</p>
+		<div class="actions">
+			<a class="button" href="#download">Open in your browser</a>
+			<a class="button tonal" href="#download">Download</a>
+		</div>
+		<p class="all-platforms" style="display:block"><a href="#download"><span>See all versions</span></a></p>
+	</div>
+
+	<div class="tour" id="tour">
+		<div class="device-col" id="device-col">
+			<div class="device" id="device" data-shape="phone">
+				<div class="screen" id="screen" aria-hidden="true">
+					<!-- layers are added by the script -->
+					<span class="chip" id="chip"></span>
+					<div class="drop" id="drop">Drop a PDF, a Word document, or a text file here</div>
+					<div class="live-cover"><div><p>The live web app would load here in demo mode, with its sample songs, and take your clicks, taps, and scrolls.</p><small>Mockup: nothing loads.</small></div></div>
+				</div>
+				<div class="base"></div>
+			</div>
+			<button type="button" class="live-toggle" id="live-toggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v5m0-1a2 2 0 0 1 4 0v2m0-1a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-5.6-2.8L4 15a2 2 0 0 1 3-2.6L9 14"/></svg><span>Try it live</span></button>
+		</div>
+
+		<div class="tour-copy">
+			<article class="chapter" data-shape="phone" data-screen="library">
+				<h2>Light, dark, and your accent color</h2>
+				<p class="lead">Nothing on screen but the song. Light, dark, or sepia, in the accent color you pick.</p>
+				<ul class="points">
+					<li>Songs are stored on your device, so a venue without signal is no problem.</li>
+					<li>No ads, account, tracking, subscription, in-app purchases, or song limits.</li>
+				</ul>
+				<div class="controls">
+					<span class="control-label">Accent color</span>
+					<div class="swatches" id="swatches"></div>
+				</div>
+				<p class="mock-note"><b>Mockup:</b> the page takes the color; the screenshot stays purple. The live app would redraw in it.</p>
+			</article>
+
+			<article class="chapter" data-shape="laptop" data-screen="song">
+				<h2>Columns that follow your text size</h2>
+				<p class="lead">Set the text as large as you need to read it from the stand, and the song is laid out in as many columns as fit at that size.</p>
+				<ul class="points">
+					<li>Turn pages with a tap or a page-turner pedal, a whole page or one column at a time.</li>
+					<li>Chord diagrams sit under the song, or beside it on a wide screen, and light up for the part you’re reading.</li>
+					<li>Auto-scroll plays the song in one column, timed to its length.</li>
+					<li>A lyrics-only mode hides the chords for singers.</li>
+				</ul>
+				<div class="controls">
+					<span class="control-label">Text size</span>
+					<div class="pills" id="sizes">
+						<button type="button" data-size="100" aria-pressed="true">100%</button>
+						<button type="button" data-size="120" aria-pressed="false">120%</button>
+						<button type="button" data-size="150" aria-pressed="false">150%</button>
+						<button type="button" data-size="200" aria-pressed="false">200%</button>
+					</div>
+				</div>
+				<p class="mock-note"><b>Mockup:</b> four screenshots. The live app would reflow as you change it.</p>
+			</article>
+
+			<article class="chapter" data-shape="tablet" data-screen="chords">
+				<h2>Chords and scales</h2>
+				<p class="lead">Pick your instrument once, and every song’s chord diagrams are drawn for it: guitar, ukulele, mandolin, banjo, or keyboard.</p>
+				<ul class="points">
+					<li>Diagrams and tabs follow the tuning you play in, from drop D to open G.</li>
+					<li>Transpose a song, and its chords and tabs follow.</li>
+					<li>Every song suggests the scales that fit it, and where to switch to another.</li>
+				</ul>
+				<div class="controls">
+					<span class="transpose" role="group" aria-label="Transpose">
+						<button type="button" data-step="-1" aria-label="Transpose down">−</button>
+						<button type="button" class="reset" id="transpose-value" aria-label="Reset transposition">0 · E</button>
+						<button type="button" data-step="1" aria-label="Transpose up">+</button>
+					</span>
+					<div class="pills" id="chord-pills">
+						<button type="button" data-screen="chords" aria-pressed="true">Chords</button>
+						<button type="button" data-screen="scales" aria-pressed="false">Scales</button>
+					</div>
+				</div>
+			</article>
+
+			<article class="chapter" data-shape="phone" data-screen="setlist">
+				<h2>Setlists and sharing</h2>
+				<p class="lead">Play through a set in order, with the next song always one tap away.</p>
+				<ul class="points">
+					<li>A setlist stores the key, capo, and tempo of each of its songs.</li>
+					<li>The app counts down to the date of the gig and adds up the running time.</li>
+					<li>Print songs or the whole set from a PDF, with the running order.</li>
+					<li>Send a set to other Campfire users as a zip file, or as a link with a QR code.</li>
+				</ul>
+				<div class="controls">
+					<div class="pills" id="set-pills">
+						<button type="button" data-screen="setlist" data-shape="phone" aria-pressed="true">Setlist on a phone</button>
+						<button type="button" data-screen="export" data-shape="tablet" aria-pressed="false">PDF on a tablet</button>
+					</div>
+				</div>
+			</article>
+
+			<article class="chapter" data-shape="laptop" data-screen="import">
+				<h2>Import and edit</h2>
+				<p class="lead">Bring in the songs you already have, from any website or file, and fix them up in the editor.</p>
+				<ul class="points">
+					<li>Paste a song from any website, or share the page’s link, and only the song comes in.</li>
+					<li>Import text files, PDFs, Word documents, zip archives, and backups from other apps.</li>
+					<li>The editor points out mistakes and shows a live preview as you type.</li>
+				</ul>
+				<p class="mock-note"><b>Planned:</b> drop your own PDF or text file onto the device and watch it become a song, all on your device. Here, dropping a file only names it.</p>
+			</article>
+
+			<article class="chapter" data-shape="phone" data-screen="metronome">
+				<h2>Metronome and tuner</h2>
+				<p class="lead">Each song stores its tempo, time signature, and accented beats, so the click starts from the song’s screen with one tap.</p>
+				<ul class="points">
+					<li>In a set, the tempo switches to the next song’s on the next bar.</li>
+					<li>The tuner ticks off each string once it’s in tune.</li>
+					<li>The sound is analyzed on your device and never recorded.</li>
+				</ul>
+				<div class="controls">
+					<div class="pills" id="practice-pills">
+						<button type="button" data-screen="metronome" aria-pressed="true">Metronome</button>
+						<button type="button" data-screen="tuner" aria-pressed="false">Tuner</button>
+					</div>
+				</div>
+			</article>
+
+			<article class="chapter" data-shape="tablet" data-screen="backing">
+				<h2>Backing tracks and the Groovebox</h2>
+				<p class="lead">Write a song’s chords as a grid, bar by bar, and Campfire plays a band under them, synthesized on your device.</p>
+				<ul class="points">
+					<li>Built-in styles from boom-chuck and bluegrass to reggae, swing, bossa nova, and a worship pad, in 4/4, 3/4, and 6/8.</li>
+					<li>The Groovebox edits a style on a step grid while it loops, and every change is heard from the next beat.</li>
+					<li>Under the grid, the chords are a chart of named sections, such as Verse, Chorus, and Bridge, with repeat signs.</li>
+					<li>Each track has a mute, a solo, and a volume, so you can leave out the part you play yourself.</li>
+				</ul>
+				<div class="controls">
+					<button type="button" class="play-big" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Play</span></button>
+				</div>
+				<p class="mock-note"><b>Mockup:</b> silent, and the Groovebox on the device is a rough HTML stand-in. The live page would play it.</p>
+			</article>
+		</div>
+	</div>
+
+	<div class="after">
+		<section id="features" aria-labelledby="features-title">
+			<h2 id="features-title">What else is in it</h2>
+			<p class="lead">Every platform: Android, iOS, iPadOS, Windows, macOS, Linux, and the browser.</p>
+			<ul class="features compact">
+				<li><h3>Search and filter</h3><p>By title, artist, or tag, with the closest matches first.</p></li>
+				<li><h3>Tags</h3><p>Your own tags in 14 colors, saved in the song files.</p></li>
+				<li><h3>Sync through your own cloud</h3><p>Dropbox or Google Drive, straight from your devices.</p></li>
+				<li><h3>Read-only mode</h3><p>Locks editing on stage, so a stray tap can’t change a song.</p></li>
+				<li><h3>Notation</h3><p>Letters, German, Latin, Nashville numbers, Roman numerals, or Sargam.</p></li>
+				<li><h3>Hide what you don’t use</h3><p>Turn off the features you don’t need.</p></li>
+			</ul>
+		</section>
+
+		<section id="download" aria-labelledby="download-title">
+			<h2 id="download-title">Get Campfire</h2>
+			<p class="lead">The same app on every platform, and in the browser with nothing to install.</p>
+			<div class="platforms">
+				<a href="#"><img src="assets/icon.svg" alt=""><span><span><strong>Android</strong>Google Play</span></span></a>
+				<a href="#"><img src="assets/icon.svg" alt=""><span><span><strong>iOS and iPadOS</strong>App Store</span></span></a>
+				<a href="#"><img src="assets/icon.svg" alt=""><span><span><strong>Browser</strong>Nothing to install</span></span></a>
+				<a href="#"><img src="assets/icon.svg" alt=""><span><span><strong>Windows</strong>Microsoft Store</span></span></a>
+				<a href="#"><img src="assets/icon.svg" alt=""><span><span><strong>macOS</strong>Mac App Store</span></span></a>
+				<a href="#"><img src="assets/icon.svg" alt=""><span><span><strong>Linux</strong>GitHub</span></span></a>
+			</div>
+			<p class="mock-note"><b>Mockup:</b> store logos left out; the real section stays as it is.</p>
+		</section>
+	</div>
+</main>
+
+<footer class="site-footer">
+	<div class="coffee">
+		<a href="#"><img src="assets/peter.webp" width="480" height="480" alt="Péter playing an electric guitar on stage."></a>
+		<div>
+			<h2>Keep the campfire burning</h2>
+			<p>Hi, I’m Péter. Campfire is the app I wanted on my own music stand. It’s free and open source, and it will stay that way. If it has earned a place on yours too, a coffee helps me keep going.</p>
+		</div>
+		<a class="button" href="#">Buy me a coffee</a>
+	</div>
+	<div class="legal"><p>© 2026 · Péter Pandula</p><nav aria-label="Footer"><a href="#">Support</a><a href="#">Privacy</a><a href="#">Source code</a></nav></div>
+</footer>
+</div>
+
+<script>
+(function () {
+	var d = document;
+	var device = d.getElementById("device");
+	var screen = d.getElementById("screen");
+	var col = d.getElementById("device-col");
+	var chip = d.getElementById("chip");
+	var drop = d.getElementById("drop");
+	var chapters = [].slice.call(d.querySelectorAll(".chapter"));
+	var narrowQuery = matchMedia("(max-width: 860px)");
+	var reduced = matchMedia("(prefers-reduced-motion: reduce)");
+
+	// ---- Layers: one per screen the device can show ----
+	function pic(name) {
+		return '<picture><source srcset="assets/screenshots/' + name + '-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/screenshots/' + name + '-light.webp" alt=""></picture>';
+	}
+	var layers = {
+		library: pic("phone-songs"),
+		song: [100, 120, 150, 200].map(function (s) { return pic("laptop-song-" + s).replace("<picture", '<picture data-size="' + s + '"'); }).join(""),
+		chords: pic("tablet-song-chord-shape"),
+		scales: pic("tablet-song-scales"),
+		setlist: pic("phone-setlist"),
+		export: pic("tablet-export"),
+		"import": pic("laptop-import"),
+		metronome: pic("phone-metronome") + '<span class="beats2"><i></i><i></i><i></i><i></i></span>',
+		tuner: pic("phone-tuner"),
+		backing: groovebox()
+	};
+	Object.keys(layers).forEach(function (key) {
+		var el = d.createElement("div");
+		el.className = "layer";
+		el.dataset.screen = key;
+		el.innerHTML = layers[key];
+		screen.insertBefore(el, chip);
+	});
+
+	// ---- The groovebox stand-in ----
+	function groovebox() {
+		var tracks = [
+			["Kick", "a...h...a...h..."],
+			["Snare", "....a.......a..."],
+			["Hi-hat", "h.h.h.h.h.h.h.h."],
+			["Bass", "R...5...R...5..."],
+			["Guitar", "..c...c...c...c."]
+		];
+		var html = '<div class="gb"><div class="gb-top"><h3>Backing</h3><span class="gb-pill">Folk</span><span class="gb-pill">4/4</span><span class="gb-pill">96 BPM</span><span class="gb-pill key">Key of G</span><span class="gb-play"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span></div>';
+		html += '<div class="gb-grid">';
+		tracks.forEach(function (t, i) {
+			html += '<div class="gb-head"><span>' + t[0] + '</span><em' + (i === 4 ? ' class="on"' : '') + '>M</em><em>S</em></div>';
+			for (var s = 0; s < 16; s++) {
+				var c = t[1].charAt(s), cls = "gb-cell", txt = "";
+				if (c === "a") cls += " acc"; else if (c === "h") cls += " hit"; else if (c === "R" || c === "5" || c === "c") { cls += " role"; txt = c === "c" ? "" : (c === "R" ? "1" : "5"); }
+				html += '<div class="' + cls + '" data-step="' + s + '">' + txt + '</div>';
+			}
+		});
+		html += '</div><div class="gb-label">Verse ×2</div><div class="gb-lane">';
+		["G", "G", "C", "G", "Em", "C", "D", "D"].forEach(function (c, i) { html += '<div class="gb-bar" data-bar="' + i + '">' + c + '</div>'; });
+		html += '</div><div class="gb-label">Chorus</div><div class="gb-lane">';
+		["C", "G", "D", "G", "C", "G", "D", "G"].forEach(function (c, i) { html += '<div class="gb-bar" data-bar="' + (i + 8) + '">' + c + '</div>'; });
+		html += '</div><span class="gb-stamp">HTML stand-in</span></div>';
+		return html;
+	}
+	var gbCells = screen.querySelectorAll(".gb-cell");
+	var gbBars = screen.querySelectorAll(".gb-bar");
+	// The muted guitar row of the stand-in, to show what a mute looks like.
+	screen.querySelectorAll(".gb-head")[4].nextElementSibling && [].slice.call(gbCells).slice(64).forEach(function (c) { c.style.opacity = 0.35; });
+	var playing = false, step = 0, bar = 0, timer = null;
+	function tick() {
+		gbCells.forEach(function (c) { c.classList.toggle("now", +c.dataset.step === step); });
+		gbBars.forEach(function (b) { b.classList.toggle("now", +b.dataset.bar === bar); });
+		step = (step + 1) % 16;
+		if (step % 8 === 0) bar = (bar + 1) % 16;
+	}
+	var playButton = d.getElementById("play");
+	playButton.addEventListener("click", function () {
+		playing = !playing;
+		playButton.querySelector("span").textContent = playing ? "Stop" : "Play";
+		playButton.querySelector("svg").innerHTML = playing ? '<path d="M6 5h12v14H6z"/>' : '<path d="M7 4.5v15l12-7.5z"/>';
+		clearInterval(timer);
+		if (playing) { tick(); timer = setInterval(tick, 60000 / 96 / 2); }
+		else { step = 0; bar = 0; gbCells.forEach(function (c) { c.classList.remove("now"); }); gbBars.forEach(function (b) { b.classList.remove("now"); }); }
+	});
+
+	// ---- Accent colors (the app's own schemes: primary, on primary, container, on container, background, low, high) ----
+	var accents = [
+		["Campfire", null, null, "#5A49CA", "#D0BCFF"],
+		["Red", ["#904A45", "#FFFFFF", "#FFDAD6", "#73332F", "#FFF8F7", "#FFF0EF", "#F6E4E2"], ["#FFB3AC", "#571E1A", "#73332F", "#FFDAD6", "#1A1110", "#231918", "#322826"]],
+		["Orange", ["#8B5000", "#FFFFFF", "#FFB068", "#4F2C00", "#FFF8F5", "#FFF1E8", "#F4E5DB"], ["#FFB77C", "#4A2800", "#DB8A2E", "#2E1600", "#19120D", "#211A15", "#312823"]],
+		["Yellow", ["#785A0B", "#FFFFFF", "#FFDFA0", "#5C4300", "#FFF8F2", "#FCF2E5", "#F1E7D9"], ["#EAC16C", "#402D00", "#5C4300", "#FFDFA0", "#17130B", "#1F1B13", "#2E2921"]],
+		["Green", ["#3B6939", "#FFFFFF", "#BCF0B4", "#235024", "#F7FBF1", "#F1F5EC", "#E6E9E0"], ["#A1D39A", "#0A390F", "#235024", "#BCF0B4", "#10140F", "#191D17", "#272B25"]],
+		["Teal", ["#006B5E", "#FFFFFF", "#9FF2E2", "#005047", "#F4FBF8", "#EFF5F2", "#E3EAE7"], ["#83D5C6", "#003730", "#005047", "#9FF2E2", "#0E1513", "#171D1B", "#252B2A"]],
+		["Blue", ["#3C6090", "#FFFFFF", "#D4E3FF", "#224876", "#F9F9FF", "#F3F3FA", "#E7E8EE"], ["#A6C8FF", "#01315E", "#224876", "#D4E3FF", "#111318", "#191C20", "#282A2F"]],
+		["Purple", ["#765084", "#FFFFFF", "#F8D8FF", "#5D386B", "#FFF7FB", "#FBF1F8", "#EFE5ED"], ["#E4B7F3", "#442253", "#5D386B", "#F8D8FF", "#161217", "#1F1A1F", "#2D282E"]],
+		["Pink", ["#874B6D", "#FFFFFF", "#FFD8EA", "#6B3455", "#FFF8F8", "#FFF0F5", "#F3E4E9"], ["#FBB0D8", "#511D3E", "#6B3455", "#FFD8EA", "#181115", "#211A1D", "#30282B"]],
+		["Gray", ["#606060", "#FFFFFF", "#C4C4C4", "#353535", "#FAFAFA", "#F4F4F4", "#E8E8E8"], ["#C9C9C9", "#313131", "#9F9F9F", "#1D1D1D", "#141414", "#1C1C1C", "#2A2A2A"]]
+	];
+	var accentName = "Campfire";
+	function vars(c, bandShare) {
+		return "--primary:" + c[0] + ";--on-primary:" + c[1] + ";--primary-container:" + c[2] + ";--on-primary-container:" + c[3] +
+			";--background:" + c[4] + ";--container-low:" + c[5] + ";--container-high:" + c[6] +
+			";--container:color-mix(in srgb," + c[5] + " 50%," + c[6] + ");--chord:" + c[0] +
+			";--band:color-mix(in srgb," + c[2] + " " + bandShare + "%," + c[4] + ");";
+	}
+	var swatches = d.getElementById("swatches");
+	accents.forEach(function (a) {
+		var b = d.createElement("button");
+		b.type = "button";
+		b.setAttribute("aria-pressed", a[0] === "Campfire");
+		b.style.setProperty("--sw-l", a[1] ? a[1][0] : a[3]);
+		b.style.setProperty("--sw-d", a[2] ? a[2][0] : a[4]);
+		b.innerHTML = "<i></i>" + a[0];
+		b.addEventListener("click", function () {
+			accentName = a[0];
+			d.getElementById("accent-style").textContent = a[1] ? ":root{" + vars(a[1], 60) + "}@media (prefers-color-scheme: dark){:root{" + vars(a[2], 30) + "}}" : "";
+			swatches.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+			render();
+		});
+		swatches.appendChild(b);
+	});
+
+	// ---- Chapter controls ----
+	function pills(id, onPick) {
+		var group = d.getElementById(id);
+		group.addEventListener("click", function (e) {
+			var b = e.target.closest("button");
+			if (!b) return;
+			group.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+			onPick(b, b.closest(".chapter"));
+			render();
+		});
+	}
+	var textSize = "100";
+	pills("sizes", function (b) { textSize = b.dataset.size; });
+	pills("chord-pills", function (b, ch) { ch.dataset.screen = b.dataset.screen; });
+	pills("set-pills", function (b, ch) { ch.dataset.screen = b.dataset.screen; ch.dataset.shape = b.dataset.shape; });
+	pills("practice-pills", function (b, ch) { ch.dataset.screen = b.dataset.screen; });
+
+	var sharps = ["C", "C♯", "D", "E♭", "E", "F", "F♯", "G", "A♭", "A", "B♭", "B"];
+	var offset = 0;
+	d.querySelectorAll(".transpose button").forEach(function (b) {
+		b.addEventListener("click", function () {
+			offset = b.dataset.step ? Math.max(-11, Math.min(11, offset + +b.dataset.step)) : 0;
+			d.getElementById("transpose-value").textContent = (offset > 0 ? "+" : "") + offset + " · " + sharps[(4 + offset + 24) % 12];
+			render();
+		});
+	});
+
+	// ---- Try it live ----
+	var liveToggle = d.getElementById("live-toggle");
+	liveToggle.addEventListener("click", function () {
+		var live = !device.classList.contains("live");
+		device.classList.toggle("live", live);
+		liveToggle.setAttribute("aria-pressed", live);
+		liveToggle.querySelector("span").textContent = live ? "Back to the tour" : "Try it live";
+	});
+
+	// ---- Dropping a file on the device during the import chapter ----
+	var dropFile = null;
+	col.addEventListener("dragover", function (e) { if (current && current.dataset.screen === "import") { e.preventDefault(); drop.classList.add("over"); } });
+	col.addEventListener("dragleave", function () { drop.classList.remove("over"); });
+	col.addEventListener("drop", function (e) {
+		e.preventDefault();
+		drop.classList.remove("over");
+		var f = e.dataTransfer.files[0];
+		if (f) drop.textContent = f.name + ": the live app would turn this into a song here.";
+	});
+	addEventListener("dragover", function (e) { e.preventDefault(); });
+	addEventListener("drop", function (e) { e.preventDefault(); });
+
+	// ---- Sizing the device to its shape ----
+	var shapes = {
+		phone: { a: 450 / 978, pad: 12, r: 52, sr: 40, max: [340, 700] },
+		tablet: { a: 1200 / 900, pad: 18, r: 30, sr: 12, max: [700, 525] },
+		laptop: { a: 1200 / 753, pad: 12, r: 18, sr: 6, max: [720, 452] }
+	};
+	function fit() {
+		var shape = shapes[device.dataset.shape];
+		var narrow = narrowQuery.matches;
+		var W, H, pad = narrow ? 0 : shape.pad;
+		if (narrow) {
+			W = col.clientWidth - 32;
+			H = Math.min(innerHeight * 0.4, 380);
+		} else {
+			W = col.clientWidth - 16;
+			if (device.dataset.shape === "laptop") W = W / 1.16;
+			H = innerHeight - 73 - 120;
+		}
+		var w = W - 2 * pad, h = H - 2 * pad;
+		if (w / h > shape.a) w = h * shape.a; else h = w / shape.a;
+		if (!narrow && w > shape.max[0]) { w = shape.max[0]; h = w / shape.a; }
+		if (!narrow && h > shape.max[1]) { h = shape.max[1]; w = h * shape.a; }
+		var bottom = device.dataset.shape === "laptop" && !narrow ? pad * 1.6 : pad;
+		device.style.setProperty("--pad", pad + "px");
+		device.style.setProperty("--r", (narrow ? 14 : shape.r) + "px");
+		device.style.setProperty("--sr", (narrow ? 13 : shape.sr) + "px");
+		if (device.dataset.shape === "laptop" && !narrow) device.style.setProperty("--r", shape.r + "px " + shape.r + "px 0 0");
+		device.style.width = Math.round(w + 2 * pad) + "px";
+		device.style.height = Math.round(h + pad + bottom) + "px";
+		if (narrow) col.style.height = Math.round(H + 26) + "px"; else col.style.height = "";
+	}
+
+	// ---- Which chapter is being read ----
+	var current = null;
+	function pick() {
+		var narrow = narrowQuery.matches;
+		var line;
+		if (narrow) { var bottom = col.getBoundingClientRect().bottom; line = bottom + (innerHeight - bottom) * 0.4; }
+		else line = innerHeight * 0.55;
+		var active = chapters[0];
+		chapters.forEach(function (c) { if (c.getBoundingClientRect().top < line) active = c; });
+		if (active !== current) { current = active; render(); }
+	}
+
+	function render() {
+		if (!current) return;
+		chapters.forEach(function (c) { c.classList.toggle("active", c === current); });
+		var screenKey = current.dataset.screen;
+		if (device.dataset.shape !== current.dataset.shape) { device.dataset.shape = current.dataset.shape; }
+		fit();
+		screen.querySelectorAll(".layer").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === screenKey); });
+		screen.querySelectorAll('.layer[data-screen="song"] picture').forEach(function (p) { p.classList.toggle("hidden", p.dataset.size !== textSize); });
+		var label = "";
+		if ((screenKey === "chords" || screenKey === "scales") && offset !== 0) label = "Key: E → " + sharps[(4 + offset + 24) % 12];
+		if (screenKey === "library" && accentName !== "Campfire") label = "Accent: " + accentName;
+		if (screenKey === "song" && textSize !== "100") label = "Text size: " + textSize + "%";
+		if (label) chip.textContent = label;
+		chip.classList.toggle("on", !!label);
+		drop.classList.toggle("on", screenKey === "import");
+	}
+
+	var queued = false;
+	function onScroll() { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; pick(); }); } }
+	addEventListener("scroll", onScroll, { passive: true });
+	addEventListener("resize", function () { fit(); pick(); });
+	narrowQuery.addEventListener("change", function () { fit(); pick(); });
+	pick();
+	fit();
+
+	// Review hook: ?ch=3&accent=Teal&play=1 opens the page at a chapter, in a color, playing.
+	var q = new URLSearchParams(location.search);
+	if (q.get("accent")) swatches.querySelectorAll("button").forEach(function (b) { if (b.textContent === q.get("accent")) b.click(); });
+	if (q.get("play")) playButton.click();
+	if (q.get("live")) liveToggle.click();
+	if (q.get("ch")) {
+		var target = chapters[+q.get("ch")];
+		var narrow = narrowQuery.matches;
+		scrollTo(0, target.getBoundingClientRect().top + scrollY - (narrow ? col.offsetHeight + 73 + 12 : innerHeight * 0.3));
+		pick();
+	}
+}());
+</script>
+</body>
+</html>
