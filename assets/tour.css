@@ -50,6 +50,13 @@ html, body { overflow-x: clip; }
 .after #features h2 { margin-bottom: 28px; }
 /* The last chapter is only as tall as the device needs to stay whole while it is read. */
 .chapter:last-child { min-height: calc(88vh - var(--header)); }
+/* On a wide window the heading of what follows moves up beside the device, into room the last chapter keeps free
+   under its text. */
+@media (min-width: 861px) {
+	.chapter:last-child { box-sizing: border-box; padding-bottom: 104px; }
+	.after { margin-top: -104px; }
+	.after #features h2 { max-width: 380px; }
+}
 .chapter h2 { font-size: clamp(26px, 2.8vw, 34px); letter-spacing: -0.025em; margin: 0 0 14px; }
 .chapter .lead { font-size: 18px; }
 .chapter .points { font-size: 16px; }
