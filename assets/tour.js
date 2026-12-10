@@ -374,7 +374,7 @@ function qrSVG(text) {
 			'<div id="cs-rel"></div><div id="cs-rows"></div></div></div>';
 		h += '<div class="sheet cs metronome">' + sheetHead(UI.song_details_dock_tempo, esc(meta.title), "") + '<div class="cs-body tempo">' +
 			'<span class="cs-step">' + APP.icon("subtract") + '<b id="mt-bpm">' + songTempo + '</b>' + APP.icon("add") + '<i></i>' + APP.icon("tap_tempo") + '</span>' +
-			'<div class="cs-beatrow"><span class="mt-beats tp-beats"><i class="acc"></i><i></i><i></i></span><span class="cs-play fab" id="mt-play" style="--s:56">' + APP.icon("stop") + '</span></div>' +
+			'<div class="cs-beatrow"><span class="mt-beats tp-beats"><i class="acc"></i><i></i><i></i></span><span class="cs-play fab" id="mt-play" style="--s:56">' + APP.icon("play") + '</span></div>' +
 			'<p class="cs-note">' + UI.song_details_overrides_kept_app + '</p></div></div>';
 		h += '<div class="sheet cs tuner">' + sheetHead(UI.tuner, null, '<span class="cs-seg"><span class="on">' + UI.tuner_strings + '</span><span>' + UI.tuner_mode_chromatic + '</span></span>') +
 			'<div class="cs-body tuner"><div class="tn-note" id="tn-note">E<small>2</small></div>' +
@@ -719,6 +719,7 @@ function qrSVG(text) {
 		$("dock-bpm").textContent = ui("song_details_tempo", bpm); $("mt-bpm").textContent = bpm; $("mt-bpm").classList.toggle("changed", bpm !== songTempo);
 		var bar = (3 * 60 / bpm) + "s";
 		sv.style.setProperty("--bar", bar); col.style.setProperty("--bar", bar);
+		if (metroOn) setMetro(true);
 	}
 	retranspose();
 
@@ -728,7 +729,8 @@ function qrSVG(text) {
 		if (sheet === name) return;
 		sheet = name;
 		if (name) sv.dataset.sheet = name; else delete sv.dataset.sheet;
-		sv.classList.toggle("ticking", name === "metronome" || playing);
+		if (name !== "metronome" && metroOn) setMetro(false);
+		sv.classList.toggle("ticking", (name === "metronome" && metroOn) || playing);
 		if (name === "tuner") startTuner(); else stopTuner();
 	}
 	// The tuner hearing each string in turn, as a player tunes: flat, closer, in tune, the string checked off.
@@ -763,11 +765,99 @@ function qrSVG(text) {
 		$("sv-page").textContent = n > 1 ? (page + 1) + " / " + n : "";
 	}
 
+	// ---------- Sound: the band and the click, synthesized in the page as the app synthesizes them on the device ----------
+	// Nothing sounds until the visitor presses a play button, which is also what lets a browser start the audio.
+	var audio = null, master = null, noiseBuffer = null;
+	function sound() {
+		if (!audio) {
+			var AC = window.AudioContext || window.webkitAudioContext;
+			if (!AC) return null;
+			audio = new AC();
+			master = audio.createGain(); master.gain.value = 0.5; master.connect(audio.destination);
+			noiseBuffer = audio.createBuffer(1, audio.sampleRate, audio.sampleRate);
+			var data = noiseBuffer.getChannelData(0);
+			for (var i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+		}
+		if (audio.state === "suspended") audio.resume();
+		return audio;
+	}
+	function hz(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
+	// One voice: an oscillator through a low-pass filter, with a quick attack and an exponential fall.
+	function tone(t, midi, type, peak, length, cutoff, attack) {
+		var o = audio.createOscillator(), f = audio.createBiquadFilter(), g = audio.createGain();
+		o.type = type; o.frequency.value = hz(midi);
+		f.type = "lowpass"; f.frequency.value = cutoff || 4000;
+		g.gain.setValueAtTime(0.0001, t);
+		g.gain.exponentialRampToValueAtTime(peak, t + (attack || 0.005));
+		g.gain.exponentialRampToValueAtTime(0.0001, t + length);
+		o.connect(f); f.connect(g); g.connect(master);
+		o.start(t); o.stop(t + length + 0.05);
+	}
+	function noise(t, type, freq, peak, length) {
+		var n = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
+		n.buffer = noiseBuffer; f.type = type; f.frequency.value = freq;
+		g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.0001, t + length);
+		n.connect(f); f.connect(g); g.connect(master);
+		n.start(t); n.stop(t + length + 0.05);
+	}
+	function kick(t, peak) {
+		var o = audio.createOscillator(), g = audio.createGain();
+		o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+		g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+		o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.35);
+	}
+	// The chord a step falls in: the grid's bar at that point, its beat, and the chord last written in the bar.
+	function chordAt(n) {
+		var bar = gridBars[Math.floor(n / groove.res) % gridBars.length], beat = Math.floor((n % groove.res) / (groove.res / beatsPerBar));
+		for (var b = Math.min(beat, bar.length - 1); b >= 0; b--) if (bar[b] !== ".") return bar[b];
+		return bar[0];
+	}
+	// The chord's notes at this transposition: its root's pitch class and its intervals.
+	function chordNotes(name) {
+		var m = /^([A-G][#b]?)(maj7|m7|m(?!aj)|7|dim)?/.exec(name), q = m[2] || "";
+		return { root: (pitch(m[1]) + offset + 24) % 12, tones: qualities[q] || qualities[""] };
+	}
+	// A step of one track, as its instrument plays it: R, 3, 5, and 8 the chord's notes, x a hit, X an accent, ~ a held
+	// chord, and a dash holding the step before it on.
+	function playStep(track, n, t, stepLength) {
+		var tok = track.steps[n % groove.steps];
+		if (tok === "." || tok === "-") return;
+		var held = 1;
+		while (held < groove.steps && track.steps[(n + held) % groove.steps] === "-") held++;
+		var length = held * stepLength, instrument = track.name.split(/\s+/).pop(), c = chordNotes(chordAt(n)), loud = tok === "X" ? 1.4 : 1;
+		var degree = { R: 0, 3: c.tones[1], 5: c.tones[2], 8: 12 }[tok], low = c.root > 5 ? -12 : 0;
+		if (instrument === "kick") kick(t, 0.9 * loud);
+		else if (instrument === "snare" || instrument === "clap") noise(t, "bandpass", 1800, 0.5 * loud, 0.16);
+		else if (instrument === "rim") noise(t, "bandpass", 3200, 0.35 * loud, 0.05);
+		else if (instrument === "hat") noise(t, "highpass", 7000, 0.18 * loud, 0.05);
+		else if (instrument === "openhat") noise(t, "highpass", 6500, 0.18 * loud, 0.3);
+		else if (instrument === "bass") tone(t, 36 + c.root + (degree || 0), "triangle", 0.55, Math.max(0.25, length), 900);
+		else if (instrument === "pad" || instrument === "organ") c.tones.slice(0, 3).forEach(function (i) { tone(t, 60 + c.root + i + low, "sawtooth", 0.05, Math.max(0.4, length), 1200, 0.25); });
+		else if (degree !== undefined) tone(t, 60 + c.root + degree + low, "sine", 0.3, Math.max(0.4, length), 3000);
+		else {
+			// A strum: the chord's notes from the lowest up, a few milliseconds apart, as a hand brushes the strings.
+			var base = (instrument === "guitar" ? 52 : 60) + (c.root > 7 ? -12 : 0);
+			[0, 1, 2, 0, 1].forEach(function (k, i) { tone(t + i * 0.012, base + c.root + c.tones[k] + (i > 2 ? 12 : 0), "sawtooth", 0.07 * loud, 0.5, 2200); });
+		}
+	}
+	// The metronome: a click for each beat, the bar's first higher, scheduled a little ahead on the audio clock.
+	var clickTimer = null, nextClick = 0, clickBeat = 0;
+	function click(t, accent) { tone(t, accent ? 93 : 86, "square", accent ? 0.35 : 0.22, 0.05, 6000, 0.001); }
+	function setClicking(on) {
+		clearInterval(clickTimer); clickTimer = null;
+		if (!on || !sound()) return;
+		nextClick = audio.currentTime + 0.05; clickBeat = 0;
+		clickTimer = setInterval(function () {
+			while (nextClick < audio.currentTime + 0.12) { click(nextClick, clickBeat === 0); nextClick += 60 / bpm; clickBeat = (clickBeat + 1) % beatsPerBar; }
+		}, 25);
+	}
+
 	// ---------- The backing's playhead, shared by the song's grid and the Groovebox ----------
 	var playing = false, tickNo = 0, timer = null;
 	var gridCells = screen.querySelectorAll(".sv-bar-cell, .gb-bar");
 	function tick() {
 		var bar = Math.floor(tickNo / groove.res) % gridBars.length, step = tickNo % groove.steps;
+		if (audio) { var stepLength = 60 / songTempo / (groove.res / beatsPerBar); groove.tracks.forEach(function (tr) { playStep(tr, tickNo, audio.currentTime + 0.02, stepLength); }); }
 		gridCells.forEach(function (c) { c.classList.toggle("now", +c.dataset.bar === bar); });
 		stepCells.forEach(function (c) { c.classList.toggle("now", +c.dataset.step === step); });
 		// The bar fills as its beats are heard, and the section's head counts its passes.
@@ -782,8 +872,8 @@ function qrSVG(text) {
 		screen.classList.toggle("playing", on); $("gb").classList.toggle("playing", on); $("gb").style.setProperty("--beat", (60 / songTempo) + "s");
 		if (!on) $("gb-pass").textContent = gridRepeat > 1 ? UI.backing_section_passes.replace("%1$d", gridRepeat) : "";
 		screen.querySelectorAll(".gb-play, .sv-gridplay").forEach(function (p) { p.innerHTML = APP.icon(on ? "stop" : "play"); });
-		sv.classList.toggle("ticking", on || sheet === "metronome");
-		if (on) { tick(); timer = setInterval(tick, 60000 / songTempo / (groove.res / beatsPerBar)); }
+		sv.classList.toggle("ticking", on || (sheet === "metronome" && metroOn));
+		if (on) { sound(); tick(); timer = setInterval(tick, 60000 / songTempo / (groove.res / beatsPerBar)); }
 		else { tickNo = 0; gridCells.forEach(function (c) { c.classList.remove("now"); }); stepCells.forEach(function (c) { c.classList.remove("now"); }); }
 		refreshLoupe();
 	}
@@ -798,7 +888,9 @@ function qrSVG(text) {
 			var card = t.closest(".cs-shape");
 			if (card) { selectedShape = +card.dataset.i; renderShapes(); }
 		}
+		if (key === "tools" && t.closest("#mt-play")) { setMetro(!metroOn); refreshLoupe(); }
 		if (key === "backing") {
+			if (t.closest(".gb-play, .sv-gridplay")) setPlaying(!playing);
 			var cell = t.closest(".gb-cell");
 			if (cell) cycleStep(cell);
 			if (t.closest("#gb-style")) setStyle(styleNo + 1);
@@ -838,7 +930,15 @@ function qrSVG(text) {
 		return null;
 	}
 	function textCols() { return word(textSizes[sizeIndex] === 1 ? "columns-fit" : "columns-fewer"); }
-	var metroOn = true;
+	var metroOn = false;
+	// The click and the beats that light with it start together, from the bar's first beat.
+	function setMetro(on) {
+		metroOn = on;
+		sv.classList.remove("ticking"); void sv.offsetWidth;
+		sv.classList.toggle("ticking", metroOn || playing);
+		$("mt-play").innerHTML = APP.icon(metroOn ? "stop" : "play");
+		setClicking(metroOn);
+	}
 	d.querySelector(".tour-copy").addEventListener("click", function (e) {
 		var b = e.target.closest(".loupe [data-act]"); if (!b || b.closest(".chapter") !== current) return;
 		var a = b.dataset.act;
@@ -847,7 +947,7 @@ function qrSVG(text) {
 		if (a === "notation") { chordNotation = b.dataset.n; retranspose(); }
 		if (a === "scale") { scaleKind = +b.dataset.i; renderScale(); }
 		if (a === "bpm-" || a === "bpm+") setBpm(bpm + (a === "bpm+" ? 4 : -4));
-		if (a === "metro") { metroOn = !metroOn; sv.classList.toggle("ticking", metroOn || playing); $("mt-play").innerHTML = APP.icon(metroOn ? "stop" : "play"); }
+		if (a === "metro") setMetro(!metroOn);
 		if (a === "hz-" || a === "hz+") { refHz = clamp(refHz + (a === "hz+" ? 1 : -1), 415, 466); $("tuner-ref").textContent = ui("tuner_reference_pitch_value", refHz); }
 		if (a === "play") setPlaying(!playing);
 		if (a === "style-" || a === "style+") setStyle(styleNo + (a === "style+" ? 1 : -1));
@@ -1352,6 +1452,7 @@ function qrSVG(text) {
 		if (!ch) return;
 		if (ch.dataset.key === "share") { shareReset(); setTabUI("share", "setlist", false); }
 		if (ch.dataset.key === "read") page = 0;
+		if (ch.dataset.key === "backing" && playing) setPlaying(false);
 	}
 	function screenFor(ch) {
 		var key = ch.dataset.key, tab = ch.dataset.tab;

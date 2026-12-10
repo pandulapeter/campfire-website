@@ -110,7 +110,8 @@ there is shown in English, which is how a screenshot with nothing translated in 
 (1200 × 630) is the preview image for links shared on social media.
 
 Every other screen of the tour is HTML that `tour.js` lays out as the app does, from what `tour-extract.py` copies out
-of the app's repository, so it is transposed, resized, and played in the page. Run `tour-extract.py` and then
+of the app's repository, so it is transposed, resized, and played in the page. The backing and the metronome are heard
+only once a play button is pressed, synthesized with the Web Audio API, and stop when their chapter or tab is left. Run `tour-extract.py` and then
 `tour-engrave.js` after the app changes what the tour shows. The extractor stops if the tour's scripts name a string
 the app no longer has. `?ch=4&tab=scales` opens the page on a chapter (1 to 6) and one of its tabs, for looking at one.
 
