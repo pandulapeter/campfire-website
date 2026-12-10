@@ -27,9 +27,13 @@ html, body { overflow-x: clip; }
 .hero::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vmax; background: var(--band); }
 .hero .stage { isolation: auto; }
 .stage .tablet, .stage .phone { z-index: 30; will-change: transform, opacity; }
-/* As the page leaves the hero its phone slides out sideways and fades, clearing the way for the tablet behind it. */
-.stage .phone { transform: translateX(calc(var(--away, 0) * 130%)); opacity: calc(1 - var(--away, 0) * 1.15); }
-[dir="rtl"] .stage .phone { transform: translateX(calc(var(--away, 0) * -130%)); }
+/* As the page leaves the hero its phone slides out sideways, past the edge of the window, clearing the way for the tablet
+   behind it, and the laptop at the back drifts up a little faster than the page. */
+html { overflow-x: clip; }
+.stage .phone { transform: translateX(calc(var(--away, 0) * 55vw)); }
+[dir="rtl"] .stage .phone { transform: translateX(calc(var(--away, 0) * -55vw)); }
+.stage .laptop { transform: translateY(calc(var(--lift, 0) * -14%)); will-change: transform; }
+@media (max-width: 860px) { .stage .phone, .stage .laptop { transform: none; } }
 /* The hero's own tablet stands in until the tour's device is ready to take its place. */
 @media (min-width: 861px) { html:not(.booting) .stage .tablet { visibility: hidden; } }
 
