@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="hu">
+<html lang="en" class="booting">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -129,9 +129,9 @@
 				"license": "https://mozilla.org/MPL/2.0/",
 				"image": "https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213",
 				"screenshot": [
-					"https://campfire-songbook.com/assets/screenshots/hu/laptop-setlists-light.webp?v=bb9a0ec7",
-					"https://campfire-songbook.com/assets/screenshots/hu/tablet-song-light.webp?v=4eb4c0f6",
-					"https://campfire-songbook.com/assets/screenshots/hu/phone-songs-light.webp?v=9be2e309"
+					"https://campfire-songbook.com/assets/screenshots/hu/laptop-setlists-light.webp?v=83f5b93d",
+					"https://campfire-songbook.com/assets/screenshots/hu/tablet-song-light.webp?v=704f0a09",
+					"https://campfire-songbook.com/assets/screenshots/hu/phone-songs-light.webp?v=6b6b31e1"
 				],
 				"featureList": [
 					"Dalszövegek és akkordok ChordPro formátumban",
@@ -159,7 +159,11 @@
 	<link rel="apple-touch-icon" href="../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=f6c30f4d">
+	<link rel="stylesheet" href="../assets/site.css?v=16514119">
+	<link rel="stylesheet" href="../assets/tour.css?v=017db384">
+	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
+	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick, .tour .controls { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
+	<style id="theme-style"></style>
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -228,7 +232,7 @@
 
 	<main id="main">
 		<div class="hero">
-			<p class="cue">Dalok&nbsp;<span>·</span> Listák&nbsp;<span>·</span> Metronóm&nbsp;<span>·</span> Hangoló&nbsp;<span>·</span> Akkordok&nbsp;<span>·</span> Skálák</p>
+			<p class="cue">Listák&nbsp;<span>·</span> Metronóm&nbsp;<span>·</span> Hangoló&nbsp;<span>·</span> Akkordok&nbsp;<span>·</span> Skálák&nbsp;<span>·</span> Kíséret</p>
 			<div>
 				<h1>Ingyenes daloskönyv a dalszövegeidhez és akkordjaidhoz.</h1>
 				<p class="lede">A Campfire segít rendszerezni a repertoárodat, és próbán meg színpadon is kéznél tartja, bármilyen képernyőről játszol.</p>
@@ -240,280 +244,209 @@
 				</div>
 				<p class="all-platforms"><a href="#download"><span>Az összes verzió</span></a></p>
 			</div>
-			<div class="stage">
+			<div class="stage" id="stage">
 				<div class="laptop"><div class="lid"><picture class="screen">
-					<source srcset="../assets/screenshots/hu/laptop-setlists-dark.webp?v=03533e92" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/hu/laptop-setlists-light.webp?v=bb9a0ec7" width="1200" height="753" fetchpriority="high" alt="Listák MacBookon, mindegyik a dalaival, azok hangnemével, tempójával és hosszával, valamint a lista teljes játékidejével.">
+					<source srcset="../assets/screenshots/hu/laptop-setlists-dark.webp?v=2c4d6102" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/hu/laptop-setlists-light.webp?v=83f5b93d" width="1200" height="753" fetchpriority="high" alt="Listák MacBookon, mindegyik a dalaival, azok hangnemével, tempójával és hosszával, valamint a lista teljes játékidejével.">
 				</picture></div><div class="base"></div></div>
-				<div class="tablet"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/hu/tablet-song-dark.webp?v=44e22722" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/hu/tablet-song-light.webp?v=4eb4c0f6" width="1200" height="900" alt="Egy dal iPaden, az akkordábráival és a versszakaival hasábokban.">
+				<div class="tablet"><div class="frame" id="hero-frame"><picture class="screen">
+					<source srcset="../assets/screenshots/hu/tablet-song-dark.webp?v=664018fc" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/hu/tablet-song-light.webp?v=704f0a09" width="1200" height="900" alt="Egy dal iPaden, az akkordábráival és a versszakaival hasábokban.">
 				</picture></div></div>
 				<div class="phone"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/hu/phone-songs-dark.webp?v=94972079" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/hu/phone-songs-light.webp?v=9be2e309" width="450" height="978" alt="A dallista iPhone-on, előadók szerint csoportosítva, minden dalon címkékkel.">
+					<source srcset="../assets/screenshots/hu/phone-songs-dark.webp?v=48423aa4" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/hu/phone-songs-light.webp?v=6b6b31e1" width="450" height="978" alt="A dallista iPhone-on, előadók szerint csoportosítva, minden dalon címkékkel.">
 				</picture></div></div>
 			</div>
 		</div>
-
-		<ul class="highlights">
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M1 18.5h15"/><rect x="18" y="9" width="5" height="10" rx="1.2"/></svg><h2>Minden platformon</h2><p>Android, iOS, iPadOS, Windows, macOS, Linux és a böngésző.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/><circle cx="12" cy="19.5" r="1"/></svg><h2>Offline is működik</h2><p>A dalok az eszközödön tárolódnak, így a térerő nélküli helyszín sem gond.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.9-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h2>Letisztult felület</h2><p>A képernyőn csak a dal van. Világos, sötét vagy szépia, az általad választott kiemelőszínnel.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><h2>Se reklám, se fiók</h2><p>Követés, előfizetés, alkalmazáson belüli vásárlás és dallimit sincs.</p></li>
-		</ul>
-
-		<section class="split reverse media-wide" aria-labelledby="playing-title">
-			<div>
-				<h2 id="playing-title">Hasábok, amelyek a szövegmérethez igazodnak</h2>
-				<p class="lead">Állítsd a szöveget akkorára, amekkorán a kottatartóról is el tudod olvasni, és a dal annyi hasábba rendeződik, ahány ekkora méretben elfér.</p>
-				<ul class="points">
-					<li>Lapozz egy koppintással vagy lapozópedállal, egész oldalanként vagy hasábonként.</li>
-					<li>Az akkordábrák a dal alatt, széles képernyőn mellette vannak, és mindig annak a résznek az akkordjait emelik ki, amelyet épp olvasol.</li>
-					<li>Az automatikus görgetés egy hasábban viszi végig a dalt, a hossza szerint, állítható sebességgel.</li>
-					<li>A Csak dalszöveg mód elrejti az akkordokat az énekesek elől.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="laptop"><div class="lid"><div class="slides demo" id="text-size-slides">
-					<picture class="screen">
-						<source srcset="../assets/screenshots/hu/laptop-song-100-dark.webp?v=4f6dbdcf" media="(prefers-color-scheme: dark)">
-						<img src="../assets/screenshots/hu/laptop-song-100-light.webp?v=73294ea6" width="1200" height="753" loading="lazy" alt="Egy dal MacBookon, alapértelmezett szövegmérettel, négy hasábban, az akkordjainak ábrái mellett.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/hu/laptop-song-120-dark.webp?v=9d455c68" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/hu/laptop-song-120-light.webp?v=72f8b8bb" width="1200" height="753" loading="lazy" alt="Ugyanaz a dal 120%-os szövegmérettel, három hasábban.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/hu/laptop-song-150-dark.webp?v=75b668c1" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/hu/laptop-song-150-light.webp?v=86c30ed6" width="1200" height="753" loading="lazy" alt="Ugyanaz a dal 150%-os szövegmérettel, három hasábban.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/hu/laptop-song-200-dark.webp?v=40b2c28c" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/hu/laptop-song-200-light.webp?v=58c7ed64" width="1200" height="753" loading="lazy" alt="Ugyanaz a dal 200%-os szövegmérettel, két hasábban.">
-					</picture>
-				</div></div><div class="base"></div></div>
-				<div class="slider" role="group" aria-label="Szövegméret">
-					<span class="slider-label" id="text-size-label">A szövegméret módosítása a csúszkával</span>
-					<input type="range" min="0" max="3" step="1" value="0" aria-labelledby="text-size-label" aria-controls="text-size-slides" aria-valuetext="100%" data-values="100%,120%,150%,200%">
-				</div>
-			</div>
-		</section>
-
-		<section class="split media-wide" aria-labelledby="editor-title">
-			<div>
-				<h2 id="editor-title">Importálás és szerkesztés</h2>
-				<p class="lead">Hozd át a meglévő dalaidat bármelyik weboldalról vagy fájlból, és csiszold őket a szerkesztőben.</p>
-				<ul class="points">
-					<li>Illessz be egy dalt bármelyik weboldalról, vagy csak oszd meg az oldal linkjét, és csak maga a dal érkezik meg.</li>
-					<li>Importálhatsz szövegfájlokat, PDF-eket, Word-dokumentumokat, zip archívumokat és más alkalmazások biztonsági mentéseit.</li>
-					<li>A szerkesztő jelzi a hibákat, és gépelés közben élő előnézetet mutat.</li>
-					<li>Tegyél képeket egy dalba, például egy fotót a kottáról, és csatolj hozzá PDF-et, felvételt vagy videót.</li>
-					<li>Egy dal albumát, évét, szerzőit és borítóképét online is megkeresheted.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="laptop"><div class="lid"><picture class="screen">
-					<source srcset="../assets/screenshots/hu/laptop-import-dark.webp?v=44063065" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/hu/laptop-import-light.webp?v=5bc19bdf" width="1200" height="753" loading="lazy" alt="Egy importált dal a szerkesztőben MacBookon, egy megjelölt hibával, mellette az élő előnézettel.">
-				</picture></div><div class="base"></div></div>
-			</div>
-		</section>
-
-		<section class="split reverse media-wide" aria-labelledby="setlists-title">
-			<div>
-				<h2 id="setlists-title">Listák és megosztás</h2>
-				<p class="lead">Játszd végig a listát sorrendben, a következő dal mindig egy koppintásnyira van.</p>
-				<ul class="points">
-					<li>A lista minden dalához eltárolja a hangnemet, a capót és a tempót.</li>
-					<li>Az alkalmazás visszaszámol a koncert napjáig, és összeadja a játékidőt.</li>
-					<li>Nyomtass dalokat vagy a teljes listát PDF-ből, a sorrenddel együtt.</li>
-					<li>Küldd el a listát más Campfire-felhasználóknak zip fájlként, vagy linkként, egy QR-kóddal, amelyet beolvasva megnyithatják.</li>
-				</ul>
-			</div>
-			<div class="pair">
-				<div class="tablet"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/hu/tablet-export-dark.webp?v=ea6b4554" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/hu/tablet-export-light.webp?v=83883000" width="1200" height="900" loading="lazy" alt="Egy PDF-ként megosztott dal iPaden, az oldal előnézete a beállítások mellett.">
-				</picture></div></div>
-				<div class="phone"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/hu/phone-setlist-dark.webp?v=9c147817" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/hu/phone-setlist-light.webp?v=622ced26" width="450" height="978" loading="lazy" alt="Egy lista iPhone-on, minden dal hangnemével, tempójával és hosszával, a lista játékidejével és a koncertig hátralévő napokkal.">
-				</picture></div></div>
-			</div>
-		</section>
-
-		<section class="split media-wide" aria-labelledby="metronome-title">
-			<div>
-				<h2 id="metronome-title">Metronóm és hangoló</h2>
-				<p class="lead">Minden dal tárolja a tempóját, az ütemmutatóját és a hangsúlyos ütéseit, így a metronóm egy koppintással indul a dal képernyőjéről.</p>
-				<ul class="points">
-					<li>Listában a következő ütemnél vált a következő dal tempójára.</li>
-					<li>A dalba írt tempóváltásokat is követi.</li>
-					<li>A hangoló a soron következő dal fölött nyílik meg, és kipipál minden húrt, amint az tiszta.</li>
-					<li>A hangot az eszközöd elemzi, és soha nem rögzíti.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="slides" id="practice-slides">
-					<div class="pair flip">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/hu/tablet-song-metronome-dark.webp?v=0d32adf5" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/hu/tablet-song-metronome-light.webp?v=f28bd573" width="1200" height="900" loading="lazy" alt="Egy dal iPaden, szóló metronómmal.">
-						</picture><span class="beats" style="--beats-light: url(/assets/screenshots/tablet-song-metronome-beats-light.webp?v=ab2ba59d); --beats-dark: url(/assets/screenshots/tablet-song-metronome-beats-dark.webp?v=6d6857d1)" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/hu/phone-metronome-dark.webp?v=7da7a861" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/hu/phone-metronome-light.webp?v=d4431213" width="450" height="978" loading="lazy" alt="A Metronóm fül iPhone-on, a tempóval, az ütem ütéseivel és a beállításaival.">
-						</picture><span class="beats" style="--beats-light: url(/assets/screenshots/hu/phone-metronome-beats-light.webp?v=f9f3c062); --beats-dark: url(/assets/screenshots/hu/phone-metronome-beats-dark.webp?v=b1e25630)" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
-					</div>
-					<div class="pair flip" aria-hidden="true">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/hu/tablet-song-tuner-dark.webp?v=aa0507de" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/hu/tablet-song-tuner-light.webp?v=0e351155" width="1200" height="900" loading="lazy" alt="Egy dal iPaden, fölötte a nyitott hangolóval, amely 9 centtel magasnak hallja a gitár mély E húrját.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/hu/phone-tuner-dark.webp?v=2b07f1e3" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/hu/phone-tuner-light.webp?v=bfdb4ba4" width="450" height="978" loading="lazy" alt="A Hangoló fül iPhone-on: a gitár A húrja 14 centtel mély, a mély E húr már tiszta.">
-						</picture></div></div>
-					</div>
-				</div>
-				<div class="slides-nav" role="group" aria-label="Képernyőképek"><span>
-					<button type="button" aria-controls="practice-slides" aria-pressed="true">Metronóm</button>
-					<button type="button" aria-controls="practice-slides" aria-pressed="false">Hangoló</button>
-				</span></div>
-			</div>
-		</section>
-
-		<section class="split reverse media-wide" aria-labelledby="instrument-title">
-			<div>
-				<h2 id="instrument-title">Akkordok és skálák</h2>
-				<p class="lead">Egyszer választod ki a hangszered, és minden dal akkordábrái arra készülnek: gitárra, ukulelére, mandolinra, bendzsóra vagy billentyűs hangszerre.</p>
-				<ul class="points">
-					<li>Az ábrák és a tabulatúrák a hangolásodhoz igazodnak, a drop D-től a nyitott G-ig.</li>
-					<li>Keress az akkordtárban hangnem vagy név szerint, és nézd meg az egyes akkordokhoz javasolt skálákat.</li>
-					<li>A Skálák fül bármelyik hangnemben megrajzol minden skálát és modust, a pentatontól és a bluestól a bebopig, a szimmetrikus és a világzenei skálákig, bármilyen fogólapon és hangolásban, vagy billentyűzeten.</li>
-					<li>Minden dal javasolja a hozzá illő skálákat, és azt is, hol válts másikra.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="slides" id="instrument-slides">
-					<div class="pair">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/hu/tablet-song-chord-shape-dark.webp?v=59569b46" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/hu/tablet-song-chord-shape-light.webp?v=8052d2e2" width="1200" height="900" loading="lazy" alt="Az I’m Gonna Be (500 Miles) iPaden, a dal fölött egy B akkord gitáros fogásaival.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/hu/phone-chords-dark.webp?v=ed5c2516" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/hu/phone-chords-light.webp?v=e95d0d55" width="450" height="978" loading="lazy" alt="Az Akkordok fül iPhone-on, a C akkordjaival ukulelén.">
-						</picture></div></div>
-					</div>
-					<div class="pair" aria-hidden="true">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/hu/tablet-song-scales-dark.webp?v=4ccaf7cc" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/hu/tablet-song-scales-light.webp?v=5e0d2551" width="1200" height="900" loading="lazy" alt="Az I’m Gonna Be (500 Miles) iPaden, a dal alatt a skálajavaslataival, fölötte gitárnyakra rajzolt E-dúr skálával.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/hu/phone-scales-dark.webp?v=9a45fd99" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/hu/phone-scales-light.webp?v=14dc117a" width="450" height="978" loading="lazy" alt="A Skálák fül iPhone-on, az A gyakori skáláival gitáron.">
-						</picture></div></div>
-					</div>
-				</div>
-				<div class="slides-nav" role="group" aria-label="Képernyőképek"><span>
-					<button type="button" aria-controls="instrument-slides" aria-pressed="true">Akkordok</button>
-					<button type="button" aria-controls="instrument-slides" aria-pressed="false">Skálák</button>
-				</span></div>
-			</div>
-		</section>
-
-		<section aria-labelledby="chords-title">
-			<h2 id="chords-title">Akkordjelölés</h2>
-			<p class="lead">Az akkordokat betűkkel, német vagy latin jelöléssel, Nashville-számokkal, római számokkal vagy Sargam-jelöléssel is mutathatod, bármelyik hangnemben. Az <a href="https://www.abcnotation.com" target="_blank" rel="noopener">ABC-notációban</a> írt dallamok kottaként jelennek meg, a tabokban pedig a hangnemmel együtt mozdulnak a bundok. A háttérben minden dal egy egyszerű <a href="https://www.chordpro.org" target="_blank" rel="noopener">ChordPro</a> szövegfájl, így nem vagy egy alkalmazáshoz kötve. Próbáld ki az alábbi példán.</p>
-			<div class="chordpro">
-				<div class="source">
-					<pre id="chordpro-source"># Nyers .cho fájl
-{title: Amazing Grace}
-{artist: John Newton}
-{key: G}
-{start_of_abc}
-X:1
-M:3/4
-K:G
-D2|"G"G4BG|"G7"B4A2|"C"G4E2|
-w:A-ma-zing_ grace how sweet the
-"G"D4D2|G4BG|"Em"B4A2|"D"d6|]
-w:sound that saved a_ wretch like me
-{end_of_abc}
-{start_of_verse}
-I [G]once was [G7]lost, but [C]now am [G]found
-Was [G]blind, but [D7]now I [G]see
-{end_of_verse}
-{start_of_tab: Outro}
-   G       C       D7      G
-G|-------|-------|-------|----|
-D|-5-----|-----5-|---7---|----|
-A|---5---|---7---|-5---9-|-10-|
-E|-----7-|-8-----|-------|----|
-{end_of_tab}</pre>
-				</div>
-				<span class="conversion-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
-				<div class="rendered">
-					<div class="song-heading">
-						<div translate="no">
-							<p class="song-title">Amazing Grace</p>
-							<p class="song-artist">John Newton</p>
+		<div class="tour" id="tour">
+			<div class="device-col" id="device-col">
+				<div class="device-slot" id="device-slot">
+					<div class="device" id="device" data-shape="tablet">
+						<div class="screen" id="screen" aria-hidden="true">
+							<span class="chip" id="chip"></span>
 						</div>
-						<span class="transpose" role="group" aria-label="A példa transzponálása" hidden>
-							<button type="button" data-step="-1" aria-label="Transzponálás lefelé">−</button>
-							<button type="button" class="reset" id="transpose-value" aria-label="Transzponálás visszaállítása" aria-live="polite">-3 · E</button>
-							<button type="button" data-step="1" aria-label="Transzponálás felfelé">+</button>
-						</span>
-						<span class="notation" role="group" aria-label="A példa akkordjelölése" hidden>
-							<button type="button" data-notation="standard" aria-pressed="true">Szabványos</button>
-							<button type="button" data-notation="german" aria-pressed="false">Német</button>
-							<button type="button" data-notation="latin" aria-pressed="false">Latin</button>
-							<button type="button" data-notation="nashville" aria-pressed="false">Nashville</button>
-							<button type="button" data-notation="roman" aria-pressed="false">Római</button>
-							<button type="button" data-notation="sargam" aria-pressed="false">Sargam</button>
-						</span>
+						<div class="base"></div>
 					</div>
-					<div class="sheet" id="chordpro-sheet"><p class="section-label" data-section="abc">Kotta</p><div class="staff" translate="no"><svg viewBox="0 0 460 81.36"><defs><path id="stdef" fill="none" stroke="currentColor" d="m0 0h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0"/></defs><use x="0.0" y="47.0" href="#stdef"/><path fill="none" stroke="currentColor" stroke-width="1" d="M76.7 53.0m-6.11 0h12.22m333.26 0h12.22"/><path fill="none" stroke="currentColor" stroke-width="1" d="M112.5 47.0v-24.0M238.9 47.0v-24.0M348.5 47.0v-24.0M458.0 47.0v-24.0"/><path d="m185.2 21.0l30.9 4.1v3.2l-30.9 -4.1z"/><text x="4.0,25.0,30.5,36.0,41.5,53.0,53.0,73.0,121.5,178.3,208.5,252.1,308.9,361.7,418.5"y="41.0,23.0,32.0,20.0,29.0,29.0,41.0,56.0,47.0,41.0,47.0,41.0,44.0,47.0,53.0">&#xe050;&#xe262;&#xe262;&#xe262;&#xe262;&#xe083;&#xe084;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a3;&#xe0a4;</text><path fill="none" stroke="currentColor" d="M80.2 56.0v-21.0M128.8 47.0v-21.0M185.5 41.0v-19.0M215.7 47.0v-21.0M259.4 41.0v-21.0M316.1 44.0v-21.0M369.0 47.0v-21.0M425.7 53.0v-21.0"/><g transform="translate(0,47.0)"><text class="lyr" x="72.0" y="28.5">A</text><text class="lyr" x="97.63" y="28.49">-</text><text class="lyr" x="115.5" y="28.5">ma</text><text class="lyr" x="152.54" y="28.49">-</text><text class="lyr" x="169.1" y="28.5">zing</text><path fill="none" stroke="currentColor" stroke-width="0.8" d="m204.4 27.5h17.6"/><text class="lyr" x="241.9" y="28.5">grace</text><text class="lyr" x="299.7" y="28.5">how</text><text class="lyr" x="351.5" y="28.5">sweet</text><text class="lyr" x="412.4" y="28.5">the</text><text class="gch" x="121.0" y="-32.5">E</text><text class="gch" x="248.1" y="-32.5">E7</text><text class="gch" x="361.2" y="-32.5">A</text></g></svg><svg viewBox="0 0 460 87.36"><g transform="translate(0.0, 53.0)"><path fill="none" stroke="currentColor" d="m0 0h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9"/></g><path fill="none" stroke="currentColor" stroke-width="1" d="M66.0 59.0m-6.50 0h13.00m42.49 0h12.22"/><path fill="none" stroke="currentColor" stroke-width="1" d="M155.9 53.0v-24.0M283.3 53.0v-24.0M390.2 53.0v-24.0M444.9 53.0v-24.0"/><path fill="none" stroke="currentColor" stroke-width="3" d="M449.4 53.0v-24.0"/><path d="m231.1 27.0l30.0 4.1v3.2l-30.0 -4.1z"/><text x="4.0,25.0,30.5,36.0,41.5,62.2,117.4,169.1,224.3,253.6,296.5,351.7,399.1,408.5"y="47.0,29.0,38.0,26.0,35.0,62.0,62.0,53.0,47.0,53.0,47.0,50.0,41.0,38.0">&#xe050;&#xe262;&#xe262;&#xe262;&#xe262;&#xe0a3;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a3;&#xe1e7;</text><path fill="none" stroke="currentColor" d="M69.5 62.0v-21.0M124.6 62.0v-21.0M176.4 53.0v-21.0M231.5 47.0v-19.0M260.8 53.0v-21.0M303.8 47.0v-21.0M358.9 50.0v-21.0M406.4 41.0v-21.0"/><g transform="translate(0,53.0)"><text class="lyr" x="52.0" y="28.5">sound</text><text class="lyr" x="109.4" y="28.5">that</text><text class="lyr" x="158.9" y="28.5">saved</text><text class="lyr" x="224.1" y="28.5">a</text><path fill="none" stroke="currentColor" stroke-width="0.8" d="m236.9 27.5h30.2"/><text class="lyr" x="286.3" y="28.5">wretch</text><text class="lyr" x="344.8" y="28.5">like</text><text class="lyr" x="393.2" y="28.5">me</text><text class="gch" x="61.7" y="-38.5">E</text><text class="gch" x="292.3" y="-38.5">C&#x266f;m</text><text class="gch" x="398.7" y="-38.5">B</text></g></svg></div><p class="section-label" data-section="verse">Versszak</p><div class="line" translate="no"><span class="segment"><b></b>I </span><span class="segment"><b>E</b>once was </span><span class="segment"><b>E7</b>lost, but </span><span class="segment"><b>A</b>now am </span><span class="segment"><b>E</b>found</span></div><div class="line" translate="no"><span class="segment"><b></b>Was </span><span class="segment"><b>E</b>blind, but </span><span class="segment"><b>B7</b>now I </span><span class="segment"><b>E</b>see</span></div><p class="section-label" translate="no">Outro</p><div class="tab" translate="no"><svg viewBox="0 0 260.4 58.8" style="width: 16.27em"><text class="chord" x="26.0" y="12">E</text><text class="chord" x="95.5" y="12">A</text><text class="chord" x="164.9" y="12">B7</text><text class="chord" x="234.4" y="12">E</text><text class="string" x="10.0" y="28.0">G</text><path d="M13.0 24.0H256.1"></path><text class="string" x="10.0" y="37.6">D</text><path d="M13.0 33.6H256.1"></path><text class="string" x="10.0" y="47.2">A</text><path d="M13.0 43.2H256.1"></path><text class="string" x="10.0" y="56.8">E</text><path d="M13.0 52.8H256.1"></path><path d="M13.0 24V52.8"></path><path d="M82.5 24V52.8"></path><path d="M151.9 24V52.8"></path><path d="M221.3 24V52.8"></path><path d="M256.1 24V52.8"></path><text class="fret" x="30.4" y="37.6">2</text><text class="fret" x="134.5" y="37.6">2</text><text class="fret" x="186.6" y="37.6">4</text><text class="fret" x="47.7" y="47.2">2</text><text class="fret" x="117.2" y="47.2">4</text><text class="fret" x="169.3" y="47.2">2</text><text class="fret" x="204.0" y="47.2">6</text><text class="fret" x="238.7" y="47.2">7</text><text class="fret" x="65.1" y="56.8">4</text><text class="fret" x="99.8" y="56.8">5</text></svg></div></div>
 				</div>
+				<svg class="wire" id="wire" aria-hidden="true"><path id="wire-line"/></svg>
+				<div class="ring" id="ring"></div>
 			</div>
-		</section>
+	
+			<div class="tour-copy">
+				<ul class="highlights">
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M1 18.5h15"/><rect x="18" y="9" width="5" height="10" rx="1.2"/></svg><h2>Minden platformon</h2><p>Android, iOS, iPadOS, Windows, macOS, Linux és a böngésző.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/><circle cx="12" cy="19.5" r="1"/></svg><h2>Offline is működik</h2><p>A dalok az eszközödön tárolódnak, így a térerő nélküli helyszín sem gond.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.9-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h2>Letisztult felület</h2><p>A képernyőn csak a dal van. Világos, sötét vagy szépia, az általad választott kiemelőszínnel.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><h2>Se reklám, se fiók</h2><p>Követés, előfizetés, alkalmazáson belüli vásárlás és dallimit sincs.</p></li>
+				</ul>
+				<article class="chapter" data-key="import" data-accent="Teal" data-shape="tablet" data-screen="lib" data-tab="web">
+					<h2>Hozd át a dalaidat</h2>
+					<div class="tabs auto" role="tablist" data-tabs="import">
+						<button type="button" role="tab" data-tab="web" aria-selected="true">Weboldalak</button>
+						<button type="button" role="tab" data-tab="clip" aria-selected="false">Másolt szöveg</button>
+						<button type="button" role="tab" data-tab="doc" aria-selected="false">PDF és Word</button>
+						<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
+						<button type="button" role="tab" data-tab="backup" aria-selected="false">Más alkalmazások</button>
+					</div>
+					<div class="panel" data-panel="web"><p class="lead">Illeszd be egy dal webcímét bármelyik akkordos oldalról, vagy oszd meg az oldalt a Campfire-rel. A menük, a reklámok és a hozzászólások kimaradnak, mindez a saját eszközödön történik.</p></div>
+					<div class="panel" data-panel="clip" hidden><p class="lead">Másolj ki akkordokat és dalszöveget bárhonnan, és illeszd be. Az akkordok a megfelelő szótagok fölött maradnak, a szakaszok pedig megtartják a nevüket.</p></div>
+					<div class="panel" data-panel="doc" hidden><p class="lead">Nyiss meg egy PDF-et, egy Word-dokumentumot vagy egy egyszerű szövegfájlt, vagy húzd az ablakra, és a Campfire kiolvassa belőle a dalt.</p></div>
+					<div class="panel" data-panel="cho" hidden><p class="lead">A ChordPro-fájlok változatlanul érkeznek meg, hiszen minden Campfire-dal maga is az: egyszerű szövegfájl, amely semmihez sem köt.</p></div>
+					<div class="panel" data-panel="backup" hidden><p class="lead">Költöztess át egy teljes könyvtárat egy másik daloskönyv-alkalmazás biztonsági mentéséből, például .sbpbackup vagy .onsong fájlból, a listáival együtt.</p></div>
+				</article>
+	
+				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song">
+					<h2>Hasábok, amelyek a szövegmérethez igazodnak</h2>
+					<p class="lead">Állítsd a szöveget akkorára, amekkorán a kottatartóról is el tudod olvasni, és a dal annyi hasábba rendeződik, ahány ekkora méretben elfér, bármilyen képernyőn van megnyitva.</p>
+					<ul class="points">
+						<li>Lapozz egy koppintással vagy lapozópedállal, egész oldalanként vagy hasábonként.</li>
+						<li>Az automatikus görgetés egy hasábban viszi végig a dalt, a hossza szerint.</li>
+						<li>A Csak dalszöveg mód elrejti az akkordokat az énekesek elől.</li>
+					</ul>
+					<div class="controls">
+						<span class="control-label">Képernyő</span>
+						<div class="pills" id="shapes">
+							<button type="button" data-shape="laptop" aria-pressed="true">Laptop</button>
+							<button type="button" data-shape="tablet" aria-pressed="false">Tablet</button>
+							<button type="button" data-shape="phone" aria-pressed="false">Telefon</button>
+						</div>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+					<h2>A vizuális szerkesztő</h2>
+					<p class="lead">Javítsd a dalt ott, ahol az oldalon áll: húzd az akkordot arra a betűre, amelyikhez tartozik, és írd köré a dalszöveget.</p>
+					<ul class="points">
+						<li>Koppints egy betű fölé akkord hozzáadásához, vagy koppints egy akkordra a módosításához.</li>
+						<li>Nevezd át, ismételd, rendezd át és kettőzd meg a szakaszokat.</li>
+						<li>A ChordPro-szöveg egy koppintásnyira van, és minden szerkesztés visszavonható.</li>
+						<li>Csatlakoztasd a Dropboxot vagy a Google Drive-ot, és az elmentett dal egy saját mappádon keresztül jut el a többi eszközödre. A Campfire-nek nincs szervere.</li>
+					</ul>
+				</article>
+	
+				<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
+					<h2>Szerszámosláda zenészeknek</h2>
+					<div class="tabs" role="tablist" data-tabs="tools">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">Akkordok</button>
+						<button type="button" role="tab" data-tab="scales" aria-selected="false">Skálák</button>
+						<button type="button" role="tab" data-tab="metronome" aria-selected="false">Metronóm</button>
+						<button type="button" role="tab" data-tab="tuner" aria-selected="false">Hangoló</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">Minden akkord ábrája, a hangszeredre és annak hangolására rajzolva: gitárra, ukulelére, mandolinra, bendzsóra vagy billentyűs hangszerre.</p>
+						<ul class="points">
+							<li>Transzponálj, és az akkordok, az ábrák és a kotta is követik.</li>
+							<li>Minden akkordnak vannak alternatív fogásai.</li>
+							<li>Betűk, német, latin, Nashville-számok, római számok vagy Sargam.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="scales" hidden>
+						<p class="lead">Minden dal javasolja a hozzá illő skálákat, és azt is, hol válts másikra.</p>
+						<ul class="points">
+							<li>Minden skála és modus, bármelyik hangnemben, a hangszereden.</li>
+							<li>Az egyes skálákhoz tartozó akkordokkal.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="metronome" hidden>
+						<p class="lead">Minden dal tárolja a tempóját, az ütemmutatóját és a hangsúlyos ütéseit, így a metronóm egy koppintással indul.</p>
+						<ul class="points">
+							<li>Listában a következő ütemnél vált a következő dal tempójára.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="tuner" hidden>
+						<p class="lead">Kipipál minden húrt, amint az tiszta. A hangot az eszközöd elemzi, és soha nem rögzíti.</p>
+						<ul class="points">
+							<li>Hat–tizenkét húros gitár, basszusgitár, ukulele, mandolin, bendzsó és hegedű, sokféle hangolásban.</li>
+							<li>Alaphang 415 és 466 Hz között.</li>
+						</ul>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="backing" data-accent="Green" data-shape="tablet" data-screen="song" data-tab="song">
+					<h2>Kísérősávok</h2>
+					<div class="tabs" role="tablist" data-tabs="backing">
+						<button type="button" role="tab" data-tab="song" aria-selected="true">A dalból</button>
+						<button type="button" role="tab" data-tab="groove" aria-selected="false">A Groovebox</button>
+					</div>
+					<div class="panel" data-panel="song">
+						<p class="lead">Írd le egy dal akkordjait rácsban, ütemről ütemre, és a Campfire zenekart játszik alájuk, amelyet az eszközöd szintetizál.</p>
+						<ul class="points">
+							<li>Beépített stílusok a boom-chucktól és a bluegrasstől a reggae-ig, a swingig, a bossa nováig és egy worship padig, 4/4-ben, 3/4-ben és 6/8-ban.</li>
+							<li>Minden szakasznak saját lejátszás gombja van, így a zenekar annál a versszaknál vagy refrénnél lép be, amelyiken épp dolgozol.</li>
+							<li>Az éppen szóló ütem kiemelve látszik.</li>
+							<li>A keverő eszközönként megjegyzi minden hangszer szintjét, így a saját szólamodat kihagyhatod.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="groove" hidden>
+						<p class="lead">Írj saját ritmust egy dalhoz, és módosítsd, miközben ismétlődve szól. Minden változtatás a következő ütéstől hallható.</p>
+						<ul class="points">
+							<li>Lépésrács, sávonként egy sorral, mindegyikhez hangszer, némítás, szóló és hangerő tartozik.</li>
+							<li>Alatta az akkordok, elnevezett részekből álló rácsban, ismétlőjelekkel.</li>
+							<li>Mentsd el a saját ritmusodat, vagy kezdj belőle új dalt.</li>
+						</ul>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="share" data-accent="Red" data-shape="phone" data-screen="setlist" data-tab="setlist">
+					<h2>Listák és megosztás</h2>
+					<div class="tabs" role="tablist" data-tabs="share">
+						<button type="button" role="tab" data-tab="setlist" aria-selected="true">Listák</button>
+						<button type="button" role="tab" data-tab="link" aria-selected="false">Megosztás linkként</button>
+						<button type="button" role="tab" data-tab="pdf" aria-selected="false">Nyomtatás PDF-be</button>
+					</div>
+					<div class="panel" data-panel="setlist">
+						<h3 class="pick"><button type="button" data-pick="setlist">Listák</button></h3>
+						<p class="lead">Játszd végig a listát sorrendben, a következő dal mindig egy koppintásnyira van.</p>
+						<ul class="points">
+							<li>Minden dal hangneme, capója és tempója ehhez a listához.</li>
+							<li>Visszaszámlálás a koncertig, és a játékidő.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="link" hidden>
+						<h3 class="pick"><button type="button" data-pick="link">Megosztás linkként</button></h3>
+						<p class="lead">Ossz meg egy dalt vagy egy listát linkként vagy QR-kódként, amely a saját Dropboxodban vagy Google Drive-odban tárolódik. A megnyitásához nem kell fiók.</p>
+						<ol class="steps" id="share-steps">
+							<li>A dal megosztása linkként</li>
+							<li>Küldd el, vagy mutasd meg a kódot</li>
+							<li>Olvasd be: az Amazing Grace megnyílik a Campfire-ben vagy a böngészőben</li>
+						</ol>
+					</div>
+					<div class="panel" data-panel="pdf" hidden>
+						<h3 class="pick"><button type="button" data-pick="pdf">Nyomtatás PDF-be</button></h3>
+						<p class="lead">Nyomtass ki egy dalt vagy egy teljes listát PDF-ként, az akkordábráival és a kottájával együtt.</p>
+						<ul class="points">
+							<li>A4 vagy Letter, álló vagy fekvő tájolás, egy vagy több oszlopban.</li>
+							<li>A listát a dalsorrendjében nyomtatja ki.</li>
+						</ul>
+					</div>
+				</article>
+			</div>
+		</div>
 
+		<div class="after" id="after">
 		<section id="features" aria-labelledby="features-title">
 			<h2 id="features-title">Mi van még benne</h2>
-			<p class="lead">Minden, ami egy daloskönyvhöz kell, és semmi, ami útban lenne.</p>
 			<ul class="features">
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
 					<h3>Keresés és szűrés</h3>
-					<p>Keress cím, előadó vagy címke szerint, elöl a legjobb találatokkal, és szűrj nyelv szerint. Jelölj ki egyszerre több dalt, hogy listához add vagy megoszd őket.</p>
+					<p>Cím, előadó vagy címke szerint, elöl a legjobb találatokkal.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v7l10 10 8-8L11 3H4a1 1 0 0 0-1 1Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
 					<h3>Címkék</h3>
-					<p>Adj a dalaidnak saját címkéket 14 színben, akár egyszerre többnek is, és listázd azokat, amelyeken a kiválasztott címkék bármelyike vagy mindegyike rajta van. A címkék a dalfájlokban tárolódnak.</p>
-				</li>
-				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18m-4-4 4 4-4 4M21 17H3m4-4-4 4 4 4"/></svg>
-					<h3>Megosztás</h3>
-					<p>Küldj dalokat és listákat a zenésztársaidnak zip fájlként vagy linkként, amelyet bármelyik Campfire-felhasználó megnyithat.</p>
-				</li>
-				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 0 0-14-3L3 9m0-5v5h5M4 15a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg>
-					<h3>Szinkronizálás a saját felhődön keresztül</h3>
-					<p>Szerkessz egy dalt a laptopodon, és pillanatokkal később a telefonodon is látod a változást. A könyvtárad az általad választott felhőtárhelyen, a Dropboxban vagy a Google Drive-ban van, és az eszközeidről egyenesen oda kerül.</p>
+					<p>Saját címkék 14 színben, a dalfájlokban tárolva.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
 					<h3>Csak olvasás mód</h3>
-					<p>Egy egyszerű kapcsolóval zárolhatod a szerkesztést a színpadon, így egy véletlen koppintás nem módosíthat dalt vagy listát a fellépés közepén.</p>
+					<p>Zárolja a szerkesztést a színpadon, így egy véletlen koppintás egyetlen dalt sem módosíthat.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2"/></svg>
 					<h3>Rejtsd el, amit nem használsz</h3>
-					<p>Kapcsold ki a funkciókat, amelyekre nincs szükséged, és a Campfire elrejti őket, hogy a felület egyszerű maradjon, és semmi ne vonja el a figyelmed.</p>
+					<p>Kapcsold ki azokat az eszközöket, amelyekre nincs szükséged, és eltűnnek a képernyőről.</p>
 				</li>
 			</ul>
 		</section>
@@ -548,6 +481,7 @@ E|-----7-|-8-----|-------|----|
 				</a>
 			</div>
 		</section>
+		</div>
 	</main>
 
 	<footer class="site-footer">
@@ -586,7 +520,55 @@ E|-----7-|-8-----|-------|----|
 		</div>
 	</footer>
 </div>
-<script src="../assets/staves.js?v=b2e67875"></script>
-<script src="../assets/home.js?v=7e832e15"></script>
+<!-- The one screen of the tour that is a screenshot, the PDF export, kept here so that each language's page names its own. It is fetched once its chapter is being read, not with the page. -->
+<template id="tour-export"><picture><source srcset="../assets/screenshots/hu/tablet-export-dark.webp?v=338bb163" media="(prefers-color-scheme: dark)"><img src="../assets/screenshots/hu/tablet-export-light.webp?v=e52e826d" alt="" loading="lazy"></picture></template>
+<!-- The words the tour puts around its device, kept here so that localize.py translates them with the page. tour.js reads them by name and fills in what stands in braces. -->
+<template id="tour-words">
+	<span data-word="source-web">Egy akkordos weboldal</span>
+	<span data-word="source-clip">Kimásolt szöveg</span>
+	<span data-word="source-doc">Egy PDF</span>
+	<span data-word="source-cho">Egy ChordPro-fájl</span>
+	<span data-word="source-backup">Egy másik alkalmazás mentése</span>
+	<span data-word="source-phone">A telefonod, Dropboxon keresztül</span>
+	<span data-word="backup-file">SongbookPro-mentés · {songs} dal · 1 lista</span>
+	<span data-word="copied">Kimásolva</span>
+	<span data-word="notes">Jegyzetek</span>
+	<span data-word="drag">Húzd az akkordokat</span>
+	<span data-word="transpose">Transzponálás</span>
+	<span data-word="written-in">Eredeti hangnem: {key}</span>
+	<span data-word="as-written">Eredeti</span>
+	<span data-word="chords-as">Akkordjelölés</span>
+	<span data-word="notation-standard">Betűk</span>
+	<span data-word="notation-german">Német</span>
+	<span data-word="notation-latin">Latin</span>
+	<span data-word="notation-nashville">Nashville</span>
+	<span data-word="notation-roman">Római</span>
+	<span data-word="notation-sargam">Sargam</span>
+	<span data-word="scales-fit">A dalhoz illő skálák</span>
+	<span data-word="reference-pitch">Alaphang</span>
+	<span data-word="style-count">{style} · {n}/{total}, {time}</span>
+	<span data-word="play">Lejátszás</span>
+	<span data-word="stop">Leállítás</span>
+	<span data-word="columns-fit">Annyi hasáb, amennyi elfér</span>
+	<span data-word="columns-fewer">Kevesebb, nagyobb hasáb</span>
+	<span data-word="smaller">Kisebb szöveg</span>
+	<span data-word="larger">Nagyobb szöveg</span>
+	<span data-word="transpose-down">Transzponálás lefelé</span>
+	<span data-word="transpose-up">Transzponálás felfelé</span>
+	<span data-word="slower">Lassabban</span>
+	<span data-word="faster">Gyorsabban</span>
+	<span data-word="pitch-lower">Alaphang mélyítése</span>
+	<span data-word="pitch-higher">Alaphang emelése</span>
+	<span data-word="style-previous">Előző stílus</span>
+	<span data-word="style-next">Következő stílus</span>
+	<span data-word="metronome-start">Metronóm indítása</span>
+	<span data-word="metronome-stop">Metronóm leállítása</span>
+</template>
+<script src="../assets/tour-data.js?v=be4ca8a0"></script>
+<script src="../assets/hu/tour-words.js?v=a5aa0772"></script>
+<script src="../assets/tour-staves.js?v=1270ba09"></script>
+<script src="../assets/tour-ui.js?v=8a72228b"></script>
+<script src="../assets/tour.js?v=8c1d11da"></script>
+<script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

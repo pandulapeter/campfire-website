@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="el">
+<html lang="en" class="booting">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -129,9 +129,9 @@
 				"license": "https://mozilla.org/MPL/2.0/",
 				"image": "https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213",
 				"screenshot": [
-					"https://campfire-songbook.com/assets/screenshots/el/laptop-setlists-light.webp?v=9722d56a",
-					"https://campfire-songbook.com/assets/screenshots/el/tablet-song-light.webp?v=458f94d0",
-					"https://campfire-songbook.com/assets/screenshots/el/phone-songs-light.webp?v=acfe872f"
+					"https://campfire-songbook.com/assets/screenshots/el/laptop-setlists-light.webp?v=9c7d3492",
+					"https://campfire-songbook.com/assets/screenshots/el/tablet-song-light.webp?v=08f4e396",
+					"https://campfire-songbook.com/assets/screenshots/el/phone-songs-light.webp?v=f3888619"
 				],
 				"featureList": [
 					"Στίχοι και συγχορδίες σε ChordPro",
@@ -159,7 +159,11 @@
 	<link rel="apple-touch-icon" href="../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=f6c30f4d">
+	<link rel="stylesheet" href="../assets/site.css?v=16514119">
+	<link rel="stylesheet" href="../assets/tour.css?v=017db384">
+	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
+	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick, .tour .controls { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
+	<style id="theme-style"></style>
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -228,7 +232,7 @@
 
 	<main id="main">
 		<div class="hero">
-			<p class="cue">Τραγούδια&nbsp;<span>·</span> Setlist&nbsp;<span>·</span> Μετρονόμος&nbsp;<span>·</span> Κουρδιστήρι&nbsp;<span>·</span> Συγχορδίες&nbsp;<span>·</span> Κλίμακες</p>
+			<p class="cue">Setlist&nbsp;<span>·</span> Μετρονόμος&nbsp;<span>·</span> Κουρδιστήρι&nbsp;<span>·</span> Συγχορδίες&nbsp;<span>·</span> Κλίμακες&nbsp;<span>·</span> Συνοδεία</p>
 			<div>
 				<h1>Ένα δωρεάν τετράδιο για τους στίχους και τις συγχορδίες σου.</h1>
 				<p class="lede">Το Campfire σε βοηθά να οργανώσεις το ρεπερτόριό σου και το έχει έτοιμο για την πρόβα και τη σκηνή, σε όποια οθόνη κι αν παίζεις.</p>
@@ -240,280 +244,209 @@
 				</div>
 				<p class="all-platforms"><a href="#download"><span>Όλες οι εκδόσεις</span></a></p>
 			</div>
-			<div class="stage">
+			<div class="stage" id="stage">
 				<div class="laptop"><div class="lid"><picture class="screen">
-					<source srcset="../assets/screenshots/el/laptop-setlists-dark.webp?v=f9231f7f" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/el/laptop-setlists-light.webp?v=9722d56a" width="1200" height="753" fetchpriority="high" alt="Οι setlist σε ένα MacBook, καθεμία με τα τραγούδια της, τον τόνο, το τέμπο και τη διάρκειά τους, καθώς και τη συνολική διάρκεια.">
+					<source srcset="../assets/screenshots/el/laptop-setlists-dark.webp?v=103c4393" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/el/laptop-setlists-light.webp?v=9c7d3492" width="1200" height="753" fetchpriority="high" alt="Οι setlist σε ένα MacBook, καθεμία με τα τραγούδια της, τον τόνο, το τέμπο και τη διάρκειά τους, καθώς και τη συνολική διάρκεια.">
 				</picture></div><div class="base"></div></div>
-				<div class="tablet"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/el/tablet-song-dark.webp?v=ea7687c8" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/el/tablet-song-light.webp?v=458f94d0" width="1200" height="900" alt="Ένα τραγούδι σε ένα iPad, με τα διαγράμματα συγχορδιών και τα κουπλέ του σε στήλες.">
+				<div class="tablet"><div class="frame" id="hero-frame"><picture class="screen">
+					<source srcset="../assets/screenshots/el/tablet-song-dark.webp?v=bf32915a" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/el/tablet-song-light.webp?v=08f4e396" width="1200" height="900" alt="Ένα τραγούδι σε ένα iPad, με τα διαγράμματα συγχορδιών και τα κουπλέ του σε στήλες.">
 				</picture></div></div>
 				<div class="phone"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/el/phone-songs-dark.webp?v=80e44dc4" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/el/phone-songs-light.webp?v=acfe872f" width="450" height="978" alt="Η λίστα τραγουδιών σε ένα iPhone, ομαδοποιημένη ανά καλλιτέχνη, με ετικέτες σε κάθε τραγούδι.">
+					<source srcset="../assets/screenshots/el/phone-songs-dark.webp?v=65c7a9a4" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/el/phone-songs-light.webp?v=f3888619" width="450" height="978" alt="Η λίστα τραγουδιών σε ένα iPhone, ομαδοποιημένη ανά καλλιτέχνη, με ετικέτες σε κάθε τραγούδι.">
 				</picture></div></div>
 			</div>
 		</div>
-
-		<ul class="highlights">
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M1 18.5h15"/><rect x="18" y="9" width="5" height="10" rx="1.2"/></svg><h2>Σε κάθε πλατφόρμα</h2><p>Android, iOS, iPadOS, Windows, macOS, Linux και στον browser.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/><circle cx="12" cy="19.5" r="1"/></svg><h2>Λειτουργεί εκτός σύνδεσης</h2><p>Τα τραγούδια αποθηκεύονται στη συσκευή σου, οπότε ένας χώρος χωρίς σήμα δεν είναι πρόβλημα.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.9-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h2>Καθαρό περιβάλλον</h2><p>Στην οθόνη μόνο το τραγούδι. Ανοιχτό, σκούρο ή σέπια, στο χρώμα που διαλέγεις.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><h2>Χωρίς διαφημίσεις και λογαριασμό</h2><p>Ούτε παρακολούθηση, συνδρομή, αγορές εντός εφαρμογής ή όριο τραγουδιών.</p></li>
-		</ul>
-
-		<section class="split reverse media-wide" aria-labelledby="playing-title">
-			<div>
-				<h2 id="playing-title">Στήλες που ακολουθούν το μέγεθος του κειμένου</h2>
-				<p class="lead">Κάνε το κείμενο όσο μεγάλο χρειάζεται για να το διαβάζεις από το αναλόγιο, και το τραγούδι μοιράζεται σε όσες στήλες χωράνε σε αυτό το μέγεθος.</p>
-				<ul class="points">
-					<li>Γύρνα σελίδα με ένα άγγιγμα ή με πεντάλ αλλαγής σελίδας, μία ολόκληρη σελίδα ή μία στήλη τη φορά.</li>
-					<li>Τα διαγράμματα συγχορδιών βρίσκονται κάτω από το τραγούδι, ή δίπλα του σε μια φαρδιά οθόνη, και φωτίζονται για το μέρος που διαβάζεις.</li>
-					<li>Η αυτόματη κύλιση παίζει το τραγούδι σε μία στήλη, ανάλογα με τη διάρκειά του, με ταχύτητα που ρυθμίζεις εσύ.</li>
-					<li>Η προβολή μόνο με στίχους κρύβει τις συγχορδίες για όσους τραγουδούν.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="laptop"><div class="lid"><div class="slides demo" id="text-size-slides">
-					<picture class="screen">
-						<source srcset="../assets/screenshots/el/laptop-song-100-dark.webp?v=9e8b4f83" media="(prefers-color-scheme: dark)">
-						<img src="../assets/screenshots/el/laptop-song-100-light.webp?v=302665a2" width="1200" height="753" loading="lazy" alt="Ένα τραγούδι σε ένα MacBook στο προεπιλεγμένο μέγεθος κειμένου, σε τέσσερις στήλες δίπλα στα διαγράμματα των συγχορδιών του.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/el/laptop-song-120-dark.webp?v=f6a2b8c8" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/el/laptop-song-120-light.webp?v=e94f6589" width="1200" height="753" loading="lazy" alt="Το ίδιο τραγούδι με το κείμενο στο 120%, σε τρεις στήλες.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/el/laptop-song-150-dark.webp?v=81433066" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/el/laptop-song-150-light.webp?v=0789e241" width="1200" height="753" loading="lazy" alt="Το ίδιο τραγούδι με το κείμενο στο 150%, σε τρεις στήλες.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/el/laptop-song-200-dark.webp?v=73700566" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/el/laptop-song-200-light.webp?v=e8dfac53" width="1200" height="753" loading="lazy" alt="Το ίδιο τραγούδι με το κείμενο στο 200%, σε δύο στήλες.">
-					</picture>
-				</div></div><div class="base"></div></div>
-				<div class="slider" role="group" aria-label="Μέγεθος κειμένου">
-					<span class="slider-label" id="text-size-label">Άλλαξε το μέγεθος του κειμένου με το ρυθμιστικό</span>
-					<input type="range" min="0" max="3" step="1" value="0" aria-labelledby="text-size-label" aria-controls="text-size-slides" aria-valuetext="100%" data-values="100%,120%,150%,200%">
-				</div>
-			</div>
-		</section>
-
-		<section class="split media-wide" aria-labelledby="editor-title">
-			<div>
-				<h2 id="editor-title">Εισαγωγή και επεξεργασία</h2>
-				<p class="lead">Φέρε τα τραγούδια που ήδη έχεις, από οποιονδήποτε ιστότοπο ή αρχείο, και διόρθωσέ τα στον επεξεργαστή.</p>
-				<ul class="points">
-					<li>Επικόλλησε ένα τραγούδι από οποιονδήποτε ιστότοπο, ή απλώς κοινοποίησε τον σύνδεσμο της σελίδας, και εισάγεται μόνο το τραγούδι.</li>
-					<li>Κάνε εισαγωγή αρχείων κειμένου, PDF, εγγράφων Word, αρχείων zip και αντιγράφων ασφαλείας από άλλες εφαρμογές.</li>
-					<li>Ο επεξεργαστής επισημαίνει τα λάθη και δείχνει ζωντανή προεπισκόπηση όσο γράφεις.</li>
-					<li>Πρόσθεσε εικόνες σε ένα τραγούδι, όπως μια φωτογραφία της παρτιτούρας, και επισύναψε ένα PDF, μια ηχογράφηση ή ένα βίντεο.</li>
-					<li>Βρες στο διαδίκτυο το άλμπουμ, το έτος, τους δημιουργούς και το εξώφυλλο ενός τραγουδιού.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="laptop"><div class="lid"><picture class="screen">
-					<source srcset="../assets/screenshots/el/laptop-import-dark.webp?v=40814335" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/el/laptop-import-light.webp?v=caa100b3" width="1200" height="753" loading="lazy" alt="Ένα εισαγόμενο τραγούδι στον επεξεργαστή σε ένα MacBook, με ένα λάθος επισημασμένο και τη ζωντανή προεπισκόπηση δίπλα του.">
-				</picture></div><div class="base"></div></div>
-			</div>
-		</section>
-
-		<section class="split reverse media-wide" aria-labelledby="setlists-title">
-			<div>
-				<h2 id="setlists-title">Setlist και κοινοποίηση</h2>
-				<p class="lead">Παίξε μια setlist με τη σειρά, με το επόμενο τραγούδι πάντα ένα άγγιγμα μακριά.</p>
-				<ul class="points">
-					<li>Η setlist αποθηκεύει τον τόνο, το καπό και το τέμπο κάθε τραγουδιού της.</li>
-					<li>Η εφαρμογή μετρά αντίστροφα ως την ημερομηνία της εμφάνισης και αθροίζει τη διάρκεια.</li>
-					<li>Τύπωσε μερικά τραγούδια ή όλη τη setlist από ένα PDF, μαζί με τη σειρά τους.</li>
-					<li>Στείλε μια setlist σε άλλους χρήστες του Campfire ως αρχείο zip ή ως σύνδεσμο με κωδικό QR που σαρώνουν για να την ανοίξουν.</li>
-				</ul>
-			</div>
-			<div class="pair">
-				<div class="tablet"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/el/tablet-export-dark.webp?v=6df7dbfa" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/el/tablet-export-light.webp?v=3624f4d4" width="1200" height="900" loading="lazy" alt="Ένα τραγούδι που κοινοποιείται ως PDF σε ένα iPad, με προεπισκόπηση της σελίδας δίπλα στις επιλογές.">
-				</picture></div></div>
-				<div class="phone"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/el/phone-setlist-dark.webp?v=5ab806b0" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/el/phone-setlist-light.webp?v=67a7ebf0" width="450" height="978" loading="lazy" alt="Μια setlist σε ένα iPhone, με τον τόνο, το τέμπο και τη διάρκεια κάθε τραγουδιού, τη συνολική διάρκεια και τις ημέρες που απομένουν ως την εμφάνιση.">
-				</picture></div></div>
-			</div>
-		</section>
-
-		<section class="split media-wide" aria-labelledby="metronome-title">
-			<div>
-				<h2 id="metronome-title">Μετρονόμος και κουρδιστήρι</h2>
-				<p class="lead">Κάθε τραγούδι αποθηκεύει το τέμπο, την ένδειξη μέτρου και τους τονισμένους χτύπους του, οπότε ο μετρονόμος ξεκινά από την οθόνη του τραγουδιού με ένα άγγιγμα.</p>
-				<ul class="points">
-					<li>Σε μια setlist, το τέμπο αλλάζει στο επόμενο μέτρο σε αυτό του επόμενου τραγουδιού.</li>
-					<li>Ακολουθεί και τις αλλαγές τέμπο που είναι γραμμένες μέσα σε ένα τραγούδι.</li>
-					<li>Το κουρδιστήρι ανοίγει πάνω από το τραγούδι που ετοιμάζεσαι να παίξεις και τσεκάρει κάθε χορδή μόλις κουρδιστεί.</li>
-					<li>Ο ήχος αναλύεται στη συσκευή σου και δεν ηχογραφείται ποτέ.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="slides" id="practice-slides">
-					<div class="pair flip">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/el/tablet-song-metronome-dark.webp?v=e2f9f23c" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/el/tablet-song-metronome-light.webp?v=d5a3fb8d" width="1200" height="900" loading="lazy" alt="Ένα τραγούδι σε ένα iPad με τον μετρονόμο να παίζει.">
-						</picture><span class="beats" style="--beats-light: url(/assets/screenshots/tablet-song-metronome-beats-light.webp?v=ab2ba59d); --beats-dark: url(/assets/screenshots/tablet-song-metronome-beats-dark.webp?v=6d6857d1)" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/el/phone-metronome-dark.webp?v=d54a2891" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/el/phone-metronome-light.webp?v=5548a04d" width="450" height="978" loading="lazy" alt="Η καρτέλα «Μετρονόμος» σε ένα iPhone, με το τέμπο, τους χτύπους του μέτρου και τις ρυθμίσεις του.">
-						</picture><span class="beats" style="--beats-light: url(/assets/screenshots/el/phone-metronome-beats-light.webp?v=c82779ec); --beats-dark: url(/assets/screenshots/el/phone-metronome-beats-dark.webp?v=4df6d7f9)" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
-					</div>
-					<div class="pair flip" aria-hidden="true">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/el/tablet-song-tuner-dark.webp?v=ebef7127" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/el/tablet-song-tuner-light.webp?v=c4c799bf" width="1200" height="900" loading="lazy" alt="Ένα τραγούδι σε ένα iPad με το κουρδιστήρι ανοιχτό από πάνω του, που ακούει τη χαμηλή χορδή E μιας κιθάρας 9 σεντ ψηλά.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/el/phone-tuner-dark.webp?v=bf91aeed" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/el/phone-tuner-light.webp?v=5511d505" width="450" height="978" loading="lazy" alt="Η καρτέλα «Κουρδιστήρι» σε ένα iPhone, που ακούει τη χορδή A μιας κιθάρας 14 σεντ χαμηλά, με τη χαμηλή E ήδη κουρδισμένη.">
-						</picture></div></div>
-					</div>
-				</div>
-				<div class="slides-nav" role="group" aria-label="Στιγμιότυπα οθόνης"><span>
-					<button type="button" aria-controls="practice-slides" aria-pressed="true">Μετρονόμος</button>
-					<button type="button" aria-controls="practice-slides" aria-pressed="false">Κουρδιστήρι</button>
-				</span></div>
-			</div>
-		</section>
-
-		<section class="split reverse media-wide" aria-labelledby="instrument-title">
-			<div>
-				<h2 id="instrument-title">Συγχορδίες και κλίμακες</h2>
-				<p class="lead">Επίλεξε μία φορά το όργανό σου και τα διαγράμματα συγχορδιών κάθε τραγουδιού σχεδιάζονται για αυτό: κιθάρα, γιουκαλίλι, μαντολίνο, μπάντζο ή πλήκτρα.</p>
-				<ul class="points">
-					<li>Τα διαγράμματα και οι ταμπλατούρες ακολουθούν το κούρδισμα στο οποίο παίζεις, από drop D ως open G.</li>
-					<li>Ψάξε στη βάση συγχορδιών με τόνο ή όνομα και δες προτεινόμενες κλίμακες για κάθε συγχορδία.</li>
-					<li>Η καρτέλα «Κλίμακες» σχεδιάζει κάθε κλίμακα και τρόπο σε οποιονδήποτε τόνο, από πεντατονικές και μπλουζ ως bebop, συμμετρικές και κλίμακες του κόσμου, σε οποιοδήποτε μπράτσο με οποιοδήποτε κούρδισμα ή στα πλήκτρα.</li>
-					<li>Κάθε τραγούδι προτείνει τις κλίμακες που του ταιριάζουν και δείχνει πού να περάσεις σε άλλη.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="slides" id="instrument-slides">
-					<div class="pair">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/el/tablet-song-chord-shape-dark.webp?v=d2822717" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/el/tablet-song-chord-shape-light.webp?v=9ac95818" width="1200" height="900" loading="lazy" alt="Το I’m Gonna Be (500 Miles) σε ένα iPad, με τα σχήματα μιας συγχορδίας B στην κιθάρα πάνω από το τραγούδι.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/el/phone-chords-dark.webp?v=3df57d55" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/el/phone-chords-light.webp?v=83c31f59" width="450" height="978" loading="lazy" alt="Η καρτέλα «Συγχορδίες» σε ένα iPhone, με τις συγχορδίες του C στο γιουκαλίλι.">
-						</picture></div></div>
-					</div>
-					<div class="pair" aria-hidden="true">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/el/tablet-song-scales-dark.webp?v=cc57a4d3" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/el/tablet-song-scales-light.webp?v=97a973b5" width="1200" height="900" loading="lazy" alt="Το I’m Gonna Be (500 Miles) σε ένα iPad, με τις προτεινόμενες κλίμακες κάτω από το τραγούδι και την κλίμακα E ματζόρε σχεδιασμένη σε μπράτσο κιθάρας από πάνω του.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/el/phone-scales-dark.webp?v=e0eaf0ff" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/el/phone-scales-light.webp?v=98acd6bb" width="450" height="978" loading="lazy" alt="Η καρτέλα «Κλίμακες» σε ένα iPhone, με τις συνηθισμένες κλίμακες του A στην κιθάρα.">
-						</picture></div></div>
-					</div>
-				</div>
-				<div class="slides-nav" role="group" aria-label="Στιγμιότυπα οθόνης"><span>
-					<button type="button" aria-controls="instrument-slides" aria-pressed="true">Συγχορδίες</button>
-					<button type="button" aria-controls="instrument-slides" aria-pressed="false">Κλίμακες</button>
-				</span></div>
-			</div>
-		</section>
-
-		<section aria-labelledby="chords-title">
-			<h2 id="chords-title">Μουσική γραφή</h2>
-			<p class="lead">Δες τις συγχορδίες με γράμματα, με τη γερμανική ή τη λατινική γραφή, με αριθμούς Nashville, με λατινικούς αριθμούς ή με Sargam, σε οποιονδήποτε τόνο. Οι μελωδίες που είναι γραμμένες σε <a href="https://www.abcnotation.com" target="_blank" rel="noopener">σημειογραφία ABC</a> σχεδιάζονται ως παρτιτούρα, και στις ταμπλατούρες τα τάστα αλλάζουν μαζί με τον τόνο. Στη βάση του, κάθε τραγούδι είναι ένα απλό αρχείο κειμένου <a href="https://www.chordpro.org" target="_blank" rel="noopener">ChordPro</a>, οπότε τίποτα δεν μένει κλειδωμένο. Δοκίμασέ το στο παρακάτω παράδειγμα.</p>
-			<div class="chordpro">
-				<div class="source">
-					<pre id="chordpro-source"># Αρχείο .cho
-{title: Amazing Grace}
-{artist: John Newton}
-{key: G}
-{start_of_abc}
-X:1
-M:3/4
-K:G
-D2|"G"G4BG|"G7"B4A2|"C"G4E2|
-w:A-ma-zing_ grace how sweet the
-"G"D4D2|G4BG|"Em"B4A2|"D"d6|]
-w:sound that saved a_ wretch like me
-{end_of_abc}
-{start_of_verse}
-I [G]once was [G7]lost, but [C]now am [G]found
-Was [G]blind, but [D7]now I [G]see
-{end_of_verse}
-{start_of_tab: Outro}
-   G       C       D7      G
-G|-------|-------|-------|----|
-D|-5-----|-----5-|---7---|----|
-A|---5---|---7---|-5---9-|-10-|
-E|-----7-|-8-----|-------|----|
-{end_of_tab}</pre>
-				</div>
-				<span class="conversion-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
-				<div class="rendered">
-					<div class="song-heading">
-						<div translate="no">
-							<p class="song-title">Amazing Grace</p>
-							<p class="song-artist">John Newton</p>
+		<div class="tour" id="tour">
+			<div class="device-col" id="device-col">
+				<div class="device-slot" id="device-slot">
+					<div class="device" id="device" data-shape="tablet">
+						<div class="screen" id="screen" aria-hidden="true">
+							<span class="chip" id="chip"></span>
 						</div>
-						<span class="transpose" role="group" aria-label="Αλλαγή τόνου του παραδείγματος" hidden>
-							<button type="button" data-step="-1" aria-label="Κατέβασμα τόνου">−</button>
-							<button type="button" class="reset" id="transpose-value" aria-label="Επαναφορά τόνου" aria-live="polite">-3 · E</button>
-							<button type="button" data-step="1" aria-label="Ανέβασμα τόνου">+</button>
-						</span>
-						<span class="notation" role="group" aria-label="Γραφή συγχορδιών του παραδείγματος" hidden>
-							<button type="button" data-notation="standard" aria-pressed="true">Τυπική</button>
-							<button type="button" data-notation="german" aria-pressed="false">Γερμανική</button>
-							<button type="button" data-notation="latin" aria-pressed="false">Λατινική</button>
-							<button type="button" data-notation="nashville" aria-pressed="false">Nashville</button>
-							<button type="button" data-notation="roman" aria-pressed="false">Λατινικοί αριθμοί</button>
-							<button type="button" data-notation="sargam" aria-pressed="false">Sargam</button>
-						</span>
+						<div class="base"></div>
 					</div>
-					<div class="sheet" id="chordpro-sheet"><p class="section-label" data-section="abc">Παρτιτούρα</p><div class="staff" translate="no"><svg viewBox="0 0 460 81.36"><defs><path id="stdef" fill="none" stroke="currentColor" d="m0 0h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0"/></defs><use x="0.0" y="47.0" href="#stdef"/><path fill="none" stroke="currentColor" stroke-width="1" d="M76.7 53.0m-6.11 0h12.22m333.26 0h12.22"/><path fill="none" stroke="currentColor" stroke-width="1" d="M112.5 47.0v-24.0M238.9 47.0v-24.0M348.5 47.0v-24.0M458.0 47.0v-24.0"/><path d="m185.2 21.0l30.9 4.1v3.2l-30.9 -4.1z"/><text x="4.0,25.0,30.5,36.0,41.5,53.0,53.0,73.0,121.5,178.3,208.5,252.1,308.9,361.7,418.5"y="41.0,23.0,32.0,20.0,29.0,29.0,41.0,56.0,47.0,41.0,47.0,41.0,44.0,47.0,53.0">&#xe050;&#xe262;&#xe262;&#xe262;&#xe262;&#xe083;&#xe084;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a3;&#xe0a4;</text><path fill="none" stroke="currentColor" d="M80.2 56.0v-21.0M128.8 47.0v-21.0M185.5 41.0v-19.0M215.7 47.0v-21.0M259.4 41.0v-21.0M316.1 44.0v-21.0M369.0 47.0v-21.0M425.7 53.0v-21.0"/><g transform="translate(0,47.0)"><text class="lyr" x="72.0" y="28.5">A</text><text class="lyr" x="97.63" y="28.49">-</text><text class="lyr" x="115.5" y="28.5">ma</text><text class="lyr" x="152.54" y="28.49">-</text><text class="lyr" x="169.1" y="28.5">zing</text><path fill="none" stroke="currentColor" stroke-width="0.8" d="m204.4 27.5h17.6"/><text class="lyr" x="241.9" y="28.5">grace</text><text class="lyr" x="299.7" y="28.5">how</text><text class="lyr" x="351.5" y="28.5">sweet</text><text class="lyr" x="412.4" y="28.5">the</text><text class="gch" x="121.0" y="-32.5">E</text><text class="gch" x="248.1" y="-32.5">E7</text><text class="gch" x="361.2" y="-32.5">A</text></g></svg><svg viewBox="0 0 460 87.36"><g transform="translate(0.0, 53.0)"><path fill="none" stroke="currentColor" d="m0 0h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9"/></g><path fill="none" stroke="currentColor" stroke-width="1" d="M66.0 59.0m-6.50 0h13.00m42.49 0h12.22"/><path fill="none" stroke="currentColor" stroke-width="1" d="M155.9 53.0v-24.0M283.3 53.0v-24.0M390.2 53.0v-24.0M444.9 53.0v-24.0"/><path fill="none" stroke="currentColor" stroke-width="3" d="M449.4 53.0v-24.0"/><path d="m231.1 27.0l30.0 4.1v3.2l-30.0 -4.1z"/><text x="4.0,25.0,30.5,36.0,41.5,62.2,117.4,169.1,224.3,253.6,296.5,351.7,399.1,408.5"y="47.0,29.0,38.0,26.0,35.0,62.0,62.0,53.0,47.0,53.0,47.0,50.0,41.0,38.0">&#xe050;&#xe262;&#xe262;&#xe262;&#xe262;&#xe0a3;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a3;&#xe1e7;</text><path fill="none" stroke="currentColor" d="M69.5 62.0v-21.0M124.6 62.0v-21.0M176.4 53.0v-21.0M231.5 47.0v-19.0M260.8 53.0v-21.0M303.8 47.0v-21.0M358.9 50.0v-21.0M406.4 41.0v-21.0"/><g transform="translate(0,53.0)"><text class="lyr" x="52.0" y="28.5">sound</text><text class="lyr" x="109.4" y="28.5">that</text><text class="lyr" x="158.9" y="28.5">saved</text><text class="lyr" x="224.1" y="28.5">a</text><path fill="none" stroke="currentColor" stroke-width="0.8" d="m236.9 27.5h30.2"/><text class="lyr" x="286.3" y="28.5">wretch</text><text class="lyr" x="344.8" y="28.5">like</text><text class="lyr" x="393.2" y="28.5">me</text><text class="gch" x="61.7" y="-38.5">E</text><text class="gch" x="292.3" y="-38.5">C&#x266f;m</text><text class="gch" x="398.7" y="-38.5">B</text></g></svg></div><p class="section-label" data-section="verse">Κουπλέ</p><div class="line" translate="no"><span class="segment"><b></b>I </span><span class="segment"><b>E</b>once was </span><span class="segment"><b>E7</b>lost, but </span><span class="segment"><b>A</b>now am </span><span class="segment"><b>E</b>found</span></div><div class="line" translate="no"><span class="segment"><b></b>Was </span><span class="segment"><b>E</b>blind, but </span><span class="segment"><b>B7</b>now I </span><span class="segment"><b>E</b>see</span></div><p class="section-label" translate="no">Outro</p><div class="tab" translate="no"><svg viewBox="0 0 260.4 58.8" style="width: 16.27em"><text class="chord" x="26.0" y="12">E</text><text class="chord" x="95.5" y="12">A</text><text class="chord" x="164.9" y="12">B7</text><text class="chord" x="234.4" y="12">E</text><text class="string" x="10.0" y="28.0">G</text><path d="M13.0 24.0H256.1"></path><text class="string" x="10.0" y="37.6">D</text><path d="M13.0 33.6H256.1"></path><text class="string" x="10.0" y="47.2">A</text><path d="M13.0 43.2H256.1"></path><text class="string" x="10.0" y="56.8">E</text><path d="M13.0 52.8H256.1"></path><path d="M13.0 24V52.8"></path><path d="M82.5 24V52.8"></path><path d="M151.9 24V52.8"></path><path d="M221.3 24V52.8"></path><path d="M256.1 24V52.8"></path><text class="fret" x="30.4" y="37.6">2</text><text class="fret" x="134.5" y="37.6">2</text><text class="fret" x="186.6" y="37.6">4</text><text class="fret" x="47.7" y="47.2">2</text><text class="fret" x="117.2" y="47.2">4</text><text class="fret" x="169.3" y="47.2">2</text><text class="fret" x="204.0" y="47.2">6</text><text class="fret" x="238.7" y="47.2">7</text><text class="fret" x="65.1" y="56.8">4</text><text class="fret" x="99.8" y="56.8">5</text></svg></div></div>
 				</div>
+				<svg class="wire" id="wire" aria-hidden="true"><path id="wire-line"/></svg>
+				<div class="ring" id="ring"></div>
 			</div>
-		</section>
+	
+			<div class="tour-copy">
+				<ul class="highlights">
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M1 18.5h15"/><rect x="18" y="9" width="5" height="10" rx="1.2"/></svg><h2>Σε κάθε πλατφόρμα</h2><p>Android, iOS, iPadOS, Windows, macOS, Linux και στον browser.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/><circle cx="12" cy="19.5" r="1"/></svg><h2>Λειτουργεί εκτός σύνδεσης</h2><p>Τα τραγούδια αποθηκεύονται στη συσκευή σου, οπότε ένας χώρος χωρίς σήμα δεν είναι πρόβλημα.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.9-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h2>Καθαρό περιβάλλον</h2><p>Στην οθόνη μόνο το τραγούδι. Ανοιχτό, σκούρο ή σέπια, στο χρώμα που διαλέγεις.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><h2>Χωρίς διαφημίσεις και λογαριασμό</h2><p>Ούτε παρακολούθηση, συνδρομή, αγορές εντός εφαρμογής ή όριο τραγουδιών.</p></li>
+				</ul>
+				<article class="chapter" data-key="import" data-accent="Teal" data-shape="tablet" data-screen="lib" data-tab="web">
+					<h2>Φέρε τα τραγούδια σου</h2>
+					<div class="tabs auto" role="tablist" data-tabs="import">
+						<button type="button" role="tab" data-tab="web" aria-selected="true">Ιστοσελίδες</button>
+						<button type="button" role="tab" data-tab="clip" aria-selected="false">Αντιγραμμένο κείμενο</button>
+						<button type="button" role="tab" data-tab="doc" aria-selected="false">PDF και Word</button>
+						<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
+						<button type="button" role="tab" data-tab="backup" aria-selected="false">Άλλες εφαρμογές</button>
+					</div>
+					<div class="panel" data-panel="web"><p class="lead">Επικόλλησε τη διεύθυνση ενός τραγουδιού από οποιονδήποτε ιστότοπο με συγχορδίες, ή κοινοποίησε τη σελίδα στο Campfire. Τα μενού, οι διαφημίσεις και τα σχόλιά της αφαιρούνται, πάνω στη συσκευή σου.</p></div>
+					<div class="panel" data-panel="clip" hidden><p class="lead">Αντίγραψε συγχορδίες και στίχους από οπουδήποτε και επικόλλησέ τα. Οι συγχορδίες μένουν πάνω από τις σωστές συλλαβές, και τα μέρη κρατούν τα ονόματά τους.</p></div>
+					<div class="panel" data-panel="doc" hidden><p class="lead">Άνοιξε ένα PDF, ένα έγγραφο Word ή ένα αρχείο απλού κειμένου, ή σύρε το πάνω στο παράθυρο, και το τραγούδι διαβάζεται από εκεί.</p></div>
+					<div class="panel" data-panel="cho" hidden><p class="lead">Τα αρχεία ChordPro εισάγονται όπως είναι, αφού κάθε τραγούδι του Campfire είναι ένα τέτοιο: ένα απλό αρχείο κειμένου, όπου τίποτα δεν μένει κλειδωμένο.</p></div>
+					<div class="panel" data-panel="backup" hidden><p class="lead">Μετάφερε ολόκληρη βιβλιοθήκη από το αντίγραφο ασφαλείας άλλης εφαρμογής τραγουδιών, όπως τα αρχεία .sbpbackup και .onsong, μαζί με τις setlist της.</p></div>
+				</article>
+	
+				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song">
+					<h2>Στήλες που ακολουθούν το μέγεθος του κειμένου</h2>
+					<p class="lead">Κάνε το κείμενο όσο μεγάλο χρειάζεται για να το διαβάζεις από το αναλόγιο, και το τραγούδι μοιράζεται σε όσες στήλες χωράνε σε αυτό το μέγεθος, σε όποια οθόνη κι αν είναι ανοιχτό.</p>
+					<ul class="points">
+						<li>Γύρνα σελίδα με ένα άγγιγμα ή με πεντάλ αλλαγής σελίδας, μία ολόκληρη σελίδα ή μία στήλη τη φορά.</li>
+						<li>Η αυτόματη κύλιση παίζει το τραγούδι σε μία στήλη, ανάλογα με τη διάρκειά του.</li>
+						<li>Η προβολή μόνο με στίχους κρύβει τις συγχορδίες για όσους τραγουδούν.</li>
+					</ul>
+					<div class="controls">
+						<span class="control-label">Οθόνη</span>
+						<div class="pills" id="shapes">
+							<button type="button" data-shape="laptop" aria-pressed="true">Laptop</button>
+							<button type="button" data-shape="tablet" aria-pressed="false">Tablet</button>
+							<button type="button" data-shape="phone" aria-pressed="false">Κινητό</button>
+						</div>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+					<h2>Ο οπτικός επεξεργαστής</h2>
+					<p class="lead">Διόρθωσε ένα τραγούδι εκεί που βρίσκεται στη σελίδα: σύρε μια συγχορδία στο γράμμα όπου ανήκει και γράψε τους στίχους γύρω της.</p>
+					<ul class="points">
+						<li>Πάτησε πάνω από ένα γράμμα για να προσθέσεις μια συγχορδία, ή πάτησε μια συγχορδία για να την αλλάξεις.</li>
+						<li>Μετονόμασε, επανάλαβε, αναδιάταξε και αντίγραψε τα μέρη.</li>
+						<li>Το κείμενο ChordPro είναι ένα άγγιγμα μακριά, και κάθε αλλαγή μπορεί να αναιρεθεί.</li>
+						<li>Σύνδεσε το Dropbox ή το Google Drive, και ένα αποθηκευμένο τραγούδι φτάνει στις άλλες συσκευές σου μέσα από έναν φάκελο που σου ανήκει. Το Campfire δεν έχει διακομιστή.</li>
+					</ul>
+				</article>
+	
+				<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
+					<h2>Η εργαλειοθήκη του μουσικού</h2>
+					<div class="tabs" role="tablist" data-tabs="tools">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">Συγχορδίες</button>
+						<button type="button" role="tab" data-tab="scales" aria-selected="false">Κλίμακες</button>
+						<button type="button" role="tab" data-tab="metronome" aria-selected="false">Μετρονόμος</button>
+						<button type="button" role="tab" data-tab="tuner" aria-selected="false">Κουρδιστήρι</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">Το διάγραμμα κάθε συγχορδίας, σχεδιασμένο για το όργανό σου και το κούρδισμά του: κιθάρα, γιουκαλίλι, μαντολίνο, μπάντζο ή πλήκτρα.</p>
+						<ul class="points">
+							<li>Άλλαξε τόνο, και οι συγχορδίες, τα διαγράμματα και η παρτιτούρα ακολουθούν.</li>
+							<li>Κάθε συγχορδία έχει εναλλακτικά σχήματα.</li>
+							<li>Γράμματα, γερμανική ή λατινική γραφή, αριθμοί Nashville, λατινικοί αριθμοί ή Sargam.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="scales" hidden>
+						<p class="lead">Κάθε τραγούδι προτείνει τις κλίμακες που του ταιριάζουν και δείχνει πού να περάσεις σε άλλη.</p>
+						<ul class="points">
+							<li>Κάθε κλίμακα και τρόπος, σε οποιονδήποτε τόνο, στο όργανό σου.</li>
+							<li>Με τις συγχορδίες που ανήκουν σε κάθε κλίμακα.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="metronome" hidden>
+						<p class="lead">Κάθε τραγούδι αποθηκεύει το τέμπο, την ένδειξη μέτρου και τους τονισμένους χτύπους του, οπότε ο μετρονόμος ξεκινά με ένα άγγιγμα.</p>
+						<ul class="points">
+							<li>Σε μια setlist, το τέμπο αλλάζει στο επόμενο μέτρο σε αυτό του επόμενου τραγουδιού.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="tuner" hidden>
+						<p class="lead">Τσεκάρει κάθε χορδή μόλις κουρδιστεί. Ο ήχος αναλύεται στη συσκευή σου και δεν ηχογραφείται ποτέ.</p>
+						<ul class="points">
+							<li>Κιθάρες με έξι έως δώδεκα χορδές, μπάσο, γιουκαλίλι, μαντολίνο, μπάντζο και βιολί, σε πολλά κουρδίσματα.</li>
+							<li>Συχνότητα αναφοράς από 415 έως 466 Hz.</li>
+						</ul>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="backing" data-accent="Green" data-shape="tablet" data-screen="song" data-tab="song">
+					<h2>Συνοδευτικά κομμάτια</h2>
+					<div class="tabs" role="tablist" data-tabs="backing">
+						<button type="button" role="tab" data-tab="song" aria-selected="true">Από το τραγούδι</button>
+						<button type="button" role="tab" data-tab="groove" aria-selected="false">Το Groovebox</button>
+					</div>
+					<div class="panel" data-panel="song">
+						<p class="lead">Γράψε τις συγχορδίες ενός τραγουδιού σε πλέγμα, μέτρο προς μέτρο, και το Campfire βάζει από κάτω μια μπάντα να παίζει, που συντίθεται στη συσκευή σου.</p>
+						<ul class="points">
+							<li>Ενσωματωμένα στιλ, από boom-chuck και bluegrass ως reggae, swing, bossa nova και ένα ηχητικό χαλί για worship, σε 4/4, 3/4 και 6/8.</li>
+							<li>Κάθε μέρος έχει το δικό του κουμπί αναπαραγωγής, οπότε η μπάντα μπαίνει από το κουπλέ ή το ρεφρέν που δουλεύεις.</li>
+							<li>Το μέτρο που παίζεται φωτίζεται.</li>
+							<li>Ο μίκτης θυμάται τη στάθμη κάθε οργάνου ανά συσκευή, ώστε να μπορείς να αφήσεις έξω το δικό σου μέρος.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="groove" hidden>
+						<p class="lead">Γράψε έναν δικό σου ρυθμό για ένα τραγούδι και άλλαξέ τον όσο παίζει σε επανάληψη. Κάθε αλλαγή ακούγεται από τον επόμενο χτύπο.</p>
+						<ul class="points">
+							<li>Ένα πλέγμα βημάτων με μία γραμμή ανά κανάλι, το καθένα με το όργανο, τη σίγαση, το σόλο και την έντασή του.</li>
+							<li>Από κάτω, οι συγχορδίες σε ενότητες με όνομα, με σημεία επανάληψης.</li>
+							<li>Αποθήκευσε έναν δικό σου ρυθμό ή ξεκίνα ένα νέο τραγούδι από αυτόν.</li>
+						</ul>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="share" data-accent="Red" data-shape="phone" data-screen="setlist" data-tab="setlist">
+					<h2>Setlist και κοινοποίηση</h2>
+					<div class="tabs" role="tablist" data-tabs="share">
+						<button type="button" role="tab" data-tab="setlist" aria-selected="true">Setlist</button>
+						<button type="button" role="tab" data-tab="link" aria-selected="false">Κοινοποίηση ως σύνδεσμος</button>
+						<button type="button" role="tab" data-tab="pdf" aria-selected="false">Εκτύπωση σε PDF</button>
+					</div>
+					<div class="panel" data-panel="setlist">
+						<h3 class="pick"><button type="button" data-pick="setlist">Setlist</button></h3>
+						<p class="lead">Παίξε μια setlist με τη σειρά, με το επόμενο τραγούδι πάντα ένα άγγιγμα μακριά.</p>
+						<ul class="points">
+							<li>Ο τόνος, το καπό και το τέμπο κάθε τραγουδιού για αυτή τη setlist.</li>
+							<li>Αντίστροφη μέτρηση ως την εμφάνιση, και η συνολική διάρκεια.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="link" hidden>
+						<h3 class="pick"><button type="button" data-pick="link">Κοινοποίηση ως σύνδεσμος</button></h3>
+						<p class="lead">Κοινοποίησε ένα τραγούδι ή μια setlist ως σύνδεσμο ή κωδικό QR, που φυλάσσεται στο δικό σου Dropbox ή Google Drive. Το άνοιγμά του δεν χρειάζεται λογαριασμό.</p>
+						<ol class="steps" id="share-steps">
+							<li>Κοινοποίησε το τραγούδι ως σύνδεσμο</li>
+							<li>Στείλε τον ή δείξε τον κωδικό</li>
+							<li>Σάρωσέ τον: το Amazing Grace ανοίγει στο Campfire ή στον browser</li>
+						</ol>
+					</div>
+					<div class="panel" data-panel="pdf" hidden>
+						<h3 class="pick"><button type="button" data-pick="pdf">Εκτύπωση σε PDF</button></h3>
+						<p class="lead">Τύπωσε ένα τραγούδι ή ολόκληρη setlist ως PDF, με τα διαγράμματα συγχορδιών και την παρτιτούρα.</p>
+						<ul class="points">
+							<li>A4 ή Letter, κατακόρυφα ή οριζόντια, σε μία ή περισσότερες στήλες.</li>
+							<li>Η setlist τυπώνεται με τη σειρά των τραγουδιών της.</li>
+						</ul>
+					</div>
+				</article>
+			</div>
+		</div>
 
+		<div class="after" id="after">
 		<section id="features" aria-labelledby="features-title">
 			<h2 id="features-title">Τι άλλο έχει</h2>
-			<p class="lead">Όλα όσα χρειάζεται ένα τετράδιο τραγουδιών, και τίποτα που να σε εμποδίζει.</p>
 			<ul class="features">
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
 					<h3>Αναζήτηση και φίλτρα</h3>
-					<p>Ψάξε με τίτλο, καλλιτέχνη ή ετικέτα, με τα πιο κοντινά αποτελέσματα πρώτα, και φιλτράρισε ανά γλώσσα. Επίλεξε πολλά τραγούδια μαζί για να τα προσθέσεις σε μια setlist ή να τα κοινοποιήσεις.</p>
+					<p>Με τίτλο, καλλιτέχνη ή ετικέτα, με τα πιο κοντινά αποτελέσματα πρώτα.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v7l10 10 8-8L11 3H4a1 1 0 0 0-1 1Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
 					<h3>Ετικέτες</h3>
-					<p>Βάλε στα τραγούδια τις δικές σου ετικέτες σε 14 χρώματα, σε πολλά μαζί, και δες όσα έχουν κάποια ή όλες από αυτές που επιλέγεις. Οι ετικέτες αποθηκεύονται στα αρχεία των τραγουδιών.</p>
-				</li>
-				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18m-4-4 4 4-4 4M21 17H3m4-4-4 4 4 4"/></svg>
-					<h3>Κοινοποίηση</h3>
-					<p>Στείλε τραγούδια και setlist στους μουσικούς με τους οποίους παίζεις, ως αρχείο zip ή ως σύνδεσμο που ανοίγει όποιος έχει το Campfire.</p>
-				</li>
-				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 0 0-14-3L3 9m0-5v5h5M4 15a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg>
-					<h3>Συγχρονισμός μέσω του δικού σου cloud</h3>
-					<p>Επεξεργάσου ένα τραγούδι στον φορητό υπολογιστή σου και δες το να αλλάζει στο κινητό σου λίγες στιγμές αργότερα. Η βιβλιοθήκη σου βρίσκεται στον χώρο αποθήκευσης στο cloud που επιλέγεις, Dropbox ή Google Drive, και πηγαίνει εκεί απευθείας από τις συσκευές σου.</p>
+					<p>Οι δικές σου ετικέτες σε 14 χρώματα, αποθηκευμένες στα αρχεία των τραγουδιών.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
 					<h3>Μόνο για ανάγνωση</h3>
-					<p>Ένας απλός διακόπτης κλειδώνει την επεξεργασία στη σκηνή, ώστε ένα άγγιγμα κατά λάθος να μην αλλάξει ένα τραγούδι ή μια setlist την ώρα που παίζεις.</p>
+					<p>Κλειδώνει την επεξεργασία στη σκηνή, ώστε ένα άγγιγμα κατά λάθος να μην αλλάξει ένα τραγούδι.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2"/></svg>
 					<h3>Κρύψε ό,τι δεν χρησιμοποιείς</h3>
-					<p>Απενεργοποίησε τις λειτουργίες που δεν χρειάζεσαι και το Campfire τις κρύβει, για να μένει απλό και χωρίς περισπασμούς.</p>
+					<p>Απενεργοποίησε τα εργαλεία που δεν χρειάζεσαι, και φεύγουν από την οθόνη.</p>
 				</li>
 			</ul>
 		</section>
@@ -548,6 +481,7 @@ E|-----7-|-8-----|-------|----|
 				</a>
 			</div>
 		</section>
+		</div>
 	</main>
 
 	<footer class="site-footer">
@@ -586,7 +520,55 @@ E|-----7-|-8-----|-------|----|
 		</div>
 	</footer>
 </div>
-<script src="../assets/staves.js?v=b2e67875"></script>
-<script src="../assets/home.js?v=7e832e15"></script>
+<!-- The one screen of the tour that is a screenshot, the PDF export, kept here so that each language's page names its own. It is fetched once its chapter is being read, not with the page. -->
+<template id="tour-export"><picture><source srcset="../assets/screenshots/el/tablet-export-dark.webp?v=2eca0b5f" media="(prefers-color-scheme: dark)"><img src="../assets/screenshots/el/tablet-export-light.webp?v=e1cb1b06" alt="" loading="lazy"></picture></template>
+<!-- The words the tour puts around its device, kept here so that localize.py translates them with the page. tour.js reads them by name and fills in what stands in braces. -->
+<template id="tour-words">
+	<span data-word="source-web">Ένας ιστότοπος με συγχορδίες</span>
+	<span data-word="source-clip">Κείμενο που αντέγραψες</span>
+	<span data-word="source-doc">Ένα PDF</span>
+	<span data-word="source-cho">Ένα αρχείο ChordPro</span>
+	<span data-word="source-backup">Αντίγραφο ασφαλείας άλλης εφαρμογής</span>
+	<span data-word="source-phone">Το κινητό σου, μέσω Dropbox</span>
+	<span data-word="backup-file">Αντίγραφο ασφαλείας SongbookPro · {songs} τραγούδια · 1 setlist</span>
+	<span data-word="copied">Αντιγράφηκε</span>
+	<span data-word="notes">Σημειώσεις</span>
+	<span data-word="drag">Σύρε τις συγχορδίες</span>
+	<span data-word="transpose">Αλλαγή τόνου</span>
+	<span data-word="written-in">Γραμμένο σε {key}</span>
+	<span data-word="as-written">Όπως είναι γραμμένο</span>
+	<span data-word="chords-as">Γραφή συγχορδιών</span>
+	<span data-word="notation-standard">Γράμματα</span>
+	<span data-word="notation-german">Γερμανική</span>
+	<span data-word="notation-latin">Λατινική</span>
+	<span data-word="notation-nashville">Nashville</span>
+	<span data-word="notation-roman">Λατινικοί αριθμοί</span>
+	<span data-word="notation-sargam">Sargam</span>
+	<span data-word="scales-fit">Κλίμακες που ταιριάζουν σε αυτό το τραγούδι</span>
+	<span data-word="reference-pitch">Συχνότητα αναφοράς</span>
+	<span data-word="style-count">{style} · {n} από {total} σε {time}</span>
+	<span data-word="play">Αναπαραγωγή</span>
+	<span data-word="stop">Διακοπή</span>
+	<span data-word="columns-fit">Όσες στήλες χωράνε</span>
+	<span data-word="columns-fewer">Λιγότερες, μεγαλύτερες στήλες</span>
+	<span data-word="smaller">Μικρότερο κείμενο</span>
+	<span data-word="larger">Μεγαλύτερο κείμενο</span>
+	<span data-word="transpose-down">Κατέβασμα τόνου</span>
+	<span data-word="transpose-up">Ανέβασμα τόνου</span>
+	<span data-word="slower">Πιο αργά</span>
+	<span data-word="faster">Πιο γρήγορα</span>
+	<span data-word="pitch-lower">Μείωση της συχνότητας αναφοράς</span>
+	<span data-word="pitch-higher">Αύξηση της συχνότητας αναφοράς</span>
+	<span data-word="style-previous">Προηγούμενο στιλ</span>
+	<span data-word="style-next">Επόμενο στιλ</span>
+	<span data-word="metronome-start">Έναρξη μετρονόμου</span>
+	<span data-word="metronome-stop">Διακοπή μετρονόμου</span>
+</template>
+<script src="../assets/tour-data.js?v=be4ca8a0"></script>
+<script src="../assets/el/tour-words.js?v=09356f63"></script>
+<script src="../assets/tour-staves.js?v=1270ba09"></script>
+<script src="../assets/tour-ui.js?v=8a72228b"></script>
+<script src="../assets/tour.js?v=8c1d11da"></script>
+<script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

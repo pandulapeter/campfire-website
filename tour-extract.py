@@ -49,8 +49,13 @@ for name, scheme in schemes.items():
 
 # ---------- Words: the app's English strings the screens show ----------
 def strings(language=""):
+	"""The app's strings in a language (English without one), a plural as its forms by quantity."""
 	text = (resources / ("values" + ("-" + language if language else "")) / "strings.xml").read_text()
-	return {name: re.sub(r"\\(['\"])", r"\1", value) for name, value in re.findall(r'<string name="(\w+)">(.*?)</string>', text, re.S)}
+	clean = lambda value: re.sub(r"\\(['\"])", r"\1", value)
+	table = {name: clean(value) for name, value in re.findall(r'<string name="(\w+)">(.*?)</string>', text, re.S)}
+	for name, body in re.findall(r'<plurals name="(\w+)">(.*?)</plurals>', text, re.S):
+		table[name] = {quantity: clean(value) for quantity, value in re.findall(r'<item quantity="(\w+)">(.*?)</item>', body, re.S)}
+	return table
 
 
 english = strings()
@@ -59,7 +64,7 @@ wanted = [
 	"import_preview_import", "songs_paste_from_clipboard", "song_details_dock_key_short", "song_details_capo",
 	"song_details_tempo", "song_details_text_size", "backing_view_text", "backing_view_visual", "song_editor_preview",
 	"song_editor_undo", "done", "share_or_export", "print_format", "print_format_link", "print_format_pdf", "share_create",
-	"share_copy", "backing_count_in", "backing_add_track", "backing_track_mute", "backing_track_solo", "backing_style",
+	"share_copy", "backing_count_in", "backing_add_track", "backing_track_mute", "backing_track_solo", "backing_groove",
 	"backing_groove", "backing_chart", "backing_drums", "backing_pad", "backing_keys", "backing_save_as_song",
 	"scales_chords", "scales_relative_minor", "scales_also_called", "backing_kick", "backing_snare", "backing_tracks",
 	"backing_steps_quarters", "backing_steps_eighths", "backing_pattern_length", "backing_hold", "instrument_guitar",
@@ -83,12 +88,7 @@ wanted = [
 	"songs_create_song", "import_progress_reading_page", "import_review_from", "songs_paste_converted", "import_loading_title", "import_progress_reading", "import_progress_title", "import_progress_importing", "import_progress_count", "import_progress_wait", "import_preview_title", "import_preview_imported", "cancel",
 	"setlists_total_duration", "setlists_total_duration_minimum", "setlists_countdown_tomorrow", "setlists_choose_songs", "tools", "songs_new_song", "songs_import", "import_from_web", "import_paste",
 ]
-ui = {key: english[key] for key in wanted if key in english}
-# Plurals, each as its "one" and "other" forms.
-plurals = {name: dict(re.findall(r'<item quantity="(\w+)">(.*?)</item>', body, re.S)) for name, body in re.findall(r'<plurals name="(\w+)">(.*?)</plurals>', (resources / "values/strings.xml").read_text(), re.S)}
-for key in ("backing_pattern_bars", "setlists_countdown_in_days", "import_result_songs", "import_result_setlists"):
-	if key in plurals:
-		ui[key] = [plurals[key].get("one", plurals[key]["other"]), plurals[key]["other"]]
+wanted += ["backing_pattern_bars", "import_result_songs", "import_result_setlists", "tuner_cents"]
 
 
 # ---------- Songs ----------
@@ -120,7 +120,7 @@ def without_notes(text):
 # language, its tags, and its cover. A cover is the file the app caches it in, named by the SHA-256 of its address
 # (CoverArtRepositoryImpl.kt), copied into assets/covers/ as a JPEG. A cover the app has not cached stays as it is in
 # assets/covers/ if it is there already, and is otherwise downloaded from its address when that is asked for, for the
-# English songs, which are the ones the tour lists. Every cover is saved 160 pixels wide.
+# English songs, which are the ones the tour lists. Every cover is then cut down to the size it is drawn at (see sized below).
 import hashlib
 import shutil
 covers_in = app / "tools/screenshots/library/covers"
@@ -150,9 +150,27 @@ def fetch_cover(address, target):
 
 
 def shrink(target):
-	"""Makes a cover a JPEG of 160 pixels, which is all the tour's lists need on the sharpest screens."""
+	"""Makes a cover a JPEG no larger than any list draws one. False if it is not an image."""
+	return sized(target, SETLIST_COVER)
+
+
+# A cover is drawn 42 units of the device across in the song list and 58 in a setlist (tour.css), and a unit is at most
+# about 0.85 CSS pixels at a phone's width, where screens are the sharpest, and 0.7 beside the text on a wide one. So
+# 96 pixels cover the list and 128 a setlist on a 3x phone and on a 2x laptop, and each cover is saved at the larger of
+# the sizes it is drawn at.
+LIST_COVER = 96
+SETLIST_COVER = 128
+
+
+def sized(target, size):
+	"""Saves a cover as a JPEG at most size pixels across, never larger than it is. False if it is not an image."""
 	import subprocess
-	return not subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "70", "-Z", "160", str(target)], capture_output=True).returncode
+	width = re.search(r"pixelWidth: (\d+)", subprocess.run(["sips", "-g", "pixelWidth", str(target)], capture_output=True, text=True).stdout)
+	if not width:
+		return False
+	if int(width[1]) <= size and target.read_bytes()[:3] == b"\xff\xd8\xff":
+		return True
+	return not subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "70", "-Z", str(min(size, int(width[1]))), str(target)], capture_output=True).returncode
 
 
 rows = []
@@ -209,7 +227,7 @@ allShapes = {root + quality: guitarAll[root + quality] for root in roots for qua
 scales = []
 for scale_id, family, semitones, degrees, rest in re.findall(r'scale\(\s*"(\w+)", ScaleFamily\.(\w+), "([\d ]+)", "([^"]+)"(.*?)\),?\n', (chordpro / "scales/Scales.kt").read_text(), re.S):
 	aliases = re.findall(r'"([^"]+)"', (re.search(r"listOf\((.*?)\)", rest, re.S) or [None, ""])[1])
-	scales.append({"id": scale_id, "family": family, "semitones": [int(s) for s in semitones.split()], "degrees": degrees.split(), "name": english.get("scale_" + scale_id, scale_id), "aliases": aliases})
+	scales.append({"id": scale_id, "family": family, "semitones": [int(s) for s in semitones.split()], "degrees": degrees.split(), "aliases": aliases})
 
 
 # ---------- Icons: the app's own vector drawables, as SVG path data on their viewport ----------
@@ -238,19 +256,48 @@ def named(name):
 	return re.search(r"(?<![\w$])" + re.escape(name) + r"(?![\w$])", scripts) is not None
 
 
-ui = {key: value for key, value in ui.items() if named(key)}
+gone = [key for key in re.findall(r"UI\.(\w+)", scripts) + re.findall(r'(?:ui|plural)\("(\w+)"', scripts) if key not in english]
+assert not gone, f"the tour's scripts name strings the app no longer has: {gone}"
+wanted = [key for key in dict.fromkeys(wanted + re.findall(r"UI\.(\w+)", scripts) + re.findall(r'(?:ui|plural)\("(\w+)"', scripts)) if key in english and named(key)]
+
+
+def words(language=""):
+	"""The app's words the tour's screens show, in a language: its strings and its names of the scales, English where it has none."""
+	table = strings(language)
+	return {
+		"ui": {key: table.get(key, english[key]) for key in wanted},
+		"scaleNames": {scale["id"]: table.get("scale_" + scale["id"], english.get("scale_" + scale["id"], scale["id"])) for scale in scales},
+	}
+
+
+def write_words(target, language=""):
+	found = words(language)
+	target.parent.mkdir(exist_ok=True)
+	target.write_text("// Written by tour-extract.py from the app's strings: the app's words the home page's tour shows" + (", in " + language if language else "") + ".\n"
+		+ "CAMPFIRE.ui = " + json.dumps(found["ui"], ensure_ascii=False, indent="\t") + ";\n"
+		+ "CAMPFIRE.scaleNames = " + json.dumps(found["scaleNames"], ensure_ascii=False, indent="\t") + ";\n")
+
+
+# English beside the data, and every other language of the app in a folder named after it, where localize.py finds the
+# file for that language's pages.
+write_words(here / "assets/tour-words.js")
+languages = sorted(folder.name[7:] for folder in resources.glob("values-*") if (folder / "strings.xml").is_file())
+for language in languages:
+	write_words(here / "assets" / language / "tour-words.js", language)
 icons = {key: value for key, value in icons.items() if named(key)}
-pages = "".join(page.read_text() for page in (here / "next/index.html", here / "index.html") if page.is_file())
-schemes = {name: scheme for name, scheme in schemes.items() if name == "Campfire" or 'data-accent="' + name + '"' in pages}
+page = (here / "index.html").read_text()
+schemes = {name: scheme for name, scheme in schemes.items() if name == "Campfire" or 'data-accent="' + name + '"' in page}
 shown = [row for row in rows if row[6] == "en"]
 listed = {row[8] for row in shown} | {song[5] for song in setlist["songs"]}
+in_setlist = {song[5] for song in setlist["songs"]}
 for cover in covers_out.glob("*.jpg"):
 	if cover.name not in listed:
 		cover.unlink()
+	elif cover.name not in in_setlist:
+		sized(cover, LIST_COVER)
 
 data = {
 	"schemes": schemes,
-	"ui": ui,
 	"songs": {
 		"amazingGrace": without_notes(amazing),
 		"homeOnTheRange": without_notes(home_on_the_range),
@@ -267,4 +314,4 @@ data = {
 	"tagColors": {tag: tag_colors.get(color) for tag, color in preferences.get("tagColors", {}).items()},
 }
 (here / "assets/tour-data.js").write_text("// Written by tour-extract.py from the app's repository: what the home page's tour shows of the app.\nvar CAMPFIRE = " + json.dumps(data, ensure_ascii=False, indent="\t") + ";\n")
-print(f"Wrote assets/tour-data.js: {len(schemes)} palettes, {len(ui)} strings, {len(rows)} songs, {len(styles)} styles, {len(allShapes)} chords' shapes, {len(scales)} scales, {len(icons)} icons, {len(listed - {""})} covers.")
+print(f"Wrote assets/tour-data.js: {len(schemes)} palettes, {len(wanted)} strings in {len(languages) + 1} languages, {len(rows)} songs, {len(styles)} styles, {len(allShapes)} chords' shapes, {len(scales)} scales, {len(icons)} icons, {len(listed - {""})} covers.")

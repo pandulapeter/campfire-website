@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // Engraves the sheet music of the tour's Amazing Grace as the app does, with the abc2svg of the app's repository
-// and the header lines the app puts in front of a tune (see engrave.js at the root, which does the same for the home
-// page's example), once for every transposition the tour offers, into assets/tour-staves.js. Run it after
+// and the header lines the app puts in front of a tune (AbcRendererImpl.kt), once for every transposition the tour
+// offers, into assets/tour-staves.js. abc2svg runs only in the app, so the page swaps between these. It ends by listing
+// the music symbols the staves use, which assets/fonts/abc2svg_music.woff2 has to hold (see the README). Run it after
 // tour-extract.py: node tour-engrave.js [../Campfire]
 const fs = require("fs");
 const path = require("path");
@@ -43,4 +44,8 @@ function render(transposition) {
 var staves = {};
 for (var t = -11; t <= 11; t++) staves[t] = render(t);
 fs.writeFileSync(path.join(here, "assets/tour-staves.js"), "// Written by tour-engrave.js: Amazing Grace's staves, by how many semitones the tour transposes it.\nvar CAMPFIRE_STAVES = " + JSON.stringify(staves) + ";\n");
-console.log("Engraved assets/tour-staves.js, " + Object.keys(staves).length + " transpositions, " + fs.statSync(path.join(here, "assets/tour-staves.js")).size + " bytes.");
+var symbols = {};
+Object.keys(staves).forEach(function (key) {
+	staves[key].replace(/<text(?! class)[^>]*>([^<]*)</g, function (_, text) { text.replace(/&#x(\w+);/g, function (_, code) { symbols["U+" + code.toUpperCase()] = true; }); });
+});
+console.log("Engraved assets/tour-staves.js, " + Object.keys(staves).length + " transpositions, " + fs.statSync(path.join(here, "assets/tour-staves.js")).size + " bytes, with the music symbols " + Object.keys(symbols).sort().join(","));

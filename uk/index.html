@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="uk">
+<html lang="en" class="booting">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -129,9 +129,9 @@
 				"license": "https://mozilla.org/MPL/2.0/",
 				"image": "https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213",
 				"screenshot": [
-					"https://campfire-songbook.com/assets/screenshots/uk/laptop-setlists-light.webp?v=82092b87",
-					"https://campfire-songbook.com/assets/screenshots/uk/tablet-song-light.webp?v=77da88c0",
-					"https://campfire-songbook.com/assets/screenshots/uk/phone-songs-light.webp?v=203b90fe"
+					"https://campfire-songbook.com/assets/screenshots/uk/laptop-setlists-light.webp?v=1ce9089f",
+					"https://campfire-songbook.com/assets/screenshots/uk/tablet-song-light.webp?v=f003d7e5",
+					"https://campfire-songbook.com/assets/screenshots/uk/phone-songs-light.webp?v=f232474f"
 				],
 				"featureList": [
 					"Тексти й акорди у форматі ChordPro",
@@ -159,7 +159,11 @@
 	<link rel="apple-touch-icon" href="../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=f6c30f4d">
+	<link rel="stylesheet" href="../assets/site.css?v=16514119">
+	<link rel="stylesheet" href="../assets/tour.css?v=017db384">
+	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
+	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick, .tour .controls { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
+	<style id="theme-style"></style>
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -228,7 +232,7 @@
 
 	<main id="main">
 		<div class="hero">
-			<p class="cue">Пісні&nbsp;<span>·</span> Сетлисти&nbsp;<span>·</span> Метроном&nbsp;<span>·</span> Тюнер&nbsp;<span>·</span> Акорди&nbsp;<span>·</span> Гами</p>
+			<p class="cue">Сетлисти&nbsp;<span>·</span> Метроном&nbsp;<span>·</span> Тюнер&nbsp;<span>·</span> Акорди&nbsp;<span>·</span> Гами&nbsp;<span>·</span> Акомпанемент</p>
 			<div>
 				<h1>Безкоштовний пісенник для твоїх текстів і акордів.</h1>
 				<p class="lede">Campfire допомагає впорядкувати твій репертуар і тримає його напоготові для репетиції та сцени, з якого б екрана ти не грав.</p>
@@ -240,280 +244,209 @@
 				</div>
 				<p class="all-platforms"><a href="#download"><span>Усі версії</span></a></p>
 			</div>
-			<div class="stage">
+			<div class="stage" id="stage">
 				<div class="laptop"><div class="lid"><picture class="screen">
-					<source srcset="../assets/screenshots/uk/laptop-setlists-dark.webp?v=27b313b9" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/uk/laptop-setlists-light.webp?v=82092b87" width="1200" height="753" fetchpriority="high" alt="Сетлисти на MacBook, кожен зі своїми піснями, їхньою тональністю, темпом і тривалістю та загальною тривалістю сету.">
+					<source srcset="../assets/screenshots/uk/laptop-setlists-dark.webp?v=f6931219" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/uk/laptop-setlists-light.webp?v=1ce9089f" width="1200" height="753" fetchpriority="high" alt="Сетлисти на MacBook, кожен зі своїми піснями, їхньою тональністю, темпом і тривалістю та загальною тривалістю сету.">
 				</picture></div><div class="base"></div></div>
-				<div class="tablet"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/uk/tablet-song-dark.webp?v=c3d0a454" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/uk/tablet-song-light.webp?v=77da88c0" width="1200" height="900" alt="Пісня на iPad: діаграми її акордів і куплети в стовпцях.">
+				<div class="tablet"><div class="frame" id="hero-frame"><picture class="screen">
+					<source srcset="../assets/screenshots/uk/tablet-song-dark.webp?v=62d0af91" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/uk/tablet-song-light.webp?v=f003d7e5" width="1200" height="900" alt="Пісня на iPad: діаграми її акордів і куплети в стовпцях.">
 				</picture></div></div>
 				<div class="phone"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/uk/phone-songs-dark.webp?v=ac3ee75f" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/uk/phone-songs-light.webp?v=203b90fe" width="450" height="978" alt="Список пісень на iPhone, згрупований за виконавцями, з тегами біля кожної пісні.">
+					<source srcset="../assets/screenshots/uk/phone-songs-dark.webp?v=76e89e9e" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/uk/phone-songs-light.webp?v=f232474f" width="450" height="978" alt="Список пісень на iPhone, згрупований за виконавцями, з тегами біля кожної пісні.">
 				</picture></div></div>
 			</div>
 		</div>
-
-		<ul class="highlights">
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M1 18.5h15"/><rect x="18" y="9" width="5" height="10" rx="1.2"/></svg><h2>Усі платформи</h2><p>Android, iOS, iPadOS, Windows, macOS, Linux і браузер.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/><circle cx="12" cy="19.5" r="1"/></svg><h2>Працює офлайн</h2><p>Пісні зберігаються на твоєму пристрої, тож місце без зв’язку – не проблема.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.9-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h2>Нічого зайвого</h2><p>На екрані лише пісня. Світла, темна чи сепія, в акцентному кольорі, який ти вибереш.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><h2>Без реклами й облікового запису</h2><p>А ще без стеження, підписок, вбудованих покупок і обмежень на кількість пісень.</p></li>
-		</ul>
-
-		<section class="split reverse media-wide" aria-labelledby="playing-title">
-			<div>
-				<h2 id="playing-title">Стовпці, що підлаштовуються під розмір тексту</h2>
-				<p class="lead">Збільш текст настільки, щоб його було видно з пюпітра, і пісня розкладеться на стільки стовпців, скільки вміститься за такого розміру.</p>
-				<ul class="points">
-					<li>Гортай сторінки дотиком або педаллю – цілу сторінку чи по одному стовпцю.</li>
-					<li>Діаграми акордів стоять під піснею, а на широкому екрані – поруч із нею, і підсвічуються для частини, яку ти читаєш.</li>
-					<li>Автопрокрутка веде пісню в одному стовпці, розраховуючи час за її тривалістю, а швидкість можна налаштувати.</li>
-					<li>Режим «Лише текст» ховає акорди для вокалістів.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="laptop"><div class="lid"><div class="slides demo" id="text-size-slides">
-					<picture class="screen">
-						<source srcset="../assets/screenshots/uk/laptop-song-100-dark.webp?v=5c34d2b4" media="(prefers-color-scheme: dark)">
-						<img src="../assets/screenshots/uk/laptop-song-100-light.webp?v=30d51d5f" width="1200" height="753" loading="lazy" alt="Пісня на MacBook зі стандартним розміром тексту, розкладена в чотири стовпці поруч із діаграмами її акордів.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/uk/laptop-song-120-dark.webp?v=97364677" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/uk/laptop-song-120-light.webp?v=dc045b3a" width="1200" height="753" loading="lazy" alt="Та сама пісня з текстом на 120%, у три стовпці.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/uk/laptop-song-150-dark.webp?v=aa20d7e2" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/uk/laptop-song-150-light.webp?v=475f1066" width="1200" height="753" loading="lazy" alt="Та сама пісня з текстом на 150%, у три стовпці.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/uk/laptop-song-200-dark.webp?v=508b1521" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/uk/laptop-song-200-light.webp?v=5072d1d4" width="1200" height="753" loading="lazy" alt="Та сама пісня з текстом на 200%, у два стовпці.">
-					</picture>
-				</div></div><div class="base"></div></div>
-				<div class="slider" role="group" aria-label="Розмір тексту">
-					<span class="slider-label" id="text-size-label">Зміни розмір тексту повзунком</span>
-					<input type="range" min="0" max="3" step="1" value="0" aria-labelledby="text-size-label" aria-controls="text-size-slides" aria-valuetext="100%" data-values="100%,120%,150%,200%">
-				</div>
-			</div>
-		</section>
-
-		<section class="split media-wide" aria-labelledby="editor-title">
-			<div>
-				<h2 id="editor-title">Імпорт і редагування</h2>
-				<p class="lead">Перенеси пісні, які вже маєш, з будь-якого сайту чи файлу й доведи їх до ладу в редакторі.</p>
-				<ul class="points">
-					<li>Встав пісню з будь-якого сайту або просто поділися посиланням на сторінку – і потрапить лише сама пісня.</li>
-					<li>Імпортуй текстові файли, PDF, документи Word, zip-архіви й резервні копії з інших застосунків.</li>
-					<li>Редактор показує помилки й живий попередній перегляд, поки ти пишеш.</li>
-					<li>Додай до пісні зображення, наприклад фото нот, і вклади PDF, запис чи відео.</li>
-					<li>Знайди онлайн альбом пісні, рік, авторів і обкладинку.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="laptop"><div class="lid"><picture class="screen">
-					<source srcset="../assets/screenshots/uk/laptop-import-dark.webp?v=f8d57c74" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/uk/laptop-import-light.webp?v=05f557c2" width="1200" height="753" loading="lazy" alt="Імпортована пісня в редакторі на MacBook, з позначеною помилкою та живим переглядом поруч.">
-				</picture></div><div class="base"></div></div>
-			</div>
-		</section>
-
-		<section class="split reverse media-wide" aria-labelledby="setlists-title">
-			<div>
-				<h2 id="setlists-title">Сетлисти й поширення</h2>
-				<p class="lead">Грай сет по порядку, а наступна пісня завжди на відстані одного дотику.</p>
-				<ul class="points">
-					<li>Сетлист зберігає тональність, каподастр і темп кожної своєї пісні.</li>
-					<li>Застосунок відлічує час до дати виступу й підсумовує загальну тривалість.</li>
-					<li>Друкуй пісні чи весь сет через PDF, разом із порядком виступу.</li>
-					<li>Надішли сет іншим користувачам Campfire як zip-файл або як посилання з QR-кодом, який достатньо відсканувати, щоб його відкрити.</li>
-				</ul>
-			</div>
-			<div class="pair">
-				<div class="tablet"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/uk/tablet-export-dark.webp?v=0f9df9fb" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/uk/tablet-export-light.webp?v=7a5f9d7d" width="1200" height="900" loading="lazy" alt="Пісня, якою поділилися як PDF, на iPad: попередній перегляд її сторінки поруч із параметрами.">
-				</picture></div></div>
-				<div class="phone"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/uk/phone-setlist-dark.webp?v=1deac9ff" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/uk/phone-setlist-light.webp?v=77de375b" width="450" height="978" loading="lazy" alt="Сетлист на iPhone з тональністю, темпом і тривалістю кожної пісні, загальною тривалістю та кількістю днів до виступу.">
-				</picture></div></div>
-			</div>
-		</section>
-
-		<section class="split media-wide" aria-labelledby="metronome-title">
-			<div>
-				<h2 id="metronome-title">Метроном і тюнер</h2>
-				<p class="lead">Кожна пісня зберігає свій темп, розмір і акцентовані долі, тож клік запускається з екрана пісні одним дотиком.</p>
-				<ul class="points">
-					<li>У сеті темп перемикається на темп наступної пісні з наступного такту.</li>
-					<li>Зміни темпу, записані всередині пісні, теж враховуються.</li>
-					<li>Тюнер відкривається поверх пісні, яку ти збираєшся грати, і позначає кожну струну, щойно вона налаштована.</li>
-					<li>Звук аналізується на твоєму пристрої й ніколи не записується.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="slides" id="practice-slides">
-					<div class="pair flip">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/uk/tablet-song-metronome-dark.webp?v=1f32d862" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/uk/tablet-song-metronome-light.webp?v=4da04f08" width="1200" height="900" loading="lazy" alt="Пісня на iPad з увімкненим метрономом.">
-						</picture><span class="beats" style="--beats-light: url(/assets/screenshots/tablet-song-metronome-beats-light.webp?v=ab2ba59d); --beats-dark: url(/assets/screenshots/tablet-song-metronome-beats-dark.webp?v=6d6857d1)" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/uk/phone-metronome-dark.webp?v=213cc0f9" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/uk/phone-metronome-light.webp?v=466f9335" width="450" height="978" loading="lazy" alt="Вкладка «Метроном» на iPhone: темп, долі такту та його налаштування.">
-						</picture><span class="beats" style="--beats-light: url(/assets/screenshots/uk/phone-metronome-beats-light.webp?v=71453cba); --beats-dark: url(/assets/screenshots/uk/phone-metronome-beats-dark.webp?v=b5f7ff18)" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
-					</div>
-					<div class="pair flip" aria-hidden="true">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/uk/tablet-song-tuner-dark.webp?v=f0572a4a" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/uk/tablet-song-tuner-light.webp?v=5412d3b4" width="1200" height="900" loading="lazy" alt="Пісня на iPad з відкритим поверх неї тюнером: низька струна E гітари звучить на 9 центів вище.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/uk/phone-tuner-dark.webp?v=deb04e04" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/uk/phone-tuner-light.webp?v=3e036053" width="450" height="978" loading="lazy" alt="Вкладка «Тюнер» на iPhone: струна A гітари звучить на 14 центів нижче, а низька E вже налаштована.">
-						</picture></div></div>
-					</div>
-				</div>
-				<div class="slides-nav" role="group" aria-label="Знімки екрана"><span>
-					<button type="button" aria-controls="practice-slides" aria-pressed="true">Метроном</button>
-					<button type="button" aria-controls="practice-slides" aria-pressed="false">Тюнер</button>
-				</span></div>
-			</div>
-		</section>
-
-		<section class="split reverse media-wide" aria-labelledby="instrument-title">
-			<div>
-				<h2 id="instrument-title">Акорди й гами</h2>
-				<p class="lead">Вибери свій інструмент один раз, і діаграми акордів кожної пісні малюватимуться для нього: гітари, укулеле, мандоліни, банджо чи клавішних.</p>
-				<ul class="points">
-					<li>Діаграми й табулатури підлаштовуються під стрій, у якому ти граєш, від Drop D до Open G.</li>
-					<li>Шукай у базі акордів за тональністю чи назвою й дивися, які гами радять до кожного акорду.</li>
-					<li>Вкладка «Гами» малює кожну гаму й лад у будь-якій тональності, від пентатоніки та блюзу до бібопу, симетричних і етнічних гам, на будь-якому грифі з будь-яким строєм або на клавішних.</li>
-					<li>Кожна пісня підказує гами, що їй пасують, і де перейти на іншу.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="slides" id="instrument-slides">
-					<div class="pair">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/uk/tablet-song-chord-shape-dark.webp?v=cfdd9432" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/uk/tablet-song-chord-shape-light.webp?v=ac307932" width="1200" height="900" loading="lazy" alt="I’m Gonna Be (500 Miles) на iPad з аплікатурами акорду B на гітарі, запропонованими поверх пісні.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/uk/phone-chords-dark.webp?v=74800b4f" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/uk/phone-chords-light.webp?v=5f80a595" width="450" height="978" loading="lazy" alt="Вкладка «Акорди» на iPhone з акордами тональності C на укулеле.">
-						</picture></div></div>
-					</div>
-					<div class="pair" aria-hidden="true">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/uk/tablet-song-scales-dark.webp?v=f14ea7e8" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/uk/tablet-song-scales-light.webp?v=bdb643e7" width="1200" height="900" loading="lazy" alt="I’m Gonna Be (500 Miles) на iPad із запропонованими гамами під піснею та гамою E мажор, намальованою поверх неї на грифі гітари.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/uk/phone-scales-dark.webp?v=1de8df59" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/uk/phone-scales-light.webp?v=2fad1374" width="450" height="978" loading="lazy" alt="Вкладка «Гами» на iPhone з поширеними гамами від A на гітарі.">
-						</picture></div></div>
-					</div>
-				</div>
-				<div class="slides-nav" role="group" aria-label="Знімки екрана"><span>
-					<button type="button" aria-controls="instrument-slides" aria-pressed="true">Акорди</button>
-					<button type="button" aria-controls="instrument-slides" aria-pressed="false">Гами</button>
-				</span></div>
-			</div>
-		</section>
-
-		<section aria-labelledby="chords-title">
-			<h2 id="chords-title">Нотація</h2>
-			<p class="lead">Показуй акорди літерами, у німецькій чи латинській нотації, за нешвільською системою, римськими цифрами або в системі Sargam, у будь-якій тональності. Мелодії, записані в <a href="https://www.abcnotation.com" target="_blank" rel="noopener">нотації ABC</a>, відображаються нотами, а табулатури зсувають лади разом із тональністю. В основі кожна пісня – звичайний текстовий файл <a href="https://www.chordpro.org" target="_blank" rel="noopener">ChordPro</a>, тож ти ні до чого не прив’язаний. Спробуй на прикладі нижче.</p>
-			<div class="chordpro">
-				<div class="source">
-					<pre id="chordpro-source"># Вихідний файл .cho
-{title: Amazing Grace}
-{artist: John Newton}
-{key: G}
-{start_of_abc}
-X:1
-M:3/4
-K:G
-D2|"G"G4BG|"G7"B4A2|"C"G4E2|
-w:A-ma-zing_ grace how sweet the
-"G"D4D2|G4BG|"Em"B4A2|"D"d6|]
-w:sound that saved a_ wretch like me
-{end_of_abc}
-{start_of_verse}
-I [G]once was [G7]lost, but [C]now am [G]found
-Was [G]blind, but [D7]now I [G]see
-{end_of_verse}
-{start_of_tab: Outro}
-   G       C       D7      G
-G|-------|-------|-------|----|
-D|-5-----|-----5-|---7---|----|
-A|---5---|---7---|-5---9-|-10-|
-E|-----7-|-8-----|-------|----|
-{end_of_tab}</pre>
-				</div>
-				<span class="conversion-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
-				<div class="rendered">
-					<div class="song-heading">
-						<div translate="no">
-							<p class="song-title">Amazing Grace</p>
-							<p class="song-artist">John Newton</p>
+		<div class="tour" id="tour">
+			<div class="device-col" id="device-col">
+				<div class="device-slot" id="device-slot">
+					<div class="device" id="device" data-shape="tablet">
+						<div class="screen" id="screen" aria-hidden="true">
+							<span class="chip" id="chip"></span>
 						</div>
-						<span class="transpose" role="group" aria-label="Транспонувати приклад" hidden>
-							<button type="button" data-step="-1" aria-label="Транспонувати нижче">−</button>
-							<button type="button" class="reset" id="transpose-value" aria-label="Скинути транспонування" aria-live="polite">-3 · E</button>
-							<button type="button" data-step="1" aria-label="Транспонувати вище">+</button>
-						</span>
-						<span class="notation" role="group" aria-label="Нотація акордів у прикладі" hidden>
-							<button type="button" data-notation="standard" aria-pressed="true">Стандартна</button>
-							<button type="button" data-notation="german" aria-pressed="false">Німецька</button>
-							<button type="button" data-notation="latin" aria-pressed="false">Латинська</button>
-							<button type="button" data-notation="nashville" aria-pressed="false">Нешвільська</button>
-							<button type="button" data-notation="roman" aria-pressed="false">Римська</button>
-							<button type="button" data-notation="sargam" aria-pressed="false">Sargam</button>
-						</span>
+						<div class="base"></div>
 					</div>
-					<div class="sheet" id="chordpro-sheet"><p class="section-label" data-section="abc">Ноти</p><div class="staff" translate="no"><svg viewBox="0 0 460 81.36"><defs><path id="stdef" fill="none" stroke="currentColor" d="m0 0h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0"/></defs><use x="0.0" y="47.0" href="#stdef"/><path fill="none" stroke="currentColor" stroke-width="1" d="M76.7 53.0m-6.11 0h12.22m333.26 0h12.22"/><path fill="none" stroke="currentColor" stroke-width="1" d="M112.5 47.0v-24.0M238.9 47.0v-24.0M348.5 47.0v-24.0M458.0 47.0v-24.0"/><path d="m185.2 21.0l30.9 4.1v3.2l-30.9 -4.1z"/><text x="4.0,25.0,30.5,36.0,41.5,53.0,53.0,73.0,121.5,178.3,208.5,252.1,308.9,361.7,418.5"y="41.0,23.0,32.0,20.0,29.0,29.0,41.0,56.0,47.0,41.0,47.0,41.0,44.0,47.0,53.0">&#xe050;&#xe262;&#xe262;&#xe262;&#xe262;&#xe083;&#xe084;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a3;&#xe0a4;</text><path fill="none" stroke="currentColor" d="M80.2 56.0v-21.0M128.8 47.0v-21.0M185.5 41.0v-19.0M215.7 47.0v-21.0M259.4 41.0v-21.0M316.1 44.0v-21.0M369.0 47.0v-21.0M425.7 53.0v-21.0"/><g transform="translate(0,47.0)"><text class="lyr" x="72.0" y="28.5">A</text><text class="lyr" x="97.63" y="28.49">-</text><text class="lyr" x="115.5" y="28.5">ma</text><text class="lyr" x="152.54" y="28.49">-</text><text class="lyr" x="169.1" y="28.5">zing</text><path fill="none" stroke="currentColor" stroke-width="0.8" d="m204.4 27.5h17.6"/><text class="lyr" x="241.9" y="28.5">grace</text><text class="lyr" x="299.7" y="28.5">how</text><text class="lyr" x="351.5" y="28.5">sweet</text><text class="lyr" x="412.4" y="28.5">the</text><text class="gch" x="121.0" y="-32.5">E</text><text class="gch" x="248.1" y="-32.5">E7</text><text class="gch" x="361.2" y="-32.5">A</text></g></svg><svg viewBox="0 0 460 87.36"><g transform="translate(0.0, 53.0)"><path fill="none" stroke="currentColor" d="m0 0h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9"/></g><path fill="none" stroke="currentColor" stroke-width="1" d="M66.0 59.0m-6.50 0h13.00m42.49 0h12.22"/><path fill="none" stroke="currentColor" stroke-width="1" d="M155.9 53.0v-24.0M283.3 53.0v-24.0M390.2 53.0v-24.0M444.9 53.0v-24.0"/><path fill="none" stroke="currentColor" stroke-width="3" d="M449.4 53.0v-24.0"/><path d="m231.1 27.0l30.0 4.1v3.2l-30.0 -4.1z"/><text x="4.0,25.0,30.5,36.0,41.5,62.2,117.4,169.1,224.3,253.6,296.5,351.7,399.1,408.5"y="47.0,29.0,38.0,26.0,35.0,62.0,62.0,53.0,47.0,53.0,47.0,50.0,41.0,38.0">&#xe050;&#xe262;&#xe262;&#xe262;&#xe262;&#xe0a3;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a3;&#xe1e7;</text><path fill="none" stroke="currentColor" d="M69.5 62.0v-21.0M124.6 62.0v-21.0M176.4 53.0v-21.0M231.5 47.0v-19.0M260.8 53.0v-21.0M303.8 47.0v-21.0M358.9 50.0v-21.0M406.4 41.0v-21.0"/><g transform="translate(0,53.0)"><text class="lyr" x="52.0" y="28.5">sound</text><text class="lyr" x="109.4" y="28.5">that</text><text class="lyr" x="158.9" y="28.5">saved</text><text class="lyr" x="224.1" y="28.5">a</text><path fill="none" stroke="currentColor" stroke-width="0.8" d="m236.9 27.5h30.2"/><text class="lyr" x="286.3" y="28.5">wretch</text><text class="lyr" x="344.8" y="28.5">like</text><text class="lyr" x="393.2" y="28.5">me</text><text class="gch" x="61.7" y="-38.5">E</text><text class="gch" x="292.3" y="-38.5">C&#x266f;m</text><text class="gch" x="398.7" y="-38.5">B</text></g></svg></div><p class="section-label" data-section="verse">Куплет</p><div class="line" translate="no"><span class="segment"><b></b>I </span><span class="segment"><b>E</b>once was </span><span class="segment"><b>E7</b>lost, but </span><span class="segment"><b>A</b>now am </span><span class="segment"><b>E</b>found</span></div><div class="line" translate="no"><span class="segment"><b></b>Was </span><span class="segment"><b>E</b>blind, but </span><span class="segment"><b>B7</b>now I </span><span class="segment"><b>E</b>see</span></div><p class="section-label" translate="no">Outro</p><div class="tab" translate="no"><svg viewBox="0 0 260.4 58.8" style="width: 16.27em"><text class="chord" x="26.0" y="12">E</text><text class="chord" x="95.5" y="12">A</text><text class="chord" x="164.9" y="12">B7</text><text class="chord" x="234.4" y="12">E</text><text class="string" x="10.0" y="28.0">G</text><path d="M13.0 24.0H256.1"></path><text class="string" x="10.0" y="37.6">D</text><path d="M13.0 33.6H256.1"></path><text class="string" x="10.0" y="47.2">A</text><path d="M13.0 43.2H256.1"></path><text class="string" x="10.0" y="56.8">E</text><path d="M13.0 52.8H256.1"></path><path d="M13.0 24V52.8"></path><path d="M82.5 24V52.8"></path><path d="M151.9 24V52.8"></path><path d="M221.3 24V52.8"></path><path d="M256.1 24V52.8"></path><text class="fret" x="30.4" y="37.6">2</text><text class="fret" x="134.5" y="37.6">2</text><text class="fret" x="186.6" y="37.6">4</text><text class="fret" x="47.7" y="47.2">2</text><text class="fret" x="117.2" y="47.2">4</text><text class="fret" x="169.3" y="47.2">2</text><text class="fret" x="204.0" y="47.2">6</text><text class="fret" x="238.7" y="47.2">7</text><text class="fret" x="65.1" y="56.8">4</text><text class="fret" x="99.8" y="56.8">5</text></svg></div></div>
 				</div>
+				<svg class="wire" id="wire" aria-hidden="true"><path id="wire-line"/></svg>
+				<div class="ring" id="ring"></div>
 			</div>
-		</section>
+	
+			<div class="tour-copy">
+				<ul class="highlights">
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M1 18.5h15"/><rect x="18" y="9" width="5" height="10" rx="1.2"/></svg><h2>Усі платформи</h2><p>Android, iOS, iPadOS, Windows, macOS, Linux і браузер.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/><circle cx="12" cy="19.5" r="1"/></svg><h2>Працює офлайн</h2><p>Пісні зберігаються на твоєму пристрої, тож місце без зв’язку – не проблема.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.9-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h2>Нічого зайвого</h2><p>На екрані лише пісня. Світла, темна чи сепія, в акцентному кольорі, який ти вибереш.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><h2>Без реклами й облікового запису</h2><p>А ще без стеження, підписок, вбудованих покупок і обмежень на кількість пісень.</p></li>
+				</ul>
+				<article class="chapter" data-key="import" data-accent="Teal" data-shape="tablet" data-screen="lib" data-tab="web">
+					<h2>Перенеси свої пісні</h2>
+					<div class="tabs auto" role="tablist" data-tabs="import">
+						<button type="button" role="tab" data-tab="web" aria-selected="true">Вебсторінки</button>
+						<button type="button" role="tab" data-tab="clip" aria-selected="false">Скопійований текст</button>
+						<button type="button" role="tab" data-tab="doc" aria-selected="false">PDF і Word</button>
+						<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
+						<button type="button" role="tab" data-tab="backup" aria-selected="false">Інші застосунки</button>
+					</div>
+					<div class="panel" data-panel="web"><p class="lead">Встав адресу пісні з будь-якого сайту з акордами або поділися сторінкою з Campfire. Меню, рекламу й коментарі буде відкинуто просто на твоєму пристрої.</p></div>
+					<div class="panel" data-panel="clip" hidden><p class="lead">Скопіюй акорди й текст звідки завгодно та встав їх. Акорди лишаються над потрібними складами, а частини зберігають свої назви.</p></div>
+					<div class="panel" data-panel="doc" hidden><p class="lead">Відкрий PDF, документ Word чи звичайний текстовий файл або перетягни його у вікно – і пісню буде з нього зчитано.</p></div>
+					<div class="panel" data-panel="cho" hidden><p class="lead">Файли ChordPro потрапляють як є, адже кожна пісня в Campfire – саме такий файл: звичайний текст, який ні до чого тебе не прив’язує.</p></div>
+					<div class="panel" data-panel="backup" hidden><p class="lead">Перенеси всю бібліотеку з резервної копії іншого застосунку-пісенника, наприклад із файлів .sbpbackup і .onsong, разом із сетами.</p></div>
+				</article>
+	
+				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song">
+					<h2>Стовпці, що підлаштовуються під розмір тексту</h2>
+					<p class="lead">Збільш текст настільки, щоб його було видно з пюпітра, і пісня розкладеться на стільки стовпців, скільки вміститься за такого розміру, хоч би на якому екрані вона була відкрита.</p>
+					<ul class="points">
+						<li>Гортай сторінки дотиком або педаллю – цілу сторінку чи по одному стовпцю.</li>
+						<li>Автопрокрутка веде пісню в одному стовпці, розраховуючи час за її тривалістю.</li>
+						<li>Режим «Лише текст» ховає акорди для вокалістів.</li>
+					</ul>
+					<div class="controls">
+						<span class="control-label">Екран</span>
+						<div class="pills" id="shapes">
+							<button type="button" data-shape="laptop" aria-pressed="true">Ноутбук</button>
+							<button type="button" data-shape="tablet" aria-pressed="false">Планшет</button>
+							<button type="button" data-shape="phone" aria-pressed="false">Телефон</button>
+						</div>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+					<h2>Візуальний редактор</h2>
+					<p class="lead">Виправляй пісню просто на сторінці: перетягни акорд на літеру, якій він належить, і набирай текст довкола нього.</p>
+					<ul class="points">
+						<li>Торкнися місця над літерою, щоб додати акорд, або торкнися акорду, щоб змінити його.</li>
+						<li>Перейменовуй, повторюй, переставляй і дублюй частини.</li>
+						<li>Текст ChordPro – на відстані одного дотику, а кожну правку можна скасувати.</li>
+						<li>Підключи Dropbox або Google Диск, і збережена пісня потрапить на інші твої пристрої через папку, яка належить тобі. У Campfire немає сервера.</li>
+					</ul>
+				</article>
+	
+				<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
+					<h2>Засоби для музиканта</h2>
+					<div class="tabs" role="tablist" data-tabs="tools">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">Акорди</button>
+						<button type="button" role="tab" data-tab="scales" aria-selected="false">Гами</button>
+						<button type="button" role="tab" data-tab="metronome" aria-selected="false">Метроном</button>
+						<button type="button" role="tab" data-tab="tuner" aria-selected="false">Тюнер</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">Діаграма кожного акорду, намальована для твого інструмента та його строю: гітари, укулеле, мандоліни, банджо чи клавішних.</p>
+						<ul class="points">
+							<li>Транспонуй – і акорди, діаграми й ноти зміняться слідом.</li>
+							<li>Кожен акорд має альтернативні аплікатури.</li>
+							<li>Літери, німецька, латинська, нешвільська система, римські цифри або Sargam.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="scales" hidden>
+						<p class="lead">Кожна пісня підказує гами, що їй пасують, і де перейти на іншу.</p>
+						<ul class="points">
+							<li>Кожна гама й лад, у будь-якій тональності, на твоєму інструменті.</li>
+							<li>З акордами, що належать до кожної гами.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="metronome" hidden>
+						<p class="lead">Кожна пісня зберігає свій темп, розмір і акцентовані долі, тож клік запускається одним дотиком.</p>
+						<ul class="points">
+							<li>У сеті темп перемикається на темп наступної пісні з наступного такту.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="tuner" hidden>
+						<p class="lead">Позначає кожну струну, щойно вона налаштована. Звук аналізується на твоєму пристрої й ніколи не записується.</p>
+						<ul class="points">
+							<li>Гітари від шести до дванадцяти струн, бас-гітара, укулеле, мандоліна, банджо та скрипка, у багатьох строях.</li>
+							<li>Еталонна висота від 415 до 466 Гц.</li>
+						</ul>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="backing" data-accent="Green" data-shape="tablet" data-screen="song" data-tab="song">
+					<h2>Акомпанемент</h2>
+					<div class="tabs" role="tablist" data-tabs="backing">
+						<button type="button" role="tab" data-tab="song" aria-selected="true">З пісні</button>
+						<button type="button" role="tab" data-tab="groove" aria-selected="false">Groovebox</button>
+					</div>
+					<div class="panel" data-panel="song">
+						<p class="lead">Запиши акорди пісні як сітку, такт за тактом, і Campfire зіграє під них гурт, синтезований на твоєму пристрої.</p>
+						<ul class="points">
+							<li>Вбудовані стилі від бум-чак і блюграсу до реґі, свінгу, боса-нови та педу для прославлення, у розмірах 4/4, 3/4 і 6/8.</li>
+							<li>Кожна частина має власну кнопку відтворення, тож гурт вступає з куплета чи приспіву, над яким ти працюєш.</li>
+							<li>Такт, що звучить, підсвічується.</li>
+							<li>Мікшер пам’ятає рівень кожного інструмента окремо на кожному пристрої, тож власну партію можна вимкнути.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="groove" hidden>
+						<p class="lead">Напиши для пісні власний ритм і змінюй його, поки він грає по колу. Кожну зміну чути з наступної долі.</p>
+						<ul class="points">
+							<li>Сітка кроків із рядком на кожну доріжку, і кожна має свій інструмент, вимкнення звуку, соло та гучність.</li>
+							<li>Під нею – акорди, розписані за названими частинами, зі знаками повтору.</li>
+							<li>Збережи власний ритм або почни з нього нову пісню.</li>
+						</ul>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="share" data-accent="Red" data-shape="phone" data-screen="setlist" data-tab="setlist">
+					<h2>Сетлисти й поширення</h2>
+					<div class="tabs" role="tablist" data-tabs="share">
+						<button type="button" role="tab" data-tab="setlist" aria-selected="true">Сетлисти</button>
+						<button type="button" role="tab" data-tab="link" aria-selected="false">Поділитися як посиланням</button>
+						<button type="button" role="tab" data-tab="pdf" aria-selected="false">Друк у PDF</button>
+					</div>
+					<div class="panel" data-panel="setlist">
+						<h3 class="pick"><button type="button" data-pick="setlist">Сетлисти</button></h3>
+						<p class="lead">Грай сет по порядку, а наступна пісня завжди на відстані одного дотику.</p>
+						<ul class="points">
+							<li>Тональність, каподастр і темп кожної пісні для цього сету.</li>
+							<li>Відлік до виступу й загальна тривалість.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="link" hidden>
+						<h3 class="pick"><button type="button" data-pick="link">Поділитися як посиланням</button></h3>
+						<p class="lead">Поділися піснею чи сетом як посиланням або QR-кодом, що зберігаються у твоєму власному Dropbox чи Google Диску. Щоб відкрити, обліковий запис не потрібен.</p>
+						<ol class="steps" id="share-steps">
+							<li>Поділися піснею як посиланням</li>
+							<li>Надішли його або покажи код</li>
+							<li>Відскануй його: Amazing Grace відкриється в Campfire або в браузері</li>
+						</ol>
+					</div>
+					<div class="panel" data-panel="pdf" hidden>
+						<h3 class="pick"><button type="button" data-pick="pdf">Друк у PDF</button></h3>
+						<p class="lead">Надрукуй пісню чи цілий сет як PDF, із діаграмами акордів і нотами.</p>
+						<ul class="points">
+							<li>A4 або Letter, книжкова чи альбомна орієнтація, в один стовпець чи в кілька.</li>
+							<li>Сет друкується в порядку виступу.</li>
+						</ul>
+					</div>
+				</article>
+			</div>
+		</div>
 
+		<div class="after" id="after">
 		<section id="features" aria-labelledby="features-title">
 			<h2 id="features-title">Що ще є</h2>
-			<p class="lead">Усе, що потрібно пісеннику, і нічого, що заважає.</p>
 			<ul class="features">
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
 					<h3>Пошук і фільтри</h3>
-					<p>Шукай за назвою, виконавцем чи тегом – найближчі збіги йдуть першими – і фільтруй за мовою. Вибери одразу багато пісень, щоб додати їх до сетлиста чи поділитися ними.</p>
+					<p>За назвою, виконавцем чи тегом – найближчі збіги йдуть першими.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v7l10 10 8-8L11 3H4a1 1 0 0 0-1 1Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
 					<h3>Теги</h3>
-					<p>Признач пісням власні теги в 14 кольорах, одразу багатьом, і переглядай пісні, що мають будь-який або всі вибрані теги. Теги зберігаються у файлах пісень.</p>
-				</li>
-				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18m-4-4 4 4-4 4M21 17H3m4-4-4 4 4 4"/></svg>
-					<h3>Поширення</h3>
-					<p>Надсилай пісні й сетлисти музикантам, з якими граєш, як zip-файл або як посилання, яке відкриє будь-який користувач Campfire.</p>
-				</li>
-				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 0 0-14-3L3 9m0-5v5h5M4 15a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg>
-					<h3>Синхронізація через твою власну хмару</h3>
-					<p>Редагуй пісню на ноутбуці – і за мить побачиш зміни на телефоні. Твоя бібліотека живе в хмарному сховищі, яке ти вибереш, Dropbox або Google Диску, і потрапляє туди просто з твоїх пристроїв.</p>
+					<p>Власні теги в 14 кольорах, збережені у файлах пісень.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
 					<h3>Режим «Лише читання»</h3>
-					<p>Простий перемикач блокує редагування на сцені, тож випадковий дотик не змінить пісню чи сетлист посеред виступу.</p>
+					<p>Блокує редагування на сцені, тож випадковий дотик не змінить пісню.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2"/></svg>
 					<h3>Сховай те, чим не користуєшся</h3>
-					<p>Вимкни функції, які тобі не потрібні, і Campfire сховає їх, щоб усе було просто й ніщо не відволікало.</p>
+					<p>Вимкни засоби, які тобі не потрібні, і вони зникнуть з екрана.</p>
 				</li>
 			</ul>
 		</section>
@@ -548,6 +481,7 @@ E|-----7-|-8-----|-------|----|
 				</a>
 			</div>
 		</section>
+		</div>
 	</main>
 
 	<footer class="site-footer">
@@ -586,7 +520,55 @@ E|-----7-|-8-----|-------|----|
 		</div>
 	</footer>
 </div>
-<script src="../assets/staves.js?v=b2e67875"></script>
-<script src="../assets/home.js?v=7e832e15"></script>
+<!-- The one screen of the tour that is a screenshot, the PDF export, kept here so that each language's page names its own. It is fetched once its chapter is being read, not with the page. -->
+<template id="tour-export"><picture><source srcset="../assets/screenshots/uk/tablet-export-dark.webp?v=e6a5f256" media="(prefers-color-scheme: dark)"><img src="../assets/screenshots/uk/tablet-export-light.webp?v=8e4bedf8" alt="" loading="lazy"></picture></template>
+<!-- The words the tour puts around its device, kept here so that localize.py translates them with the page. tour.js reads them by name and fills in what stands in braces. -->
+<template id="tour-words">
+	<span data-word="source-web">Сайт з акордами</span>
+	<span data-word="source-clip">Текст, який ти скопіював</span>
+	<span data-word="source-doc">PDF</span>
+	<span data-word="source-cho">Файл ChordPro</span>
+	<span data-word="source-backup">Резервна копія іншого застосунку</span>
+	<span data-word="source-phone">Твій телефон, через Dropbox</span>
+	<span data-word="backup-file">Резервна копія SongbookPro · пісень: {songs} · 1 сет</span>
+	<span data-word="copied">Скопійовано</span>
+	<span data-word="notes">Нотатки</span>
+	<span data-word="drag">Перетягни акорди</span>
+	<span data-word="transpose">Транспонування</span>
+	<span data-word="written-in">Записано в {key}</span>
+	<span data-word="as-written">Як записано</span>
+	<span data-word="chords-as">Нотація акордів</span>
+	<span data-word="notation-standard">Літери</span>
+	<span data-word="notation-german">Німецька</span>
+	<span data-word="notation-latin">Латинська</span>
+	<span data-word="notation-nashville">Нешвільська</span>
+	<span data-word="notation-roman">Римська</span>
+	<span data-word="notation-sargam">Sargam</span>
+	<span data-word="scales-fit">Гами, що пасують до цієї пісні</span>
+	<span data-word="reference-pitch">Еталонна висота</span>
+	<span data-word="style-count">{style} · {n} з {total} у розмірі {time}</span>
+	<span data-word="play">Відтворити</span>
+	<span data-word="stop">Зупинити</span>
+	<span data-word="columns-fit">Стільки стовпців, скільки вміститься</span>
+	<span data-word="columns-fewer">Менше стовпців, але більших</span>
+	<span data-word="smaller">Менший текст</span>
+	<span data-word="larger">Більший текст</span>
+	<span data-word="transpose-down">Транспонувати нижче</span>
+	<span data-word="transpose-up">Транспонувати вище</span>
+	<span data-word="slower">Повільніше</span>
+	<span data-word="faster">Швидше</span>
+	<span data-word="pitch-lower">Знизити еталонну висоту</span>
+	<span data-word="pitch-higher">Підвищити еталонну висоту</span>
+	<span data-word="style-previous">Попередній стиль</span>
+	<span data-word="style-next">Наступний стиль</span>
+	<span data-word="metronome-start">Запустити метроном</span>
+	<span data-word="metronome-stop">Зупинити метроном</span>
+</template>
+<script src="../assets/tour-data.js?v=be4ca8a0"></script>
+<script src="../assets/uk/tour-words.js?v=1c9f104d"></script>
+<script src="../assets/tour-staves.js?v=1270ba09"></script>
+<script src="../assets/tour-ui.js?v=8a72228b"></script>
+<script src="../assets/tour.js?v=8c1d11da"></script>
+<script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="en" class="booting">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -129,9 +129,9 @@
 				"license": "https://mozilla.org/MPL/2.0/",
 				"image": "https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213",
 				"screenshot": [
-					"https://campfire-songbook.com/assets/screenshots/es/laptop-setlists-light.webp?v=0a3b8dd3",
-					"https://campfire-songbook.com/assets/screenshots/es/tablet-song-light.webp?v=edbbedb0",
-					"https://campfire-songbook.com/assets/screenshots/es/phone-songs-light.webp?v=deb7e485"
+					"https://campfire-songbook.com/assets/screenshots/es/laptop-setlists-light.webp?v=1db87d1a",
+					"https://campfire-songbook.com/assets/screenshots/es/tablet-song-light.webp?v=36b0e028",
+					"https://campfire-songbook.com/assets/screenshots/es/phone-songs-light.webp?v=7869e572"
 				],
 				"featureList": [
 					"Letras y acordes en ChordPro",
@@ -159,7 +159,11 @@
 	<link rel="apple-touch-icon" href="../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=f6c30f4d">
+	<link rel="stylesheet" href="../assets/site.css?v=16514119">
+	<link rel="stylesheet" href="../assets/tour.css?v=017db384">
+	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
+	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick, .tour .controls { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
+	<style id="theme-style"></style>
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -228,7 +232,7 @@
 
 	<main id="main">
 		<div class="hero">
-			<p class="cue">Canciones&nbsp;<span>·</span> Repertorios&nbsp;<span>·</span> Metrónomo&nbsp;<span>·</span> Afinador&nbsp;<span>·</span> Acordes&nbsp;<span>·</span> Escalas</p>
+			<p class="cue">Repertorios&nbsp;<span>·</span> Metrónomo&nbsp;<span>·</span> Afinador&nbsp;<span>·</span> Acordes&nbsp;<span>·</span> Escalas&nbsp;<span>·</span> Bases</p>
 			<div>
 				<h1>Un cancionero gratuito para tus letras y acordes.</h1>
 				<p class="lede">Campfire te ayuda a organizar tu repertorio y lo tiene listo para el ensayo y el escenario, en la pantalla desde la que toques.</p>
@@ -240,280 +244,209 @@
 				</div>
 				<p class="all-platforms"><a href="#download"><span>Ver todas las versiones</span></a></p>
 			</div>
-			<div class="stage">
+			<div class="stage" id="stage">
 				<div class="laptop"><div class="lid"><picture class="screen">
-					<source srcset="../assets/screenshots/es/laptop-setlists-dark.webp?v=5befe208" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/es/laptop-setlists-light.webp?v=0a3b8dd3" width="1200" height="753" fetchpriority="high" alt="Repertorios en un MacBook, cada uno con sus canciones, su tonalidad, su tempo y su duración, y la duración total del repertorio.">
+					<source srcset="../assets/screenshots/es/laptop-setlists-dark.webp?v=20e898eb" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/es/laptop-setlists-light.webp?v=1db87d1a" width="1200" height="753" fetchpriority="high" alt="Repertorios en un MacBook, cada uno con sus canciones, su tonalidad, su tempo y su duración, y la duración total del repertorio.">
 				</picture></div><div class="base"></div></div>
-				<div class="tablet"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/es/tablet-song-dark.webp?v=cc0eee8a" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/es/tablet-song-light.webp?v=edbbedb0" width="1200" height="900" alt="Una canción en un iPad, con sus diagramas de acordes y sus estrofas en columnas.">
+				<div class="tablet"><div class="frame" id="hero-frame"><picture class="screen">
+					<source srcset="../assets/screenshots/es/tablet-song-dark.webp?v=f5c36321" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/es/tablet-song-light.webp?v=36b0e028" width="1200" height="900" alt="Una canción en un iPad, con sus diagramas de acordes y sus estrofas en columnas.">
 				</picture></div></div>
 				<div class="phone"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/es/phone-songs-dark.webp?v=4a8ed611" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/es/phone-songs-light.webp?v=deb7e485" width="450" height="978" alt="La lista de canciones en un iPhone, agrupada por artista, con etiquetas en cada canción.">
+					<source srcset="../assets/screenshots/es/phone-songs-dark.webp?v=1ff2f256" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/es/phone-songs-light.webp?v=7869e572" width="450" height="978" alt="La lista de canciones en un iPhone, agrupada por artista, con etiquetas en cada canción.">
 				</picture></div></div>
 			</div>
 		</div>
-
-		<ul class="highlights">
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M1 18.5h15"/><rect x="18" y="9" width="5" height="10" rx="1.2"/></svg><h2>Todas las plataformas</h2><p>Android, iOS, iPadOS, Windows, macOS, Linux y el navegador.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/><circle cx="12" cy="19.5" r="1"/></svg><h2>Funciona sin conexión</h2><p>Las canciones se guardan en tu dispositivo, así que un local sin cobertura no es problema.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.9-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h2>Interfaz despejada</h2><p>En pantalla, solo la canción. Tema claro, oscuro o sepia, con el color de acento que elijas.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><h2>Sin anuncios ni cuenta</h2><p>Tampoco hay seguimiento, suscripciones, compras dentro de la app ni límite de canciones.</p></li>
-		</ul>
-
-		<section class="split reverse media-wide" aria-labelledby="playing-title">
-			<div>
-				<h2 id="playing-title">Columnas que se adaptan al tamaño del texto</h2>
-				<p class="lead">Pon el texto tan grande como lo necesites para leerlo desde el atril, y la canción se distribuye en tantas columnas como quepan a ese tamaño.</p>
-				<ul class="points">
-					<li>Pasa las páginas con un toque o con un pedal, una página entera o una columna cada vez.</li>
-					<li>Los diagramas de acordes están bajo la canción, o a su lado en una pantalla ancha, y se iluminan para la parte que estás leyendo.</li>
-					<li>El desplazamiento automático recorre la canción en una sola columna, según su duración, a una velocidad que puedes ajustar.</li>
-					<li>Un modo solo letra oculta los acordes para quien canta.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="laptop"><div class="lid"><div class="slides demo" id="text-size-slides">
-					<picture class="screen">
-						<source srcset="../assets/screenshots/es/laptop-song-100-dark.webp?v=e923f729" media="(prefers-color-scheme: dark)">
-						<img src="../assets/screenshots/es/laptop-song-100-light.webp?v=ba8831fe" width="1200" height="753" loading="lazy" alt="Una canción en un MacBook con el tamaño de texto predeterminado, distribuida en cuatro columnas junto a los diagramas de sus acordes.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/es/laptop-song-120-dark.webp?v=fc667866" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/es/laptop-song-120-light.webp?v=dcb51468" width="1200" height="753" loading="lazy" alt="La misma canción con el texto al 120 %, en tres columnas.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/es/laptop-song-150-dark.webp?v=ea2f4568" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/es/laptop-song-150-light.webp?v=adf7109f" width="1200" height="753" loading="lazy" alt="La misma canción con el texto al 150 %, en tres columnas.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/es/laptop-song-200-dark.webp?v=cbe83ec2" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/es/laptop-song-200-light.webp?v=e6f57bfe" width="1200" height="753" loading="lazy" alt="La misma canción con el texto al 200 %, en dos columnas.">
-					</picture>
-				</div></div><div class="base"></div></div>
-				<div class="slider" role="group" aria-label="Tamaño del texto">
-					<span class="slider-label" id="text-size-label">Usa el control deslizante para cambiar el tamaño del texto</span>
-					<input type="range" min="0" max="3" step="1" value="0" aria-labelledby="text-size-label" aria-controls="text-size-slides" aria-valuetext="100%" data-values="100%,120%,150%,200%">
-				</div>
-			</div>
-		</section>
-
-		<section class="split media-wide" aria-labelledby="editor-title">
-			<div>
-				<h2 id="editor-title">Importar y editar</h2>
-				<p class="lead">Trae las canciones que ya tienes, de cualquier web o archivo, y ponlas a punto en el editor.</p>
-				<ul class="points">
-					<li>Pega una canción de cualquier web o comparte solo el enlace de la página, y llega solo la canción.</li>
-					<li>Importa archivos de texto, PDF, documentos de Word, archivos zip y copias de seguridad de otras apps.</li>
-					<li>El editor señala los errores y muestra una vista previa en directo mientras escribes.</li>
-					<li>Añade imágenes a una canción, como una foto de la partitura, y adjúntale un PDF, una grabación o un vídeo.</li>
-					<li>Busca en línea el álbum, el año, los compositores y la portada de una canción.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="laptop"><div class="lid"><picture class="screen">
-					<source srcset="../assets/screenshots/es/laptop-import-dark.webp?v=95699c56" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/es/laptop-import-light.webp?v=451e4523" width="1200" height="753" loading="lazy" alt="Una canción importada en el editor en un MacBook, con un error señalado y su vista previa en directo al lado.">
-				</picture></div><div class="base"></div></div>
-			</div>
-		</section>
-
-		<section class="split reverse media-wide" aria-labelledby="setlists-title">
-			<div>
-				<h2 id="setlists-title">Repertorios y compartir</h2>
-				<p class="lead">Recorre un repertorio en orden, con la siguiente canción siempre a un toque.</p>
-				<ul class="points">
-					<li>Un repertorio guarda la tonalidad, el capo y el tempo de cada una de sus canciones.</li>
-					<li>La app cuenta los días que faltan para el concierto y suma la duración total.</li>
-					<li>Imprime canciones o el repertorio entero desde un PDF, con el orden de las canciones.</li>
-					<li>Envía un repertorio a otros usuarios de Campfire como archivo zip, o como enlace con un código QR que pueden escanear para abrirlo.</li>
-				</ul>
-			</div>
-			<div class="pair">
-				<div class="tablet"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/es/tablet-export-dark.webp?v=2a834a32" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/es/tablet-export-light.webp?v=1f9a29ac" width="1200" height="900" loading="lazy" alt="Una canción compartida como PDF en un iPad, con la vista previa de su página junto a las opciones.">
-				</picture></div></div>
-				<div class="phone"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/es/phone-setlist-dark.webp?v=f54ef86f" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/es/phone-setlist-light.webp?v=961a0c69" width="450" height="978" loading="lazy" alt="Un repertorio en un iPhone, con la tonalidad, el tempo y la duración de cada canción, su duración total y los días que faltan para el concierto.">
-				</picture></div></div>
-			</div>
-		</section>
-
-		<section class="split media-wide" aria-labelledby="metronome-title">
-			<div>
-				<h2 id="metronome-title">Metrónomo y afinador</h2>
-				<p class="lead">Cada canción guarda su tempo, su compás y sus pulsos acentuados, así que el clic arranca desde la pantalla de la canción con un toque.</p>
-				<ul class="points">
-					<li>En un repertorio, el tempo cambia al de la siguiente canción en el siguiente compás.</li>
-					<li>También se siguen los cambios de tempo escritos dentro de una canción.</li>
-					<li>El afinador se abre sobre la canción que vas a tocar y marca cada cuerda en cuanto está afinada.</li>
-					<li>El sonido se analiza en tu dispositivo y nunca se graba.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="slides" id="practice-slides">
-					<div class="pair flip">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/es/tablet-song-metronome-dark.webp?v=84f68876" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/es/tablet-song-metronome-light.webp?v=2cdfed57" width="1200" height="900" loading="lazy" alt="Una canción en un iPad con el metrónomo sonando.">
-						</picture><span class="beats" style="--beats-light: url(/assets/screenshots/tablet-song-metronome-beats-light.webp?v=ab2ba59d); --beats-dark: url(/assets/screenshots/tablet-song-metronome-beats-dark.webp?v=6d6857d1)" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/es/phone-metronome-dark.webp?v=22fcab33" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/es/phone-metronome-light.webp?v=5e6097f4" width="450" height="978" loading="lazy" alt="La pestaña Metrónomo en un iPhone, con el tempo, los pulsos del compás y sus ajustes.">
-						</picture><span class="beats" style="--beats-light: url(/assets/screenshots/es/phone-metronome-beats-light.webp?v=1cbed1b3); --beats-dark: url(/assets/screenshots/es/phone-metronome-beats-dark.webp?v=1ece907e)" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
-					</div>
-					<div class="pair flip" aria-hidden="true">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/es/tablet-song-tuner-dark.webp?v=ff4bce98" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/es/tablet-song-tuner-light.webp?v=dd435182" width="1200" height="900" loading="lazy" alt="Una canción en un iPad con el afinador abierto encima, y la cuerda Mi grave de una guitarra 9 cents alta.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/es/phone-tuner-dark.webp?v=53ba9ebb" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/es/phone-tuner-light.webp?v=a54d4900" width="450" height="978" loading="lazy" alt="La pestaña Afinador en un iPhone, con la cuerda La de una guitarra 14 cents baja y el Mi grave ya afinado.">
-						</picture></div></div>
-					</div>
-				</div>
-				<div class="slides-nav" role="group" aria-label="Capturas de pantalla"><span>
-					<button type="button" aria-controls="practice-slides" aria-pressed="true">Metrónomo</button>
-					<button type="button" aria-controls="practice-slides" aria-pressed="false">Afinador</button>
-				</span></div>
-			</div>
-		</section>
-
-		<section class="split reverse media-wide" aria-labelledby="instrument-title">
-			<div>
-				<h2 id="instrument-title">Acordes y escalas</h2>
-				<p class="lead">Elige tu instrumento una vez y los diagramas de acordes de todas las canciones se dibujan para él: guitarra, ukelele, mandolina, banjo o teclado.</p>
-				<ul class="points">
-					<li>Los diagramas y las tablaturas siguen la afinación en la que tocas, desde drop D hasta open G.</li>
-					<li>Busca en la base de datos de acordes por tonalidad o por nombre, y consulta las escalas recomendadas para cada acorde.</li>
-					<li>La pestaña Escalas dibuja todas las escalas y modos en cualquier tonalidad, desde la pentatónica y la de blues hasta las bebop, las simétricas y las del mundo, en cualquier mástil con cualquier afinación, o en el teclado.</li>
-					<li>Cada canción sugiere las escalas que le van y dónde cambiar a otra.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="slides" id="instrument-slides">
-					<div class="pair">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/es/tablet-song-chord-shape-dark.webp?v=6379cfde" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/es/tablet-song-chord-shape-light.webp?v=70562a53" width="1200" height="900" loading="lazy" alt="I’m Gonna Be (500 Miles) en un iPad, con las posiciones de un acorde B en guitarra sobre la canción.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/es/phone-chords-dark.webp?v=9a34d7c3" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/es/phone-chords-light.webp?v=f67589a4" width="450" height="978" loading="lazy" alt="La pestaña Acordes en un iPhone, con los acordes de C en ukelele.">
-						</picture></div></div>
-					</div>
-					<div class="pair" aria-hidden="true">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/es/tablet-song-scales-dark.webp?v=e82f09aa" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/es/tablet-song-scales-light.webp?v=290e0533" width="1200" height="900" loading="lazy" alt="I’m Gonna Be (500 Miles) en un iPad, con sus sugerencias de escalas bajo la canción y la escala de E mayor dibujada en el mástil de una guitarra encima.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/es/phone-scales-dark.webp?v=975becba" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/es/phone-scales-light.webp?v=1a4f1dac" width="450" height="978" loading="lazy" alt="La pestaña Escalas en un iPhone, con las escalas habituales de A en guitarra.">
-						</picture></div></div>
-					</div>
-				</div>
-				<div class="slides-nav" role="group" aria-label="Capturas de pantalla"><span>
-					<button type="button" aria-controls="instrument-slides" aria-pressed="true">Acordes</button>
-					<button type="button" aria-controls="instrument-slides" aria-pressed="false">Escalas</button>
-				</span></div>
-			</div>
-		</section>
-
-		<section aria-labelledby="chords-title">
-			<h2 id="chords-title">Notación</h2>
-			<p class="lead">Muestra los acordes con letras, en notación alemana o latina, con números de Nashville, con números romanos o en Sargam, en cualquier tonalidad. Las melodías escritas en <a href="https://www.abcnotation.com" target="_blank" rel="noopener">notación ABC</a> se muestran como partitura, y las tablaturas mueven sus trastes con la tonalidad. Por debajo, cada canción es un simple archivo de texto <a href="https://www.chordpro.org" target="_blank" rel="noopener">ChordPro</a>, así que nada queda atrapado. Pruébalo con el ejemplo de abajo.</p>
-			<div class="chordpro">
-				<div class="source">
-					<pre id="chordpro-source"># Archivo .cho sin procesar
-{title: Amazing Grace}
-{artist: John Newton}
-{key: G}
-{start_of_abc}
-X:1
-M:3/4
-K:G
-D2|"G"G4BG|"G7"B4A2|"C"G4E2|
-w:A-ma-zing_ grace how sweet the
-"G"D4D2|G4BG|"Em"B4A2|"D"d6|]
-w:sound that saved a_ wretch like me
-{end_of_abc}
-{start_of_verse}
-I [G]once was [G7]lost, but [C]now am [G]found
-Was [G]blind, but [D7]now I [G]see
-{end_of_verse}
-{start_of_tab: Outro}
-   G       C       D7      G
-G|-------|-------|-------|----|
-D|-5-----|-----5-|---7---|----|
-A|---5---|---7---|-5---9-|-10-|
-E|-----7-|-8-----|-------|----|
-{end_of_tab}</pre>
-				</div>
-				<span class="conversion-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
-				<div class="rendered">
-					<div class="song-heading">
-						<div translate="no">
-							<p class="song-title">Amazing Grace</p>
-							<p class="song-artist">John Newton</p>
+		<div class="tour" id="tour">
+			<div class="device-col" id="device-col">
+				<div class="device-slot" id="device-slot">
+					<div class="device" id="device" data-shape="tablet">
+						<div class="screen" id="screen" aria-hidden="true">
+							<span class="chip" id="chip"></span>
 						</div>
-						<span class="transpose" role="group" aria-label="Transponer el ejemplo" hidden>
-							<button type="button" data-step="-1" aria-label="Transponer hacia abajo">−</button>
-							<button type="button" class="reset" id="transpose-value" aria-label="Restablecer la transposición" aria-live="polite">-3 · E</button>
-							<button type="button" data-step="1" aria-label="Transponer hacia arriba">+</button>
-						</span>
-						<span class="notation" role="group" aria-label="Notación de acordes del ejemplo" hidden>
-							<button type="button" data-notation="standard" aria-pressed="true">Estándar</button>
-							<button type="button" data-notation="german" aria-pressed="false">Alemana</button>
-							<button type="button" data-notation="latin" aria-pressed="false">Latina</button>
-							<button type="button" data-notation="nashville" aria-pressed="false">Nashville</button>
-							<button type="button" data-notation="roman" aria-pressed="false">Romanos</button>
-							<button type="button" data-notation="sargam" aria-pressed="false">Sargam</button>
-						</span>
+						<div class="base"></div>
 					</div>
-					<div class="sheet" id="chordpro-sheet"><p class="section-label" data-section="abc">Partitura</p><div class="staff" translate="no"><svg viewBox="0 0 460 81.36"><defs><path id="stdef" fill="none" stroke="currentColor" d="m0 0h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0"/></defs><use x="0.0" y="47.0" href="#stdef"/><path fill="none" stroke="currentColor" stroke-width="1" d="M76.7 53.0m-6.11 0h12.22m333.26 0h12.22"/><path fill="none" stroke="currentColor" stroke-width="1" d="M112.5 47.0v-24.0M238.9 47.0v-24.0M348.5 47.0v-24.0M458.0 47.0v-24.0"/><path d="m185.2 21.0l30.9 4.1v3.2l-30.9 -4.1z"/><text x="4.0,25.0,30.5,36.0,41.5,53.0,53.0,73.0,121.5,178.3,208.5,252.1,308.9,361.7,418.5"y="41.0,23.0,32.0,20.0,29.0,29.0,41.0,56.0,47.0,41.0,47.0,41.0,44.0,47.0,53.0">&#xe050;&#xe262;&#xe262;&#xe262;&#xe262;&#xe083;&#xe084;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a3;&#xe0a4;</text><path fill="none" stroke="currentColor" d="M80.2 56.0v-21.0M128.8 47.0v-21.0M185.5 41.0v-19.0M215.7 47.0v-21.0M259.4 41.0v-21.0M316.1 44.0v-21.0M369.0 47.0v-21.0M425.7 53.0v-21.0"/><g transform="translate(0,47.0)"><text class="lyr" x="72.0" y="28.5">A</text><text class="lyr" x="97.63" y="28.49">-</text><text class="lyr" x="115.5" y="28.5">ma</text><text class="lyr" x="152.54" y="28.49">-</text><text class="lyr" x="169.1" y="28.5">zing</text><path fill="none" stroke="currentColor" stroke-width="0.8" d="m204.4 27.5h17.6"/><text class="lyr" x="241.9" y="28.5">grace</text><text class="lyr" x="299.7" y="28.5">how</text><text class="lyr" x="351.5" y="28.5">sweet</text><text class="lyr" x="412.4" y="28.5">the</text><text class="gch" x="121.0" y="-32.5">E</text><text class="gch" x="248.1" y="-32.5">E7</text><text class="gch" x="361.2" y="-32.5">A</text></g></svg><svg viewBox="0 0 460 87.36"><g transform="translate(0.0, 53.0)"><path fill="none" stroke="currentColor" d="m0 0h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9"/></g><path fill="none" stroke="currentColor" stroke-width="1" d="M66.0 59.0m-6.50 0h13.00m42.49 0h12.22"/><path fill="none" stroke="currentColor" stroke-width="1" d="M155.9 53.0v-24.0M283.3 53.0v-24.0M390.2 53.0v-24.0M444.9 53.0v-24.0"/><path fill="none" stroke="currentColor" stroke-width="3" d="M449.4 53.0v-24.0"/><path d="m231.1 27.0l30.0 4.1v3.2l-30.0 -4.1z"/><text x="4.0,25.0,30.5,36.0,41.5,62.2,117.4,169.1,224.3,253.6,296.5,351.7,399.1,408.5"y="47.0,29.0,38.0,26.0,35.0,62.0,62.0,53.0,47.0,53.0,47.0,50.0,41.0,38.0">&#xe050;&#xe262;&#xe262;&#xe262;&#xe262;&#xe0a3;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a3;&#xe1e7;</text><path fill="none" stroke="currentColor" d="M69.5 62.0v-21.0M124.6 62.0v-21.0M176.4 53.0v-21.0M231.5 47.0v-19.0M260.8 53.0v-21.0M303.8 47.0v-21.0M358.9 50.0v-21.0M406.4 41.0v-21.0"/><g transform="translate(0,53.0)"><text class="lyr" x="52.0" y="28.5">sound</text><text class="lyr" x="109.4" y="28.5">that</text><text class="lyr" x="158.9" y="28.5">saved</text><text class="lyr" x="224.1" y="28.5">a</text><path fill="none" stroke="currentColor" stroke-width="0.8" d="m236.9 27.5h30.2"/><text class="lyr" x="286.3" y="28.5">wretch</text><text class="lyr" x="344.8" y="28.5">like</text><text class="lyr" x="393.2" y="28.5">me</text><text class="gch" x="61.7" y="-38.5">E</text><text class="gch" x="292.3" y="-38.5">C&#x266f;m</text><text class="gch" x="398.7" y="-38.5">B</text></g></svg></div><p class="section-label" data-section="verse">Estrofa</p><div class="line" translate="no"><span class="segment"><b></b>I </span><span class="segment"><b>E</b>once was </span><span class="segment"><b>E7</b>lost, but </span><span class="segment"><b>A</b>now am </span><span class="segment"><b>E</b>found</span></div><div class="line" translate="no"><span class="segment"><b></b>Was </span><span class="segment"><b>E</b>blind, but </span><span class="segment"><b>B7</b>now I </span><span class="segment"><b>E</b>see</span></div><p class="section-label" translate="no">Outro</p><div class="tab" translate="no"><svg viewBox="0 0 260.4 58.8" style="width: 16.27em"><text class="chord" x="26.0" y="12">E</text><text class="chord" x="95.5" y="12">A</text><text class="chord" x="164.9" y="12">B7</text><text class="chord" x="234.4" y="12">E</text><text class="string" x="10.0" y="28.0">G</text><path d="M13.0 24.0H256.1"></path><text class="string" x="10.0" y="37.6">D</text><path d="M13.0 33.6H256.1"></path><text class="string" x="10.0" y="47.2">A</text><path d="M13.0 43.2H256.1"></path><text class="string" x="10.0" y="56.8">E</text><path d="M13.0 52.8H256.1"></path><path d="M13.0 24V52.8"></path><path d="M82.5 24V52.8"></path><path d="M151.9 24V52.8"></path><path d="M221.3 24V52.8"></path><path d="M256.1 24V52.8"></path><text class="fret" x="30.4" y="37.6">2</text><text class="fret" x="134.5" y="37.6">2</text><text class="fret" x="186.6" y="37.6">4</text><text class="fret" x="47.7" y="47.2">2</text><text class="fret" x="117.2" y="47.2">4</text><text class="fret" x="169.3" y="47.2">2</text><text class="fret" x="204.0" y="47.2">6</text><text class="fret" x="238.7" y="47.2">7</text><text class="fret" x="65.1" y="56.8">4</text><text class="fret" x="99.8" y="56.8">5</text></svg></div></div>
 				</div>
+				<svg class="wire" id="wire" aria-hidden="true"><path id="wire-line"/></svg>
+				<div class="ring" id="ring"></div>
 			</div>
-		</section>
+	
+			<div class="tour-copy">
+				<ul class="highlights">
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M1 18.5h15"/><rect x="18" y="9" width="5" height="10" rx="1.2"/></svg><h2>Todas las plataformas</h2><p>Android, iOS, iPadOS, Windows, macOS, Linux y el navegador.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/><circle cx="12" cy="19.5" r="1"/></svg><h2>Funciona sin conexión</h2><p>Las canciones se guardan en tu dispositivo, así que un local sin cobertura no es problema.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.9-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h2>Interfaz despejada</h2><p>En pantalla, solo la canción. Tema claro, oscuro o sepia, con el color de acento que elijas.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><h2>Sin anuncios ni cuenta</h2><p>Tampoco hay seguimiento, suscripciones, compras dentro de la app ni límite de canciones.</p></li>
+				</ul>
+				<article class="chapter" data-key="import" data-accent="Teal" data-shape="tablet" data-screen="lib" data-tab="web">
+					<h2>Trae tus canciones</h2>
+					<div class="tabs auto" role="tablist" data-tabs="import">
+						<button type="button" role="tab" data-tab="web" aria-selected="true">Páginas web</button>
+						<button type="button" role="tab" data-tab="clip" aria-selected="false">Texto copiado</button>
+						<button type="button" role="tab" data-tab="doc" aria-selected="false">PDF y Word</button>
+						<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
+						<button type="button" role="tab" data-tab="backup" aria-selected="false">Otras apps</button>
+					</div>
+					<div class="panel" data-panel="web"><p class="lead">Pega la dirección de una canción de cualquier web de acordes, o comparte la página con Campfire. Sus menús, anuncios y comentarios se quedan fuera, y todo se hace en tu dispositivo.</p></div>
+					<div class="panel" data-panel="clip" hidden><p class="lead">Copia acordes y letra de cualquier sitio y pégalos. Los acordes se quedan sobre las sílabas correctas y las secciones conservan sus nombres.</p></div>
+					<div class="panel" data-panel="doc" hidden><p class="lead">Abre un PDF, un documento de Word o un archivo de texto, o suéltalo sobre la ventana, y la canción se extrae de él.</p></div>
+					<div class="panel" data-panel="cho" hidden><p class="lead">Los archivos ChordPro entran tal cual, porque cada canción de Campfire es uno: un archivo de texto que no te ata a nada.</p></div>
+					<div class="panel" data-panel="backup" hidden><p class="lead">Trae una biblioteca entera desde la copia de seguridad de otra app de cancionero, como los archivos .sbpbackup y .onsong, con sus repertorios.</p></div>
+				</article>
+	
+				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song">
+					<h2>Columnas que se adaptan al tamaño del texto</h2>
+					<p class="lead">Pon el texto tan grande como lo necesites para leerlo desde el atril, y la canción se distribuye en tantas columnas como quepan a ese tamaño, en la pantalla en la que esté abierta.</p>
+					<ul class="points">
+						<li>Pasa las páginas con un toque o con un pedal, una página entera o una columna cada vez.</li>
+						<li>El desplazamiento automático recorre la canción en una sola columna, según su duración.</li>
+						<li>Un modo solo letra oculta los acordes para quien canta.</li>
+					</ul>
+					<div class="controls">
+						<span class="control-label">Pantalla</span>
+						<div class="pills" id="shapes">
+							<button type="button" data-shape="laptop" aria-pressed="true">Portátil</button>
+							<button type="button" data-shape="tablet" aria-pressed="false">Tableta</button>
+							<button type="button" data-shape="phone" aria-pressed="false">Teléfono</button>
+						</div>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+					<h2>El editor visual</h2>
+					<p class="lead">Corrige una canción ahí donde está en la página: arrastra un acorde hasta la letra que le corresponde y escribe la letra a su alrededor.</p>
+					<ul class="points">
+						<li>Toca encima de una letra para añadir un acorde, o toca un acorde para cambiarlo.</li>
+						<li>Renombra, repite, reordena y duplica secciones.</li>
+						<li>El texto ChordPro está a un toque, y cada cambio se puede deshacer.</li>
+						<li>Conecta Dropbox o Google Drive, y una canción guardada llega a tus otros dispositivos a través de una carpeta que es tuya. Campfire no tiene servidor.</li>
+					</ul>
+				</article>
+	
+				<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
+					<h2>Las herramientas del músico</h2>
+					<div class="tabs" role="tablist" data-tabs="tools">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">Acordes</button>
+						<button type="button" role="tab" data-tab="scales" aria-selected="false">Escalas</button>
+						<button type="button" role="tab" data-tab="metronome" aria-selected="false">Metrónomo</button>
+						<button type="button" role="tab" data-tab="tuner" aria-selected="false">Afinador</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">El diagrama de cada acorde, dibujado para tu instrumento y su afinación: guitarra, ukelele, mandolina, banjo o teclado.</p>
+						<ul class="points">
+							<li>Transpón, y los acordes, los diagramas y la partitura cambian contigo.</li>
+							<li>Cada acorde tiene posiciones alternativas.</li>
+							<li>Letras, alemana, latina, números de Nashville, números romanos o Sargam.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="scales" hidden>
+						<p class="lead">Cada canción sugiere las escalas que le van y dónde cambiar a otra.</p>
+						<ul class="points">
+							<li>Todas las escalas y modos, en cualquier tonalidad, en tu instrumento.</li>
+							<li>Con los acordes que pertenecen a cada escala.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="metronome" hidden>
+						<p class="lead">Cada canción guarda su tempo, su compás y sus pulsos acentuados, así que el clic arranca con un toque.</p>
+						<ul class="points">
+							<li>En un repertorio, el tempo cambia al de la siguiente canción en el siguiente compás.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="tuner" hidden>
+						<p class="lead">Marca cada cuerda en cuanto está afinada. El sonido se analiza en tu dispositivo y nunca se graba.</p>
+						<ul class="points">
+							<li>Guitarras de seis a doce cuerdas, bajo, ukelele, mandolina, banjo y violín, en muchas afinaciones.</li>
+							<li>Un tono de referencia de 415 a 466 Hz.</li>
+						</ul>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="backing" data-accent="Green" data-shape="tablet" data-screen="song" data-tab="song">
+					<h2>Pistas de acompañamiento</h2>
+					<div class="tabs" role="tablist" data-tabs="backing">
+						<button type="button" role="tab" data-tab="song" aria-selected="true">De la canción</button>
+						<button type="button" role="tab" data-tab="groove" aria-selected="false">La Groovebox</button>
+					</div>
+					<div class="panel" data-panel="song">
+						<p class="lead">Escribe los acordes de una canción en una cuadrícula, compás a compás, y Campfire toca una banda bajo ellos, sintetizada en tu dispositivo.</p>
+						<ul class="points">
+							<li>Estilos incluidos, del boom-chuck y el bluegrass al reggae, el swing, la bossa nova y un pad de alabanza, en 4/4, 3/4 y 6/8.</li>
+							<li>Cada sección tiene su propio botón de reproducción, así que la banda entra desde la estrofa o el estribillo que estés trabajando.</li>
+							<li>El compás que suena se ilumina.</li>
+							<li>El mezclador recuerda el nivel de cada instrumento en cada dispositivo, así que puedes dejar fuera tu propia parte.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="groove" hidden>
+						<p class="lead">Escribe un ritmo propio para una canción y cámbialo mientras suena en bucle. Cada cambio se oye desde el siguiente pulso.</p>
+						<ul class="points">
+							<li>Una cuadrícula de pasos con una fila por pista, cada una con su instrumento, silencio, solo y volumen.</li>
+							<li>Debajo, los acordes en una tabla de secciones con nombre, con signos de repetición.</li>
+							<li>Guarda un ritmo propio, o empieza una canción nueva a partir de él.</li>
+						</ul>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="share" data-accent="Red" data-shape="phone" data-screen="setlist" data-tab="setlist">
+					<h2>Repertorios y compartir</h2>
+					<div class="tabs" role="tablist" data-tabs="share">
+						<button type="button" role="tab" data-tab="setlist" aria-selected="true">Repertorios</button>
+						<button type="button" role="tab" data-tab="link" aria-selected="false">Compartir como enlace</button>
+						<button type="button" role="tab" data-tab="pdf" aria-selected="false">Imprimir en PDF</button>
+					</div>
+					<div class="panel" data-panel="setlist">
+						<h3 class="pick"><button type="button" data-pick="setlist">Repertorios</button></h3>
+						<p class="lead">Recorre un repertorio en orden, con la siguiente canción siempre a un toque.</p>
+						<ul class="points">
+							<li>La tonalidad, el capo y el tempo de cada canción para este repertorio.</li>
+							<li>Una cuenta atrás hasta el concierto, y la duración total.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="link" hidden>
+						<h3 class="pick"><button type="button" data-pick="link">Compartir como enlace</button></h3>
+						<p class="lead">Comparte una canción o un repertorio como enlace o como código QR, guardado en tu propio Dropbox o Google Drive. Para abrirlo no hace falta ninguna cuenta.</p>
+						<ol class="steps" id="share-steps">
+							<li>Comparte la canción como enlace</li>
+							<li>Envíalo, o muestra el código</li>
+							<li>Escanéalo: Amazing Grace se abre en Campfire o en el navegador</li>
+						</ol>
+					</div>
+					<div class="panel" data-panel="pdf" hidden>
+						<h3 class="pick"><button type="button" data-pick="pdf">Imprimir en PDF</button></h3>
+						<p class="lead">Imprime una canción o un repertorio entero como PDF, con sus diagramas de acordes y su partitura.</p>
+						<ul class="points">
+							<li>A4 o Carta, vertical u horizontal, en una columna o en varias.</li>
+							<li>Un repertorio se imprime en el orden de sus canciones.</li>
+						</ul>
+					</div>
+				</article>
+			</div>
+		</div>
 
+		<div class="after" id="after">
 		<section id="features" aria-labelledby="features-title">
 			<h2 id="features-title">Qué más incluye</h2>
-			<p class="lead">Todo lo que necesita un cancionero, y nada que estorbe.</p>
 			<ul class="features">
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
 					<h3>Búsqueda y filtros</h3>
-					<p>Busca por título, artista o etiqueta, con los resultados más parecidos primero, y filtra por idioma. Selecciona varias canciones a la vez para añadirlas a un repertorio o compartirlas.</p>
+					<p>Por título, artista o etiqueta, con los resultados más parecidos primero.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v7l10 10 8-8L11 3H4a1 1 0 0 0-1 1Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
 					<h3>Etiquetas</h3>
-					<p>Pon a las canciones tus propias etiquetas en 14 colores, a muchas a la vez, y muestra las que llevan alguna o todas las etiquetas que elijas. Las etiquetas se guardan en los archivos de las canciones.</p>
-				</li>
-				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18m-4-4 4 4-4 4M21 17H3m4-4-4 4 4 4"/></svg>
-					<h3>Compartir</h3>
-					<p>Envía canciones y repertorios a los músicos con los que tocas, como archivo zip o como enlace que cualquier usuario de Campfire puede abrir.</p>
-				</li>
-				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 0 0-14-3L3 9m0-5v5h5M4 15a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg>
-					<h3>Sincronización con tu propia nube</h3>
-					<p>Edita una canción en el portátil y mira cómo cambia en el teléfono momentos después. Tu biblioteca vive en el almacenamiento en la nube que elijas, Dropbox o Google Drive, y va directamente allí desde tus dispositivos.</p>
+					<p>Tus propias etiquetas en 14 colores, guardadas en los archivos de las canciones.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
 					<h3>Modo solo lectura</h3>
-					<p>Un simple interruptor bloquea la edición en el escenario, para que un toque accidental no cambie una canción o un repertorio en mitad de la actuación.</p>
+					<p>Bloquea la edición en el escenario, para que un toque accidental no cambie una canción.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2"/></svg>
 					<h3>Oculta lo que no uses</h3>
-					<p>Desactiva las funciones que no necesites y Campfire las oculta para que la app siga siendo sencilla y sin distracciones.</p>
+					<p>Desactiva las herramientas que no necesites, y desaparecen de la pantalla.</p>
 				</li>
 			</ul>
 		</section>
@@ -548,6 +481,7 @@ E|-----7-|-8-----|-------|----|
 				</a>
 			</div>
 		</section>
+		</div>
 	</main>
 
 	<footer class="site-footer">
@@ -586,7 +520,55 @@ E|-----7-|-8-----|-------|----|
 		</div>
 	</footer>
 </div>
-<script src="../assets/staves.js?v=b2e67875"></script>
-<script src="../assets/home.js?v=7e832e15"></script>
+<!-- The one screen of the tour that is a screenshot, the PDF export, kept here so that each language's page names its own. It is fetched once its chapter is being read, not with the page. -->
+<template id="tour-export"><picture><source srcset="../assets/screenshots/es/tablet-export-dark.webp?v=d0ebd474" media="(prefers-color-scheme: dark)"><img src="../assets/screenshots/es/tablet-export-light.webp?v=a91980b6" alt="" loading="lazy"></picture></template>
+<!-- The words the tour puts around its device, kept here so that localize.py translates them with the page. tour.js reads them by name and fills in what stands in braces. -->
+<template id="tour-words">
+	<span data-word="source-web">Una web de acordes</span>
+	<span data-word="source-clip">Texto que has copiado</span>
+	<span data-word="source-doc">Un PDF</span>
+	<span data-word="source-cho">Un archivo ChordPro</span>
+	<span data-word="source-backup">La copia de seguridad de otra app</span>
+	<span data-word="source-phone">Tu teléfono, a través de Dropbox</span>
+	<span data-word="backup-file">Copia de seguridad de SongbookPro · {songs} canciones · 1 repertorio</span>
+	<span data-word="copied">Copiado</span>
+	<span data-word="notes">Notas</span>
+	<span data-word="drag">Arrastra los acordes</span>
+	<span data-word="transpose">Transponer</span>
+	<span data-word="written-in">Escrita en {key}</span>
+	<span data-word="as-written">Original</span>
+	<span data-word="chords-as">Acordes como</span>
+	<span data-word="notation-standard">Letras</span>
+	<span data-word="notation-german">Alemana</span>
+	<span data-word="notation-latin">Latina</span>
+	<span data-word="notation-nashville">Nashville</span>
+	<span data-word="notation-roman">Romanos</span>
+	<span data-word="notation-sargam">Sargam</span>
+	<span data-word="scales-fit">Escalas que le van a esta canción</span>
+	<span data-word="reference-pitch">Tono de referencia</span>
+	<span data-word="style-count">{style} · {n} de {total} en {time}</span>
+	<span data-word="play">Reproducir</span>
+	<span data-word="stop">Detener</span>
+	<span data-word="columns-fit">Tantas columnas como quepan</span>
+	<span data-word="columns-fewer">Menos columnas, más grandes</span>
+	<span data-word="smaller">Texto más pequeño</span>
+	<span data-word="larger">Texto más grande</span>
+	<span data-word="transpose-down">Transponer hacia abajo</span>
+	<span data-word="transpose-up">Transponer hacia arriba</span>
+	<span data-word="slower">Más lento</span>
+	<span data-word="faster">Más rápido</span>
+	<span data-word="pitch-lower">Bajar el tono de referencia</span>
+	<span data-word="pitch-higher">Subir el tono de referencia</span>
+	<span data-word="style-previous">Estilo anterior</span>
+	<span data-word="style-next">Estilo siguiente</span>
+	<span data-word="metronome-start">Iniciar el metrónomo</span>
+	<span data-word="metronome-stop">Detener el metrónomo</span>
+</template>
+<script src="../assets/tour-data.js?v=be4ca8a0"></script>
+<script src="../assets/es/tour-words.js?v=f58bd122"></script>
+<script src="../assets/tour-staves.js?v=1270ba09"></script>
+<script src="../assets/tour-ui.js?v=8a72228b"></script>
+<script src="../assets/tour.js?v=8c1d11da"></script>
+<script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

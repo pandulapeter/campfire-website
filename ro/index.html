@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ro">
+<html lang="en" class="booting">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -129,9 +129,9 @@
 				"license": "https://mozilla.org/MPL/2.0/",
 				"image": "https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213",
 				"screenshot": [
-					"https://campfire-songbook.com/assets/screenshots/ro/laptop-setlists-light.webp?v=c78a0699",
-					"https://campfire-songbook.com/assets/screenshots/ro/tablet-song-light.webp?v=e820cbe0",
-					"https://campfire-songbook.com/assets/screenshots/ro/phone-songs-light.webp?v=428bed32"
+					"https://campfire-songbook.com/assets/screenshots/ro/laptop-setlists-light.webp?v=2cdf07bd",
+					"https://campfire-songbook.com/assets/screenshots/ro/tablet-song-light.webp?v=a8f7156f",
+					"https://campfire-songbook.com/assets/screenshots/ro/phone-songs-light.webp?v=354aebeb"
 				],
 				"featureList": [
 					"Versuri și acorduri în ChordPro",
@@ -159,7 +159,11 @@
 	<link rel="apple-touch-icon" href="../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=f6c30f4d">
+	<link rel="stylesheet" href="../assets/site.css?v=16514119">
+	<link rel="stylesheet" href="../assets/tour.css?v=017db384">
+	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
+	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick, .tour .controls { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
+	<style id="theme-style"></style>
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -228,7 +232,7 @@
 
 	<main id="main">
 		<div class="hero">
-			<p class="cue">Cântece&nbsp;<span>·</span> Liste&nbsp;<span>·</span> Metronom&nbsp;<span>·</span> Acordor&nbsp;<span>·</span> Acorduri&nbsp;<span>·</span> Game</p>
+			<p class="cue">Liste&nbsp;<span>·</span> Metronom&nbsp;<span>·</span> Acordor&nbsp;<span>·</span> Acorduri&nbsp;<span>·</span> Game&nbsp;<span>·</span> Acompaniament</p>
 			<div>
 				<h1>Un caiet de cântece gratuit pentru versurile și acordurile tale.</h1>
 				<p class="lede">Campfire îți ține repertoriul organizat și pregătit pentru repetiție și scenă, pe orice ecran de pe care cânți.</p>
@@ -240,280 +244,209 @@
 				</div>
 				<p class="all-platforms"><a href="#download"><span>Vezi toate versiunile</span></a></p>
 			</div>
-			<div class="stage">
+			<div class="stage" id="stage">
 				<div class="laptop"><div class="lid"><picture class="screen">
-					<source srcset="../assets/screenshots/ro/laptop-setlists-dark.webp?v=85738da4" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/ro/laptop-setlists-light.webp?v=c78a0699" width="1200" height="753" fetchpriority="high" alt="Liste pe un MacBook, fiecare cu cântecele ei, cu tonalitatea, tempoul și durata lor, și cu durata totală a setului.">
+					<source srcset="../assets/screenshots/ro/laptop-setlists-dark.webp?v=4af8fbed" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/ro/laptop-setlists-light.webp?v=2cdf07bd" width="1200" height="753" fetchpriority="high" alt="Liste pe un MacBook, fiecare cu cântecele ei, cu tonalitatea, tempoul și durata lor, și cu durata totală a setului.">
 				</picture></div><div class="base"></div></div>
-				<div class="tablet"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/ro/tablet-song-dark.webp?v=d683ed18" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/ro/tablet-song-light.webp?v=e820cbe0" width="1200" height="900" alt="Un cântec pe un iPad, cu diagramele acordurilor și strofele pe coloane.">
+				<div class="tablet"><div class="frame" id="hero-frame"><picture class="screen">
+					<source srcset="../assets/screenshots/ro/tablet-song-dark.webp?v=20d82403" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/ro/tablet-song-light.webp?v=a8f7156f" width="1200" height="900" alt="Un cântec pe un iPad, cu diagramele acordurilor și strofele pe coloane.">
 				</picture></div></div>
 				<div class="phone"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/ro/phone-songs-dark.webp?v=f68f8d52" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/ro/phone-songs-light.webp?v=428bed32" width="450" height="978" alt="Lista de cântece pe un iPhone, grupată după artist, cu etichete pe fiecare cântec.">
+					<source srcset="../assets/screenshots/ro/phone-songs-dark.webp?v=7e960eb7" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/ro/phone-songs-light.webp?v=354aebeb" width="450" height="978" alt="Lista de cântece pe un iPhone, grupată după artist, cu etichete pe fiecare cântec.">
 				</picture></div></div>
 			</div>
 		</div>
-
-		<ul class="highlights">
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M1 18.5h15"/><rect x="18" y="9" width="5" height="10" rx="1.2"/></svg><h2>Pe orice platformă</h2><p>Android, iOS, iPadOS, Windows, macOS, Linux și browserul.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/><circle cx="12" cy="19.5" r="1"/></svg><h2>Funcționează offline</h2><p>Cântecele sunt stocate pe dispozitivul tău, așa că o sală fără semnal nu e o problemă.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.9-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h2>Interfață aerisită</h2><p>Pe ecran nu e nimic în afară de cântec. Temă luminoasă, întunecată sau sepia, în culoarea de accent pe care o alegi.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><h2>Fără reclame, fără cont</h2><p>Nici urmărire, abonament, achiziții în aplicație sau limită de cântece.</p></li>
-		</ul>
-
-		<section class="split reverse media-wide" aria-labelledby="playing-title">
-			<div>
-				<h2 id="playing-title">Coloane care se adaptează textului</h2>
-				<p class="lead">Mărește textul cât ai nevoie ca să-l citești de pe stativ, iar cântecul se așază pe atâtea coloane câte încap la mărimea aceea.</p>
-				<ul class="points">
-					<li>Întorci pagina cu o atingere sau cu o pedală, o pagină întreagă sau câte o coloană.</li>
-					<li>Diagramele acordurilor stau sub cântec, sau lângă el pe un ecran lat, și se aprind pentru partea pe care o citești.</li>
-					<li>Derularea automată trece prin cântec pe o singură coloană, după durata lui, cu o viteză pe care o poți ajusta.</li>
-					<li>Un mod doar cu versuri ascunde acordurile pentru soliști vocali.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="laptop"><div class="lid"><div class="slides demo" id="text-size-slides">
-					<picture class="screen">
-						<source srcset="../assets/screenshots/ro/laptop-song-100-dark.webp?v=3c8ec51e" media="(prefers-color-scheme: dark)">
-						<img src="../assets/screenshots/ro/laptop-song-100-light.webp?v=7d7611e7" width="1200" height="753" loading="lazy" alt="Un cântec pe un MacBook la mărimea implicită a textului, pe patru coloane, lângă diagramele acordurilor lui.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/ro/laptop-song-120-dark.webp?v=8b56fad8" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/ro/laptop-song-120-light.webp?v=3bdbe090" width="1200" height="753" loading="lazy" alt="Același cântec cu textul la 120%, pe trei coloane.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/ro/laptop-song-150-dark.webp?v=39228670" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/ro/laptop-song-150-light.webp?v=f66bc221" width="1200" height="753" loading="lazy" alt="Același cântec cu textul la 150%, pe trei coloane.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/ro/laptop-song-200-dark.webp?v=8b5f0bde" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/ro/laptop-song-200-light.webp?v=c462a5b3" width="1200" height="753" loading="lazy" alt="Același cântec cu textul la 200%, pe două coloane.">
-					</picture>
-				</div></div><div class="base"></div></div>
-				<div class="slider" role="group" aria-label="Mărimea textului">
-					<span class="slider-label" id="text-size-label">Folosește glisorul ca să schimbi mărimea textului</span>
-					<input type="range" min="0" max="3" step="1" value="0" aria-labelledby="text-size-label" aria-controls="text-size-slides" aria-valuetext="100%" data-values="100%,120%,150%,200%">
-				</div>
-			</div>
-		</section>
-
-		<section class="split media-wide" aria-labelledby="editor-title">
-			<div>
-				<h2 id="editor-title">Import și editare</h2>
-				<p class="lead">Adu cântecele pe care le ai deja, de pe orice site sau din orice fișier, și pune-le la punct în editor.</p>
-				<ul class="points">
-					<li>Lipește un cântec de pe orice site sau partajează doar linkul paginii și ajunge doar cântecul.</li>
-					<li>Importă fișiere text, PDF-uri, documente Word, arhive zip și backupuri din alte aplicații.</li>
-					<li>Editorul semnalează greșelile și arată o previzualizare live în timp ce scrii.</li>
-					<li>Adaugi imagini unui cântec, cum ar fi o fotografie a partiturii, și îi atașezi un PDF, o înregistrare sau un videoclip.</li>
-					<li>Caută online albumul, anul, compozitorii și coperta unui cântec.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="laptop"><div class="lid"><picture class="screen">
-					<source srcset="../assets/screenshots/ro/laptop-import-dark.webp?v=b127bc74" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/ro/laptop-import-light.webp?v=cb242993" width="1200" height="753" loading="lazy" alt="Un cântec importat în editor pe un MacBook, cu o greșeală semnalată și previzualizarea live alături.">
-				</picture></div><div class="base"></div></div>
-			</div>
-		</section>
-
-		<section class="split reverse media-wide" aria-labelledby="setlists-title">
-			<div>
-				<h2 id="setlists-title">Liste și partajare</h2>
-				<p class="lead">Cânți un set în ordine, iar următorul cântec e mereu la o atingere distanță.</p>
-				<ul class="points">
-					<li>O listă păstrează tonalitatea, capodastrul și tempoul fiecărui cântec din ea.</li>
-					<li>Aplicația numără zilele până la concert și adună durata setului.</li>
-					<li>Tipărește cântece sau tot setul dintr-un PDF, cu ordinea lor.</li>
-					<li>Trimite un set altor utilizatori Campfire ca fișier zip sau ca link cu un cod QR pe care îl scanează ca să-l deschidă.</li>
-				</ul>
-			</div>
-			<div class="pair">
-				<div class="tablet"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/ro/tablet-export-dark.webp?v=76a0307c" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/ro/tablet-export-light.webp?v=1c58987f" width="1200" height="900" loading="lazy" alt="Un cântec partajat ca PDF pe un iPad, cu pagina previzualizată lângă opțiuni.">
-				</picture></div></div>
-				<div class="phone"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/ro/phone-setlist-dark.webp?v=954e8ee5" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/ro/phone-setlist-light.webp?v=e0d6cda3" width="450" height="978" loading="lazy" alt="O listă pe un iPhone, cu tonalitatea, tempoul și durata fiecărui cântec, durata totală și zilele rămase până la concert.">
-				</picture></div></div>
-			</div>
-		</section>
-
-		<section class="split media-wide" aria-labelledby="metronome-title">
-			<div>
-				<h2 id="metronome-title">Metronom și acordor</h2>
-				<p class="lead">Fiecare cântec își păstrează tempoul, măsura și bătăile accentuate, așa că clicul pornește de pe ecranul cântecului cu o singură atingere.</p>
-				<ul class="points">
-					<li>Într-un set, tempoul trece la cel al următorului cântec de la măsura următoare.</li>
-					<li>Sunt urmate și schimbările de tempo scrise în cântec.</li>
-					<li>Acordorul se deschide peste cântecul pe care urmează să-l cânți și bifează fiecare coardă de îndată ce e acordată.</li>
-					<li>Sunetul e analizat pe dispozitivul tău și nu e niciodată înregistrat.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="slides" id="practice-slides">
-					<div class="pair flip">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/ro/tablet-song-metronome-dark.webp?v=b742094b" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/ro/tablet-song-metronome-light.webp?v=b60c39a4" width="1200" height="900" loading="lazy" alt="Un cântec pe un iPad, cu metronomul pornit.">
-						</picture><span class="beats" style="--beats-light: url(/assets/screenshots/tablet-song-metronome-beats-light.webp?v=ab2ba59d); --beats-dark: url(/assets/screenshots/tablet-song-metronome-beats-dark.webp?v=6d6857d1)" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/ro/phone-metronome-dark.webp?v=943b4bdb" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/ro/phone-metronome-light.webp?v=0f4a2ad9" width="450" height="978" loading="lazy" alt="Fila Metronom pe un iPhone, cu tempoul, bătăile măsurii și setările lui.">
-						</picture><span class="beats" style="--beats-light: url(/assets/screenshots/ro/phone-metronome-beats-light.webp?v=f9f3c062); --beats-dark: url(/assets/screenshots/ro/phone-metronome-beats-dark.webp?v=b1e25630)" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
-					</div>
-					<div class="pair flip" aria-hidden="true">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/ro/tablet-song-tuner-dark.webp?v=205ad12b" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/ro/tablet-song-tuner-light.webp?v=46612831" width="1200" height="900" loading="lazy" alt="Un cântec pe un iPad cu acordorul deschis peste el: coarda Mi grav a unei chitări se aude cu 9 cenți prea sus.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/ro/phone-tuner-dark.webp?v=561e7ed0" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/ro/phone-tuner-light.webp?v=a539999e" width="450" height="978" loading="lazy" alt="Fila Acordor pe un iPhone: coarda A a unei chitări se aude cu 14 cenți prea jos, iar coarda Mi grav e deja acordată.">
-						</picture></div></div>
-					</div>
-				</div>
-				<div class="slides-nav" role="group" aria-label="Capturi de ecran"><span>
-					<button type="button" aria-controls="practice-slides" aria-pressed="true">Metronom</button>
-					<button type="button" aria-controls="practice-slides" aria-pressed="false">Acordor</button>
-				</span></div>
-			</div>
-		</section>
-
-		<section class="split reverse media-wide" aria-labelledby="instrument-title">
-			<div>
-				<h2 id="instrument-title">Acorduri și game</h2>
-				<p class="lead">Alegi o dată instrumentul, iar diagramele acordurilor din fiecare cântec sunt desenate pentru el: chitară, ukulele, mandolină, banjo sau claviatură.</p>
-				<ul class="points">
-					<li>Diagramele și tabulaturile urmează acordajul în care cânți, de la drop D la open G.</li>
-					<li>Caută în baza de date de acorduri după tonalitate sau nume și vezi gamele recomandate pentru fiecare acord.</li>
-					<li>Fila Game desenează orice gamă și orice mod în orice tonalitate, de la pentatonică și blues la bebop, game simetrice și game din toată lumea, pe orice grif cu orice acordaj sau pe claviatură.</li>
-					<li>Fiecare cântec sugerează gamele care i se potrivesc și unde să treci la alta.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="slides" id="instrument-slides">
-					<div class="pair">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/ro/tablet-song-chord-shape-dark.webp?v=969083bb" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/ro/tablet-song-chord-shape-light.webp?v=69b6d75b" width="1200" height="900" loading="lazy" alt="I’m Gonna Be (500 Miles) pe un iPad, cu pozițiile unui acord B pe chitară afișate peste cântec.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/ro/phone-chords-dark.webp?v=a3f59d61" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/ro/phone-chords-light.webp?v=1c1a3521" width="450" height="978" loading="lazy" alt="Fila Acorduri pe un iPhone, cu acordurile din C pe ukulele.">
-						</picture></div></div>
-					</div>
-					<div class="pair" aria-hidden="true">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/ro/tablet-song-scales-dark.webp?v=ae862cce" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/ro/tablet-song-scales-light.webp?v=52246688" width="1200" height="900" loading="lazy" alt="I’m Gonna Be (500 Miles) pe un iPad, cu sugestiile de game sub cântec și gama E major desenată pe un grif de chitară deasupra lui.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/ro/phone-scales-dark.webp?v=da923f65" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/ro/phone-scales-light.webp?v=e414d645" width="450" height="978" loading="lazy" alt="Fila Game pe un iPhone, cu gamele uzuale din A pe chitară.">
-						</picture></div></div>
-					</div>
-				</div>
-				<div class="slides-nav" role="group" aria-label="Capturi de ecran"><span>
-					<button type="button" aria-controls="instrument-slides" aria-pressed="true">Acorduri</button>
-					<button type="button" aria-controls="instrument-slides" aria-pressed="false">Game</button>
-				</span></div>
-			</div>
-		</section>
-
-		<section aria-labelledby="chords-title">
-			<h2 id="chords-title">Notație</h2>
-			<p class="lead">Afișează acordurile cu litere, în notație germană sau latină, cu numere Nashville, cu cifre romane sau în Sargam, în orice tonalitate. Melodiile scrise în <a href="https://www.abcnotation.com" target="_blank" rel="noopener">notație ABC</a> apar ca partitură, iar tabulaturile își mută tastele odată cu tonalitatea. Dedesubt, fiecare cântec e un simplu fișier text <a href="https://www.chordpro.org" target="_blank" rel="noopener">ChordPro</a>, așa că nimic nu rămâne blocat. Încearcă pe exemplul de mai jos.</p>
-			<div class="chordpro">
-				<div class="source">
-					<pre id="chordpro-source"># Fișier .cho brut
-{title: Amazing Grace}
-{artist: John Newton}
-{key: G}
-{start_of_abc}
-X:1
-M:3/4
-K:G
-D2|"G"G4BG|"G7"B4A2|"C"G4E2|
-w:A-ma-zing_ grace how sweet the
-"G"D4D2|G4BG|"Em"B4A2|"D"d6|]
-w:sound that saved a_ wretch like me
-{end_of_abc}
-{start_of_verse}
-I [G]once was [G7]lost, but [C]now am [G]found
-Was [G]blind, but [D7]now I [G]see
-{end_of_verse}
-{start_of_tab: Outro}
-   G       C       D7      G
-G|-------|-------|-------|----|
-D|-5-----|-----5-|---7---|----|
-A|---5---|---7---|-5---9-|-10-|
-E|-----7-|-8-----|-------|----|
-{end_of_tab}</pre>
-				</div>
-				<span class="conversion-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
-				<div class="rendered">
-					<div class="song-heading">
-						<div translate="no">
-							<p class="song-title">Amazing Grace</p>
-							<p class="song-artist">John Newton</p>
+		<div class="tour" id="tour">
+			<div class="device-col" id="device-col">
+				<div class="device-slot" id="device-slot">
+					<div class="device" id="device" data-shape="tablet">
+						<div class="screen" id="screen" aria-hidden="true">
+							<span class="chip" id="chip"></span>
 						</div>
-						<span class="transpose" role="group" aria-label="Transpune exemplul" hidden>
-							<button type="button" data-step="-1" aria-label="Transpune în jos">−</button>
-							<button type="button" class="reset" id="transpose-value" aria-label="Resetează transpunerea" aria-live="polite">-3 · E</button>
-							<button type="button" data-step="1" aria-label="Transpune în sus">+</button>
-						</span>
-						<span class="notation" role="group" aria-label="Notația acordurilor din exemplu" hidden>
-							<button type="button" data-notation="standard" aria-pressed="true">Standard</button>
-							<button type="button" data-notation="german" aria-pressed="false">Germană</button>
-							<button type="button" data-notation="latin" aria-pressed="false">Latină</button>
-							<button type="button" data-notation="nashville" aria-pressed="false">Nashville</button>
-							<button type="button" data-notation="roman" aria-pressed="false">Romane</button>
-							<button type="button" data-notation="sargam" aria-pressed="false">Sargam</button>
-						</span>
+						<div class="base"></div>
 					</div>
-					<div class="sheet" id="chordpro-sheet"><p class="section-label" data-section="abc">Partitură</p><div class="staff" translate="no"><svg viewBox="0 0 460 81.36"><defs><path id="stdef" fill="none" stroke="currentColor" d="m0 0h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0"/></defs><use x="0.0" y="47.0" href="#stdef"/><path fill="none" stroke="currentColor" stroke-width="1" d="M76.7 53.0m-6.11 0h12.22m333.26 0h12.22"/><path fill="none" stroke="currentColor" stroke-width="1" d="M112.5 47.0v-24.0M238.9 47.0v-24.0M348.5 47.0v-24.0M458.0 47.0v-24.0"/><path d="m185.2 21.0l30.9 4.1v3.2l-30.9 -4.1z"/><text x="4.0,25.0,30.5,36.0,41.5,53.0,53.0,73.0,121.5,178.3,208.5,252.1,308.9,361.7,418.5"y="41.0,23.0,32.0,20.0,29.0,29.0,41.0,56.0,47.0,41.0,47.0,41.0,44.0,47.0,53.0">&#xe050;&#xe262;&#xe262;&#xe262;&#xe262;&#xe083;&#xe084;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a3;&#xe0a4;</text><path fill="none" stroke="currentColor" d="M80.2 56.0v-21.0M128.8 47.0v-21.0M185.5 41.0v-19.0M215.7 47.0v-21.0M259.4 41.0v-21.0M316.1 44.0v-21.0M369.0 47.0v-21.0M425.7 53.0v-21.0"/><g transform="translate(0,47.0)"><text class="lyr" x="72.0" y="28.5">A</text><text class="lyr" x="97.63" y="28.49">-</text><text class="lyr" x="115.5" y="28.5">ma</text><text class="lyr" x="152.54" y="28.49">-</text><text class="lyr" x="169.1" y="28.5">zing</text><path fill="none" stroke="currentColor" stroke-width="0.8" d="m204.4 27.5h17.6"/><text class="lyr" x="241.9" y="28.5">grace</text><text class="lyr" x="299.7" y="28.5">how</text><text class="lyr" x="351.5" y="28.5">sweet</text><text class="lyr" x="412.4" y="28.5">the</text><text class="gch" x="121.0" y="-32.5">E</text><text class="gch" x="248.1" y="-32.5">E7</text><text class="gch" x="361.2" y="-32.5">A</text></g></svg><svg viewBox="0 0 460 87.36"><g transform="translate(0.0, 53.0)"><path fill="none" stroke="currentColor" d="m0 0h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9"/></g><path fill="none" stroke="currentColor" stroke-width="1" d="M66.0 59.0m-6.50 0h13.00m42.49 0h12.22"/><path fill="none" stroke="currentColor" stroke-width="1" d="M155.9 53.0v-24.0M283.3 53.0v-24.0M390.2 53.0v-24.0M444.9 53.0v-24.0"/><path fill="none" stroke="currentColor" stroke-width="3" d="M449.4 53.0v-24.0"/><path d="m231.1 27.0l30.0 4.1v3.2l-30.0 -4.1z"/><text x="4.0,25.0,30.5,36.0,41.5,62.2,117.4,169.1,224.3,253.6,296.5,351.7,399.1,408.5"y="47.0,29.0,38.0,26.0,35.0,62.0,62.0,53.0,47.0,53.0,47.0,50.0,41.0,38.0">&#xe050;&#xe262;&#xe262;&#xe262;&#xe262;&#xe0a3;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a3;&#xe1e7;</text><path fill="none" stroke="currentColor" d="M69.5 62.0v-21.0M124.6 62.0v-21.0M176.4 53.0v-21.0M231.5 47.0v-19.0M260.8 53.0v-21.0M303.8 47.0v-21.0M358.9 50.0v-21.0M406.4 41.0v-21.0"/><g transform="translate(0,53.0)"><text class="lyr" x="52.0" y="28.5">sound</text><text class="lyr" x="109.4" y="28.5">that</text><text class="lyr" x="158.9" y="28.5">saved</text><text class="lyr" x="224.1" y="28.5">a</text><path fill="none" stroke="currentColor" stroke-width="0.8" d="m236.9 27.5h30.2"/><text class="lyr" x="286.3" y="28.5">wretch</text><text class="lyr" x="344.8" y="28.5">like</text><text class="lyr" x="393.2" y="28.5">me</text><text class="gch" x="61.7" y="-38.5">E</text><text class="gch" x="292.3" y="-38.5">C&#x266f;m</text><text class="gch" x="398.7" y="-38.5">B</text></g></svg></div><p class="section-label" data-section="verse">Strofă</p><div class="line" translate="no"><span class="segment"><b></b>I </span><span class="segment"><b>E</b>once was </span><span class="segment"><b>E7</b>lost, but </span><span class="segment"><b>A</b>now am </span><span class="segment"><b>E</b>found</span></div><div class="line" translate="no"><span class="segment"><b></b>Was </span><span class="segment"><b>E</b>blind, but </span><span class="segment"><b>B7</b>now I </span><span class="segment"><b>E</b>see</span></div><p class="section-label" translate="no">Outro</p><div class="tab" translate="no"><svg viewBox="0 0 260.4 58.8" style="width: 16.27em"><text class="chord" x="26.0" y="12">E</text><text class="chord" x="95.5" y="12">A</text><text class="chord" x="164.9" y="12">B7</text><text class="chord" x="234.4" y="12">E</text><text class="string" x="10.0" y="28.0">G</text><path d="M13.0 24.0H256.1"></path><text class="string" x="10.0" y="37.6">D</text><path d="M13.0 33.6H256.1"></path><text class="string" x="10.0" y="47.2">A</text><path d="M13.0 43.2H256.1"></path><text class="string" x="10.0" y="56.8">E</text><path d="M13.0 52.8H256.1"></path><path d="M13.0 24V52.8"></path><path d="M82.5 24V52.8"></path><path d="M151.9 24V52.8"></path><path d="M221.3 24V52.8"></path><path d="M256.1 24V52.8"></path><text class="fret" x="30.4" y="37.6">2</text><text class="fret" x="134.5" y="37.6">2</text><text class="fret" x="186.6" y="37.6">4</text><text class="fret" x="47.7" y="47.2">2</text><text class="fret" x="117.2" y="47.2">4</text><text class="fret" x="169.3" y="47.2">2</text><text class="fret" x="204.0" y="47.2">6</text><text class="fret" x="238.7" y="47.2">7</text><text class="fret" x="65.1" y="56.8">4</text><text class="fret" x="99.8" y="56.8">5</text></svg></div></div>
 				</div>
+				<svg class="wire" id="wire" aria-hidden="true"><path id="wire-line"/></svg>
+				<div class="ring" id="ring"></div>
 			</div>
-		</section>
+	
+			<div class="tour-copy">
+				<ul class="highlights">
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M1 18.5h15"/><rect x="18" y="9" width="5" height="10" rx="1.2"/></svg><h2>Pe orice platformă</h2><p>Android, iOS, iPadOS, Windows, macOS, Linux și browserul.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/><circle cx="12" cy="19.5" r="1"/></svg><h2>Funcționează offline</h2><p>Cântecele sunt stocate pe dispozitivul tău, așa că o sală fără semnal nu e o problemă.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.9-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h2>Interfață aerisită</h2><p>Pe ecran nu e nimic în afară de cântec. Temă luminoasă, întunecată sau sepia, în culoarea de accent pe care o alegi.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><h2>Fără reclame, fără cont</h2><p>Nici urmărire, abonament, achiziții în aplicație sau limită de cântece.</p></li>
+				</ul>
+				<article class="chapter" data-key="import" data-accent="Teal" data-shape="tablet" data-screen="lib" data-tab="web">
+					<h2>Adu-ți cântecele</h2>
+					<div class="tabs auto" role="tablist" data-tabs="import">
+						<button type="button" role="tab" data-tab="web" aria-selected="true">Pagini web</button>
+						<button type="button" role="tab" data-tab="clip" aria-selected="false">Text copiat</button>
+						<button type="button" role="tab" data-tab="doc" aria-selected="false">PDF și Word</button>
+						<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
+						<button type="button" role="tab" data-tab="backup" aria-selected="false">Alte aplicații</button>
+					</div>
+					<div class="panel" data-panel="web"><p class="lead">Lipește adresa unui cântec de pe orice site de acorduri sau partajează pagina către Campfire. Meniurile, reclamele și comentariile ei sunt lăsate deoparte, pe dispozitivul tău.</p></div>
+					<div class="panel" data-panel="clip" hidden><p class="lead">Copiază acorduri și versuri de oriunde și lipește-le. Acordurile rămân deasupra silabelor potrivite, iar secțiunile își păstrează numele.</p></div>
+					<div class="panel" data-panel="doc" hidden><p class="lead">Deschide un PDF, un document Word sau un fișier text simplu ori trage-l peste fereastră, iar cântecul este extras din el.</p></div>
+					<div class="panel" data-panel="cho" hidden><p class="lead">Fișierele ChordPro intră așa cum sunt, pentru că fiecare cântec din Campfire este unul: un simplu fișier text, în care nimic nu rămâne blocat.</p></div>
+					<div class="panel" data-panel="backup" hidden><p class="lead">Mută o bibliotecă întreagă din backupul altei aplicații de cântece, cum ar fi fișierele .sbpbackup și .onsong, cu tot cu listele ei.</p></div>
+				</article>
+	
+				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song">
+					<h2>Coloane care se adaptează textului</h2>
+					<p class="lead">Mărește textul cât ai nevoie ca să-l citești de pe stativ, iar cântecul se așază pe atâtea coloane câte încap la mărimea aceea, pe orice ecran ar fi deschis.</p>
+					<ul class="points">
+						<li>Întorci pagina cu o atingere sau cu o pedală, o pagină întreagă sau câte o coloană.</li>
+						<li>Derularea automată trece prin cântec pe o singură coloană, după durata lui.</li>
+						<li>Un mod doar cu versuri ascunde acordurile pentru soliști vocali.</li>
+					</ul>
+					<div class="controls">
+						<span class="control-label">Ecran</span>
+						<div class="pills" id="shapes">
+							<button type="button" data-shape="laptop" aria-pressed="true">Laptop</button>
+							<button type="button" data-shape="tablet" aria-pressed="false">Tabletă</button>
+							<button type="button" data-shape="phone" aria-pressed="false">Telefon</button>
+						</div>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+					<h2>Editorul vizual</h2>
+					<p class="lead">Corectează un cântec chiar acolo unde stă pe pagină: trage un acord pe litera de care ține și scrie versurile în jurul lui.</p>
+					<ul class="points">
+						<li>Atinge deasupra unei litere ca să adaugi un acord sau atinge un acord ca să-l schimbi.</li>
+						<li>Redenumește, repetă, reordonează și duplică secțiunile.</li>
+						<li>Textul ChordPro e la o atingere distanță, iar orice modificare poate fi anulată.</li>
+						<li>Conectează Dropbox sau Google Drive, iar un cântec salvat ajunge pe celelalte dispozitive ale tale printr-un dosar care îți aparține. Campfire nu are server.</li>
+					</ul>
+				</article>
+	
+				<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
+					<h2>Trusa de unelte a muzicianului</h2>
+					<div class="tabs" role="tablist" data-tabs="tools">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">Acorduri</button>
+						<button type="button" role="tab" data-tab="scales" aria-selected="false">Game</button>
+						<button type="button" role="tab" data-tab="metronome" aria-selected="false">Metronom</button>
+						<button type="button" role="tab" data-tab="tuner" aria-selected="false">Acordor</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">Diagrama fiecărui acord, desenată pentru instrumentul tău și acordajul lui: chitară, ukulele, mandolină, banjo sau claviatură.</p>
+						<ul class="points">
+							<li>Transpune, iar acordurile, diagramele și partitura se schimbă și ele.</li>
+							<li>Fiecare acord are și alte poziții.</li>
+							<li>Litere, notație germană sau latină, numere Nashville, cifre romane sau Sargam.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="scales" hidden>
+						<p class="lead">Fiecare cântec sugerează gamele care i se potrivesc și unde să treci la alta.</p>
+						<ul class="points">
+							<li>Orice gamă și orice mod, în orice tonalitate, pe instrumentul tău.</li>
+							<li>Cu acordurile care țin de fiecare gamă.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="metronome" hidden>
+						<p class="lead">Fiecare cântec își păstrează tempoul, măsura și bătăile accentuate, așa că clicul pornește cu o singură atingere.</p>
+						<ul class="points">
+							<li>Într-un set, tempoul trece la cel al următorului cântec de la măsura următoare.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="tuner" hidden>
+						<p class="lead">Bifează fiecare coardă de îndată ce e acordată. Sunetul e analizat pe dispozitivul tău și nu e niciodată înregistrat.</p>
+						<ul class="points">
+							<li>Chitare cu șase până la douăsprezece corzi, bas, ukulele, mandolină, banjo și vioară, în multe acordaje.</li>
+							<li>Un diapazon între 415 și 466 Hz.</li>
+						</ul>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="backing" data-accent="Green" data-shape="tablet" data-screen="song" data-tab="song">
+					<h2>Piste de acompaniament</h2>
+					<div class="tabs" role="tablist" data-tabs="backing">
+						<button type="button" role="tab" data-tab="song" aria-selected="true">Din cântec</button>
+						<button type="button" role="tab" data-tab="groove" aria-selected="false">Groovebox</button>
+					</div>
+					<div class="panel" data-panel="song">
+						<p class="lead">Scrie acordurile unui cântec ca grilă, măsură cu măsură, iar Campfire pune o trupă să cânte pe ele, sintetizată pe dispozitivul tău.</p>
+						<ul class="points">
+							<li>Stiluri predefinite, de la boom-chuck și bluegrass la reggae, swing, bossa nova și un covor sonor de worship, în 4/4, 3/4 și 6/8.</li>
+							<li>Fiecare secțiune are propriul buton de redare, așa că trupa intră de la strofa sau refrenul la care lucrezi.</li>
+							<li>Măsura care se cântă se aprinde.</li>
+							<li>Mixerul ține minte nivelul fiecărui instrument pe fiecare dispozitiv, așa că poți lăsa deoparte propria ta partidă.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="groove" hidden>
+						<p class="lead">Scrie un ritm propriu pentru un cântec și schimbă-l în timp ce se repetă în buclă. Fiecare schimbare se aude de la timpul următor.</p>
+						<ul class="points">
+							<li>O grilă de pași cu un rând pentru fiecare pistă, fiecare cu instrumentul, butoanele Fără sunet și Solo, și volumul ei.</li>
+							<li>Sub ea, acordurile ca grilă de secțiuni cu nume, cu semne de repetiție.</li>
+							<li>Salvează un ritm propriu sau pornește un cântec nou de la el.</li>
+						</ul>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="share" data-accent="Red" data-shape="phone" data-screen="setlist" data-tab="setlist">
+					<h2>Liste și partajare</h2>
+					<div class="tabs" role="tablist" data-tabs="share">
+						<button type="button" role="tab" data-tab="setlist" aria-selected="true">Liste de cântece</button>
+						<button type="button" role="tab" data-tab="link" aria-selected="false">Partajează ca link</button>
+						<button type="button" role="tab" data-tab="pdf" aria-selected="false">Tipărește ca PDF</button>
+					</div>
+					<div class="panel" data-panel="setlist">
+						<h3 class="pick"><button type="button" data-pick="setlist">Liste de cântece</button></h3>
+						<p class="lead">Cânți un set în ordine, iar următorul cântec e mereu la o atingere distanță.</p>
+						<ul class="points">
+							<li>Tonalitatea, capodastrul și tempoul fiecărui cântec pentru acest set.</li>
+							<li>O numărătoare inversă până la concert și durata totală.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="link" hidden>
+						<h3 class="pick"><button type="button" data-pick="link">Partajează ca link</button></h3>
+						<p class="lead">Partajează un cântec sau un set ca link sau ca un cod QR, păstrat în propriul tău Dropbox sau Google Drive. Deschiderea lui nu necesită niciun cont.</p>
+						<ol class="steps" id="share-steps">
+							<li>Partajează cântecul ca link</li>
+							<li>Trimite-l sau arată codul</li>
+							<li>Scanează-l: Amazing Grace se deschide în Campfire sau în browser</li>
+						</ol>
+					</div>
+					<div class="panel" data-panel="pdf" hidden>
+						<h3 class="pick"><button type="button" data-pick="pdf">Tipărește ca PDF</button></h3>
+						<p class="lead">Tipărește un cântec sau un set întreg ca PDF, cu diagramele acordurilor și partitura.</p>
+						<ul class="points">
+							<li>A4 sau Letter, portret sau peisaj, pe una sau mai multe coloane.</li>
+							<li>Un set se tipărește în ordinea cântecelor.</li>
+						</ul>
+					</div>
+				</article>
+			</div>
+		</div>
 
+		<div class="after" id="after">
 		<section id="features" aria-labelledby="features-title">
 			<h2 id="features-title">Ce mai conține</h2>
-			<p class="lead">Tot ce îi trebuie unui caiet de cântece și nimic care să te încurce.</p>
 			<ul class="features">
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
 					<h3>Căutare și filtrare</h3>
-					<p>Caută după titlu, artist sau etichetă, cu cele mai apropiate rezultate primele, și filtrează după limbă. Selectează mai multe cântece deodată ca să le adaugi într-o listă sau să le partajezi.</p>
+					<p>După titlu, artist sau etichetă, cu cele mai apropiate rezultate primele.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v7l10 10 8-8L11 3H4a1 1 0 0 0-1 1Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
 					<h3>Etichete</h3>
-					<p>Dă cântecelor propriile tale etichete în 14 culori, mai multora deodată, și afișează cântecele care poartă oricare sau toate etichetele alese. Etichetele sunt salvate în fișierele cântecelor.</p>
-				</li>
-				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18m-4-4 4 4-4 4M21 17H3m4-4-4 4 4 4"/></svg>
-					<h3>Partajare</h3>
-					<p>Trimite cântece și liste muzicienilor cu care cânți, ca fișier zip sau ca link pe care îl poate deschide orice utilizator Campfire.</p>
-				</li>
-				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 0 0-14-3L3 9m0-5v5h5M4 15a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg>
-					<h3>Sincronizare prin propriul tău cloud</h3>
-					<p>Editezi un cântec pe laptop și vezi modificarea pe telefon câteva clipe mai târziu. Biblioteca ta stă în spațiul de stocare în cloud pe care îl alegi, Dropbox sau Google Drive, și ajunge acolo direct de pe dispozitivele tale.</p>
+					<p>Propriile tale etichete în 14 culori, salvate în fișierele cântecelor.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
 					<h3>Mod doar citire</h3>
-					<p>Un simplu comutator blochează editarea pe scenă, ca o atingere scăpată să nu schimbe un cântec sau o listă în mijlocul setului.</p>
+					<p>Blochează editarea pe scenă, ca o atingere scăpată să nu schimbe un cântec.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2"/></svg>
 					<h3>Ascunde ce nu folosești</h3>
-					<p>Dezactivează funcțiile de care nu ai nevoie, iar Campfire le ascunde, ca aplicația să rămână simplă și fără distrageri.</p>
+					<p>Dezactivează uneltele de care nu ai nevoie, iar ele dispar de pe ecran.</p>
 				</li>
 			</ul>
 		</section>
@@ -548,6 +481,7 @@ E|-----7-|-8-----|-------|----|
 				</a>
 			</div>
 		</section>
+		</div>
 	</main>
 
 	<footer class="site-footer">
@@ -586,7 +520,55 @@ E|-----7-|-8-----|-------|----|
 		</div>
 	</footer>
 </div>
-<script src="../assets/staves.js?v=b2e67875"></script>
-<script src="../assets/home.js?v=7e832e15"></script>
+<!-- The one screen of the tour that is a screenshot, the PDF export, kept here so that each language's page names its own. It is fetched once its chapter is being read, not with the page. -->
+<template id="tour-export"><picture><source srcset="../assets/screenshots/ro/tablet-export-dark.webp?v=7f408a97" media="(prefers-color-scheme: dark)"><img src="../assets/screenshots/ro/tablet-export-light.webp?v=bf665a35" alt="" loading="lazy"></picture></template>
+<!-- The words the tour puts around its device, kept here so that localize.py translates them with the page. tour.js reads them by name and fills in what stands in braces. -->
+<template id="tour-words">
+	<span data-word="source-web">Un site de acorduri</span>
+	<span data-word="source-clip">Text pe care l-ai copiat</span>
+	<span data-word="source-doc">Un PDF</span>
+	<span data-word="source-cho">Un fișier ChordPro</span>
+	<span data-word="source-backup">Backupul altei aplicații</span>
+	<span data-word="source-phone">Telefonul tău, prin Dropbox</span>
+	<span data-word="backup-file">Backup SongbookPro · Cântece: {songs} · Liste: 1</span>
+	<span data-word="copied">Copiat</span>
+	<span data-word="notes">Notițe</span>
+	<span data-word="drag">Trage acordurile</span>
+	<span data-word="transpose">Transpune</span>
+	<span data-word="written-in">Scris în {key}</span>
+	<span data-word="as-written">Cum e scris</span>
+	<span data-word="chords-as">Notația acordurilor</span>
+	<span data-word="notation-standard">Litere</span>
+	<span data-word="notation-german">Germană</span>
+	<span data-word="notation-latin">Latină</span>
+	<span data-word="notation-nashville">Nashville</span>
+	<span data-word="notation-roman">Romane</span>
+	<span data-word="notation-sargam">Sargam</span>
+	<span data-word="scales-fit">Game care se potrivesc cu acest cântec</span>
+	<span data-word="reference-pitch">Diapazon</span>
+	<span data-word="style-count">{style} · {n} din {total} în {time}</span>
+	<span data-word="play">Pornește</span>
+	<span data-word="stop">Oprește</span>
+	<span data-word="columns-fit">Atâtea coloane câte încap</span>
+	<span data-word="columns-fewer">Coloane mai puține și mai mari</span>
+	<span data-word="smaller">Text mai mic</span>
+	<span data-word="larger">Text mai mare</span>
+	<span data-word="transpose-down">Transpune în jos</span>
+	<span data-word="transpose-up">Transpune în sus</span>
+	<span data-word="slower">Mai lent</span>
+	<span data-word="faster">Mai rapid</span>
+	<span data-word="pitch-lower">Coboară diapazonul</span>
+	<span data-word="pitch-higher">Urcă diapazonul</span>
+	<span data-word="style-previous">Stilul anterior</span>
+	<span data-word="style-next">Stilul următor</span>
+	<span data-word="metronome-start">Pornește metronomul</span>
+	<span data-word="metronome-stop">Oprește metronomul</span>
+</template>
+<script src="../assets/tour-data.js?v=be4ca8a0"></script>
+<script src="../assets/ro/tour-words.js?v=09b73246"></script>
+<script src="../assets/tour-staves.js?v=1270ba09"></script>
+<script src="../assets/tour-ui.js?v=8a72228b"></script>
+<script src="../assets/tour.js?v=8c1d11da"></script>
+<script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

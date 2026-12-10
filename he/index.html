@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="en" class="booting">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
@@ -129,9 +129,9 @@
 				"license": "https://mozilla.org/MPL/2.0/",
 				"image": "https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213",
 				"screenshot": [
-					"https://campfire-songbook.com/assets/screenshots/he/laptop-setlists-light.webp?v=172a1aac",
-					"https://campfire-songbook.com/assets/screenshots/he/tablet-song-light.webp?v=78ef7921",
-					"https://campfire-songbook.com/assets/screenshots/he/phone-songs-light.webp?v=78e8800f"
+					"https://campfire-songbook.com/assets/screenshots/he/laptop-setlists-light.webp?v=47a99fc9",
+					"https://campfire-songbook.com/assets/screenshots/he/tablet-song-light.webp?v=83147a33",
+					"https://campfire-songbook.com/assets/screenshots/he/phone-songs-light.webp?v=f60ad2ed"
 				],
 				"featureList": [
 					"מילים ואקורדים ב־ChordPro",
@@ -159,7 +159,11 @@
 	<link rel="apple-touch-icon" href="../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=f6c30f4d">
+	<link rel="stylesheet" href="../assets/site.css?v=16514119">
+	<link rel="stylesheet" href="../assets/tour.css?v=017db384">
+	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
+	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick, .tour .controls { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
+	<style id="theme-style"></style>
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -228,7 +232,7 @@
 
 	<main id="main">
 		<div class="hero">
-			<p class="cue">שירים&nbsp;<span>·</span> סט־ליסטים&nbsp;<span>·</span> מטרונום&nbsp;<span>·</span> טיונר&nbsp;<span>·</span> אקורדים&nbsp;<span>·</span> סולמות</p>
+			<p class="cue">סט־ליסטים&nbsp;<span>·</span> מטרונום&nbsp;<span>·</span> טיונר&nbsp;<span>·</span> אקורדים&nbsp;<span>·</span> סולמות&nbsp;<span>·</span> ליווי</p>
 			<div>
 				<h1>שירון חינמי למילים ולאקורדים שלכם.</h1>
 				<p class="lede">Campfire עוזר לכם לארגן את הרפרטואר ושומר אותו מוכן לחזרות ולבמה, על כל מסך שממנו אתם מנגנים.</p>
@@ -240,280 +244,209 @@
 				</div>
 				<p class="all-platforms"><a href="#download"><span>כל הגרסאות</span></a></p>
 			</div>
-			<div class="stage">
+			<div class="stage" id="stage">
 				<div class="laptop"><div class="lid"><picture class="screen">
-					<source srcset="../assets/screenshots/he/laptop-setlists-dark.webp?v=ee2ab0f6" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/he/laptop-setlists-light.webp?v=172a1aac" width="1200" height="753" fetchpriority="high" alt="סט־ליסטים ב־MacBook, כל אחד עם השירים שלו, הטונליות, הטמפו והאורך שלהם, ומשך הסט.">
+					<source srcset="../assets/screenshots/he/laptop-setlists-dark.webp?v=a0530f4c" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/he/laptop-setlists-light.webp?v=47a99fc9" width="1200" height="753" fetchpriority="high" alt="סט־ליסטים ב־MacBook, כל אחד עם השירים שלו, הטונליות, הטמפו והאורך שלהם, ומשך הסט.">
 				</picture></div><div class="base"></div></div>
-				<div class="tablet"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/he/tablet-song-dark.webp?v=e13f08e0" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/he/tablet-song-light.webp?v=78ef7921" width="1200" height="900" alt="שיר ב־iPad, עם דיאגרמות האקורדים והבתים שלו בטורים.">
+				<div class="tablet"><div class="frame" id="hero-frame"><picture class="screen">
+					<source srcset="../assets/screenshots/he/tablet-song-dark.webp?v=ff551b0a" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/he/tablet-song-light.webp?v=83147a33" width="1200" height="900" alt="שיר ב־iPad, עם דיאגרמות האקורדים והבתים שלו בטורים.">
 				</picture></div></div>
 				<div class="phone"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/he/phone-songs-dark.webp?v=c00313f4" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/he/phone-songs-light.webp?v=78e8800f" width="450" height="978" alt="רשימת השירים ב־iPhone, מקובצת לפי אמן, עם תגיות על כל שיר.">
+					<source srcset="../assets/screenshots/he/phone-songs-dark.webp?v=aa28f498" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/he/phone-songs-light.webp?v=f60ad2ed" width="450" height="978" alt="רשימת השירים ב־iPhone, מקובצת לפי אמן, עם תגיות על כל שיר.">
 				</picture></div></div>
 			</div>
 		</div>
-
-		<ul class="highlights">
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M1 18.5h15"/><rect x="18" y="9" width="5" height="10" rx="1.2"/></svg><h2>כל הפלטפורמות</h2><p>Android, iOS, iPadOS, Windows, macOS, Linux והדפדפן.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/><circle cx="12" cy="19.5" r="1"/></svg><h2>עובד אופליין</h2><p>השירים שמורים במכשיר שלכם, כך שמקום הופעה בלי קליטה הוא לא בעיה.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.9-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h2>ממשק נקי</h2><p>שום דבר על המסך מלבד השיר. בהיר, כהה או ספיה, בצבע ההדגשה שתבחרו.</p></li>
-			<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><h2>בלי פרסומות, בלי חשבון</h2><p>גם בלי מעקב, מנוי, רכישות מתוך האפליקציה או הגבלה על מספר השירים.</p></li>
-		</ul>
-
-		<section class="split reverse media-wide" aria-labelledby="playing-title">
-			<div>
-				<h2 id="playing-title">טורים שמתאימים את עצמם לגודל הטקסט</h2>
-				<p class="lead">הגדילו את הטקסט כמה שצריך כדי לקרוא אותו מהכן, והשיר יתפרס על כמה טורים שנכנסים בגודל הזה.</p>
-				<ul class="points">
-					<li>דפדוף בהקשה או בדוושת דפדוף, עמוד שלם או טור אחד בכל פעם.</li>
-					<li>דיאגרמות האקורדים מופיעות מתחת לשיר, או לצדו במסך רחב, ומודגשות לפי החלק שאתם קוראים.</li>
-					<li>גלילה אוטומטית מציגה את השיר בטור אחד, מתוזמנת לאורך שלו, במהירות שאפשר לכוונן.</li>
-					<li>מצב מילים בלבד מסתיר את האקורדים בשביל מי שרק שרים.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="laptop"><div class="lid"><div class="slides demo" id="text-size-slides">
-					<picture class="screen">
-						<source srcset="../assets/screenshots/he/laptop-song-100-dark.webp?v=6789fd04" media="(prefers-color-scheme: dark)">
-						<img src="../assets/screenshots/he/laptop-song-100-light.webp?v=3689d9c8" width="1200" height="753" loading="lazy" alt="שיר ב־MacBook בגודל הטקסט הרגיל, בארבעה טורים ליד הדיאגרמות של האקורדים שלו.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/he/laptop-song-120-dark.webp?v=07f4cce3" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/he/laptop-song-120-light.webp?v=5d9057c7" width="1200" height="753" loading="lazy" alt="אותו שיר עם טקסט בגודל 120%, בשלושה טורים.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/he/laptop-song-150-dark.webp?v=a5c3ce3d" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/he/laptop-song-150-light.webp?v=0b8ca0ec" width="1200" height="753" loading="lazy" alt="אותו שיר עם טקסט בגודל 150%, בשלושה טורים.">
-					</picture>
-					<picture class="screen" aria-hidden="true">
-						<source data-srcset="../assets/screenshots/he/laptop-song-200-dark.webp?v=54c3ec16" media="(prefers-color-scheme: dark)">
-						<img data-src="../assets/screenshots/he/laptop-song-200-light.webp?v=d8f78fef" width="1200" height="753" loading="lazy" alt="אותו שיר עם טקסט בגודל 200%, בשני טורים.">
-					</picture>
-				</div></div><div class="base"></div></div>
-				<div class="slider" role="group" aria-label="גודל טקסט">
-					<span class="slider-label" id="text-size-label">הזיזו את המחוון כדי לשנות את גודל הטקסט</span>
-					<input type="range" min="0" max="3" step="1" value="0" aria-labelledby="text-size-label" aria-controls="text-size-slides" aria-valuetext="100%" data-values="100%,120%,150%,200%">
-				</div>
-			</div>
-		</section>
-
-		<section class="split media-wide" aria-labelledby="editor-title">
-			<div>
-				<h2 id="editor-title">ייבוא ועריכה</h2>
-				<p class="lead">הביאו את השירים שכבר יש לכם, מכל אתר או קובץ, וסדרו אותם בעורך.</p>
-				<ul class="points">
-					<li>הדביקו שיר מכל אתר, או פשוט שתפו את הקישור לדף, ורק השיר עצמו נכנס.</li>
-					<li>ייבוא קובצי טקסט, PDF, מסמכי Word, ארכיוני zip וגיבויים מאפליקציות אחרות.</li>
-					<li>העורך מסמן טעויות ומציג תצוגה מקדימה חיה בזמן ההקלדה.</li>
-					<li>הוספת תמונות לשיר, למשל צילום של התווים, וצירוף PDF, הקלטה או סרטון אליו.</li>
-					<li>חיפוש האלבום, השנה, הכותבים ותמונת העטיפה של שיר ברשת.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="laptop"><div class="lid"><picture class="screen">
-					<source srcset="../assets/screenshots/he/laptop-import-dark.webp?v=6a0feb41" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/he/laptop-import-light.webp?v=dafaf4c0" width="1200" height="753" loading="lazy" alt="שיר מיובא בעורך ב־MacBook, עם טעות מסומנת והתצוגה המקדימה החיה שלו לצדו.">
-				</picture></div><div class="base"></div></div>
-			</div>
-		</section>
-
-		<section class="split reverse media-wide" aria-labelledby="setlists-title">
-			<div>
-				<h2 id="setlists-title">סט־ליסטים ושיתוף</h2>
-				<p class="lead">נגנו סט לפי הסדר, כשהשיר הבא תמיד במרחק הקשה אחת.</p>
-				<ul class="points">
-					<li>סט־ליסט שומר את הטונליות, הקאפו והטמפו של כל אחד מהשירים שלו.</li>
-					<li>האפליקציה סופרת לאחור עד תאריך ההופעה ומחשבת את משך הסט.</li>
-					<li>הדפיסו שירים או את כל הסט מקובץ PDF, עם סדר השירים.</li>
-					<li>שלחו סט למשתמשי Campfire אחרים כקובץ zip, או כקישור עם קוד QR שסורקים כדי לפתוח אותו.</li>
-				</ul>
-			</div>
-			<div class="pair">
-				<div class="tablet"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/he/tablet-export-dark.webp?v=b03a0036" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/he/tablet-export-light.webp?v=c5988cee" width="1200" height="900" loading="lazy" alt="שיר ששותף כ־PDF ב־iPad, עם תצוגה מקדימה של העמוד לצד האפשרויות.">
-				</picture></div></div>
-				<div class="phone"><div class="frame"><picture class="screen">
-					<source srcset="../assets/screenshots/he/phone-setlist-dark.webp?v=f2dd21ca" media="(prefers-color-scheme: dark)">
-					<img src="../assets/screenshots/he/phone-setlist-light.webp?v=0690c34e" width="450" height="978" loading="lazy" alt="סט־ליסט ב־iPhone, עם הטונליות, הטמפו והאורך של כל שיר, משך הסט והימים שנותרו עד ההופעה.">
-				</picture></div></div>
-			</div>
-		</section>
-
-		<section class="split media-wide" aria-labelledby="metronome-title">
-			<div>
-				<h2 id="metronome-title">מטרונום וטיונר</h2>
-				<p class="lead">כל שיר שומר את הטמפו, המשקל וההדגשות שלו, כך שהקליק מתחיל ממסך השיר בהקשה אחת.</p>
-				<ul class="points">
-					<li>בתוך סט, הטמפו מתחלף לזה של השיר הבא בתיבה הבאה.</li>
-					<li>המטרונום עוקב גם אחרי שינויי טמפו שכתובים בתוך השיר.</li>
-					<li>הטיונר נפתח מעל השיר שאתם עומדים לנגן ומסמן כל מיתר ברגע שהוא מכוון.</li>
-					<li>הצליל מנותח במכשיר שלכם ולעולם לא מוקלט.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="slides" id="practice-slides">
-					<div class="pair flip">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/he/tablet-song-metronome-dark.webp?v=a989d091" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/he/tablet-song-metronome-light.webp?v=fec47a28" width="1200" height="900" loading="lazy" alt="שיר ב־iPad עם המטרונום מנגן.">
-						</picture><span class="beats" style="--beats-light: url(/assets/screenshots/he/tablet-song-metronome-beats-light.webp?v=a5d80c49); --beats-dark: url(/assets/screenshots/he/tablet-song-metronome-beats-dark.webp?v=addeeb1c)" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/he/phone-metronome-dark.webp?v=119d1fae" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/he/phone-metronome-light.webp?v=fcd9bc9c" width="450" height="978" loading="lazy" alt="הלשונית “מטרונום” ב־iPhone, עם הטמפו, הפעמות של התיבה וההגדרות שלה.">
-						</picture><span class="beats" style="--beats-light: url(/assets/screenshots/he/phone-metronome-beats-light.webp?v=9654ad18); --beats-dark: url(/assets/screenshots/he/phone-metronome-beats-dark.webp?v=10c0508e)" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div></div>
-					</div>
-					<div class="pair flip" aria-hidden="true">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/he/tablet-song-tuner-dark.webp?v=ad60fbce" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/he/tablet-song-tuner-light.webp?v=30d5a6fb" width="1200" height="900" loading="lazy" alt="שיר ב־iPad עם הטיונר פתוח מעליו, ומיתר ה־E הנמוך של גיטרה נשמע גבוה ב־9 סנט.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/he/phone-tuner-dark.webp?v=0b13bf91" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/he/phone-tuner-light.webp?v=318d763b" width="450" height="978" loading="lazy" alt="הלשונית “טיונר” ב־iPhone, מיתר ה־A של גיטרה נשמע נמוך ב־14 סנט וה־E הנמוך כבר מכוון.">
-						</picture></div></div>
-					</div>
-				</div>
-				<div class="slides-nav" role="group" aria-label="צילומי מסך"><span>
-					<button type="button" aria-controls="practice-slides" aria-pressed="true">מטרונום</button>
-					<button type="button" aria-controls="practice-slides" aria-pressed="false">טיונר</button>
-				</span></div>
-			</div>
-		</section>
-
-		<section class="split reverse media-wide" aria-labelledby="instrument-title">
-			<div>
-				<h2 id="instrument-title">אקורדים וסולמות</h2>
-				<p class="lead">בחרו את הכלי שלכם פעם אחת, ודיאגרמות האקורדים של כל שיר יצוירו בשבילו: גיטרה, יוקלילי, מנדולינה, בנג׳ו או קלידים.</p>
-				<ul class="points">
-					<li>הדיאגרמות והטאבים עוקבים אחרי הכיוון שבו אתם מנגנים, מ־Drop D ועד Open G.</li>
-					<li>חפשו במאגר האקורדים לפי טונליות או שם, וראו סולמות מומלצים לכל אקורד.</li>
-					<li>הלשונית “סולמות” מציירת כל סולם ומודוס בכל טונליות, מפנטטוני ובלוז ועד ביבופ, סולמות סימטריים וסולמות מרחבי העולם, על כל צוואר בכל כיוון, או על הקלידים.</li>
-					<li>כל שיר מציע את הסולמות שמתאימים לו, ואיפה לעבור לסולם אחר.</li>
-				</ul>
-			</div>
-			<div>
-				<div class="slides" id="instrument-slides">
-					<div class="pair">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/he/tablet-song-chord-shape-dark.webp?v=e27d7432" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/he/tablet-song-chord-shape-light.webp?v=4e2aea8b" width="1200" height="900" loading="lazy" alt="I’m Gonna Be (500 Miles) ב־iPad, עם הצורות של אקורד B בגיטרה מוצעות מעל השיר.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/he/phone-chords-dark.webp?v=17e2e421" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/he/phone-chords-light.webp?v=0549fe5b" width="450" height="978" loading="lazy" alt="הלשונית “אקורדים” ב־iPhone, עם האקורדים של C ביוקלילי.">
-						</picture></div></div>
-					</div>
-					<div class="pair" aria-hidden="true">
-						<div class="tablet"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/he/tablet-song-scales-dark.webp?v=45f5daa1" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/he/tablet-song-scales-light.webp?v=90c7330e" width="1200" height="900" loading="lazy" alt="I'm Gonna Be (500 Miles) ב־iPad, עם הצעות הסולמות שלו מתחת לשיר, וסולם E מז׳ור מצויר על צוואר גיטרה מעליו.">
-						</picture></div></div>
-						<div class="phone"><div class="frame"><picture class="screen">
-							<source srcset="../assets/screenshots/he/phone-scales-dark.webp?v=a02cfb18" media="(prefers-color-scheme: dark)">
-							<img src="../assets/screenshots/he/phone-scales-light.webp?v=00defcfc" width="450" height="978" loading="lazy" alt="הלשונית “סולמות” ב־iPhone, עם הסולמות הנפוצים של A בגיטרה.">
-						</picture></div></div>
-					</div>
-				</div>
-				<div class="slides-nav" role="group" aria-label="צילומי מסך"><span>
-					<button type="button" aria-controls="instrument-slides" aria-pressed="true">אקורדים</button>
-					<button type="button" aria-controls="instrument-slides" aria-pressed="false">סולמות</button>
-				</span></div>
-			</div>
-		</section>
-
-		<section aria-labelledby="chords-title">
-			<h2 id="chords-title">כתיב אקורדים</h2>
-			<p class="lead">הציגו אקורדים באותיות, בכתיב גרמני או לטיני, במספרי נאשוויל, בספרות רומיות או ב־Sargam, בכל טונליות. מנגינות שכתובות ב<a href="https://www.abcnotation.com" target="_blank" rel="noopener">כתיב ABC</a> מוצגות כתווים, וטאבים מזיזים את השריגים שלהם יחד עם הטונליות. מתחת לכל זה, כל שיר הוא קובץ טקסט <a href="https://www.chordpro.org" target="_blank" rel="noopener">ChordPro</a> רגיל, כך ששום דבר לא נעול. נסו את זה על הדוגמה שלמטה.</p>
-			<div class="chordpro">
-				<div class="source">
-					<pre id="chordpro-source"># .cho – קובץ גולמי
-{title: Amazing Grace}
-{artist: John Newton}
-{key: G}
-{start_of_abc}
-X:1
-M:3/4
-K:G
-D2|"G"G4BG|"G7"B4A2|"C"G4E2|
-w:A-ma-zing_ grace how sweet the
-"G"D4D2|G4BG|"Em"B4A2|"D"d6|]
-w:sound that saved a_ wretch like me
-{end_of_abc}
-{start_of_verse}
-I [G]once was [G7]lost, but [C]now am [G]found
-Was [G]blind, but [D7]now I [G]see
-{end_of_verse}
-{start_of_tab: Outro}
-   G       C       D7      G
-G|-------|-------|-------|----|
-D|-5-----|-----5-|---7---|----|
-A|---5---|---7---|-5---9-|-10-|
-E|-----7-|-8-----|-------|----|
-{end_of_tab}</pre>
-				</div>
-				<span class="conversion-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></span>
-				<div class="rendered">
-					<div class="song-heading">
-						<div translate="no">
-							<p class="song-title">Amazing Grace</p>
-							<p class="song-artist">John Newton</p>
+		<div class="tour" id="tour">
+			<div class="device-col" id="device-col">
+				<div class="device-slot" id="device-slot">
+					<div class="device" id="device" data-shape="tablet">
+						<div class="screen" id="screen" aria-hidden="true">
+							<span class="chip" id="chip"></span>
 						</div>
-						<span class="transpose" role="group" aria-label="העברת הטונליות של הדוגמה" hidden>
-							<button type="button" data-step="-1" aria-label="חצי טון למטה">−</button>
-							<button type="button" class="reset" id="transpose-value" aria-label="איפוס הטונליות" aria-live="polite">-3 · E</button>
-							<button type="button" data-step="1" aria-label="חצי טון למעלה">+</button>
-						</span>
-						<span class="notation" role="group" aria-label="כתיב האקורדים של הדוגמה" hidden>
-							<button type="button" data-notation="standard" aria-pressed="true">רגיל</button>
-							<button type="button" data-notation="german" aria-pressed="false">גרמני</button>
-							<button type="button" data-notation="latin" aria-pressed="false">לטיני</button>
-							<button type="button" data-notation="nashville" aria-pressed="false">נאשוויל</button>
-							<button type="button" data-notation="roman" aria-pressed="false">רומי</button>
-							<button type="button" data-notation="sargam" aria-pressed="false">Sargam</button>
-						</span>
+						<div class="base"></div>
 					</div>
-					<div class="sheet" id="chordpro-sheet"><p class="section-label" data-section="abc">תווים</p><div class="staff" translate="no"><svg viewBox="0 0 460 81.36"><defs><path id="stdef" fill="none" stroke="currentColor" d="m0 0h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0m-458.0 -6.00h458.0"/></defs><use x="0.0" y="47.0" href="#stdef"/><path fill="none" stroke="currentColor" stroke-width="1" d="M76.7 53.0m-6.11 0h12.22m333.26 0h12.22"/><path fill="none" stroke="currentColor" stroke-width="1" d="M112.5 47.0v-24.0M238.9 47.0v-24.0M348.5 47.0v-24.0M458.0 47.0v-24.0"/><path d="m185.2 21.0l30.9 4.1v3.2l-30.9 -4.1z"/><text x="4.0,25.0,30.5,36.0,41.5,53.0,53.0,73.0,121.5,178.3,208.5,252.1,308.9,361.7,418.5"y="41.0,23.0,32.0,20.0,29.0,29.0,41.0,56.0,47.0,41.0,47.0,41.0,44.0,47.0,53.0">&#xe050;&#xe262;&#xe262;&#xe262;&#xe262;&#xe083;&#xe084;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a3;&#xe0a4;</text><path fill="none" stroke="currentColor" d="M80.2 56.0v-21.0M128.8 47.0v-21.0M185.5 41.0v-19.0M215.7 47.0v-21.0M259.4 41.0v-21.0M316.1 44.0v-21.0M369.0 47.0v-21.0M425.7 53.0v-21.0"/><g transform="translate(0,47.0)"><text class="lyr" x="72.0" y="28.5">A</text><text class="lyr" x="97.63" y="28.49">-</text><text class="lyr" x="115.5" y="28.5">ma</text><text class="lyr" x="152.54" y="28.49">-</text><text class="lyr" x="169.1" y="28.5">zing</text><path fill="none" stroke="currentColor" stroke-width="0.8" d="m204.4 27.5h17.6"/><text class="lyr" x="241.9" y="28.5">grace</text><text class="lyr" x="299.7" y="28.5">how</text><text class="lyr" x="351.5" y="28.5">sweet</text><text class="lyr" x="412.4" y="28.5">the</text><text class="gch" x="121.0" y="-32.5">E</text><text class="gch" x="248.1" y="-32.5">E7</text><text class="gch" x="361.2" y="-32.5">A</text></g></svg><svg viewBox="0 0 460 87.36"><g transform="translate(0.0, 53.0)"><path fill="none" stroke="currentColor" d="m0 0h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9m-450.9 -6.00h450.9"/></g><path fill="none" stroke="currentColor" stroke-width="1" d="M66.0 59.0m-6.50 0h13.00m42.49 0h12.22"/><path fill="none" stroke="currentColor" stroke-width="1" d="M155.9 53.0v-24.0M283.3 53.0v-24.0M390.2 53.0v-24.0M444.9 53.0v-24.0"/><path fill="none" stroke="currentColor" stroke-width="3" d="M449.4 53.0v-24.0"/><path d="m231.1 27.0l30.0 4.1v3.2l-30.0 -4.1z"/><text x="4.0,25.0,30.5,36.0,41.5,62.2,117.4,169.1,224.3,253.6,296.5,351.7,399.1,408.5"y="47.0,29.0,38.0,26.0,35.0,62.0,62.0,53.0,47.0,53.0,47.0,50.0,41.0,38.0">&#xe050;&#xe262;&#xe262;&#xe262;&#xe262;&#xe0a3;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a4;&#xe0a3;&#xe0a4;&#xe0a3;&#xe1e7;</text><path fill="none" stroke="currentColor" d="M69.5 62.0v-21.0M124.6 62.0v-21.0M176.4 53.0v-21.0M231.5 47.0v-19.0M260.8 53.0v-21.0M303.8 47.0v-21.0M358.9 50.0v-21.0M406.4 41.0v-21.0"/><g transform="translate(0,53.0)"><text class="lyr" x="52.0" y="28.5">sound</text><text class="lyr" x="109.4" y="28.5">that</text><text class="lyr" x="158.9" y="28.5">saved</text><text class="lyr" x="224.1" y="28.5">a</text><path fill="none" stroke="currentColor" stroke-width="0.8" d="m236.9 27.5h30.2"/><text class="lyr" x="286.3" y="28.5">wretch</text><text class="lyr" x="344.8" y="28.5">like</text><text class="lyr" x="393.2" y="28.5">me</text><text class="gch" x="61.7" y="-38.5">E</text><text class="gch" x="292.3" y="-38.5">C&#x266f;m</text><text class="gch" x="398.7" y="-38.5">B</text></g></svg></div><p class="section-label" data-section="verse">בית</p><div class="line" translate="no"><span class="segment"><b></b>I </span><span class="segment"><b>E</b>once was </span><span class="segment"><b>E7</b>lost, but </span><span class="segment"><b>A</b>now am </span><span class="segment"><b>E</b>found</span></div><div class="line" translate="no"><span class="segment"><b></b>Was </span><span class="segment"><b>E</b>blind, but </span><span class="segment"><b>B7</b>now I </span><span class="segment"><b>E</b>see</span></div><p class="section-label" translate="no">Outro</p><div class="tab" translate="no"><svg viewBox="0 0 260.4 58.8" style="width: 16.27em"><text class="chord" x="26.0" y="12">E</text><text class="chord" x="95.5" y="12">A</text><text class="chord" x="164.9" y="12">B7</text><text class="chord" x="234.4" y="12">E</text><text class="string" x="10.0" y="28.0">G</text><path d="M13.0 24.0H256.1"></path><text class="string" x="10.0" y="37.6">D</text><path d="M13.0 33.6H256.1"></path><text class="string" x="10.0" y="47.2">A</text><path d="M13.0 43.2H256.1"></path><text class="string" x="10.0" y="56.8">E</text><path d="M13.0 52.8H256.1"></path><path d="M13.0 24V52.8"></path><path d="M82.5 24V52.8"></path><path d="M151.9 24V52.8"></path><path d="M221.3 24V52.8"></path><path d="M256.1 24V52.8"></path><text class="fret" x="30.4" y="37.6">2</text><text class="fret" x="134.5" y="37.6">2</text><text class="fret" x="186.6" y="37.6">4</text><text class="fret" x="47.7" y="47.2">2</text><text class="fret" x="117.2" y="47.2">4</text><text class="fret" x="169.3" y="47.2">2</text><text class="fret" x="204.0" y="47.2">6</text><text class="fret" x="238.7" y="47.2">7</text><text class="fret" x="65.1" y="56.8">4</text><text class="fret" x="99.8" y="56.8">5</text></svg></div></div>
 				</div>
+				<svg class="wire" id="wire" aria-hidden="true"><path id="wire-line"/></svg>
+				<div class="ring" id="ring"></div>
 			</div>
-		</section>
+	
+			<div class="tour-copy">
+				<ul class="highlights">
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M1 18.5h15"/><rect x="18" y="9" width="5" height="10" rx="1.2"/></svg><h2>כל הפלטפורמות</h2><p>Android, iOS, iPadOS, Windows, macOS, Linux והדפדפן.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/><circle cx="12" cy="19.5" r="1"/></svg><h2>עובד אופליין</h2><p>השירים שמורים במכשיר שלכם, כך שמקום הופעה בלי קליטה הוא לא בעיה.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.9-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h2>ממשק נקי</h2><p>שום דבר על המסך מלבד השיר. בהיר, כהה או ספיה, בצבע ההדגשה שתבחרו.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><h2>בלי פרסומות, בלי חשבון</h2><p>גם בלי מעקב, מנוי, רכישות מתוך האפליקציה או הגבלה על מספר השירים.</p></li>
+				</ul>
+				<article class="chapter" data-key="import" data-accent="Teal" data-shape="tablet" data-screen="lib" data-tab="web">
+					<h2>הביאו את השירים שלכם</h2>
+					<div class="tabs auto" role="tablist" data-tabs="import">
+						<button type="button" role="tab" data-tab="web" aria-selected="true">דפי אינטרנט</button>
+						<button type="button" role="tab" data-tab="clip" aria-selected="false">טקסט שהועתק</button>
+						<button type="button" role="tab" data-tab="doc" aria-selected="false">PDF ו־Word</button>
+						<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
+						<button type="button" role="tab" data-tab="backup" aria-selected="false">אפליקציות אחרות</button>
+					</div>
+					<div class="panel" data-panel="web"><p class="lead">הדביקו כתובת של שיר מכל אתר אקורדים, או שתפו את הדף אל Campfire. התפריטים, הפרסומות והתגובות נשארים בחוץ, והכול נעשה במכשיר שלכם.</p></div>
+					<div class="panel" data-panel="clip" hidden><p class="lead">העתיקו אקורדים ומילים מכל מקום והדביקו אותם. האקורדים נשארים מעל ההברות הנכונות, והקטעים שומרים על השמות שלהם.</p></div>
+					<div class="panel" data-panel="doc" hidden><p class="lead">פתחו קובץ PDF, מסמך Word או קובץ טקסט רגיל, או גררו אותו אל החלון, והשיר נקרא מתוכו.</p></div>
+					<div class="panel" data-panel="cho" hidden><p class="lead">קובצי ChordPro נכנסים כמו שהם, כי כל שיר ב־Campfire הוא קובץ כזה: קובץ טקסט רגיל שלא נועל אתכם לשום דבר.</p></div>
+					<div class="panel" data-panel="backup" hidden><p class="lead">העבירו ספרייה שלמה מגיבוי של אפליקציית שירון אחרת, למשל מקובצי ‎.sbpbackup ו־‎.onsong, יחד עם הסטים שלה.</p></div>
+				</article>
+	
+				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song">
+					<h2>טורים שמתאימים את עצמם לגודל הטקסט</h2>
+					<p class="lead">הגדילו את הטקסט כמה שצריך כדי לקרוא אותו מהכן, והשיר יתפרס על כמה טורים שנכנסים בגודל הזה, בכל מסך שבו הוא פתוח.</p>
+					<ul class="points">
+						<li>דפדוף בהקשה או בדוושת דפדוף, עמוד שלם או טור אחד בכל פעם.</li>
+						<li>גלילה אוטומטית מציגה את השיר בטור אחד, מתוזמנת לאורך שלו.</li>
+						<li>מצב מילים בלבד מסתיר את האקורדים בשביל מי שרק שרים.</li>
+					</ul>
+					<div class="controls">
+						<span class="control-label">מסך</span>
+						<div class="pills" id="shapes">
+							<button type="button" data-shape="laptop" aria-pressed="true">מחשב נייד</button>
+							<button type="button" data-shape="tablet" aria-pressed="false">טאבלט</button>
+							<button type="button" data-shape="phone" aria-pressed="false">טלפון</button>
+						</div>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+					<h2>העורך החזותי</h2>
+					<p class="lead">תקנו שיר במקום שבו הוא מופיע בעמוד: גררו אקורד אל האות שהוא שייך לה, והקלידו את המילים סביבו.</p>
+					<ul class="points">
+						<li>הקישו מעל אות כדי להוסיף אקורד, או הקישו על אקורד כדי לשנות אותו.</li>
+						<li>שינוי שם, חזרה, סידור מחדש ושכפול של קטעים.</li>
+						<li>טקסט ה־ChordPro נמצא במרחק הקשה אחת, וכל עריכה אפשר לבטל.</li>
+						<li>חברו את Dropbox או את Google Drive, ושיר שנשמר מגיע למכשירים האחרים שלכם דרך תיקייה ששייכת לכם. ל־Campfire אין שרת.</li>
+					</ul>
+				</article>
+	
+				<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
+					<h2>ארגז הכלים של המוזיקאי</h2>
+					<div class="tabs" role="tablist" data-tabs="tools">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">אקורדים</button>
+						<button type="button" role="tab" data-tab="scales" aria-selected="false">סולמות</button>
+						<button type="button" role="tab" data-tab="metronome" aria-selected="false">מטרונום</button>
+						<button type="button" role="tab" data-tab="tuner" aria-selected="false">טיונר</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">דיאגרמה לכל אקורד, מצוירת לכלי שלכם ולכיוון שלו: גיטרה, יוקלילי, מנדולינה, בנג׳ו או קלידים.</p>
+						<ul class="points">
+							<li>העבירו טונליות, והאקורדים, הדיאגרמות והתווים משתנים בהתאם.</li>
+							<li>לכל אקורד יש צורות חלופיות.</li>
+							<li>אותיות, כתיב גרמני, כתיב לטיני, מספרי נאשוויל, ספרות רומיות או Sargam.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="scales" hidden>
+						<p class="lead">כל שיר מציע את הסולמות שמתאימים לו, ואיפה לעבור לסולם אחר.</p>
+						<ul class="points">
+							<li>כל סולם ומודוס, בכל טונליות, על הכלי שלכם.</li>
+							<li>עם האקורדים ששייכים לכל סולם.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="metronome" hidden>
+						<p class="lead">כל שיר שומר את הטמפו, המשקל וההדגשות שלו, כך שהקליק מתחיל בהקשה אחת.</p>
+						<ul class="points">
+							<li>בתוך סט, הטמפו מתחלף לזה של השיר הבא בתיבה הבאה.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="tuner" hidden>
+						<p class="lead">מסמן כל מיתר ברגע שהוא מכוון. הצליל מנותח במכשיר שלכם ולעולם לא מוקלט.</p>
+						<ul class="points">
+							<li>גיטרות עם שישה עד שנים־עשר מיתרים, בס, יוקלילי, מנדולינה, בנג׳ו וכינור, בכיוונים רבים.</li>
+							<li>גובה ייחוס בין 415 ל־466 הרץ.</li>
+						</ul>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="backing" data-accent="Green" data-shape="tablet" data-screen="song" data-tab="song">
+					<h2>רצועות ליווי</h2>
+					<div class="tabs" role="tablist" data-tabs="backing">
+						<button type="button" role="tab" data-tab="song" aria-selected="true">מהשיר</button>
+						<button type="button" role="tab" data-tab="groove" aria-selected="false">Groovebox</button>
+					</div>
+					<div class="panel" data-panel="song">
+						<p class="lead">כתבו את האקורדים של שיר כטבלה, תיבה אחר תיבה, ו־Campfire מנגן מתחתיהם להקה שמסונתזת במכשיר שלכם.</p>
+						<ul class="points">
+							<li>סגנונות מובנים, מבום־צ׳אק ובלוגראס ועד רגאיי, סווינג, בוסה נובה ופד לשירי הלל, במשקלים 4/4, 3/4 ו־6/8.</li>
+							<li>לכל קטע יש כפתור הפעלה משלו, כך שהלהקה נכנסת מהבית או מהפזמון שאתם עובדים עליו.</li>
+							<li>התיבה שמתנגנת מוארת.</li>
+							<li>המיקסר זוכר את הרמה של כל כלי בכל מכשיר בנפרד, כך שאפשר להשאיר בחוץ את התפקיד שלכם.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="groove" hidden>
+						<p class="lead">כתבו לשיר קצב משלכם ושנו אותו בזמן שהוא מתנגן בלופ. כל שינוי נשמע מהפעמה הבאה.</p>
+						<ul class="points">
+							<li>רשת צעדים עם שורה לכל ערוץ, ולכל ערוץ כלי, השתקה, סולו ועוצמת קול משלו.</li>
+							<li>מתחתיה, האקורדים כתרשים של קטעים עם שמות, עם סימני חזרה.</li>
+							<li>שמרו קצב משלכם, או התחילו ממנו שיר חדש.</li>
+						</ul>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="share" data-accent="Red" data-shape="phone" data-screen="setlist" data-tab="setlist">
+					<h2>סט־ליסטים ושיתוף</h2>
+					<div class="tabs" role="tablist" data-tabs="share">
+						<button type="button" role="tab" data-tab="setlist" aria-selected="true">סט־ליסטים</button>
+						<button type="button" role="tab" data-tab="link" aria-selected="false">שיתוף כקישור</button>
+						<button type="button" role="tab" data-tab="pdf" aria-selected="false">הדפסה ל־PDF</button>
+					</div>
+					<div class="panel" data-panel="setlist">
+						<h3 class="pick"><button type="button" data-pick="setlist">סט־ליסטים</button></h3>
+						<p class="lead">נגנו סט לפי הסדר, כשהשיר הבא תמיד במרחק הקשה אחת.</p>
+						<ul class="points">
+							<li>הטונליות, הקאפו והטמפו של כל שיר בסט הזה.</li>
+							<li>ספירה לאחור עד ההופעה, ומשך הסט.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="link" hidden>
+						<h3 class="pick"><button type="button" data-pick="link">שיתוף כקישור</button></h3>
+						<p class="lead">שתפו שיר או סט כקישור או כקוד QR, שנשמרים ב־Dropbox או ב־Google Drive שלכם. כדי לפתוח אותו לא צריך חשבון.</p>
+						<ol class="steps" id="share-steps">
+							<li>שתפו את השיר כקישור</li>
+							<li>שלחו אותו, או הציגו את הקוד</li>
+							<li>סרקו אותו: Amazing Grace נפתח ב־Campfire או בדפדפן</li>
+						</ol>
+					</div>
+					<div class="panel" data-panel="pdf" hidden>
+						<h3 class="pick"><button type="button" data-pick="pdf">הדפסה ל־PDF</button></h3>
+						<p class="lead">הדפיסו שיר או סט שלם כ־PDF, עם דיאגרמות האקורדים והתווים שלו.</p>
+						<ul class="points">
+							<li>A4 או Letter, לאורך או לרוחב, בטור אחד או בכמה טורים.</li>
+							<li>סט מודפס לפי סדר ההופעה.</li>
+						</ul>
+					</div>
+				</article>
+			</div>
+		</div>
 
+		<div class="after" id="after">
 		<section id="features" aria-labelledby="features-title">
 			<h2 id="features-title">מה עוד יש בו</h2>
-			<p class="lead">כל מה ששירון צריך, ושום דבר שמפריע.</p>
 			<ul class="features">
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
 					<h3>חיפוש וסינון</h3>
-					<p>חיפוש לפי שם, אמן או תגית, עם ההתאמות הקרובות ביותר קודם, וסינון לפי שפה. בחרו הרבה שירים בבת אחת כדי להוסיף אותם לסט־ליסט או לשתף אותם.</p>
+					<p>לפי שם, אמן או תגית, עם ההתאמות הקרובות ביותר קודם.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v7l10 10 8-8L11 3H4a1 1 0 0 0-1 1Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>
 					<h3>תגיות</h3>
-					<p>תנו לשירים תגיות משלכם ב־14 צבעים, להרבה שירים בבת אחת, והציגו את השירים שנושאים תגית אחת או את כל התגיות שבחרתם. התגיות נשמרות בתוך קובצי השירים.</p>
-				</li>
-				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18m-4-4 4 4-4 4M21 17H3m4-4-4 4 4 4"/></svg>
-					<h3>שיתוף</h3>
-					<p>שלחו שירים וסט־ליסטים למוזיקאים שאתם מנגנים איתם, כקובץ zip או כקישור שכל משתמש Campfire יכול לפתוח.</p>
-				</li>
-				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 9a8 8 0 0 0-14-3L3 9m0-5v5h5M4 15a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></svg>
-					<h3>סנכרון דרך הענן שלכם</h3>
-					<p>ערכו שיר במחשב הנייד וראו אותו משתנה בטלפון כמה רגעים אחר כך. הספרייה שלכם נשמרת באחסון הענן שבחרתם, Dropbox או Google Drive, ועוברת לשם ישירות מהמכשירים שלכם.</p>
+					<p>תגיות משלכם ב־14 צבעים, שנשמרות בתוך קובצי השירים.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
 					<h3>מצב קריאה בלבד</h3>
-					<p>מתג פשוט נועל את העריכה על הבמה, כך שהקשה מקרית לא תשנה שיר או סט־ליסט באמצע ההופעה.</p>
+					<p>נועל את העריכה על הבמה, כך שהקשה מקרית לא תשנה שיר.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2"/></svg>
 					<h3>הסתירו את מה שאתם לא צריכים</h3>
-					<p>כבו את התכונות שאתם לא צריכים, ו־Campfire יסתיר אותן כדי לשמור על חוויה פשוטה ונקייה מהסחות דעת.</p>
+					<p>כבו את הכלים שאתם לא צריכים, והם ייעלמו מהמסך.</p>
 				</li>
 			</ul>
 		</section>
@@ -548,6 +481,7 @@ E|-----7-|-8-----|-------|----|
 				</a>
 			</div>
 		</section>
+		</div>
 	</main>
 
 	<footer class="site-footer">
@@ -586,7 +520,55 @@ E|-----7-|-8-----|-------|----|
 		</div>
 	</footer>
 </div>
-<script src="../assets/staves.js?v=b2e67875"></script>
-<script src="../assets/home.js?v=7e832e15"></script>
+<!-- The one screen of the tour that is a screenshot, the PDF export, kept here so that each language's page names its own. It is fetched once its chapter is being read, not with the page. -->
+<template id="tour-export"><picture><source srcset="../assets/screenshots/he/tablet-export-dark.webp?v=5e119b2b" media="(prefers-color-scheme: dark)"><img src="../assets/screenshots/he/tablet-export-light.webp?v=6d926667" alt="" loading="lazy"></picture></template>
+<!-- The words the tour puts around its device, kept here so that localize.py translates them with the page. tour.js reads them by name and fills in what stands in braces. -->
+<template id="tour-words">
+	<span data-word="source-web">אתר אקורדים</span>
+	<span data-word="source-clip">טקסט שהעתקתם</span>
+	<span data-word="source-doc">קובץ PDF</span>
+	<span data-word="source-cho">קובץ ChordPro</span>
+	<span data-word="source-backup">גיבוי של אפליקציה אחרת</span>
+	<span data-word="source-phone">הטלפון שלכם, דרך Dropbox</span>
+	<span data-word="backup-file">גיבוי של SongbookPro · {songs} שירים · סט אחד</span>
+	<span data-word="copied">הועתק</span>
+	<span data-word="notes">פתקים</span>
+	<span data-word="drag">גררו את האקורדים</span>
+	<span data-word="transpose">העברת טונליות</span>
+	<span data-word="written-in">נכתב ב־{key}</span>
+	<span data-word="as-written">כפי שנכתב</span>
+	<span data-word="chords-as">כתיב אקורדים</span>
+	<span data-word="notation-standard">אותיות</span>
+	<span data-word="notation-german">גרמני</span>
+	<span data-word="notation-latin">לטיני</span>
+	<span data-word="notation-nashville">נאשוויל</span>
+	<span data-word="notation-roman">רומי</span>
+	<span data-word="notation-sargam">Sargam</span>
+	<span data-word="scales-fit">סולמות שמתאימים לשיר הזה</span>
+	<span data-word="reference-pitch">גובה ייחוס</span>
+	<span data-word="style-count">{style} · {n} מתוך {total} במשקל {time}</span>
+	<span data-word="play">הפעלה</span>
+	<span data-word="stop">עצירה</span>
+	<span data-word="columns-fit">כמה טורים שנכנסים</span>
+	<span data-word="columns-fewer">פחות טורים, גדולים יותר</span>
+	<span data-word="smaller">טקסט קטן יותר</span>
+	<span data-word="larger">טקסט גדול יותר</span>
+	<span data-word="transpose-down">חצי טון למטה</span>
+	<span data-word="transpose-up">חצי טון למעלה</span>
+	<span data-word="slower">לאט יותר</span>
+	<span data-word="faster">מהר יותר</span>
+	<span data-word="pitch-lower">הנמכת גובה הייחוס</span>
+	<span data-word="pitch-higher">הגבהת גובה הייחוס</span>
+	<span data-word="style-previous">הסגנון הקודם</span>
+	<span data-word="style-next">הסגנון הבא</span>
+	<span data-word="metronome-start">הפעלת המטרונום</span>
+	<span data-word="metronome-stop">עצירת המטרונום</span>
+</template>
+<script src="../assets/tour-data.js?v=be4ca8a0"></script>
+<script src="../assets/he/tour-words.js?v=f1ae4b46"></script>
+<script src="../assets/tour-staves.js?v=1270ba09"></script>
+<script src="../assets/tour-ui.js?v=8a72228b"></script>
+<script src="../assets/tour.js?v=8c1d11da"></script>
+<script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

@@ -1,8 +1,10 @@
 // The home page's tour. The screens in its device are HTML stand-ins of the app, laid out as the app lays them out and
-// drawn from tour-data.js, tour-staves.js, and tour-ui.js.
+// drawn from tour-data.js, tour-words.js, tour-staves.js, and tour-ui.js.
 
-// The link the QR code and "Open the link" lead to. To be replaced by a real link to Amazing Grace, shared from the app.
-var SHARE_LINK = "https://campfire-songbook.com/app/";
+var scriptAddress = document.currentScript.src;
+
+// The link the Share song screen shows, as a QR code and in full: Amazing Grace, shared from the app.
+var SHARE_LINK = "https://campfire-songbook.com/s/#1.song.2bkjvq4xlc4nwwcp.thzqrsbms6ugsj9a111ot.s2fdrd1g0qlpq5bk0whdvtd9o.Amazing%20Grace";
 
 // A small QR code encoder: byte mode, error correction level M, versions 1 to 10, mask 0.
 function qrMatrix(text) {
@@ -118,8 +120,22 @@ function qrSVG(text) {
 	gridBars.forEach(function (b) { b.forEach(addChord); });
 	verses.forEach(function (v) { v.join(" ").replace(/\[([^\]]+)\]/g, function (_, c) { addChord(c); }); });
 	var songKey = meta.key, songTempo = +meta.tempo, songTime = meta.time, beatsPerBar = +songTime.split("/")[0];
-	var UI = CAMPFIRE.ui;
+	// The app's own words, in the page's language (tour-words.js), and the page's words for what the tour adds around
+	// the device, which the page holds in a template so that they are translated with the rest of it.
+	// Where the site's assets are, from this script's own address: the pages of the other languages are a folder down.
+	var ASSETS = scriptAddress.replace(/tour\.js.*$/, "");
+	var UI = CAMPFIRE.ui, language = d.documentElement.lang || "en";
 	function ui(key, value) { return UI[key].replace(/%1\$[sd]/, value); }
+	var pluralRules = window.Intl && Intl.PluralRules ? new Intl.PluralRules(language) : { select: function (n) { return n === 1 ? "one" : "other"; } };
+	function plural(key, n) { var forms = UI[key]; return (forms[pluralRules.select(n)] || forms.other).replace(/%1\$[sd]/, n); }
+	var WORDS = {};
+	[].forEach.call($("tour-words").content.querySelectorAll("[data-word]"), function (el) { WORDS[el.dataset.word] = el.textContent; });
+	function word(name, values) { return esc(WORDS[name]).replace(/\{(\w+)\}/g, function (_, key) { return values[key]; }); }
+	// "Key of G" as the app bar's chip writes it: the key in bold, the words around it small, in the language's order.
+	function keyChip(key, cls) {
+		var parts = UI.song_details_dock_key_short.split("%1$s");
+		return (parts[0].trim() ? '<small>' + esc(parts[0].trim()) + '</small>' : '') + '<b' + (cls ? ' class="' + cls + '"' : '') + '>' + key + '</b>' + (parts[1] && parts[1].trim() ? '<small>' + esc(parts[1].trim()) + '</small>' : '');
+	}
 	var sharps = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"], flats = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"];
 	var idx = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 	var offset = 0;
@@ -130,7 +146,7 @@ function qrSVG(text) {
 	// the same whatever the transposition. As in the app, a number's minor is a minus, a numeral's is its small letters,
 	// and Sargam's komal swaras are in small letters.
 	var chordNotation = "standard";
-	var notations = [["standard", "Letters"], ["german", "German"], ["latin", "Latin"], ["nashville", "Nashville"], ["roman", "Roman"], ["sargam", "Sargam"]];
+	var notations = ["standard", "german", "latin", "nashville", "roman", "sargam"].map(function (n) { return [n, word("notation-" + n)]; });
 	var latinNames = { C: "Do", D: "Re", E: "Mi", F: "Fa", G: "Sol", A: "La", B: "Si" };
 	var degreeNames = ["1", "♭2", "2", "♭3", "3", "4", "♯4", "5", "♭6", "6", "♭7", "7"], numeralNames = ["I", "♭II", "II", "♭III", "III", "IV", "♯IV", "V", "♭VI", "VI", "♭VII", "VII"];
 	var swaraNames = ["Sa", "re", "Re", "ga", "Ga", "Ma", "Ma♯", "Pa", "dha", "Dha", "ni", "Ni"];
@@ -191,7 +207,7 @@ function qrSVG(text) {
 	var imported = ["Amazing Grace", "House of the Rising Sun", "Home on the Range"].concat(CAMPFIRE.setlist.songs.map(function (s) { return s[0]; }));
 	var shownSongs = CAMPFIRE.library.filter(function (s) { return imported.indexOf(s[0]) === -1; });
 	// The cover of the app's demo songs is its icon, which the site has at the size the lists draw it.
-	var demoCover = "assets/icon-192.png";
+	var demoCover = ASSETS + "icon-192.png";
 	function byArtist(a, b) { return a[1].toLowerCase() < b[1].toLowerCase() ? -1 : a[1].toLowerCase() > b[1].toLowerCase() ? 1 : a[0].toLowerCase() < b[0].toLowerCase() ? -1 : 1; }
 	function tempoText(s) { return s[3] ? ui("song_details_tempo", s[3]) + (s[4] && s[4] !== "4/4" ? " · " + s[4] : "") : ""; }
 	// A tag's pill: the label outline, filled in the tag's own color (TagIcon.kt), its light or dark half by the scheme.
@@ -200,7 +216,7 @@ function qrSVG(text) {
 		return '<span class="ls-pill"><svg class="ic" viewBox="0 0 24 24"' + (color ? ' style="--tl:' + color[0] + ';--td:' + color[1] + '"' : '') + '>' + (color ? '<path class="tagfill" d="' + fill + '"/>' : '') + '<path d="' + outline + '"/></svg>' + esc(tag) + '</span>';
 	}
 	function cardHTML(s, isNew) {
-		var cover = !s[6] ? "" : s[6].indexOf("/") !== -1 ? s[6] : "assets/covers/" + s[6];
+		var cover = !s[6] ? "" : s[6].indexOf("/") !== -1 ? s[6] : ASSETS + "covers/" + s[6];
 		var h = '<div class="ls-card' + (isNew ? " new" : "") + '" data-title="' + esc(s[0]) + '"><div class="ls-top">';
 		h += '<span class="ls-cover">' + (cover ? '<img src="' + cover + '" alt="" loading="lazy">' : APP.icon("album")) + '</span>';
 		h += '<span class="ls-text"><b>' + esc(s[0]) + '</b><span class="ls-det">' + (s[2] ? '<em>' + keyName(s[2]) + '</em>' : '') + (s[3] ? '<span>' + APP.icon("metronome_body", "mt") + tempoText(s) + '</span>' : '') + '</span></span>' +
@@ -230,7 +246,7 @@ function qrSVG(text) {
 	function libReset() {
 		shownSongs = CAMPFIRE.library.filter(function (s) { return imported.indexOf(s[0]) === -1; });
 		$("lib-list").innerHTML = listHTML(); $("lib-list").scrollTop = 0;
-		libCount = CAMPFIRE.librarySize - imported.length; $("lib-count").textContent = libCount + " songs";
+		libCount = CAMPFIRE.librarySize - imported.length; $("lib-count").textContent = libCount;
 	}
 	// A song arrives in its place among its artist's, and the list scrolls to it, as the app shows a song it imported.
 	function addRow(s) {
@@ -243,14 +259,14 @@ function qrSVG(text) {
 		list.innerHTML = listHTML(s[0]);
 		var card = list.querySelector('.ls-card.new');
 		if (card) list.scrollTo({ top: Math.max(0, card.offsetTop - list.clientHeight * 0.35), behavior: reduced.matches ? "auto" : "smooth" });
-		libCount++; $("lib-count").textContent = libCount + " songs";
+		libCount++; $("lib-count").textContent = libCount;
 		setTimeout(function () { if (card) card.classList.remove("new"); }, 1800);
 	}
 
 	// ---------- The things songs come in from ----------
 	function webHTML() {
 		var song = "[Verse 1]\n" + verses[0].map(function (l) { return overLyrics(esc(l), true); }).join("\n");
-		return '<div class="web" id="src-web"><div class="br-top browser-only"><span class="dots"><i></i><i></i><i></i></span><div class="url"><span>chords-and-tabs.example/t/john-newton/amazing-grace</span><b class="copied-tag">Copied</b></div></div>' +
+		return '<div class="web" id="src-web"><div class="br-top browser-only"><span class="dots"><i></i><i></i><i></i></span><div class="url"><span>chords-and-tabs.example/t/john-newton/amazing-grace</span><b class="copied-tag">' + word("copied") + '</b></div></div>' +
 			'<div class="wp"><div class="wp-head junk" style="--rot:-2deg"><span class="wp-logo">chords-and-tabs.example</span><span class="n"></span><span class="n"></span><span class="s"></span></div>' +
 			'<div class="ad leader junk" style="--rot:3deg">Ad · 970 × 90</div>' +
 			'<div class="wp-main"><div><div class="crumbs junk">Home › Tabs › J › ' + esc(meta.artist) + '</div><h1 class="wp-title">AMAZING GRACE Chords (ver 3)</h1>' +
@@ -262,17 +278,17 @@ function qrSVG(text) {
 			'<div class="junk" style="--rot:-4deg"><div class="late p3"><div class="modal-back"></div><div class="modal"><span class="x">×</span><h4>Never miss a new tab</h4><p>The week’s most popular chords in your inbox.</p><div class="in"></div><div class="go">Subscribe</div></div></div></div></div></div>';
 	}
 	var sources = {
-		web: { label: "A chords website", song: [meta.title, meta.artist, meta.key], edit: { title: meta.title, artist: meta.artist, key: meta.key, parts: songParts(amazing) }, html: function () { return '<div class="src-win">' + webHTML() + '</div>'; } },
-		clip: { label: "Text you copied", song: ["Scarborough Fair", "Traditional", "Am"], edit: { title: "Scarborough Fair", artist: "Traditional", key: "Am", parts: [[UI.song_editor_section_verse + " 1", ["[Am]Are you going to [G]Scarborough [Am]Fair?", "[C]Parsley, [Am]sage, rose[D]mary, and [Am]thyme;", "Re[Am]member me to [C]one who lives [G]there,", "She [Am]once was a [G]true love of [Am]mine."]]] }, html: function () {
-			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>Notes</span></div><b class="src-copied">Copied</b><pre class="src-text" id="clip-text">Scarborough Fair\n\nAm             G        Am\nAre you going to Scarborough Fair?\nC        Am   D     Am\nParsley, sage, rosemary, and thyme;\nAm          C         G\nRemember me to one who lives there,\n Am      G        Am\nShe once was a true love of mine.</pre></div>'; } },
-		doc: { label: "A PDF", file: "house-of-the-rising-sun.pdf", song: [risingSun.meta.title, risingSun.meta.artist, risingSun.meta.key], edit: { title: risingSun.meta.title, artist: risingSun.meta.artist, key: risingSun.meta.key, parts: songParts(risingSun) }, html: function () {
+		web: { label: word("source-web"), song: [meta.title, meta.artist, meta.key], edit: { title: meta.title, artist: meta.artist, key: meta.key, parts: songParts(amazing) }, html: function () { return '<div class="src-win">' + webHTML() + '</div>'; } },
+		clip: { label: word("source-clip"), song: ["Scarborough Fair", "Traditional", "Am"], edit: { title: "Scarborough Fair", artist: "Traditional", key: "Am", parts: [[UI.song_editor_section_verse + " 1", ["[Am]Are you going to [G]Scarborough [Am]Fair?", "[C]Parsley, [Am]sage, rose[D]mary, and [Am]thyme;", "Re[Am]member me to [C]one who lives [G]there,", "She [Am]once was a [G]true love of [Am]mine."]]] }, html: function () {
+			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>' + word("notes") + '</span></div><b class="src-copied">' + word("copied") + '</b><pre class="src-text" id="clip-text">Scarborough Fair\n\nAm             G        Am\nAre you going to Scarborough Fair?\nC        Am   D     Am\nParsley, sage, rosemary, and thyme;\nAm          C         G\nRemember me to one who lives there,\n Am      G        Am\nShe once was a true love of mine.</pre></div>'; } },
+		doc: { label: word("source-doc"), file: "house-of-the-rising-sun.pdf", song: [risingSun.meta.title, risingSun.meta.artist, risingSun.meta.key], edit: { title: risingSun.meta.title, artist: risingSun.meta.artist, key: risingSun.meta.key, parts: songParts(risingSun) }, html: function () {
 			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>house-of-the-rising-sun.pdf</span></div><div class="src-pdf"><h6>' + esc(risingSun.meta.title) + '</h6><small>' + esc(risingSun.meta.artist) + ' · ' + risingSun.meta.time + '</small>' + firstVerse(risingSun).map(function (l) { return "<p>" + overLyrics(esc(l), true) + "</p>"; }).join("") + '</div></div>'; } },
-		cho: { label: "A ChordPro file", song: [homeOnTheRange.meta.title, homeOnTheRange.meta.artist, homeOnTheRange.meta.key], edit: { title: homeOnTheRange.meta.title, artist: homeOnTheRange.meta.artist, key: homeOnTheRange.meta.key, parts: songParts(homeOnTheRange) }, html: function () {
+		cho: { label: word("source-cho"), song: [homeOnTheRange.meta.title, homeOnTheRange.meta.artist, homeOnTheRange.meta.key], edit: { title: homeOnTheRange.meta.title, artist: homeOnTheRange.meta.artist, key: homeOnTheRange.meta.key, parts: songParts(homeOnTheRange) }, html: function () {
 			var m = homeOnTheRange.meta, head = ["title", "artist", "key", "capo", "time"].map(function (k) { return "{" + k + ": " + m[k] + "}"; }).join("\n");
 			var verse = firstVerse(homeOnTheRange).map(function (l) { return esc(l).replace(/\[([^\]]+)\]/g, '[<span class="ch">$1</span>]'); }).join("\n");
 			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>home-on-the-range.cho</span></div><pre class="src-text"><span class="cp">' + esc(head) + '\n\n{start_of_verse: Verse 1}</span>\n' + verse + '\n<span class="cp">{end_of_verse}</span></pre></div>'; } },
-		backup: { label: "Another app’s backup", file: "Library.sbpbackup", html: function () {
-			return '<div class="src-win"><div class="src-file"><span class="doc"></span><div><b>Library.sbpbackup</b><span>SongbookPro backup · ' + CAMPFIRE.setlist.songs.length + ' songs · 1 set</span></div></div></div>'; } }
+		backup: { label: word("source-backup"), file: "Library.sbpbackup", html: function () {
+			return '<div class="src-win"><div class="src-file"><span class="doc"></span><div><b>Library.sbpbackup</b><span>' + word("backup-file", { songs: CAMPFIRE.setlist.songs.length }) + '</span></div></div></div>'; } }
 	};
 	var cards = {};
 	Object.keys(sources).forEach(function (key) {
@@ -399,7 +415,7 @@ function qrSVG(text) {
 		var h = '<div class="sv ap-song" id="sv"><div class="ap-bar">' +
 			'<span class="ap-ib">' + APP.icon("back") + '</span><span class="ap-cover" style="background-image:url(' + demoCover + ')"></span>' +
 			'<span class="ap-title"><b>' + esc(meta.title) + APP.icon("expand", "chev") + '</b><span>' + esc(meta.artist) + '</span></span>' +
-			'<span class="ap-key sv-key"><small>Key of</small><b class="k">' + songKey + '</b></span>' +
+			'<span class="ap-key sv-key">' + keyChip(songKey, "k") + '</span>' +
 			'<span class="ap-ib ap-star">' + APP.icon("setlists_outline") + '</span><span class="ap-ib sv-size" id="sv-more">' + APP.icon("more") + '</span>' + menuHTML() + '</div>' +
 			'<div class="ap-main"><div class="ap-left"><div class="sv-body"><div class="sv-cols" id="sv-cols" data-live="read">';
 		var counts = {}, seen = {};
@@ -415,7 +431,7 @@ function qrSVG(text) {
 			} else if (sec.kind === "tab") {
 				h += '<div class="sv-sec">' + sectionHead(sec.label || UI.song_details_section_tab) + '<div class="sv-tab" data-tab="' + esc(sec.lines.join("\n")) + '"></div></div>';
 			} else if (sec.kind === "verse") {
-				h += '<div class="sv-sec">' + sectionHead((sec.label || "Verse") + n, true);
+				h += '<div class="sv-sec">' + sectionHead((sec.label || UI.song_editor_section_verse) + n, true);
 				sec.lines.filter(function (l) { return l.trim(); }).forEach(function (line) { h += lyricLine(line); });
 				h += '</div>';
 			}
@@ -441,7 +457,7 @@ function qrSVG(text) {
 	function shareHTML() {
 		var card = function (title, text, on) { return '<div class="xs-card' + (on ? " on" : "") + '"><span><b>' + title + '</b><small>' + text + '</small></span><i>' + (on ? APP.icon("check") : "") + '</i></div>'; };
 		var row = function (ic, label) { return '<div class="xs-row">' + APP.icon(ic) + label + '</div>'; };
-		var day = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+		var day = new Date().toLocaleDateString(language, { day: "numeric", month: "long" });
 		return '<div class="xs" id="xs" data-state="idle"><div class="ap-bar xs-bar"><span class="ap-ib">' + APP.icon("clear") + '</span>' +
 			'<span class="xs-title"><b>' + UI.songs_share_song + '</b><span>' + esc(UI.songs_artist_and_title.replace("%1$s", meta.artist).replace("%2$s", meta.title)) + '</span></span>' +
 			'<span class="ap-ib xs-send">' + APP.icon("share") + '</span></div>' +
@@ -466,7 +482,7 @@ function qrSVG(text) {
 			'<div class="sl-sum"><span>' + APP.icon("calendar") + UI.setlists_countdown_tomorrow + '</span><span>' + APP.icon("clock") + ui("setlists_total_duration", open ? ui("setlists_total_duration_minimum", time) : time) + '</span></div>' +
 			'<p class="sl-desc">' + esc(setlist.description) + '</p>';
 		setlist.songs.forEach(function (r, i) {
-			h += '<div class="sl-card"><span class="sl-no">' + (i + 1) + '</span><span class="ls-cover">' + (r[5] ? '<img src="assets/covers/' + r[5] + '" alt="" loading="lazy">' : APP.icon("album")) + '</span>' +
+			h += '<div class="sl-card"><span class="sl-no">' + (i + 1) + '</span><span class="ls-cover">' + (r[5] ? '<img src="' + ASSETS + 'covers/' + r[5] + '" alt="" loading="lazy">' : APP.icon("album")) + '</span>' +
 				'<span class="ls-text"><b>' + esc(r[0]) + '</b><span class="a">' + esc(r[1]) + '</span><span class="ls-det">' + (r[2] ? '<em>' + keyName(r[2]) + '</em>' : '') +
 				(r[3] ? '<span>' + APP.icon("metronome_body", "mt") + ui("song_details_tempo", r[3]) + (r[4] && r[4] !== "4/4" ? " " + r[4] : "") + '</span>' : '') +
 				(r[6] ? '<span>' + APP.icon("clock", "mt") + r[6] + '</span>' : '') + '</span></span>' + APP.icon("more") + '</div>';
@@ -513,7 +529,7 @@ function qrSVG(text) {
 		return h;
 	}
 	function stepsName() { var per = groove.res / beatsPerBar; return per === 1 ? UI.backing_steps_quarters : per === 2 ? UI.backing_steps_eighths : per === 3 ? UI.backing_steps_triplets : UI.backing_steps_sixteenths; }
-	function barsName() { return UI.backing_pattern_bars[groove.bars === 1 ? 0 : 1].replace("%1$s", groove.bars); }
+	function barsName() { return plural("backing_pattern_bars", groove.bars); }
 	function stepper(value, tap) { return '<span class="cs-step">' + APP.icon("subtract") + '<b>' + value + '</b>' + APP.icon("add") + (tap ? '<i></i>' + APP.icon("tap_tempo") : "") + '</span>'; }
 	function grooveHTML() {
 		var nav = function (cls, items, on) { return '<nav class="' + cls + '">' + items.map(function (n) { return '<span' + (n[0] === on ? ' class="on"' : '') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>'; };
@@ -558,10 +574,8 @@ function qrSVG(text) {
 		if (playing) { setPlaying(false); setPlaying(true); }
 		refreshLoupe(true);
 	}
-	// A screenshot that waits for its chapter: fetched once the chapter is being read (render), not with the page.
-	function pic(name) { return '<picture><source srcset="assets/screenshots/' + name + '-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/screenshots/' + name + '-light.webp" alt="" loading="lazy"></picture>'; }
 
-	var layers = { lib: libHTML(), editor: editorHTML(), song: songHTML(), setlist: setlistHTML(), pdf: pic("tablet-export"), groove: grooveHTML() };
+	var layers = { lib: libHTML(), editor: editorHTML(), song: songHTML(), setlist: setlistHTML(), pdf: $("tour-export").innerHTML, groove: grooveHTML() };
 	Object.keys(layers).forEach(function (key) {
 		var el = d.createElement("div");
 		el.className = "layer"; el.dataset.screen = key; el.innerHTML = layers[key];
@@ -585,10 +599,11 @@ function qrSVG(text) {
 	// The scales the app suggests for Amazing Grace, as its current render shows them: the home scale, its pentatonic and
 	// hexatonic, then "Over G7" the Mixolydian. The third item names the chord the last one is for.
 	var scaleById = {}; CAMPFIRE.scales.forEach(function (s) { scaleById[s.id] = s; });
+	function scaleName(id) { return CAMPFIRE.scaleNames[id] || id; }
 	var suggested = [["major", 0], ["major_pentatonic", 0], ["major_hexatonic", 0], ["mixolydian", 0, "G7"]];
 	function scaleDefs() {
 		var root = keyIndex();
-		return suggested.map(function (x) { var s = scaleById[x[0]]; return { id: s.id, name: spell(root + x[1]) + " " + s.name, root: (root + x[1]) % 12, steps: s.semitones, degrees: s.degrees, aliases: s.aliases }; });
+		return suggested.map(function (x) { var s = scaleById[x[0]]; return { id: s.id, name: spell(root + x[1]) + " " + scaleName(s.id), root: (root + x[1]) % 12, steps: s.semitones, degrees: s.degrees, aliases: s.aliases }; });
 	}
 	// The dock's diagrams: the song's chords at this transposition, each its first shape in the app's guitar table.
 	function renderPanel() {
@@ -613,7 +628,7 @@ function qrSVG(text) {
 		var first = q === "" ? ["major", "major_pentatonic", "mixolydian", "major_blues"] : [];
 		var fits = CAMPFIRE.scales.filter(function (s) { return tones.every(function (i) { return s.semitones.indexOf(i) !== -1; }); }).map(function (s) { return s.id; });
 		var order = first.filter(function (id) { return fits.indexOf(id) !== -1; }).concat(fits.filter(function (id) { return first.indexOf(id) === -1; }));
-		$("cs-chips").innerHTML = order.map(function (id) { return '<span>' + spell(pc) + " " + scaleById[id].name + '</span>'; }).join("");
+		$("cs-chips").innerHTML = order.map(function (id) { return '<span>' + spell(pc) + " " + scaleName(id) + '</span>'; }).join("");
 	}
 	// The scale sheet (ScaleSheet.kt): the neck with every note of the scale to the 12th fret, labelled with degrees, the
 	// formula, how it relates to others, and the chords on each step for a seven-note scale.
@@ -627,8 +642,8 @@ function qrSVG(text) {
 		var gaps = sc.steps.map(function (s, i) { var n = (i + 1 < sc.steps.length ? sc.steps[i + 1] : 12) - s; return n === 1 ? "H" : n === 2 ? "W" : n === 3 ? "W+H" : n + ""; });
 		$("cs-formula").innerHTML = '<b>' + deg.join("  ") + '</b><small>' + gaps.join(" ") + '</small>';
 		var rel = [];
-		if (modes[sc.id]) rel.push(ui("scales_mode_of", modes[sc.id][0]).replace("%2$s", spell(sc.root - modes[sc.id][1]) + " " + scaleById.major.name));
-		if (sc.id === "major") rel.push(ui("scales_relative_minor", spell(sc.root + 9) + " " + scaleById.natural_minor.name));
+		if (modes[sc.id]) rel.push(ui("scales_mode_of", modes[sc.id][0]).replace("%2$s", spell(sc.root - modes[sc.id][1]) + " " + scaleName("major")));
+		if (sc.id === "major") rel.push(ui("scales_relative_minor", spell(sc.root + 9) + " " + scaleName("natural_minor")));
 		if (sc.aliases.length) rel.push(ui("scales_also_called", sc.aliases.join(", ")));
 		$("cs-rel").innerHTML = rel.map(function (r) { return '<p class="cs-rel">' + esc(r) + '</p>'; }).join("");
 		var rows = "";
@@ -722,7 +737,7 @@ function qrSVG(text) {
 			$("tn-note").classList.toggle("in", inTune);
 			sv.querySelector(".sheet.tuner").classList.toggle("in", inTune);
 			needle.setAttribute("x1", meterX(c)); needle.setAttribute("x2", meterX(c));
-			$("tn-read").textContent = inTune ? UI.tuner_in_tune : (c > 0 ? "+" : "−") + Math.abs(c) + " cents";
+			$("tn-read").textContent = inTune ? UI.tuner_in_tune : (c > 0 ? "+" : "−") + plural("tuner_cents", Math.abs(c));
 			$("tn-hz").textContent = ui("tuner_frequency", (target * Math.pow(2, c / 1200)).toFixed(1));
 			$("tn-target").textContent = ui("tuner_target_frequency", target.toFixed(1));
 			if (++k >= path.length) { k = 0; str++; }
@@ -795,9 +810,9 @@ function qrSVG(text) {
 		loupes[ch.dataset.key] = el;
 	});
 	// What each button does, for a screen reader, which would otherwise read only its sign.
-	var actNames = { "size-": "Smaller text", "size+": "Larger text", "key-": "Transpose down", "key+": "Transpose up", "bpm-": "Slower", "bpm+": "Faster", "hz-": "Lower reference pitch", "hz+": "Higher reference pitch", "style-": "Previous style", "style+": "Next style" };
+	var actNames = { "size-": "smaller", "size+": "larger", "key-": "transpose-down", "key+": "transpose-up", "bpm-": "slower", "bpm+": "faster", "hz-": "pitch-lower", "hz+": "pitch-higher", "style-": "style-previous", "style+": "style-next" };
 	function lbtn(act, label, cls, name) {
-		name = name || actNames[act];
+		name = name || (actNames[act] && word(actNames[act]));
 		return '<button type="button" class="lbtn' + (cls ? " " + cls : "") + '" data-act="' + act + '"' + (name ? ' aria-label="' + name + '"' : '') + '>' + label + '</button>';
 	}
 	function loupeSpec(ch) {
@@ -805,18 +820,18 @@ function qrSVG(text) {
 		// On a narrow window the song is in its phone layout, where a tool's sheet covers the dock it opens from: the ring
 		// then marks the same control inside the sheet.
 		var covered = narrowQuery.matches;
-		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">Drag the chords</p><div class="ld-line" id="ld-line"></div><div class="ld-foot"><button type="button" class="lbtn primary" id="ld-save">' + UI.save + '</button></div>', bind: bindEditor };
-		if (key === "read") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">Text size</p><div class="loupe-row">' + lbtn("size-", "A−") + '<span class="lval" id="lv">' + Math.round(textSizes[sizeIndex] * 100) + '%<small>' + textCols() + '</small></span>' + lbtn("size+", "A+") + '</div>' };
-		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">Transpose</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">Key of <b>' + keyName(spell(keyIndex())) + '</b><small>' + (offset ? "Written in " + keyName(meta.key) : "As written") + '</small></span>' + lbtn("key+", "+") + '</div>' +
-			'<p class="loupe-label" style="margin-top:14px">Chords as</p><div class="lchips three">' + notations.map(function (n) { return '<button type="button" data-act="notation" data-n="' + n[0] + '" aria-pressed="' + (n[0] === chordNotation) + '">' + n[1] + '</button>'; }).join("") + '</div>' };
-		if (key === "tools" && tab === "scales") return { key: "scales", target: covered ? sv.querySelector(".sheet.scales .cs-t") : $("sv-scales"), wide: true, html: '<p class="loupe-label">Scales that fit this song</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
-		if (key === "tools" && tab === "metronome") return { key: "metro", target: sv.querySelector(covered ? ".sheet.metronome .cs-step" : ".sv-dock"), html: '<p class="loupe-label">Metronome</p><div class="loupe-row">' + lbtn("bpm-", "−") + '<span class="lval">♩ ' + bpm + '<small>3/4 · BPM</small></span>' + lbtn("bpm+", "+") + '</div><div class="loupe-row" style="margin-top:12px"><span class="lbeats"><i></i><i></i><i></i></span>' + lbtn("metro", metroOn ? "■" : "▶", "primary", metroOn ? "Stop the metronome" : "Start the metronome") + '</div>', after: function (el) { el.classList.toggle("ticking-l", metroOn); } };
-		if (key === "tools" && tab === "tuner") return { key: "tuner", target: covered ? sv.querySelector(".tn-ref .cs-step") : $("ap-tuner"), html: '<p class="loupe-label">Reference pitch</p><div class="loupe-row">' + lbtn("hz-", "−") + '<span class="lval">A4 = <b>' + refHz + '</b> Hz<small>415 to 466 Hz</small></span>' + lbtn("hz+", "+") + '</div>' };
-		if (key === "backing") return { key: "backing", target: screen.querySelector(tab === "groove" ? ".gb-play" : ".sv-gridplay"), html: '<p class="loupe-label">Backing</p><div class="loupe-row">' + lbtn("play", playing ? "■ Stop" : "▶ Play", "primary") + '<span class="lval">' + esc(styles[styleNo].name) + '<small>' + songTime + ' · ' + ui("song_details_tempo", songTempo) + '</small></span></div><div class="loupe-row" style="margin-top:12px">' + lbtn("style-", "‹") + '<span class="lval"><small>' + UI.backing_style + ' · ' + (styleNo + 1) + ' of ' + styles.length + ' in ' + songTime + '</small></span>' + lbtn("style+", "›") + '</div>' };
+		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">' + word("drag") + '</p><div class="ld-line" id="ld-line"></div><div class="ld-foot"><button type="button" class="lbtn primary" id="ld-save">' + UI.save + '</button></div>', bind: bindEditor };
+		if (key === "read") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">' + UI.song_details_text_size + '</p><div class="loupe-row">' + lbtn("size-", "A−") + '<span class="lval" id="lv">' + Math.round(textSizes[sizeIndex] * 100) + '%<small>' + textCols() + '</small></span>' + lbtn("size+", "A+") + '</div>' };
+		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">' + word("transpose") + '</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">' + ui("song_details_dock_key_short", '<b>' + keyName(spell(keyIndex())) + '</b>') + '<small>' + (offset ? word("written-in", { key: keyName(meta.key) }) : word("as-written")) + '</small></span>' + lbtn("key+", "+") + '</div>' +
+			'<p class="loupe-label" style="margin-top:14px">' + word("chords-as") + '</p><div class="lchips three">' + notations.map(function (n) { return '<button type="button" data-act="notation" data-n="' + n[0] + '" aria-pressed="' + (n[0] === chordNotation) + '">' + n[1] + '</button>'; }).join("") + '</div>' };
+		if (key === "tools" && tab === "scales") return { key: "scales", target: covered ? sv.querySelector(".sheet.scales .cs-t") : $("sv-scales"), wide: true, html: '<p class="loupe-label">' + word("scales-fit") + '</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
+		if (key === "tools" && tab === "metronome") return { key: "metro", target: sv.querySelector(covered ? ".sheet.metronome .cs-step" : ".sv-dock"), html: '<p class="loupe-label">' + UI.metronome + '</p><div class="loupe-row">' + lbtn("bpm-", "−") + '<span class="lval">♩ ' + bpm + '<small>' + songTime + ' · BPM</small></span>' + lbtn("bpm+", "+") + '</div><div class="loupe-row" style="margin-top:12px"><span class="lbeats"><i></i><i></i><i></i></span>' + lbtn("metro", metroOn ? "■" : "▶", "primary", word(metroOn ? "metronome-stop" : "metronome-start")) + '</div>', after: function (el) { el.classList.toggle("ticking-l", metroOn); } };
+		if (key === "tools" && tab === "tuner") return { key: "tuner", target: covered ? sv.querySelector(".tn-ref .cs-step") : $("ap-tuner"), html: '<p class="loupe-label">' + word("reference-pitch") + '</p><div class="loupe-row">' + lbtn("hz-", "−") + '<span class="lval">A4 = <b>' + refHz + '</b> Hz<small>415–466 Hz</small></span>' + lbtn("hz+", "+") + '</div>' };
+		if (key === "backing") return { key: "backing", target: screen.querySelector(tab === "groove" ? ".gb-play" : ".sv-gridplay"), html: '<p class="loupe-label">' + UI.backing + '</p><div class="loupe-row">' + lbtn("play", playing ? "■ " + word("stop") : "▶ " + word("play"), "primary") + '<span class="lval">' + esc(styles[styleNo].name) + '<small>' + songTime + ' · ' + ui("song_details_tempo", songTempo) + '</small></span></div><div class="loupe-row" style="margin-top:12px">' + lbtn("style-", "‹") + '<span class="lval"><small>' + word("style-count", { style: UI.backing_groove, n: styleNo + 1, total: styles.length, time: songTime }) + '</small></span>' + lbtn("style+", "›") + '</div>' };
 		// The code is there from the start, so that the copy keeps its place; the ring finds it once the device shows its own.
 		return null;
 	}
-	function textCols() { return textSizes[sizeIndex] === 1 ? "As many columns as fit" : "Fewer, larger columns"; }
+	function textCols() { return word(textSizes[sizeIndex] === 1 ? "columns-fit" : "columns-fewer"); }
 	var metroOn = true;
 	d.querySelector(".tour-copy").addEventListener("click", function (e) {
 		var b = e.target.closest(".loupe [data-act]"); if (!b || b.closest(".chapter") !== current) return;
@@ -942,7 +957,7 @@ function qrSVG(text) {
 	syncCard.className = "sync-card"; syncCard.setAttribute("aria-hidden", "true");
 	col.appendChild(syncCard);
 	function phoneHTML() {
-		return '<p class="src-label">Your phone, through Dropbox</p><div class="sync-phone"><div class="sync-screen ap-song">' +
+		return '<p class="src-label">' + word("source-phone") + '</p><div class="sync-phone"><div class="sync-screen ap-song">' +
 			'<div class="ap-bar"><span class="ap-ib">' + APP.icon("back") + '</span><span class="ap-title"><b>' + esc(meta.title) + '</b><span>' + esc(meta.artist) + '</span></span></div>' +
 			'<div class="sv-cols">' + sectionHead(UI.song_editor_section_verse + " 1") + '<div id="sync-lines">' + linesHTML() + '</div></div></div></div>';
 	}
@@ -995,13 +1010,12 @@ function qrSVG(text) {
 			'<div class="ae-body">' + song.parts.map(function (p) { return partHTML(p[0], p[1], false); }).join("") + '</div>');
 	}
 	function imPreview(song) {
-		imShow(imBar("back", song.title, song.artist, false, '<span class="ap-key"><small>Key of</small><b>' + keyName(song.key) + '</b></span><span class="ap-ib">' + APP.icon("more") + '</span>') +
+		imShow(imBar("back", song.title, song.artist, false, '<span class="ap-key">' + keyChip(keyName(song.key)) + '</span><span class="ap-ib">' + APP.icon("more") + '</span>') +
 			'<div class="im-body">' + song.parts.map(function (p) { return '<div class="im-sec">' + sectionHead(p[0]) + p[1].map(lyricLine).join("") + '</div>'; }).join("") + '</div>' +
 			'<div class="im-card" id="im-card"><b>' + UI.import_preview_title + '</b><span class="im-btn" id="im-import">' + APP.icon("import") + UI.import_preview_import + '</span></div>');
 	}
 	var snackTimer;
 	function snack(text) { var el = $("snack"); el.textContent = text; el.classList.add("on"); clearTimeout(snackTimer); snackTimer = setTimeout(function () { el.classList.remove("on"); }, 3200); }
-	function plural(key, n) { return UI[key][n === 1 ? 0 : 1].replace("%1$d", n); }
 	function at(list, ms, fn) { list.push(setTimeout(fn, ms)); }
 	function clearImport() {
 		importTimers.forEach(clearTimeout); importTimers = [];
@@ -1346,7 +1360,7 @@ function qrSVG(text) {
 		chapters.forEach(function (c) { c.classList.toggle("active", c === current); });
 		var key = current.dataset.key, sc = screenFor(current);
 		screen.dataset.ch = key;
-		if (key === "share") screen.querySelectorAll('img[loading="lazy"]:not([src^="assets/covers/"])').forEach(function (img) { img.loading = "eager"; });
+		if (key === "share") screen.querySelectorAll('img[loading="lazy"]:not([src*="/covers/"])').forEach(function (img) { img.loading = "eager"; });
 		if (device.dataset.shape !== sc[1]) { device.dataset.shape = sc[1]; page = 0; }
 		fit();
 		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
@@ -1380,7 +1394,7 @@ function qrSVG(text) {
 	if (window.ResizeObserver) { var heroWatch = new ResizeObserver(function () { morphEnd = null; morph(); }); heroWatch.observe(heroFrame); heroWatch.observe(d.body); }
 	if (d.fonts) d.fonts.ready.then(pick);
 
-	// Review hook: ?ch=N (1 to 6) &tab=name
+	// For looking at one chapter: ?ch=N (1 to 6) opens the page there, and &tab=name on one of its tabs.
 	var q = new URLSearchParams(location.search);
 	if (q.get("ch")) {
 		var target = chapters[+q.get("ch") - 1];

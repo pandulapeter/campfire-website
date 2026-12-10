@@ -11,27 +11,27 @@ page and [privacy policy](https://campfire-songbook.com/privacy/).
 Plain HTML and CSS served by GitHub Pages straight from the root of `main`, with no build step and no dependencies.
 
 ```
-index.html            the home page, with the main features next to their screenshots, the text size demo, and an interactive ChordPro example
+index.html            the home page: the hero, then a tour in which a device beside the text shows the app as each chapter describes it, then the rest of the features and the downloads
 support/index.html    support and frequently asked questions
 privacy/index.html    the privacy policy
 cs/ de/ el/ es/ fr/ he/ hu/ it/ nl/ pl/ pt/ ro/ sk/ uk/  the three pages above in each of the other languages, written by localize.py, see Languages
 i18n/                 the translations of the English pages' texts, one file per language
 404.html              the page GitHub Pages serves for an address that does not exist
-next/index.html       the next home page, tried out at /next/ until it replaces index.html: the hero, then a tour in which a device beside the text shows the app as each chapter describes it. It reads its addresses from the root and is kept out of search engines
 assets/tour.css       the tour's styles, on top of site.css
 assets/tour.js        the tour: the device, its chapters and tabs, and the controls that drive it. The screens in the device are HTML stand-ins of the app, not the app
 assets/tour-ui.js     the app's icons, chord diagrams, and tablature as the stand-ins draw them
-assets/tour-data.js   what the stand-ins show of the app (colors, words, songs, grooves, chord shapes, scales, icons), written by tour-extract.py from the app's repository: only the words and icons the tour's scripts name and the colors its chapters are in
-assets/tour-staves.js the staves of the tour's song at every transposition, written by tour-engrave.js
-assets/covers/        the covers of the songs in the tour's library, copied by tour-extract.py, which removes the ones no list shows any more
-tour-extract.py       copies the tour's data out of the app's repository: python3 tour-extract.py [../Campfire], then node tour-engrave.js
+assets/tour-data.js   what the stand-ins show of the app (colors, songs, grooves, chord shapes, scales, icons), written by tour-extract.py from the app's repository: only the icons the tour's scripts name and the colors its chapters are in
+assets/tour-words.js  the app's own words in the stand-ins, written by tour-extract.py from the app's strings, those of the other languages in assets/<language>/tour-words.js, see Languages
+assets/tour-staves.js the staves of the tour's song at every transposition, written by tour-engrave.js, see The tour's sheet music
+assets/covers/        the covers of the songs in the tour's library, copied by tour-extract.py at the size they are drawn at, which removes the ones no list shows any more
+tour-extract.py       copies the tour's data and words out of the app's repository: python3 tour-extract.py [../Campfire], then node tour-engrave.js
+tour-engrave.js       engraves the tour's sheet music with the app's abc2svg, see The tour's sheet music
 s/index.html          the landing page of a shared song or setlist link, see Shared links
 .well-known/          assetlinks.json and apple-app-site-association, which let the Android and iOS apps open those links
 assets/site.css       the one stylesheet every page shares
-assets/home.js        the home page's ChordPro example, its slideshows of screenshots, the text size demo, the placeholder of a screenshot that is missing, and the versions of the download section
-assets/staves.js      the staves of the ChordPro example's sheet music at every transposition, written by engrave.js, see The ChordPro example
+assets/home.js        the placeholder of a hero screenshot that is missing, and the versions of the download section
 assets/fonts/         Inter, JetBrains Mono, and Noto Sans Hebrew, the fonts the app itself uses, as WOFF2 cut down to Latin, Cyrillic, Greek, and Hebrew, and abc2svg's music font, with their licenses
-assets/screenshots/   the screenshots of the home page, in a light and a dark version, those of the other languages in a folder per language
+assets/screenshots/   the screenshots of the hero's three devices and of the tour's PDF export, in a light and a dark version, those of the other languages in a folder per language
 assets/icon.svg       the app icon, for the header and the browser tab
 assets/peter.webp     the photo of the author in the donation card, cropped square to 480 × 480
 assets/icon-192.png   the Play Store icon (`app/android/appIcon.png` in the app's repository), for home screens
@@ -42,7 +42,6 @@ robots.txt            points search engines to the sitemap
 llms.txt              a plain-text summary of the app and its links, for AI assistants (llmstxt.org)
 sitemap.xml           the pages search engines should list: the home page, support, and privacy, in every language, written by localize.py
 localize.py           writes the pages of the other languages from the English ones and their translations, see Languages
-engrave.js            engraves the ChordPro example's sheet music with the app's abc2svg, see The ChordPro example
 stamp.py              runs localize.py, marks the links to every file in assets/ with the file's hash, and writes the support pages' FAQ for search engines, see Publishing
 .githooks/pre-commit  runs stamp.py before every commit
 ```
@@ -94,16 +93,21 @@ every link marked `data-native` is pointed at the system's own version (and rena
 `data-native-label`); the store links appear in all three scripts. The list of every platform follows in the download
 section.
 
-The home page draws the device frames around its screenshots in CSS, so the screenshots are taken without frames. Each
-is saved as WebP at quality 85 and named `<device>-<screen>-<theme>.webp`: the device is `laptop` (1200 × 753,
-with the black menu bar strip cropped off the top of the Mac screenshot), `tablet` (1200 × 900, an iPad held sideways),
-or `phone` (450 × 978, an iPhone), about as wide as the page ever draws them on a 2x screen, and the theme `light` or `dark`. A screenshot that is missing keeps its place,
-striped and named after the file it waits for. The two metronome screenshots show the click playing with no beat lit; `<name>-beats-<theme>.webp` holds
-each beat lit, side by side on a transparent strip, and the stylesheet fades them in over the screenshot in turn at its
-120 BPM; the page names the strips in the `--beats-light` and `--beats-dark` of each, so that every language can have
-its own. The screenshots of the other languages are in `assets/screenshots/<language>/` under the same names. One that
-is not there is shown in English, which is how a screenshot with nothing translated in it is kept: once. `og-image.jpg` (1200 × 630) is the preview image for links shared on
-social media.
+The home page draws the device frames around its screenshots in CSS, so the screenshots are taken without frames. They
+are rendered by the app's own screenshot tool (`tools/screenshots` in its repository, the set in `Website.kt`), which
+its `website-screenshots` skill copies here: `laptop-setlists`, `tablet-song`, and `phone-songs` for the hero, and
+`tablet-export` for the tour's Print to PDF tab, the one screen of the tour that is a screenshot. Each is saved as WebP
+and named `<device>-<screen>-<theme>.webp`: the device is `laptop` (1200 × 753), `tablet` (1200 × 900, an iPad held
+sideways), or `phone` (450 × 978, an iPhone), about as wide as the page ever draws them on a 2x screen, and the theme
+`light` or `dark`. A hero screenshot that is missing keeps its place, striped and named after the file it waits for.
+The screenshots of the other languages are in `assets/screenshots/<language>/` under the same names. One that is not
+there is shown in English, which is how a screenshot with nothing translated in it is kept: once. `og-image.jpg`
+(1200 × 630) is the preview image for links shared on social media.
+
+Every other screen of the tour is HTML that `tour.js` lays out as the app does, from what `tour-extract.py` copies out
+of the app's repository, so it is transposed, resized, and played in the page. Run `tour-extract.py` and then
+`tour-engrave.js` after the app changes what the tour shows. The extractor stops if the tour's scripts name a string
+the app no longer has. `?ch=4&tab=scales` opens the page on a chapter (1 to 6) and one of its tabs, for looking at one.
 
 ## Versions
 
@@ -130,27 +134,24 @@ once a day to learn whether they are current. Those requests, with the web app's
 build, are counted, in daily totals, as the devices using the app. The site must never ask for
 any of them: `/latest/versions.json` is the only file under `latest/` it may request.
 
-## The ChordPro example
+## The tour's sheet music
 
-The example under *Notation* is a short `.cho` file and the song the app makes of it: the first two lines of a verse as
-sheet music in ABC notation, the other two as lyrics with chords, and a closing bass line as a tab. `home.js` lays the song out from the file, transposes it, and shows it in every notation, as the
-app does. The verse's chords and the tab are worked out in the browser, the tab's frets moved on the neck and its
-tuning left alone. The staves are not: abc2svg runs only in the app, so `engrave.js` engraves them once for every
-transposition the example offers, with the abc2svg of the app's repository and the header lines the app puts in front
-of a tune (`AbcRendererImpl.kt`), into `assets/staves.js`. `home.js` swaps between them and names their chord symbols as
-it names the verse's. Run it after changing the example's ABC, with the app's repository next to this one or named:
+The tour's song, Amazing Grace, has its tune as sheet music in ABC notation. abc2svg runs only in the app, so
+`tour-engrave.js` engraves the staves once for every transposition the tour offers, with the abc2svg of the app's
+repository and the header lines the app puts in front of a tune (`AbcRendererImpl.kt`), into `assets/tour-staves.js`.
+`tour.js` swaps between them and names their chord symbols in the notation chosen. Run it after `tour-extract.py`, with
+the app's repository next to this one or named:
 
 ```
-node engrave.js ../Campfire
+node tour-engrave.js ../Campfire
 ```
 
-The page also shows the example as it first opens, transposed to E, for the moment before `home.js` runs: change it
-with the file. The staves draw their music symbols in abc2svg's music font, which `site.css` loads from
-`assets/fonts/abc2svg_music.woff2`, cut down to the symbols `engrave.js` lists when it is done. Should that list change,
-cut the font again from the one inside `abc2svg-1.js` (the base64 TrueType font of its `@font-face`):
+The staves draw their music symbols in abc2svg's music font, which `site.css` loads from
+`assets/fonts/abc2svg_music.woff2`, cut down to the symbols `tour-engrave.js` lists when it is done. Should that list
+change, cut the font again from the one inside `abc2svg-1.js` (the base64 TrueType font of its `@font-face`):
 
 ```
-pyftsubset abc2svg.ttf --unicodes="U+E050,U+E083,U+E084,U+E0A3,U+E0A4,U+E1E7,U+E260,U+E262" --flavor=woff2 \
+pyftsubset abc2svg.ttf --unicodes="U+E050,U+E062,U+E083,U+E084,U+E0A3,U+E0A4,U+E1E7,U+E260,U+E262" --flavor=woff2 \
     --output-file=abc2svg_music.woff2
 ```
 
@@ -184,10 +185,17 @@ The site is in English, German, Spanish, French, Hebrew, Hungarian, Italian, Rom
 pages are at the root and are the only ones edited by hand; `localize.py` writes the others into `cs/`, `de/`, `el/`, `es/`, `fr/`,
 `he/`, `hu/`, `it/`, `nl/`, `pl/`, `pt/`, `ro/`, `sk/`, and `uk/` from them. Every text of an English page, as its HTML has it (a link or an emphasis inside a
 sentence included), is looked up in `i18n/<language>.json` and replaced by its translation, which keeps the same tags in
-whatever order the language needs. Elements marked `translate="no"` (the brand, the ChordPro example's song) are left as
-they are. Links between the pages stay within the language, and a file in `assets/` is swapped for the one of the same
-name in a folder named after the language beside it, where there is one: the screenshots taken in each language, and
-`assets/<language>/og-image.jpg` should a language get its own link preview.
+whatever order the language needs. Elements marked `translate="no"` (the brand) are left as they are. Links between the pages stay within the language, and a file in `assets/` is swapped for the one of the same
+name in a folder named after the language beside it, where there is one: the screenshots taken in each language, the
+app's words in the tour (`assets/<language>/tour-words.js`), and `assets/<language>/og-image.jpg` should a language get
+its own link preview.
+
+The tour speaks in two voices. What the app itself says in the device (its tabs, buttons, and section names) comes from
+the app's `strings.xml` in each language, through `tour-words.js`, so it always matches the app. What the page adds
+around the device (the labels of the controls beside it, the names of the import sources) is in the `tour-words`
+template at the end of `index.html`, where `localize.py` translates it with the rest of the page; `tour.js` reads the
+words by name and fills in what stands in braces (`Written in {key}`). No text a visitor reads is written in `tour.js`.
+The songs are in English on every page.
 
 A text with no translation stops the script, and with it the commit, listing what is missing, so a page never goes out
 half translated: change an English text and its fourteen translations together. `python3 localize.py --check hu` checks one
@@ -207,9 +215,8 @@ Hebrew is written from the right. `localize.py` marks the pages of every languag
 `dir="rtl"`, and the 404 page and the landing page of shared links set it in the browser. The stylesheet lays the pages
 out in logical properties (`inset-inline-start`, `margin-inline-end`, …), so such a page is the mirror image of the
 others; the few things that differ beyond that are marked `[dir="rtl"]` in it: the arrows that point the way the page
-reads, the text size slider's fill, and file names and folders in a sentence, which keep their own direction. The
-ChordPro example's song is in English, so the example reads from the left on every page, as the app lays out a song in
-its own language's direction. An English word next to another across a sentence break (*Péter. Campfire*) is read as one
+reads, and file names and folders in a sentence, which keep their own direction. The tour's songs are in English, so
+its sheets read from the left on every page, as the app lays out a song in its own language's direction. An English word next to another across a sentence break (*Péter. Campfire*) is read as one
 run from the left, so a Hebrew sentence never starts with one right after another ends with one.
 
 To add a language, add it to `LANGUAGES` in `localize.py` (and to `RIGHT_TO_LEFT` if it is written from the right), to the list in the head script of the three English pages, to

@@ -566,124 +566,6 @@ var CAMPFIRE = {
 			]
 		}
 	},
-	"ui": {
-		"songs": "Songs",
-		"setlists": "Setlists",
-		"backing": "Backing",
-		"settings": "Settings",
-		"metronome": "Metronome",
-		"tuner": "Tuner",
-		"chords": "Chords",
-		"scales": "Scales",
-		"import_files": "Import files",
-		"import_preview_import": "Import",
-		"songs_paste_from_clipboard": "Paste from clipboard",
-		"song_details_tempo": "%1$s BPM",
-		"song_details_text_size": "Text size",
-		"backing_view_text": "Text",
-		"backing_view_visual": "Visual",
-		"song_editor_preview": "Preview",
-		"song_editor_undo": "Undo",
-		"done": "Done",
-		"share_or_export": "Share or export",
-		"print_format": "Share as",
-		"print_format_link": "Link",
-		"print_format_pdf": "PDF",
-		"share_create": "Create link",
-		"share_copy": "Copy link",
-		"backing_add_track": "Add track",
-		"backing_style": "Style",
-		"backing_chart": "Chart",
-		"backing_pad": "Pad",
-		"backing_keys": "Keys",
-		"scales_chords": "Chords in this scale",
-		"scales_relative_minor": "Relative minor: %1$s",
-		"scales_also_called": "Also called %1$s",
-		"backing_kick": "Kick",
-		"backing_snare": "Snare",
-		"backing_steps_quarters": "Quarters",
-		"backing_steps_eighths": "Eighths",
-		"instrument_guitar": "Guitar",
-		"instrument_bass": "Bass",
-		"instrument_ukulele": "Ukulele",
-		"instrument_tuning_standard": "Standard",
-		"metronome_sound_hi_hat": "Hi-hat",
-		"backing_organ": "Organ",
-		"song_details_section_abc": "Sheet music",
-		"song_details_section_tab": "Tab",
-		"song_editor_section_intro": "Intro",
-		"song_details_scales_over": "Over %1$s",
-		"save": "Save",
-		"song_editor_redo": "Redo",
-		"visual_add_line": "Add line",
-		"song_editor_section_verse": "Verse",
-		"song_details_chord_shape_choose": "Choose chord shape - %1$s",
-		"song_details_chord_scales": "Scales for this chord",
-		"scales_sevenths": "Seventh chords",
-		"scales_mode_of": "Mode %1$s of %2$s",
-		"song_details_dock_tempo": "Tempo",
-		"song_details_overrides_kept_app": "Changes kept in the app. The song file stays as it is.",
-		"tuner_strings": "Strings",
-		"tuner_mode_chromatic": "Chromatic",
-		"tuner_flat": "Flat",
-		"tuner_sharp": "Sharp",
-		"tuner_strings_description": "Select a string to hear its note, and again to stop it.",
-		"tuner_target_frequency": "Target %1$s Hz",
-		"tuner_frequency": "%1$s Hz",
-		"tuner_in_tune": "In tune",
-		"tuner_reference_pitch_value": "%1$d Hz",
-		"close": "Close",
-		"settings_preferences": "Preferences",
-		"song_details_song_info": "About the song",
-		"songs_edit_song": "Edit song file",
-		"songs_delete_song": "Delete song",
-		"songs_share_song": "Share song",
-		"songs_artist_and_title": "%1$s - %2$s",
-		"print_format_link_description": "Recommended for current and future Campfire users",
-		"print_format_chordpro": "ChordPro",
-		"print_format_chordpro_description": "Standard file format that works with most songbook apps",
-		"print_format_pdf_description": "Best for printing, and for anyone without a songbook app",
-		"share_not_shared_song": "Anyone with the link can open this song straight in Campfire, or in a browser with nothing to install. The link follows your changes: opening it again brings the latest version, while copies already imported stay as they are.",
-		"share_creating": "Creating link…",
-		"share_shared_on": "Shared on %1$s",
-		"share_save_qr_code": "Save QR code",
-		"share_stop": "Stop sharing",
-		"backing_groove_titled": "Groove · %1$s",
-		"backing_steps_triplets": "Triplets",
-		"backing_steps_sixteenths": "Sixteenths",
-		"song_editor_insert_tempo": "Tempo",
-		"backing_section_passes": "×%1$d",
-		"backing_section_pass": "%1$d / %2$d",
-		"backing_add_section": "Add section",
-		"songs_create_song": "Create a song",
-		"import_progress_reading_page": "Reading the page…",
-		"import_review_from": "From %1$s",
-		"songs_paste_converted": "Converted from chords written over the lyrics. Check the title and the artist, then save.",
-		"import_loading_title": "Reading the files",
-		"import_progress_reading": "Reading and converting songs",
-		"import_progress_title": "Importing files",
-		"import_progress_importing": "Adding files to your library",
-		"import_progress_count": "%1$d of %2$d processed",
-		"import_progress_wait": "Please keep Campfire open until the import finishes.",
-		"import_preview_title": "Preview: not in your library yet",
-		"import_preview_imported": "Added to your library",
-		"setlists_total_duration": "%1$s running time",
-		"setlists_total_duration_minimum": "%1$s+",
-		"setlists_countdown_tomorrow": "Tomorrow",
-		"tools": "Tools",
-		"backing_pattern_bars": [
-			"%1$s bar",
-			"%1$s bars"
-		],
-		"import_result_songs": [
-			"%1$d song imported",
-			"%1$d songs imported"
-		],
-		"import_result_setlists": [
-			"%1$d setlist imported",
-			"%1$d setlists imported"
-		]
-	},
 	"songs": {
 		"amazingGrace": "{title: Amazing Grace}\n{artist: John Newton}\n{year: 1779}\n{key: G}\n{capo: 0}\n{tempo: 80}\n{time: 3/4}\n{meta: language en}\n\n{start_of_intro}\n{start_of_grid}\n|: G . . | G7 . . | C . G | Em D . :| x2\n{end_of_grid}\n{end_of_intro}\n\n{start_of_abc}\nX:1\nM:3/4\nL:1/4\nK:G\nD | \"G\"G2 B/G/ | \"G7\"B2 A | \"C\"G2 E | \"G\"D2 D | \"G\"G2 B/G/ | \"G\"B2 A | \"D\"d3- | d2 |]\nw: A-maz-ing_ grace, how sweet the sound that saved a_ wretch like me.\n{end_of_abc}\n\n{start_of_tab: Picking pattern}\n  G             G7            C\ne|-------3-----|-------1-----|-------0-----|\nB|-----0---0---|-----0---0---|-----1---1---|\nG|---0-------0-|---0-------0-|---0-------0-|\nD|-------------|-------------|-------------|\nA|-------------|-------------|-3-----------|\nE|-3-----------|-3-----------|-------------|\n\n  Em            D             G\ne|-------0-----|-------2-----|-------3-----|\nB|-----0---0---|-----3---3---|-----0---0---|\nG|---0-------0-|---2-------2-|---0-------0-|\nD|-------------|-0-----------|-------------|\nA|-------------|-------------|-------------|\nE|-0-----------|-------------|-3-----------|\n{end_of_tab}\n\n{start_of_verse}\nA[G]mazing [G7]grace, how [C]sweet the [G]sound\nThat saved a wretch like [D]me.\nI [G]once was [G7]lost, but [C]now am [G]found,\nWas [Em]blind, but [D]now I [G]see.\n{end_of_verse}\n\n{start_of_verse}\n'Twas [G]grace that [G7]taught my [C]heart to [G]fear,\nAnd grace my fears re[D]lieved.\nHow [G]precious [G7]did that [C]grace ap[G]pear\nThe [Em]hour I [D]first be[G]lieved.\n{end_of_verse}\n\n{start_of_verse}\nThrough [G]many [G7]dangers, [C]toils, and [G]snares\nI have already [D]come;\n'Tis [G]grace hath [G7]brought me [C]safe thus [G]far,\nAnd [Em]grace will [D]lead me [G]home.\n{end_of_verse}\n\n{start_of_verse}\nThe [G]Lord has [G7]promised [C]good to [G]me,\nHis word my hope se[D]cures;\nHe [G]will my [G7]shield and [C]portion [G]be\nAs [Em]long as [D]life en[G]dures.\n{end_of_verse}\n\n{start_of_verse}\nYea, [G]when this [G7]flesh and [C]heart shall [G]fail,\nAnd mortal life shall [D]cease,\nI [G]shall pos[G7]sess, with[C]in the [G]veil,\nA [Em]life of [D]joy and [G]peace.\n{end_of_verse}\n\n{start_of_verse}\nWhen [G]we've been [G7]there ten [C]thousand [G]years,\nBright shining as the [D]sun,\nWe've [G]no less [G7]days to [C]sing God's [G]praise\nThan [Em]when we'd [D]first be[G]gun.\n{end_of_verse}\n",
 		"homeOnTheRange": "{title: Home on the Range}\n{subtitle: My Western Home}\n{artist: Traditional American}\n{composer: Daniel E. Kelley}\n{lyricist: Brewster M. Higley}\n{year: 1872}\n{key: G}\n{capo: 2}\n{tempo: 100}\n{time: 3/4}\n{duration: 3:20}\n{tag: Demo}\n{tag: Easy}\n{tag: Singalong}\n{meta: language en}\n{meta: link https://en.wikipedia.org/wiki/Home_on_the_Range Wikipedia}\n{meta: link https://www.youtube.com/results?search_query=home+on+the+range YouTube}\n\n{comment_italic: Written as a poem in Kansas and set to music soon after, it was sung around cattle drive campfires long before anyone knew who wrote it.}\n\n{start_of_abc}\nX:1\nM:3/4\nL:1/4\nK:G\nD|\"G\"DGA|\"G7\"B2G/F/|\"C\"Ecc|\"Cm\"c2B/c/|\"G/B\"d>GG|\"Em\"GFG|\"A7\"A3-|\"D7\"A z D|\nw:Oh, give me a home where the buf-fa-lo roam, where the deer and the an-te-lope play, _ Where\n\"G\"DGA|\"G7\"B2G/F/|\"C\"Ecc|\"Cm\"c2c/c/|\"G\"B>AG|\"D7\"FGA|\"G\"G3-|G z2||\nw:sel-dom is heard a dis-cour-ag-ing word, and the skies are not cloud-y all day. _\n\"D7\"d3|\"G\"cB>A|\"C\"B3-|B z B/c/|\"G/B\"d>GG|\"Em\"GFG|\"A7\"A3-|\"D7\"A z D|\nw:Home, home on the range, _ where the deer and the an-te-lope play, _ Where\n\"G\"DGA|\"G7\"B2G/F/|\"C\"Ecc|\"Cm\"c2c/c/|\"G\"B>AG|\"D7\"FGA|\"G\"G3-|G z2|]\nw:sel-dom is heard a dis-cour-ag-ing word, and the skies are not cloud-y all day. _\n{end_of_abc}\n\n{start_of_verse: Verse 1}\nOh, [G]give me a [G7]home where the [C]buffalo [Cm]roam\nWhere the [G/B]deer and the [Em]antelope [A7]play [D7]\nWhere [G]seldom is [G7]heard a dis[C]couraging [Cm]word\nAnd the [G]skies are not [D7]cloudy all [G]day\n{end_of_verse}\n\n{start_of_chorus}\n[*Everybody] [D7]Home, [G]home on the [C]range\nWhere the [G/B]deer and the [Em]antelope [A7]play [D7]\nWhere [G]seldom is [G7]heard a dis[C]couraging [Cm]word\nAnd the [G]skies are not [D7]cloudy all [G]day\n{end_of_chorus}\n\n{start_of_verse: Verse 2}\nHow [G]often at [G7]night when the [C]heavens are [Cm]bright\nWith the [G/B]light from the [Em]glittering [A7]stars [D7]\nHave I [G]stood here a[G7]mazed and [C]asked as I [Cm]gazed\nIf their [G]glory ex[D7]ceeds that of [G]ours\n{end_of_verse}\n\n{chorus}\n\n{start_of_verse: Verse 3}\nWhere the [G]air is so [G7]pure and the [C]zephyrs so [Cm]free\nAnd the [G/B]breezes so [Em]balmy and [A7]light [D7]\nThat I [G]would not ex[G7]change my [C]home on the [Cm]range\nFor [G]all of the [D7]cities so [G]bright\n{end_of_verse}\n\n{chorus: Last chorus, slowing down}\n",
@@ -10446,7 +10328,6 @@ var CAMPFIRE = {
 				"6",
 				"7"
 			],
-			"name": "major",
 			"aliases": [
 				"Ionian"
 			]
@@ -10472,7 +10353,6 @@ var CAMPFIRE = {
 				"6",
 				"b7"
 			],
-			"name": "Dorian",
 			"aliases": []
 		},
 		{
@@ -10496,7 +10376,6 @@ var CAMPFIRE = {
 				"b6",
 				"b7"
 			],
-			"name": "Phrygian",
 			"aliases": []
 		},
 		{
@@ -10520,7 +10399,6 @@ var CAMPFIRE = {
 				"6",
 				"7"
 			],
-			"name": "Lydian",
 			"aliases": []
 		},
 		{
@@ -10544,7 +10422,6 @@ var CAMPFIRE = {
 				"6",
 				"b7"
 			],
-			"name": "Mixolydian",
 			"aliases": [
 				"Dominant scale"
 			]
@@ -10570,7 +10447,6 @@ var CAMPFIRE = {
 				"b6",
 				"b7"
 			],
-			"name": "natural minor",
 			"aliases": [
 				"Aeolian"
 			]
@@ -10596,7 +10472,6 @@ var CAMPFIRE = {
 				"b6",
 				"b7"
 			],
-			"name": "Locrian",
 			"aliases": []
 		},
 		{
@@ -10620,7 +10495,6 @@ var CAMPFIRE = {
 				"b6",
 				"7"
 			],
-			"name": "harmonic minor",
 			"aliases": []
 		},
 		{
@@ -10644,7 +10518,6 @@ var CAMPFIRE = {
 				"6",
 				"b7"
 			],
-			"name": "Locrian ♮6",
 			"aliases": []
 		},
 		{
@@ -10668,7 +10541,6 @@ var CAMPFIRE = {
 				"6",
 				"7"
 			],
-			"name": "Ionian ♯5",
 			"aliases": []
 		},
 		{
@@ -10692,7 +10564,6 @@ var CAMPFIRE = {
 				"6",
 				"b7"
 			],
-			"name": "Dorian ♯4",
 			"aliases": []
 		},
 		{
@@ -10716,7 +10587,6 @@ var CAMPFIRE = {
 				"b6",
 				"b7"
 			],
-			"name": "Phrygian dominant",
 			"aliases": []
 		},
 		{
@@ -10740,7 +10610,6 @@ var CAMPFIRE = {
 				"6",
 				"7"
 			],
-			"name": "Lydian ♯2",
 			"aliases": []
 		},
 		{
@@ -10764,7 +10633,6 @@ var CAMPFIRE = {
 				"b6",
 				"bb7"
 			],
-			"name": "ultralocrian",
 			"aliases": []
 		},
 		{
@@ -10788,7 +10656,6 @@ var CAMPFIRE = {
 				"6",
 				"7"
 			],
-			"name": "melodic minor",
 			"aliases": [
 				"Jazz minor"
 			]
@@ -10814,7 +10681,6 @@ var CAMPFIRE = {
 				"6",
 				"b7"
 			],
-			"name": "Dorian ♭2",
 			"aliases": []
 		},
 		{
@@ -10838,7 +10704,6 @@ var CAMPFIRE = {
 				"6",
 				"7"
 			],
-			"name": "Lydian augmented",
 			"aliases": []
 		},
 		{
@@ -10862,7 +10727,6 @@ var CAMPFIRE = {
 				"6",
 				"b7"
 			],
-			"name": "Lydian dominant",
 			"aliases": []
 		},
 		{
@@ -10886,7 +10750,6 @@ var CAMPFIRE = {
 				"b6",
 				"b7"
 			],
-			"name": "Mixolydian ♭6",
 			"aliases": []
 		},
 		{
@@ -10910,7 +10773,6 @@ var CAMPFIRE = {
 				"b6",
 				"b7"
 			],
-			"name": "Locrian ♮2",
 			"aliases": []
 		},
 		{
@@ -10934,7 +10796,6 @@ var CAMPFIRE = {
 				"b6",
 				"b7"
 			],
-			"name": "altered",
 			"aliases": []
 		},
 		{
@@ -10958,7 +10819,6 @@ var CAMPFIRE = {
 				"b6",
 				"7"
 			],
-			"name": "harmonic major",
 			"aliases": []
 		},
 		{
@@ -10982,7 +10842,6 @@ var CAMPFIRE = {
 				"b6",
 				"7"
 			],
-			"name": "double harmonic",
 			"aliases": []
 		},
 		{
@@ -11006,7 +10865,6 @@ var CAMPFIRE = {
 				"b6",
 				"7"
 			],
-			"name": "Hungarian minor",
 			"aliases": []
 		},
 		{
@@ -11030,7 +10888,6 @@ var CAMPFIRE = {
 				"6",
 				"b7"
 			],
-			"name": "Oriental",
 			"aliases": []
 		},
 		{
@@ -11054,7 +10911,6 @@ var CAMPFIRE = {
 				"6",
 				"b7"
 			],
-			"name": "Hungarian major",
 			"aliases": []
 		},
 		{
@@ -11078,7 +10934,6 @@ var CAMPFIRE = {
 				"6",
 				"7"
 			],
-			"name": "Neapolitan major",
 			"aliases": []
 		},
 		{
@@ -11102,7 +10957,6 @@ var CAMPFIRE = {
 				"#6",
 				"7"
 			],
-			"name": "leading whole tone",
 			"aliases": []
 		},
 		{
@@ -11126,7 +10980,6 @@ var CAMPFIRE = {
 				"b6",
 				"b7"
 			],
-			"name": "Lydian minor",
 			"aliases": []
 		},
 		{
@@ -11150,7 +11003,6 @@ var CAMPFIRE = {
 				"b6",
 				"b7"
 			],
-			"name": "major Locrian",
 			"aliases": []
 		},
 		{
@@ -11174,7 +11026,6 @@ var CAMPFIRE = {
 				"b6",
 				"7"
 			],
-			"name": "Neapolitan minor",
 			"aliases": []
 		},
 		{
@@ -11194,7 +11045,6 @@ var CAMPFIRE = {
 				"5",
 				"6"
 			],
-			"name": "major pentatonic",
 			"aliases": []
 		},
 		{
@@ -11214,7 +11064,6 @@ var CAMPFIRE = {
 				"5",
 				"b7"
 			],
-			"name": "minor pentatonic",
 			"aliases": []
 		},
 		{
@@ -11234,7 +11083,6 @@ var CAMPFIRE = {
 				"5",
 				"b7"
 			],
-			"name": "Egyptian",
 			"aliases": [
 				"Suspended pentatonic"
 			]
@@ -11256,7 +11104,6 @@ var CAMPFIRE = {
 				"b6",
 				"b7"
 			],
-			"name": "Man Gong",
 			"aliases": [
 				"Blues minor pentatonic"
 			]
@@ -11278,7 +11125,6 @@ var CAMPFIRE = {
 				"5",
 				"6"
 			],
-			"name": "Ritusen",
 			"aliases": [
 				"Yo",
 				"Blues major pentatonic"
@@ -11301,7 +11147,6 @@ var CAMPFIRE = {
 				"5",
 				"6"
 			],
-			"name": "minor 6 pentatonic",
 			"aliases": []
 		},
 		{
@@ -11321,7 +11166,6 @@ var CAMPFIRE = {
 				"5",
 				"b7"
 			],
-			"name": "dominant pentatonic",
 			"aliases": []
 		},
 		{
@@ -11341,7 +11185,6 @@ var CAMPFIRE = {
 				"5",
 				"b6"
 			],
-			"name": "Hirajoshi",
 			"aliases": []
 		},
 		{
@@ -11361,7 +11204,6 @@ var CAMPFIRE = {
 				"5",
 				"b6"
 			],
-			"name": "In",
 			"aliases": [
 				"Sakura"
 			]
@@ -11383,7 +11225,6 @@ var CAMPFIRE = {
 				"5",
 				"b7"
 			],
-			"name": "Insen",
 			"aliases": []
 		},
 		{
@@ -11403,7 +11244,6 @@ var CAMPFIRE = {
 				"b5",
 				"b7"
 			],
-			"name": "Iwato",
 			"aliases": []
 		},
 		{
@@ -11423,7 +11263,6 @@ var CAMPFIRE = {
 				"5",
 				"6"
 			],
-			"name": "Kumoi",
 			"aliases": []
 		},
 		{
@@ -11443,7 +11282,6 @@ var CAMPFIRE = {
 				"5",
 				"7"
 			],
-			"name": "Chinese",
 			"aliases": []
 		},
 		{
@@ -11465,7 +11303,6 @@ var CAMPFIRE = {
 				"5",
 				"b7"
 			],
-			"name": "blues",
 			"aliases": [
 				"Minor blues"
 			]
@@ -11489,7 +11326,6 @@ var CAMPFIRE = {
 				"5",
 				"6"
 			],
-			"name": "major blues",
 			"aliases": []
 		},
 		{
@@ -11511,7 +11347,6 @@ var CAMPFIRE = {
 				"5",
 				"6"
 			],
-			"name": "major hexatonic",
 			"aliases": []
 		},
 		{
@@ -11533,7 +11368,6 @@ var CAMPFIRE = {
 				"5",
 				"b7"
 			],
-			"name": "minor hexatonic",
 			"aliases": []
 		},
 		{
@@ -11555,7 +11389,6 @@ var CAMPFIRE = {
 				"6",
 				"b7"
 			],
-			"name": "Prometheus",
 			"aliases": [
 				"Mystic"
 			]
@@ -11579,7 +11412,6 @@ var CAMPFIRE = {
 				"5",
 				"b7"
 			],
-			"name": "tritone",
 			"aliases": [
 				"Petrushka"
 			]
@@ -11603,7 +11435,6 @@ var CAMPFIRE = {
 				"#5",
 				"#6"
 			],
-			"name": "whole tone",
 			"aliases": []
 		},
 		{
@@ -11625,7 +11456,6 @@ var CAMPFIRE = {
 				"#5",
 				"7"
 			],
-			"name": "augmented",
 			"aliases": [
 				"Hexatonic"
 			]
@@ -11653,7 +11483,6 @@ var CAMPFIRE = {
 				"6",
 				"7"
 			],
-			"name": "diminished (whole–half)",
 			"aliases": [
 				"Octatonic"
 			]
@@ -11681,7 +11510,6 @@ var CAMPFIRE = {
 				"6",
 				"b7"
 			],
-			"name": "dominant diminished (half–whole)",
 			"aliases": []
 		},
 		{
@@ -11707,7 +11535,6 @@ var CAMPFIRE = {
 				"b7",
 				"7"
 			],
-			"name": "bebop dominant",
 			"aliases": []
 		},
 		{
@@ -11733,7 +11560,6 @@ var CAMPFIRE = {
 				"6",
 				"7"
 			],
-			"name": "bebop major",
 			"aliases": []
 		},
 		{
@@ -11759,7 +11585,6 @@ var CAMPFIRE = {
 				"6",
 				"b7"
 			],
-			"name": "bebop Dorian",
 			"aliases": []
 		},
 		{
@@ -11785,7 +11610,6 @@ var CAMPFIRE = {
 				"6",
 				"7"
 			],
-			"name": "bebop melodic minor",
 			"aliases": []
 		},
 		{
@@ -11811,7 +11635,6 @@ var CAMPFIRE = {
 				"b7",
 				"7"
 			],
-			"name": "bebop harmonic minor",
 			"aliases": []
 		},
 		{
@@ -11835,7 +11658,6 @@ var CAMPFIRE = {
 				"b6",
 				"7"
 			],
-			"name": "Persian",
 			"aliases": []
 		},
 		{
@@ -11859,7 +11681,6 @@ var CAMPFIRE = {
 				"#6",
 				"7"
 			],
-			"name": "Enigmatic",
 			"aliases": []
 		},
 		{
@@ -11885,7 +11706,6 @@ var CAMPFIRE = {
 				"b6",
 				"b7"
 			],
-			"name": "Flamenco",
 			"aliases": []
 		},
 		{
@@ -11911,7 +11731,6 @@ var CAMPFIRE = {
 				"b6",
 				"b7"
 			],
-			"name": "Spanish eight-tone",
 			"aliases": []
 		}
 	],
@@ -12386,6 +12205,19 @@ var CAMPFIRE = {
 				}
 			]
 		},
+		"previous": {
+			"box": [
+				24.0,
+				24.0
+			],
+			"paths": [
+				{
+					"d": "M15.41,7.41L14,6l-6,6 6,6 1.41,-1.41L10.83,12l4.58,-4.59z",
+					"fill": true,
+					"stroke": null
+				}
+			]
+		},
 		"redo": {
 			"box": [
 				24.0,
@@ -12451,6 +12283,19 @@ var CAMPFIRE = {
 			"paths": [
 				{
 					"d": "M9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.44,13.73L14.71,14H15.5L20.5,19L19,20.5L14,15.5V14.71L13.73,14.44C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3M9.5,5C7,5 5,7 5,9.5C5,12 7,14 9.5,14C12,14 14,12 14,9.5C14,7 12,5 9.5,5Z",
+					"fill": true,
+					"stroke": null
+				}
+			]
+		},
+		"select": {
+			"box": [
+				24.0,
+				24.0
+			],
+			"paths": [
+				{
+					"d": "M22,7h-9v2h9V7zM22,15h-9v2h9V15zM5.54,11L2,7.46l1.41,-1.41l2.12,2.12l4.24,-4.24l1.41,1.41L5.54,11zM5.54,19L2,15.46l1.41,-1.41l2.12,2.12l4.24,-4.24l1.41,1.41L5.54,19z",
 					"fill": true,
 					"stroke": null
 				}
@@ -12646,19 +12491,6 @@ var CAMPFIRE = {
 			"paths": [
 				{
 					"d": "M12.5,8C9.85,8 7.45,9 5.6,10.6L2,7V16H11L7.38,12.38C8.77,11.22 10.54,10.5 12.5,10.5C16.04,10.5 19.05,12.81 20.1,16L22.47,15.22C21.08,11.03 17.15,8 12.5,8Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"website": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M11.99,2C6.47,2 2,6.48 2,12s4.47,10 9.99,10C17.52,22 22,17.52 22,12S17.52,2 11.99,2zM18.92,8h-2.95c-0.32,-1.25 -0.78,-2.45 -1.38,-3.56 1.84,0.63 3.37,1.91 4.33,3.56zM12,4.04c0.83,1.2 1.48,2.53 1.91,3.96h-3.82c0.43,-1.43 1.08,-2.76 1.91,-3.96zM4.26,14C4.1,13.36 4,12.69 4,12s0.1,-1.36 0.26,-2h3.38c-0.08,0.66 -0.14,1.32 -0.14,2 0,0.68 0.06,1.34 0.14,2L4.26,14zM5.08,16h2.95c0.32,1.25 0.78,2.45 1.38,3.56 -1.84,-0.63 -3.37,-1.9 -4.33,-3.56zM8.03,8L5.08,8c0.96,-1.66 2.49,-2.93 4.33,-3.56C8.81,5.55 8.35,6.75 8.03,8zM12,19.96c-0.83,-1.2 -1.48,-2.53 -1.91,-3.96h3.82c-0.43,1.43 -1.08,2.76 -1.91,3.96zM14.34,14L9.66,14c-0.09,-0.66 -0.16,-1.32 -0.16,-2 0,-0.68 0.07,-1.35 0.16,-2h4.68c0.09,0.65 0.16,1.32 0.16,2 0,0.68 -0.07,1.34 -0.16,2zM14.59,19.56c0.6,-1.11 1.06,-2.31 1.38,-3.56h2.95c-0.96,1.65 -2.49,2.93 -4.33,3.56zM16.36,14c0.08,-0.66 0.14,-1.32 0.14,-2 0,-0.68 -0.06,-1.34 -0.14,-2h3.38c0.16,0.64 0.26,1.31 0.26,2s-0.1,1.36 -0.26,2h-3.38z",
 					"fill": true,
 					"stroke": null
 				}
