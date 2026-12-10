@@ -26,9 +26,12 @@ assets/tour-ui.js     the app's icons, chord diagrams, and tablature as the stan
 assets/tour-data.js   what the stand-ins show of the app (colors, songs, grooves, chord shapes, scales, icons), written by tour-extract.py from the app's repository: only the icons the tour's scripts name and the colors its chapters are in
 assets/tour-words.js  the app's own words in the stand-ins, written by tour-extract.py from the app's strings, those of the other languages in assets/<language>/tour-words.js, see Languages
 assets/tour-staves.js the staves of the tour's song at every transposition, written by tour-engrave.js, see The tour's sheet music
+assets/sound/         the tour's backing loops (AAC) and the metronome's accented and plain click (WAV), written by tour-sound.sh
 assets/covers/        the covers of the songs in the tour's library, copied by tour-extract.py at the size they are drawn at, which removes the ones no list shows any more
 tour-extract.py       copies the tour's data and words out of the app's repository: python3 tour-extract.py [../Campfire], then node tour-engrave.js
 tour-engrave.js       engraves the tour's sheet music with the app's abc2svg, see The tour's sheet music
+tour-sound.sh         renders the tour's backing and click with the app's own engine into assets/sound/, see The tour's sound
+tour-sound/           the two Kotlin files tour-sound.sh runs inside a worktree of the app's repository
 s/index.html          the landing page of a shared song or setlist link, see Shared links
 .well-known/          assetlinks.json and apple-app-site-association, which let the Android and iOS apps open those links
 assets/site.css       the one stylesheet every page shares
@@ -111,7 +114,8 @@ there is shown in English, which is how a screenshot with nothing translated in 
 
 Every other screen of the tour is HTML that `tour.js` lays out as the app does, from what `tour-extract.py` copies out
 of the app's repository, so it is transposed, resized, and played in the page. The backing and the metronome are heard
-only once a play button is pressed, synthesized with the Web Audio API, and stop when their chapter or tab is left. Run `tour-extract.py` and then
+only once a play button is pressed, and stop when their chapter or tab is left; what they play is the app's own sound, see
+The tour's sound. Run `tour-extract.py` and then
 `tour-engrave.js` after the app changes what the tour shows. The extractor stops if the tour's scripts name a string
 the app no longer has. `?ch=4&tab=scales` opens the page on a chapter (1 to 6) and one of its tabs, for looking at one.
 
@@ -160,6 +164,30 @@ change, cut the font again from the one inside `abc2svg-1.js` (the base64 TrueTy
 pyftsubset abc2svg.ttf --unicodes="U+E050,U+E062,U+E083,U+E084,U+E0A3,U+E0A4,U+E1E7,U+E260,U+E262" --flavor=woff2 \
     --output-file=abc2svg_music.woff2
 ```
+
+## The tour's sound
+
+The backing chapter plays what the app plays for Amazing Grace's intro grid, and the metronome sounds the app's click.
+Neither is synthesized in the page: `tour-sound.sh` makes the app do it, in a temporary worktree of its repository's
+HEAD (never its own checkout), with the app's repository next to this one or named:
+
+```
+./tour-sound.sh ../Campfire
+```
+
+`tour-sound/TourBackingExport.kt` runs in `presentation/music`: the song, with each 3/4 built-in groove (Waltz and Waltz
+ballad) as its own, is played through `SongBackingPlayback`, as the song page's play button does, at the 12 transpositions
+from −5 to +6, and the backing it arranges is written out as text. `tour-sound/TourSoundRender.kt` runs in
+`libs/metronome/implementation`, whose engine is internal to that module: it plays each through `MetronomeEngine` into a
+`FakeAudioOutput`, as the engine's tests do, and keeps the second pass of the loop with a second either side of it,
+and renders the click's accented and plain beats at 30 BPM. The loops are encoded as AAC with `afconvert` (macOS), about
+200 KB each; the clicks stay WAV, a fifth of a second each. The renders are the same every time.
+
+`tour.js` fetches only what is pressed: the loop of the groove and transposition on screen, played from its padding's end
+and looped over exactly its 8 bars, so it repeats seamlessly whatever delay the decoder adds; a transposition outside
+the 12 uses the one an octave away. The playhead starts once the loop has arrived. The click is scheduled on the audio
+clock at the metronome's tempo, its first beat accented. Edits to the Groovebox's steps are drawn but not heard. Run
+`tour-sound.sh` again after the app changes how its backing or click sounds, or the tour's song or grooves.
 
 ## Shared links
 

@@ -765,91 +765,58 @@ function qrSVG(text) {
 		$("sv-page").textContent = n > 1 ? (page + 1) + " / " + n : "";
 	}
 
-	// ---------- Sound: the band and the click, synthesized in the page as the app synthesizes them on the device ----------
-	// Nothing sounds until the visitor presses a play button, which is also what lets a browser start the audio.
-	var audio = null, master = null, noiseBuffer = null;
+	// ---------- Sound: the app's own, rendered from its engine (tour-sound.sh) ----------
+	// The band is a recording of what the app plays for the song's intro, in each groove and transposition: a loop with a
+	// second of itself on either side, so that it repeats seamlessly whatever the decoder adds at its start. The metronome
+	// is the app's click, its accented and plain beats, scheduled on the audio clock. Nothing is fetched or heard until
+	// the visitor presses a play button, which is also what lets a browser start the audio.
+	var audio = null, buffers = {}, LOOP_PAD = 1;
 	function sound() {
 		if (!audio) {
 			var AC = window.AudioContext || window.webkitAudioContext;
 			if (!AC) return null;
 			audio = new AC();
-			master = audio.createGain(); master.gain.value = 0.5; master.connect(audio.destination);
-			noiseBuffer = audio.createBuffer(1, audio.sampleRate, audio.sampleRate);
-			var data = noiseBuffer.getChannelData(0);
-			for (var i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
 		}
 		if (audio.state === "suspended") audio.resume();
 		return audio;
 	}
-	function hz(midi) { return 440 * Math.pow(2, (midi - 69) / 12); }
-	// One voice: an oscillator through a low-pass filter, with a quick attack and an exponential fall.
-	function tone(t, midi, type, peak, length, cutoff, attack) {
-		var o = audio.createOscillator(), f = audio.createBiquadFilter(), g = audio.createGain();
-		o.type = type; o.frequency.value = hz(midi);
-		f.type = "lowpass"; f.frequency.value = cutoff || 4000;
-		g.gain.setValueAtTime(0.0001, t);
-		g.gain.exponentialRampToValueAtTime(peak, t + (attack || 0.005));
-		g.gain.exponentialRampToValueAtTime(0.0001, t + length);
-		o.connect(f); f.connect(g); g.connect(master);
-		o.start(t); o.stop(t + length + 0.05);
+	function loadSound(name) {
+		// A recording that did not arrive is asked for again the next time.
+		if (!buffers[name]) buffers[name] = fetch(ASSETS + "sound/" + name).then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+			.then(function (data) { return audio.decodeAudioData(data); })
+			.catch(function (error) { delete buffers[name]; throw error; });
+		return buffers[name];
 	}
-	function noise(t, type, freq, peak, length) {
-		var n = audio.createBufferSource(), f = audio.createBiquadFilter(), g = audio.createGain();
-		n.buffer = noiseBuffer; f.type = type; f.frequency.value = freq;
-		g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.0001, t + length);
-		n.connect(f); f.connect(g); g.connect(master);
-		n.start(t); n.stop(t + length + 0.05);
+	// The recordings' transpositions are -5 to +6 semitones: any other is one of them an octave away.
+	function loopName() { return styles[styleNo].id + (((offset + 5) % 12 + 12) % 12 - 5) + ".m4a"; }
+	var band = null, bandSession = 0;
+	function startBand(then) {
+		var session = ++bandSession, loop = gridBars.length * gridRepeat * beatsPerBar * 60 / songTempo;
+		if (!sound()) { then(); return; }
+		loadSound(loopName()).then(function (buffer) {
+			if (session !== bandSession) return;
+			band = audio.createBufferSource(); band.buffer = buffer;
+			band.loop = true; band.loopStart = LOOP_PAD; band.loopEnd = LOOP_PAD + loop;
+			band.connect(audio.destination); band.start(audio.currentTime + 0.02, LOOP_PAD);
+			then();
+		}, function () { if (session === bandSession) then(); });
 	}
-	function kick(t, peak) {
-		var o = audio.createOscillator(), g = audio.createGain();
-		o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
-		g.gain.setValueAtTime(peak, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
-		o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.35);
-	}
-	// The chord a step falls in: the grid's bar at that point, its beat, and the chord last written in the bar.
-	function chordAt(n) {
-		var bar = gridBars[Math.floor(n / groove.res) % gridBars.length], beat = Math.floor((n % groove.res) / (groove.res / beatsPerBar));
-		for (var b = Math.min(beat, bar.length - 1); b >= 0; b--) if (bar[b] !== ".") return bar[b];
-		return bar[0];
-	}
-	// The chord's notes at this transposition: its root's pitch class and its intervals.
-	function chordNotes(name) {
-		var m = /^([A-G][#b]?)(maj7|m7|m(?!aj)|7|dim)?/.exec(name), q = m[2] || "";
-		return { root: (pitch(m[1]) + offset + 24) % 12, tones: qualities[q] || qualities[""] };
-	}
-	// A step of one track, as its instrument plays it: R, 3, 5, and 8 the chord's notes, x a hit, X an accent, ~ a held
-	// chord, and a dash holding the step before it on.
-	function playStep(track, n, t, stepLength) {
-		var tok = track.steps[n % groove.steps];
-		if (tok === "." || tok === "-") return;
-		var held = 1;
-		while (held < groove.steps && track.steps[(n + held) % groove.steps] === "-") held++;
-		var length = held * stepLength, instrument = track.name.split(/\s+/).pop(), c = chordNotes(chordAt(n)), loud = tok === "X" ? 1.4 : 1;
-		var degree = { R: 0, 3: c.tones[1], 5: c.tones[2], 8: 12 }[tok], low = c.root > 5 ? -12 : 0;
-		if (instrument === "kick") kick(t, 0.9 * loud);
-		else if (instrument === "snare" || instrument === "clap") noise(t, "bandpass", 1800, 0.5 * loud, 0.16);
-		else if (instrument === "rim") noise(t, "bandpass", 3200, 0.35 * loud, 0.05);
-		else if (instrument === "hat") noise(t, "highpass", 7000, 0.18 * loud, 0.05);
-		else if (instrument === "openhat") noise(t, "highpass", 6500, 0.18 * loud, 0.3);
-		else if (instrument === "bass") tone(t, 36 + c.root + (degree || 0), "triangle", 0.55, Math.max(0.25, length), 900);
-		else if (instrument === "pad" || instrument === "organ") c.tones.slice(0, 3).forEach(function (i) { tone(t, 60 + c.root + i + low, "sawtooth", 0.05, Math.max(0.4, length), 1200, 0.25); });
-		else if (degree !== undefined) tone(t, 60 + c.root + degree + low, "sine", 0.3, Math.max(0.4, length), 3000);
-		else {
-			// A strum: the chord's notes from the lowest up, a few milliseconds apart, as a hand brushes the strings.
-			var base = (instrument === "guitar" ? 52 : 60) + (c.root > 7 ? -12 : 0);
-			[0, 1, 2, 0, 1].forEach(function (k, i) { tone(t + i * 0.012, base + c.root + c.tones[k] + (i > 2 ? 12 : 0), "sawtooth", 0.07 * loud, 0.5, 2200); });
-		}
-	}
-	// The metronome: a click for each beat, the bar's first higher, scheduled a little ahead on the audio clock.
+	function stopBand() { bandSession++; if (band) { band.stop(); band.disconnect(); band = null; } }
 	var clickTimer = null, nextClick = 0, clickBeat = 0;
-	function click(t, accent) { tone(t, accent ? 93 : 86, "square", accent ? 0.35 : 0.22, 0.05, 6000, 0.001); }
 	function setClicking(on) {
 		clearInterval(clickTimer); clickTimer = null;
 		if (!on || !sound()) return;
-		nextClick = audio.currentTime + 0.05; clickBeat = 0;
-		clickTimer = setInterval(function () {
-			while (nextClick < audio.currentTime + 0.12) { click(nextClick, clickBeat === 0); nextClick += 60 / bpm; clickBeat = (clickBeat + 1) % beatsPerBar; }
-		}, 25);
+		Promise.all([loadSound("click-accent.wav"), loadSound("click.wav")]).then(function (clicks) {
+			if (!metroOn || clickTimer) return;
+			nextClick = audio.currentTime + 0.05; clickBeat = 0;
+			clickTimer = setInterval(function () {
+				while (nextClick < audio.currentTime + 0.12) {
+					var source = audio.createBufferSource(); source.buffer = clicks[clickBeat === 0 ? 0 : 1];
+					source.connect(audio.destination); source.start(nextClick);
+					nextClick += 60 / bpm; clickBeat = (clickBeat + 1) % beatsPerBar;
+				}
+			}, 25);
+		}, function () {});
 	}
 
 	// ---------- The backing's playhead, shared by the song's grid and the Groovebox ----------
@@ -857,7 +824,6 @@ function qrSVG(text) {
 	var gridCells = screen.querySelectorAll(".sv-bar-cell, .gb-bar");
 	function tick() {
 		var bar = Math.floor(tickNo / groove.res) % gridBars.length, step = tickNo % groove.steps;
-		if (audio) { var stepLength = 60 / songTempo / (groove.res / beatsPerBar); groove.tracks.forEach(function (tr) { playStep(tr, tickNo, audio.currentTime + 0.02, stepLength); }); }
 		gridCells.forEach(function (c) { c.classList.toggle("now", +c.dataset.bar === bar); });
 		stepCells.forEach(function (c) { c.classList.toggle("now", +c.dataset.step === step); });
 		// The bar fills as its beats are heard, and the section's head counts its passes.
@@ -873,8 +839,9 @@ function qrSVG(text) {
 		if (!on) $("gb-pass").textContent = gridRepeat > 1 ? UI.backing_section_passes.replace("%1$d", gridRepeat) : "";
 		screen.querySelectorAll(".gb-play, .sv-gridplay").forEach(function (p) { p.innerHTML = APP.icon(on ? "stop" : "play"); });
 		sv.classList.toggle("ticking", on || (sheet === "metronome" && metroOn));
-		if (on) { sound(); tick(); timer = setInterval(tick, 60000 / songTempo / (groove.res / beatsPerBar)); }
-		else { tickNo = 0; gridCells.forEach(function (c) { c.classList.remove("now"); }); stepCells.forEach(function (c) { c.classList.remove("now"); }); }
+		// The playhead starts with the band, once its recording has arrived.
+		if (on) startBand(function () { if (!playing) return; clearInterval(timer); tick(); timer = setInterval(tick, 60000 / songTempo / (groove.res / beatsPerBar)); });
+		else { stopBand(); tickNo = 0; gridCells.forEach(function (c) { c.classList.remove("now"); }); stepCells.forEach(function (c) { c.classList.remove("now"); }); }
 		refreshLoupe();
 	}
 
