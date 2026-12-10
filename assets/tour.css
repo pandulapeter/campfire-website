@@ -27,12 +27,12 @@ html, body { overflow-x: clip; }
 .hero::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vmax; background: var(--band); }
 .hero .stage { isolation: auto; }
 .stage .tablet, .stage .phone { z-index: 30; will-change: transform, opacity; }
-/* As the page leaves the hero its phone steps sideways by about its own width, out of the way of the tablet behind it,
-   and the laptop at the back drifts up a little faster than the page. */
+/* As the page leaves the hero its phone slides sideways by about twice its own width, well out of the way of the tablet
+   behind it, and the laptop at the back drifts up faster than the page. */
 html { overflow-x: clip; }
-.stage .phone { transform: translateX(calc(var(--away, 0) * 105%)); }
-[dir="rtl"] .stage .phone { transform: translateX(calc(var(--away, 0) * -105%)); }
-.stage .laptop { transform: translateY(calc(var(--lift, 0) * -14%)); will-change: transform; }
+.stage .phone { transform: translateX(calc(var(--away, 0) * 200%)); }
+[dir="rtl"] .stage .phone { transform: translateX(calc(var(--away, 0) * -200%)); }
+.stage .laptop { transform: translateY(calc(var(--lift, 0) * -20%)); will-change: transform; }
 @media (max-width: 860px) { .stage .phone, .stage .laptop { transform: none; } }
 /* The hero's own tablet stands in until the tour's device is ready to take its place. */
 @media (min-width: 861px) { html:not(.booting) .stage .tablet { visibility: hidden; } }

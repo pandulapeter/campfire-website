@@ -1298,7 +1298,7 @@ function qrSVG(text) {
 	var stage = d.getElementById("stage"), awayWas = -1;
 	function away(t) {
 		t = Math.round(t * 1000) / 1000;
-		if (t !== awayWas) { awayWas = t; stage.style.setProperty("--away", Math.round(t * (2 - t) * 1000) / 1000); stage.style.setProperty("--lift", t); }
+		if (t !== awayWas) { awayWas = t; stage.style.setProperty("--away", Math.round(t * t * (3 - 2 * t) * 1000) / 1000); stage.style.setProperty("--lift", t); }
 	}
 	function morph() {
 		if (narrowQuery.matches) { morphT = 1; if (device.style.transform) device.style.transform = ""; away(0); return; }
@@ -1309,9 +1309,9 @@ function qrSVG(text) {
 		// Near the hero the device is the hero's tablet: it takes that shape and its screenshot at once, however fast the
 		// page was scrolled back up.
 		device.classList.toggle("landing", morphT < 0.6);
-		// The hero's phone stands in front of the tablet, so it steps aside as the tablet leaves, unhurried, over most of
-		// the way down. The laptop behind them drifts up meanwhile.
-		away(clamp(morphT / 0.85, 0, 1));
+		// The hero's phone stands in front of the tablet, so it steps aside as the tablet leaves, over about two thirds
+		// of the way down. The laptop behind them drifts up meanwhile.
+		away(clamp(morphT / 0.65, 0, 1));
 		var e = morphT < 0.5 ? 2 * morphT * morphT : 1 - Math.pow(-2 * morphT + 2, 2) / 2;
 		var lid = heroFrame.getBoundingClientRect(), box = slot.getBoundingClientRect();
 		var W = parseFloat(device.style.width), H = parseFloat(device.style.height);
