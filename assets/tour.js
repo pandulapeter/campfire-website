@@ -1,0 +1,1285 @@
+// The home page's tour. The screens in its device are HTML stand-ins of the app, laid out as the app lays them out and
+// drawn from tour-data.js, tour-staves.js, and tour-ui.js.
+
+// The link the QR code and "Open the link" lead to. To be replaced by a real link to Amazing Grace, shared from the app.
+var SHARE_LINK = "https://campfire-songbook.com/app/";
+
+// A small QR code encoder: byte mode, error correction level M, versions 1 to 10, mask 0.
+function qrMatrix(text) {
+	var bytes = Array.from(new TextEncoder().encode(text));
+	var ECC = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26], BLOCKS = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5];
+	function rawModules(v) { var r = (16 * v + 128) * v + 64; if (v >= 2) { var n = Math.floor(v / 7) + 2; r -= (25 * n - 10) * n - 55; if (v >= 7) r -= 36; } return r; }
+	function dataCodewords(v) { return Math.floor(rawModules(v) / 8) - ECC[v] * BLOCKS[v]; }
+	var ver = 1;
+	while (ver <= 10 && 4 + (ver < 10 ? 8 : 16) + bytes.length * 8 > dataCodewords(ver) * 8) ver++;
+	if (ver > 10) throw new Error("Too long for a version 10 code");
+	var bits = [];
+	function put(val, len) { for (var i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1); }
+	put(4, 4); put(bytes.length, ver < 10 ? 8 : 16); bytes.forEach(function (b) { put(b, 8); });
+	var cap = dataCodewords(ver) * 8;
+	put(0, Math.min(4, cap - bits.length));
+	put(0, (8 - bits.length % 8) % 8);
+	for (var pad = 0xEC; bits.length < cap; pad ^= 0xEC ^ 0x11) put(pad, 8);
+	var data = [];
+	for (var i = 0; i < bits.length; i += 8) { var b = 0; for (var j = 0; j < 8; j++) b = (b << 1) | bits[i + j]; data.push(b); }
+	function mul(x, y) { var z = 0; for (var i = 7; i >= 0; i--) { z = (z << 1) ^ ((z >>> 7) * 0x11D); z ^= ((y >>> i) & 1) * x; } return z; }
+	function divisor(deg) { var r = []; for (var i = 0; i < deg - 1; i++) r.push(0); r.push(1); var root = 1; for (i = 0; i < deg; i++) { for (var j = 0; j < r.length; j++) { r[j] = mul(r[j], root); if (j + 1 < r.length) r[j] ^= r[j + 1]; } root = mul(root, 2); } return r; }
+	function remainder(dat, div) { var r = div.map(function () { return 0; }); dat.forEach(function (b) { var f = b ^ r.shift(); r.push(0); div.forEach(function (c, i) { r[i] ^= mul(c, f); }); }); return r; }
+	var nb = BLOCKS[ver], el = ECC[ver], raw = Math.floor(rawModules(ver) / 8), nShort = nb - raw % nb, shortLen = Math.floor(raw / nb), div = divisor(el), blocks = [];
+	for (var k = 0, bi = 0; bi < nb; bi++) { var dat = data.slice(k, k + shortLen - el + (bi < nShort ? 0 : 1)); k += dat.length; var ecc = remainder(dat, div); if (bi < nShort) dat.push(0); blocks.push(dat.concat(ecc)); }
+	var all = [];
+	for (i = 0; i < blocks[0].length; i++) blocks.forEach(function (blk, j) { if (i !== shortLen - el || j >= nShort) all.push(blk[i]); });
+	var size = ver * 4 + 17, m = [], fn = [];
+	for (i = 0; i < size; i++) { m.push(new Array(size).fill(false)); fn.push(new Array(size).fill(false)); }
+	function set(x, y, dark) { m[y][x] = dark; fn[y][x] = true; }
+	for (i = 0; i < size; i++) { set(6, i, i % 2 === 0); set(i, 6, i % 2 === 0); }
+	[[3, 3], [size - 4, 3], [3, size - 4]].forEach(function (p) {
+		for (var dy = -4; dy <= 4; dy++) for (var dx = -4; dx <= 4; dx++) { var d = Math.max(Math.abs(dx), Math.abs(dy)), x = p[0] + dx, y = p[1] + dy; if (x >= 0 && x < size && y >= 0 && y < size) set(x, y, d !== 2 && d !== 4); }
+	});
+	if (ver > 1) {
+		var na = Math.floor(ver / 7) + 2, step = Math.ceil((ver * 4 + 4) / (na * 2 - 2)) * 2, pos = [6];
+		for (var p = size - 7; pos.length < na; p -= step) pos.splice(1, 0, p);
+		pos.forEach(function (a, ai) { pos.forEach(function (b, bj) {
+			if ((ai === 0 && bj === 0) || (ai === 0 && bj === na - 1) || (ai === na - 1 && bj === 0)) return;
+			for (var dy = -2; dy <= 2; dy++) for (var dx = -2; dx <= 2; dx++) set(a + dx, b + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
+		}); });
+	}
+	var mask = 0;
+	(function format() {
+		var dat = (0 << 3) | mask, rem = dat; // level M is 00
+		for (var i = 0; i < 10; i++) rem = (rem << 1) ^ ((rem >>> 9) * 0x537);
+		var f = ((dat << 10) | rem) ^ 0x5412;
+		function bit(i) { return ((f >>> i) & 1) !== 0; }
+		for (i = 0; i <= 5; i++) set(8, i, bit(i));
+		set(8, 7, bit(6)); set(8, 8, bit(7)); set(7, 8, bit(8));
+		for (i = 9; i < 15; i++) set(14 - i, 8, bit(i));
+		for (i = 0; i < 8; i++) set(size - 1 - i, 8, bit(i));
+		for (i = 8; i < 15; i++) set(8, size - 15 + i, bit(i));
+		set(8, size - 8, true);
+	}());
+	if (ver >= 7) {
+		var rem = ver; for (i = 0; i < 12; i++) rem = (rem << 1) ^ ((rem >>> 11) * 0x1F25);
+		var vb = (ver << 12) | rem;
+		for (i = 0; i < 18; i++) { var bt = ((vb >>> i) & 1) !== 0, a = size - 11 + i % 3, c = Math.floor(i / 3); set(a, c, bt); set(c, a, bt); }
+	}
+	var n = 0;
+	for (var right = size - 1; right >= 1; right -= 2) {
+		if (right === 6) right = 5;
+		for (var vert = 0; vert < size; vert++) for (j = 0; j < 2; j++) {
+			var x = right - j, up = ((right + 1) & 2) === 0, y = up ? size - 1 - vert : vert;
+			if (!fn[y][x] && n < all.length * 8) { m[y][x] = ((all[n >>> 3] >>> (7 - (n & 7))) & 1) !== 0; n++; }
+		}
+	}
+	for (y = 0; y < size; y++) for (x = 0; x < size; x++) if (!fn[y][x] && (x + y) % 2 === 0) m[y][x] = !m[y][x];
+	return m;
+}
+function qrSVG(text) {
+	var m = qrMatrix(text), s = m.length, q = 2, d = "";
+	m.forEach(function (row, y) { row.forEach(function (on, x) { if (on) d += "M" + (x + q) + " " + (y + q) + "h1v1h-1z"; }); });
+	return '<svg viewBox="0 0 ' + (s + 2 * q) + ' ' + (s + 2 * q) + '" shape-rendering="crispEdges" aria-hidden="true"><rect width="100%" height="100%" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+}
+
+(function () {
+	var d = document;
+	var device = d.getElementById("device"), slot = d.getElementById("device-slot"), screen = d.getElementById("screen"), col = d.getElementById("device-col");
+	var chip = d.getElementById("chip"), tour = d.getElementById("tour"), after = d.getElementById("after"), heroFrame = d.getElementById("hero-frame");
+	var chapters = [].slice.call(d.querySelectorAll(".chapter"));
+	var byKey = {}; chapters.forEach(function (c) { byKey[c.dataset.key] = c; });
+	var narrowQuery = matchMedia("(max-width: 860px)"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
+	function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+	function $(id) { return d.getElementById(id); }
+	function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+	// ---------- The song: Amazing Grace, as the app's screenshot library has it (campfire-data.js) ----------
+	function parseSong(text) {
+		var song = { meta: {}, sections: [] }, cur = null;
+		text.split("\n").forEach(function (line) {
+			var m = /^\{(\w+)(?::\s*(.*?))?\}$/.exec(line);
+			if (m) {
+				var name = m[1], value = m[2] || "";
+				if (/^start_of_/.test(name)) { cur = { kind: name.slice(9), label: value, lines: [] }; song.sections.push(cur); }
+				else if (/^end_of_/.test(name)) cur = null;
+				else if (!cur && !(name in song.meta)) song.meta[name] = value;
+				return;
+			}
+			if (cur) cur.lines.push(line);
+		});
+		return song;
+	}
+	var amazing = parseSong(CAMPFIRE.songs.amazingGrace), meta = amazing.meta;
+	function sections(kind) { return amazing.sections.filter(function (s) { return s.kind === kind; }); }
+	var verses = sections("verse").map(function (s) { return s.lines.filter(function (l) { return l.trim(); }); });
+	// The grid's bars as written, |: G . . | G7 . . | C . G | Em D . :| x2: each bar its beats, a dot holding the chord before.
+	var gridLine = sections("grid")[0].lines.join(" ");
+	var gridRepeat = +((/x(\d+)\s*$/.exec(gridLine) || [0, 1])[1]);
+	var gridBars = gridLine.replace(/x\d+\s*$/, "").replace(/[:|]+/g, "|").split("|").map(function (b) { return b.trim(); }).filter(Boolean).map(function (b) { return b.split(/\s+/); });
+	var songChords = [];
+	function addChord(c) { if (c && c !== "." && songChords.indexOf(c) === -1) songChords.push(c); }
+	gridBars.forEach(function (b) { b.forEach(addChord); });
+	verses.forEach(function (v) { v.join(" ").replace(/\[([^\]]+)\]/g, function (_, c) { addChord(c); }); });
+	var songKey = meta.key, songTempo = +meta.tempo, songTime = meta.time, beatsPerBar = +songTime.split("/")[0];
+	var UI = CAMPFIRE.ui;
+	function ui(key, value) { return UI[key].replace(/%1\$[sd]/, value); }
+	var sharps = ["C", "C♯", "D", "D♯", "E", "F", "F♯", "G", "G♯", "A", "A♯", "B"], flats = ["C", "D♭", "D", "E♭", "E", "F", "G♭", "G", "A♭", "A", "B♭", "B"];
+	var idx = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+	var offset = 0;
+	function keyIndex() { return (idx[songKey.charAt(0)] + offset + 24) % 12; }
+	function spell(i) { return ([5, 10, 3, 8, 1].indexOf(keyIndex()) !== -1 ? flats : sharps)[(i + 24) % 12]; }
+	function tr(chord) { var m = /^([A-G])([#b]?)(.*)$/.exec(chord); return spell(idx[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + offset) + m[3]; }
+
+	// ---------- Guitar chord shapes: the first, default shape of each chord in the app's table ----------
+	var ascii = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"], asciiSharp = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"], asciiFlat = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
+	function shapeOf(pc, q) {
+		var s = CAMPFIRE.guitar[ascii[pc] + q] || CAMPFIRE.guitar[asciiSharp[pc] + q] || CAMPFIRE.guitar[asciiFlat[pc] + q];
+		if (!s) return { frets: [-1, -1, -1, -1, -1, -1], fingers: [0, 0, 0, 0, 0, 0] };
+		// A finger on several strings at the same fret is a barre, drawn as one bar from its first string to its last.
+		var barre = 0, from = 0, to = 0;
+		s.fingers.forEach(function (f, i) {
+			if (f !== 1) return;
+			var same = s.fingers.filter(function (g, j) { return g === 1 && s.frets[j] === s.frets[i]; }).length;
+			if (same > 1 && !barre) { barre = s.frets[i]; from = i; to = s.fingers.lastIndexOf(1); }
+		});
+		return { frets: s.frets, barre: barre, from: from, to: to };
+	}
+	function diagram(pc, q) {
+		var s = shapeOf(pc, q), fr = s.frets, played = fr.filter(function (x) { return x > 0; });
+		var first = played.length && Math.max.apply(null, played) > 4 ? Math.min.apply(null, played) : 1;
+		var x0 = 14, dx = 12, y0 = 16, dy = 14, h = '<svg viewBox="0 0 88 96" aria-hidden="true">';
+		for (var i = 0; i < 6; i++) h += '<line x1="' + (x0 + i * dx) + '" y1="' + y0 + '" x2="' + (x0 + i * dx) + '" y2="' + (y0 + 4 * dy) + '"/>';
+		for (var j = 0; j <= 4; j++) h += '<line class="' + (j === 0 && first === 1 ? "nut" : "") + '" x1="' + x0 + '" y1="' + (y0 + j * dy) + '" x2="' + (x0 + 5 * dx) + '" y2="' + (y0 + j * dy) + '"/>';
+		if (first > 1) h += '<text x="' + (x0 + 5 * dx + 5) + '" y="' + (y0 + dy * 0.7) + '">' + first + '</text>';
+		if (s.barre) { var by = y0 + (s.barre - first + 0.5) * dy; h += '<rect class="bar" x="' + (x0 + s.from * dx - 4) + '" y="' + (by - 4) + '" width="' + ((s.to - s.from) * dx + 8) + '" height="8" rx="4"/>'; }
+		fr.forEach(function (f, i) {
+			var x = x0 + i * dx;
+			if (f < 0) h += '<text x="' + (x - 3) + '" y="' + (y0 - 5) + '">×</text>';
+			else if (f === 0) h += '<circle class="o" cx="' + x + '" cy="' + (y0 - 7) + '" r="3"/>';
+			else if (!(s.barre && f === s.barre && i >= s.from && i <= s.to)) h += '<circle class="f" cx="' + x + '" cy="' + (y0 + (f - first + 0.5) * dy) + '" r="4.4"/>';
+		});
+		return h + '</svg>';
+	}
+
+	var icon = {
+		share: '<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4m-7.6 6.8 7.6 4.4"/></svg>',
+		link: '<svg viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg>',
+		zip: '<svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M11 3v2m0 2v2m0 2v2m-1 2h2v3h-2z"/></svg>',
+		pdf: '<svg viewBox="0 0 24 24"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><path d="M7 14h10v7H7z"/></svg>',
+		cursor: '<svg viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.5L10 19z" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round"/></svg>'
+	};
+
+	function keyName(k) { return k.replace(/#/g, "♯").replace(/([A-G])b/g, "$1♭"); }
+	// A line of ChordPro as two lines of text, the chords over the syllables they belong to, as chord sites write songs.
+	function overLyrics(line, bold) {
+		var top = "", text = "";
+		line.split("[").forEach(function (part, i) {
+			var q = i ? part.split("]") : ["", part], chord = q[0], words = q[1] || "";
+			if (chord) { while (top.length < text.length) top += " "; if (top.length > text.length) text += " ".repeat(top.length - text.length); top += chord + " "; }
+			text += words;
+		});
+		top = top.replace(/\s+$/, "");
+		if (bold) top = top.replace(/(\S+)/g, "<b>$1</b>");
+		return (top ? top + "\n" : "") + text;
+	}
+	var risingSun = parseSong(CAMPFIRE.songs.houseOfTheRisingSun), homeOnTheRange = parseSong(CAMPFIRE.songs.homeOnTheRange);
+	function firstVerse(song) { return song.sections.filter(function (s) { return s.kind === "verse"; })[0].lines.filter(function (l) { return l.trim(); }); }
+
+	// ---------- The library: the Songs screen as the app lays it out (design-system songCard, shell chrome) ----------
+	// The store screenshots' library (its English songs, sorted by artist, the English filter on), less the songs the
+	// walkthrough imports, which arrive in their places.
+	var imported = ["Amazing Grace", "House of the Rising Sun", "Home on the Range"].concat(CAMPFIRE.setlist.songs.map(function (s) { return s[0]; }));
+	var shownSongs = CAMPFIRE.library.filter(function (s) { return imported.indexOf(s[0]) === -1; });
+	var demoCover = "assets/demo-cover.png";
+	function byArtist(a, b) { return a[1].toLowerCase() < b[1].toLowerCase() ? -1 : a[1].toLowerCase() > b[1].toLowerCase() ? 1 : a[0].toLowerCase() < b[0].toLowerCase() ? -1 : 1; }
+	function tempoText(s) { return s[3] ? ui("song_details_tempo", s[3]) + (s[4] && s[4] !== "4/4" ? " · " + s[4] : "") : ""; }
+	// A tag's pill: the label outline, filled in the tag's own color (TagIcon.kt), its light or dark half by the scheme.
+	function tagPill(tag) {
+		var color = CAMPFIRE.tagColors[tag.toLowerCase()], fill = CAMPFIRE.icons.label_fill.paths[0].d, outline = CAMPFIRE.icons.label.paths[0].d;
+		return '<span class="ls-pill"><svg class="ic" viewBox="0 0 24 24"' + (color ? ' style="--tl:' + color[0] + ';--td:' + color[1] + '"' : '') + '>' + (color ? '<path class="tagfill" d="' + fill + '"/>' : '') + '<path d="' + outline + '"/></svg>' + esc(tag) + '</span>';
+	}
+	function cardHTML(s, isNew) {
+		var cover = !s[6] ? "" : s[6].indexOf("/") !== -1 ? s[6] : "assets/covers/" + s[6];
+		var h = '<div class="ls-card' + (isNew ? " new" : "") + '" data-title="' + esc(s[0]) + '"><div class="ls-top">';
+		h += '<span class="ls-cover">' + (cover ? '<img src="' + cover + '" alt="" loading="lazy">' : APP.icon("album")) + '</span>';
+		h += '<span class="ls-text"><b>' + esc(s[0]) + '</b><span class="ls-det">' + (s[2] ? '<em>' + keyName(s[2]) + '</em>' : '') + (s[3] ? '<span>' + APP.icon("metronome_body", "mt") + tempoText(s) + '</span>' : '') + '</span></span>' +
+			'<span class="ls-act">' + APP.icon("setlists_outline") + APP.icon("more") + '</span></div><div class="ls-labels">';
+		(s[5] || []).slice().sort().forEach(function (tag) { h += tagPill(tag); });
+		return h + '<span class="ls-pill on">' + APP.icon("language") + 'English</span></div></div>';
+	}
+	function listHTML(newTitle) {
+		var h = "", artist = null;
+		shownSongs.forEach(function (s) {
+			if (s[1] !== artist) { artist = s[1]; h += '<div class="ls-head">' + esc(artist) + '</div>'; }
+			h += cardHTML(s, s[0] === newTitle);
+		});
+		return h;
+	}
+	var bottomItems = [["songs", UI.songs], ["setlists", UI.setlists], ["tools", UI.tools], ["settings", UI.settings]];
+	var navItems = [["songs", UI.songs], ["setlists", UI.setlists], ["metronome_body", UI.metronome], ["tuner", UI.tuner], ["backing", UI.backing], ["chords", UI.chords], ["scales", UI.scales], ["settings", UI.settings]];
+	var libCount = 0;
+	function libHTML() {
+		return '<div class="lib ls" id="lib"><nav class="ls-rail">' + navItems.map(function (n, i) { return '<span' + (i ? '' : ' class="on"') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>' +
+			'<nav class="ls-bottom">' + bottomItems.map(function (n, i) { return '<span' + (i ? '' : ' class="on"') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>' +
+			'<div class="lib-main"><div class="ls-list" id="lib-list"></div><small id="lib-count" hidden></small>' +
+			'<div class="ls-bar"><span class="ls-tools">' + APP.icon("search") + APP.icon("sort") + '<span class="ls-filter">' + APP.icon("filter") + '<i></i></span></span><span class="ls-fab lib-add" id="lib-fab">' + APP.icon("add") + '</span>' +
+			'<div class="nm xm-like">' + [["edit", UI.songs_create_song], ["import", UI.import_files], ["content_paste", UI.songs_paste_from_clipboard, "nm-paste"]].map(function (n) { return '<span class="xm-item"' + (n[2] ? ' id="' + n[2] + '"' : '') + '>' + APP.icon(n[0]) + n[1] + '</span>'; }).join("") + '</div></div></div>' +
+			'<div class="im ae ap-song" id="im"></div><div class="snack" id="snack"></div></div>';
+	}
+	function libReset() {
+		shownSongs = CAMPFIRE.library.filter(function (s) { return imported.indexOf(s[0]) === -1; });
+		$("lib-list").innerHTML = listHTML(); $("lib-list").scrollTop = 0;
+		libCount = CAMPFIRE.librarySize - imported.length; $("lib-count").textContent = libCount + " songs";
+	}
+	// A song arrives in its place among its artist's, and the list scrolls to it, as the app shows a song it imported.
+	function addRow(s) {
+		s = s.slice();
+		if (s.length < 7) { while (s.length < 5) s.push(""); s[5] = []; s[6] = demoCover; }
+		if (s[0] === meta.title) { s[3] = meta.tempo; s[4] = meta.time; }
+		if (!shownSongs.some(function (x) { return x[0] === s[0]; })) shownSongs.push(s);
+		shownSongs.sort(byArtist);
+		var list = $("lib-list");
+		list.innerHTML = listHTML(s[0]);
+		var card = list.querySelector('.ls-card.new');
+		if (card) list.scrollTo({ top: Math.max(0, card.offsetTop - list.clientHeight * 0.35), behavior: reduced.matches ? "auto" : "smooth" });
+		libCount++; $("lib-count").textContent = libCount + " songs";
+		setTimeout(function () { if (card) card.classList.remove("new"); }, 1800);
+	}
+
+	// ---------- The things songs come in from ----------
+	function webHTML() {
+		var song = "[Verse 1]\n" + verses[0].map(function (l) { return overLyrics(esc(l), true); }).join("\n");
+		return '<div class="web" id="src-web"><div class="br-top browser-only"><span class="dots"><i></i><i></i><i></i></span><div class="url"><span>chords-and-tabs.example/t/john-newton/amazing-grace</span><b class="copied-tag">Copied</b></div></div>' +
+			'<div class="wp"><div class="wp-head junk" style="--rot:-2deg"><span class="wp-logo">chords-and-tabs.example</span><span class="n"></span><span class="n"></span><span class="s"></span></div>' +
+			'<div class="ad leader junk" style="--rot:3deg">Ad · 970 × 90</div>' +
+			'<div class="wp-main"><div><div class="crumbs junk">Home › Tabs › J › ' + esc(meta.artist) + '</div><h1 class="wp-title">AMAZING GRACE Chords (ver 3)</h1>' +
+			'<div class="rating junk" style="--rot:-3deg">★★★★☆ 1,204 ratings · Difficulty: novice</div>' +
+			'<div class="ad inline junk" style="--rot:5deg">Ad · Play along with video</div><pre class="wp-song">' + song + '</pre></div>' +
+			'<div class="wp-side junk" style="--rot:6deg"><div class="ad box">Ad · 300 × 250</div><div class="wp-list"><b>Top tabs this week</b><i></i><i></i><i></i><i></i></div></div></div>' +
+			'<div class="junk" style="--rot:-8deg"><div class="video ad late p2">Ad ▶ 0:15</div></div>' +
+			'<div class="junk" style="--rot:0deg"><div class="cookie late p1">We value your privacy. We and our 847 partners use cookies.<em>Manage options</em><b>Accept all</b></div></div>' +
+			'<div class="junk" style="--rot:-4deg"><div class="late p3"><div class="modal-back"></div><div class="modal"><span class="x">×</span><h4>Never miss a new tab</h4><p>The week’s most popular chords in your inbox.</p><div class="in"></div><div class="go">Subscribe</div></div></div></div></div></div>';
+	}
+	var sources = {
+		web: { label: "A chords website", song: [meta.title, meta.artist, meta.key], edit: { title: meta.title, artist: meta.artist, key: meta.key, lines: verses[0] }, html: function () { return '<div class="src-win">' + webHTML() + '</div>'; } },
+		clip: { label: "Text you copied", song: ["Scarborough Fair", "Traditional", "Am"], edit: { title: "Scarborough Fair", artist: "Traditional", key: "Am", lines: ["[Am]Are you going to [G]Scarborough [Am]Fair?", "[C]Parsley, [Am]sage, rose[D]mary, and [Am]thyme;", "Re[Am]member me to [C]one who lives [G]there,", "She [Am]once was a [G]true love of [Am]mine."] }, html: function () {
+			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>Notes</span></div><b class="src-copied">Copied</b><pre class="src-text" id="clip-text">Scarborough Fair\n\nAm             G        Am\nAre you going to Scarborough Fair?\nC        Am   D     Am\nParsley, sage, rosemary, and thyme;\nAm          C         G\nRemember me to one who lives there,\n Am      G        Am\nShe once was a true love of mine.</pre></div>'; } },
+		doc: { label: "A PDF", file: "house-of-the-rising-sun.pdf", song: [risingSun.meta.title, risingSun.meta.artist, risingSun.meta.key], edit: { title: risingSun.meta.title, artist: risingSun.meta.artist, key: risingSun.meta.key, lines: firstVerse(risingSun) }, html: function () {
+			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>house-of-the-rising-sun.pdf</span></div><div class="src-pdf"><h6>' + esc(risingSun.meta.title) + '</h6><small>' + esc(risingSun.meta.artist) + ' · ' + risingSun.meta.time + '</small>' + firstVerse(risingSun).map(function (l) { return "<p>" + overLyrics(esc(l), true) + "</p>"; }).join("") + '</div></div>'; } },
+		cho: { label: "A ChordPro file", song: [homeOnTheRange.meta.title, homeOnTheRange.meta.artist, homeOnTheRange.meta.key], edit: { title: homeOnTheRange.meta.title, artist: homeOnTheRange.meta.artist, key: homeOnTheRange.meta.key, lines: firstVerse(homeOnTheRange) }, html: function () {
+			var m = homeOnTheRange.meta, head = ["title", "artist", "key", "capo", "time"].map(function (k) { return "{" + k + ": " + m[k] + "}"; }).join("\n");
+			var verse = firstVerse(homeOnTheRange).map(function (l) { return esc(l).replace(/\[([^\]]+)\]/g, '[<span class="ch">$1</span>]'); }).join("\n");
+			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>home-on-the-range.cho</span></div><pre class="src-text"><span class="cp">' + esc(head) + '\n\n{start_of_verse: Verse 1}</span>\n' + verse + '\n<span class="cp">{end_of_verse}</span></pre></div>'; } },
+		backup: { label: "Another app’s backup", file: "Library.sbpbackup", html: function () {
+			return '<div class="src-win"><div class="src-file"><span class="doc"></span><div><b>Library.sbpbackup</b><span>SongbookPro backup · ' + CAMPFIRE.setlist.songs.length + ' songs · 1 set</span></div></div></div>'; } }
+	};
+	var cards = {};
+	Object.keys(sources).forEach(function (key) {
+		var c = d.createElement("div");
+		c.className = "src"; c.dataset.src = key;
+		c.innerHTML = '<p class="src-label">' + sources[key].label + '</p>' + sources[key].html();
+		col.appendChild(c); cards[key] = c;
+	});
+	var cursor = d.createElement("div"); cursor.className = "cursor"; cursor.innerHTML = icon.cursor; col.appendChild(cursor);
+
+	// ---------- The visual editor (feature-song-editor's Visual pane) ----------
+	// A line is its words and its chords, each chord on a character: the app snaps a dragged chord to any letter, not to
+	// whole words. The C of the first line starts two letters early, on the "w" of "how", for the visitor to drag onto "sweet".
+	function lineModel(src) {
+		var text = "", chords = [];
+		src.split("[").forEach(function (part, i) {
+			var q = i ? part.split("]") : [null, part];
+			if (q[0] !== null) chords.push({ at: text.length, name: q[0] });
+			text += q[1] || "";
+		});
+		return { text: text, chords: chords };
+	}
+	function lineSource(m) {
+		var out = "", last = 0;
+		m.chords.slice().sort(function (a, b) { return a.at - b.at; }).forEach(function (c) { out += m.text.slice(last, c.at) + "[" + c.name + "]"; last = c.at; });
+		return out + m.text.slice(last);
+	}
+	var edLine = lineModel(verses[0][0]);
+	var edFix = edLine.chords[2], edHome = edFix.at;
+	edFix.at = edHome - 2;
+	var edSaved = lineSource(edLine), edStart = edSaved, edDirty = false;
+	// A line as the Visual pane draws it: plain bold chords over the left edge of their letter.
+	function edLineHTML(m) {
+		var h = "", last = 0;
+		m.chords.slice().sort(function (a, b) { return a.at - b.at; }).forEach(function (c) {
+			h += esc(m.text.slice(last, c.at)) + '<span class="ae-at"><b class="c" data-c="' + c.name + '">' + tr(c.name) + '</b></span>';
+			last = c.at;
+		});
+		return h + esc(m.text.slice(last));
+	}
+	function partHTML(title, lines, first) {
+		var h = '<div class="ae-part"><div class="ae-head">' + APP.icon("drag") + '<b>' + esc(title) + '</b>' + APP.icon("edit") + '</div>';
+		lines.forEach(function (line, i) { h += '<div class="ae-line"' + (first && !i ? ' id="ed-line1"' : '') + '>' + (first && !i ? "" : edLineHTML(lineModel(line))) + '</div>'; });
+		return h + '<span class="ae-add">' + APP.icon("add") + UI.visual_add_line + '</span></div>';
+	}
+	function editorHTML() {
+		var h = '<div class="ed ae"><div class="ae-bar"><span class="ap-ib">' + APP.icon("close") + '</span><span class="ap-cover" style="background-image:url(' + demoCover + ')"></span>' +
+			'<span class="ap-title"><b>' + esc(meta.title) + '</b><span>' + esc(meta.artist) + '</span></span>' +
+			'<span class="ap-ib off" id="ed-undo" title="' + UI.song_editor_undo + '">' + APP.icon("undo") + '</span><span class="ap-ib off" title="' + UI.song_editor_redo + '">' + APP.icon("redo") + '</span>' +
+			'<span class="ap-ib off" id="ed-save" title="' + UI.save + '">' + APP.icon("save") + '</span><span class="ap-ib">' + APP.icon("more") + '</span></div>' +
+			'<div class="ae-sync" id="ed-sync"><i></i></div>' +
+			'<div class="ae-ctl"><span class="ae-step"><span>−</span><b id="ed-key"></b><span>+</span></span><span class="ae-seg"><span>' + UI.backing_view_text + '</span><span class="on">' + APP.icon("check") + UI.backing_view_visual + '</span><span>' + UI.song_editor_preview + '</span></span></div>' +
+			'<div class="ae-body">';
+		verses.forEach(function (v, i) { h += partHTML(UI.song_editor_section_verse + " " + (i + 1), v, i === 0); });
+		return h + '</div></div>';
+	}
+	function renderEdLine() {
+		$("ed-line1").innerHTML = edLineHTML(edLine);
+		$("ed-key").textContent = keyName(spell(keyIndex()));
+		$("ed-undo").classList.toggle("off", lineSource(edLine) === edStart);
+		$("ed-save").classList.toggle("off", lineSource(edLine) === edSaved);
+	}
+
+
+	// ---------- The toolbox's sheets, as CampfireBottomSheet draws them: 640 dp at most, a close button and a title ----------
+	function sheetHead(title, sub, action, ids) {
+		return '<div class="cs-head"><span class="ap-ib">' + APP.icon("clear") + '</span><span class="cs-t"><b' + (ids ? ' id="' + ids + '-t"' : '') + '>' + title + '</b>' +
+			(sub !== null ? '<span' + (ids ? ' id="' + ids + '-s"' : '') + '>' + sub + '</span>' : '') + '</span>' + (action || "") + '</div>';
+	}
+	function playButton(size, on) { return '<span class="cs-play" style="--s:' + size + '">' + APP.icon(on ? "stop" : "play") + '</span>'; }
+	var tunerStrings = [["E", 2, 82.41], ["A", 2, 110], ["D", 3, 146.83], ["G", 3, 196], ["B", 3, 246.94], ["E", 4, 329.63]];
+	function sheetsHTML() {
+		var h = '<div class="sheet cs chords">' + sheetHead("", "", playButton(48), "cs-chord") + '<div class="cs-body"><div class="cs-shapes" id="cs-shapes"></div>' +
+			'<p class="cs-sec">' + UI.song_details_chord_scales + '</p><div class="cs-chips" id="cs-chips"></div></div></div>';
+		h += '<div class="sheet cs scales">' + sheetHead("", "", '<span class="ap-ib">' + APP.icon("scale_degrees") + '</span>', "cs-scale") +
+			'<div class="cs-body flush"><div id="fretboard"></div><div class="cs-formula"><span class="sp"></span><span class="f" id="cs-formula"></span>' + playButton(48) + '</div>' +
+			'<div id="cs-rel"></div><div id="cs-rows"></div></div></div>';
+		h += '<div class="sheet cs metronome">' + sheetHead(UI.song_details_dock_tempo, esc(meta.title), "") + '<div class="cs-body tempo">' +
+			'<span class="cs-step">' + APP.icon("subtract") + '<b id="mt-bpm">' + songTempo + '</b>' + APP.icon("add") + '<i></i>' + APP.icon("tap_tempo") + '</span>' +
+			'<div class="cs-beatrow"><span class="mt-beats tp-beats"><i class="acc"></i><i></i><i></i></span><span class="cs-play fab" id="mt-play" style="--s:56">' + APP.icon("stop") + '</span></div>' +
+			'<p class="cs-note">' + UI.song_details_overrides_kept_app + '</p></div></div>';
+		h += '<div class="sheet cs tuner">' + sheetHead(UI.tuner, null, '<span class="cs-seg"><span class="on">' + UI.tuner_strings + '</span><span>' + UI.tuner_mode_chromatic + '</span></span>') +
+			'<div class="cs-body tuner"><div class="tn-note" id="tn-note">E<small>2</small></div>' +
+			'<div class="tn-meter"><span>' + UI.tuner_flat + '</span>' + meterSVG() + '<span>' + UI.tuner_sharp + '</span></div>' +
+			'<p class="tn-read" id="tn-read"></p><p class="tn-freq"><span id="tn-hz"></span><span id="tn-target"></span></p>' +
+			'<div class="tn-strings"><b>' + UI.tuner_strings + '</b><span>' + UI.tuner_strings_description + '</span><div class="tn-seg" id="strings">' +
+			tunerStrings.map(function (s) { return '<span>' + s[0] + s[1] + '</span>'; }).join("") + '</div></div>' +
+			'<div class="tn-ref"><span class="cs-step small">' + APP.icon("subtract") + '<b id="tuner-ref">' + ui("tuner_reference_pitch_value", refHz0) + '</b>' + APP.icon("add") + '</span>' + playButton(48) + '</div></div></div>';
+		return h;
+	}
+	var refHz0 = 440;
+	// The meter (TunerMeter.kt): ±50 cents across the width, a tick every 5 cents, the in-tune band ±5 cents, the needle.
+	function meterSVG() {
+		var W = 480, H = 48, usable = W - 3, x = function (c) { return 1.5 + usable * (c / 50 + 1) / 2; }, h = '<svg class="tn-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">';
+		h += '<rect class="band" x="' + x(-5) + '" y="' + H * 0.25 + '" width="' + (x(5) - x(-5)) + '" height="' + H * 0.5 + '" rx="4"/>';
+		for (var c = -50; c <= 50; c += 5) {
+			if (!c) continue;
+			var major = c % 10 === 0, len = H * (major ? 0.4 : 0.2);
+			h += '<line class="' + (major ? "maj" : "min") + '" x1="' + x(c) + '" x2="' + x(c) + '" y1="' + (H - len) / 2 + '" y2="' + (H + len) / 2 + '"/>';
+		}
+		h += '<line class="notch" id="tn-notch" x1="' + x(0) + '" x2="' + x(0) + '" y1="' + H * 0.15 + '" y2="' + H * 0.85 + '"/>';
+		var u = H * 0.7 / 4;
+		h += '<path class="ok" id="tn-ok" d="M' + (x(0) - 1.4 * u) + ' ' + (H / 2 + 0.1 * u) + 'L' + (x(0) - 0.3 * u) + ' ' + (H / 2 + 1.2 * u) + 'L' + (x(0) + 1.6 * u) + ' ' + (H / 2 - 1.2 * u) + '"/>';
+		return h + '<line class="needle" id="needle" x1="0" x2="0" y1="' + H * 0.05 + '" y2="' + H * 0.95 + '"/></svg>';
+	}
+	function meterX(c) { return 1.5 + 477 * (c / 50 + 1) / 2; }
+
+	// ---------- The song view, with its sheets ----------
+	function beatDots() { var h = ""; for (var i = 0; i < beatsPerBar; i++) h += "<i></i>"; return h; }
+	// A bar of the grid: each beat a chord or a dot holding the one before, as the file writes it.
+	function barHTML(beats) {
+		return beats.map(function (b) { return b === "." ? '<span class="hold">·</span>' : '<span class="c" data-c="' + b + '">' + b + '</span>'; }).join("");
+	}
+	// The song details screen, laid out as the app lays it out (feature-song-details, song-view): the app bar, the song in
+	// columns, the scales under it, and the dock's side panel (or, on a phone, its rows under the song).
+	var coverSrc = "assets/demo-cover.png";
+	// A section's head: its name, and on the song page the small button that starts the backing from that section.
+	function sectionHead(name, play) {
+		return '<span class="ap-pill">' + (name ? '<span>' + esc(name) + '</span>' : '') + APP.icon("expand", "up") + '</span>' +
+			(play ? '<span class="sv-secplay' + (play === "first" ? ' sv-gridplay' : '') + '">' + APP.icon("play") + '</span>' : '');
+	}
+	function lyricLine(line) {
+		var h = '<div class="ap-line">', parts = line.split("[");
+		if (parts[0]) h += '<span class="ap-seg"><b></b><span>' + esc(parts[0]) + '</span></span>';
+		parts.slice(1).forEach(function (p) { var q = p.split("]"); h += '<span class="ap-seg"><b class="c" data-c="' + esc(q[0]) + '" data-live="tools">' + esc(q[0]) + '</b><span>' + (esc(q[1] || "") || "&nbsp;") + '</span></span>'; });
+		return h + '</div>';
+	}
+	function songHTML() {
+		var h = '<div class="sv ap-song" id="sv"><div class="ap-bar">' +
+			'<span class="ap-ib">' + APP.icon("back") + '</span><span class="ap-cover" style="background-image:url(' + coverSrc + ')"></span>' +
+			'<span class="ap-title"><b>' + esc(meta.title) + APP.icon("expand", "chev") + '</b><span>' + esc(meta.artist) + '</span></span>' +
+			'<span class="ap-key sv-key"><small>Key of</small><b class="k">' + songKey + '</b></span>' +
+			'<span class="ap-ib ap-star">' + APP.icon("setlists_outline") + '</span><span class="ap-ib sv-size" id="sv-more">' + APP.icon("more") + '</span>' + menuHTML() + '</div>' +
+			'<div class="ap-main"><div class="ap-left"><div class="sv-body"><div class="sv-cols" id="sv-cols" data-live="read">';
+		var counts = {}, seen = {};
+		amazing.sections.forEach(function (sec) { counts[sec.kind] = (counts[sec.kind] || 0) + 1; });
+		// The song's sections in the file's order. Verses are numbered, as the screenshots' preference has them.
+		amazing.sections.forEach(function (sec) {
+			seen[sec.kind] = (seen[sec.kind] || 0) + 1;
+			var n = counts[sec.kind] > 1 ? " " + seen[sec.kind] : "";
+			if (sec.kind === "grid") {
+				h += '<div class="sv-sec">' + sectionHead(UI.song_editor_section_intro, "first") + APP.gridHTML(gridBars, gridRepeat) + '</div>';
+			} else if (sec.kind === "abc") {
+				h += '<div class="sv-sec">' + sectionHead(UI.song_details_section_abc) + '<div class="staff sv-staff" id="sv-staff" translate="no"></div></div>';
+			} else if (sec.kind === "tab") {
+				h += '<div class="sv-sec">' + sectionHead(sec.label || UI.song_details_section_tab) + '<div class="sv-tab" data-tab="' + esc(sec.lines.join("\n")) + '"></div></div>';
+			} else if (sec.kind === "verse") {
+				h += '<div class="sv-sec">' + sectionHead((sec.label || "Verse") + n, true);
+				sec.lines.filter(function (l) { return l.trim(); }).forEach(function (line) { h += lyricLine(line); });
+				h += '</div>';
+			}
+		});
+		h += '</div><span class="sv-page" id="sv-page"></span></div><div class="ap-scalebar" id="sv-scales"></div></div>';
+		h += '<aside class="ap-panel"><div class="ap-inst"><span><b>' + UI.instrument_guitar + '</b><i></i><b class="s">' + UI.instrument_tuning_standard + '</b></span><span class="ap-round" id="ap-tuner">' + APP.icon("tuner") + '</span></div>' +
+			'<div class="ap-diagrams" id="ap-diagrams"></div>' +
+			'<div class="ap-tempo sv-dock"><span class="ap-tl"><b id="dock-bpm">' + ui("song_details_tempo", songTempo) + '</b><span class="dots">' + beatDots() + '</span></span><span class="ap-round primary pl">' + APP.icon("play") + '</span></div></aside></div>';
+		h += '<div class="scrim"></div>';
+		h += sheetsHTML();
+		h += shareHTML();
+		return h + '</div>';
+	}
+
+	// The song's menu (SongActions.kt, OverflowMenu.kt) and the Share song screen it opens (feature-export): the formats as
+	// choice cards with Link chosen, then what the link is, its making, and the code with the link under it.
+	function menuHTML() {
+		var item = function (ic, label, id) { return '<span class="xm-item"' + (id ? ' id="' + id + '"' : '') + '>' + APP.icon(ic) + label + '</span>'; };
+		return '<div class="xm" id="xm">' + item("tune", UI.settings_preferences) + item("info", UI.song_details_song_info) + item("edit", UI.songs_edit_song) +
+			item("export", UI.share_or_export, "xm-share") + item("delete", UI.songs_delete_song) +
+			'<span class="xm-foot">' + UI.song_details_text_size + '<span class="cs-step">' + APP.icon("subtract") + '<b>100%</b>' + APP.icon("add") + '</span></span></div>';
+	}
+	function shareHTML() {
+		var card = function (title, text, on) { return '<div class="xs-card' + (on ? " on" : "") + '"><span><b>' + title + '</b><small>' + text + '</small></span><i>' + (on ? APP.icon("check") : "") + '</i></div>'; };
+		var row = function (ic, label) { return '<div class="xs-row">' + APP.icon(ic) + label + '</div>'; };
+		var day = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+		return '<div class="xs" id="xs" data-state="idle"><div class="ap-bar xs-bar"><span class="ap-ib">' + APP.icon("clear") + '</span>' +
+			'<span class="xs-title"><b>' + UI.songs_share_song + '</b><span>' + esc(UI.songs_artist_and_title.replace("%1$s", meta.artist).replace("%2$s", meta.title)) + '</span></span>' +
+			'<span class="ap-ib xs-send">' + APP.icon("share") + '</span></div>' +
+			'<div class="xs-list" id="xs-list"><p class="xs-sec">' + UI.print_format + '</p><div class="xs-cards">' +
+			card(UI.print_format_link, UI.print_format_link_description, true) + card(UI.print_format_chordpro, UI.print_format_chordpro_description) + card(UI.print_format_pdf, UI.print_format_pdf_description) + '</div>' +
+			'<p class="xs-msg">' + esc(UI.share_not_shared_song) + '</p>' +
+			'<div class="xs-making"><i></i>' + UI.share_creating + '</div>' +
+			'<div class="xs-shared"><div class="xs-qr" id="qr-small">' + qrSVG(SHARE_LINK) + '</div><p class="xs-url">' + esc(SHARE_LINK) + '</p><p class="xs-on">' + ui("share_shared_on", day) + '</p>' +
+			'<div class="xs-rows">' + row("save", UI.share_save_qr_code) + row("delete", UI.share_stop) + '</div></div></div>' +
+			'<span class="xs-fab" id="xs-fab"><span class="mk">' + APP.icon("link") + UI.share_create + '</span><span class="cp">' + APP.icon("duplicate") + UI.share_copy + '</span></span></div>';
+	}
+
+	// The Setlists screen with one setlist's songs (SetlistList.kt, SetlistSummary.kt, SetlistSongRow.kt), as the store
+	// screenshot of it: the set's name pinned in the bar, when it is and how long it runs, its note, and its songs in order.
+	var setlist = CAMPFIRE.setlist;
+	function setlistHTML() {
+		var secs = 0, open = false;
+		setlist.songs.forEach(function (r) { var m = /^(\d+):(\d\d)$/.exec(r[6] || ""); if (m) secs += +m[1] * 60 + +m[2]; else open = true; });
+		var time = Math.floor(secs / 60) + ":" + ("0" + secs % 60).slice(-2);
+		var h = '<div class="sl ls" id="sl"><div class="sl-main"><div class="sl-bar"><b>' + esc(setlist.title) + '</b>' + APP.icon("songs") + APP.icon("more") +
+			'<span class="ls-tools">' + APP.icon("search") + APP.icon("sort") + '</span><span class="ls-fab">' + APP.icon("add") + '</span></div>' +
+			'<div class="sl-sum"><span>' + APP.icon("calendar") + UI.setlists_countdown_tomorrow + '</span><span>' + APP.icon("clock") + ui("setlists_total_duration", open ? ui("setlists_total_duration_minimum", time) : time) + '</span></div>' +
+			'<p class="sl-desc">' + esc(setlist.description) + '</p>';
+		setlist.songs.forEach(function (r, i) {
+			h += '<div class="sl-card"><span class="sl-no">' + (i + 1) + '</span><span class="ls-cover">' + (r[5] ? '<img src="assets/covers/' + r[5] + '" alt="" loading="lazy">' : APP.icon("album")) + '</span>' +
+				'<span class="ls-text"><b>' + esc(r[0]) + '</b><span class="a">' + esc(r[1]) + '</span><span class="ls-det">' + (r[2] ? '<em>' + keyName(r[2]) + '</em>' : '') +
+				(r[3] ? '<span>' + APP.icon("metronome_body", "mt") + ui("song_details_tempo", r[3]) + (r[4] && r[4] !== "4/4" ? " " + r[4] : "") + '</span>' : '') +
+				(r[6] ? '<span>' + APP.icon("clock", "mt") + r[6] + '</span>' : '') + '</span></span>' + APP.icon("more") + '</div>';
+		});
+		return h + '</div><nav class="ls-bottom">' + bottomItems.map(function (n) { return '<span' + (n[0] === "setlists" ? ' class="on"' : '') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav></div>';
+	}
+	// ---------- The Backing screen (BackingWorkbench.kt): the pinned row, then Groove, Tempo, and Chart in one page ----------
+	// The app's built-in grooves written in the song's meter, Waltz first as the app offers them.
+	var styles = CAMPFIRE.styles.filter(function (s) { return s.time === songTime; }), styleNo = 0;
+	var instrumentNames = { kick: UI.backing_kick, snare: UI.backing_snare, hat: UI.metronome_sound_hi_hat, bass: UI.instrument_bass, guitar: UI.instrument_guitar, ukulele: UI.instrument_ukulele, pad: UI.backing_pad, keys: UI.backing_keys, organ: UI.backing_organ };
+	var strummed = ["guitar", "ukulele", "mandolin", "banjo"], melodic = ["bass", "keys", "pad", "organ"];
+	// A groove as one grid: as many bars as its longest track, each as many steps as its finest bar. A track's bar of fewer
+	// steps puts each on the column it starts at, a held chord holding on; a shorter track repeats, as the app loops it.
+	function styleGrid(style) {
+		var parsed = style.tracks.map(function (tr) { return { name: tr[0], bars: tr[1].split("|").map(function (b) { return b.trim().split(/\s+/); }) }; });
+		var bars = Math.max.apply(null, parsed.map(function (p) { return p.bars.length; }));
+		var res = Math.max.apply(null, parsed.map(function (p) { return Math.max.apply(null, p.bars.map(function (b) { return b.length; })); }));
+		parsed.forEach(function (p) {
+			p.steps = [];
+			for (var bar = 0; bar < bars; bar++) {
+				var b = p.bars[bar % p.bars.length], cols = [];
+				for (var s = 0; s < res; s++) cols.push(b.length === 1 && b[0] === "~" ? "-" : ".");
+				b.forEach(function (tok, i) { cols[Math.round(i * res / b.length)] = tok; });
+				p.steps = p.steps.concat(cols);
+			}
+		});
+		return { tracks: parsed, bars: bars, res: res, steps: bars * res };
+	}
+	var groove = styleGrid(styles[0]);
+	// A step as StepCell draws it: the file's own mark, a sounding step in the primary container, a rest or a hold in a
+	// surface a tone lighter where a beat starts.
+	function cellOf(tok, s, row) {
+		var rest = tok === "." || tok === "-";
+		var cls = "gb-cell" + (s % (groove.res / beatsPerBar) === 0 ? " beat" : "") + (rest ? "" : " on") + (tok === "X" ? " acc" : "");
+		return '<span class="' + cls + '" data-step="' + s + '" data-row="' + row + '" data-live="backing"><b>' + (tok === "." ? "·" : tok) + '</b></span>';
+	}
+	function stepsHTML() {
+		var h = "";
+		groove.tracks.forEach(function (tr, row) {
+			h += '<div class="gb-row"><span class="gb-head">' + esc(instrumentNames[tr.name.split(/\s+/).pop()] || tr.name) + '</span>';
+			tr.steps.forEach(function (tok, s) { h += (s && s % groove.res === 0 ? '<i class="gb-barline"></i>' : "") + cellOf(tok, s, row); });
+			h += '</div>';
+		});
+		return h;
+	}
+	function stepsName() { var per = groove.res / beatsPerBar; return per === 1 ? UI.backing_steps_quarters : per === 2 ? UI.backing_steps_eighths : per === 3 ? UI.backing_steps_triplets : UI.backing_steps_sixteenths; }
+	function barsName() { return UI.backing_pattern_bars[groove.bars === 1 ? 0 : 1].replace("%1$s", groove.bars); }
+	function stepper(value, tap) { return '<span class="cs-step">' + APP.icon("subtract") + '<b>' + value + '</b>' + APP.icon("add") + (tap ? '<i></i>' + APP.icon("tap_tempo") : "") + '</span>'; }
+	function grooveHTML() {
+		var nav = function (cls, items, on) { return '<nav class="' + cls + '">' + items.map(function (n) { return '<span' + (n[0] === on ? ' class="on"' : '') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>'; };
+		var sign = '<rect x="1.75" y="14.4" width="2.5" height="19.2" rx="1.25"/><circle cx="7.5" cy="20.2" r="1.5"/><circle cx="7.5" cy="27.8" r="1.5"/>';
+		var h = '<div class="gb ls" id="gb">' + nav("ls-rail", navItems, "backing") + nav("ls-bottom", bottomItems, "tools") + '<div class="gb-main">' +
+			'<div class="gb-top"><span class="gb-seg"><span class="on">' + APP.icon("backing") + UI.backing_view_visual + '</span><span>' + APP.icon("attachment_document") + UI.backing_view_text + '</span></span>' +
+			'<span class="gb-pill">' + APP.icon("undo", "off") + APP.icon("redo", "off") + '<span class="click">' + APP.icon("metronome_body") + APP.icon("metronome_pendulum") + '</span>' + APP.icon("more") + '</span>' +
+			'<span class="gb-play">' + APP.icon("play") + '</span></div><div class="gb-page">' +
+			'<p class="gb-title" id="gb-title"></p><div class="gb-set"><span class="gb-chip" id="gb-style" data-live="backing"></span><span class="gb-chip">' + songTime + '</span></div>' +
+			'<div class="gb-grid" id="gb-steps-wrap"></div>' +
+			'<div class="gb-foot"><span class="gb-tonal">' + APP.icon("add") + UI.backing_add_track + '</span><span class="gb-chip" id="gb-res"></span><span class="gb-chip" id="gb-bars"></span></div>' +
+			'<p class="gb-title">' + UI.song_editor_insert_tempo + '</p><div class="gb-tempo">Andante' + stepper(songTempo, true) + '</div>' +
+			'<div class="gb-slider"><i style="width:' + ((songTempo - 30) / 270 * 100).toFixed(1) + '%"></i><b></b><i></i></div>' +
+			'<p class="gb-title">' + UI.backing_chart + '</p><div class="gb-key">' + stepper('<span class="k">' + songKey + '</span>') + '</div>' +
+			'<div class="gb-sec"><span id="gb-sec"><b>' + UI.song_editor_section_intro + '</b><i id="gb-pass"></i></span><em>' + APP.icon("edit") + '</em></div><div class="gb-lane">';
+		gridBars.forEach(function (beats, i) {
+			h += '<div class="gb-bar" data-bar="' + i + '">' + (i === 0 && gridRepeat > 1 ? '<svg class="s" viewBox="0 0 10 48">' + sign + '</svg>' : "") +
+				beats.map(function (b) { return b === "." ? '<span>·</span>' : '<span class="c" data-c="' + b + '">' + b + '</span>'; }).join("") +
+				(i === gridBars.length - 1 && gridRepeat > 1 ? '<svg class="e" viewBox="0 0 10 48">' + sign + '</svg>' : "") + '</div>';
+		});
+		return h + APP.icon("add") + '</div><span class="gb-tonal gb-add">' + APP.icon("add") + UI.backing_add_section + '</span></div></div></div>';
+	}
+	function renderGroove() {
+		$("gb-steps-wrap").innerHTML = stepsHTML();
+		$("gb-title").textContent = ui("backing_groove_titled", styles[styleNo].name); $("gb-style").textContent = styles[styleNo].name;
+		$("gb-res").textContent = stepsName(); $("gb-bars").textContent = barsName();
+		stepCells = screen.querySelectorAll(".gb-cell");
+	}
+	// The app opens a list of what a step can be; here a tap goes through that list: a strummed or struck step through a
+	// rest, a hit, and an accent, a note through the chord's root, third, fifth, and octave.
+	function cycleStep(cell) {
+		var tr = groove.tracks[+cell.dataset.row], s = +cell.dataset.step, tok = tr.steps[s];
+		var list = melodic.indexOf(tr.name.split(/\s+/).pop()) !== -1 ? [".", "R", "3", "5", "8"] : [".", "x", "X"];
+		var next = list[(list.indexOf(tok) + 1) % list.length];
+		tr.steps[s] = next;
+		cell.outerHTML = cellOf(next, s, +cell.dataset.row);
+		stepCells = screen.querySelectorAll(".gb-cell");
+	}
+	function setStyle(n) {
+		styleNo = (n + styles.length) % styles.length; groove = styleGrid(styles[styleNo]);
+		renderGroove();
+		if (playing) { setPlaying(false); setPlaying(true); }
+		refreshLoupe(true);
+	}
+	function pic(name) { return '<picture><source srcset="assets/screenshots/' + name + '-dark.webp" media="(prefers-color-scheme: dark)"><img src="assets/screenshots/' + name + '-light.webp" alt=""></picture>'; }
+
+	var layers = { lib: libHTML(), editor: editorHTML(), song: songHTML(), setlist: setlistHTML(), pdf: pic("tablet-export"), groove: grooveHTML() };
+	Object.keys(layers).forEach(function (key) {
+		var el = d.createElement("div");
+		el.className = "layer"; el.dataset.screen = key; el.innerHTML = layers[key];
+		screen.insertBefore(el, chip);
+	});
+	var heroShot = d.createElement("div");
+	heroShot.className = "layer hero-shot";
+	heroShot.innerHTML = pic("tablet-song");
+	screen.insertBefore(heroShot, chip);
+	var sv = $("sv"), lib = $("lib"), cols = $("sv-cols"), srcWeb = $("src-web");
+	libReset(); renderEdLine();
+	var stepCells = []; renderGroove();
+	$("gb-pass").textContent = gridRepeat > 1 ? UI.backing_section_passes.replace("%1$d", gridRepeat) : "";
+
+	// ---------- Transposition, scales, and everything that follows the key ----------
+	var selectedChord = songChords[0], scaleKind = 0, bpm = songTempo, refHz = 440;
+	// The scales the app suggests for Amazing Grace, as its current render shows them: the home scale, its pentatonic and
+	// hexatonic, then "Over G7" the Mixolydian. The third item names the chord the last one is for.
+	var scaleById = {}; CAMPFIRE.scales.forEach(function (s) { scaleById[s.id] = s; });
+	var suggested = [["major", 0], ["major_pentatonic", 0], ["major_hexatonic", 0], ["mixolydian", 0, "G7"]];
+	function scaleDefs() {
+		var root = keyIndex();
+		return suggested.map(function (x) { var s = scaleById[x[0]]; return { id: s.id, name: spell(root + x[1]) + " " + s.name, root: (root + x[1]) % 12, steps: s.semitones, degrees: s.degrees, aliases: s.aliases }; });
+	}
+	// The triad on each step of a seven-note scale, named by its third and fifth.
+	function triads(sc) {
+		if (sc.steps.length !== 7) return null;
+		return sc.steps.map(function (st, i) {
+			var third = (sc.steps[(i + 2) % 7] - st + 12) % 12, fifth = (sc.steps[(i + 4) % 7] - st + 12) % 12;
+			return third === 4 && fifth === 7 ? "" : third === 3 && fifth === 7 ? "m" : third === 3 && fifth === 6 ? "dim" : "+";
+		});
+	}
+	// The dock's diagrams: the song's chords at this transposition, each its first shape in the app's guitar table.
+	function chordShape(pc, q) { return CAMPFIRE.guitar[ascii[pc] + q] || CAMPFIRE.guitar[asciiSharp[pc] + q] || CAMPFIRE.guitar[asciiFlat[pc] + q]; }
+	function renderPanel() {
+		$("ap-diagrams").innerHTML = songChords.map(function (c) {
+			var m = /^([A-G])(.*)$/.exec(c), pc = (idx[m[1]] + offset + 24) % 12;
+			return '<span class="ap-dcell"><b class="c" data-c="' + c + '">' + tr(c) + '</b>' + APP.diagramSVG(chordShape(pc, m[2]), pc) + '</span>';
+		}).join("");
+	}
+	// Chord tones and names: the qualities the song and a seven-note scale need, as the app's table names them.
+	var qualities = { "": [0, 4, 7], m: [0, 3, 7], "7": [0, 4, 7, 10], maj7: [0, 4, 7, 11], m7: [0, 3, 7, 10], dim: [0, 3, 6], m7b5: [0, 3, 6, 10] };
+	function shapesOf(pc, q) { return CAMPFIRE.guitarAll[ascii[pc] + q] || CAMPFIRE.guitarAll[asciiSharp[pc] + q] || CAMPFIRE.guitarAll[asciiFlat[pc] + q] || []; }
+	function qName(q) { return q.replace("b5", "♭5"); }
+	var selectedShape = 0;
+	// The chord sheet (ChordShapeSheet.kt): every shape in the app's table, the one the song draws selected, then the
+	// scales that hold the chord. For a major chord the first four are in the order the app's B major sheet shows.
+	function renderShapes() {
+		renderPanel();
+		var m = /^([A-G])(.*)$/.exec(selectedChord), pc = (idx[m[1]] + offset + 24) % 12, q = m[2], tones = qualities[q] || qualities[""];
+		$("cs-chord-t").textContent = ui("song_details_chord_shape_choose", tr(selectedChord));
+		$("cs-chord-s").textContent = tones.map(function (i) { return spell(pc + i); }).join(" ");
+		$("cs-shapes").innerHTML = shapesOf(pc, q).map(function (sh, i) { return '<span class="cs-shape' + (i === selectedShape ? " on" : "") + '" data-i="' + i + '">' + APP.chordSVG(sh, pc, 112, 140, true) + '</span>'; }).join("");
+		var first = q === "" ? ["major", "major_pentatonic", "mixolydian", "major_blues"] : [];
+		var fits = CAMPFIRE.scales.filter(function (s) { return tones.every(function (i) { return s.semitones.indexOf(i) !== -1; }); }).map(function (s) { return s.id; });
+		var order = first.filter(function (id) { return fits.indexOf(id) !== -1; }).concat(fits.filter(function (id) { return first.indexOf(id) === -1; }));
+		$("cs-chips").innerHTML = order.map(function (id) { return '<span>' + spell(pc) + " " + scaleById[id].name + '</span>'; }).join("");
+	}
+	// The scale sheet (ScaleSheet.kt): the neck with every note of the scale to the 12th fret, labelled with degrees, the
+	// formula, how it relates to others, and the chords on each step for a seven-note scale.
+	var modes = { dorian: [2, 2], phrygian: [3, 4], lydian: [4, 5], mixolydian: [5, 7], natural_minor: [6, 9], locrian: [7, 11] };
+	function renderScale() {
+		var defs = scaleDefs(), sc = defs[scaleKind], notes = sc.steps.map(function (s) { return spell(sc.root + s); });
+		$("sv-scales").innerHTML = defs.map(function (x, i) { return (suggested[i][2] ? '<em>' + esc(ui("song_details_scales_over", tr(suggested[i][2]))) + '</em>' : '') + '<span' + (i === scaleKind ? ' class="on"' : '') + '>' + x.name + '</span>'; }).join("");
+		$("cs-scale-t").textContent = sc.name;
+		$("cs-scale-s").textContent = notes.join(" ");
+		var deg = sc.degrees.map(function (g) { return g.replace("b", "♭").replace("#", "♯"); });
+		var gaps = sc.steps.map(function (s, i) { var n = (i + 1 < sc.steps.length ? sc.steps[i + 1] : 12) - s; return n === 1 ? "H" : n === 2 ? "W" : n === 3 ? "W+H" : n + ""; });
+		$("cs-formula").innerHTML = '<b>' + deg.join("  ") + '</b><small>' + gaps.join(" ") + '</small>';
+		var rel = [];
+		if (modes[sc.id]) rel.push(ui("scales_mode_of", modes[sc.id][0]).replace("%2$s", spell(sc.root - modes[sc.id][1]) + " " + scaleById.major.name));
+		if (sc.id === "major") rel.push(ui("scales_relative_minor", spell(sc.root + 9) + " " + scaleById.natural_minor.name));
+		if (sc.aliases.length) rel.push(ui("scales_also_called", sc.aliases.join(", ")));
+		$("cs-rel").innerHTML = rel.map(function (r) { return '<p class="cs-rel">' + esc(r) + '</p>'; }).join("");
+		var rows = "";
+		if (sc.steps.length === 7) {
+			var tri = [], sev = [];
+			sc.steps.forEach(function (st, i) {
+				var third = (sc.steps[(i + 2) % 7] - st + 12) % 12, fifth = (sc.steps[(i + 4) % 7] - st + 12) % 12, sixth = (sc.steps[(i + 6) % 7] - st + 12) % 12, pc = (sc.root + st) % 12;
+				var t3 = third === 4 && fifth === 7 ? "" : third === 3 && fifth === 7 ? "m" : third === 3 && fifth === 6 ? "dim" : null;
+				var t7 = third === 4 && fifth === 7 && sixth === 11 ? "maj7" : third === 4 && fifth === 7 && sixth === 10 ? "7" : third === 3 && fifth === 7 && sixth === 10 ? "m7" : third === 3 && fifth === 6 && sixth === 10 ? "m7b5" : null;
+				if (t3 !== null) tri.push([pc, t3]);
+				if (t7 !== null) sev.push([pc, t7]);
+			});
+			var cell = function (c) { return '<span class="cs-cell"><b>' + spell(c[0]) + qName(c[1]) + '</b>' + APP.chordSVG(shapesOf(c[0], c[1])[0], c[0], 64, 80, false) + '</span>'; };
+			rows = '<p class="cs-sec">' + UI.scales_chords + '</p><div class="cs-row">' + tri.map(cell).join("") + '</div>' +
+				'<p class="cs-sec">' + UI.scales_sevenths + '</p><div class="cs-row">' + sev.map(cell).join("") + '</div>';
+		}
+		$("cs-rows").innerHTML = rows;
+		$("fretboard").innerHTML = fretboardSVG(sc, deg);
+	}
+	// The neck (ScaleDiagram.kt, drawFretboard): 12 frets, the highest string on top, an open-note column left of the nut.
+	function fretboardSVG(sc, deg) {
+		var W = 608, strings = [4, 9, 2, 7, 11, 4], H = 16 + 22 * 6, fg = W / (12 + 0.62), nut = 0.62 * fg, band = nut, rg = (H - band) / 6;
+		var thin = Math.max(1, Math.min(rg, fg) * 0.06), r = Math.min(fg * 0.42, rg * 0.46), fx = function (f) { return nut + f * fg; };
+		var h = '<svg class="fretboard" viewBox="0 0 ' + W + ' ' + H + '" style="width:100%">', y0 = rg / 2, y5 = 5.5 * rg;
+		[3, 5, 7, 9].forEach(function (f) { h += '<circle class="inlay" cx="' + (fx(f) - fg / 2) + '" cy="' + (H - band) / 2 + '" r="' + r * 0.3 + '"/>'; });
+		[0.25, 0.75].forEach(function (k) { h += '<circle class="inlay" cx="' + (fx(12) - fg / 2) + '" cy="' + (H - band) * k + '" r="' + r * 0.3 + '"/>'; });
+		for (var f = 0; f <= 12; f++) h += '<line class="fl" x1="' + fx(f) + '" x2="' + fx(f) + '" y1="' + y0 + '" y2="' + y5 + '" stroke-width="' + (f ? thin : thin * 3) + '"/>';
+		for (var s = 0; s < 6; s++) h += '<line class="fl" x1="' + nut + '" x2="' + fx(12) + '" y1="' + (s + 0.5) * rg + '" y2="' + (s + 0.5) * rg + '" stroke-width="' + thin * (1 + s / 5 * 0.8) + '"/>';
+		for (s = 0; s < 6; s++) for (f = 0; f <= 12; f++) {
+			var dg = sc.steps.indexOf(((strings[5 - s] + f) % 12 - sc.root + 12) % 12);
+			if (dg === -1) continue;
+			var cx = f ? fx(f) - fg / 2 : nut / 2, cy = (s + 0.5) * rg, root = dg === 0, size = Math.min(r * 1.05, 1.8 * r / (deg[dg].length * 0.62));
+			h += f ? '<circle class="nd' + (root ? " root" : "") + '" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>' : '<circle class="nr' + (root ? " root" : "") + '" cx="' + cx + '" cy="' + cy + '" r="' + (r - thin / 2) + '" stroke-width="' + thin * 1.5 + '"/>';
+			h += '<text class="nl' + (f ? "" : " ring") + (root ? " root" : "") + '" x="' + cx + '" y="' + cy + '" font-size="' + size + '">' + deg[dg] + '</text>';
+		}
+		[3, 5, 7, 9, 12].forEach(function (f) { h += '<text class="fno" x="' + (fx(f) - fg / 2) + '" y="' + (H - band / 2) + '" font-size="' + fg * 0.44 + '">' + f + '</text>'; });
+		return h + '</svg>';
+	}
+	// The staves abc2svg engraved at this transposition, their chord symbols named as the lyrics' are; the tab's frets
+	// moved on the neck, an octave up where one would fall below the nut, its tuning left alone.
+	function renderNotation() {
+		var staff = $("sv-staff");
+		if (staff && typeof CAMPFIRE_STAVES !== "undefined") staff.innerHTML = CAMPFIRE_STAVES[offset];
+		if (staff) staff.querySelectorAll(".gch").forEach(function (g) { g.textContent = g.textContent.replace(/#/g, "♯").replace(/([A-G])b/g, "$1♭"); });
+		// The tab engraved as the app engraves it, its frets moved on the neck (an octave up where one would fall below the
+		// nut), its tuning left alone, and its chords named as the song's are.
+		screen.querySelectorAll(".sv-tab").forEach(function (box) {
+			var lines = box.dataset.tab.split("\n"), low = 0;
+			lines.forEach(function (l) { if (/^[a-zA-Z]?\|/.test(l)) l.replace(/\d+/g, function (n) { low = Math.min(low, +n + offset); }); });
+			var shift = offset + (low < 0 ? 12 : 0);
+			// Systems of whole bars: each paragraph of the tab (its chord line and six strings) engraved on its own.
+			var systems = [], cur = [];
+			lines.forEach(function (l) { if (!l.trim()) { if (cur.length) systems.push(cur); cur = []; } else cur.push(/^[a-zA-Z]?\|/.test(l) ? l.replace(/\d+/g, function (n) { var v = String(+n + shift); return v; }) : l); });
+			if (cur.length) systems.push(cur);
+			box.innerHTML = systems.map(function (sys) { return APP.tabSVG(sys, tr); }).join("");
+			box.querySelectorAll(".tch").forEach(function (c) { c.classList.add("c"); });
+		});
+	}
+	function retranspose() {
+		renderNotation();
+		screen.querySelectorAll(".c").forEach(function (c) { c.textContent = tr(c.dataset.c); });
+		screen.querySelectorAll(".k").forEach(function (k) { k.textContent = keyName(spell(keyIndex())); });
+		renderShapes(); renderScale(); renderEdLine();
+	}
+	function setBpm(v) {
+		bpm = clamp(v, 40, 220);
+		$("dock-bpm").textContent = ui("song_details_tempo", bpm); $("mt-bpm").textContent = bpm; $("mt-bpm").classList.toggle("changed", bpm !== songTempo);
+		var bar = (3 * 60 / bpm) + "s";
+		sv.style.setProperty("--bar", bar); col.style.setProperty("--bar", bar);
+	}
+	retranspose();
+
+	// ---------- Sheets over the song ----------
+	var sheet = null, tunerTimer = null;
+	function setSheet(name) {
+		if (sheet === name) return;
+		sheet = name;
+		if (name) sv.dataset.sheet = name; else delete sv.dataset.sheet;
+		sv.classList.toggle("ticking", name === "metronome" || playing);
+		if (name === "tuner") startTuner(); else stopTuner();
+	}
+	// The tuner hearing each string in turn, as a player tunes: flat, closer, in tune, the string checked off.
+	function startTuner() {
+		stopTuner();
+		var spans = d.querySelectorAll("#strings span"), needle = $("needle"), str = 0, k = 0, path = [-34, -21, -12, -7, -3, 0, 0, 0];
+		function step() {
+			if (str >= 6) { str = 0; k = 0; }
+			spans.forEach(function (s, i) { s.classList.toggle("ok", i < str || (i === str && path[k] === 0)); s.classList.toggle("cur", i === str); });
+			var c = path[k], s = tunerStrings[str], target = s[2] * refHz / 440, inTune = c === 0;
+			$("tn-note").innerHTML = s[0] + "<small>" + s[1] + "</small>";
+			$("tn-note").classList.toggle("in", inTune);
+			sv.querySelector(".sheet.tuner").classList.toggle("in", inTune);
+			needle.setAttribute("x1", meterX(c)); needle.setAttribute("x2", meterX(c));
+			$("tn-read").textContent = inTune ? UI.tuner_in_tune : (c > 0 ? "+" : "−") + Math.abs(c) + " cents";
+			$("tn-hz").textContent = ui("tuner_frequency", (target * Math.pow(2, c / 1200)).toFixed(1));
+			$("tn-target").textContent = ui("tuner_target_frequency", target.toFixed(1));
+			if (++k >= path.length) { k = 0; str++; }
+		}
+		step();
+		if (!reduced.matches) tunerTimer = setInterval(step, 320);
+	}
+	function stopTuner() { clearInterval(tunerTimer); tunerTimer = null; }
+
+	// ---------- Page turns ----------
+	var page = 0, textSizes = [1, 1.25, 1.6, 2], sizeIndex = 0;
+	function gapOf() { return parseFloat(getComputedStyle(cols).columnGap) || 0; }
+	function pageCount() { var g = gapOf(); return Math.max(1, Math.round((cols.scrollWidth + g) / (cols.clientWidth + g))); }
+	function showPage() {
+		var n = pageCount(); page = Math.min(page, n - 1);
+		cols.style.transform = page ? "translateX(" + (-(cols.clientWidth + gapOf()) * page) + "px)" : "";
+		$("sv-page").textContent = n > 1 ? (page + 1) + " / " + n : "";
+	}
+
+	// ---------- The backing's playhead, shared by the song's grid and the Groovebox ----------
+	var playing = false, tickNo = 0, timer = null;
+	var gridCells = screen.querySelectorAll(".sv-bar-cell, .gb-bar");
+	function tick() {
+		var bar = Math.floor(tickNo / groove.res) % gridBars.length, step = tickNo % groove.steps;
+		gridCells.forEach(function (c) { c.classList.toggle("now", +c.dataset.bar === bar); });
+		stepCells.forEach(function (c) { c.classList.toggle("now", +c.dataset.step === step); });
+		// The bar fills as its beats are heard, and the section's head counts its passes.
+		var done = Math.floor(tickNo / groove.res), pass = Math.floor(done / gridBars.length) % gridRepeat;
+		$("gb").style.setProperty("--p", ((tickNo % groove.res + 1) / groove.res * 100) + "%");
+		$("gb-sec").style.setProperty("--p", ((done % gridBars.length + 1) / gridBars.length * 100) + "%");
+		$("gb-pass").textContent = UI.backing_section_pass.replace("%1$d", pass + 1).replace("%2$d", gridRepeat);
+		tickNo++;
+	}
+	function setPlaying(on) {
+		playing = on; clearInterval(timer);
+		screen.classList.toggle("playing", on); $("gb").classList.toggle("playing", on); $("gb").style.setProperty("--beat", (60 / songTempo) + "s");
+		if (!on) $("gb-pass").textContent = gridRepeat > 1 ? UI.backing_section_passes.replace("%1$d", gridRepeat) : "";
+		screen.querySelectorAll(".gb-play, .sv-gridplay").forEach(function (p) { p.innerHTML = APP.icon(on ? "stop" : "play"); });
+		sv.classList.toggle("ticking", on || sheet === "metronome");
+		if (on) { tick(); timer = setInterval(tick, 60000 / songTempo / (groove.res / beatsPerBar)); }
+		else { tickNo = 0; gridCells.forEach(function (c) { c.classList.remove("now"); }); stepCells.forEach(function (c) { c.classList.remove("now"); }); }
+		refreshLoupe();
+	}
+
+	// ---------- Taps inside the device: only what the chapter shows ----------
+	screen.addEventListener("click", function (e) {
+		var t = e.target, key = current && current.dataset.key;
+		if (key === "read" && t.closest("#sv-cols")) { var n = pageCount(); page = (page + 1) % n; showPage(); }
+		if (key === "tools") {
+			var ch = t.closest("b.c");
+			if (ch) { if (songChords.indexOf(ch.dataset.c) !== -1 && selectedChord !== ch.dataset.c) { selectedChord = ch.dataset.c; selectedShape = 0; } renderShapes(); selectTab("tools", "chords"); }
+			var card = t.closest(".cs-shape");
+			if (card) { selectedShape = +card.dataset.i; renderShapes(); }
+		}
+		if (key === "backing") {
+			var cell = t.closest(".gb-cell");
+			if (cell) cycleStep(cell);
+			if (t.closest("#gb-style")) setStyle(styleNo + 1);
+		}
+	});
+
+	// ---------- The loupe ----------
+	// What a chapter lets the visitor try, magnified, under that chapter's copy: a ring marks its place in the device, and a
+	// wire runs from one to the other. Every chapter keeps its own, so the copy never jumps as chapters change.
+	var ring = $("ring"), wire = $("wire"), wireLine = $("wire-line"), loupeTarget = null, loupeEl = null, loupes = {};
+	chapters.forEach(function (ch) {
+		var el = d.createElement("div"); el.className = "loupe"; el.hidden = true;
+		var panels = ch.querySelectorAll(".panel"), before = panels.length ? panels[panels.length - 1] : ch.querySelector(".lead");
+		ch.insertBefore(el, before.nextSibling);
+		loupes[ch.dataset.key] = el;
+	});
+	function lbtn(act, label, cls) { return '<button type="button" class="lbtn' + (cls ? " " + cls : "") + '" data-act="' + act + '">' + label + '</button>'; }
+	function loupeSpec(ch) {
+		var key = ch.dataset.key, tab = ch.dataset.tab;
+		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">Drag the chords</p><div class="ld-line" id="ld-line"></div><div class="ld-foot"><p class="hint" id="ld-hint"></p><button type="button" class="lbtn primary" id="ld-save">' + UI.save + '</button></div>', bind: bindEditor };
+		if (key === "read") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">Text size</p><div class="loupe-row">' + lbtn("size-", "A−") + '<span class="lval" id="lv">' + Math.round(textSizes[sizeIndex] * 100) + '%<small>' + textCols() + '</small></span>' + lbtn("size+", "A+") + '</div>' };
+		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">Transpose</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">Key of <b>' + keyName(spell(keyIndex())) + '</b><small>' + (offset ? "Written in " + keyName(meta.key) : "As written") + '</small></span>' + lbtn("key+", "+") + '</div>' };
+		if (key === "tools" && tab === "scales") return { key: "scales", target: $("sv-scales"), wide: true, html: '<p class="loupe-label">Scales that fit this song</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
+		if (key === "tools" && tab === "metronome") return { key: "metro", target: sv.querySelector(".sv-dock"), html: '<p class="loupe-label">Metronome</p><div class="loupe-row">' + lbtn("bpm-", "−") + '<span class="lval">♩ ' + bpm + '<small>3/4 · BPM</small></span>' + lbtn("bpm+", "+") + '</div><div class="loupe-row" style="margin-top:12px"><span class="lbeats"><i></i><i></i><i></i></span>' + lbtn("metro", metroOn ? "■" : "▶", "primary") + '</div>', after: function (el) { el.classList.toggle("ticking-l", metroOn); } };
+		if (key === "tools" && tab === "tuner") return { key: "tuner", target: $("ap-tuner"), html: '<p class="loupe-label">Reference pitch</p><div class="loupe-row">' + lbtn("hz-", "−") + '<span class="lval">A4 = <b>' + refHz + '</b> Hz<small>415 to 466 Hz</small></span>' + lbtn("hz+", "+") + '</div>' };
+		if (key === "backing") return { key: "backing", target: screen.querySelector(tab === "groove" ? ".gb-play" : ".sv-gridplay"), html: '<p class="loupe-label">Backing</p><div class="loupe-row">' + lbtn("play", playing ? "■ Stop" : "▶ Play", "primary") + '<span class="lval">' + esc(styles[styleNo].name) + '<small>' + songTime + ' · ' + ui("song_details_tempo", songTempo) + '</small></span></div><div class="loupe-row" style="margin-top:12px">' + lbtn("style-", "‹") + '<span class="lval"><small>' + UI.backing_style + ' · ' + (styleNo + 1) + ' of ' + styles.length + ' in ' + songTime + '</small></span>' + lbtn("style+", "›") + '</div>' };
+		// The code is there from the start, so that the copy keeps its place; the ring finds it once the device shows its own.
+		if (key === "share" && tab === "link") return { key: "qr", target: $("qr-small"), ready: shareStage >= 2, html: '<p class="loupe-label">Amazing Grace</p><div class="qr-big">' + qrSVG(SHARE_LINK) + '</div><div class="loupe-row"><a class="lbtn primary" href="' + esc(SHARE_LINK) + '" target="_blank" rel="noopener">Open the link</a></div><p class="hint">Scan it with your phone’s camera.</p>' };
+		return null;
+	}
+	function textCols() { return textSizes[sizeIndex] === 1 ? "As many columns as fit" : "Fewer, larger columns"; }
+	var metroOn = true;
+	d.querySelector(".tour-copy").addEventListener("click", function (e) {
+		var b = e.target.closest(".loupe [data-act]"); if (!b || b.closest(".chapter") !== current) return;
+		var a = b.dataset.act;
+		if (a === "size-" || a === "size+") { sizeIndex = clamp(sizeIndex + (a === "size+" ? 1 : -1), 0, textSizes.length - 1); page = 0; applySize(); }
+		if (a === "key-" || a === "key+") { offset = clamp(offset + (a === "key+" ? 1 : -1), -11, 11); retranspose(); }
+		if (a === "scale") { scaleKind = +b.dataset.i; renderScale(); }
+		if (a === "bpm-" || a === "bpm+") setBpm(bpm + (a === "bpm+" ? 4 : -4));
+		if (a === "metro") { metroOn = !metroOn; sv.classList.toggle("ticking", metroOn || playing); $("mt-play").innerHTML = APP.icon(metroOn ? "stop" : "play"); }
+		if (a === "hz-" || a === "hz+") { refHz = clamp(refHz + (a === "hz+" ? 1 : -1), 415, 466); $("tuner-ref").textContent = ui("tuner_reference_pitch_value", refHz); }
+		if (a === "play") setPlaying(!playing);
+		if (a === "style-" || a === "style+") setStyle(styleNo + (a === "style+" ? 1 : -1));
+		refreshLoupe();
+	});
+	function applySize() {
+		var ts = textSizes[sizeIndex];
+		sv.style.setProperty("--ts", ts);
+		requestAnimationFrame(function () { showPage(); placeLoupe(); });
+	}
+	// A chapter's loupe, drawn again. The editor's keeps its line while a chord is being dragged unless forced.
+	function renderLoupe(ch, force) {
+		var el = loupes[ch.dataset.key], spec = loupeSpec(ch);
+		if (!spec) { el.hidden = true; el.dataset.k = ""; return null; }
+		if (spec.key === "editor" && el.dataset.k === "editor" && !force) return spec;
+		// The control a click came from is drawn again with the rest: give it the focus back, for the keyboard.
+		var act = el.contains(d.activeElement) && d.activeElement.dataset.act;
+		el.hidden = false; el.dataset.k = spec.key;
+		el.classList.toggle("wide", !!spec.wide);
+		el.innerHTML = spec.html;
+		if (spec.bind) spec.bind();
+		if (spec.after) spec.after(el);
+		if (act) { var again = el.querySelector('[data-act="' + act + '"]'); if (again) again.focus({ preventScroll: true }); }
+		return spec;
+	}
+	function refreshLoupe(force) {
+		var spec = current && renderLoupe(current, force);
+		var tied = spec && spec.target && spec.ready !== false && morphT >= 0.98;
+		loupeTarget = tied ? spec.target : null; loupeEl = tied ? loupes[current.dataset.key] : null;
+		ring.classList.toggle("on", !!tied);
+		if (!tied) wire.classList.remove("on");
+		placeLoupe();
+	}
+	function placeLoupe() {
+		if (!loupeTarget) return;
+		var c = col.getBoundingClientRect(), t = loupeTarget.getBoundingClientRect(), l = loupeEl.getBoundingClientRect(), pad = 6, dv = screen.getBoundingClientRect();
+		// The ring keeps to what the screen shows of its target.
+		t = { left: Math.max(t.left, dv.left), top: Math.max(t.top, dv.top), right: Math.min(t.right, dv.right), bottom: Math.min(t.bottom, dv.bottom) };
+		t.width = Math.max(0, t.right - t.left); t.height = Math.max(0, t.bottom - t.top);
+		ring.style.left = (t.left - c.left - pad) + "px"; ring.style.top = (t.top - c.top - pad) + "px";
+		ring.style.width = (t.width + 2 * pad) + "px"; ring.style.height = (t.height + 2 * pad) + "px";
+		// The wire leaves the loupe's side and bends into the ring's, while the loupe is on screen.
+		var seen = !narrowQuery.matches && l.bottom > 73 + 24 && l.top < innerHeight - 24;
+		wire.classList.toggle("on", seen);
+		if (!seen) return;
+		var rtl = getComputedStyle(col).direction === "rtl";
+		var x1 = (rtl ? l.left - 2 : l.right + 2) - c.left, y1 = l.top + l.height / 2 - c.top;
+		var x2 = (rtl ? t.right + pad + 3 : t.left - pad - 3) - c.left, y2 = t.top + t.height / 2 - c.top;
+		var bend = Math.max(48, Math.abs(x2 - x1) * 0.5) * (rtl ? -1 : 1);
+		wireLine.setAttribute("d", "M" + x1 + " " + y1 + "C" + (x1 + bend) + " " + y1 + " " + (x2 - bend) + " " + y2 + " " + x2 + " " + y2);
+	}
+	// The device scales and slides as chapters change: keep the ring and the phone on their targets until it settles.
+	if (window.ResizeObserver) new ResizeObserver(function () { placeLoupe(); placeSync(); }).observe(screen);
+	device.addEventListener("transitionend", function () { placeLoupe(); placeSync(); });
+	screen.addEventListener("transitionend", function () { placeLoupe(); placeSync(); });
+	function followLoupe(ms) { var end = performance.now() + ms; (function f() { placeLoupe(); placeCard(); if (performance.now() < end) requestAnimationFrame(f); }()); }
+
+	// The editor's line in the loupe, drawn larger. As in the app, a chord at rest is plain text; dragging it hides it where it
+	// was and carries a chip under the pointer, and on release it jumps to the nearest letter. Save sends the line to the phone.
+	function bindEditor() {
+		var line = $("ld-line"), floating = null;
+		function hint() {
+			var right = edFix.at === edHome, saved = lineSource(edLine) === edSaved;
+			$("ld-hint").textContent = !right ? "The " + tr(edFix.name) + " belongs on the “s” of “sweet”." : saved ? "Saved. Watch the phone." : "That’s it. Now save, and watch the phone.";
+			$("ld-save").disabled = saved;
+		}
+		function place() {
+			line.innerHTML = edLine.text.split("").map(function (ch, i) { return '<span class="ch" data-i="' + i + '">' + esc(ch) + '</span>'; }).join("") + '<span class="ch end"></span>';
+			var chars = [].slice.call(line.querySelectorAll(".ch"));
+			edLine.chords.forEach(function (c) {
+				var el = d.createElement("b");
+				el.className = "ld-chord" + (c === edFix && c.at !== edHome ? " wrong" : "");
+				el.textContent = tr(c.name);
+				el.style.left = chars[c.at].offsetLeft + "px";
+				line.appendChild(el);
+				drag(el, c, chars);
+			});
+			hint(); renderEdLine(); requestAnimationFrame(placeLoupe);
+		}
+		function nearest(x, chars) {
+			var best = 0, bd = 1e9;
+			chars.forEach(function (s, i) { if (i >= edLine.text.length) return; var dd = Math.abs(s.offsetLeft - x); if (dd < bd) { bd = dd; best = i; } });
+			return best;
+		}
+		function drag(el, c, chars) {
+			el.addEventListener("pointerdown", function (e) {
+				e.preventDefault(); el.setPointerCapture(e.pointerId);
+				var start = e.clientX, left0 = el.offsetLeft;
+				el.classList.add("held"); el.classList.remove("wrong");
+				floating = d.createElement("span"); floating.className = "ld-float"; floating.textContent = el.textContent;
+				floating.style.left = left0 + "px"; line.appendChild(floating);
+				function move(ev) { floating.style.left = clamp(left0 + ev.clientX - start, 0, line.clientWidth - floating.offsetWidth) + "px"; }
+				function up(ev) {
+					el.removeEventListener("pointermove", move); el.removeEventListener("pointerup", up); el.removeEventListener("pointercancel", up);
+					var target = nearest(left0 + ev.clientX - start, chars);
+					if (!edLine.chords.some(function (o) { return o !== c && o.at === target; })) { c.at = target; edDirty = true; }
+					floating.remove(); floating = null;
+					place();
+				}
+				el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
+			});
+		}
+		$("ld-save").addEventListener("click", function () { saveEdit(); hint(); });
+		requestAnimationFrame(place);
+	}
+
+	// ---------- Sync: the saved line reaches the phone through the visitor's own cloud folder ----------
+	// As the app does it: the upload runs a moment after Save, with only a thin progress bar while files move, and the phone,
+	// watching the folder, updates the open song in place. Dropbox tells it within a few seconds; Google Drive is polled.
+	var syncCard = d.createElement("div"), phoneLine = verses[0][0], syncTimers = [], syncShow = false;
+	syncCard.className = "sync-card";
+	col.appendChild(syncCard);
+	function phoneHTML() {
+		return '<p class="src-label">Your phone, through Dropbox</p><div class="sync-phone"><div class="sync-screen ap-song">' +
+			'<div class="ap-bar"><span class="ap-ib">' + APP.icon("back") + '</span><span class="ap-title"><b>' + esc(meta.title) + '</b><span>' + esc(meta.artist) + '</span></span></div>' +
+			'<div class="sv-cols">' + sectionHead(UI.song_editor_section_verse + " 1") + '<div id="sync-lines">' + linesHTML() + '</div></div></div></div>';
+	}
+	function linesHTML() { return [phoneLine].concat(verses[0].slice(1)).map(lyricLine).join(""); }
+	function saveEdit() {
+		edSaved = lineSource(edLine); renderEdLine();
+		syncTimers.forEach(clearTimeout); syncTimers = [];
+		var bar = $("ed-sync");
+		syncTimers.push(setTimeout(function () { bar.classList.add("on"); syncShow = true; placeSync(); }, 1000));
+		syncTimers.push(setTimeout(function () { syncShow = false; placeSync(); }, 7000));
+		syncTimers.push(setTimeout(function () { bar.classList.remove("on"); }, 2100));
+		syncTimers.push(setTimeout(function () {
+			phoneLine = edSaved; $("sync-lines").innerHTML = linesHTML();
+			var first = $("sync-lines").firstChild; first.classList.add("fresh");
+			setTimeout(function () { first.classList.remove("fresh"); }, 1600);
+		}, 3200));
+	}
+	function placeSync() {
+		// On a narrow screen the loupe covers the device, so the phone appears over it only while a save travels.
+		var on = current && current.dataset.key === "editor" && morphT > 0.98 && (syncShow || !narrowQuery.matches);
+		syncCard.classList.toggle("over", narrowQuery.matches);
+		syncCard.classList.toggle("on", !!on);
+		if (!on) return;
+		if (!syncCard.firstChild) syncCard.innerHTML = phoneHTML();
+		var c = col.getBoundingClientRect(), dv = screen.getBoundingClientRect(), narrow = narrowQuery.matches;
+		var w = narrow ? c.width * 0.4 : clamp(dv.width * 0.24, 130, 190);
+		syncCard.style.setProperty("--w", w + "px");
+		syncCard.style.left = (narrow ? c.width - w - 8 : Math.min(dv.right - c.left - w * 0.5, c.width - w + 16)) + "px";
+		syncCard.style.top = (narrow ? dv.top - c.top + 8 : dv.top - c.top + dv.height * 0.22) + "px";
+	}
+
+	// ---------- Chapter 1: songs coming in from everywhere, one source after another ----------
+	var srcOrder = ["web", "clip", "doc", "cho", "backup"], srcDur = { web: 10800, clip: 8700, doc: 8600, cho: 7500, backup: 9200 };
+	var importTimers = [], importRunning = false, activeCard = null, cardState = "";
+	// What the app shows of an import (feature-import-report, the song editor, and the song's preview). The Import screen
+	// while it reads or writes; a pasted song open in the editor, unsaved, with what was made of it; a file's song as a
+	// preview with its Import card.
+	function imBar(lead, title, sub, big, actions) {
+		return '<div class="ap-bar"><span class="ap-ib">' + APP.icon(lead) + '</span>' + (big ? '<span class="xs-title"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>' :
+			'<span class="ap-cover" style="background-image:url(' + demoCover + ')"></span><span class="ap-title"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>') + (actions || "") + '</div>';
+	}
+	function imShow(html) { $("im").innerHTML = html; lib.classList.add("im-open"); }
+	function imProgress(title, from, phase, count) {
+		imShow(imBar("clear", title, ui("import_review_from", from), true) + '<div class="im-prog"><b id="im-phase" style="font-weight:400">' + phase + '</b><i id="im-barx"' + (count ? "" : ' class="any"') + '></i>' +
+			(count ? '<small id="im-count"></small><span id="im-file"></span>' : "") + '<small>' + UI.import_progress_wait + '</small></div>');
+	}
+	function imEdit(song) {
+		imShow(imBar("close", song.title, song.artist, false, '<span class="ap-ib off">' + APP.icon("undo") + '</span><span class="ap-ib off">' + APP.icon("redo") + '</span><span class="ap-ib" id="im-save" style="color:var(--primary)">' + APP.icon("save") + '</span><span class="ap-ib">' + APP.icon("more") + '</span>') +
+			'<div class="ae-ctl"><span class="ae-step"><span>−</span><b>' + keyName(song.key) + '</b><span>+</span></span><span class="ae-seg"><span>' + UI.backing_view_text + '</span><span class="on">' + APP.icon("check") + UI.backing_view_visual + '</span><span>' + UI.song_editor_preview + '</span></span></div>' +
+			'<div class="ae-body">' + partHTML(UI.song_editor_section_verse + " 1", song.lines, false) + '</div>');
+	}
+	function imPreview(song) {
+		imShow(imBar("back", song.title, song.artist, false, '<span class="ap-key"><small>Key of</small><b>' + keyName(song.key) + '</b></span><span class="ap-ib">' + APP.icon("more") + '</span>') +
+			'<div class="im-body">' + sectionHead(UI.song_editor_section_verse + " 1") + song.lines.map(lyricLine).join("") + '</div>' +
+			'<div class="im-card" id="im-card"><b>' + UI.import_preview_title + '</b><span class="im-btn" id="im-import">' + APP.icon("import") + UI.import_preview_import + '</span></div>');
+	}
+	var snackTimer;
+	function snack(text) { var el = $("snack"); el.textContent = text; el.classList.add("on"); clearTimeout(snackTimer); snackTimer = setTimeout(function () { el.classList.remove("on"); }, 3200); }
+	function plural(key, n) { return UI[key][n === 1 ? 0 : 1].replace("%1$d", n); }
+	function at(list, ms, fn) { list.push(setTimeout(fn, ms)); }
+	function clearImport() {
+		importTimers.forEach(clearTimeout); importTimers = [];
+		Object.keys(cards).forEach(function (k) { cards[k].className = "src"; });
+		cursor.classList.remove("on");
+		lib.classList.remove("menu-open", "im-open"); $("lib-fab").classList.remove("press"); $("nm-paste").classList.remove("press");
+		clearTimeout(snackTimer); $("snack").classList.remove("on");
+		srcWeb.className = "web instant"; void srcWeb.offsetWidth; srcWeb.classList.remove("instant");
+		activeCard = null; cardState = "";
+	}
+	function placeCard() {
+		placeSync();
+		if (!activeCard) return;
+		var c = col.getBoundingClientRect(), dv = screen.getBoundingClientRect(), narrow = narrowQuery.matches;
+		var w = narrow ? c.width * 0.5 : clamp(dv.width * 0.42, 220, 330);
+		activeCard.style.setProperty("--w", w + "px");
+		var h = activeCard.offsetHeight, x, y;
+		if (cardState === "fly") { x = dv.left - c.left + dv.width * 0.35 - w / 2; y = dv.top - c.top + dv.height * 0.12; }
+		else if (cardState === "drag") { x = dv.left - c.left + dv.width * 0.55 - w / 2; y = dv.top - c.top + dv.height * 0.45 - h / 2; }
+		else if (narrow) { x = 10; y = dv.bottom - c.top - h - 8; }
+		else { x = Math.max(dv.left - c.left - w * 0.38, -16); y = dv.top - c.top + dv.height * 0.28; }
+		activeCard.style.left = x + "px"; activeCard.style.top = y + "px";
+		cursor.style.left = (x + w * 0.62) + "px"; cursor.style.top = (y + h * 0.55) + "px";
+	}
+	function cardTo(state) { cardState = state; activeCard.classList.toggle("drag", state === "drag"); activeCard.classList.toggle("fly", state === "fly"); placeCard(); }
+	function runSource(key) {
+		clearImport();
+		if (key === "web") libReset();
+		setTabUI("import", key, true);
+		var T = importTimers, card = cards[key], s = sources[key], host = "chords-and-tabs.example";
+		activeCard = card; cardState = ""; placeCard();
+		at(T, 50, function () { card.classList.add("on"); });
+		// What is on the clipboard goes in through the + button's menu.
+		var paste = function (t, then) {
+			at(T, t, function () { $("lib-fab").classList.add("press"); });
+			at(T, t + 250, function () { $("lib-fab").classList.remove("press"); lib.classList.add("menu-open"); });
+			at(T, t + 1050, function () { $("nm-paste").classList.add("press"); });
+			at(T, t + 1350, function () { $("nm-paste").classList.remove("press"); lib.classList.remove("menu-open"); then(); });
+		};
+		// The song is saved from the editor, or imported from its preview, and is in the library.
+		var keep = function (t, button, message) {
+			at(T, t, function () { $(button).classList.add("press"); });
+			at(T, t + 300, function () { $(button).classList.remove("press"); if (message) { $("im-card").classList.add("gone"); snack(message); } });
+			at(T, t + (message ? 1300 : 300), function () { lib.classList.remove("im-open"); addRow(s.song); });
+		};
+		// A file is dropped onto the window. The app draws nothing while it hovers.
+		var drop = function (then) {
+			at(T, 700, function () { cursor.classList.add("on"); });
+			at(T, 1100, function () { cardTo("drag"); });
+			at(T, 2100, function () { cursor.classList.remove("on"); cardTo("fly"); });
+			at(T, 2350, then);
+		};
+		if (key === "web") {
+			at(T, 500, function () { srcWeb.classList.add("pop1"); });
+			at(T, 900, function () { srcWeb.classList.add("pop2"); });
+			at(T, 1300, function () { srcWeb.classList.add("pop3"); });
+			at(T, 2200, function () { srcWeb.classList.add("copied"); });
+			at(T, 3000, function () { srcWeb.classList.remove("copied"); });
+			paste(3000, function () { imProgress(UI.import_progress_reading_page, host, UI.import_progress_reading); srcWeb.classList.add("clean"); });
+			at(T, 5300, function () { cardTo("fly"); });
+			at(T, 5900, function () { imEdit(s.edit); snack(UI.songs_paste_converted); });
+			keep(8600, "im-save");
+		} else if (key === "clip") {
+			at(T, 900, function () { $("clip-text").innerHTML = "<mark>" + esc($("clip-text").textContent) + "</mark>"; });
+			at(T, 1700, function () { card.classList.add("copied"); });
+			at(T, 2500, function () { card.classList.remove("copied"); });
+			paste(2500, function () { cardTo("fly"); $("clip-text").textContent = $("clip-text").textContent; imEdit(s.edit); snack(UI.songs_paste_converted); });
+			keep(6500, "im-save");
+		} else if (key === "doc") {
+			drop(function () { imProgress(UI.import_loading_title, s.file, UI.import_progress_reading); });
+			at(T, 3600, function () { imPreview(s.edit); });
+			keep(5500, "im-import", UI.import_preview_imported);
+		} else if (key === "cho") {
+			drop(function () { imPreview(s.edit); });
+			keep(4400, "im-import", UI.import_preview_imported);
+		} else {
+			var all = CAMPFIRE.setlist.songs, rows = all.map(function (r) { return CAMPFIRE.library.filter(function (x) { return x[0] === r[0]; })[0] || [r[0], r[1], r[2], r[3], r[4], [], r[5]]; });
+			drop(function () { imProgress(UI.import_loading_title, s.file, UI.import_progress_reading); });
+			at(T, 3300, function () { imProgress(UI.import_progress_title, s.file, UI.import_progress_importing, true); });
+			all.forEach(function (r, i) { at(T, 3400 + i * 190, function () {
+				$("im-barx").style.setProperty("--done", Math.round((i + 1) / all.length * 100) + "%");
+				$("im-count").textContent = UI.import_progress_count.replace("%1$d", i + 1).replace("%2$d", all.length); $("im-file").textContent = r[1] + " - " + r[0];
+			}); });
+			at(T, 3400 + all.length * 190 + 400, function () {
+				lib.classList.remove("im-open"); rows.forEach(function (r) { addRow(r); });
+				snack(plural("import_result_songs", all.length) + " · " + plural("import_result_setlists", 1));
+			});
+		}
+		at(T, srcDur[key], function () { runSource(srcOrder[(srcOrder.indexOf(key) + 1) % srcOrder.length]); });
+	}
+	function importStart(key) { importRunning = true; if (reduced.matches) { clearImport(); setTabUI("import", key || "web", false); return; } runSource(key || "web"); }
+	function importStop() { importRunning = false; clearImport(); setTabUI("import", "web", false); }
+
+	// ---------- Sharing a song as a link, with a real QR code ----------
+	var shareTimers = [], shareStage = 0;
+	function shareStep(n) { $("share-steps").querySelectorAll("li").forEach(function (li, i) { li.classList.toggle("on", i === n); li.classList.toggle("done", i < n); }); }
+	function shareReset() {
+		shareTimers.forEach(clearTimeout); shareTimers = []; shareStage = 0;
+		$("sv-more").classList.remove("press"); $("xm-share").classList.remove("press"); $("xs-fab").classList.remove("press");
+		sv.classList.remove("menu-open", "share-open"); $("xs").dataset.state = "idle"; $("xs-list").scrollTop = 0;
+		shareStep(-1);
+	}
+	// The link is made and its code shown; a short screen scrolls down to it, as a visitor would.
+	function shareDone() {
+		$("xs").dataset.state = "shared"; shareStage = 2; shareStep(2);
+		var list = $("xs-list"), qr = $("qr-small"), on = list.querySelector(".xs-on");
+		requestAnimationFrame(function () {
+			// No further than it takes to see the code with its link and date, and never past the code's top.
+			var l = list.getBoundingClientRect(), k = list.clientHeight / l.height, top = (qr.getBoundingClientRect().top - l.top) * k + list.scrollTop, end = (on.getBoundingClientRect().bottom - l.top) * k + list.scrollTop;
+			list.scrollTo({ top: Math.max(0, Math.min(top - 8, end + (narrowQuery.matches ? 84 : 16) - list.clientHeight)), behavior: reduced.matches ? "auto" : "smooth" });
+			refreshLoupe(); followLoupe(900);
+		});
+	}
+	function sharePlay() {
+		shareReset();
+		if (reduced.matches) { sv.classList.add("share-open"); shareDone(); return; }
+		at(shareTimers, 700, function () { $("sv-more").classList.add("press"); shareStep(0); });
+		at(shareTimers, 950, function () { $("sv-more").classList.remove("press"); sv.classList.add("menu-open"); });
+		at(shareTimers, 2000, function () { $("xm-share").classList.add("press"); });
+		at(shareTimers, 2350, function () { $("xm-share").classList.remove("press"); sv.classList.remove("menu-open"); sv.classList.add("share-open"); shareStep(1); shareStage = 1; });
+		at(shareTimers, 3700, function () { $("xs-fab").classList.add("press"); });
+		at(shareTimers, 3950, function () { $("xs-fab").classList.remove("press"); $("xs").dataset.state = "making"; });
+		at(shareTimers, 5100, shareDone);
+	}
+
+	// ---------- Tabs ----------
+	function setTabUI(chKey, tab, running) {
+		var ch = byKey[chKey]; ch.dataset.tab = tab;
+		var bar = ch.querySelector(".tabs");
+		bar.querySelectorAll("button").forEach(function (b) {
+			var on = b.dataset.tab === tab; b.setAttribute("aria-selected", on);
+			if (on && bar.classList.contains("auto")) { b.style.setProperty("--dur", srcDur[tab] + "ms"); b.style.animation = "none"; b.offsetWidth; b.style.animation = ""; b.classList.toggle("paused", !running); }
+		});
+		ch.querySelectorAll(".panel").forEach(function (p) { p.hidden = p.dataset.panel !== tab; });
+	}
+	function selectTab(chKey, tab) {
+		setTabUI(chKey, tab, chKey === "import" && importRunning);
+		if (chKey === "import" && importRunning) runSource(tab);
+		if (chKey === "share") { shareReset(); if (tab === "link") sharePlay(); }
+		render();
+	}
+	d.querySelectorAll(".tabs").forEach(function (bar) {
+		bar.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) selectTab(bar.dataset.tabs, b.dataset.tab); });
+	});
+	var shapePicked = false;
+	function syncShapePills() {
+		if (!shapePicked) byKey.read.dataset.shape = narrowQuery.matches ? "tablet" : "laptop";
+		$("shapes").querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.shape === byKey.read.dataset.shape); });
+	}
+	$("shapes").addEventListener("click", function (e) {
+		var b = e.target.closest("button"); if (!b) return;
+		shapePicked = true; byKey.read.dataset.shape = b.dataset.shape; syncShapePills(); page = 0; render();
+	});
+
+	// ---------- The site's colors: Campfire's own at the top and the bottom, an accent of its own for each chapter ----------
+	// The app's own palettes (campfire-data.js), each role as the app's Material scheme names it, the chords in its second accent.
+	function vars(name, scheme) {
+		var pal = CAMPFIRE.schemes[name], c = pal[scheme], dark = scheme === "dark";
+		return "--primary:" + c.primary + ";--on-primary:" + c.onPrimary + ";--primary-container:" + c.primaryContainer + ";--on-primary-container:" + c.onPrimaryContainer +
+			";--background:" + c.surface + ";--container-low:" + c.surfaceContainerLow + ";--container:" + c.surfaceContainer + ";--container-high:" + c.surfaceContainerHigh +
+			";--secondary-container:" + c.secondaryContainer + ";--on-secondary-container:" + c.onSecondaryContainer + ";--container-highest:" + c.surfaceContainerHighest + ";--outline:" + c.outline +
+			";--chord:" + pal.chord[dark ? 1 : 0] + ";--on-background:" + c.onSurface + ";--muted:" + c.onSurfaceVariant + ";--outline-variant:" + c.outlineVariant +
+			";--band:color-mix(in srgb," + c.primaryContainer + " " + (dark ? 30 : 60) + "%," + c.surface + ");";
+	}
+	var accentNow;
+	function applyAccent(name) {
+		if (name === accentNow) return;
+		accentNow = name;
+		var n = name || "Campfire";
+		$("theme-style").textContent = ":root{" + vars(n, "light") + "}@media (prefers-color-scheme: dark){:root{" + vars(n, "dark") + "}}";
+	}
+
+	// ---------- Sizing the device to its shape ----------
+	var shapes = { phone: { a: 450 / 978, pad: 12, r: 52, sr: 40, max: [340, 740] }, tablet: { a: 4 / 3, pad: 18, r: 30, sr: 12, max: [960, 720] }, laptop: { a: 1200 / 753, pad: 12, r: 18, sr: 6, max: [1040, 653] } };
+	function fit() {
+		var name = device.dataset.shape, shape = shapes[name], narrow = narrowQuery.matches, W, H, pad = narrow ? 0 : shape.pad;
+		if (narrow) { W = col.clientWidth - 32; H = clamp(innerHeight * 0.46, 250, 440); }
+		else { W = col.clientWidth - 16; if (name === "laptop") W = W / 1.1; H = innerHeight - 73 - 104; }
+		var w = W - 2 * pad, h = H - 2 * pad;
+		// On a narrow window a phone is not drawn whole: its screen fills the width and is cut off at the height there is.
+		if (!(narrow && name === "phone")) { if (w / h > shape.a) w = h * shape.a; else h = w / shape.a; }
+		if (!narrow && w > shape.max[0]) { w = shape.max[0]; h = w / shape.a; }
+		if (!narrow && h > shape.max[1]) { h = shape.max[1]; w = h * shape.a; }
+		var bottom = name === "laptop" && !narrow ? pad * 1.6 : pad;
+		device.style.setProperty("--pad", pad + "px");
+		device.style.setProperty("--r", narrow ? "14px" : name === "laptop" ? shape.r + "px " + shape.r + "px 0 0" : shape.r + "px");
+		device.style.setProperty("--sr", (narrow ? 13 : shape.sr) + "px");
+		device.style.width = Math.round(w + 2 * pad) + "px";
+		device.style.height = Math.round(h + pad + bottom) + "px";
+		col.style.height = narrow ? Math.round(H + 26) + "px" : "";
+	}
+
+	// ---------- The hero's laptop is the tour's device: it leaves the hero, and the tablet and phone stay behind ----------
+	var morphT = 1;
+	function morph() {
+		if (narrowQuery.matches) { morphT = 1; device.style.transform = ""; return; }
+		var end = tour.getBoundingClientRect().top + scrollY - 73;
+		morphT = clamp(scrollY / Math.max(1, end), 0, 1);
+		var e = morphT < 0.5 ? 2 * morphT * morphT : 1 - Math.pow(-2 * morphT + 2, 2) / 2;
+		var lid = heroFrame.getBoundingClientRect(), box = slot.getBoundingClientRect();
+		var W = parseFloat(device.style.width), H = parseFloat(device.style.height);
+		var left = box.left + box.width / 2 - W / 2, top = box.top + box.height / 2 - H / 2, s = lid.width / W, k = 1 - e;
+		device.style.transform = k > 0.001 ? "translate(" + (lid.left - left) * k + "px," + (lid.top - top) * k + "px) scale(" + (s + (1 - s) * e) + ")" : "";
+	}
+
+	// ---------- Which chapter is being read ----------
+	var current = null;
+	function line() { if (narrowQuery.matches) { var b = col.getBoundingClientRect().bottom; return b + (innerHeight - b) * 0.5; } return innerHeight * 0.62; }
+	function pick() {
+		var wasMorph = morphT;
+		morph();
+		var y = line(), active = chapters[0];
+		chapters.forEach(function (c) { if (c.querySelector("h2").getBoundingClientRect().top < y) active = c; });
+		var inTour = narrowQuery.matches ? tour.getBoundingClientRect().top < 120 : morphT >= 0.98;
+		inTour = inTour && after.getBoundingClientRect().top > innerHeight * 0.6;
+		applyAccent(inTour ? active.dataset.accent : null);
+		heroShot.classList.toggle("gone", morphT >= 0.98);
+		var importLive = inTour && active === byKey.import;
+		if (importLive && !importRunning) importStart(byKey.import.dataset.tab);
+		if (!importLive && importRunning) importStop();
+		if (active !== current) { leave(current); current = active; render(); }
+		else if ((wasMorph >= 0.98) !== (morphT >= 0.98)) refreshLoupe(true);
+	}
+	function leave(ch) {
+		if (!ch) return;
+		if (ch.dataset.key === "share") { shareReset(); setTabUI("share", "setlist", false); }
+		if (ch.dataset.key === "read") page = 0;
+	}
+	function screenFor(ch) {
+		var key = ch.dataset.key, tab = ch.dataset.tab;
+		// A narrow window shows the app's phone layout, but for the chapter about columns and the printed page.
+		var narrow = narrowQuery.matches;
+		if (key === "backing") return tab === "groove" ? ["groove", "phone"] : ["song", narrow ? "phone" : "tablet"];
+		if (key === "share") return tab === "link" ? ["song", "phone"] : tab === "pdf" ? ["pdf", "tablet"] : ["setlist", "phone"];
+		if (key === "read") return ["song", ch.dataset.shape];
+		return [ch.dataset.screen, narrow ? "phone" : ch.dataset.shape];
+	}
+	function render() {
+		if (!current) return;
+		chapters.forEach(function (c) { c.classList.toggle("active", c === current); });
+		var key = current.dataset.key, sc = screenFor(current);
+		screen.dataset.ch = key;
+		if (device.dataset.shape !== sc[1]) { device.dataset.shape = sc[1]; page = 0; }
+		fit();
+		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
+		setSheet(key === "tools" ? current.dataset.tab : null);
+		sv.style.setProperty("--ts", key === "read" ? textSizes[sizeIndex] : 1);
+		if (key !== "read") page = 0;
+		requestAnimationFrame(showPage);
+		refreshLoupe(true);
+		followLoupe(1500);
+	}
+	var queued = false;
+	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; pick(); placeLoupe(); placeCard(); }); } }, { passive: true });
+	addEventListener("resize", function () { fit(); pick(); showPage(); followLoupe(700); });
+	narrowQuery.addEventListener("change", function () { syncShapePills(); render(); pick(); });
+	setBpm(songTempo);
+	setTabUI("import", "web", false);
+	syncShapePills();
+	chapters.forEach(function (ch) { renderLoupe(ch, true); });
+	fit(); pick();
+	// The device stays hidden over the hero's own tablet until the page has settled and its copy of the hero's screenshot
+	// is decoded, so that neither a stale position nor the library under the screenshot is ever seen.
+	addEventListener("load", function () {
+		var shot = heroShot.querySelector("img"), ready = shot && shot.decode ? shot.decode().catch(function () {}) : Promise.resolve();
+		var fonts = d.fonts ? d.fonts.ready : Promise.resolve();
+		Promise.all([ready, fonts]).then(function () {
+			fit(); pick();
+			requestAnimationFrame(function () { requestAnimationFrame(function () { fit(); pick(); d.documentElement.classList.remove("booting"); }); });
+		});
+	});
+	// The hero's tablet moves when anything above or beside it is laid out again; the device follows it.
+	if (window.ResizeObserver) { var heroWatch = new ResizeObserver(function () { morph(); }); heroWatch.observe(heroFrame); heroWatch.observe(d.body); }
+	if (d.fonts) d.fonts.ready.then(pick);
+
+	// Review hook: ?ch=N (1 to 6) &tab=name
+	var q = new URLSearchParams(location.search);
+	if (q.get("ch")) {
+		var target = chapters[+q.get("ch") - 1];
+		if (target) {
+			var top = target.getBoundingClientRect().top + scrollY;
+			scrollTo(0, narrowQuery.matches ? top - col.offsetHeight - 73 - 12 : top - 73 - innerHeight * 0.12);
+			pick();
+			if (q.get("tab")) selectTab(target.dataset.key, q.get("tab"));
+		}
+	}
+}());

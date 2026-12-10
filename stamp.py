@@ -18,7 +18,7 @@ import localize  # noqa: E402
 
 root = pathlib.Path(__file__).resolve().parent
 pages = [root / "assets/site.css", root / "index.html", root / "support/index.html", root / "privacy/index.html",
-         root / "404.html", root / "s/index.html"]
+         root / "404.html", root / "s/index.html", root / "next/index.html"]
 link = re.compile(r'(?P<path>(?:https://campfire-songbook\.com/|/|(?:\.\./)*)?(?:assets/)?[\w./-]+\.(?:css|js|webp|png|jpg|svg|woff2))(?:\?v=\w+)?(?=["\')\s,])')
 
 def stamped(page, text):
@@ -27,7 +27,8 @@ def stamped(page, text):
 		if path.startswith("https://campfire-songbook.com/") or path.startswith("/"):
 			target = root / path.removeprefix("https://campfire-songbook.com").lstrip("/")
 		else:
-			target = page.parent / path
+			# The page tried out under next/ reads its addresses from the root, as the home page it is to become.
+			target = (root if page.parent.name == "next" else page.parent) / path
 		target = target.resolve()
 		if not target.is_file() or root / "assets" not in target.parents:
 			return match[0]

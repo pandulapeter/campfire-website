@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-# Copies what the walkthrough mockup shows of the app out of the app's repository into campfire-data.js, so that its
+# Copies what the home page's tour shows of the app out of the app's repository into assets/tour-data.js, so that its
 # screens are drawn in the app's own colors, words, songs, styles, chord shapes, and scales rather than in made-up ones.
-# Run it with the app's repository next to this one or named: python3 mockup/extract.py [../Campfire]
+# Run it with the app's repository next to this one or named: python3 tour-extract.py [../Campfire]
 import json
 import pathlib
 import re
 import sys
 
 here = pathlib.Path(__file__).resolve().parent
-app = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else here.parent.parent / "Campfire").resolve()
+app = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else here.parent / "Campfire").resolve()
 theme = app / "presentation/foundation/src/commonMain/kotlin/com/pandulapeter/campfire/presentation/ui/theme"
 resources = app / "presentation/resources/src/commonMain/composeResources"
 chordpro = app / "libs/chordpro/src/commonMain/kotlin/com/pandulapeter/campfire/chordpro"
@@ -116,11 +116,11 @@ def without_notes(text):
 
 # The library the store screenshots show, sorted by artist as they are: title, artist, key, tempo, time, the file, its
 # language, its tags, and its cover. A cover is the file the app caches it in, named by the SHA-256 of its address
-# (CoverArtRepositoryImpl.kt), copied into mockup/covers/ as a JPEG.
+# (CoverArtRepositoryImpl.kt), copied into assets/covers/ as a JPEG.
 import hashlib
 import shutil
 covers_in = app / "tools/screenshots/library/covers"
-covers_out = here / "covers"
+covers_out = here / "assets/covers"
 covers_out.mkdir(exist_ok=True)
 rows = []
 for file in sorted((library / "songs").glob("*.cho")):
@@ -193,7 +193,7 @@ preferences = json.loads((app / "tools/screenshots/library/preferences/preferenc
 
 
 data = {
-	"source": "Copied from the app's repository by mockup/extract.py; do not edit by hand.",
+	"source": "Copied from the app's repository by tour-extract.py; do not edit by hand.",
 	"schemes": schemes,
 	"ui": ui,
 	"songs": {
@@ -213,5 +213,5 @@ data = {
 	"covers": {"amazingGrace": by_file["john_newton-amazing_grace.cho"][8]},
 	"tagColors": {tag: tag_colors.get(color) for tag, color in preferences.get("tagColors", {}).items()},
 }
-(here / "campfire-data.js").write_text("// Written by extract.py from the app's repository: what the walkthrough mockup shows of the app.\nvar CAMPFIRE = " + json.dumps(data, ensure_ascii=False, indent="\t") + ";\n")
-print(f"Wrote mockup/campfire-data.js: {len(schemes)} palettes, {len(ui)} strings, {len(rows)} songs, {len(styles)} styles, {len(shapes)} chord shapes, {len(scales)} scales.")
+(here / "assets/tour-data.js").write_text("// Written by tour-extract.py from the app's repository: what the home page's tour shows of the app.\nvar CAMPFIRE = " + json.dumps(data, ensure_ascii=False, indent="\t") + ";\n")
+print(f"Wrote assets/tour-data.js: {len(schemes)} palettes, {len(ui)} strings, {len(rows)} songs, {len(styles)} styles, {len(shapes)} chord shapes, {len(scales)} scales.")

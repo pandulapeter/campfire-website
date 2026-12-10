@@ -1,16 +1,16 @@
 #!/usr/bin/env node
-// Engraves the sheet music of the walkthrough's Amazing Grace as the app does, with the abc2svg of the app's repository
+// Engraves the sheet music of the tour's Amazing Grace as the app does, with the abc2svg of the app's repository
 // and the header lines the app puts in front of a tune (see engrave.js at the root, which does the same for the home
-// page's example), once for every transposition the walkthrough offers, into campfire-staves.js. Run it after
-// extract.py: node mockup/engrave.js [../Campfire]
+// page's example), once for every transposition the tour offers, into assets/tour-staves.js. Run it after
+// tour-extract.py: node tour-engrave.js [../Campfire]
 const fs = require("fs");
 const path = require("path");
 const vm = require("vm");
 
 const here = __dirname;
-const resources = path.join(path.resolve(process.argv[2] || path.join(here, "../../Campfire")), "libs/abc/implementation/src/jvmSharedMain/resources");
+const resources = path.join(path.resolve(process.argv[2] || path.join(here, "../Campfire")), "libs/abc/implementation/src/jvmSharedMain/resources");
 const width = 460;
-const data = fs.readFileSync(path.join(here, "campfire-data.js"), "utf8");
+const data = fs.readFileSync(path.join(here, "assets/tour-data.js"), "utf8");
 const song = JSON.parse(data.slice(data.indexOf("{"), data.lastIndexOf(";"))).songs.amazingGrace;
 const tune = song.match(/\{start_of_abc\}\n([\s\S]*?)\n\{end_of_abc\}/)[1];
 
@@ -42,5 +42,5 @@ function render(transposition) {
 
 var staves = {};
 for (var t = -11; t <= 11; t++) staves[t] = render(t);
-fs.writeFileSync(path.join(here, "campfire-staves.js"), "// Written by engrave.js: Amazing Grace's staves, by how many semitones the walkthrough transposes it.\nvar CAMPFIRE_STAVES = " + JSON.stringify(staves) + ";\n");
-console.log("Engraved mockup/campfire-staves.js, " + Object.keys(staves).length + " transpositions, " + fs.statSync(path.join(here, "campfire-staves.js")).size + " bytes.");
+fs.writeFileSync(path.join(here, "assets/tour-staves.js"), "// Written by tour-engrave.js: Amazing Grace's staves, by how many semitones the tour transposes it.\nvar CAMPFIRE_STAVES = " + JSON.stringify(staves) + ";\n");
+console.log("Engraved assets/tour-staves.js, " + Object.keys(staves).length + " transpositions, " + fs.statSync(path.join(here, "assets/tour-staves.js")).size + " bytes.");
