@@ -249,7 +249,9 @@ html, body { overflow-x: clip; }
 	.device { box-shadow: 0 0 0 1px var(--outline-variant) !important; background: var(--outline-variant); }
 	.device .base, .device[data-shape="phone"] .screen::after { display: none; }
 	/* A phone-shaped screen here is a window on the app at nearly its real size, so it has no status bar or home
-	   indicator to keep clear of. The wider shapes keep enough of their width to show their columns. */
+	   indicator to keep clear of. A screen is its shape's width in dp, the app's unit, only while that leaves a dp at least
+	   three quarters of a pixel: a smaller one is fewer dp wide instead, as a smaller device would be, and its text stays
+	   readable while the app's layout reflows to fit. It keeps at least 420 dp of height, so a short screen has room for a song. */
 	.device-col .device[data-shape="phone"] :is(.sv-bar, .ap-bar, .ae-bar) { margin-top: 0; }
 	.device-col .device[data-shape="phone"] .ls .lib-main { padding-top: 0; }
 	.device-col .device[data-shape="phone"] .ls-list { padding-top: calc(var(--u) * 56); }
@@ -259,6 +261,7 @@ html, body { overflow-x: clip; }
 	.device-col .device[data-shape="phone"] .sheet.cs { padding-bottom: 0; }
 	.device[data-shape="tablet"] .screen { --logical: 1000; }
 	.device[data-shape="laptop"] .screen { --logical: 1400; }
+	.device .screen { --u: max(calc(100cqw / var(--logical)), min(0.75px, calc(100cqh / 420))); }
 	.tour-copy { padding: 8px 0 24px; }
 	.tour-copy .highlights { margin: 32px 0 40px; }
 	.chapter { min-height: 0; display: flex; margin: 0 0 28px; padding: 20px 16px; border-radius: 20px; background: var(--container-low); border: 1px solid var(--outline-variant); }
