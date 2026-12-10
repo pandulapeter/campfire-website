@@ -181,6 +181,7 @@
 		<ul>
 			<li><em>Akordy z piosenki</em>, w widoku <em>Wizualnie</em> edytora, tworzy siatkę z akordów, które już są nad tekstem.</li>
 			<li><em>Dodaj takty</em>, w tym samym widoku, zaczyna pustą siatkę do wypełnienia takt po takcie.</li>
+			<li>Na ekranie piosenki panel przycisku tempa proponuje piosence z akordami, ale bez siatki, podkład zrobiony z tych akordów, który otwiera <em>Akordy z piosenki</em>.</li>
 			<li>W widoku <em>Tekst</em> siatkę wpisuje się tak:</li>
 		</ul>
 		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
@@ -189,20 +190,20 @@
 		<p>Komórki taktu dzielą go równo, <code>.</code> przedłuża poprzedni akord, a <code>|:</code> i <code>:|</code> powtarzają to, co jest między nimi. Resztę znajdziesz w <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">opisie siatek ChordPro</a>.</p>
 
 		<h2 id="play">Odtwórz ją</h2>
-		<p>Stuknij przycisk odtwarzania obok siatki na ekranie piosenki. Zespół wchodzi od tej sekcji, grany takt jest podświetlony, a strona podąża za muzyką.</p>
+		<p>Stuknij przycisk odtwarzania obok siatki na ekranie piosenki. Zespół wchodzi od tej sekcji i gra do końca piosenki, grany takt jest podświetlony, a strona podąża za muzyką. Dopóki żaden takt nie zawiera akordu, nie ma czego grać, i aplikacja o tym mówi.</p>
 
 		<h2 id="groove">Wybierz styl</h2>
-		<p>Nazwa obok przycisku odtwarzania to styl sekcji. Stuknij ją, żeby wybrać inny:</p>
+		<p>Nazwa obok przycisku odtwarzania to styl sekcji. Stuknij ją, żeby zobaczyć style piosenki: wybierz jeden dla sekcji albo otwórz któryś przez <em>Edytuj styl</em>, żeby zmienić go w panelu, gdzie grający już podkład gra dalej ze zmianami od następnej kreski taktowej. <em>Nowy styl</em> zaczyna styl <em>Od zera</em> albo od punktu wyjścia:</p>
 		<ul>
 			<li><em>Wbudowane</em>: 21 stylów w 4/4, 3/4 i 6/8, od boom-chuck i bluegrass po reggae, swing i bossa nova.</li>
-			<li><em>Twoje</em>: style zapisane przez ciebie na ekranie Podkład.</li>
+			<li><em>Twoje</em>: style zapisane przez ciebie na ekranie Podkład. Menu przy wierszu zmienia nazwę stylu albo go usuwa; piosenki, które go grają, zachowują własną kopię.</li>
 			<li><em>Z piosenek</em>: style innych piosenek z twojej biblioteki.</li>
 		</ul>
-		<p>Sekcja bez własnego stylu gra styl piosenki.</p>
+		<p>Sekcja bez własnego stylu gra styl piosenki, a piosenka bez stylu gra automatyczny styl swojego metrum, nazwany w edytorze <em>Automatyczny</em>.</p>
 
 		<h2 id="sung">Zaśpiewaj zwrotkę na siatce</h2>
-		<p>Zwrotka lub refren dostaje podkład, gdy jest śpiewany na siatce: takty siatki grają w miejscu tej sekcji, a akordy nad tekstem podświetlają się, gdy je słychać. W edytorze w arkuszu każdej sekcji wybierasz jej siatkę, liczbę powtórzeń i styl.</p>
-		<p>Wyłącz <em>Pokaż w piosence</em> dla siatki, żeby nie było jej na stronie. Gra wtedy tylko pod sekcjami, które są na niej śpiewane.</p>
+		<p>Zwrotka lub refren dostają podkład, gdy są śpiewane na taktach siatki: grają one w miejscu sekcji, a akordy nad tekstem podświetlają się, gdy je słychać. W widoku <em>Wizualnie</em> edytora panel każdej sekcji wybiera w <em>Śpiewana na</em> takty, na których jest śpiewana, ile razy grają i jej styl, a <em>Własne takty</em> tworzy je z akordów sekcji.</p>
+		<p>Wyłącz <em>Pokaż w piosence</em> dla siatki, żeby ukryć jej takty. Grają one wtedy tylko pod sekcjami, które są na nich śpiewane.</p>
 
 		<h2 id="backing-screen">Ekran Podkład</h2>
 		<p>Ekran Podkład służy do pisania stylu i wypróbowywania akordów bez piosenki. Gra w pętli, gdy edytujesz, a każdą zmianę słychać od następnej miary.</p>
@@ -215,10 +216,12 @@
 		</figure>
 		<ul>
 			<li>Każdy wiersz siatki kroków to ścieżka, z własnym instrumentem oraz opcjami <em>Wycisz</em>, <em>Solo</em> i <em>Poziom</em>.</li>
-			<li>Krok to pauza, uderzenie, akcent albo dźwięk akordu.</li>
+			<li>Wybierz wartość na pasku nad siatką, a stuknięcie wpisze ją w krok; drugie stuknięcie znów zrobi z niego pauzę. Długie naciśnięcie albo kliknięcie prawym przyciskiem wybiera dowolną wartość dla jednego kroku: pauzę, uderzenie, akcent, jedną nutę akordu (prymę, od sekundy do septymy albo oktawę), cały akord uderzony lub trzymany albo przedłużenie.</li>
+			<li><em>Kroki</em> ścieżki stawiają jej wartość na każdym kroku albo na każdej mierze lub czyszczą wszystkie kroki.</li>
 			<li>Wzór ma od 1 do 8 taktów ćwierćnut, ósemek, triol lub szesnastek, równo lub ze swingiem.</li>
-			<li>Akordy to lista nazwanych sekcji z taktami, każda z własnym stylem.</li>
-			<li><em>Zapisz jako nowy…</em> zachowuje styl w twojej bibliotece, a <em>Zapisz jako piosenkę…</em> zaczyna od niego piosenkę.</li>
+			<li>Akordy to lista nazwanych sekcji z taktami, każda z własnym stylem. <em>Z piosenki…</em> bierze akordy piosenki z twojej biblioteki, z zaznaczonych przez ciebie sekcji; piosenka w innym metrum jest na liście, ale można ją wziąć dopiero po zmianie metrum.</li>
+			<li>Widok <em>Tekst</em> pokazuje całość jako ChordPro: styl na zabarwionym pasie, akordy pod nim i skróty do tego, czego każde z nich używa.</li>
+			<li><em>Zapisz jako nowy…</em> zachowuje styl w twojej bibliotece, a <em>Zapisz jako piosenkę…</em> zaczyna od niego piosenkę. Tryb <em>Tylko do odczytu</em> je ukrywa.</li>
 		</ul>
 
 		<h2 id="mixer">Mikser</h2>

@@ -181,6 +181,7 @@
 		<ul>
 			<li>Az <em>Akkordok a dalból</em> a szerkesztő <em>Vizuális</em> nézetében rácsot készít a dalszöveg fölött már meglévő akkordokból.</li>
 			<li>Az <em>Ütemek hozzáadása</em> ugyanebben a nézetben üres rácsot kezd, amelyet ütemről ütemre tölthetsz ki.</li>
+			<li>A dal képernyőjén a tempó chipjének lapja az akkordos, de rács nélküli dalokhoz felajánl egy, az akkordjaiból készült kíséretet, amely az <em>Akkordok a dalból</em> funkciót nyitja meg.</li>
 			<li>A <em>Szöveg</em> nézetben így írhatsz be egy rácsot:</li>
 		</ul>
 		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
@@ -189,20 +190,20 @@
 		<p>Az ütem cellái egyenlően osztják fel az ütemet, a <code>.</code> tovább tartja az előtte álló akkordot, a <code>|:</code> és a <code>:|</code> pedig megismétli, ami köztük van. A többit <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">a ChordPro rácsreferenciája</a> tartalmazza.</p>
 
 		<h2 id="play">Lejátszás</h2>
-		<p>Koppints a dal képernyőjén egy rács melletti lejátszás gombra. A zenekar ettől a szakasztól lép be, az éppen szóló ütem kiemelve látszik, és az oldal követi a zenét.</p>
+		<p>Koppints a dal képernyőjén egy rács melletti lejátszás gombra. A zenekar ettől a szakasztól lép be, és a dal végéig játszik, az éppen szóló ütem kiemelve látszik, és az oldal követi a zenét. Amíg egyik ütemben sincs akkord, nincs mit lejátszani, és ezt az alkalmazás jelzi is.</p>
 
 		<h2 id="groove">Stílus választása</h2>
-		<p>A lejátszás gomb melletti név a szakasz stílusa. Koppints rá, ha másikat választanál:</p>
+		<p>A lejátszás gomb melletti név a szakasz stílusa. Koppints rá, és megjelennek a dal stílusai: válassz egyet a szakaszhoz, vagy nyiss meg egyet a <em>Stílus szerkesztése</em> lehetőséggel, hogy egy lapon módosítsd, ahol a már szóló kíséret a következő ütemvonaltól ebben szól tovább. Az <em>Új stílus</em> <em>Nulláról</em> vagy egy kiindulópontból indít egyet:</p>
 		<ul>
 			<li><em>Beépített</em>: 21 stílus 4/4-ben, 3/4-ben és 6/8-ban, a boom-chucktól és a bluegrasstől a reggae-ig, a swingig és a bossa nováig.</li>
-			<li><em>Saját</em>: a Kíséret képernyőn elmentett stílusaid.</li>
+			<li><em>Saját</em>: a Kíséret képernyőn elmentett stílusaid. Egy sor menüjében átnevezheted vagy törölheted őket; az ezeket játszó dalok megtartják a saját példányukat.</li>
 			<li><em>Dalokból</em>: a könyvtárad többi dalának stílusai.</li>
 		</ul>
-		<p>Az a szakasz, amelynek nincs saját stílusa, a dal stílusát játssza.</p>
+		<p>Az a szakasz, amelynek nincs saját stílusa, a dal stílusát játssza, az a dal pedig, amelynek nincs, az ütemmutatója automatikus stílusát, amelynek a neve a szerkesztőben <em>Automatikus</em>.</p>
 
 		<h2 id="sung">Versszak éneklése egy rácsra</h2>
-		<p>Egy versszak vagy refrén úgy kap kíséretet, hogy egy rácsra éneklik: a rács ütemei a szakasz helyén szólnak, a dalszöveg fölötti akkordok pedig kiemelve látszanak, amikor megszólalnak. A szerkesztőben minden szakasz lapján kiválasztható a rácsa, az, hogy hányszor szól, és a stílusa.</p>
-		<p>Kapcsold ki egy rács <em>Látszik a dalban</em> kapcsolóját, hogy ne jelenjen meg az oldalon. Ekkor csak a rá énekelt szakaszok alatt szól.</p>
+		<p>Egy versszak vagy refrén úgy kap kíséretet, hogy egy rács ütemeire éneklik: ezek a szakasz helyén szólnak, a dalszöveg fölötti akkordok pedig kiemelve látszanak, amikor megszólalnak. A szerkesztő <em>Vizuális</em> nézetében minden szakasz lapján a <em>Kíséret</em> alatt választható ki, mely ütemekre éneklik, hányszor szólnak, és mi a stílusa, a <em>Saját ütemek</em> pedig a szakasz akkordjaiból készít ütemeket.</p>
+		<p>Kapcsold ki egy rács <em>Látszik a dalban</em> kapcsolóját, hogy rejtve maradjanak az ütemei. Ekkor csak a rájuk énekelt szakaszok alatt szólnak.</p>
 
 		<h2 id="backing-screen">A Kíséret képernyő</h2>
 		<p>A Kíséret képernyőn stílust írhatsz, és akkordokat próbálhatsz ki dal nélkül. Szerkesztés közben ismétlődve szól, és minden változtatás a következő ütéstől hallható.</p>
@@ -215,10 +216,12 @@
 		</figure>
 		<ul>
 			<li>A lépésrács minden sora egy sáv, a hangszerével, valamint a <em>Némítás</em>, a <em>Szóló</em> és a <em>Szint</em> vezérlőjével.</li>
-			<li>Egy lépés lehet szünet, ütés, hangsúly vagy az akkord egy hangja.</li>
+			<li>Válassz egy értéket a lépésrács fölötti csíkon, és egy koppintás beírja egy lépésbe; a második koppintás újra szünetté teszi. Hosszú nyomással vagy jobb kattintással bármilyen érték kiválasztható egy lépéshez: szünet, ütés, hangsúly, az akkord egy hangja (az alaphangja, a szekundtól a szeptimig bármelyik, vagy az oktáv), a teljes akkord megpendítve vagy kitartva, illetve kitartás.</li>
+			<li>Egy sáv <em>Lépések</em> menüje az értékét minden lépésre vagy minden ütésre teszi, vagy minden lépést töröl.</li>
 			<li>Egy minta 1–8 ütemnyi negyed, nyolcad, triola vagy tizenhatod, egyenesen vagy swinggel.</li>
-			<li>Az akkordtáblázat elnevezett, ütemekből álló szakaszok listája, mindegyik a saját stílusával.</li>
-			<li>A <em>Mentés újként…</em> elmenti a stílust a könyvtáradba, a <em>Mentés dalként…</em> pedig új dalt kezd belőle.</li>
+			<li>Az akkordtáblázat elnevezett, ütemekből álló szakaszok listája, mindegyik a saját stílusával. A <em>Dalból…</em> a könyvtárad egy dalának akkordtáblázatát veszi át, a bejelölt szakaszokkal; a más ütemmutatójú dal is szerepel a listán, de csak az ütemmutató átállítása után vehető át.</li>
+			<li>A <em>Szöveg</em> nézet az egészet ChordPro-szövegként mutatja: a stílust színezett csíkon, alatta az akkordtáblázatot, valamint gyorsgombokat ahhoz, amit egyikük vagy másikuk használ.</li>
+			<li>A <em>Mentés újként…</em> elmenti a stílust a könyvtáradba, a <em>Mentés dalként…</em> pedig új dalt kezd belőle. <em>Csak olvasás</em> módban ezek nem jelennek meg.</li>
 		</ul>
 
 		<h2 id="mixer">A keverő</h2>

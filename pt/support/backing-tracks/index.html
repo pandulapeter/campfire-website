@@ -181,6 +181,7 @@
 		<ul>
 			<li><em>Acordes da música</em>, no painel <em>Visual</em> do editor, cria uma grade a partir dos acordes que já estão sobre a letra.</li>
 			<li><em>Adicionar compassos</em>, no mesmo painel, começa uma grade vazia para preencher compasso por compasso.</li>
+			<li>Na tela da música, a janela do chip de andamento oferece a uma música com acordes e sem grade uma base feita a partir deles, que abre <em>Acordes da música</em>.</li>
 			<li>No painel <em>Texto</em>, uma grade é digitada assim:</li>
 		</ul>
 		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
@@ -189,20 +190,20 @@
 		<p>As células de um compasso o dividem em partes iguais, um <code>.</code> faz o acorde anterior continuar, e <code>|:</code> e <code>:|</code> repetem o que está entre eles. A <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">referência de grades do ChordPro</a> traz o resto.</p>
 
 		<h2 id="play">Toque a grade</h2>
-		<p>Toque no botão de tocar ao lado de uma grade na tela da música. A banda entra a partir dessa seção, o compasso que está tocando se acende e a página acompanha.</p>
+		<p>Toque no botão de tocar ao lado de uma grade na tela da música. A banda entra a partir dessa seção e segue até o fim da música, o compasso que está tocando se acende e a página acompanha. Enquanto nenhum compasso tiver um acorde, não há nada para tocar, e o app avisa.</p>
 
 		<h2 id="groove">Escolha um estilo</h2>
-		<p>O nome ao lado do botão de tocar é o estilo da seção. Toque nele para escolher outro:</p>
+		<p>O nome ao lado do botão de tocar é o estilo da seção. Toque nele para ver os estilos da música: escolha um para a seção, ou abra um com <em>Editar estilo</em> para mudá-lo em uma janela, onde uma base que já está tocando continua com ele a partir da próxima barra de compasso. <em>Novo estilo</em> começa um <em>Do zero</em> ou a partir de um ponto de partida:</p>
 		<ul>
 			<li><em>Incluídos</em>: 21 estilos em 4/4, 3/4 e 6/8, do boom-chuck e do bluegrass ao reggae, ao swing e à bossa nova.</li>
-			<li><em>Seus</em>: os estilos que você salvou na tela Bases.</li>
+			<li><em>Seus</em>: os estilos que você salvou na tela Bases. O menu de uma linha renomeia ou exclui um deles; as músicas que o tocam ficam com a sua própria cópia.</li>
 			<li><em>De músicas</em>: os estilos das outras músicas da sua biblioteca.</li>
 		</ul>
-		<p>Uma seção sem estilo próprio toca o da música.</p>
+		<p>Uma seção sem estilo próprio toca o da música, e uma música sem nenhum toca o estilo automático da sua fórmula de compasso, chamado <em>Automático</em> no editor.</p>
 
 		<h2 id="sung">Cante uma estrofe sobre uma grade</h2>
-		<p>Uma estrofe ou um refrão ganha uma base quando é cantado sobre uma grade: os compassos da grade tocam no lugar da seção, e os acordes sobre a letra se acendem à medida que são ouvidos. No editor, o painel de cada seção escolhe a grade dela, quantas vezes ela toca e o estilo.</p>
-		<p>Desative <em>Mostrar na música</em> em uma grade para deixá-la fora da página. Aí ela só toca sob as seções cantadas sobre ela.</p>
+		<p>Uma estrofe ou um refrão ganha uma base ao ser cantado sobre os compassos de uma grade: eles tocam no lugar da seção, e os acordes sobre a letra se acendem à medida que são ouvidos. No painel <em>Visual</em> do editor, a janela de cada seção escolhe em <em>Cantada sobre</em> os compassos sobre os quais ela é cantada, quantas vezes eles tocam e o seu estilo, e <em>Compassos próprios</em> os cria a partir dos acordes da seção.</p>
+		<p>Desative <em>Mostrar na música</em> em uma grade para manter os compassos dela ocultos. Aí eles só tocam sob as seções cantadas sobre eles.</p>
 
 		<h2 id="backing-screen">A tela Bases</h2>
 		<p>A tela Bases serve para escrever um estilo e experimentar acordes sem uma música. Ela toca em loop enquanto você edita, e cada mudança é ouvida a partir do tempo seguinte.</p>
@@ -215,10 +216,12 @@
 		</figure>
 		<ul>
 			<li>Cada linha da grade de passos é uma faixa, com o seu instrumento, <em>Silenciar</em>, <em>Solo</em> e <em>Nível</em>.</li>
-			<li>Um passo é uma pausa, uma batida, um acento ou uma nota do acorde.</li>
+			<li>Escolha um valor na barra acima da grade, e um toque o escreve em um passo; um segundo toque o transforma de novo em pausa. Um toque longo ou um clique com o botão direito escolhe qualquer valor para um passo: uma pausa, uma batida, um acento, uma nota do acorde (a fundamental, da segunda à sétima, ou a oitava), o acorde inteiro tocado ou sustentado, ou uma sustentação.</li>
+			<li><em>Passos</em>, em uma faixa, coloca o valor dela em cada passo ou em cada tempo, ou limpa todos os passos.</li>
 			<li>Um padrão tem de 1 a 8 compassos de semínimas, colcheias, tercinas ou semicolcheias, retos ou com swing.</li>
-			<li>A tabela de acordes é uma lista de partes com nome, feitas de compassos, cada uma com o seu próprio estilo.</li>
-			<li><em>Salvar como novo…</em> guarda o estilo na sua biblioteca, e <em>Salvar como música…</em> começa uma música a partir dele.</li>
+			<li>A tabela de acordes é uma lista de partes com nome, feitas de compassos, cada uma com o seu próprio estilo. <em>De uma música…</em> pega a tabela de acordes de uma música da sua biblioteca, com as seções que você marcar; uma música em outra fórmula de compasso aparece na lista, mas só pode ser usada depois que você mudar a fórmula de compasso.</li>
+			<li>O painel <em>Texto</em> mostra tudo em ChordPro: o estilo sobre um fundo colorido, a tabela de acordes embaixo dele e atalhos para o que cada um usa.</li>
+			<li><em>Salvar como novo…</em> guarda o estilo na sua biblioteca, e <em>Salvar como música…</em> começa uma música a partir dele. O modo <em>Somente leitura</em> os esconde.</li>
 		</ul>
 
 		<h2 id="mixer">O mixer</h2>

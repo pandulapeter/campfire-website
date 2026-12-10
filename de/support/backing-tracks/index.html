@@ -181,6 +181,7 @@
 		<ul>
 			<li><em>Akkorde aus dem Lied</em> im Bereich <em>Visuell</em> des Editors macht ein Raster aus den Akkorden, die schon über dem Text stehen.</li>
 			<li><em>Takte hinzufügen</em> im selben Bereich beginnt ein leeres Raster, das du Takt für Takt füllst.</li>
+			<li>Auf dem Bildschirm des Songs bietet das Blatt des Tempo-Chips einem Song mit Akkorden, aber ohne Raster, eine Begleitung aus diesen Akkorden an, die <em>Akkorde aus dem Lied</em> öffnet.</li>
 			<li>Im Bereich <em>Text</em> wird ein Raster so geschrieben:</li>
 		</ul>
 		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
@@ -189,20 +190,20 @@
 		<p>Die Zellen eines Takts teilen ihn gleichmäßig, ein <code>.</code> lässt den Akkord davor weiterklingen, und <code>|:</code> und <code>:|</code> wiederholen, was zwischen ihnen steht. Den Rest findest du in der <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Raster-Referenz von ChordPro</a>.</p>
 
 		<h2 id="play">Abspielen</h2>
-		<p>Tipp auf dem Bildschirm des Songs auf die Wiedergabetaste neben einem Raster. Die Band setzt bei diesem Abschnitt ein, der Takt, der gerade gespielt wird, leuchtet auf, und die Seite läuft mit.</p>
+		<p>Tipp auf dem Bildschirm des Songs auf die Wiedergabetaste neben einem Raster. Die Band setzt bei diesem Abschnitt ein und spielt bis zum Ende des Songs weiter, der Takt, der gerade gespielt wird, leuchtet auf, und die Seite läuft mit. Solange kein Takt einen Akkord enthält, gibt es nichts zu spielen, und die App sagt das.</p>
 
 		<h2 id="groove">Einen Stil wählen</h2>
-		<p>Der Name neben der Wiedergabetaste ist der Stil des Abschnitts. Tipp darauf, um einen anderen zu wählen:</p>
+		<p>Der Name neben der Wiedergabetaste ist der Stil des Abschnitts. Tipp darauf, um die Stile des Songs zu sehen: Wähle einen für den Abschnitt, oder öffne einen mit <em>Stil bearbeiten</em>, um ihn in einem Blatt zu ändern, wo eine schon laufende Begleitung ab dem nächsten Taktstrich darin weiterspielt. <em>Neuer Stil</em> beginnt einen <em>Ohne Vorlage</em> oder mit einem Ausgangspunkt:</p>
 		<ul>
 			<li><em>Mitgeliefert</em>: 21 Stile in 4/4, 3/4 und 6/8, von Boom-Chuck und Bluegrass bis Reggae, Swing und Bossa Nova.</li>
-			<li><em>Eigene</em>: die Stile, die du auf dem Bildschirm „Begleitung“ gespeichert hast.</li>
+			<li><em>Eigene</em>: die Stile, die du auf dem Bildschirm „Begleitung“ gespeichert hast. Das Menü einer Zeile benennt einen um oder löscht ihn; Songs, die ihn spielen, behalten ihre eigene Kopie.</li>
 			<li><em>Aus Liedern</em>: die Stile der anderen Songs in deiner Bibliothek.</li>
 		</ul>
-		<p>Ein Abschnitt ohne eigenen Stil spielt den des Songs.</p>
+		<p>Ein Abschnitt ohne eigenen Stil spielt den des Songs, und ein Song ohne Stil spielt den automatischen Stil seiner Taktart, im Editor <em>Automatisch</em> genannt.</p>
 
 		<h2 id="sung">Eine Strophe über ein Raster singen</h2>
-		<p>Eine Strophe oder ein Refrain bekommt eine Begleitung, indem der Abschnitt über ein Raster gesungen wird: Die Takte des Rasters spielen an der Stelle des Abschnitts, und die Akkorde über dem Text leuchten auf, wenn sie zu hören sind. Im Editor wählst du bei jedem Abschnitt sein Raster, wie oft es gespielt wird, und seinen Stil.</p>
-		<p>Schalte bei einem Raster <em>Im Lied anzeigen</em> aus, damit es nicht auf der Seite steht. Es spielt dann nur unter den Abschnitten, die darüber gesungen werden.</p>
+		<p>Eine Strophe oder ein Refrain bekommt eine Begleitung, indem sie über die Takte eines Rasters gesungen wird: Sie spielen an der Stelle des Abschnitts, und die Akkorde über dem Text leuchten auf, wenn sie zu hören sind. Im Bereich <em>Visuell</em> des Editors wählt das Blatt jedes Abschnitts unter <em>Gesungen über</em> die Takte, wie oft sie spielen, und seinen Stil, und <em>Eigene Takte</em> macht sie aus den Akkorden des Abschnitts.</p>
+		<p>Schalte bei einem Raster <em>Im Lied anzeigen</em> aus, um seine Takte zu verbergen. Sie spielen dann nur unter den Abschnitten, die darüber gesungen werden.</p>
 
 		<h2 id="backing-screen">Der Bildschirm „Begleitung“</h2>
 		<p>Auf dem Bildschirm „Begleitung“ schreibst du einen Stil und probierst Akkorde ohne Song aus. Er läuft in der Schleife, während du bearbeitest, und jede Änderung ist ab dem nächsten Schlag zu hören.</p>
@@ -215,10 +216,12 @@
 		</figure>
 		<ul>
 			<li>Jede Zeile des Schrittrasters ist eine Spur, mit ihrem Instrument, <em>Stumm</em>, <em>Solo</em> und <em>Pegel</em>.</li>
-			<li>Ein Schritt ist eine Pause, ein Schlag, ein Akzent oder ein Ton des Akkords.</li>
+			<li>Wähle einen Wert auf der Leiste über dem Raster, und ein Tippen schreibt ihn in einen Schritt; ein zweites Tippen macht wieder eine Pause daraus. Langes Drücken oder ein Rechtsklick wählt einen beliebigen Wert für einen Schritt: eine Pause, einen Schlag, einen Akzent, einen Ton des Akkords (seinen Grundton, Sekunde bis Septime oder Oktave), den ganzen Akkord, angeschlagen oder gehalten, oder ein Halten.</li>
+			<li><em>Schritte</em> einer Spur setzt ihren Wert auf jeden Schritt oder jeden Schlag oder leert alle Schritte.</li>
 			<li>Ein Muster hat 1 bis 8 Takte aus Vierteln, Achteln, Triolen oder Sechzehnteln, gerade oder mit Swing.</li>
-			<li>Die Akkorde sind eine Liste benannter Abschnitte aus Takten, jeder mit eigenem Stil.</li>
-			<li><em>Als neu speichern…</em> legt den Stil in deiner Bibliothek ab, und <em>Als Lied speichern…</em> beginnt damit einen Song.</li>
+			<li>Die Akkorde sind eine Liste benannter Abschnitte aus Takten, jeder mit eigenem Stil. <em>Aus einem Lied…</em> übernimmt die Akkorde eines Songs aus deiner Bibliothek, und zwar die Abschnitte, die du ankreuzt; ein Song in einer anderen Taktart wird aufgeführt, kann aber erst übernommen werden, wenn du sie änderst.</li>
+			<li>Die Ansicht <em>Text</em> zeigt alles als ChordPro: den Stil auf einem getönten Band, die Akkorde darunter und Kurzbefehle für das, was beide jeweils verwenden.</li>
+			<li><em>Als neu speichern…</em> legt den Stil in deiner Bibliothek ab, und <em>Als Lied speichern…</em> beginnt damit einen Song. <em>Nur lesen</em> blendet beide aus.</li>
 		</ul>
 
 		<h2 id="mixer">Der Mixer</h2>

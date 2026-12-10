@@ -181,6 +181,7 @@
 		<ul>
 			<li><em>Akkoorden uit het lied</em>, in de weergave <em>Visueel</em> van de editor, maakt een raster van de akkoorden die al boven de songtekst staan.</li>
 			<li><em>Maten toevoegen</em>, in dezelfde weergave, begint een leeg raster dat je maat voor maat invult.</li>
+			<li>Op het scherm van het nummer biedt het venster van de tempochip een nummer met akkoorden en zonder raster een begeleiding aan die van die akkoorden is gemaakt, en die opent <em>Akkoorden uit het lied</em>.</li>
 			<li>In de weergave <em>Tekst</em> typ je een raster zo:</li>
 		</ul>
 		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
@@ -189,20 +190,20 @@
 		<p>De vakken van een maat verdelen die gelijk, een <code>.</code> laat het akkoord ervoor doorklinken, en <code>|:</code> en <code>:|</code> herhalen wat ertussen staat. De rest staat in <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">de rasternaslag van ChordPro</a>.</p>
 
 		<h2 id="play">Afspelen</h2>
-		<p>Tik op de afspeelknop naast een raster op het scherm van het nummer. De band valt in vanaf die sectie, de maat die wordt gespeeld licht op, en de pagina loopt mee.</p>
+		<p>Tik op de afspeelknop naast een raster op het scherm van het nummer. De band valt in vanaf die sectie en speelt door tot het einde van het nummer, de maat die wordt gespeeld licht op, en de pagina loopt mee. Zolang geen enkele maat een akkoord bevat, valt er niets te spelen, en dat meldt de app.</p>
 
 		<h2 id="groove">Een stijl kiezen</h2>
-		<p>De naam naast de afspeelknop is de stijl van de sectie. Tik erop om een andere te kiezen:</p>
+		<p>De naam naast de afspeelknop is de stijl van de sectie. Tik erop voor de stijlen van het nummer: kies er een voor de sectie, of open er een met <em>Stijl bewerken</em> om hem in een venster te wijzigen, waar een begeleiding die al speelt vanaf de volgende maatstreep met de gewijzigde stijl verdergaat. <em>Nieuwe stijl</em> begint er een <em>Vanaf nul</em> of vanaf een startpunt:</p>
 		<ul>
 			<li><em>Ingebouwd</em>: 21 stijlen in 4/4, 3/4 en 6/8, van boom-chuck en bluegrass tot reggae, swing en bossa nova.</li>
-			<li><em>Van jou</em>: de stijlen die je op het scherm Begeleiding hebt opgeslagen.</li>
+			<li><em>Van jou</em>: de stijlen die je op het scherm Begeleiding hebt opgeslagen. Het menu van een rij geeft een stijl een nieuwe naam of verwijdert hem; nummers die hem spelen, houden hun eigen kopie.</li>
 			<li><em>Uit liedjes</em>: de stijlen van de andere nummers in je bibliotheek.</li>
 		</ul>
-		<p>Een sectie zonder eigen stijl speelt die van het nummer.</p>
+		<p>Een sectie zonder eigen stijl speelt die van het nummer, en een nummer zonder stijl speelt de automatische stijl van zijn maatsoort, in de editor <em>Automatisch</em> genoemd.</p>
 
 		<h2 id="sung">Een couplet over een raster zingen</h2>
-		<p>Een couplet of een refrein krijgt een begeleiding door het over een raster te zingen: de maten van het raster spelen op de plek van de sectie, en de akkoorden boven de songtekst lichten op zodra ze klinken. In de editor kies je in het paneel van elke sectie het raster, hoe vaak het speelt en de stijl.</p>
-		<p>Zet <em>Tonen in het lied</em> van een raster uit om het van de pagina te houden. Het speelt dan alleen onder de secties die erover worden gezongen.</p>
+		<p>Een couplet of een refrein krijgt een begeleiding doordat het over de maten van een raster wordt gezongen: die spelen op de plek van de sectie, en de akkoorden boven de songtekst lichten op zodra ze klinken. In de weergave <em>Visueel</em> van de editor kiest het venster van elke sectie bij <em>Gezongen over</em> de maten waarover ze wordt gezongen, hoe vaak die spelen en haar stijl, en <em>Eigen maten</em> maakt ze van de akkoorden van de sectie.</p>
+		<p>Zet <em>Tonen in het lied</em> van een raster uit om de maten ervan verborgen te houden. Ze spelen dan alleen onder de secties die erover worden gezongen.</p>
 
 		<h2 id="backing-screen">Het scherm Begeleiding</h2>
 		<p>Het scherm Begeleiding is er om een stijl te schrijven en akkoorden uit te proberen zonder nummer. De stijl speelt in een lus terwijl je bewerkt, en elke wijziging hoor je vanaf de volgende tel.</p>
@@ -215,10 +216,12 @@
 		</figure>
 		<ul>
 			<li>Elke rij van het stappenraster is een spoor, met zijn instrument, <em>Dempen</em>, <em>Solo</em> en <em>Niveau</em>.</li>
-			<li>Een stap is een rust, een slag, een accent of een noot van het akkoord.</li>
+			<li>Kies een waarde in de strook boven het raster, en een tik schrijft die in een stap; een tweede tik maakt er weer een rust van. Lang indrukken of rechtsklikken kiest een willekeurige waarde voor één stap: een rust, een slag, een accent, één noot van het akkoord (de grondtoon, de secunde tot en met de septiem, of het octaaf), het hele akkoord aangeslagen of aangehouden, of een aanhouding.</li>
+			<li><em>Stappen</em> van een spoor zet de waarde ervan op elke stap of op elke tel, of wist alle stappen.</li>
 			<li>Een patroon is 1 tot 8 maten met kwartnoten, achtsten, triolen of zestienden, recht of met swing.</li>
-			<li>Het schema is een lijst van secties met een naam en hun maten, elk met een eigen stijl.</li>
-			<li><em>Opslaan als nieuw…</em> bewaart de stijl in je bibliotheek, en <em>Opslaan als liedje…</em> begint er een nummer mee.</li>
+			<li>Het schema is een lijst van secties met een naam en hun maten, elk met een eigen stijl. <em>Uit een liedje…</em> neemt het schema van een nummer uit je bibliotheek over, met de secties die je aanvinkt; een nummer in een andere maatsoort staat in de lijst, maar kan pas worden overgenomen als je de maatsoort wijzigt.</li>
+			<li>De weergave <em>Tekst</em> toont alles als ChordPro: de stijl op een gekleurde band, het schema eronder en sneltoetsen voor wat elk ervan gebruikt.</li>
+			<li><em>Opslaan als nieuw…</em> bewaart de stijl in je bibliotheek, en <em>Opslaan als liedje…</em> begint er een nummer mee. <em>Alleen lezen</em> verbergt ze.</li>
 		</ul>
 
 		<h2 id="mixer">De mixer</h2>

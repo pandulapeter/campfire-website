@@ -181,6 +181,7 @@
 		<ul>
 			<li><em>Chart from chords</em>, in the editor's <em>Visual</em> pane, makes a grid from the chords already over the lyrics.</li>
 			<li><em>Add bars</em>, in the same pane, starts an empty grid to fill in bar by bar.</li>
+			<li>On the song's screen, the sheet of the tempo chip offers a song with chords and no grid a backing made from them, which opens <em>Chart from chords</em>.</li>
 			<li>In the <em>Text</em> pane, a grid is typed like this:</li>
 		</ul>
 		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
@@ -189,20 +190,20 @@
 		<p>The cells of a bar divide it evenly, a <code>.</code> lets the chord before it go on, and <code>|:</code> and <code>:|</code> repeat what is between them. <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">ChordPro's grid reference</a> has the rest.</p>
 
 		<h2 id="play">Play it</h2>
-		<p>Tap the play button beside a grid on the song's screen. The band comes in from that section, the bar being played lights up, and the page follows along.</p>
+		<p>Tap the play button beside a grid on the song's screen. The band comes in from that section and plays on to the end of the song, the bar being played lights up, and the page follows along. Until a bar holds a chord, there is nothing to play, and the app says so.</p>
 
 		<h2 id="groove">Choose a groove</h2>
-		<p>The name beside the play button is the section's groove. Tap it to pick another:</p>
+		<p>The name beside the play button is the section's groove. Tap it for the song's grooves: pick one for the section, or open one with <em>Edit groove</em> to change it in a sheet, where a backing already playing goes on in it from the next bar line. <em>New groove</em> starts one <em>From scratch</em> or from a starting point:</p>
 		<ul>
 			<li><em>Built-in</em>: 21 grooves in 4/4, 3/4, and 6/8, from boom-chuck and bluegrass to reggae, swing, and bossa nova.</li>
-			<li><em>Yours</em>: the grooves you saved on the Backing screen.</li>
+			<li><em>Yours</em>: the grooves you saved on the Backing screen. The menu on a row renames or deletes one; songs that play it keep their own copy.</li>
 			<li><em>From songs</em>: the grooves of the other songs in your library.</li>
 		</ul>
-		<p>A section with no groove of its own plays the song's.</p>
+		<p>A section with no groove of its own plays the song's, and a song with none plays the automatic groove of its time signature, named <em>Automatic</em> in the editor.</p>
 
 		<h2 id="sung">Sing a verse over a grid</h2>
-		<p>A verse or a chorus gets a backing by being sung over a grid: the grid's bars play at the section's place, and the chords over the lyrics light up as they are heard. In the editor, each section's sheet picks its grid, how many times it plays, and its groove.</p>
-		<p>Switch a grid's <em>Show in the song</em> off to keep it off the page. It then plays only under the sections sung over it.</p>
+		<p>A verse or a chorus gets a backing by being sung over the bars of a grid: they play at the section's place, and the chords over the lyrics light up as they are heard. In the editor's <em>Visual</em> pane, each section's sheet picks the bars it is <em>Sung over</em>, how many times they play, and its groove, and <em>Bars of its own</em> makes them from the section's chords.</p>
+		<p>Switch a grid's <em>Show in the song</em> off to keep its bars hidden. They then play only under the sections sung over them.</p>
 
 		<h2 id="backing-screen">The Backing screen</h2>
 		<p>The Backing screen is for writing a groove and trying out chords without a song. It loops while you edit, and every change is heard from the next beat.</p>
@@ -215,10 +216,12 @@
 		</figure>
 		<ul>
 			<li>Each row of the step grid is a track, with its instrument, <em>Mute</em>, <em>Solo</em>, and <em>Level</em>.</li>
-			<li>A step is a rest, a hit, an accent, or a note of the chord.</li>
+			<li>Pick a value on the strip over the grid, and a tap writes it into a step; a second tap makes it a rest again. A long press or a right click picks any value for one step: a rest, a hit, an accent, one note of the chord (its root, second to seventh, or octave), the whole chord struck or held, or a hold.</li>
+			<li>A track's <em>Steps</em> puts its value on every step or on every beat, or clears every step.</li>
 			<li>A pattern is 1 to 8 bars of quarters, eighths, triplets, or sixteenths, straight or with swing.</li>
-			<li>The chart is a list of named sections of bars, each with its own groove.</li>
-			<li><em>Save as new…</em> keeps the groove in your library, and <em>Save as song…</em> starts a song from it.</li>
+			<li>The chart is a list of named sections of bars, each with its own groove. <em>From a song…</em> takes the chart of a song in your library, the sections you check; a song in another time signature is listed, but can be taken only once you change it.</li>
+			<li>The <em>Text</em> view shows the whole of it as ChordPro: the groove on a tinted band, the chart under it, and shortcuts for what each uses.</li>
+			<li><em>Save as new…</em> keeps the groove in your library, and <em>Save as song…</em> starts a song from it. <em>Read only</em> leaves them out.</li>
 		</ul>
 
 		<h2 id="mixer">The mixer</h2>

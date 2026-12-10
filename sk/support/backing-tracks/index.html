@@ -181,6 +181,7 @@
 		<ul>
 			<li><em>Akordy z piesne</em> na paneli <em>Vizuálne</em> v editore vytvorí mriežku z akordov, ktoré už sú nad textom.</li>
 			<li><em>Pridať takty</em> na tom istom paneli založí prázdnu mriežku, ktorú vyplníš takt po takte.</li>
+			<li>Na obrazovke piesne ponúkne hárok tempa piesni s akordmi, ale bez mriežky, sprievod vytvorený z nich: otvorí <em>Akordy z piesne</em>.</li>
 			<li>Na paneli <em>Text</em> sa mriežka píše takto:</li>
 		</ul>
 		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
@@ -189,20 +190,20 @@
 		<p>Bunky taktu ho delia rovnomerne, <code>.</code> nechá predchádzajúci akord znieť ďalej a <code>|:</code> a <code>:|</code> opakujú to, čo je medzi nimi. Ostatné nájdeš v <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">prehľade mriežok ChordPro</a>.</p>
 
 		<h2 id="play">Prehraj ju</h2>
-		<p>Na obrazovke piesne ťukni na tlačidlo prehrávania vedľa mriežky. Kapela nastúpi od tejto časti, práve hraný takt sa rozsvieti a strana sa posúva s ňou.</p>
+		<p>Na obrazovke piesne ťukni na tlačidlo prehrávania vedľa mriežky. Kapela nastúpi od tejto časti a hrá až do konca piesne, práve hraný takt sa rozsvieti a strana sa posúva s ňou. Kým žiadny takt neobsahuje akord, nie je čo hrať, a aplikácia to oznámi.</p>
 
 		<h2 id="groove">Vyber štýl</h2>
-		<p>Názov vedľa tlačidla prehrávania je štýl časti. Ťukni naň a vyber iný:</p>
+		<p>Názov vedľa tlačidla prehrávania je štýl časti. Ťukni naň a zobrazia sa štýly piesne: vyber jeden pre túto časť alebo ho otvor cez <em>Upraviť štýl</em> a zmeň ho v hárku, kde sprievod, ktorý už hrá, pokračuje so zmenami od ďalšej taktovej čiary. <em>Nový štýl</em> založí štýl <em>Od nuly</em> alebo z východiskového bodu:</p>
 		<ul>
 			<li><em>Vstavané</em>: 21 štýlov v 4/4, 3/4 a 6/8, od boom-chuck a bluegrass po reggae, swing a bossa nova.</li>
-			<li><em>Vaše</em>: štýly, ktoré si uložil na obrazovke Sprievod.</li>
+			<li><em>Vaše</em>: štýly, ktoré si uložil na obrazovke Sprievod. Ponuka pri riadku štýl premenuje alebo odstráni; piesne, ktoré ho hrajú, si ponechajú vlastnú kópiu.</li>
 			<li><em>Z piesní</em>: štýly ostatných piesní v tvojej knižnici.</li>
 		</ul>
-		<p>Časť bez vlastného štýlu hrá štýl piesne.</p>
+		<p>Časť bez vlastného štýlu hrá štýl piesne a pieseň bez štýlu hrá automatický štýl svojho taktového označenia, v editore nazvaný <em>Automatický</em>.</p>
 
 		<h2 id="sung">Spievaj slohu na mriežku</h2>
-		<p>Sloha alebo refrén dostane sprievod tak, že sa spieva na mriežku: takty mriežky hrajú na mieste tejto časti a akordy nad textom sa rozsvecujú, keď zaznejú. V editore sa v hárku každej časti vyberá jej mriežka, koľkokrát zaznie a jej štýl.</p>
-		<p>Ak má mriežka zostať mimo strany, vypni jej <em>Zobraziť v piesni</em>. Potom hrá len pod časťami, ktoré sa na ňu spievajú.</p>
+		<p>Sloha alebo refrén dostane sprievod tak, že sa spieva na takty mriežky: tie zaznejú na mieste tejto časti a akordy nad textom sa rozsvecujú, keď zaznejú. Na paneli <em>Vizuálne</em> v editore sa v hárku každej časti vyberajú takty v poli <em>Spieva sa na</em>, koľkokrát zaznejú a štýl časti, a <em>Vlastné takty</em> ich vytvorí z akordov časti.</p>
+		<p>Ak majú takty mriežky zostať skryté, vypni jej <em>Zobraziť v piesni</em>. Potom hrajú len pod časťami, ktoré sa na ne spievajú.</p>
 
 		<h2 id="backing-screen">Obrazovka Sprievod</h2>
 		<p>Obrazovka Sprievod slúži na písanie štýlu a skúšanie akordov bez piesne. Kým upravuješ, hrá v slučke a každú zmenu počuješ od ďalšej doby.</p>
@@ -215,10 +216,12 @@
 		</figure>
 		<ul>
 			<li>Každý riadok mriežky krokov je stopa so svojím nástrojom a voľbami <em>Stlmiť</em>, <em>Sólo</em> a <em>Úroveň</em>.</li>
-			<li>Krok je pauza, úder, akcent alebo tón akordu.</li>
+			<li>Vyber hodnotu na lište nad mriežkou a ťuknutím ju zapíšeš do kroku; druhé ťuknutie z neho znova urobí pauzu. Dlhým stlačením alebo kliknutím pravým tlačidlom vyberieš pre jeden krok ľubovoľnú hodnotu: pauzu, úder, akcent, jeden tón akordu (základný tón, sekundu až septimu alebo oktávu), celý akord zahraný alebo držaný, alebo držanie.</li>
+			<li><em>Kroky</em> pri stope dajú jej hodnotu na každý krok alebo na každú dobu, alebo vymažú všetky kroky.</li>
 			<li>Vzor má 1 až 8 taktov zo štvrťových nôt, osmín, triol alebo šestnástin, rovno alebo so swingom.</li>
-			<li>Rozpis akordov je zoznam pomenovaných častí zložených z taktov, každá s vlastným štýlom.</li>
-			<li><em>Uložiť ako nový…</em> uloží štýl do tvojej knižnice a <em>Uložiť ako pieseň…</em> z neho založí pieseň.</li>
+			<li>Rozpis akordov je zoznam pomenovaných častí zložených z taktov, každá s vlastným štýlom. <em>Z piesne…</em> prevezme rozpis akordov piesne z tvojej knižnice, a to časti, ktoré zaškrtneš; pieseň v inom taktovom označení je v zozname tiež, ale prevziať ju možno až potom, čo ho zmeníš.</li>
+			<li>Zobrazenie <em>Text</em> ukáže celok ako ChordPro: štýl na podfarbenom páse, pod ním rozpis akordov a skratky pre to, čo každý z nich používa.</li>
+			<li><em>Uložiť ako nový…</em> uloží štýl do tvojej knižnice a <em>Uložiť ako pieseň…</em> z neho založí pieseň. V režime <em>Len na čítanie</em> tieto voľby chýbajú.</li>
 		</ul>
 
 		<h2 id="mixer">Mixážny pult</h2>
