@@ -35,8 +35,8 @@ chapter. What follows describes the mockup as it was, and holds for the page exc
 
 - After the tour the page keeps the live page's feature list, download section, and footer. The Notation example is
   gone: the toolbox chapter's chord control transposes and switches between the six notations instead. The four
-  highlights (every platform, offline, uncluttered, no ads) moved from under the hero to after the tour, so that the
-  device can travel from the hero into the tour without crossing them. To be reviewed.
+  highlights (every platform, offline, uncluttered, no ads) head the tour's text column, two by two, with the device
+  beside them still showing the hero's screenshot in the site's own colors; the first chapter starts under them.
 - **Small screens.** The pinned screen with text scrolling under it was dropped: it left too little room for either.
   Under 860 px each chapter is a card holding its heading, its tabs, the screen, the control, and then the text. One
   live screen is moved into the chapter being read; the others show a still copy of it.

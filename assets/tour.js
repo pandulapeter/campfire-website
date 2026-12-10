@@ -1299,9 +1299,12 @@ function qrSVG(text) {
 		var y = line(), active = chapters[0];
 		chapters.forEach(function (c) { if (c.querySelector("h2").getBoundingClientRect().top < y) active = c; });
 		var inTour = narrowQuery.matches ? tour.getBoundingClientRect().top < innerHeight * 0.5 : morphT >= 0.98;
-		inTour = inTour && after.getBoundingClientRect().top > innerHeight * 0.6;
+		// The tour begins at its first chapter: beside the points above it the page keeps its own colors, and the device
+		// the hero's screenshot.
+		var started = chapters[0].querySelector("h2").getBoundingClientRect().top < innerHeight * 0.85;
+		inTour = inTour && started && after.getBoundingClientRect().top > innerHeight * 0.6;
 		applyAccent(inTour ? active.dataset.accent : null);
-		heroShot.classList.toggle("gone", morphT >= 0.98);
+		heroShot.classList.toggle("gone", morphT >= 0.98 && started);
 		var importLive = inTour && active === byKey.import;
 		if (importLive && !importRunning) importStart(byKey.import.dataset.tab);
 		if (!importLive && importRunning) importStop();

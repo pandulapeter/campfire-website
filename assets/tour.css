@@ -34,7 +34,11 @@ html, body { overflow-x: clip; }
 .tour { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1100px); gap: 56px; }
 /* The copy keeps the page's left edge; the device's column runs on to the window's right edge. */
 @media (min-width: 861px) { .tour { margin-inline-end: min(0px, calc((min(1080px, 100vw) - 100vw) / 2 + 8px)); } }
-.tour-copy { grid-column: 1; grid-row: 1; padding: 18vh 0 0; }
+.tour-copy { grid-column: 1; grid-row: 1; padding: 8vh 0 0; }
+/* What the app is, in four points, at the head of the copy, where the device arriving from the hero never crosses it. */
+.tour-copy .highlights { grid-template-columns: 1fr 1fr; gap: 28px 24px; padding: 0; margin: 0 0 14vh; }
+.tour-copy .highlights h2 { font-size: 17px; }
+.tour-copy .highlights p { font-size: 15px; }
 .device-col { grid-column: 2; grid-row: 1; position: sticky; z-index: 20; top: var(--header); align-self: start; height: calc(100vh - var(--header)); display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .chapter { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-start; transition: opacity 0.4s; }
 .chapter:not(.active) { opacity: 0.4; }
@@ -299,6 +303,7 @@ html, body { overflow-x: clip; }
 	.device[data-shape="tablet"] .screen { --logical: 1000; }
 	.device[data-shape="laptop"] .screen { --logical: 1400; }
 	.tour-copy { padding: 8px 0 24px; }
+	.tour-copy .highlights { margin: 32px 0 40px; }
 	.chapter { min-height: 0; display: flex; margin: 0 0 28px; padding: 20px 16px; border-radius: 20px; background: var(--container-low); border: 1px solid var(--outline-variant); }
 	.chapter:first-child { margin-top: 8px; }
 	.chapter:last-child { min-height: 0; }
