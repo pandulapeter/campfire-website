@@ -38,6 +38,8 @@ html, body { overflow-x: clip; }
 .device-col { grid-column: 2; grid-row: 1; position: sticky; z-index: 20; top: var(--header); align-self: start; height: calc(100vh - var(--header)); display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .chapter { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-start; transition: opacity 0.4s; }
 .chapter:not(.active) { opacity: 0.4; }
+/* The last chapter is only as tall as the device needs to stay whole while it is read. */
+.chapter:last-child { min-height: calc(88vh - var(--header)); }
 .chapter h2 { font-size: clamp(26px, 2.8vw, 34px); letter-spacing: -0.025em; margin: 0 0 14px; }
 .chapter .lead { font-size: 18px; }
 .chapter .points { font-size: 16px; }
@@ -294,6 +296,7 @@ html, body { overflow-x: clip; }
 	.tour-copy { padding: 8px 0 24px; }
 	.chapter { min-height: 0; display: flex; margin: 0 0 28px; padding: 20px 16px; border-radius: 20px; background: var(--container-low); border: 1px solid var(--outline-variant); }
 	.chapter:first-child { margin-top: 8px; }
+	.chapter:last-child { min-height: 0; }
 	.chapter:not(.active) { opacity: 1; }
 	.chapter h2 { font-size: 24px; }
 	.chapter .lead { font-size: 16px; }
@@ -399,8 +402,6 @@ html, body { overflow-x: clip; }
 .ticking-l .lbeats i:nth-child(1) { --lit: var(--chord); }
 .ticking-l .lbeats i:nth-child(2) { animation-delay: calc(var(--bar, 2.25s) / 3); }
 .ticking-l .lbeats i:nth-child(3) { animation-delay: calc(var(--bar, 2.25s) * 2 / 3); }
-.loupe .qr-big { display: block; width: 184px; height: 184px; margin: 0 auto 12px; border-radius: 12px; overflow: hidden; }
-.loupe .qr-big svg { display: block; width: 100%; height: 100%; }
 .loupe .hint { margin: 10px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
 .loupe a.lbtn { display: inline-flex; align-items: center; text-decoration: none; font-size: 15px; }
 
@@ -435,7 +436,6 @@ html, body { overflow-x: clip; }
 	.src { --w: 46%; }
 	.loupe { align-self: stretch; padding: 12px 14px 14px; border-radius: 18px; }
 	.lbtn { min-width: 44px; height: 44px; font-size: 18px; }
-	.loupe .qr-big { width: 150px; height: 150px; }
 	.wire { display: none; }
 	.ld-line, .ld-chord, .ld-float { font-size: 17px; }
 }
