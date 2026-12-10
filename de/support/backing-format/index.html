@@ -70,7 +70,7 @@
 		}(document, location));
 	</script>
 	<title>Begleitformat – Campfire</title>
-	<meta name="description" content="Referenz der ChordPro-Direktiven, mit denen Campfire die Begleitspur eines Songs schreibt: Stile, Spuren, Schritte, Fills und Abschnitte, die über ein Raster gesungen werden.">
+	<meta name="description" content="Referenz der ChordPro-Direktiven, mit denen Campfire die Begleitspur eines Songs schreibt: Stile, Spuren, Schritte, Fills und Abschnitte, die über ein Raster gespielt werden.">
 	<link rel="canonical" href="https://campfire-songbook.com/de/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -95,7 +95,7 @@
 	<meta property="og:locale" content="de_DE">
 	<meta property="og:url" content="https://campfire-songbook.com/de/support/backing-format/">
 	<meta property="og:title" content="Begleitformat – Campfire">
-	<meta property="og:description" content="Referenz der ChordPro-Direktiven, mit denen Campfire die Begleitspur eines Songs schreibt: Stile, Spuren, Schritte, Fills und Abschnitte, die über ein Raster gesungen werden.">
+	<meta property="og:description" content="Referenz der ChordPro-Direktiven, mit denen Campfire die Begleitspur eines Songs schreibt: Stile, Spuren, Schritte, Fills und Abschnitte, die über ein Raster gespielt werden.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -237,7 +237,7 @@
 				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Das Muster eines Instruments in einem Stil.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Was eine Spur im letzten Takt eines Abschnitts spielt.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Hält ein Raster von der Seite fern, damit es nur unter dem Songtext gespielt wird.</td></tr>
-				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Nennt das Raster, über das eine Strophe oder ein Refrain gesungen wird.</td></tr>
+				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Nennt das Raster, über das eine Strophe oder ein Refrain gespielt wird.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -254,7 +254,7 @@
 		</ul>
 		<p>Ein Raster ohne Stil-Zeile spielt den Stil des Songs, und eine Strophe oder ein Refrain ohne eine spielt den seines Rasters. <code>{x_campfire_groove: none}</code> nennt keinen Stil: Die Takte des Abschnitts vergehen in Stille.</p>
 		<h3 id="resolving">Welcher Stil spielt</h3>
-		<p>Ein Abschnitt spielt den ersten dieser Stile, der spielen kann: seinen eigenen, den des Rasters, über das er gesungen wird, und den des Songs. Ein Name findet den gleichnamigen Stil der Datei selbst, sonst den mitgelieferten Stil mit dieser ID. Ein Name, der keinen von beiden findet, ein Stil, der für eine andere Taktart als die des Abschnitts geschrieben ist, oder einer, dessen <code>requires</code> eine Funktion verlangt, die das Programm nicht kennt, wird zugunsten des nächsten übergangen. Bleibt keiner übrig, spielt der automatische Stil der Taktart.</p>
+		<p>Ein Abschnitt spielt den ersten dieser Stile, der spielen kann: seinen eigenen, den des Rasters, über das er gespielt wird, und den des Songs. Ein Name findet den gleichnamigen Stil der Datei selbst, sonst den mitgelieferten Stil mit dieser ID. Ein Name, der keinen von beiden findet, ein Stil, der für eine andere Taktart als die des Abschnitts geschrieben ist, oder einer, dessen <code>requires</code> eine Funktion verlangt, die das Programm nicht kennt, wird zugunsten des nächsten übergangen. Bleibt keiner übrig, spielt der automatische Stil der Taktart.</p>
 
 		<h2 id="start-of-groove">Ein Stil</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
@@ -344,15 +344,15 @@
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
-		<p>Ein Raster mit dieser Zeile wird an seiner eigenen Stelle weder angezeigt noch gespielt, nur dort, wo ein Abschnitt darüber gesungen wird. Eine Strophe oder ein Refrain, die kein Raster nennen, werden über das verborgene Raster mit ihrem Namen gesungen: <code>{start_of_verse}</code> findet das verborgene Raster mit dem Namen <code>Verse</code>.</p>
+		<p>Ein Raster mit dieser Zeile wird an seiner eigenen Stelle weder angezeigt noch gespielt, nur dort, wo ein Abschnitt darüber gespielt wird. Eine Strophe oder ein Refrain, die kein Raster nennen, werden über das verborgene Raster mit ihrem Namen gespielt: <code>{start_of_verse}</code> findet das verborgene Raster mit dem Namen <code>Verse</code>.</p>
 		<p>Campfire schreibt die Zeile ohne Wert. Jeder Wert verbirgt das Raster ebenfalls, auch <code>false</code>: Entferne die Zeile, um es anzuzeigen.</p>
 
-		<h2 id="over">Über ein Raster gesungen</h2>
+		<h2 id="over">Über ein Raster gespielt</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>In einer Strophe oder einem Refrain nennt diese Zeile das Raster, über das der Abschnitt gesungen wird: Die Begleitung spielt die Takte dieses Rasters an der Stelle des Abschnitts. Eine Stil-Zeile direkt danach nennt den eigenen Stil des Abschnitts.</p>
+		<p>In einer Strophe oder einem Refrain nennt diese Zeile das Raster, über das der Abschnitt gespielt wird: Die Begleitung spielt die Takte dieses Rasters an der Stelle des Abschnitts. Eine Stil-Zeile direkt danach nennt den eigenen Stil des Abschnitts.</p>
 		<div class="table">
 		<table>
 			<thead>

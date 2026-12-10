@@ -70,7 +70,7 @@
 		}(document, location));
 	</script>
 	<title>Formát sprievodu – Campfire</title>
-	<meta name="description" content="Prehľad direktív ChordPro, ktorými Campfire zapisuje sprievodnú stopu piesne: štýly, stopy, kroky, prechody a časti spievané na mriežku.">
+	<meta name="description" content="Prehľad direktív ChordPro, ktorými Campfire zapisuje sprievodnú stopu piesne: štýly, stopy, kroky, prechody a časti hrané na mriežku.">
 	<link rel="canonical" href="https://campfire-songbook.com/sk/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -95,7 +95,7 @@
 	<meta property="og:locale" content="sk_SK">
 	<meta property="og:url" content="https://campfire-songbook.com/sk/support/backing-format/">
 	<meta property="og:title" content="Formát sprievodu – Campfire">
-	<meta property="og:description" content="Prehľad direktív ChordPro, ktorými Campfire zapisuje sprievodnú stopu piesne: štýly, stopy, kroky, prechody a časti spievané na mriežku.">
+	<meta property="og:description" content="Prehľad direktív ChordPro, ktorými Campfire zapisuje sprievodnú stopu piesne: štýly, stopy, kroky, prechody a časti hrané na mriežku.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -237,7 +237,7 @@
 				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Vzor jedného nástroja v štýle.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Čo stopa hrá v poslednom takte časti.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Nechá mriežku mimo strany, aby hrala len pod textom.</td></tr>
-				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Určuje mriežku, na ktorú sa spieva sloha alebo refrén.</td></tr>
+				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Určuje mriežku, na ktorú sa hrá sloha alebo refrén.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -254,7 +254,7 @@
 		</ul>
 		<p>Mriežka bez riadka so štýlom hrá štýl piesne a sloha alebo refrén bez neho hrá štýl svojej mriežky. <code>{x_campfire_groove: none}</code> neurčuje žiadny štýl: takty časti prejdú v tichu.</p>
 		<h3 id="resolving">Ktorý štýl hrá</h3>
-		<p>Časť hrá prvý z týchto štýlov, ktorý hrať môže: svoj vlastný, štýl mriežky, na ktorú sa spieva, a štýl piesne. Názov nájde rovnomenný štýl zo súboru, inak vstavaný štýl s týmto id. Názov, ktorý nenájde ani jeden, štýl napísaný pre iné taktové označenie, než má časť, alebo štýl, ktorého <code>requires</code> uvádza funkciu, ktorú program nepozná, sa preskočí a príde na rad ďalší. Kde už žiadny nezostáva, hrá automatický štýl daného taktového označenia.</p>
+		<p>Časť hrá prvý z týchto štýlov, ktorý hrať môže: svoj vlastný, štýl mriežky, na ktorú sa hrá, a štýl piesne. Názov nájde rovnomenný štýl zo súboru, inak vstavaný štýl s týmto id. Názov, ktorý nenájde ani jeden, štýl napísaný pre iné taktové označenie, než má časť, alebo štýl, ktorého <code>requires</code> uvádza funkciu, ktorú program nepozná, sa preskočí a príde na rad ďalší. Kde už žiadny nezostáva, hrá automatický štýl daného taktového označenia.</p>
 
 		<h2 id="start-of-groove">Štýl</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
@@ -344,15 +344,15 @@
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
-		<p>Mriežka s týmto riadkom sa na svojom mieste nezobrazuje ani nehrá, len tam, kde sa na ňu spieva niektorá časť. Sloha alebo refrén, ktoré neurčujú žiadnu mriežku, sa spievajú na skrytú mriežku so svojím názvom: <code>{start_of_verse}</code> nájde skrytú mriežku s názvom <code>Verse</code>.</p>
+		<p>Mriežka s týmto riadkom sa na svojom mieste nezobrazuje ani nehrá, len tam, kde sa na ňu hrá niektorá časť. Sloha alebo refrén, ktoré neurčujú žiadnu mriežku, sa hrajú na skrytú mriežku so svojím názvom: <code>{start_of_verse}</code> nájde skrytú mriežku s názvom <code>Verse</code>.</p>
 		<p>Campfire zapisuje tento riadok bez hodnoty. Mriežku skryje aj akákoľvek hodnota, vrátane <code>false</code>: ak ju chceš zobraziť, riadok odstráň.</p>
 
-		<h2 id="over">Spieva sa na mriežku</h2>
+		<h2 id="over">Hrá sa na mriežku</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>Vnútri slohy alebo refrénu tento riadok určuje mriežku, na ktorú sa časť spieva: sprievod hrá takty tejto mriežky na mieste časti. Riadok so štýlom hneď za ním určuje vlastný štýl časti.</p>
+		<p>Vnútri slohy alebo refrénu tento riadok určuje mriežku, na ktorú sa časť hrá: sprievod hrá takty tejto mriežky na mieste časti. Riadok so štýlom hneď za ním určuje vlastný štýl časti.</p>
 		<div class="table">
 		<table>
 			<thead>

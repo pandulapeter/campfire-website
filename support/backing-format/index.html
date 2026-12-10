@@ -70,7 +70,7 @@
 		}(document, location));
 	</script>
 	<title>Backing format – Campfire</title>
-	<meta name="description" content="Reference of the ChordPro directives Campfire writes a song’s backing track with: grooves, tracks, steps, fills, and sections sung over a grid.">
+	<meta name="description" content="Reference of the ChordPro directives Campfire writes a song’s backing track with: grooves, tracks, steps, fills, and sections played over a grid.">
 	<link rel="canonical" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -95,7 +95,7 @@
 	<meta property="og:locale" content="en_US">
 	<meta property="og:url" content="https://campfire-songbook.com/support/backing-format/">
 	<meta property="og:title" content="Backing format – Campfire">
-	<meta property="og:description" content="Reference of the ChordPro directives Campfire writes a song’s backing track with: grooves, tracks, steps, fills, and sections sung over a grid.">
+	<meta property="og:description" content="Reference of the ChordPro directives Campfire writes a song’s backing track with: grooves, tracks, steps, fills, and sections played over a grid.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -237,7 +237,7 @@
 				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>One instrument's pattern in a groove.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>What a track plays in a section's last bar.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Keeps a grid off the page, to be played only under lyrics.</td></tr>
-				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Names the grid a verse or a chorus is sung over.</td></tr>
+				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Names the grid a verse or a chorus is played over.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -254,7 +254,7 @@
 		</ul>
 		<p>A grid with no groove line plays the song's groove, and a verse or a chorus with none plays its grid's. <code>{x_campfire_groove: none}</code> names no groove: the section's bars pass in silence.</p>
 		<h3 id="resolving">Which groove plays</h3>
-		<p>A section plays the first of these grooves that can play: its own, that of the grid it is sung over, and the song's. A name finds the file's own groove of that name, else the built-in groove of that id. A name that finds neither, a groove written for another time signature than the section's, or one that <code>requires</code> a feature the program does not know is passed over for the next. Where none is left, the automatic groove of the time signature plays.</p>
+		<p>A section plays the first of these grooves that can play: its own, that of the grid it is played over, and the song's. A name finds the file's own groove of that name, else the built-in groove of that id. A name that finds neither, a groove written for another time signature than the section's, or one that <code>requires</code> a feature the program does not know is passed over for the next. Where none is left, the automatic groove of the time signature plays.</p>
 
 		<h2 id="start-of-groove">A groove</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
@@ -344,15 +344,15 @@
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
-		<p>A grid holding this line is neither shown nor played at its own place, only where a section is sung over it. A verse or a chorus that names no grid is sung over the hidden grid with its label: <code>{start_of_verse}</code> finds the hidden grid labelled <code>Verse</code>.</p>
+		<p>A grid holding this line is neither shown nor played at its own place, only where a section is played over it. A verse or a chorus that names no grid is played over the hidden grid with its label: <code>{start_of_verse}</code> finds the hidden grid labelled <code>Verse</code>.</p>
 		<p>Campfire writes the line with no value. Any value hides the grid too, <code>false</code> included: take the line out to show it.</p>
 
-		<h2 id="over">Sung over a grid</h2>
+		<h2 id="over">Played over a grid</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>Inside a verse or a chorus, this line names the grid the section is sung over: the backing plays that grid's bars at the section's place. A groove line right after it names the section's own groove.</p>
+		<p>Inside a verse or a chorus, this line names the grid the section is played over: the backing plays that grid's bars at the section's place. A groove line right after it names the section's own groove.</p>
 		<div class="table">
 		<table>
 			<thead>

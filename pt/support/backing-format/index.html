@@ -70,7 +70,7 @@
 		}(document, location));
 	</script>
 	<title>Formato das bases – Campfire</title>
-	<meta name="description" content="Referência das diretivas ChordPro com que o Campfire escreve a faixa de acompanhamento de uma música: estilos, faixas, passos, viradas e seções cantadas sobre uma grade.">
+	<meta name="description" content="Referência das diretivas ChordPro com que o Campfire escreve a faixa de acompanhamento de uma música: estilos, faixas, passos, viradas e seções tocadas sobre uma grade.">
 	<link rel="canonical" href="https://campfire-songbook.com/pt/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -95,7 +95,7 @@
 	<meta property="og:locale" content="pt_BR">
 	<meta property="og:url" content="https://campfire-songbook.com/pt/support/backing-format/">
 	<meta property="og:title" content="Formato das bases – Campfire">
-	<meta property="og:description" content="Referência das diretivas ChordPro com que o Campfire escreve a faixa de acompanhamento de uma música: estilos, faixas, passos, viradas e seções cantadas sobre uma grade.">
+	<meta property="og:description" content="Referência das diretivas ChordPro com que o Campfire escreve a faixa de acompanhamento de uma música: estilos, faixas, passos, viradas e seções tocadas sobre uma grade.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -237,7 +237,7 @@
 				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>O padrão de um instrumento em um estilo.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>O que uma faixa toca no último compasso de uma seção.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Deixa uma grade fora da página, para ser tocada só sob a letra.</td></tr>
-				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Indica a grade sobre a qual uma estrofe ou um refrão é cantado.</td></tr>
+				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Indica a grade sobre a qual uma estrofe ou um refrão é tocado.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -254,7 +254,7 @@
 		</ul>
 		<p>Uma grade sem linha de estilo toca o estilo da música, e uma estrofe ou um refrão sem ela toca o da sua grade. <code>{x_campfire_groove: none}</code> não indica nenhum estilo: os compassos da seção passam em silêncio.</p>
 		<h3 id="resolving">Qual estilo toca</h3>
-		<p>Uma seção toca o primeiro destes estilos que puder tocar: o seu próprio, o da grade sobre a qual ela é cantada e o da música. Um nome encontra o estilo com esse nome no próprio arquivo, senão o estilo incluído com esse id. Um nome que não encontra nenhum dos dois, um estilo escrito para uma fórmula de compasso diferente da da seção, ou um estilo cujo <code>requires</code> indica um recurso que o programa não conhece é pulado em favor do seguinte. Quando não resta nenhum, toca o estilo automático da fórmula de compasso.</p>
+		<p>Uma seção toca o primeiro destes estilos que puder tocar: o seu próprio, o da grade sobre a qual ela é tocada e o da música. Um nome encontra o estilo com esse nome no próprio arquivo, senão o estilo incluído com esse id. Um nome que não encontra nenhum dos dois, um estilo escrito para uma fórmula de compasso diferente da da seção, ou um estilo cujo <code>requires</code> indica um recurso que o programa não conhece é pulado em favor do seguinte. Quando não resta nenhum, toca o estilo automático da fórmula de compasso.</p>
 
 		<h2 id="start-of-groove">Um estilo</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
@@ -344,15 +344,15 @@
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
-		<p>Uma grade que contém esta linha não é mostrada nem tocada no seu próprio lugar, só onde uma seção é cantada sobre ela. Uma estrofe ou um refrão que não indica nenhuma grade é cantado sobre a grade oculta com o mesmo rótulo: <code>{start_of_verse}</code> encontra a grade oculta com o rótulo <code>Verse</code>.</p>
+		<p>Uma grade que contém esta linha não é mostrada nem tocada no seu próprio lugar, só onde uma seção é tocada sobre ela. Uma estrofe ou um refrão que não indica nenhuma grade é tocado sobre a grade oculta com o mesmo rótulo: <code>{start_of_verse}</code> encontra a grade oculta com o rótulo <code>Verse</code>.</p>
 		<p>O Campfire escreve a linha sem valor. Qualquer valor também oculta a grade, inclusive <code>false</code>: tire a linha para mostrá-la.</p>
 
-		<h2 id="over">Cantada sobre uma grade</h2>
+		<h2 id="over">Tocada sobre uma grade</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>Dentro de uma estrofe ou de um refrão, esta linha indica a grade sobre a qual a seção é cantada: a base toca os compassos dessa grade no lugar da seção. Uma linha de estilo logo depois dela indica o estilo próprio da seção.</p>
+		<p>Dentro de uma estrofe ou de um refrão, esta linha indica a grade sobre a qual a seção é tocada: a base toca os compassos dessa grade no lugar da seção. Uma linha de estilo logo depois dela indica o estilo próprio da seção.</p>
 		<div class="table">
 		<table>
 			<thead>

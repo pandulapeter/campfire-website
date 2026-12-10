@@ -70,7 +70,7 @@
 		}(document, location));
 	</script>
 	<title>Formatul acompaniamentului – Campfire</title>
-	<meta name="description" content="Referința directivelor ChordPro cu care Campfire scrie pista de acompaniament a unui cântec: stiluri, piste, pași, filluri și secțiuni cântate peste o grilă.">
+	<meta name="description" content="Referința directivelor ChordPro cu care Campfire scrie pista de acompaniament a unui cântec: stiluri, piste, pași, filluri și secțiuni acompaniate de o grilă.">
 	<link rel="canonical" href="https://campfire-songbook.com/ro/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -95,7 +95,7 @@
 	<meta property="og:locale" content="ro_RO">
 	<meta property="og:url" content="https://campfire-songbook.com/ro/support/backing-format/">
 	<meta property="og:title" content="Formatul acompaniamentului – Campfire">
-	<meta property="og:description" content="Referința directivelor ChordPro cu care Campfire scrie pista de acompaniament a unui cântec: stiluri, piste, pași, filluri și secțiuni cântate peste o grilă.">
+	<meta property="og:description" content="Referința directivelor ChordPro cu care Campfire scrie pista de acompaniament a unui cântec: stiluri, piste, pași, filluri și secțiuni acompaniate de o grilă.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -237,7 +237,7 @@
 				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Modelul unui instrument într-un stil.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Ce cântă o pistă în ultima măsură a unei secțiuni.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Ține o grilă în afara paginii, ca să sune doar sub versuri.</td></tr>
-				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Numește grila peste care se cântă o strofă sau un refren.</td></tr>
+				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Numește grila care acompaniază o strofă sau un refren.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -254,7 +254,7 @@
 		</ul>
 		<p>O grilă fără rând de stil cântă stilul cântecului, iar o strofă sau un refren fără un astfel de rând îl cântă pe cel al grilei sale. <code>{x_campfire_groove: none}</code> nu numește niciun stil: măsurile secțiunii trec în liniște.</p>
 		<h3 id="resolving">Ce stil se cântă</h3>
-		<p>O secțiune cântă primul dintre aceste stiluri care se poate cânta: al ei, cel al grilei peste care e cântată și cel al cântecului. Un nume găsește stilul cu acel nume din fișierul însuși, altfel stilul predefinit cu acel id. Un nume care nu găsește niciunul dintre ele, un stil scris pentru altă indicație de măsură decât a secțiunii sau un stil al cărui <code>requires</code> numește o funcție pe care programul nu o cunoaște este sărit în favoarea următorului. Acolo unde nu mai rămâne niciunul, se cântă stilul automat al indicației de măsură.</p>
+		<p>O secțiune cântă primul dintre aceste stiluri care se poate cânta: al ei, cel al grilei care o acompaniază și cel al cântecului. Un nume găsește stilul cu acel nume din fișierul însuși, altfel stilul predefinit cu acel id. Un nume care nu găsește niciunul dintre ele, un stil scris pentru altă indicație de măsură decât a secțiunii sau un stil al cărui <code>requires</code> numește o funcție pe care programul nu o cunoaște este sărit în favoarea următorului. Acolo unde nu mai rămâne niciunul, se cântă stilul automat al indicației de măsură.</p>
 
 		<h2 id="start-of-groove">Un stil</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
@@ -344,15 +344,15 @@
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
-		<p>O grilă care conține acest rând nu e nici afișată, nici cântată în locul ei, ci doar acolo unde o secțiune e cântată peste ea. O strofă sau un refren care nu numește nicio grilă se cântă peste grila ascunsă care îi poartă eticheta: <code>{start_of_verse}</code> găsește grila ascunsă cu eticheta <code>Verse</code>.</p>
+		<p>O grilă care conține acest rând nu e nici afișată, nici cântată în locul ei, ci doar acolo unde acompaniază o secțiune. O strofă sau un refren care nu numește nicio grilă e acompaniat de grila ascunsă care îi poartă eticheta: <code>{start_of_verse}</code> găsește grila ascunsă cu eticheta <code>Verse</code>.</p>
 		<p>Campfire scrie rândul fără valoare. Orice valoare ascunde și ea grila, inclusiv <code>false</code>: scoate rândul ca s-o afișezi.</p>
 
-		<h2 id="over">Cântată peste o grilă</h2>
+		<h2 id="over">Acompaniată de o grilă</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>În interiorul unei strofe sau al unui refren, acest rând numește grila peste care se cântă secțiunea: acompaniamentul cântă măsurile acelei grile în locul secțiunii. Un rând de stil aflat imediat după el numește stilul propriu al secțiunii.</p>
+		<p>În interiorul unei strofe sau al unui refren, acest rând numește grila care acompaniază secțiunea: acompaniamentul cântă măsurile acelei grile în locul secțiunii. Un rând de stil aflat imediat după el numește stilul propriu al secțiunii.</p>
 		<div class="table">
 		<table>
 			<thead>
