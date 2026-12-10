@@ -92,7 +92,6 @@ CAMPFIRE.ui = {
 	"songs_create_song": "יצירת שיר",
 	"import_progress_reading_page": "קוראים את הדף…",
 	"import_review_from": "מתוך %1$s",
-	"songs_paste_converted": "הומר מאקורדים שנכתבו מעל המילים. בדקו את השם ואת האמן, ואז שמרו.",
 	"import_loading_title": "קוראים את הקבצים",
 	"import_progress_reading": "קוראים וממירים את השירים",
 	"import_progress_title": "ייבוא קבצים",
@@ -100,7 +99,6 @@ CAMPFIRE.ui = {
 	"import_progress_count": "%1$d מתוך %2$d עובדו",
 	"import_progress_wait": "יש להשאיר את Campfire פתוח עד שהייבוא יסתיים.",
 	"import_preview_title": "תצוגה מקדימה: עדיין לא בספרייה",
-	"import_preview_imported": "נוסף לספרייה",
 	"setlists_total_duration": "משך ההופעה: %1$s",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "מחר",
@@ -109,16 +107,6 @@ CAMPFIRE.ui = {
 		"one": "תיבה אחת",
 		"two": "שתי תיבות",
 		"other": "%1$s תיבות"
-	},
-	"import_result_songs": {
-		"one": "שיר אחד יובא",
-		"two": "שני שירים יובאו",
-		"other": "%1$d שירים יובאו"
-	},
-	"import_result_setlists": {
-		"one": "סט־ליסט אחד יובא",
-		"two": "שני סט־ליסטים יובאו",
-		"other": "%1$d סט־ליסטים יובאו"
 	},
 	"tuner_cents": {
 		"one": "%1$s סנט",

@@ -92,7 +92,6 @@ CAMPFIRE.ui = {
 	"songs_create_song": "Creează un cântec",
 	"import_progress_reading_page": "Se citește pagina…",
 	"import_review_from": "Din %1$s",
-	"songs_paste_converted": "Convertit din acorduri scrise deasupra versurilor. Verifică titlul și artistul, apoi salvează.",
 	"import_loading_title": "Se citesc fișierele",
 	"import_progress_reading": "Se citesc și se convertesc cântecele",
 	"import_progress_title": "Se importă fișierele",
@@ -100,7 +99,6 @@ CAMPFIRE.ui = {
 	"import_progress_count": "%1$d din %2$d procesate",
 	"import_progress_wait": "Ține Campfire deschis până se termină importul.",
 	"import_preview_title": "Previzualizare: încă nu e în bibliotecă",
-	"import_preview_imported": "Adăugat în bibliotecă",
 	"setlists_total_duration": "Durată totală: %1$s",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "Mâine",
@@ -109,16 +107,6 @@ CAMPFIRE.ui = {
 		"one": "%1$s măsură",
 		"few": "%1$s măsuri",
 		"other": "%1$s de măsuri"
-	},
-	"import_result_songs": {
-		"one": "%1$d cântec importat",
-		"few": "%1$d cântece importate",
-		"other": "%1$d de cântece importate"
-	},
-	"import_result_setlists": {
-		"one": "%1$d listă importată",
-		"few": "%1$d liste importate",
-		"other": "%1$d de liste importate"
 	},
 	"tuner_cents": {
 		"one": "%1$s cent",

@@ -293,7 +293,7 @@ def picker(source_path, language, indent):
 
 
 def language_links(source_path, language, indent):
-	"""The footer's row of links to the same page in every language, which is the picker on a phone."""
+	"""A list of links to the same page in every language: the footer's row, and the languages of the menu on a narrow screen."""
 	here = page_address(language, source_path)
 	items = []
 	for code, (own_name, _, _) in LANGUAGES.items():
@@ -323,10 +323,10 @@ def head_and_picker(text, source_path, language):
 	if not match:
 		sys.exit(f"localize.py: {PAGES[source_path]} has no <details class=\"languages\"> for the language picker.")
 	text = text[:match.start()] + match[1] + picker(source_path, language, match[1]) + text[match.end():]
-	match = re.search(r'([ \t]*)<ul class="language-links"[^>]*>.*?</ul>', text, re.S)
-	if not match:
+	text, written = re.subn(r'([ \t]*)<ul class="language-links"[^>]*>.*?</ul>', lambda match: match[1] + language_links(source_path, language, match[1]), text, flags=re.S)
+	if not written:
 		sys.exit(f"localize.py: {PAGES[source_path]} has no <ul class=\"language-links\"> for the footer's languages.")
-	return text[:match.start()] + match[1] + language_links(source_path, language, match[1]) + text[match.end():]
+	return text
 
 
 def sitemap():

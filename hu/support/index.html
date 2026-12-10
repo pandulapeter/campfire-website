@@ -7,7 +7,8 @@
 		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
 		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
 		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
-		// the site has. The picker is a <details>, closed by a click anywhere else or by Escape. A page in another language
+		// the site has. The picker, and the menu that stands for it and the header's links on a narrow screen, are each a
+		// <details>, closed by a click anywhere else, by one of their links, or by Escape. A page in another language
 		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
 		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
 		(function (d, l) {
@@ -32,10 +33,10 @@
 						}
 					}
 				} catch (e) {}
-				d.querySelectorAll("details.languages[open]").forEach(function (picker) { if (!picker.contains(event.target)) picker.open = false; });
+				d.querySelectorAll(".site-header details[open]").forEach(function (open) { if (!open.contains(event.target) || event.target.closest("a")) open.open = false; });
 			});
 			d.addEventListener("keydown", function (event) {
-				if (event.key === "Escape") d.querySelectorAll("details.languages[open]").forEach(function (picker) { picker.open = false; picker.querySelector("summary").focus(); });
+				if (event.key === "Escape") d.querySelectorAll(".site-header details[open]").forEach(function (open) { open.open = false; open.querySelector("summary").focus(); });
 			});
 			var position = null;
 			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
@@ -338,7 +339,7 @@
 	</script>
 	<link rel="icon" href="../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
 	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
-	<link rel="stylesheet" href="../../assets/site.css?v=cc2bead6">
+	<link rel="stylesheet" href="../../assets/site.css?v=cc442e90">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -400,6 +401,31 @@
 			</details>
 			<a class="button small for-desktop" href="../../app/" target="_blank" rel="noopener">Webalkalmazás</a>
 			<a class="button small for-mobile" href="../#download" data-native>Letöltés</a>
+			<details class="menu">
+				<summary aria-label="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+				<div>
+					<a href="../#download">Letöltés</a>
+					<a href="./" aria-current="page">Támogatás</a>
+					<a href="../privacy/">Adatvédelem</a>
+					<ul class="language-links" translate="no" aria-label="Nyelv">
+						<li><a href="../../support/" hreflang="en" lang="en">English</a></li>
+						<li><a href="../../cs/support/" hreflang="cs" lang="cs">Čeština</a></li>
+						<li><a href="../../de/support/" hreflang="de" lang="de">Deutsch</a></li>
+						<li><a href="../../el/support/" hreflang="el" lang="el">Ελληνικά</a></li>
+						<li><a href="../../es/support/" hreflang="es" lang="es">Español</a></li>
+						<li><a href="../../fr/support/" hreflang="fr" lang="fr">Français</a></li>
+						<li><a href="../../he/support/" hreflang="he" lang="he">עברית</a></li>
+						<li><a href="./" hreflang="hu" lang="hu" aria-current="true">Magyar</a></li>
+						<li><a href="../../it/support/" hreflang="it" lang="it">Italiano</a></li>
+						<li><a href="../../nl/support/" hreflang="nl" lang="nl">Nederlands</a></li>
+						<li><a href="../../pl/support/" hreflang="pl" lang="pl">Polski</a></li>
+						<li><a href="../../pt/support/" hreflang="pt" lang="pt">Português</a></li>
+						<li><a href="../../ro/support/" hreflang="ro" lang="ro">Română</a></li>
+						<li><a href="../../sk/support/" hreflang="sk" lang="sk">Slovenčina</a></li>
+						<li><a href="../../uk/support/" hreflang="uk" lang="uk">Українська</a></li>
+					</ul>
+				</div>
+			</details>
 		</nav>
 	</div>
 </header>

@@ -92,7 +92,6 @@ CAMPFIRE.ui = {
 	"songs_create_song": "Vytvořit píseň",
 	"import_progress_reading_page": "Načítání stránky…",
 	"import_review_from": "Zdroj: %1$s",
-	"songs_paste_converted": "Převedeno z akordů zapsaných nad textem. Zkontroluj název a interpreta a pak ulož.",
 	"import_loading_title": "Čtení souborů",
 	"import_progress_reading": "Čtení a převod písní",
 	"import_progress_title": "Import souborů",
@@ -100,7 +99,6 @@ CAMPFIRE.ui = {
 	"import_progress_count": "Zpracováno %1$d z %2$d",
 	"import_progress_wait": "Nech prosím Campfire otevřený, dokud import neskončí.",
 	"import_preview_title": "Náhled: zatím není v knihovně",
-	"import_preview_imported": "Přidáno do knihovny",
 	"setlists_total_duration": "Délka: %1$s",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "Zítra",
@@ -109,16 +107,6 @@ CAMPFIRE.ui = {
 		"one": "%1$s takt",
 		"few": "%1$s takty",
 		"other": "%1$s taktů"
-	},
-	"import_result_songs": {
-		"one": "%1$d píseň importována",
-		"few": "%1$d písně importovány",
-		"other": "%1$d písní importováno"
-	},
-	"import_result_setlists": {
-		"one": "%1$d setlist importován",
-		"few": "%1$d setlisty importovány",
-		"other": "%1$d setlistů importováno"
 	},
 	"tuner_cents": {
 		"one": "%1$s cent",

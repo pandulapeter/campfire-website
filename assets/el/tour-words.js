@@ -92,7 +92,6 @@ CAMPFIRE.ui = {
 	"songs_create_song": "Δημιουργία τραγουδιού",
 	"import_progress_reading_page": "Ανάγνωση της σελίδας…",
 	"import_review_from": "Από: %1$s",
-	"songs_paste_converted": "Έγινε μετατροπή από συγχορδίες γραμμένες πάνω από τους στίχους. Έλεγξε τον τίτλο και τον καλλιτέχνη και μετά κάνε αποθήκευση.",
 	"import_loading_title": "Ανάγνωση των αρχείων",
 	"import_progress_reading": "Ανάγνωση και μετατροπή τραγουδιών",
 	"import_progress_title": "Εισαγωγή αρχείων",
@@ -100,7 +99,6 @@ CAMPFIRE.ui = {
 	"import_progress_count": "Ολοκληρώθηκαν %1$d από %2$d",
 	"import_progress_wait": "Κράτησε το Campfire ανοιχτό μέχρι να ολοκληρωθεί η εισαγωγή.",
 	"import_preview_title": "Προεπισκόπηση: δεν είναι ακόμα στη βιβλιοθήκη σου",
-	"import_preview_imported": "Προστέθηκε στη βιβλιοθήκη σου",
 	"setlists_total_duration": "Διάρκεια: %1$s",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "Αύριο",
@@ -108,14 +106,6 @@ CAMPFIRE.ui = {
 	"backing_pattern_bars": {
 		"one": "%1$s μέτρο",
 		"other": "%1$s μέτρα"
-	},
-	"import_result_songs": {
-		"one": "%1$d τραγούδι προστέθηκε",
-		"other": "%1$d τραγούδια προστέθηκαν"
-	},
-	"import_result_setlists": {
-		"one": "%1$d setlist προστέθηκε",
-		"other": "%1$d setlist προστέθηκαν"
 	},
 	"tuner_cents": {
 		"one": "%1$s σεντ",

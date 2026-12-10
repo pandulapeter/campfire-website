@@ -7,7 +7,8 @@
 		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
 		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
 		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
-		// the site has. The picker is a <details>, closed by a click anywhere else or by Escape. A page in another language
+		// the site has. The picker, and the menu that stands for it and the header's links on a narrow screen, are each a
+		// <details>, closed by a click anywhere else, by one of their links, or by Escape. A page in another language
 		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
 		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
 		(function (d, l) {
@@ -32,10 +33,10 @@
 						}
 					}
 				} catch (e) {}
-				d.querySelectorAll("details.languages[open]").forEach(function (picker) { if (!picker.contains(event.target)) picker.open = false; });
+				d.querySelectorAll(".site-header details[open]").forEach(function (open) { if (!open.contains(event.target) || event.target.closest("a")) open.open = false; });
 			});
 			d.addEventListener("keydown", function (event) {
-				if (event.key === "Escape") d.querySelectorAll("details.languages[open]").forEach(function (picker) { picker.open = false; picker.querySelector("summary").focus(); });
+				if (event.key === "Escape") d.querySelectorAll(".site-header details[open]").forEach(function (open) { open.open = false; open.querySelector("summary").focus(); });
 			});
 			var position = null;
 			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
@@ -160,8 +161,8 @@
 	<link rel="apple-touch-icon" href="../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=cc2bead6">
-	<link rel="stylesheet" href="../assets/tour.css?v=42d9f1ba">
+	<link rel="stylesheet" href="../assets/site.css?v=cc442e90">
+	<link rel="stylesheet" href="../assets/tour.css?v=23f16e2b">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick, .tour .controls { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -226,6 +227,31 @@
 			</details>
 			<a class="button small for-desktop" href="../app/" target="_blank" rel="noopener">Відкрити вебзастосунок</a>
 			<a class="button small for-mobile" href="#download" data-native>Завантажити застосунок</a>
+			<details class="menu">
+				<summary aria-label="Меню"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+				<div>
+					<a href="#download">Завантажити</a>
+					<a href="support/">Підтримка</a>
+					<a href="privacy/">Конфіденційність</a>
+					<ul class="language-links" translate="no" aria-label="Мова">
+						<li><a href="../" hreflang="en" lang="en">English</a></li>
+						<li><a href="../cs/" hreflang="cs" lang="cs">Čeština</a></li>
+						<li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+						<li><a href="../el/" hreflang="el" lang="el">Ελληνικά</a></li>
+						<li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+						<li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+						<li><a href="../he/" hreflang="he" lang="he">עברית</a></li>
+						<li><a href="../hu/" hreflang="hu" lang="hu">Magyar</a></li>
+						<li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+						<li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+						<li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+						<li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+						<li><a href="../ro/" hreflang="ro" lang="ro">Română</a></li>
+						<li><a href="../sk/" hreflang="sk" lang="sk">Slovenčina</a></li>
+						<li><a href="./" hreflang="uk" lang="uk" aria-current="true">Українська</a></li>
+					</ul>
+				</div>
+			</details>
 		</nav>
 	</div>
 </header>
@@ -566,10 +592,10 @@
 	<span data-word="metronome-stop">Зупинити метроном</span>
 </template>
 <script src="../assets/tour-data.js?v=be4ca8a0"></script>
-<script src="../assets/uk/tour-words.js?v=6a797e34"></script>
+<script src="../assets/uk/tour-words.js?v=3c607b75"></script>
 <script src="../assets/tour-staves.js?v=1270ba09"></script>
 <script src="../assets/tour-ui.js?v=8a72228b"></script>
-<script src="../assets/tour.js?v=bfd91461"></script>
+<script src="../assets/tour.js?v=8ce188d6"></script>
 <script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

@@ -86,10 +86,10 @@ wanted = [
 	"backing_groove_titled", "backing_steps_triplets", "backing_steps_sixteenths", "song_editor_insert_tempo",
 	"backing_section_untitled", "backing_section_passes", "backing_section_pass", "backing_add_section",
 	# Setlists and imports
-	"songs_create_song", "import_progress_reading_page", "import_review_from", "songs_paste_converted", "import_loading_title", "import_progress_reading", "import_progress_title", "import_progress_importing", "import_progress_count", "import_progress_wait", "import_preview_title", "import_preview_imported", "cancel",
+	"songs_create_song", "import_progress_reading_page", "import_review_from", "import_loading_title", "import_progress_reading", "import_progress_title", "import_progress_importing", "import_progress_count", "import_progress_wait", "import_preview_title", "cancel",
 	"setlists_total_duration", "setlists_total_duration_minimum", "setlists_countdown_tomorrow", "setlists_choose_songs", "tools", "songs_new_song", "songs_import", "import_from_web", "import_paste",
 ]
-wanted += ["backing_pattern_bars", "import_result_songs", "import_result_setlists", "tuner_cents"]
+wanted += ["backing_pattern_bars", "tuner_cents"]
 
 
 # ---------- Songs ----------

@@ -92,7 +92,6 @@ CAMPFIRE.ui = {
 	"songs_create_song": "Nummer maken",
 	"import_progress_reading_page": "De pagina lezen…",
 	"import_review_from": "Uit %1$s",
-	"songs_paste_converted": "Omgezet vanuit akkoorden boven de songtekst. Controleer de titel en de artiest en sla dan op.",
 	"import_loading_title": "De bestanden lezen",
 	"import_progress_reading": "Nummers lezen en omzetten",
 	"import_progress_title": "Bestanden importeren",
@@ -100,7 +99,6 @@ CAMPFIRE.ui = {
 	"import_progress_count": "%1$d van %2$d verwerkt",
 	"import_progress_wait": "Houd Campfire open tot de import klaar is.",
 	"import_preview_title": "Voorbeeld: nog niet in je bibliotheek",
-	"import_preview_imported": "Toegevoegd aan je bibliotheek",
 	"setlists_total_duration": "%1$s speelduur",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "Morgen",
@@ -108,14 +106,6 @@ CAMPFIRE.ui = {
 	"backing_pattern_bars": {
 		"one": "%1$s maat",
 		"other": "%1$s maten"
-	},
-	"import_result_songs": {
-		"one": "%1$d nummer geïmporteerd",
-		"other": "%1$d nummers geïmporteerd"
-	},
-	"import_result_setlists": {
-		"one": "%1$d setlist geïmporteerd",
-		"other": "%1$d setlists geïmporteerd"
 	},
 	"tuner_cents": {
 		"one": "%1$s cent",

@@ -114,17 +114,28 @@ html { scroll-padding-top: 73px; }
 .site-header nav a[aria-current] { color: var(--on-background); font-weight: 700; }
 /* The language picker: a globe and the language's code, opening a list of every language under it. The list is
    anchored to the picker's outer edge, which on a phone is close to the screen's. */
-.languages { position: relative; }
-.languages summary { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 20px; color: var(--muted); font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; transition: background-color 0.2s, color 0.2s; }
-.languages summary::-webkit-details-marker { display: none; }
-.languages summary svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.languages summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
-.languages[open] summary { background: var(--container); color: var(--on-background); }
-@media (hover: hover) and (pointer: fine) { .languages summary:hover { background: var(--container); color: var(--on-background); } }
-@media (hover: none) { .languages summary:active { background: color-mix(in srgb, var(--on-background) 12%, transparent); color: var(--on-background); transition-duration: 0s; } }
-.languages ul { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 1; min-width: 168px; max-height: calc(100dvh - 88px); overflow-y: auto; margin: 0; padding: 8px; list-style: none; border-radius: 16px; background: var(--container-low); border: 1px solid var(--outline-variant); box-shadow: 0 8px 24px rgb(0 0 0 / 0.16); }
+.languages, .menu { position: relative; }
+:is(.languages, .menu) summary { display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 12px; border-radius: 20px; color: var(--muted); font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; transition: background-color 0.2s, color 0.2s; }
+:is(.languages, .menu) summary::-webkit-details-marker { display: none; }
+:is(.languages, .menu) summary svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+:is(.languages, .menu) summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+:is(.languages, .menu)[open] summary { background: var(--container); color: var(--on-background); }
+@media (hover: hover) and (pointer: fine) { :is(.languages, .menu) summary:hover { background: var(--container); color: var(--on-background); } }
+@media (hover: none) { :is(.languages, .menu) summary:active { background: color-mix(in srgb, var(--on-background) 12%, transparent); color: var(--on-background); transition-duration: 0s; } }
+.languages ul, .menu > div { position: absolute; top: calc(100% + 8px); inset-inline-end: 0; z-index: 1; min-width: 168px; max-height: calc(100dvh - 88px); overflow-y: auto; margin: 0; padding: 8px; list-style: none; border-radius: 16px; background: var(--container-low); border: 1px solid var(--outline-variant); box-shadow: 0 8px 24px rgb(0 0 0 / 0.16); }
 .site-header nav .languages a { display: block; padding: 8px 12px; border-radius: 10px; color: var(--on-background); }
 .site-header nav .languages a[aria-current] { color: var(--primary); }
+/* On a narrow screen, where the header has no room for its links, the menu takes their place and the picker's: the
+   links first, then every language, two to a row. */
+.menu { display: none; }
+.menu summary { justify-content: center; width: 36px; padding: 0; }
+.menu summary svg { width: 20px; height: 20px; }
+.menu > div { width: min(296px, calc(100vw - 32px)); }
+.site-header nav .menu a { display: block; padding: 10px 12px; border-radius: 10px; font-size: 16px; color: var(--on-background); }
+.site-header nav .menu a[aria-current] { color: var(--primary); font-weight: 700; }
+.menu .language-links { display: grid; grid-template-columns: 1fr 1fr; gap: 0 4px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--outline-variant); }
+.site-header nav .menu .language-links a { padding: 6px 12px; font-size: 14px; color: var(--muted); }
+.site-header nav .menu .language-links a[aria-current] { color: var(--on-background); }
 
 .site-footer { margin-top: 72px; padding-bottom: 32px; }
 .coffee { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; padding: 32px 40px; border-radius: 20px; background: var(--primary-container); color: var(--on-primary-container); }
@@ -375,9 +386,10 @@ section > .lead { max-width: none; text-wrap: wrap; }
 }
 
 /* Below this the header links, the language picker, and the button in the longer languages would run into the brand:
-   the links in the footer take their place, while the language picker stays. */
+   the menu takes the place of the links and the picker. */
 @media (max-width: 820px) {
-	.site-header nav a.optional { display: none; }
+	.site-header nav a.optional, .site-header .languages { display: none; }
+	.menu { display: block; }
 }
 
 @media (max-width: 600px) {
@@ -398,21 +410,16 @@ section > .lead { max-width: none; text-wrap: wrap; }
 
 }
 
-/* The language picker drops its code to become a round globe button, so the brand, the picker, and the longest of the
-   languages' header buttons still fit on one row. */
+/* A smaller brand and button, so the brand, the longest of the languages' header buttons, and the menu still fit on one
+   row. */
 @media (max-width: 440px) {
 	.site-header .wrap { gap: 8px; }
 	.brand { gap: 8px; font-size: 18px; }
 	.brand img { width: 28px; height: 28px; }
-	.languages summary { justify-content: center; width: 36px; padding: 0; }
-	.languages summary span { display: none; }
 	.site-header .button.small { padding: 0 12px; font-size: 13px; }
 }
 
-/* On the narrowest screens the brand becomes its icon alone, and the language list anchors to the end of the bar so it
-   cannot reach past the other edge. */
+/* On the narrowest screens the brand becomes its icon alone. */
 @media (max-width: 350px) {
 	.brand:not(:only-child) { gap: 0; font-size: 0; }
-	.site-header nav { position: relative; }
-	.languages { position: static; }
 }

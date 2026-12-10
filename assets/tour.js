@@ -883,13 +883,13 @@ function qrSVG(text) {
 	function loupeSpec(ch) {
 		var key = ch.dataset.key, tab = ch.dataset.tab;
 		// On a narrow window the song is in its phone layout, where a tool's sheet covers the dock it opens from: the ring
-		// then marks the same control inside the sheet.
+		// then marks the same control inside the sheet. The scales sheet covers the bar of scales on every screen.
 		var covered = narrowQuery.matches;
 		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">' + word("drag") + '</p><div class="ld-line" id="ld-line"></div><div class="ld-foot"><button type="button" class="lbtn primary" id="ld-save">' + UI.save + '</button></div>', bind: bindEditor };
 		if (key === "read") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">' + UI.song_details_text_size + '</p><div class="loupe-row">' + lbtn("size-", "A−") + '<span class="lval" id="lv">' + Math.round(textSizes[sizeIndex] * 100) + '%<small>' + textCols() + '</small></span>' + lbtn("size+", "A+") + '</div>' };
 		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">' + word("transpose") + '</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">' + ui("song_details_dock_key_short", '<b>' + keyName(spell(keyIndex())) + '</b>') + '<small>' + (offset ? word("written-in", { key: keyName(meta.key) }) : word("as-written")) + '</small></span>' + lbtn("key+", "+") + '</div>' +
 			'<p class="loupe-label" style="margin-top:14px">' + word("chords-as") + '</p><div class="lchips three">' + notations.map(function (n) { return '<button type="button" data-act="notation" data-n="' + n[0] + '" aria-pressed="' + (n[0] === chordNotation) + '">' + n[1] + '</button>'; }).join("") + '</div>' };
-		if (key === "tools" && tab === "scales") return { key: "scales", target: covered ? sv.querySelector(".sheet.scales .cs-t") : $("sv-scales"), wide: true, html: '<p class="loupe-label">' + word("scales-fit") + '</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
+		if (key === "tools" && tab === "scales") return { key: "scales", target: sv.querySelector(".sheet.scales .cs-t"), wide: true, html: '<p class="loupe-label">' + word("scales-fit") + '</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
 		if (key === "tools" && tab === "metronome") return { key: "metro", target: sv.querySelector(covered ? ".sheet.metronome .cs-step" : ".sv-dock"), html: '<p class="loupe-label">' + UI.metronome + '</p><div class="loupe-row">' + lbtn("bpm-", "−") + '<span class="lval">♩ ' + bpm + '<small>' + songTime + ' · BPM</small></span>' + lbtn("bpm+", "+") + '</div><div class="loupe-row" style="margin-top:12px"><span class="lbeats"><i></i><i></i><i></i></span>' + lbtn("metro", metroOn ? "■" : "▶", "primary", word(metroOn ? "metronome-stop" : "metronome-start")) + '</div>', after: function (el) { el.classList.toggle("ticking-l", metroOn); } };
 		if (key === "tools" && tab === "tuner") return { key: "tuner", target: covered ? sv.querySelector(".tn-ref .cs-step") : $("ap-tuner"), html: '<p class="loupe-label">' + word("reference-pitch") + '</p><div class="loupe-row">' + lbtn("hz-", "−") + '<span class="lval">A4 = <b>' + refHz + '</b> Hz<small dir="ltr">415–466 Hz</small></span>' + lbtn("hz+", "+") + '</div>' };
 		if (key === "backing") return { key: "backing", target: screen.querySelector(tab === "groove" ? ".gb-play" : ".sv-gridplay"), html: '<p class="loupe-label">' + UI.backing + '</p><div class="loupe-row">' + lbtn("play", playing ? "■ " + word("stop") : "▶ " + word("play"), "primary") + '<span class="lval">' + esc(styles[styleNo].name) + '<small>' + songTime + ' · ' + ui("song_details_tempo", songTempo) + '</small></span></div><div class="loupe-row" style="margin-top:12px">' + lbtn("style-", "‹") + '<span class="lval"><small>' + word("style-count", { style: UI.backing_groove, n: styleNo + 1, total: styles.length, time: songTime }) + '</small></span>' + lbtn("style+", "›") + '</div>' };
@@ -959,8 +959,11 @@ function qrSVG(text) {
 		t.width = Math.max(0, t.right - t.left); t.height = Math.max(0, t.bottom - t.top);
 		put(ring, "left", t.left - c.left - pad); put(ring, "top", t.top - c.top - pad);
 		put(ring, "width", t.width + 2 * pad); put(ring, "height", t.height + 2 * pad);
+		// A target scrolled out of the screen, as a short phone cuts off the bottom of a sheet, has no ring.
+		var inside = t.width > 0 && t.height > 0;
+		ring.classList.toggle("out", !inside);
 		// The wire leaves the loupe's side and bends into the ring's, while the loupe is on screen.
-		var seen = !narrowQuery.matches && l.bottom > 73 + 24 && l.top < innerHeight - 24;
+		var seen = inside && !narrowQuery.matches && l.bottom > 73 + 24 && l.top < innerHeight - 24;
 		wire.classList.toggle("on", seen);
 		if (!seen) return;
 		var x1 = (rtl ? l.left - 2 : l.right + 2) - c.left, y1 = l.top + l.height / 2 - c.top;

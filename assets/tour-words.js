@@ -92,7 +92,6 @@ CAMPFIRE.ui = {
 	"songs_create_song": "Create a song",
 	"import_progress_reading_page": "Reading the page…",
 	"import_review_from": "From %1$s",
-	"songs_paste_converted": "Converted from chords written over the lyrics. Check the title and the artist, then save.",
 	"import_loading_title": "Reading the files",
 	"import_progress_reading": "Reading and converting songs",
 	"import_progress_title": "Importing files",
@@ -100,7 +99,6 @@ CAMPFIRE.ui = {
 	"import_progress_count": "%1$d of %2$d processed",
 	"import_progress_wait": "Please keep Campfire open until the import finishes.",
 	"import_preview_title": "Preview: not in your library yet",
-	"import_preview_imported": "Added to your library",
 	"setlists_total_duration": "%1$s running time",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "Tomorrow",
@@ -108,14 +106,6 @@ CAMPFIRE.ui = {
 	"backing_pattern_bars": {
 		"one": "%1$s bar",
 		"other": "%1$s bars"
-	},
-	"import_result_songs": {
-		"one": "%1$d song imported",
-		"other": "%1$d songs imported"
-	},
-	"import_result_setlists": {
-		"one": "%1$d setlist imported",
-		"other": "%1$d setlists imported"
 	},
 	"tuner_cents": {
 		"one": "%1$s cent",

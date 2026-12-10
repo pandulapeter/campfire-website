@@ -92,7 +92,6 @@ CAMPFIRE.ui = {
 	"songs_create_song": "Створити пісню",
 	"import_progress_reading_page": "Читання сторінки…",
 	"import_review_from": "З %1$s",
-	"songs_paste_converted": "Перетворено з акордів, записаних над текстом. Перевір назву й виконавця, а тоді збережи.",
 	"import_loading_title": "Читання файлів",
 	"import_progress_reading": "Читання й перетворення пісень",
 	"import_progress_title": "Імпорт файлів",
@@ -100,7 +99,6 @@ CAMPFIRE.ui = {
 	"import_progress_count": "Оброблено %1$d з %2$d",
 	"import_progress_wait": "Не закривай Campfire, доки імпорт не завершиться.",
 	"import_preview_title": "Попередній перегляд: ще не в бібліотеці",
-	"import_preview_imported": "Додано до бібліотеки",
 	"setlists_total_duration": "Тривалість: %1$s",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "Завтра",
@@ -109,16 +107,6 @@ CAMPFIRE.ui = {
 		"one": "%1$s такт",
 		"few": "%1$s такти",
 		"other": "%1$s тактів"
-	},
-	"import_result_songs": {
-		"one": "Імпортовано %1$d пісню",
-		"few": "Імпортовано %1$d пісні",
-		"other": "Імпортовано %1$d пісень"
-	},
-	"import_result_setlists": {
-		"one": "Імпортовано %1$d сетлист",
-		"few": "Імпортовано %1$d сетлисти",
-		"other": "Імпортовано %1$d сетлистів"
 	},
 	"tuner_cents": {
 		"one": "%1$s цент",

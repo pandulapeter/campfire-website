@@ -92,7 +92,6 @@ CAMPFIRE.ui = {
 	"songs_create_song": "Dal létrehozása",
 	"import_progress_reading_page": "Az oldal beolvasása…",
 	"import_review_from": "Forrás: %1$s",
-	"songs_paste_converted": "A dalszöveg fölé írt akkordokat a Campfire a szövegbe illesztette. Ellenőrizd a címet és az előadót, majd mentsd el.",
 	"import_loading_title": "Fájlok beolvasása",
 	"import_progress_reading": "Dalok beolvasása és átalakítása",
 	"import_progress_title": "Fájlok importálása",
@@ -100,7 +99,6 @@ CAMPFIRE.ui = {
 	"import_progress_count": "%1$d / %2$d feldolgozva",
 	"import_progress_wait": "Kérjük, hagyd nyitva a Campfire-t az importálás végéig.",
 	"import_preview_title": "Előnézet: még nincs a könyvtáradban",
-	"import_preview_imported": "Bekerült a könyvtáradba",
 	"setlists_total_duration": "%1$s játékidő",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "Holnap",
@@ -108,14 +106,6 @@ CAMPFIRE.ui = {
 	"backing_pattern_bars": {
 		"one": "%1$s ütem",
 		"other": "%1$s ütem"
-	},
-	"import_result_songs": {
-		"one": "%1$d dal importálva",
-		"other": "%1$d dal importálva"
-	},
-	"import_result_setlists": {
-		"one": "%1$d lista importálva",
-		"other": "%1$d lista importálva"
 	},
 	"tuner_cents": {
 		"one": "%1$s cent",
