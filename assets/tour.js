@@ -990,7 +990,7 @@ function qrSVG(text) {
 	}
 
 	// ---------- Chapter 1: songs coming in from everywhere, one source after another ----------
-	var srcOrder = ["web", "clip", "doc", "cho", "backup"], srcDur = { web: 10800, clip: 8700, doc: 8600, cho: 7500, backup: 9200 };
+	var srcOrder = ["doc", "web", "clip", "cho", "backup"], srcDur = { web: 10800, clip: 8700, doc: 8600, cho: 7500, backup: 9200 };
 	var importTimers = [], importRunning = false, activeCard = null, cardState = "";
 	// What the app shows of an import (feature-import-report, the song editor, and the song's preview). The Import screen
 	// while it reads or writes; a pasted song open in the editor, unsaved, with what was made of it; a file's song as a
@@ -1043,7 +1043,7 @@ function qrSVG(text) {
 	function cardTo(state) { cardState = state; activeCard.classList.toggle("drag", state === "drag"); activeCard.classList.toggle("fly", state === "fly"); placeCard(); }
 	function runSource(key) {
 		clearImport();
-		if (key === "web") libReset();
+		if (key === srcOrder[0]) libReset();
 		setTabUI("import", key, true);
 		var T = importTimers, card = cards[key], s = sources[key], host = "chords-and-tabs.example";
 		activeCard = card; cardState = ""; placeCard();
@@ -1106,8 +1106,8 @@ function qrSVG(text) {
 		}
 		at(T, srcDur[key], function () { runSource(srcOrder[(srcOrder.indexOf(key) + 1) % srcOrder.length]); });
 	}
-	function importStart(key) { importRunning = true; if (reduced.matches) { clearImport(); setTabUI("import", key || "web", false); return; } runSource(key || "web"); }
-	function importStop() { importRunning = false; clearImport(); setTabUI("import", "web", false); }
+	function importStart(key) { importRunning = true; if (reduced.matches) { clearImport(); setTabUI("import", key || srcOrder[0], false); return; } runSource(key || srcOrder[0]); }
+	function importStop() { importRunning = false; clearImport(); setTabUI("import", srcOrder[0], false); }
 
 	// ---------- Sharing a song as a link, with a real QR code ----------
 	var shareTimers = [], shareStage = 0;
