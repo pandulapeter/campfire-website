@@ -5,6 +5,7 @@
 # With --fetch-covers it also downloads the covers the app has not cached, so the site serves every one of them itself.
 import json
 import pathlib
+import html
 import re
 import sys
 
@@ -51,7 +52,7 @@ for name, scheme in schemes.items():
 def strings(language=""):
 	"""The app's strings in a language (English without one), a plural as its forms by quantity."""
 	text = (resources / ("values" + ("-" + language if language else "")) / "strings.xml").read_text()
-	clean = lambda value: re.sub(r"\\(['\"])", r"\1", value)
+	clean = lambda value: html.unescape(re.sub(r"\\(['\"])", r"\1", value))
 	table = {name: clean(value) for name, value in re.findall(r'<string name="(\w+)">(.*?)</string>', text, re.S)}
 	for name, body in re.findall(r'<plurals name="(\w+)">(.*?)</plurals>', text, re.S):
 		table[name] = {quantity: clean(value) for quantity, value in re.findall(r'<item quantity="(\w+)">(.*?)</item>', body, re.S)}

@@ -301,7 +301,9 @@ def head_and_picker(text, source_path, language):
 	"""The page with its language and direction, its addresses, its locale, and its picker written for language."""
 	address = SITE + page_address(language, source_path).lstrip("/")
 	direction = ' dir="rtl"' if language in RIGHT_TO_LEFT else ""
-	text = re.sub(r'<html lang="[^"]*"(?: dir="[^"]*")?>', f'<html lang="{language}"{direction}>', text, count=1)
+	text, marked = re.subn(r'<html lang="[^"]*"(?: dir="[^"]*")?', f'<html lang="{language}"{direction}', text, count=1)
+	if not marked:
+		sys.exit(f"{source_path}: no <html lang> to mark as {language}")
 	text = re.sub(r'(<link rel="canonical" href=")[^"]*(">)', lambda match: match[1] + address + match[2], text, count=1)
 	text = re.sub(r'(<meta property="og:url" content=")[^"]*(">)', lambda match: match[1] + address + match[2], text, count=1)
 	text = re.sub(r'\t<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', "", text)

@@ -197,7 +197,7 @@ html, body { overflow-x: clip; }
 /* Sheets over the song: chord shapes, scales, the metronome, and the tuner */
 .scrim { position: absolute; z-index: 3; inset: 0; background: rgb(0 0 0 / 0.45); opacity: 0; transition: opacity 0.35s; pointer-events: none; }
 .sv[data-sheet] .scrim { opacity: 1; }
-.screen .sheet { font-size: 13px; line-height: 1.4; direction: ltr; position: absolute; z-index: 4; left: 50%; bottom: 0; width: min(calc(var(--u) * 600), 100%); max-height: 78%; overflow: hidden; translate: -50% 0; transform: translateY(105%); padding: calc(var(--u) * 18) calc(var(--u) * 22) calc(var(--u) * 26); border-radius: calc(var(--u) * 24) calc(var(--u) * 24) 0 0; background: var(--container-low); color: var(--on-background); transition: transform 0.45s cubic-bezier(.2,0,0,1); }
+.screen .sheet { font-size: 13px; line-height: 1.4; position: absolute; z-index: 4; left: 50%; bottom: 0; width: min(calc(var(--u) * 600), 100%); max-height: 78%; overflow: hidden; translate: -50% 0; transform: translateY(105%); padding: calc(var(--u) * 18) calc(var(--u) * 22) calc(var(--u) * 26); border-radius: calc(var(--u) * 24) calc(var(--u) * 24) 0 0; background: var(--container-low); color: var(--on-background); transition: transform 0.45s cubic-bezier(.2,0,0,1); }
 .device[data-shape="phone"] .sheet { padding-bottom: calc(var(--u) * 40); }
 .sv[data-sheet="chords"] .sheet.chords, .sv[data-sheet="scales"] .sheet.scales, .sv[data-sheet="metronome"] .sheet.metronome, .sv[data-sheet="tuner"] .sheet.tuner { transform: none; }
 .mt { display: flex; align-items: center; gap: calc(var(--u) * 26); }
@@ -823,3 +823,15 @@ html, body { overflow-x: clip; }
 .tn-seg span.ok::before { content: "✓"; font-size: calc(var(--u) * 13); }
 .tn-ref { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 8); padding-top: calc(var(--u) * 16); }
 .tn-ref .cs-play { margin: 0; }
+
+/* A song is laid out in its own language's direction, as in the app: on a page written from the right the app around
+   the song is mirrored, and the song, in English, still reads from the left. A section's name is the app's word, so it
+   reads in its own direction inside that. */
+.sv-cols, .ae-body { direction: ltr; }
+.sv-cols .ap-pill > span, .ae-head b { unicode-bidi: plaintext; }
+/* What a sheet says in notes reads from the left in every language: a scale's notes, degrees, and steps, and the
+   tuner's note, meter, and strings from low to high. */
+.cs-formula .f, .tn-note, .tn-meter, .tn-freq, .tn-seg { direction: ltr; }
+[dir="rtl"] #cs-scale-s { direction: ltr; text-align: right; }
+/* A setlist's notes are its owner's words, read in their own direction where the app has them. */
+[dir="rtl"] .sl-desc { unicode-bidi: plaintext; text-align: right; }
