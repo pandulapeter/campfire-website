@@ -102,8 +102,7 @@ html, body { overflow-x: clip; }
 .screen[data-ch="groove"] [data-live~="groove"], .screen[data-ch="share"] [data-live~="share"] { pointer-events: auto; cursor: pointer; }
 @media (hover: hover) and (pointer: fine) {
 	.screen[data-ch="tools"] .sv-seg b[data-live]:hover { background: var(--primary-container); color: var(--on-primary-container); border-radius: calc(var(--u) * 4); }
-	.screen[data-ch="groove"] .gb-cell[data-live]:hover { filter: brightness(0.92); }
-	.screen[data-ch="share"] .sl-row[data-live]:hover { background: color-mix(in srgb, var(--primary) 10%, var(--container-low)); }
+	.screen[data-ch="backing"] .gb-cell:hover b { filter: brightness(0.92); }
 }
 
 .chip { position: absolute; z-index: 8; top: 12px; left: 50%; transform: translateX(-50%); padding: 6px 14px; border-radius: 16px; background: var(--primary); color: var(--on-primary); font: 700 13px/1.3 var(--sans); white-space: nowrap; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
@@ -190,8 +189,6 @@ html, body { overflow-x: clip; }
 .sv-rep { font-size: 1.4em; line-height: 1; color: var(--muted); }
 .sv-rep small { font-size: 0.5em; }
 .sv-grid .sv-bar-cell { display: flex; justify-content: space-around; padding-inline: calc(var(--u) * 4); }
-.sv-bar-cell .hold, .gb-lane .hold { color: var(--muted); font-weight: 400; }
-.gb-lane div { display: flex; justify-content: space-around; }
 .sv-staff { max-width: none; margin: calc(var(--u) * 4) 0; color: var(--on-background); }
 .sv-staff svg { font-size: calc(var(--u) * 24 * var(--ts)); }
 .sv-tab { margin: calc(var(--u) * 4) 0 0; font: calc(var(--u) * 11 * var(--ts))/1.35 var(--mono); color: var(--on-background); white-space: pre; overflow: hidden; }
@@ -261,91 +258,30 @@ html, body { overflow-x: clip; }
 .strings span.ok { background: var(--primary); color: var(--on-primary); }
 .strings span.ok::after { content: " ✓"; }
 
-/* ---------- The setlist, the share sheet, the link, and the page it opens ---------- */
-.sl { position: absolute; inset: 0; padding: calc(var(--u) * 60) calc(var(--u) * 14) 0; background: var(--background); color: var(--on-background); font-family: var(--sans); font-size: calc(var(--u) * 15); }
-.sl-top { display: flex; align-items: center; justify-content: space-between; font-size: calc(var(--u) * 20); }
-.sl-top .share-btn { display: grid; place-items: center; width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: 50%; transition: background-color 0.2s; }
-.sl-top .share-btn svg { width: calc(var(--u) * 22); height: calc(var(--u) * 22); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-.sl-top .share-btn.press { background: var(--container-high); }
-.sl h4 { margin: calc(var(--u) * 10) 0 calc(var(--u) * 2); font-size: calc(var(--u) * 22); letter-spacing: -0.01em; }
-.sl .meta { color: var(--muted); font-size: calc(var(--u) * 13); margin-bottom: calc(var(--u) * 14); }
-.sl-row { display: flex; align-items: center; gap: calc(var(--u) * 12); padding: calc(var(--u) * 12); margin-bottom: calc(var(--u) * 8); border-radius: calc(var(--u) * 14); background: var(--container-low); transition: background-color 0.2s; }
-.sl-row.cur { background: var(--primary-container); color: var(--on-primary-container); }
-.sl-row .no { width: calc(var(--u) * 18); color: var(--muted); font-weight: 700; }
-.sl-row .t { flex: 1; min-width: 0; }
-.sl-row .t b { display: block; font-weight: 400; }
-.sl-row .t span { font-size: calc(var(--u) * 12); color: var(--muted); }
-.sl-row .t span em { font-style: normal; color: var(--chord); font-weight: 700; }
-.sl-row .len { color: var(--muted); font-size: calc(var(--u) * 13); }
-.sl-row .len em { font-style: normal; color: var(--chord); font-weight: 700; }
-.sl-desc { margin: 0 0 calc(var(--u) * 14); color: var(--muted); font-size: calc(var(--u) * 13); line-height: 1.45; }
-.sl .scrim { z-index: 3; }
-.sl.sheet-open .scrim { opacity: 1; }
-.sl .sheet { width: 100%; }
-.sl.sheet-open .share-sheet { transform: none; }
-.sl.link-open .link-sheet { transform: none; }
-.sl.link-open .scrim { opacity: 1; }
-.share-opt { display: flex; align-items: center; gap: calc(var(--u) * 14); padding: calc(var(--u) * 13) calc(var(--u) * 10); border-radius: calc(var(--u) * 12); font-size: calc(var(--u) * 15); transition: background-color 0.2s; }
-.share-opt svg { flex: none; width: calc(var(--u) * 22); height: calc(var(--u) * 22); fill: none; stroke: var(--primary); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.share-opt span { display: block; font-size: calc(var(--u) * 12); color: var(--muted); }
-.share-opt.press { background: var(--primary-container); color: var(--on-primary-container); }
-.link-sheet { text-align: center; }
-.link-sheet .qr { width: calc(var(--u) * 170); height: calc(var(--u) * 170); margin: calc(var(--u) * 8) auto calc(var(--u) * 12); padding: calc(var(--u) * 10); border-radius: calc(var(--u) * 12); background: #fff; }
-.link-sheet .qr svg { display: block; width: 100%; height: 100%; }
-.link-sheet .addr { margin: 0 0 calc(var(--u) * 14); font: calc(var(--u) * 12) var(--mono); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.link-sheet .btns { display: flex; gap: calc(var(--u) * 8); justify-content: center; }
-.link-sheet .btns span { padding: calc(var(--u) * 10) calc(var(--u) * 20); border-radius: calc(var(--u) * 20); font-weight: 700; font-size: calc(var(--u) * 14); background: var(--primary-container); color: var(--on-primary-container); }
-.link-sheet .btns span:last-child { background: var(--primary); color: var(--on-primary); }
-.lp { position: absolute; inset: 0; padding: calc(var(--u) * 116) calc(var(--u) * 22) 0; background: var(--background); color: var(--on-background); font-family: var(--sans); }
-.lp .cue { font-size: calc(var(--u) * 12); margin-bottom: calc(var(--u) * 10); }
-.lp h4 { margin: 0 0 calc(var(--u) * 10); font-size: calc(var(--u) * 30); line-height: 1.1; letter-spacing: -0.03em; }
-.lp p { margin: 0 0 calc(var(--u) * 22); font-size: calc(var(--u) * 15); color: var(--muted); }
-.lp-choice { display: flex; align-items: center; gap: calc(var(--u) * 14); padding: calc(var(--u) * 16); margin-bottom: calc(var(--u) * 10); border-radius: calc(var(--u) * 16); background: var(--container-low); border: 1px solid var(--outline-variant); font-size: calc(var(--u) * 13); color: var(--muted); }
-.lp-choice strong { display: block; font-size: calc(var(--u) * 16); color: var(--on-background); }
-.lp-choice.main { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
-.lp-choice.main strong { color: inherit; }
-.lp-choice::after { content: "→"; margin-inline-start: auto; font-size: calc(var(--u) * 18); }
-.lp-choice svg { flex: none; width: calc(var(--u) * 26); height: calc(var(--u) * 26); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.lp-choice:not(.main) svg { color: var(--primary); }
-.lp-bar { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--u) * 92); padding: calc(var(--u) * 58) calc(var(--u) * 22) 0; font: calc(var(--u) * 11) var(--mono); color: var(--muted); text-align: center; background: var(--container-low); }
-
-/* ---------- The Groovebox stand-in ---------- */
-.gb { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; gap: calc(var(--u) * 26); padding: calc(var(--u) * 30) calc(var(--u) * 36); font-family: var(--sans); font-size: calc(var(--u) * 18); color: var(--on-background); background: var(--background); }
-.gb-top { display: flex; align-items: center; gap: calc(var(--u) * 12); }
-.gb-top h3 { margin: 0 auto 0 0; font-size: calc(var(--u) * 30); letter-spacing: -0.01em; }
-.gb-top small { color: var(--muted); font-weight: 400; font-size: calc(var(--u) * 14); margin-inline-start: calc(var(--u) * 8); letter-spacing: 0; }
-.gb-pill { padding: calc(var(--u) * 6) calc(var(--u) * 14); border-radius: calc(var(--u) * 20); background: var(--container-high); font-weight: 700; white-space: nowrap; }
-.gb-pill.key { color: var(--chord); }
-.gb-play { width: calc(var(--u) * 48); height: calc(var(--u) * 48); border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font-size: calc(var(--u) * 14); }
-.gb-steps { display: grid; grid-template-columns: calc(var(--u) * 190) repeat(var(--steps), 1fr); gap: calc(var(--u) * 8); align-items: center; transition: transform 0.6s cubic-bezier(.2,0,0,1), opacity 0.6s; }
-.gb-head { display: flex; align-items: center; gap: calc(var(--u) * 6); font-weight: 700; }
-.gb-head span { flex: 1; }
-.gb-head em { font-style: normal; width: calc(var(--u) * 30); height: calc(var(--u) * 30); display: grid; place-items: center; border-radius: calc(var(--u) * 6); background: var(--container-high); color: var(--muted); font-size: calc(var(--u) * 12); }
-.gb-head em.on { background: var(--primary-container); color: var(--on-primary-container); }
-.gb-cell { height: calc(var(--u) * 50); border-radius: calc(var(--u) * 7); background: var(--container); display: grid; place-items: center; font-size: calc(var(--u) * 12); font-weight: 700; color: var(--background); transition: background-color 0.15s; }
-.gb-cell.beat { box-shadow: inset calc(var(--u) * 3) 0 0 var(--outline-variant); }
-.gb-cell.bar { box-shadow: inset calc(var(--u) * 5) 0 0 var(--muted); }
-.gb-cell.held { background: color-mix(in srgb, var(--chord) 30%, var(--container)); }
-.gb-cell[data-live] { cursor: pointer; }
-.gb-cell.hit { background: color-mix(in srgb, var(--primary) 50%, var(--container)); }
-.gb-cell.acc { background: var(--primary); }
-.gb-cell.role { background: color-mix(in srgb, var(--chord) 70%, var(--container)); }
-.gb-cell.now { outline: calc(var(--u) * 2.5) solid var(--on-background); outline-offset: calc(var(--u) * -1); }
-.gb-row-muted { opacity: 0.35; }
-.gb-foot { display: flex; gap: calc(var(--u) * 8); color: var(--muted); font-weight: 700; font-size: calc(var(--u) * 13); }
-.gb-foot span { padding: calc(var(--u) * 5) calc(var(--u) * 12); border-radius: calc(var(--u) * 16); box-shadow: inset 0 0 0 1px var(--outline-variant); }
-.gb-lane-wrap { transition: transform 0.6s cubic-bezier(.2,0,0,1); }
-.gb-label { color: var(--primary); font-weight: 700; margin-bottom: calc(var(--u) * 6); }
-.gb-lane { display: grid; grid-template-columns: repeat(var(--bars), 1fr); gap: calc(var(--u) * 6); margin-bottom: calc(var(--u) * 6); }
-.gb-lane div { padding: calc(var(--u) * 16) 0; font-size: calc(var(--u) * 20); border-radius: calc(var(--u) * 8); box-shadow: inset 0 0 0 1px var(--outline-variant); text-align: center; font-weight: 700; color: var(--chord); background: var(--container-low); transition: background-color 0.15s; }
-.gb-lane div.now { background: var(--primary-container); color: var(--on-primary-container); box-shadow: none; }
-.layer:not(.on) .gb-steps { transform: translateY(-30%); opacity: 0; }
-.layer:not(.on) .gb-lane-wrap { transform: translateY(40%); }
-
+/* ---------- The Setlists screen on a phone (feature-setlists): the pinned header, the summary, and the song cards ---------- */
+.sl { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--background); color: var(--on-background); }
+.sl-main { flex: 1; min-height: 0; overflow: hidden; padding-top: calc(var(--u) * 50); }
+.sl-bar { display: flex; align-items: center; height: calc(var(--u) * 56); padding: 0 calc(var(--u) * 8) 0 calc(var(--u) * 16); color: var(--muted); }
+.sl-bar b { flex: 1; min-width: 0; font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--chord); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl-bar > .ic { margin-inline-start: calc(var(--u) * 6); }
+.sl-bar .ls-tools { margin-inline: calc(var(--u) * 12) calc(var(--u) * 8); }
+.sl-sum { display: flex; align-items: center; gap: calc(var(--u) * 12); padding: 0 calc(var(--u) * 16); font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); letter-spacing: 0.016em; color: var(--muted); }
+.sl-sum span { display: inline-flex; align-items: center; gap: calc(var(--u) * 4); }
+.sl .sl-sum .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
+.sl-desc { margin: calc(var(--u) * 8) calc(var(--u) * 16) calc(var(--u) * 18); font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); letter-spacing: 0.016em; color: var(--muted); }
+.sl-card { display: flex; align-items: center; min-height: calc(var(--u) * 72); box-sizing: border-box; margin: calc(var(--u) * 4) calc(var(--u) * 8); padding: calc(var(--u) * 8) 0 calc(var(--u) * 8) calc(var(--u) * 8); border-radius: calc(var(--u) * 12); background: var(--container-low); }
+.sl-no { flex: none; min-width: 2ch; margin-inline-end: calc(var(--u) * 12); text-align: center; font: 700 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); font-variant-numeric: tabular-nums; color: var(--primary); }
+.sl-card .ls-cover { width: calc(var(--u) * 58); height: calc(var(--u) * 58); }
+.sl-card .ls-text span.a { font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); letter-spacing: 0.016em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sl-card .ls-det { gap: calc(var(--u) * 6); }
+.sl-card > .ic { margin: 0 calc(var(--u) * 16) 0 calc(var(--u) * 12); color: var(--muted); }
+.sl .ls-bottom { display: flex; }
+.device[data-shape="phone"] .sl { flex-direction: column; }
+@media (max-width: 860px) { .sl-main { padding-top: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
 	:root { transition: none; }
-	.device, .device .screen, .device .base, .layer, .chip, .chapter, .junk, .late, .importer, .web .browser-only, .gb-steps, .gb-lane-wrap, .sheet, .scrim, .sv-cols { transition: none !important; }
+	.device, .device .screen, .device .base, .layer, .chip, .chapter, .junk, .late, .importer, .web .browser-only, .sheet, .scrim, .sv-cols { transition: none !important; }
 	.sv.ticking .sv-dock .dots i, .sv.ticking .mt-beats i { animation: none; }
 }
 
@@ -727,6 +663,68 @@ html, body { overflow-x: clip; }
 .sync-screen .sv-cols { padding: 0 calc(var(--u) * 20); font-size: calc(var(--u) * 16); line-height: 1.5; letter-spacing: 0.031em; }
 .sync-screen .ap-line.fresh b { animation: fresh 1.6s ease-out; }
 @keyframes fresh { from { background: var(--primary-container); } }
+
+/* ---------- The Backing screen, the Groovebox (feature-backing, song-view's workbench and chart) ---------- */
+.gb { position: absolute; inset: 0; display: flex; background: var(--background); color: var(--on-background); font-family: var(--sans); }
+.gb-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding-inline-start: calc(var(--u) * 8); }
+.device[data-shape="phone"] .gb-main { padding-inline-start: 0; padding-top: calc(var(--u) * 50); }
+.gb-top { flex: none; display: flex; align-items: center; height: calc(var(--u) * 48); padding: calc(var(--u) * 4) calc(var(--u) * 8) 0 calc(var(--u) * 16); }
+.gb-seg { display: flex; height: calc(var(--u) * 40); margin-inline-end: auto; border-radius: calc(var(--u) * 20); box-shadow: inset 0 0 0 1px var(--outline); overflow: hidden; font: 500 calc(var(--u) * 14)/1 var(--sans); }
+.gb-seg span { display: flex; align-items: center; gap: calc(var(--u) * 8); padding: 0 calc(var(--u) * 14); }
+.gb-seg span + span { box-shadow: inset 1px 0 0 var(--outline); }
+.gb-seg span.on { background: var(--secondary-container); color: var(--on-secondary-container); }
+.gb-pill { display: flex; align-items: center; gap: calc(var(--u) * 12); height: calc(var(--u) * 40); padding: 0 calc(var(--u) * 14); border-radius: calc(var(--u) * 20); background: var(--container-high); color: var(--muted); }
+.gb-pill .off { opacity: 0.38; }
+.gb-pill .click { position: relative; display: grid; color: var(--primary); }
+.gb-pill .click .ic + .ic { position: absolute; inset: 0; transform-origin: 50% 85%; }
+.gb.playing .gb-pill .click .ic + .ic { animation: gbswing var(--beat, 0.75s) ease-in-out infinite alternate; }
+@keyframes gbswing { from { rotate: -22deg; } to { rotate: 22deg; } }
+.gb-play { flex: none; display: grid; place-items: center; width: calc(var(--u) * 48); height: calc(var(--u) * 48); margin-inline-start: calc(var(--u) * 8); border-radius: 50%; background: var(--primary); color: var(--on-primary); }
+.gb-page { flex: 1; min-height: 0; overflow: hidden; }
+.gb-title { margin: 0; padding: calc(var(--u) * 16) calc(var(--u) * 16) calc(var(--u) * 8); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--primary); }
+.gb-set { display: flex; gap: calc(var(--u) * 8); padding: 0 calc(var(--u) * 16) calc(var(--u) * 8); }
+.gb-chip { display: inline-flex; align-items: center; height: calc(var(--u) * 40); padding: 0 calc(var(--u) * 16); border-radius: calc(var(--u) * 20); background: var(--container-highest); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); white-space: nowrap; }
+.gb-grid { padding: calc(var(--u) * 8) calc(var(--u) * 16) 0; direction: ltr; }
+.gb-row { display: flex; align-items: center; }
+.gb-head { flex: none; width: calc(var(--u) * 64); margin-inline-end: calc(var(--u) * 4); padding: 0 calc(var(--u) * 4); box-sizing: border-box; font: 500 calc(var(--u) * 12)/calc(var(--u) * 16) var(--sans); }
+.gb-cell { flex: none; width: calc(var(--u) * 56); height: calc(var(--u) * 48); padding: calc(var(--u) * 2); box-sizing: border-box; }
+.gb-cell b { display: grid; place-items: center; width: 100%; height: 100%; border-radius: calc(var(--u) * 8); background: var(--container-high); color: var(--muted); font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); }
+.gb-cell.beat b { background: var(--container-highest); }
+.gb-cell.on b { background: var(--primary-container); color: var(--on-primary-container); }
+.gb-cell.acc b { font-weight: 700; }
+.gb-cell.now b { background: var(--primary); color: var(--on-primary); }
+.gb-barline { flex: none; display: grid; place-items: center; width: calc(var(--u) * 8); height: calc(var(--u) * 48); }
+.gb-barline::before { content: ""; width: calc(var(--u) * 2); height: calc(var(--u) * 40); border-radius: calc(var(--u) * 1); background: var(--outline-variant); }
+.gb-foot { display: flex; align-items: center; gap: calc(var(--u) * 8); padding: calc(var(--u) * 8) calc(var(--u) * 16) 0; }
+.gb-tonal { display: inline-flex; align-items: center; gap: calc(var(--u) * 8); height: calc(var(--u) * 40); padding: 0 calc(var(--u) * 24) 0 calc(var(--u) * 16); border-radius: calc(var(--u) * 20); background: var(--secondary-container); color: var(--on-secondary-container); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); }
+.gb .gb-tonal .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
+.gb-foot .gb-tonal { margin-inline-end: auto; }
+.gb-tempo { display: flex; align-items: center; justify-content: space-between; padding: 0 calc(var(--u) * 16); font: 400 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); color: var(--muted); }
+.gb-tempo .cs-step, .gb-key .cs-step { align-self: auto; }
+.gb-slider { display: flex; align-items: center; gap: calc(var(--u) * 6); max-width: calc(var(--u) * 480); height: calc(var(--u) * 44); margin: 0 calc(var(--u) * 16); }
+.gb-slider i { height: calc(var(--u) * 16); border-radius: calc(var(--u) * 8) calc(var(--u) * 2) calc(var(--u) * 2) calc(var(--u) * 8); background: var(--primary); }
+.gb-slider b { flex: none; width: calc(var(--u) * 4); height: calc(var(--u) * 44); border-radius: calc(var(--u) * 2); background: var(--primary); }
+.gb-slider i + b + i { flex: 1; border-radius: calc(var(--u) * 2) calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 2); background: var(--secondary-container); }
+.gb-key { padding: calc(var(--u) * 8) calc(var(--u) * 16) 0; }
+.gb-key .cs-step b { color: var(--on-background); }
+.gb-sec { display: flex; align-items: center; padding: calc(var(--u) * 8) calc(var(--u) * 16) 0; }
+.gb-sec > span { position: relative; flex: 1; display: flex; align-items: center; gap: calc(var(--u) * 8); min-height: calc(var(--u) * 48); padding: 0 calc(var(--u) * 8); border-radius: calc(var(--u) * 8); overflow: hidden; font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); transition: color 0.2s; }
+.gb-sec > span::before, .gb-bar::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--secondary-container) var(--p, 0%), color-mix(in srgb, var(--secondary-container) 40%, transparent) var(--p, 0%)); opacity: 0; }
+.gb.playing .gb-sec > span { color: var(--primary); }
+.gb.playing .gb-sec > span::before, .gb-bar.now::before { opacity: 1; }
+.gb-sec b, .gb-sec i { position: relative; font: inherit; font-style: normal; }
+.gb-sec em { display: grid; place-items: center; width: calc(var(--u) * 48); height: calc(var(--u) * 48); color: var(--muted); }
+.gb .gb-sec em .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
+.gb-lane { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 4); padding: 0 calc(var(--u) * 16); direction: ltr; }
+.gb-bar { position: relative; display: flex; align-items: center; min-width: calc(var(--u) * 72); height: calc(var(--u) * 48); padding: 0 calc(var(--u) * 10); box-sizing: border-box; border-radius: calc(var(--u) * 8); background: var(--container-high); overflow: hidden; font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); }
+.gb-bar { gap: calc(var(--u) * 4); }
+.gb-bar span { position: relative; flex: 1; min-width: calc(var(--u) * 16); padding: 0 calc(var(--u) * 2); text-align: center; }
+.gb-bar svg { position: absolute; top: 0; height: 100%; width: calc(var(--u) * 10); fill: var(--muted); }
+.gb-bar svg.s { left: 0; } .gb-bar svg.e { right: 0; transform: scaleX(-1); }
+.gb-lane > .ic { margin: 0 calc(var(--u) * 12); color: var(--muted); }
+.gb > .gb-main .gb-add { margin: calc(var(--u) * 16) calc(var(--u) * 16) 0; }
+.device[data-shape="phone"] .gb-foot .gb-chip:first-of-type { display: none; }
+@media (max-width: 860px) { .device[data-shape="phone"] .gb-main { padding-top: 0; } }
 
 /* ---------- The song's menu and the Share song screen (feature-export) ---------- */
 .ap-bar { position: relative; z-index: 2; }
@@ -1126,7 +1124,7 @@ html, body { overflow-x: clip; }
 </footer>
 </div>
 
-<script src="campfire-data.js?7"></script>
+<script src="campfire-data.js?7b"></script>
 <script src="campfire-staves.js"></script>
 <script src="app-ui.js?7"></script>
 <script>
@@ -1344,6 +1342,7 @@ function qrSVG(text) {
 		});
 		return h;
 	}
+	var bottomItems = [["songs", UI.songs], ["setlists", UI.setlists], ["tools", UI.tools], ["settings", UI.settings]];
 	var navItems = [["songs", UI.songs], ["setlists", UI.setlists], ["metronome_body", UI.metronome], ["tuner", UI.tuner], ["backing", UI.backing], ["chords", UI.chords], ["scales", UI.scales], ["settings", UI.settings]];
 	var libCount = 0;
 	function libHTML() {
@@ -1582,18 +1581,32 @@ function qrSVG(text) {
 			'<span class="xs-fab" id="xs-fab"><span class="mk">' + APP.icon("link") + UI.share_create + '</span><span class="cp">' + APP.icon("duplicate") + UI.share_copy + '</span></span></div>';
 	}
 
+	// The Setlists screen with one setlist's songs (SetlistList.kt, SetlistSummary.kt, SetlistSongRow.kt), as the store
+	// screenshot of it: the set's name pinned in the bar, when it is and how long it runs, its note, and its songs in order.
 	var setlist = CAMPFIRE.setlist;
 	function setlistHTML() {
-		var h = '<div class="sl" id="sl"><div class="sl-top"><span>←</span><span class="share-btn">' + icon.share + '</span></div><h4>' + esc(setlist.title) + '</h4><div class="meta">' + setlist.songs.length + ' songs</div><p class="sl-desc">' + esc(setlist.description) + '</p>';
-		setlist.songs.forEach(function (r, i) { h += '<div class="sl-row" data-live="share"><span class="no">' + (i + 1) + '</span><span class="t"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></span><span class="len"><em>' + keyName(r[2]) + '</em>' + (r[3] ? ' · ♩ ' + r[3] : '') + '</span></div>'; });
-		return h + '</div>';
+		var secs = 0, open = false;
+		setlist.songs.forEach(function (r) { var m = /^(\d+):(\d\d)$/.exec(r[6] || ""); if (m) secs += +m[1] * 60 + +m[2]; else open = true; });
+		var time = Math.floor(secs / 60) + ":" + ("0" + secs % 60).slice(-2);
+		var h = '<div class="sl ls" id="sl"><div class="sl-main"><div class="sl-bar"><b>' + esc(setlist.title) + '</b>' + APP.icon("songs") + APP.icon("more") +
+			'<span class="ls-tools">' + APP.icon("search") + APP.icon("sort") + '</span><span class="ls-fab">' + APP.icon("add") + '</span></div>' +
+			'<div class="sl-sum"><span>' + APP.icon("calendar") + UI.setlists_countdown_tomorrow + '</span><span>' + APP.icon("clock") + ui("setlists_total_duration", open ? ui("setlists_total_duration_minimum", time) : time) + '</span></div>' +
+			'<p class="sl-desc">' + esc(setlist.description) + '</p>';
+		setlist.songs.forEach(function (r, i) {
+			h += '<div class="sl-card"><span class="sl-no">' + (i + 1) + '</span><span class="ls-cover">' + (r[5] ? '<img src="covers/' + r[5] + '" alt="" loading="lazy">' : APP.icon("album")) + '</span>' +
+				'<span class="ls-text"><b>' + esc(r[0]) + '</b><span class="a">' + esc(r[1]) + '</span><span class="ls-det">' + (r[2] ? '<em>' + keyName(r[2]) + '</em>' : '') +
+				(r[3] ? '<span>' + APP.icon("metronome_body", "mt") + ui("song_details_tempo", r[3]) + (r[4] && r[4] !== "4/4" ? " " + r[4] : "") + '</span>' : '') +
+				(r[6] ? '<span>' + APP.icon("clock", "mt") + r[6] + '</span>' : '') + '</span></span>' + APP.icon("more") + '</div>';
+		});
+		return h + '</div><nav class="ls-bottom">' + bottomItems.map(function (n) { return '<span' + (n[0] === "setlists" ? ' class="on"' : '') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav></div>';
 	}
-	// ---------- The Groovebox: the app's built-in styles written in the song's meter, Waltz first as the app offers them ----------
+	// ---------- The Backing screen (BackingWorkbench.kt): the pinned row, then Groove, Tempo, and Chart in one page ----------
+	// The app's built-in grooves written in the song's meter, Waltz first as the app offers them.
 	var styles = CAMPFIRE.styles.filter(function (s) { return s.time === songTime; }), styleNo = 0;
-	var drums = ["kick", "snare", "hat", "openhat", "rim", "clap", "lowtom", "midtom", "hightom", "crash", "ride", "shaker", "tambourine", "cowbell"];
 	var instrumentNames = { kick: UI.backing_kick, snare: UI.backing_snare, hat: UI.metronome_sound_hi_hat, bass: UI.instrument_bass, guitar: UI.instrument_guitar, ukulele: UI.instrument_ukulele, pad: UI.backing_pad, keys: UI.backing_keys, organ: UI.backing_organ };
-	// A style as one grid: as many bars as its longest track, each as many steps as its finest bar. A track's bar of fewer
-	// steps puts each on the column it starts at; a shorter track repeats, as the app loops it.
+	var strummed = ["guitar", "ukulele", "mandolin", "banjo"], melodic = ["bass", "keys", "pad", "organ"];
+	// A groove as one grid: as many bars as its longest track, each as many steps as its finest bar. A track's bar of fewer
+	// steps puts each on the column it starts at, a held chord holding on; a shorter track repeats, as the app loops it.
 	function styleGrid(style) {
 		var parsed = style.tracks.map(function (tr) { return { name: tr[0], bars: tr[1].split("|").map(function (b) { return b.trim().split(/\s+/); }) }; });
 		var bars = Math.max.apply(null, parsed.map(function (p) { return p.bars.length; }));
@@ -1602,7 +1615,7 @@ function qrSVG(text) {
 			p.steps = [];
 			for (var bar = 0; bar < bars; bar++) {
 				var b = p.bars[bar % p.bars.length], cols = [];
-				for (var s = 0; s < res; s++) cols.push("");
+				for (var s = 0; s < res; s++) cols.push(b.length === 1 && b[0] === "~" ? "-" : ".");
 				b.forEach(function (tok, i) { cols[Math.round(i * res / b.length)] = tok; });
 				p.steps = p.steps.concat(cols);
 			}
@@ -1610,47 +1623,65 @@ function qrSVG(text) {
 		return { tracks: parsed, bars: bars, res: res, steps: bars * res };
 	}
 	var groove = styleGrid(styles[0]);
-	function cellOf(tok, s, row, live) {
-		var cls = "gb-cell" + (s % groove.res === 0 ? " bar" : "") + (s % (groove.res / beatsPerBar) === 0 ? " beat" : ""), txt = "";
-		if (tok === "X") cls += " acc"; else if (tok === "x" || tok === "u" || tok === "m") cls += " hit";
-		else if (/^[Rr3578]$/.test(tok)) { cls += " role"; txt = tok === "r" ? "R" : tok; }
-		else if (tok === "~") { cls += " role held"; txt = "~"; }
-		else if (tok === "-") cls += " held";
-		return '<div class="' + cls + '" data-step="' + s + '" data-row="' + row + '"' + (live ? ' data-live="backing"' : '') + '>' + txt + '</div>';
+	// A step as StepCell draws it: the file's own mark, a sounding step in the primary container, a rest or a hold in a
+	// surface a tone lighter where a beat starts.
+	function cellOf(tok, s, row) {
+		var rest = tok === "." || tok === "-";
+		var cls = "gb-cell" + (s % (groove.res / beatsPerBar) === 0 ? " beat" : "") + (rest ? "" : " on") + (tok === "X" ? " acc" : "");
+		return '<span class="' + cls + '" data-step="' + s + '" data-row="' + row + '" data-live="backing"><b>' + (tok === "." ? "·" : tok) + '</b></span>';
 	}
 	function stepsHTML() {
-		var h = '<div class="gb-steps" id="gb-steps" style="--steps:' + groove.steps + '">';
+		var h = "";
 		groove.tracks.forEach(function (tr, row) {
-			var instrument = tr.name.split(/\s+/).pop();
-			h += '<div class="gb-head"><span>' + esc(instrumentNames[instrument] || tr.name) + '</span><em title="' + UI.backing_track_mute + '">M</em><em title="' + UI.backing_track_solo + '">S</em></div>';
-			tr.steps.forEach(function (tok, s) { h += cellOf(tok, s, row, true); });
+			h += '<div class="gb-row"><span class="gb-head">' + esc(instrumentNames[tr.name.split(/\s+/).pop()] || tr.name) + '</span>';
+			tr.steps.forEach(function (tok, s) { h += (s && s % groove.res === 0 ? '<i class="gb-barline"></i>' : "") + cellOf(tok, s, row); });
+			h += '</div>';
 		});
-		return h + '</div>';
+		return h;
 	}
+	function stepsName() { var per = groove.res / beatsPerBar; return per === 1 ? UI.backing_steps_quarters : per === 2 ? UI.backing_steps_eighths : per === 3 ? UI.backing_steps_triplets : UI.backing_steps_sixteenths; }
+	function barsName() { return UI.backing_pattern_bars[groove.bars === 1 ? 0 : 1].replace("%1$s", groove.bars); }
+	function stepper(value, tap) { return '<span class="cs-step">' + APP.icon("subtract") + '<b>' + value + '</b>' + APP.icon("add") + (tap ? '<i></i>' + APP.icon("tap_tempo") : "") + '</span>'; }
 	function grooveHTML() {
-		var style = styles[styleNo];
-		var h = '<div class="gb"><div class="gb-top"><h3>' + UI.backing + '<small>' + esc(meta.title) + '</small></h3><span class="gb-pill gb-style" id="gb-style">' + esc(style.name) + '</span><span class="gb-pill">' + songTime + '</span><span class="gb-pill">' + ui("song_details_tempo", songTempo) + '</span><span class="gb-pill key">' + ui("song_details_dock_key_short", '<span class="k">' + songKey + '</span>') + '</span><span class="gb-play">▶</span></div>';
-		h += '<div id="gb-steps-wrap">' + stepsHTML() + '</div>';
-		h += '<div class="gb-foot"><span>+ ' + UI.backing_add_track + '</span><span id="gb-bars">' + groove.bars + (groove.bars === 1 ? " bar" : " bars") + '</span><span>' + UI.backing_count_in + '</span></div><div class="gb-lane-wrap"><div class="gb-label">Intro <small>×' + gridRepeat + '</small></div><div class="gb-lane" style="--bars:' + gridBars.length + '">';
-		gridBars.forEach(function (beats, i) { h += '<div data-bar="' + i + '">' + barHTML(beats) + '</div>'; });
-		return h + '</div></div></div>';
+		var nav = function (cls, items, on) { return '<nav class="' + cls + '">' + items.map(function (n) { return '<span' + (n[0] === on ? ' class="on"' : '') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>'; };
+		var sign = '<rect x="1.75" y="14.4" width="2.5" height="19.2" rx="1.25"/><circle cx="7.5" cy="20.2" r="1.5"/><circle cx="7.5" cy="27.8" r="1.5"/>';
+		var h = '<div class="gb ls" id="gb">' + nav("ls-rail", navItems, "backing") + nav("ls-bottom", bottomItems, "tools") + '<div class="gb-main">' +
+			'<div class="gb-top"><span class="gb-seg"><span class="on">' + APP.icon("backing") + UI.backing_view_visual + '</span><span>' + APP.icon("attachment_document") + UI.backing_view_text + '</span></span>' +
+			'<span class="gb-pill">' + APP.icon("undo", "off") + APP.icon("redo", "off") + '<span class="click">' + APP.icon("metronome_body") + APP.icon("metronome_pendulum") + '</span>' + APP.icon("more") + '</span>' +
+			'<span class="gb-play">' + APP.icon("play") + '</span></div><div class="gb-page">' +
+			'<p class="gb-title" id="gb-title"></p><div class="gb-set"><span class="gb-chip" id="gb-style" data-live="backing"></span><span class="gb-chip">' + songTime + '</span></div>' +
+			'<div class="gb-grid" id="gb-steps-wrap"></div>' +
+			'<div class="gb-foot"><span class="gb-tonal">' + APP.icon("add") + UI.backing_add_track + '</span><span class="gb-chip" id="gb-res"></span><span class="gb-chip" id="gb-bars"></span></div>' +
+			'<p class="gb-title">' + UI.song_editor_insert_tempo + '</p><div class="gb-tempo">Andante' + stepper(songTempo, true) + '</div>' +
+			'<div class="gb-slider"><i style="width:' + ((songTempo - 30) / 270 * 100).toFixed(1) + '%"></i><b></b><i></i></div>' +
+			'<p class="gb-title">' + UI.backing_chart + '</p><div class="gb-key">' + stepper('<span class="k">' + songKey + '</span>') + '</div>' +
+			'<div class="gb-sec"><span id="gb-sec"><b>' + UI.song_editor_section_intro + '</b><i id="gb-pass"></i></span><em>' + APP.icon("edit") + '</em></div><div class="gb-lane">';
+		gridBars.forEach(function (beats, i) {
+			h += '<div class="gb-bar" data-bar="' + i + '">' + (i === 0 && gridRepeat > 1 ? '<svg class="s" viewBox="0 0 10 48">' + sign + '</svg>' : "") +
+				beats.map(function (b) { return b === "." ? '<span>·</span>' : '<span class="c" data-c="' + b + '">' + b + '</span>'; }).join("") +
+				(i === gridBars.length - 1 && gridRepeat > 1 ? '<svg class="e" viewBox="0 0 10 48">' + sign + '</svg>' : "") + '</div>';
+		});
+		return h + APP.icon("add") + '</div><span class="gb-tonal gb-add">' + APP.icon("add") + UI.backing_add_section + '</span></div></div></div>';
 	}
-	// Tapping a step cycles it as the Groovebox does: a drum or a strum through a rest, a hit, and an accent, a note
-	// through the chord's root, third, fifth, and octave.
+	function renderGroove() {
+		$("gb-steps-wrap").innerHTML = stepsHTML();
+		$("gb-title").textContent = ui("backing_groove_titled", styles[styleNo].name); $("gb-style").textContent = styles[styleNo].name;
+		$("gb-res").textContent = stepsName(); $("gb-bars").textContent = barsName();
+		stepCells = screen.querySelectorAll(".gb-cell");
+	}
+	// The app opens a list of what a step can be; here a tap goes through that list: a strummed or struck step through a
+	// rest, a hit, and an accent, a note through the chord's root, third, fifth, and octave.
 	function cycleStep(cell) {
-		var tr = groove.tracks[+cell.dataset.row], s = +cell.dataset.step, tok = tr.steps[s] || ".";
-		var strike = [".", "x", "X"], note = [".", "R", "3", "5", "8"];
-		var list = /^[Rr3578]$/.test(tok) || tr.name === "bass" ? note : strike;
+		var tr = groove.tracks[+cell.dataset.row], s = +cell.dataset.step, tok = tr.steps[s];
+		var list = melodic.indexOf(tr.name.split(/\s+/).pop()) !== -1 ? [".", "R", "3", "5", "8"] : [".", "x", "X"];
 		var next = list[(list.indexOf(tok) + 1) % list.length];
 		tr.steps[s] = next;
-		cell.outerHTML = cellOf(next, s, +cell.dataset.row, true);
+		cell.outerHTML = cellOf(next, s, +cell.dataset.row);
 		stepCells = screen.querySelectorAll(".gb-cell");
 	}
 	function setStyle(n) {
 		styleNo = (n + styles.length) % styles.length; groove = styleGrid(styles[styleNo]);
-		$("gb-steps-wrap").innerHTML = stepsHTML(); $("gb-style").textContent = styles[styleNo].name;
-		$("gb-bars").textContent = groove.bars + (groove.bars === 1 ? " bar" : " bars");
-		stepCells = screen.querySelectorAll(".gb-cell");
+		renderGroove();
 		if (playing) { setPlaying(false); setPlaying(true); }
 		refreshLoupe(true);
 	}
@@ -1668,6 +1699,8 @@ function qrSVG(text) {
 	screen.insertBefore(heroShot, chip);
 	var sv = $("sv"), lib = $("lib"), cols = $("sv-cols"), srcWeb = $("src-web");
 	libReset(); renderEdLine();
+	var stepCells = []; renderGroove();
+	$("gb-pass").textContent = gridRepeat > 1 ? UI.backing_section_passes.replace("%1$d", gridRepeat) : "";
 
 	// ---------- Transposition, scales, and everything that follows the key ----------
 	var selectedChord = songChords[0], scaleKind = 0, bpm = songTempo, refHz = 440;
@@ -1842,17 +1875,23 @@ function qrSVG(text) {
 
 	// ---------- The backing's playhead, shared by the song's grid and the Groovebox ----------
 	var playing = false, tickNo = 0, timer = null;
-	var gridCells = screen.querySelectorAll(".sv-bar-cell, .gb-lane div"), stepCells = screen.querySelectorAll(".gb-cell");
+	var gridCells = screen.querySelectorAll(".sv-bar-cell, .gb-bar");
 	function tick() {
 		var bar = Math.floor(tickNo / groove.res) % gridBars.length, step = tickNo % groove.steps;
 		gridCells.forEach(function (c) { c.classList.toggle("now", +c.dataset.bar === bar); });
 		stepCells.forEach(function (c) { c.classList.toggle("now", +c.dataset.step === step); });
+		// The bar fills as its beats are heard, and the section's head counts its passes.
+		var done = Math.floor(tickNo / groove.res), pass = Math.floor(done / gridBars.length) % gridRepeat;
+		$("gb").style.setProperty("--p", ((tickNo % groove.res + 1) / groove.res * 100) + "%");
+		$("gb-sec").style.setProperty("--p", ((done % gridBars.length + 1) / gridBars.length * 100) + "%");
+		$("gb-pass").textContent = UI.backing_section_pass.replace("%1$d", pass + 1).replace("%2$d", gridRepeat);
 		tickNo++;
 	}
 	function setPlaying(on) {
 		playing = on; clearInterval(timer);
-		screen.querySelectorAll(".gb-play").forEach(function (p) { p.textContent = on ? "■" : "▶"; });
-		screen.querySelectorAll(".sv-gridplay").forEach(function (p) { p.innerHTML = APP.icon(on ? "stop" : "play"); });
+		$("gb").classList.toggle("playing", on); $("gb").style.setProperty("--beat", (60 / songTempo) + "s");
+		if (!on) $("gb-pass").textContent = gridRepeat > 1 ? UI.backing_section_passes.replace("%1$d", gridRepeat) : "";
+		screen.querySelectorAll(".gb-play, .sv-gridplay").forEach(function (p) { p.innerHTML = APP.icon(on ? "stop" : "play"); });
 		sv.classList.toggle("ticking", on || sheet === "metronome");
 		if (on) { tick(); timer = setInterval(tick, 60000 / songTempo / (groove.res / beatsPerBar)); }
 		else { tickNo = 0; gridCells.forEach(function (c) { c.classList.remove("now"); }); stepCells.forEach(function (c) { c.classList.remove("now"); }); }
@@ -1870,13 +1909,9 @@ function qrSVG(text) {
 			if (card) { selectedShape = +card.dataset.i; renderShapes(); }
 		}
 		if (key === "backing") {
-			var cell = t.closest(".gb-cell[data-live]");
+			var cell = t.closest(".gb-cell");
 			if (cell) cycleStep(cell);
 			if (t.closest("#gb-style")) setStyle(styleNo + 1);
-		}
-		if (key === "share" && current.dataset.tab === "setlist") {
-			var row = t.closest(".sl-row");
-			if (row) $("sl").querySelectorAll(".sl-row").forEach(function (r) { r.classList.toggle("cur", r === row); });
 		}
 	});
 
@@ -2270,7 +2305,7 @@ function qrSVG(text) {
 		var key = ch.dataset.key, tab = ch.dataset.tab;
 		// A narrow window shows the app's phone layout, but for the chapter about columns and the printed page.
 		var narrow = narrowQuery.matches;
-		if (key === "backing") return tab === "groove" ? ["groove", "laptop"] : ["song", narrow ? "phone" : "tablet"];
+		if (key === "backing") return tab === "groove" ? ["groove", "phone"] : ["song", narrow ? "phone" : "tablet"];
 		if (key === "share") return tab === "link" ? ["song", "phone"] : tab === "pdf" ? ["pdf", "tablet"] : ["setlist", "phone"];
 		if (key === "read") return ["song", ch.dataset.shape];
 		return [ch.dataset.screen, narrow ? "phone" : ch.dataset.shape];

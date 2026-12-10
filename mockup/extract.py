@@ -77,7 +77,7 @@ wanted = [
 	"backing_groove_titled", "backing_steps_triplets", "backing_steps_sixteenths", "song_editor_insert_tempo",
 	"backing_section_untitled", "backing_section_passes", "backing_section_pass", "backing_add_section",
 	# Setlists and imports
-	"setlists_total_duration", "tools", "songs_new_song", "songs_import", "import_from_web", "import_paste",
+	"setlists_total_duration", "setlists_total_duration_minimum", "setlists_countdown_tomorrow", "setlists_choose_songs", "tools", "songs_new_song", "songs_import", "import_from_web", "import_paste",
 ]
 ui = {key: english[key] for key in wanted if key in english}
 # Plurals, each as its "one" and "other" forms.

@@ -924,6 +924,9 @@ var CAMPFIRE = {
 		"backing_section_pass": "%1$d / %2$d",
 		"backing_add_section": "Add section",
 		"setlists_total_duration": "%1$s running time",
+		"setlists_total_duration_minimum": "%1$s+",
+		"setlists_countdown_tomorrow": "Tomorrow",
+		"setlists_choose_songs": "Choose songs",
 		"tools": "Tools",
 		"songs_new_song": "New song",
 		"backing_pattern_bars": [
