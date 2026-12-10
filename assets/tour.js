@@ -840,7 +840,7 @@ function qrSVG(text) {
 	function lbtn(act, label, cls) { return '<button type="button" class="lbtn' + (cls ? " " + cls : "") + '" data-act="' + act + '">' + label + '</button>'; }
 	function loupeSpec(ch) {
 		var key = ch.dataset.key, tab = ch.dataset.tab;
-		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">Drag the chords</p><div class="ld-line" id="ld-line"></div><div class="ld-foot"><p class="hint" id="ld-hint"></p><button type="button" class="lbtn primary" id="ld-save">' + UI.save + '</button></div>', bind: bindEditor };
+		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">Drag the chords</p><div class="ld-line" id="ld-line"></div><div class="ld-foot"><button type="button" class="lbtn primary" id="ld-save">' + UI.save + '</button></div>', bind: bindEditor };
 		if (key === "read") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">Text size</p><div class="loupe-row">' + lbtn("size-", "A−") + '<span class="lval" id="lv">' + Math.round(textSizes[sizeIndex] * 100) + '%<small>' + textCols() + '</small></span>' + lbtn("size+", "A+") + '</div>' };
 		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">Transpose</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">Key of <b>' + keyName(spell(keyIndex())) + '</b><small>' + (offset ? "Written in " + keyName(meta.key) : "As written") + '</small></span>' + lbtn("key+", "+") + '</div>' +
 			'<p class="loupe-label" style="margin-top:14px">Chords as</p><div class="lchips three">' + notations.map(function (n) { return '<button type="button" data-act="notation" data-n="' + n[0] + '" aria-pressed="' + (n[0] === chordNotation) + '">' + n[1] + '</button>'; }).join("") + '</div>' };
@@ -928,9 +928,7 @@ function qrSVG(text) {
 	function bindEditor() {
 		var line = $("ld-line"), floating = null;
 		function hint() {
-			var right = edFix.at === edHome, saved = lineSource(edLine) === edSaved;
-			$("ld-hint").textContent = !right ? "The " + tr(edFix.name) + " belongs on the “s” of “sweet”." : saved ? "Saved. Watch the phone." : "That’s it. Now save, and watch the phone.";
-			$("ld-save").disabled = saved;
+			$("ld-save").disabled = lineSource(edLine) === edSaved;
 		}
 		function place() {
 			line.innerHTML = edLine.text.split("").map(function (ch, i) { return '<span class="ch" data-i="' + i + '">' + esc(ch) + '</span>'; }).join("") + '<span class="ch end"></span>';

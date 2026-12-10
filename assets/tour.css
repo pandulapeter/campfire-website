@@ -664,7 +664,7 @@ html, body { overflow-x: clip; }
 .ld-chord.held { visibility: hidden; }
 .ld-chord.wrong { animation: nudge 1.4s ease-in-out infinite; }
 .ld-float { position: absolute; top: 2px; z-index: 2; border-radius: 4px; background: var(--secondary-container); color: var(--on-secondary-container); font: 700 20px var(--sans); pointer-events: none; box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.35); }
-.ld-foot { display: flex; align-items: center; gap: 14px; }
+.ld-foot { display: flex; align-items: center; justify-content: flex-end; gap: 14px; }
 @media (max-width: 480px) { .ld-line { font-size: 16px; } .ld-chip { font-size: 15px; } }
 .ld-foot .hint { flex: 1; margin: 0; }
 .ld-foot .lbtn { font-size: 15px; }
