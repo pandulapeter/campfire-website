@@ -328,7 +328,7 @@ html, body { overflow-x: clip; }
 .panel[hidden] { display: none; }
 .panel .lead { margin-top: 0; }
 /* The last chapter has room for all of its tabs' text at once, since it is as tall as the device beside it: each part
-   under its own name, the one on the device in full and the others dimmed, picked with a click. Narrow windows keep the tabs. */
+   under its own name, the one on the device in full and the others dimmed and cut to a sentence, picked with a click. Narrow windows keep the tabs. */
 .pick { display: none; margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; }
 .pick button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; text-align: start; }
 @media (min-width: 861px) {
@@ -337,6 +337,8 @@ html, body { overflow-x: clip; }
 	.chapter[data-key="share"] .panel, .chapter[data-key="share"] .panel[hidden] { display: block !important; position: relative; margin: 0 0 8px -18px; padding: 12px 0 2px 18px; border-inline-start: 2px solid var(--primary); transition: opacity 0.3s, border-color 0.3s; }
 	.chapter[data-key="share"] .panel[hidden] { opacity: 0.5; border-color: transparent; cursor: pointer; }
 	.chapter[data-key="share"] .panel[hidden]:hover { opacity: 0.8; }
+	/* Only the part on the device has its details; the others are their name and one sentence. */
+	.chapter[data-key="share"] .panel[hidden] :is(.points, .steps) { display: none; }
 	.chapter[data-key="share"] .panel .lead { font-size: 16px; margin-bottom: 8px; }
 	.chapter[data-key="share"] .panel .points { font-size: 15px; margin: 0 0 10px; }
 	.chapter[data-key="share"] .steps { margin: 12px 0; gap: 6px; }
