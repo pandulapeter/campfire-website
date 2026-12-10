@@ -208,6 +208,12 @@ function qrSVG(text) {
 	var shownSongs = CAMPFIRE.library.filter(function (s) { return imported.indexOf(s[0]) === -1; });
 	// The cover of the app's demo songs is its icon, which the site has at the size the lists draw it.
 	var demoCover = ASSETS + "icon-192.png";
+	// A song's cover as the screenshot library has it (Amazing Grace's, as the hero shows it), else the demo songs' own.
+	function coverOf(title) {
+		var row = CAMPFIRE.library.filter(function (x) { return x[0] === title; })[0];
+		return row && row[6] ? ASSETS + "covers/" + row[6] : demoCover;
+	}
+	var songCover = coverOf(meta.title);
 	function byArtist(a, b) { return a[1].toLowerCase() < b[1].toLowerCase() ? -1 : a[1].toLowerCase() > b[1].toLowerCase() ? 1 : a[0].toLowerCase() < b[0].toLowerCase() ? -1 : 1; }
 	function tempoText(s) { return s[3] ? ui("song_details_tempo", s[3]) + (s[4] && s[4] !== "4/4" ? " · " + s[4] : "") : ""; }
 	// A tag's pill: the label outline, filled in the tag's own color (TagIcon.kt), its light or dark half by the scheme.
@@ -251,7 +257,7 @@ function qrSVG(text) {
 	// A song arrives in its place among its artist's, and the list scrolls to it, as the app shows a song it imported.
 	function addRow(s) {
 		s = s.slice();
-		if (s.length < 7) { while (s.length < 5) s.push(""); s[5] = []; s[6] = demoCover; }
+		if (s.length < 7) { while (s.length < 5) s.push(""); s[5] = []; s[6] = coverOf(s[0]); }
 		if (s[0] === meta.title) { s[3] = meta.tempo; s[4] = meta.time; }
 		if (!shownSongs.some(function (x) { return x[0] === s[0]; })) shownSongs.push(s);
 		shownSongs.sort(byArtist);
@@ -335,7 +341,7 @@ function qrSVG(text) {
 		return h + '<span class="ae-add">' + APP.icon("add") + UI.visual_add_line + '</span></div>';
 	}
 	function editorHTML() {
-		var h = '<div class="ed ae"><div class="ae-bar"><span class="ap-ib">' + APP.icon("close") + '</span><span class="ap-cover" style="background-image:url(' + demoCover + ')"></span>' +
+		var h = '<div class="ed ae"><div class="ae-bar"><span class="ap-ib">' + APP.icon("close") + '</span><span class="ap-cover" style="background-image:url(' + songCover + ')"></span>' +
 			'<span class="ap-title"><b>' + esc(meta.title) + '</b><span>' + esc(meta.artist) + '</span></span>' +
 			'<span class="ap-ib off" id="ed-undo" title="' + UI.song_editor_undo + '">' + APP.icon("undo") + '</span><span class="ap-ib off" title="' + UI.song_editor_redo + '">' + APP.icon("redo") + '</span>' +
 			'<span class="ap-ib off" id="ed-save" title="' + UI.save + '">' + APP.icon("save") + '</span><span class="ap-ib">' + APP.icon("more") + '</span></div>' +
@@ -413,7 +419,7 @@ function qrSVG(text) {
 	}
 	function songHTML() {
 		var h = '<div class="sv ap-song" id="sv"><div class="ap-bar">' +
-			'<span class="ap-ib">' + APP.icon("back") + '</span><span class="ap-cover" style="background-image:url(' + demoCover + ')"></span>' +
+			'<span class="ap-ib">' + APP.icon("back") + '</span><span class="ap-cover" style="background-image:url(' + songCover + ')"></span>' +
 			'<span class="ap-title"><b>' + esc(meta.title) + APP.icon("expand", "chev") + '</b><span>' + esc(meta.artist) + '</span></span>' +
 			'<span class="ap-key sv-key">' + keyChip(songKey, "k") + '</span>' +
 			'<span class="ap-ib ap-star">' + APP.icon("setlists_outline") + '</span><span class="ap-ib sv-size" id="sv-more">' + APP.icon("more") + '</span>' + menuHTML() + '</div>' +
@@ -958,7 +964,7 @@ function qrSVG(text) {
 	col.appendChild(syncCard);
 	function phoneHTML() {
 		return '<p class="src-label">' + word("source-phone") + '</p><div class="sync-phone"><div class="sync-screen ap-song">' +
-			'<div class="ap-bar"><span class="ap-ib">' + APP.icon("back") + '</span><span class="ap-title"><b>' + esc(meta.title) + '</b><span>' + esc(meta.artist) + '</span></span></div>' +
+			'<div class="ap-bar"><span class="ap-ib">' + APP.icon("back") + '</span><span class="ap-cover" style="background-image:url(' + songCover + ')"></span><span class="ap-title"><b>' + esc(meta.title) + '</b><span>' + esc(meta.artist) + '</span></span></div>' +
 			'<div class="sv-cols">' + sectionHead(UI.song_editor_section_verse + " 1") + '<div id="sync-lines">' + linesHTML() + '</div></div></div></div>';
 	}
 	function linesHTML() { return [phoneLine].concat(verses[0].slice(1)).map(lyricLine).join(""); }
@@ -997,7 +1003,7 @@ function qrSVG(text) {
 	// preview with its Import card.
 	function imBar(lead, title, sub, big, actions) {
 		return '<div class="ap-bar"><span class="ap-ib">' + APP.icon(lead) + '</span>' + (big ? '<span class="xs-title"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>' :
-			'<span class="ap-cover" style="background-image:url(' + demoCover + ')"></span><span class="ap-title"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>') + (actions || "") + '</div>';
+			'<span class="ap-cover" style="background-image:url(' + coverOf(title) + ')"></span><span class="ap-title"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>') + (actions || "") + '</div>';
 	}
 	function imShow(html) { $("im").innerHTML = html; lib.classList.add("im-open"); }
 	function imProgress(title, from, phase, count) {
