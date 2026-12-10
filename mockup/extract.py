@@ -77,12 +77,13 @@ wanted = [
 	"backing_groove_titled", "backing_steps_triplets", "backing_steps_sixteenths", "song_editor_insert_tempo",
 	"backing_section_untitled", "backing_section_passes", "backing_section_pass", "backing_add_section",
 	# Setlists and imports
+	"songs_create_song", "import_progress_reading_page", "import_review_from", "songs_paste_converted", "import_loading_title", "import_progress_reading", "import_progress_title", "import_progress_importing", "import_progress_count", "import_progress_wait", "import_preview_title", "import_preview_imported", "cancel",
 	"setlists_total_duration", "setlists_total_duration_minimum", "setlists_countdown_tomorrow", "setlists_choose_songs", "tools", "songs_new_song", "songs_import", "import_from_web", "import_paste",
 ]
 ui = {key: english[key] for key in wanted if key in english}
 # Plurals, each as its "one" and "other" forms.
 plurals = {name: dict(re.findall(r'<item quantity="(\w+)">(.*?)</item>', body, re.S)) for name, body in re.findall(r'<plurals name="(\w+)">(.*?)</plurals>', (resources / "values/strings.xml").read_text(), re.S)}
-for key in ("backing_pattern_bars", "setlists_countdown_in_days"):
+for key in ("backing_pattern_bars", "setlists_countdown_in_days", "import_result_songs", "import_result_setlists"):
 	if key in plurals:
 		ui[key] = [plurals[key].get("one", plurals[key]["other"]), plurals[key]["other"]]
 ui.update({key: value for key, value in english.items() if key.startswith("scale_") and "_family" not in key and not key.startswith("scale_family")})

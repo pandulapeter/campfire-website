@@ -105,10 +105,6 @@ html, body { overflow-x: clip; }
 	.screen[data-ch="backing"] .gb-cell:hover b { filter: brightness(0.92); }
 }
 
-.chip { position: absolute; z-index: 8; top: 12px; left: 50%; transform: translateX(-50%); padding: 6px 14px; border-radius: 16px; background: var(--primary); color: var(--on-primary); font: 700 13px/1.3 var(--sans); white-space: nowrap; opacity: 0; transition: opacity 0.3s; pointer-events: none; }
-.device[data-shape="phone"] .chip { top: 9%; }
-.chip.on { opacity: 1; }
-
 /* ---------- The fake chords website (always a white web page, whatever the theme) ---------- */
 .web { position: absolute; inset: 0; display: flex; flex-direction: column; background: #fff; color: #222; font-family: Arial, Helvetica, sans-serif; font-size: calc(var(--u) * 13); }
 .web.instant, .web.instant * { transition: none !important; }
@@ -156,16 +152,6 @@ html, body { overflow-x: clip; }
 .junk { transition: transform 0.7s cubic-bezier(.5,0,.75,0), opacity 0.6s; }
 .web.clean .junk { transform: translateY(70cqh) rotate(var(--rot, 4deg)); opacity: 0; }
 .web.clean .browser-only { opacity: 0; transition: opacity 0.4s 0.6s; }
-/* Campfire's import bar, rising over the page with the address pasted in */
-.importer { position: absolute; z-index: 6; left: 50%; bottom: calc(var(--u) * 120); width: calc(var(--u) * 820); max-width: 94%; translate: -50% 0; display: flex; align-items: center; gap: calc(var(--u) * 16); padding: calc(var(--u) * 20) calc(var(--u) * 20) calc(var(--u) * 20) calc(var(--u) * 26); border-radius: calc(var(--u) * 26); background: var(--container-low); color: var(--on-background); font-family: var(--sans); font-size: calc(var(--u) * 20); box-shadow: 0 calc(var(--u) * 10) calc(var(--u) * 40) rgb(0 0 0 / 0.25); transform: translateY(140%); opacity: 0; transition: transform 0.5s cubic-bezier(.2,0,0,1), opacity 0.3s; }
-.importer img { width: calc(var(--u) * 40); height: calc(var(--u) * 40); }
-.importer .field { flex: 1; min-width: 0; padding: calc(var(--u) * 10) calc(var(--u) * 14); border-radius: calc(var(--u) * 10); box-shadow: inset 0 0 0 1px var(--outline-variant); background: var(--background); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--muted); }
-.importer .field.filled { color: var(--on-background); }
-.importer .go { padding: calc(var(--u) * 10) calc(var(--u) * 20); border-radius: calc(var(--u) * 20); background: var(--primary); color: var(--on-primary); font-weight: 700; white-space: nowrap; transition: transform 0.15s; }
-.importer .go.press { transform: scale(0.92); }
-.web.importing .importer { transform: none; opacity: 1; }
-.web.clean .importer { transform: translateY(140%); opacity: 0; transition-delay: 0.2s; }
-
 /* ---------- The song view, modelled on the app's ---------- */
 .sv { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--background); color: var(--on-background); font-family: var(--sans); --ts: 1; overflow: hidden; }
 .sv-bar { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 12); height: calc(var(--u) * 56); padding: 0 calc(var(--u) * 14); }
@@ -281,7 +267,7 @@ html, body { overflow-x: clip; }
 
 @media (prefers-reduced-motion: reduce) {
 	:root { transition: none; }
-	.device, .device .screen, .device .base, .layer, .chip, .chapter, .junk, .late, .importer, .web .browser-only, .sheet, .scrim, .sv-cols { transition: none !important; }
+	.device, .device .screen, .device .base, .layer, .chapter, .junk, .late, .web .browser-only, .sheet, .scrim, .sv-cols { transition: none !important; }
 	.sv.ticking .sv-dock .dots i, .sv.ticking .mt-beats i { animation: none; }
 }
 
@@ -293,13 +279,13 @@ html, body { overflow-x: clip; }
 	.device .base, .device[data-shape="phone"] .screen::after { display: none; }
 	/* A phone-shaped screen here is a window on the app at nearly its real size, so it has no status bar or home
 	   indicator to keep clear of. The wider shapes keep enough of their width to show their columns. */
-	.device[data-shape="phone"] :is(.sv-bar, .ap-bar, .ae-bar) { margin-top: 0; }
-	.device[data-shape="phone"] .ls .lib-main { padding-top: 0; }
-	.device[data-shape="phone"] .ls-list { padding-top: calc(var(--u) * 56); }
-	.device[data-shape="phone"] .ls-bar { top: 0; }
-	.device[data-shape="phone"] .ls-bottom { height: calc(var(--u) * 64); padding-bottom: 0; }
-	.device[data-shape="phone"] .ap-panel { padding-bottom: calc(var(--u) * 8); }
-	.device[data-shape="phone"] .sheet.cs { padding-bottom: 0; }
+	.device-col .device[data-shape="phone"] :is(.sv-bar, .ap-bar, .ae-bar) { margin-top: 0; }
+	.device-col .device[data-shape="phone"] .ls .lib-main { padding-top: 0; }
+	.device-col .device[data-shape="phone"] .ls-list { padding-top: calc(var(--u) * 56); }
+	.device-col .device[data-shape="phone"] .ls-bar { top: 0; }
+	.device-col .device[data-shape="phone"] .ls-bottom { height: calc(var(--u) * 64); padding-bottom: 0; }
+	.device-col .device[data-shape="phone"] .ap-panel { padding-bottom: calc(var(--u) * 8); }
+	.device-col .device[data-shape="phone"] .sheet.cs { padding-bottom: 0; }
 	.device[data-shape="tablet"] .screen { --logical: 1000; }
 	.device[data-shape="laptop"] .screen { --logical: 1400; }
 	.tour-copy { padding: 8px 0 30vh; }
@@ -351,15 +337,6 @@ html, body { overflow-x: clip; }
 .lib-row .t span { font-size: calc(var(--u) * 12); color: var(--muted); }
 .lib-row.new .t span { color: inherit; opacity: 0.8; }
 .lib-row .key { font-size: calc(var(--u) * 12); font-weight: 700; color: var(--chord); }
-.lib .importer { bottom: calc(var(--u) * 40); }
-.lib.importing .importer { transform: none; opacity: 1; }
-.drop { position: absolute; z-index: 5; inset: calc(var(--u) * 14); display: grid; place-items: center; border-radius: calc(var(--u) * 20); border: calc(var(--u) * 3) dashed var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); font-weight: 700; font-size: calc(var(--u) * 22); opacity: 0; transition: opacity 0.25s; pointer-events: none; }
-.lib.dropping .drop { opacity: 1; }
-.progress { position: absolute; z-index: 6; left: 50%; bottom: calc(var(--u) * 40); width: calc(var(--u) * 480); max-width: 90%; translate: -50% 0; padding: calc(var(--u) * 18) calc(var(--u) * 22); border-radius: calc(var(--u) * 20); background: var(--container-low); box-shadow: 0 calc(var(--u) * 10) calc(var(--u) * 40) rgb(0 0 0 / 0.25); font-size: calc(var(--u) * 15); font-weight: 700; opacity: 0; transform: translateY(40%); transition: opacity 0.3s, transform 0.4s cubic-bezier(.2,0,0,1); }
-.progress i { display: block; height: calc(var(--u) * 6); margin-top: calc(var(--u) * 10); border-radius: calc(var(--u) * 3); background: var(--container-high); overflow: hidden; }
-.progress i::after { content: ""; display: block; height: 100%; width: var(--done, 0%); background: var(--primary); transition: width 0.25s; }
-.lib.restoring .progress { opacity: 1; transform: none; }
-
 /* The things songs come in from, as small windows beside the device: clearly something else than this page. */
 .src { position: absolute; z-index: 25; width: var(--w, 300px); container-type: inline-size; opacity: 0; transform: translateY(16px) scale(0.96); transition: opacity 0.35s, transform 0.5s cubic-bezier(.2,0,0,1), left 0.7s cubic-bezier(.5,0,.3,1), top 0.7s cubic-bezier(.5,0,.3,1); pointer-events: none; }
 .src.on { opacity: 1; transform: none; }
@@ -460,7 +437,7 @@ html, body { overflow-x: clip; }
 	.ld-line, .ld-chord, .ld-float { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.src, .loupe, .ring, .wire, .ld-chip, .lib-row, .progress, .drop, .cursor { transition: none !important; animation: none !important; }
+	.src, .loupe, .ring, .wire, .ld-chip, .lib-row, .cursor, .im, .nm, .snack { transition: none !important; animation: none !important; }
 }
 .tabs.auto button.paused::after { animation: none; transform: scaleX(0); }
 .sv[data-sheet="share"] .sheet.share, .sv[data-sheet="link"] .sheet.link { transform: none; }
@@ -650,6 +627,7 @@ html, body { overflow-x: clip; }
 .ld-chord.wrong { animation: nudge 1.4s ease-in-out infinite; }
 .ld-float { position: absolute; top: 2px; z-index: 2; border-radius: 4px; background: var(--secondary-container); color: var(--on-secondary-container); font: 700 20px var(--sans); pointer-events: none; box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.35); }
 .ld-foot { display: flex; align-items: center; gap: 14px; }
+@media (max-width: 480px) { .ld-line { font-size: 16px; } .ld-chip { font-size: 15px; } }
 .ld-foot .hint { flex: 1; margin: 0; }
 .ld-foot .lbtn { font-size: 15px; }
 .ld-foot .lbtn:disabled { opacity: 0.4; cursor: default; }
@@ -663,6 +641,35 @@ html, body { overflow-x: clip; }
 .sync-screen .sv-cols { padding: 0 calc(var(--u) * 20); font-size: calc(var(--u) * 16); line-height: 1.5; letter-spacing: 0.031em; }
 .sync-screen .ap-line.fresh b { animation: fresh 1.6s ease-out; }
 @keyframes fresh { from { background: var(--primary-container); } }
+
+/* ---------- Imports as the app shows them: the + menu, the Import screen, a new song in the editor, a song's preview ---------- */
+.nm { position: absolute; z-index: 6; top: calc(100% - var(--u) * 4); inset-inline-end: 0; width: calc(var(--u) * 250); padding: calc(var(--u) * 8) 0; border-radius: calc(var(--u) * 16); background: var(--container); color: var(--on-background); box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 10) rgb(0 0 0 / 0.3); opacity: 0; transform: scale(0.9); transform-origin: top right; transition: opacity 0.2s, transform 0.25s cubic-bezier(.2,0,0,1); }
+.lib.menu-open .nm { opacity: 1; transform: none; }
+.ls-fab { transition: transform 0.15s; }
+.ls-fab.press { transform: scale(0.9); }
+.im { position: absolute; z-index: 8; inset: 0; display: flex; flex-direction: column; background: var(--background); color: var(--on-background); font-family: var(--sans); transform: translateX(100%); transition: transform 0.4s cubic-bezier(.2,0,0,1); }
+[dir="rtl"] .im { transform: translateX(-100%); }
+.lib.im-open .im { transform: none; }
+.im .ap-ib.off { opacity: 0.38; }
+.im-prog { margin: auto; width: min(calc(var(--u) * 480), 100%); box-sizing: border-box; padding: calc(var(--u) * 24); display: grid; gap: calc(var(--u) * 12); font: 400 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); }
+.im-prog i { display: block; height: calc(var(--u) * 4); border-radius: calc(var(--u) * 2); background: var(--secondary-container); overflow: hidden; }
+.im-prog i::after { content: ""; display: block; height: 100%; width: var(--done, 0%); border-radius: inherit; background: var(--primary); transition: width 0.2s; }
+.im-prog i.any::after { width: 40%; animation: imrun 1.1s ease-in-out infinite; }
+@keyframes imrun { from { translate: -100% 0; } to { translate: 250% 0; } }
+.im-prog small { font: 400 calc(var(--u) * 12)/calc(var(--u) * 16) var(--sans); color: var(--muted); }
+.im-prog span { font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.im-body { flex: 1; min-height: 0; overflow: hidden; padding: calc(var(--u) * 5) calc(var(--u) * 20); font: 400 calc(var(--u) * 16)/1.5 var(--sans); letter-spacing: 0.031em; }
+.im-card { position: absolute; left: calc(var(--u) * 8); right: calc(var(--u) * 8); bottom: calc(var(--u) * 8); max-width: calc(var(--u) * 720); margin: 0 auto; display: flex; align-items: center; gap: calc(var(--u) * 12); padding: calc(var(--u) * 12) calc(var(--u) * 16); border-radius: calc(var(--u) * 16); background: var(--secondary-container); color: var(--on-secondary-container); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); transition: transform 0.3s, opacity 0.3s; }
+.im-card.gone { transform: translateY(120%); opacity: 0; }
+.im-card b { flex: 1; font-weight: 500; }
+.im-btn { flex: none; display: inline-flex; align-items: center; gap: calc(var(--u) * 8); height: calc(var(--u) * 40); padding: 0 calc(var(--u) * 24) 0 calc(var(--u) * 16); border-radius: calc(var(--u) * 20); background: var(--primary); color: var(--on-primary); transition: transform 0.15s; }
+.im .im-btn .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
+.im-btn.press { transform: scale(0.93); }
+.device[data-shape="phone"] .im-card { bottom: calc(var(--u) * 34); }
+.snack { position: absolute; z-index: 9; left: 50%; bottom: calc(var(--u) * 16); translate: -50% 0; width: max-content; max-width: min(calc(100% - var(--u) * 32), calc(var(--u) * 600)); box-sizing: border-box; padding: calc(var(--u) * 14) calc(var(--u) * 16); border-radius: calc(var(--u) * 4); background: var(--on-background); color: var(--background); font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); letter-spacing: 0.016em; box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 8) rgb(0 0 0 / 0.3); opacity: 0; transform: translateY(30%); transition: opacity 0.25s, transform 0.3s; pointer-events: none; }
+.snack.on { opacity: 1; transform: none; }
+.device[data-shape="phone"] .snack { bottom: calc(var(--u) * 40); }
+@media (max-width: 860px) { .device[data-shape="phone"] .snack { bottom: calc(var(--u) * 12); } .device[data-shape="phone"] .im-card { bottom: calc(var(--u) * 8); } }
 
 /* ---------- The Backing screen, the Groovebox (feature-backing, song-view's workbench and chart) ---------- */
 .gb { position: absolute; inset: 0; display: flex; background: var(--background); color: var(--on-background); font-family: var(--sans); }
@@ -732,6 +739,7 @@ html, body { overflow-x: clip; }
 .ap-ib.press { background: color-mix(in srgb, var(--on-background) 14%, transparent); }
 .xm { position: absolute; z-index: 6; top: calc(100% - var(--u) * 8); inset-inline-end: calc(var(--u) * 8); width: calc(var(--u) * 280); padding: calc(var(--u) * 8) 0; border-radius: calc(var(--u) * 16); background: var(--container); color: var(--on-background); box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 10) rgb(0 0 0 / 0.3); opacity: 0; transform: scale(0.9); transform-origin: top right; transition: opacity 0.2s, transform 0.25s cubic-bezier(.2,0,0,1); pointer-events: none; }
 .sv.menu-open .xm { opacity: 1; transform: none; }
+.nm .ic { color: var(--muted); }
 .xm-item { display: flex; align-items: center; gap: calc(var(--u) * 12); height: calc(var(--u) * 48); margin: 0 calc(var(--u) * 4); padding: 0 calc(var(--u) * 8); border-radius: calc(var(--u) * 12); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); transition: background-color 0.2s; }
 .xm-item .ic { color: var(--muted); }
 .xm-item.press { background: color-mix(in srgb, var(--on-background) 12%, transparent); }
@@ -899,7 +907,7 @@ html, body { overflow-x: clip; }
 <div class="wrap">
 <main id="main">
 	<div class="hero">
-		<p class="mock-banner">Design mockup, round 6. The device shows HTML stand-ins laid out as the app lays them out, drawn from its own colors, words, songs, covers, styles, chord shapes, and scales.</p>
+		<p class="mock-banner">Design mockup, round 7. The device shows HTML stand-ins laid out as the app lays them out, drawn from its own colors, words, songs, covers, styles, chord shapes, and scales.</p>
 		<p class="cue">Setlists&nbsp;<span>·</span> Metronome&nbsp;<span>·</span> Tuner&nbsp;<span>·</span> Chords&nbsp;<span>·</span> Scales&nbsp;<span>·</span> Backing</p>
 		<div>
 			<h1>A free songbook for your lyrics and chords.</h1>
@@ -1124,7 +1132,7 @@ html, body { overflow-x: clip; }
 </footer>
 </div>
 
-<script src="campfire-data.js?7b"></script>
+<script src="campfire-data.js?7c"></script>
 <script src="campfire-staves.js"></script>
 <script src="app-ui.js?7"></script>
 <script>
@@ -1347,11 +1355,11 @@ function qrSVG(text) {
 	var libCount = 0;
 	function libHTML() {
 		return '<div class="lib ls" id="lib"><nav class="ls-rail">' + navItems.map(function (n, i) { return '<span' + (i ? '' : ' class="on"') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>' +
-			'<nav class="ls-bottom">' + [["songs", UI.songs], ["setlists", UI.setlists], ["tools", "Tools"], ["settings", UI.settings]].map(function (n, i) { return '<span' + (i ? '' : ' class="on"') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>' +
+			'<nav class="ls-bottom">' + bottomItems.map(function (n, i) { return '<span' + (i ? '' : ' class="on"') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>' +
 			'<div class="lib-main"><div class="ls-list" id="lib-list"></div><small id="lib-count" hidden></small>' +
-			'<div class="ls-bar"><span class="ls-tools">' + APP.icon("search") + APP.icon("sort") + '<span class="ls-filter">' + APP.icon("filter") + '<i></i></span></span><span class="ls-fab lib-add">' + APP.icon("add") + '</span></div>' +
-			'<div class="importer"><img src="assets/icon.svg" alt=""><span class="field" id="import-field">Paste a web address</span><span class="go" id="import-go">Import</span></div>' +
-			'<div class="drop">Drop to import</div><div class="progress" id="progress">Importing a backup<i></i></div></div></div>';
+			'<div class="ls-bar"><span class="ls-tools">' + APP.icon("search") + APP.icon("sort") + '<span class="ls-filter">' + APP.icon("filter") + '<i></i></span></span><span class="ls-fab lib-add" id="lib-fab">' + APP.icon("add") + '</span>' +
+			'<div class="nm xm-like">' + [["edit", UI.songs_create_song], ["import", UI.import_files], ["content_paste", UI.songs_paste_from_clipboard, "nm-paste"]].map(function (n) { return '<span class="xm-item"' + (n[2] ? ' id="' + n[2] + '"' : '') + '>' + APP.icon(n[0]) + n[1] + '</span>'; }).join("") + '</div></div></div>' +
+			'<div class="im ae ap-song" id="im"></div><div class="snack" id="snack"></div></div>';
 	}
 	function libReset() {
 		shownSongs = CAMPFIRE.library.filter(function (s) { return imported.indexOf(s[0]) === -1; });
@@ -1388,16 +1396,16 @@ function qrSVG(text) {
 			'<div class="junk" style="--rot:-4deg"><div class="late p3"><div class="modal-back"></div><div class="modal"><span class="x">×</span><h4>Never miss a new tab</h4><p>The week’s most popular chords in your inbox.</p><div class="in"></div><div class="go">Subscribe</div></div></div></div></div></div>';
 	}
 	var sources = {
-		web: { label: "A chords website", song: [meta.title, meta.artist, meta.key], html: function () { return '<div class="src-win">' + webHTML() + '</div>'; } },
-		clip: { label: "Text you copied", song: ["Scarborough Fair", "Traditional", "Am"], html: function () {
+		web: { label: "A chords website", song: [meta.title, meta.artist, meta.key], edit: { title: meta.title, artist: meta.artist, key: meta.key, lines: verses[0] }, html: function () { return '<div class="src-win">' + webHTML() + '</div>'; } },
+		clip: { label: "Text you copied", song: ["Scarborough Fair", "Traditional", "Am"], edit: { title: "Scarborough Fair", artist: "Traditional", key: "Am", lines: ["[Am]Are you going to [G]Scarborough [Am]Fair?", "[C]Parsley, [Am]sage, rose[D]mary, and [Am]thyme;", "Re[Am]member me to [C]one who lives [G]there,", "She [Am]once was a [G]true love of [Am]mine."] }, html: function () {
 			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>Notes</span></div><b class="src-copied">Copied</b><pre class="src-text" id="clip-text">Scarborough Fair\n\nAm             G        Am\nAre you going to Scarborough Fair?\nC        Am   D     Am\nParsley, sage, rosemary, and thyme;\nAm          C         G\nRemember me to one who lives there,\n Am      G        Am\nShe once was a true love of mine.</pre></div>'; } },
-		doc: { label: "A PDF", song: [risingSun.meta.title, risingSun.meta.artist, risingSun.meta.key], html: function () {
+		doc: { label: "A PDF", file: "house-of-the-rising-sun.pdf", song: [risingSun.meta.title, risingSun.meta.artist, risingSun.meta.key], edit: { title: risingSun.meta.title, artist: risingSun.meta.artist, key: risingSun.meta.key, lines: firstVerse(risingSun) }, html: function () {
 			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>house-of-the-rising-sun.pdf</span></div><div class="src-pdf"><h6>' + esc(risingSun.meta.title) + '</h6><small>' + esc(risingSun.meta.artist) + ' · ' + risingSun.meta.time + '</small>' + firstVerse(risingSun).map(function (l) { return "<p>" + overLyrics(esc(l), true) + "</p>"; }).join("") + '</div></div>'; } },
-		cho: { label: "A ChordPro file", song: [homeOnTheRange.meta.title, homeOnTheRange.meta.artist, homeOnTheRange.meta.key], html: function () {
+		cho: { label: "A ChordPro file", song: [homeOnTheRange.meta.title, homeOnTheRange.meta.artist, homeOnTheRange.meta.key], edit: { title: homeOnTheRange.meta.title, artist: homeOnTheRange.meta.artist, key: homeOnTheRange.meta.key, lines: firstVerse(homeOnTheRange) }, html: function () {
 			var m = homeOnTheRange.meta, head = ["title", "artist", "key", "capo", "time"].map(function (k) { return "{" + k + ": " + m[k] + "}"; }).join("\n");
 			var verse = firstVerse(homeOnTheRange).map(function (l) { return esc(l).replace(/\[([^\]]+)\]/g, '[<span class="ch">$1</span>]'); }).join("\n");
 			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>home-on-the-range.cho</span></div><pre class="src-text"><span class="cp">' + esc(head) + '\n\n{start_of_verse: Verse 1}</span>\n' + verse + '\n<span class="cp">{end_of_verse}</span></pre></div>'; } },
-		backup: { label: "Another app’s backup", html: function () {
+		backup: { label: "Another app’s backup", file: "Library.sbpbackup", html: function () {
 			return '<div class="src-win"><div class="src-file"><span class="doc"></span><div><b>Library.sbpbackup</b><span>SongbookPro backup · ' + CAMPFIRE.setlist.songs.length + ' songs · 1 set</span></div></div></div>'; } }
 	};
 	var cards = {};
@@ -1952,7 +1960,7 @@ function qrSVG(text) {
 		if (a === "hz-" || a === "hz+") { refHz = clamp(refHz + (a === "hz+" ? 1 : -1), 415, 466); $("tuner-ref").textContent = ui("tuner_reference_pitch_value", refHz); }
 		if (a === "play") setPlaying(!playing);
 		if (a === "style-" || a === "style+") setStyle(styleNo + (a === "style+" ? 1 : -1));
-		refreshLoupe(); chipFor();
+		refreshLoupe();
 	});
 	function applySize() {
 		var ts = textSizes[sizeIndex];
@@ -2095,16 +2103,41 @@ function qrSVG(text) {
 	}
 
 	// ---------- Chapter 1: songs coming in from everywhere, one source after another ----------
-	var srcOrder = ["web", "clip", "doc", "cho", "backup"], srcDur = { web: 8000, clip: 6500, doc: 5500, cho: 5500, backup: 7000 };
+	var srcOrder = ["web", "clip", "doc", "cho", "backup"], srcDur = { web: 10800, clip: 8700, doc: 8600, cho: 7500, backup: 9200 };
 	var importTimers = [], importRunning = false, activeCard = null, cardState = "";
+	// What the app shows of an import (feature-import-report, the song editor, and the song's preview). The Import screen
+	// while it reads or writes; a pasted song open in the editor, unsaved, with what was made of it; a file's song as a
+	// preview with its Import card.
+	function imBar(lead, title, sub, big, actions) {
+		return '<div class="ap-bar"><span class="ap-ib">' + APP.icon(lead) + '</span>' + (big ? '<span class="xs-title"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>' :
+			'<span class="ap-cover" style="background-image:url(' + demoCover + ')"></span><span class="ap-title"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>') + (actions || "") + '</div>';
+	}
+	function imShow(html) { $("im").innerHTML = html; lib.classList.add("im-open"); }
+	function imProgress(title, from, phase, count) {
+		imShow(imBar("clear", title, ui("import_review_from", from), true) + '<div class="im-prog"><b id="im-phase" style="font-weight:400">' + phase + '</b><i id="im-barx"' + (count ? "" : ' class="any"') + '></i>' +
+			(count ? '<small id="im-count"></small><span id="im-file"></span>' : "") + '<small>' + UI.import_progress_wait + '</small></div>');
+	}
+	function imEdit(song) {
+		imShow(imBar("close", song.title, song.artist, false, '<span class="ap-ib off">' + APP.icon("undo") + '</span><span class="ap-ib off">' + APP.icon("redo") + '</span><span class="ap-ib" id="im-save" style="color:var(--primary)">' + APP.icon("save") + '</span><span class="ap-ib">' + APP.icon("more") + '</span>') +
+			'<div class="ae-ctl"><span class="ae-step"><span>−</span><b>' + keyName(song.key) + '</b><span>+</span></span><span class="ae-seg"><span>' + UI.backing_view_text + '</span><span class="on">' + APP.icon("check") + UI.backing_view_visual + '</span><span>' + UI.song_editor_preview + '</span></span></div>' +
+			'<div class="ae-body">' + partHTML(UI.song_editor_section_verse + " 1", song.lines, false) + '</div>');
+	}
+	function imPreview(song) {
+		imShow(imBar("back", song.title, song.artist, false, '<span class="ap-key"><small>Key of</small><b>' + keyName(song.key) + '</b></span><span class="ap-ib">' + APP.icon("more") + '</span>') +
+			'<div class="im-body">' + sectionHead(UI.song_editor_section_verse + " 1") + song.lines.map(lyricLine).join("") + '</div>' +
+			'<div class="im-card" id="im-card"><b>' + UI.import_preview_title + '</b><span class="im-btn" id="im-import">' + APP.icon("import") + UI.import_preview_import + '</span></div>');
+	}
+	var snackTimer;
+	function snack(text) { var el = $("snack"); el.textContent = text; el.classList.add("on"); clearTimeout(snackTimer); snackTimer = setTimeout(function () { el.classList.remove("on"); }, 3200); }
+	function plural(key, n) { return UI[key][n === 1 ? 0 : 1].replace("%1$d", n); }
 	function at(list, ms, fn) { list.push(setTimeout(fn, ms)); }
 	function clearImport() {
 		importTimers.forEach(clearTimeout); importTimers = [];
 		Object.keys(cards).forEach(function (k) { cards[k].className = "src"; });
 		cursor.classList.remove("on");
-		lib.classList.remove("importing", "dropping", "restoring");
+		lib.classList.remove("menu-open", "im-open"); $("lib-fab").classList.remove("press"); $("nm-paste").classList.remove("press");
+		clearTimeout(snackTimer); $("snack").classList.remove("on");
 		srcWeb.className = "web instant"; void srcWeb.offsetWidth; srcWeb.classList.remove("instant");
-		$("import-field").textContent = "Paste a web address"; $("import-field").classList.remove("filled");
 		activeCard = null; cardState = "";
 	}
 	function placeCard() {
@@ -2126,43 +2159,67 @@ function qrSVG(text) {
 		clearImport();
 		if (key === "web") libReset();
 		setTabUI("import", key, true);
-		var T = importTimers, card = cards[key], s = sources[key];
+		var T = importTimers, card = cards[key], s = sources[key], host = "chords-and-tabs.example";
 		activeCard = card; cardState = ""; placeCard();
 		at(T, 50, function () { card.classList.add("on"); });
-		var imported = function () { if (s.song) { addRow(s.song); flashChip("Imported: " + s.song[0]); } };
+		// What is on the clipboard goes in through the + button's menu.
+		var paste = function (t, then) {
+			at(T, t, function () { $("lib-fab").classList.add("press"); });
+			at(T, t + 250, function () { $("lib-fab").classList.remove("press"); lib.classList.add("menu-open"); });
+			at(T, t + 1050, function () { $("nm-paste").classList.add("press"); });
+			at(T, t + 1350, function () { $("nm-paste").classList.remove("press"); lib.classList.remove("menu-open"); then(); });
+		};
+		// The song is saved from the editor, or imported from its preview, and is in the library.
+		var keep = function (t, button, message) {
+			at(T, t, function () { $(button).classList.add("press"); });
+			at(T, t + 300, function () { $(button).classList.remove("press"); if (message) { $("im-card").classList.add("gone"); snack(message); } });
+			at(T, t + (message ? 1300 : 300), function () { lib.classList.remove("im-open"); addRow(s.song); });
+		};
+		// A file is dropped onto the window. The app draws nothing while it hovers.
+		var drop = function (then) {
+			at(T, 700, function () { cursor.classList.add("on"); });
+			at(T, 1100, function () { cardTo("drag"); });
+			at(T, 2100, function () { cursor.classList.remove("on"); cardTo("fly"); });
+			at(T, 2350, then);
+		};
 		if (key === "web") {
 			at(T, 500, function () { srcWeb.classList.add("pop1"); });
 			at(T, 900, function () { srcWeb.classList.add("pop2"); });
 			at(T, 1300, function () { srcWeb.classList.add("pop3"); });
 			at(T, 2200, function () { srcWeb.classList.add("copied"); });
-			at(T, 3200, function () { srcWeb.classList.remove("copied"); lib.classList.add("importing"); });
-			at(T, 3800, function () { var f = $("import-field"); f.textContent = "chords-and-tabs.example/t/traditional/amazing-grace"; f.classList.add("filled"); });
-			at(T, 4500, function () { $("import-go").classList.add("press"); });
-			at(T, 4700, function () { $("import-go").classList.remove("press"); srcWeb.classList.add("clean"); lib.classList.remove("importing"); });
-			at(T, 5600, function () { cardTo("fly"); });
-			at(T, 6100, imported);
+			at(T, 3000, function () { srcWeb.classList.remove("copied"); });
+			paste(3000, function () { imProgress(UI.import_progress_reading_page, host, UI.import_progress_reading); srcWeb.classList.add("clean"); });
+			at(T, 5300, function () { cardTo("fly"); });
+			at(T, 5900, function () { imEdit(s.edit); snack(UI.songs_paste_converted); });
+			keep(8600, "im-save");
 		} else if (key === "clip") {
-			at(T, 900, function () { $("clip-text").innerHTML = "<mark>" + $("clip-text").textContent.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</mark>"; });
+			at(T, 900, function () { $("clip-text").innerHTML = "<mark>" + esc($("clip-text").textContent) + "</mark>"; });
 			at(T, 1700, function () { card.classList.add("copied"); });
-			at(T, 2600, function () { card.classList.remove("copied"); lib.classList.add("importing"); var f = $("import-field"); f.textContent = "Pasted text: Scarborough Fair, 8 lines"; f.classList.add("filled"); });
-			at(T, 3300, function () { $("import-go").classList.add("press"); });
-			at(T, 3500, function () { $("import-go").classList.remove("press"); lib.classList.remove("importing"); cardTo("fly"); $("clip-text").textContent = $("clip-text").textContent; });
-			at(T, 4000, imported);
+			at(T, 2500, function () { card.classList.remove("copied"); });
+			paste(2500, function () { cardTo("fly"); $("clip-text").textContent = $("clip-text").textContent; imEdit(s.edit); snack(UI.songs_paste_converted); });
+			keep(6500, "im-save");
+		} else if (key === "doc") {
+			drop(function () { imProgress(UI.import_loading_title, s.file, UI.import_progress_reading); });
+			at(T, 3600, function () { imPreview(s.edit); });
+			keep(5500, "im-import", UI.import_preview_imported);
+		} else if (key === "cho") {
+			drop(function () { imPreview(s.edit); });
+			keep(4400, "im-import", UI.import_preview_imported);
 		} else {
-			at(T, 700, function () { cursor.classList.add("on"); });
-			at(T, 1100, function () { cardTo("drag"); lib.classList.add("dropping"); });
-			at(T, 2100, function () { cursor.classList.remove("on"); lib.classList.remove("dropping"); cardTo("fly"); });
-			if (key === "backup") {
-				var extra = CAMPFIRE.setlist.songs.slice(0, 6);
-				at(T, 2400, function () { lib.classList.add("restoring"); $("progress").style.setProperty("--done", "0%"); });
-				extra.forEach(function (s2, i) { at(T, 2700 + i * 320, function () { addRow(s2); $("progress").style.setProperty("--done", Math.round((i + 1) / extra.length * 100) + "%"); }); });
-				at(T, 2700 + extra.length * 320 + 300, function () { lib.classList.remove("restoring"); libCount += CAMPFIRE.setlist.songs.length - extra.length; $("lib-count").textContent = libCount + " songs"; flashChip("Imported " + CAMPFIRE.setlist.songs.length + " songs and the setlist " + CAMPFIRE.setlist.title); });
-			} else at(T, 2600, imported);
+			var all = CAMPFIRE.setlist.songs, rows = all.map(function (r) { return CAMPFIRE.library.filter(function (x) { return x[0] === r[0]; })[0] || [r[0], r[1], r[2], r[3], r[4], [], r[5]]; });
+			drop(function () { imProgress(UI.import_loading_title, s.file, UI.import_progress_reading); });
+			at(T, 3300, function () { imProgress(UI.import_progress_title, s.file, UI.import_progress_importing, true); });
+			all.forEach(function (r, i) { at(T, 3400 + i * 190, function () {
+				$("im-barx").style.setProperty("--done", Math.round((i + 1) / all.length * 100) + "%");
+				$("im-count").textContent = UI.import_progress_count.replace("%1$d", i + 1).replace("%2$d", all.length); $("im-file").textContent = r[1] + " - " + r[0];
+			}); });
+			at(T, 3400 + all.length * 190 + 400, function () {
+				lib.classList.remove("im-open"); rows.forEach(function (r) { addRow(r); });
+				snack(plural("import_result_songs", all.length) + " · " + plural("import_result_setlists", 1));
+			});
 		}
 		at(T, srcDur[key], function () { runSource(srcOrder[(srcOrder.indexOf(key) + 1) % srcOrder.length]); });
 	}
-	var chipTimer;
-	function flashChip(text) { chip.textContent = text; chip.classList.add("on"); clearTimeout(chipTimer); chipTimer = setTimeout(function () { chip.classList.remove("on"); }, 2200); }
 	function importStart(key) { importRunning = true; if (reduced.matches) { clearImport(); setTabUI("import", key || "web", false); return; } runSource(key || "web"); }
 	function importStop() { importRunning = false; clearImport(); setTabUI("import", "web", false); }
 
@@ -2182,7 +2239,7 @@ function qrSVG(text) {
 		requestAnimationFrame(function () {
 			// No further than it takes to see the code with its link and date, and never past the code's top.
 			var l = list.getBoundingClientRect(), k = list.clientHeight / l.height, top = (qr.getBoundingClientRect().top - l.top) * k + list.scrollTop, end = (on.getBoundingClientRect().bottom - l.top) * k + list.scrollTop;
-			list.scrollTo({ top: Math.max(0, Math.min(top - 8, end + 16 - list.clientHeight)), behavior: reduced.matches ? "auto" : "smooth" });
+			list.scrollTo({ top: Math.max(0, Math.min(top - 8, end + (narrowQuery.matches ? 84 : 16) - list.clientHeight)), behavior: reduced.matches ? "auto" : "smooth" });
 			refreshLoupe(); followLoupe(900);
 		});
 	}
@@ -2322,17 +2379,9 @@ function qrSVG(text) {
 		sv.style.setProperty("--ts", key === "read" ? textSizes[sizeIndex] : 1);
 		if (key !== "read") page = 0;
 		requestAnimationFrame(showPage);
-		chipFor();
 		refreshLoupe(true);
 		followLoupe(1500);
 	}
-	function chipFor() {
-		if (!current || current.dataset.key === "import") return;
-		var label = current.dataset.key === "tools" && offset ? "Key: " + keyName(meta.key) + " → " + keyName(spell(keyIndex())) : "";
-		if (label) chip.textContent = label;
-		chip.classList.toggle("on", !!label);
-	}
-
 	var queued = false;
 	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; pick(); placeLoupe(); placeCard(); }); } }, { passive: true });
 	addEventListener("resize", function () { fit(); pick(); showPage(); followLoupe(700); });

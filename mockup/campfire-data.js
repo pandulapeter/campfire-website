@@ -923,6 +923,19 @@ var CAMPFIRE = {
 		"backing_section_passes": "×%1$d",
 		"backing_section_pass": "%1$d / %2$d",
 		"backing_add_section": "Add section",
+		"songs_create_song": "Create a song",
+		"import_progress_reading_page": "Reading the page…",
+		"import_review_from": "From %1$s",
+		"songs_paste_converted": "Converted from chords written over the lyrics. Check the title and the artist, then save.",
+		"import_loading_title": "Reading the files",
+		"import_progress_reading": "Reading and converting songs",
+		"import_progress_title": "Importing files",
+		"import_progress_importing": "Adding files to your library",
+		"import_progress_count": "%1$d of %2$d processed",
+		"import_progress_wait": "Please keep Campfire open until the import finishes.",
+		"import_preview_title": "Preview: not in your library yet",
+		"import_preview_imported": "Added to your library",
+		"cancel": "Cancel",
 		"setlists_total_duration": "%1$s running time",
 		"setlists_total_duration_minimum": "%1$s+",
 		"setlists_countdown_tomorrow": "Tomorrow",
@@ -936,6 +949,14 @@ var CAMPFIRE = {
 		"setlists_countdown_in_days": [
 			"In %1$d day",
 			"In %1$d days"
+		],
+		"import_result_songs": [
+			"%1$d song imported",
+			"%1$d songs imported"
+		],
+		"import_result_setlists": [
+			"%1$d setlist imported",
+			"%1$d setlists imported"
 		],
 		"scale_major": "major",
 		"scale_dorian": "Dorian",
