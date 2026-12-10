@@ -897,6 +897,43 @@ var CAMPFIRE = {
 		"settings_sync_connect_dropbox": "Connect Dropbox",
 		"settings_sync_connect_google_drive": "Connect Google Drive",
 		"settings_sync_last_synced_moments_ago": "Last synced successfully moments ago",
+		"songs_choose_setlists": "Choose setlists",
+		"settings_preferences": "Preferences",
+		"song_details_song_info": "About the song",
+		"songs_edit_song": "Edit song file",
+		"songs_delete_song": "Delete song",
+		"songs_share_song": "Share song",
+		"songs_artist_and_title": "%1$s - %2$s",
+		"share_send": "Send link",
+		"print_format_link_description": "Recommended for current and future Campfire users",
+		"print_format_chordpro": "ChordPro",
+		"print_format_chordpro_description": "Standard file format that works with most songbook apps",
+		"print_format_pdf_description": "Best for printing, and for anyone without a songbook app",
+		"share_not_shared_song": "Anyone with the link can open this song straight in Campfire, or in a browser with nothing to install. The link follows your changes: opening it again brings the latest version, while copies already imported stay as they are.",
+		"share_creating": "Creating link…",
+		"share_shared_on": "Shared on %1$s",
+		"share_save_qr_code": "Save QR code",
+		"share_stop": "Stop sharing",
+		"share_link_copied": "Link copied",
+		"backing_groove_titled": "Groove · %1$s",
+		"backing_steps_triplets": "Triplets",
+		"backing_steps_sixteenths": "Sixteenths",
+		"song_editor_insert_tempo": "Tempo",
+		"backing_section_untitled": "Section %1$d",
+		"backing_section_passes": "×%1$d",
+		"backing_section_pass": "%1$d / %2$d",
+		"backing_add_section": "Add section",
+		"setlists_total_duration": "%1$s running time",
+		"tools": "Tools",
+		"songs_new_song": "New song",
+		"backing_pattern_bars": [
+			"%1$s bar",
+			"%1$s bars"
+		],
+		"setlists_countdown_in_days": [
+			"In %1$d day",
+			"In %1$d days"
+		],
 		"scale_major": "major",
 		"scale_dorian": "Dorian",
 		"scale_phrygian": "Phrygian",
@@ -3431,84 +3468,108 @@ var CAMPFIRE = {
 				"Johnny Nash",
 				"D",
 				"123",
-				""
+				"",
+				"8d3223cc84f33deaadbb26ddd43dda1f8744b30d461e12096baaf8af6d5f9d89.jpg",
+				"2:45"
 			],
 			[
 				"What a Wonderful World",
 				"Louis Armstrong",
 				"F",
 				"140",
-				"6/8"
+				"6/8",
+				"106a140faad898cbb2d14ceda936bcad402ee2fe311b0c9ddff7d7957f0b2e88.jpg",
+				"2:21"
 			],
 			[
 				"Walking on Sunshine",
 				"Katrina & The Waves",
 				"Bb",
 				"108",
-				""
+				"",
+				"6a5ced452320ed919720a9f6cb1a402e5da99fb2ea91991eb2e8f2a8501be1ad.jpg",
+				"3:15"
 			],
 			[
 				"Wild World",
 				"Mr. Big",
 				"F",
 				"75",
-				""
+				"",
+				"f3b10b9175d9bbd81fa6da377c94841a3a3c53073950ddde259f426324fb5968.jpg",
+				"3:15"
 			],
 			[
 				"Ring of Fire",
 				"Johnny Cash",
 				"G",
 				"103",
-				""
+				"",
+				"e48edf17dad5a7844504c3029392dacc40fd4239a910e5dbc0e3f84c344fff6c.jpg",
+				"2:38"
 			],
 			[
 				"Proud Mary",
 				"Creedence Clearwater Revival",
 				"D",
 				"120",
-				""
+				"",
+				"b39f1b635f31da83af5391d3bcf8bda5cdd925f666016667266b00bd03fce2a9.jpg",
+				"3:07"
 			],
 			[
 				"How Do You Do",
 				"Roxette",
 				"C",
 				"120",
-				""
+				"",
+				"afed4421afa06463ba12b4efd151811620e57c67309b13d17a15c4c773b5ddab.jpg",
+				"3:09"
 			],
 			[
 				"Crazy Little Thing Called Love",
 				"Queen",
 				"D",
 				"153",
-				""
+				"",
+				"0f207b40507c0fe0e023e7278bd627c026cac4504ab02acd86ed966ee9409d11.jpg",
+				"2:42"
 			],
 			[
 				"Always",
 				"Bon Jovi",
 				"E",
 				"72",
-				""
+				"",
+				"86e3ebf5a00ab6ec32e50f9d4f3607783c56ad2d9b0508de0f0f418373c2df27.jpg",
+				"5:52"
 			],
 			[
 				"Stand by Me",
 				"Ben E. King",
 				"Bb",
 				"120",
-				""
+				"",
+				"35b3bd734553e110cf0a36864d601a6f24a9282f59e0b426509e03c307a5923b.jpg",
+				"2:59"
 			],
 			[
 				"Bed of Roses",
 				"Bon Jovi",
 				"F",
 				"80",
-				""
+				"",
+				"242192f09da84b015c959bde647be1eeb7f83e6b4eddee384d64cda5b3c21478.jpg",
+				"6:33"
 			],
 			[
 				"Uptown Girl",
 				"Billy Joel",
 				"E",
 				"129",
-				""
+				"",
+				"d1174decc726675fd742c6932282b3ebdceb137b4fc457bb174b78e7f2f625b0.jpg",
+				"3:18"
 			]
 		]
 	},
@@ -13030,6 +13091,19 @@ var CAMPFIRE = {
 				}
 			]
 		},
+		"call_split": {
+			"box": [
+				24.0,
+				24.0
+			],
+			"paths": [
+				{
+					"d": "M14,4l2.29,2.29 -2.88,2.88 1.42,1.42 2.88,-2.88L20,10L20,4zM10,4L4,4v6l2.29,-2.29 4.71,4.7L11,20h2v-8.41l-5.29,-5.3z",
+					"fill": true,
+					"stroke": null
+				}
+			]
+		},
 		"campfire": {
 			"box": [
 				24.0,
@@ -13563,6 +13637,19 @@ var CAMPFIRE = {
 			"paths": [
 				{
 					"d": "M15.5,14L20.5,19L19,20.5L14,15.5V14.71L13.73,14.43C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.43,13.73L14.71,14H15.5M9.5,4.5L8.95,4.53C8.71,5.05 8.34,5.93 8.07,7H10.93C10.66,5.93 10.29,5.05 10.05,4.53C9.87,4.5 9.69,4.5 9.5,4.5M13.83,7C13.24,5.97 12.29,5.17 11.15,4.78C11.39,5.31 11.7,6.08 11.93,7H13.83M5.17,7H7.07C7.3,6.08 7.61,5.31 7.85,4.78C6.71,5.17 5.76,5.97 5.17,7M4.5,9.5C4.5,10 4.58,10.53 4.73,11H6.87L6.75,9.5L6.87,8H4.73C4.58,8.47 4.5,9 4.5,9.5M14.27,11C14.42,10.53 14.5,10 14.5,9.5C14.5,9 14.42,8.47 14.27,8H12.13C12.21,8.5 12.25,9 12.25,9.5C12.25,10 12.21,10.5 12.13,11H14.27M7.87,8L7.75,9.5L7.87,11H11.13C11.21,10.5 11.25,10 11.25,9.5C11.25,9 11.21,8.5 11.13,8H7.87M9.5,14.5C9.68,14.5 9.86,14.5 10.03,14.47C10.28,13.95 10.66,13.07 10.93,12H8.07C8.34,13.07 8.72,13.95 8.97,14.47L9.5,14.5M13.83,12H11.93C11.7,12.92 11.39,13.69 11.15,14.22C12.29,13.83 13.24,13.03 13.83,12M5.17,12C5.76,13.03 6.71,13.83 7.85,14.22C7.61,13.69 7.3,12.92 7.07,12H5.17Z",
+					"fill": true,
+					"stroke": null
+				}
+			]
+		},
+		"merge": {
+			"box": [
+				24.0,
+				24.0
+			],
+			"paths": [
+				{
+					"d": "M17,20.41L18.41,19 15,15.59 13.59,17 17,20.41zM7.5,8H11v5.59L5.59,19 7,20.41l6,-6V8h3.5L12,3.5 7.5,8z",
 					"fill": true,
 					"stroke": null
 				}

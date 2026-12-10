@@ -68,8 +68,23 @@ wanted = [
 	"tuner_sharp", "tuner_strings_description", "tuner_target_frequency", "tuner_frequency", "tuner_in_tune",
 	"tuner_reference_pitch_value", "close", "tuner_play_a_note",
 	"settings_sync_connect_dropbox", "settings_sync_connect_google_drive", "settings_sync_last_synced_moments_ago",
+	# The song's menu and the Share song screen
+	"songs_choose_setlists", "settings_preferences", "song_details_song_info", "songs_edit_song", "songs_delete_song",
+	"songs_share_song", "songs_artist_and_title", "share_send", "print_format_link_description", "print_format_chordpro",
+	"print_format_chordpro_description", "print_format_pdf_description", "share_not_shared_song", "share_creating",
+	"share_shared_on", "share_save_qr_code", "share_stop", "share_link_copied",
+	# The Backing screen
+	"backing_groove_titled", "backing_steps_triplets", "backing_steps_sixteenths", "song_editor_insert_tempo",
+	"backing_section_untitled", "backing_section_passes", "backing_section_pass", "backing_add_section",
+	# Setlists and imports
+	"setlists_total_duration", "tools", "songs_new_song", "songs_import", "import_from_web", "import_paste",
 ]
 ui = {key: english[key] for key in wanted if key in english}
+# Plurals, each as its "one" and "other" forms.
+plurals = {name: dict(re.findall(r'<item quantity="(\w+)">(.*?)</item>', body, re.S)) for name, body in re.findall(r'<plurals name="(\w+)">(.*?)</plurals>', (resources / "values/strings.xml").read_text(), re.S)}
+for key in ("backing_pattern_bars", "setlists_countdown_in_days"):
+	if key in plurals:
+		ui[key] = [plurals[key].get("one", plurals[key]["other"]), plurals[key]["other"]]
 ui.update({key: value for key, value in english.items() if key.startswith("scale_") and "_family" not in key and not key.startswith("scale_family")})
 
 
@@ -126,7 +141,7 @@ by_file = {row[5]: row for row in rows}
 
 setlist = json.loads((library / "setlists/friday_night_by_the_lake.setlist.json").read_text())
 setlist = {"title": setlist["title"], "description": setlist.get("description", ""), "date": setlist.get("date"),
-           "songs": [by_file[entry["file"]][:5] for entry in setlist["songs"]]}
+           "songs": [by_file[entry["file"]][:5] + [by_file[entry["file"]][8], directives((library / "songs" / entry["file"]).read_text()).get("duration", "")] for entry in setlist["songs"]]}
 
 
 # ---------- Backing styles, in the order the app offers them ----------
@@ -134,7 +149,7 @@ order = re.findall(r'^\s+"([\w-]+)",$', (app / "presentation/music/src/commonMai
 styles = []
 for style_id in order:
 	text = (resources / "files/backing" / (style_id + ".cho")).read_text()
-	head = re.search(r'\{x_campfire_style: name="(.*?)" time="(.*?)"(?: swing="(.*?)")?\}', text)
+	head = re.search(r'\{x_campfire_(?:groove|style): name="(.*?)" time="(.*?)"(?: swing="(.*?)")?\}', text)
 	tracks = [[header.strip(), steps.strip()] for header, steps in re.findall(r"\{x_campfire_track:\s*([^:]+):\s*(.*?)\}", text)]
 	styles.append({"id": style_id, "name": head[1], "time": head[2], "swing": head[3], "tracks": tracks})
 

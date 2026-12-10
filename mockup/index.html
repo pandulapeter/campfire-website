@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Campfire: home page mockup, round 6</title>
+<title>Campfire: home page mockup, round 7</title>
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <style id="theme-style"></style>
@@ -42,11 +42,12 @@ html, body { overflow-x: clip; }
 @media (min-width: 861px) { .stage .tablet { visibility: hidden; } }
 
 /* The tour: chapters on the left, the device pinned on the right. */
-.tour { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 48px; }
-@media (min-width: 1280px) { .tour { margin-inline-end: -96px; } }
-.tour-copy { grid-column: 1; grid-row: 1; padding: 0 0 16vh; }
+.tour { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1100px); gap: 56px; }
+/* The copy keeps the page's left edge; the device's column runs on to the window's right edge. */
+@media (min-width: 861px) { .tour { margin-inline-end: min(0px, calc((min(1080px, 100vw) - 100vw) / 2 + 8px)); } }
+.tour-copy { grid-column: 1; grid-row: 1; padding: 18vh 0 0; }
 .device-col { grid-column: 2; grid-row: 1; position: sticky; z-index: 20; top: var(--header); align-self: start; height: calc(100vh - var(--header)); display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.chapter { min-height: 96vh; display: flex; flex-direction: column; justify-content: center; transition: opacity 0.4s; }
+.chapter { min-height: 100vh; display: flex; flex-direction: column; justify-content: flex-start; transition: opacity 0.4s; }
 .chapter:not(.active) { opacity: 0.4; }
 .chapter h2 { font-size: clamp(26px, 2.8vw, 34px); letter-spacing: -0.025em; margin: 0 0 14px; }
 .chapter .lead { font-size: 18px; }
@@ -77,7 +78,7 @@ html, body { overflow-x: clip; }
 .device { position: relative; transform-origin: 0 0; --pad: 12px; --r: 48px; --sr: 36px; width: 300px; height: 600px; padding: var(--pad); border-radius: var(--r); background: #ECEBEF; box-shadow: 0 0 0 1px #D3D1D8, inset 0 1px 0 rgb(255 255 255 / 0.6), 0 4px 8px -2px rgb(29 26 35 / 0.2), 0 40px 64px -28px rgb(29 26 35 / 0.28); transition: width 0.6s cubic-bezier(.4,0,.2,1), height 0.6s cubic-bezier(.4,0,.2,1), padding 0.6s, border-radius 0.6s; }
 @media (prefers-color-scheme: dark) { .device { background: #1D1B20; box-shadow: 0 0 0 1px #3A3740, inset 0 1px 0 rgb(255 255 255 / 0.1), 0 4px 8px -2px rgb(0 0 0 / 0.45), 0 40px 64px -28px rgb(0 0 0 / 0.6); } }
 .device[data-shape="laptop"] { padding-bottom: calc(var(--pad) * 1.6); }
-.device .base { position: absolute; left: 50%; top: 100%; width: 116%; height: 14px; transform: translateX(-50%) scaleX(0.6); opacity: 0; border-radius: 0 0 18px 18px / 0 0 12px 12px; background: linear-gradient(#F4F3F6, #E4E3E8 45%, #CFCDD4); box-shadow: 0 0 0 1px #D3D1D8, 0 24px 40px -20px rgb(29 26 35 / 0.3); transition: opacity 0.4s, transform 0.6s; }
+.device .base { position: absolute; left: 50%; top: 100%; width: 110%; height: 14px; transform: translateX(-50%) scaleX(0.6); opacity: 0; border-radius: 0 0 18px 18px / 0 0 12px 12px; background: linear-gradient(#F4F3F6, #E4E3E8 45%, #CFCDD4); box-shadow: 0 0 0 1px #D3D1D8, 0 24px 40px -20px rgb(29 26 35 / 0.3); transition: opacity 0.4s, transform 0.6s; }
 @media (prefers-color-scheme: dark) { .device .base { background: linear-gradient(#4A474F, #2A282E 45%, #18171B); box-shadow: 0 0 0 1px #3A3740; } }
 .device[data-shape="laptop"] .base { opacity: 1; transform: translateX(-50%) scaleX(1); }
 .device .base::before { content: ""; position: absolute; top: 0; left: 43%; width: 14%; height: 40%; border-radius: 0 0 8px 8px; background: #D3D1D8; }
@@ -354,15 +355,19 @@ html, body { overflow-x: clip; }
 	.device-col { position: sticky; top: var(--header); z-index: 20; height: auto; padding: 12px 0 14px; background: var(--background); margin: 0 -16px; gap: 0; }
 	.device { box-shadow: 0 0 0 1px var(--outline-variant) !important; background: var(--outline-variant); }
 	.device .base, .device[data-shape="phone"] .screen::after { display: none; }
-	.device[data-shape="phone"] .sv-bar { margin-top: 0; }
-	.device[data-shape="tablet"] .screen { --logical: 620; }
-	.device[data-shape="laptop"] .screen { --logical: 700; }
-	.gb { --u: calc(100cqw / 1280); }
-	.device[data-shape="phone"] .sl { padding-top: calc(var(--u) * 10); }
-	.device[data-shape="phone"] .lp { padding-top: calc(var(--u) * 70); }
-	.device[data-shape="phone"] .lp-bar { height: calc(var(--u) * 46); padding-top: calc(var(--u) * 14); }
+	/* A phone-shaped screen here is a window on the app at nearly its real size, so it has no status bar or home
+	   indicator to keep clear of. The wider shapes keep enough of their width to show their columns. */
+	.device[data-shape="phone"] :is(.sv-bar, .ap-bar, .ae-bar) { margin-top: 0; }
+	.device[data-shape="phone"] .ls .lib-main { padding-top: 0; }
+	.device[data-shape="phone"] .ls-list { padding-top: calc(var(--u) * 56); }
+	.device[data-shape="phone"] .ls-bar { top: 0; }
+	.device[data-shape="phone"] .ls-bottom { height: calc(var(--u) * 64); padding-bottom: 0; }
+	.device[data-shape="phone"] .ap-panel { padding-bottom: calc(var(--u) * 8); }
+	.device[data-shape="phone"] .sheet.cs { padding-bottom: 0; }
+	.device[data-shape="tablet"] .screen { --logical: 1000; }
+	.device[data-shape="laptop"] .screen { --logical: 1400; }
 	.tour-copy { padding: 8px 0 30vh; }
-	.chapter { min-height: 0; display: block; margin: 0 0 48vh; padding: 20px; border-radius: 20px; background: var(--container-low); border: 1px solid var(--outline-variant); }
+	.chapter { min-height: 0; display: flex; margin: 0 0 36vh; padding: 20px; border-radius: 20px; background: var(--container-low); border: 1px solid var(--outline-variant); }
 	.chapter:first-child { margin-top: 8px; }
 	.chapter:not(.active) { opacity: 1; }
 	.chapter h2 { font-size: 24px; }
@@ -455,9 +460,11 @@ html, body { overflow-x: clip; }
 .ring.on { opacity: 1; }
 .wire { position: absolute; z-index: 24; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
 .wire.on { opacity: 1; }
-.wire line { stroke: var(--primary); stroke-width: 2; stroke-dasharray: 4 5; }
-.loupe { position: absolute; z-index: 26; min-width: 220px; max-width: 400px; padding: 16px 18px 18px; border-radius: 24px; background: var(--background); color: var(--on-background); box-shadow: 0 0 0 2px var(--primary), 0 24px 48px -16px rgb(0 0 0 / 0.4); opacity: 0; transform: scale(0.92); transition: opacity 0.3s, transform 0.35s cubic-bezier(.2,0,0,1); pointer-events: none; font-family: var(--sans); }
-.loupe.on { opacity: 1; transform: none; pointer-events: auto; }
+.wire path { fill: none; stroke: color-mix(in srgb, var(--primary) 70%, transparent); stroke-width: 2; stroke-dasharray: 2 7; stroke-linecap: round; }
+/* It stands under its chapter's copy and scrolls with it; the ring and the wire tie it to its place in the device. */
+.loupe { position: relative; align-self: flex-start; box-sizing: border-box; min-width: 260px; max-width: 100%; margin: 4px 0 24px; padding: 14px 18px 18px; border-radius: 24px; background: var(--background); color: var(--on-background); box-shadow: 0 0 0 2px var(--primary); font-family: var(--sans); }
+.loupe.wide { align-self: stretch; }
+.chapter:not(.active) .loupe { pointer-events: none; }
 .loupe-label { margin: 0 0 12px; font: 700 11px/1.3 var(--mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--primary); }
 .loupe-row { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .lbtn { min-width: 52px; height: 52px; padding: 0 14px; border: 0; border-radius: 26px; background: var(--container-high); color: var(--on-background); font: 700 20px var(--sans); cursor: pointer; }
@@ -467,8 +474,8 @@ html, body { overflow-x: clip; }
 .lval { min-width: 5.5em; text-align: center; font-size: 20px; font-weight: 700; }
 .lval small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); }
 .lval b { color: var(--chord); }
-.lchips { display: flex; flex-direction: column; gap: 8px; }
-.lchips button { height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: var(--container-high); color: var(--on-background); font: 700 15px var(--sans); text-align: start; cursor: pointer; }
+.lchips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.lchips button { height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--container-high); color: var(--on-background); font: 700 15px var(--sans); text-align: start; cursor: pointer; }
 .lchips button[aria-pressed="true"] { background: var(--primary-container); color: var(--on-primary-container); }
 .lbeats { display: flex; gap: 6px; }
 .lbeats i { width: 22px; height: 10px; border-radius: 5px; background: var(--outline-variant); }
@@ -498,7 +505,7 @@ html, body { overflow-x: clip; }
 .ed-line .chip-c.moved { background: var(--primary-container); color: var(--on-primary-container); }
 .ed-line.focus { border-radius: calc(var(--u) * 10); box-shadow: 0 0 0 calc(var(--u) * 8) color-mix(in srgb, var(--primary) 8%, transparent); background: color-mix(in srgb, var(--primary) 8%, transparent); }
 /* In the loupe: the same line, large, with chords that can be dragged */
-.ld-line { position: relative; display: flex; flex-wrap: wrap; padding: 34px 4px 6px; font-size: 22px; white-space: pre; user-select: none; -webkit-user-select: none; touch-action: none; }
+.ld-line { position: relative; display: flex; flex-wrap: wrap; padding: 34px 4px 6px; font-size: 20px; white-space: pre; user-select: none; -webkit-user-select: none; touch-action: none; }
 .ld-line .syl { position: relative; border-radius: 4px; transition: background-color 0.15s; }
 .ld-line .syl.target { background: color-mix(in srgb, var(--primary) 18%, transparent); }
 .ld-chip { position: absolute; top: 0; padding: 2px 9px; border-radius: 8px; background: color-mix(in srgb, var(--chord) 16%, var(--background)); color: var(--chord); font: 700 17px var(--sans); cursor: grab; touch-action: none; white-space: nowrap; box-shadow: 0 0 0 1px color-mix(in srgb, var(--chord) 35%, transparent); transition: left 0.25s cubic-bezier(.2,0,0,1), box-shadow 0.2s; }
@@ -510,11 +517,11 @@ html, body { overflow-x: clip; }
 
 @media (max-width: 860px) {
 	.src { --w: 46%; }
-	.loupe { max-width: calc(100% - 24px); padding: 12px 14px 14px; border-radius: 18px; }
+	.loupe { align-self: stretch; padding: 12px 14px 14px; border-radius: 18px; }
 	.lbtn { min-width: 44px; height: 44px; font-size: 18px; }
 	.loupe .qr-big { width: 150px; height: 150px; }
 	.wire { display: none; }
-	.ld-line { font-size: 18px; }
+	.ld-line, .ld-chord, .ld-float { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.src, .loupe, .ring, .wire, .ld-chip, .lib-row, .progress, .drop, .cursor { transition: none !important; animation: none !important; }
@@ -702,10 +709,10 @@ html, body { overflow-x: clip; }
 .ld-line:has(.ch) { display: block; white-space: pre; padding-top: 34px; }
 .ld-line .ch { position: relative; }
 .ld-line .ch.end { display: inline-block; width: 1px; }
-.ld-chord { position: absolute; top: 2px; color: var(--chord); font: 700 22px var(--sans); cursor: grab; touch-action: none; }
+.ld-chord { position: absolute; top: 2px; color: var(--chord); font: 700 20px var(--sans); cursor: grab; touch-action: none; }
 .ld-chord.held { visibility: hidden; }
 .ld-chord.wrong { animation: nudge 1.4s ease-in-out infinite; }
-.ld-float { position: absolute; top: 2px; z-index: 2; border-radius: 4px; background: var(--secondary-container); color: var(--on-secondary-container); font: 700 22px var(--sans); pointer-events: none; box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.35); }
+.ld-float { position: absolute; top: 2px; z-index: 2; border-radius: 4px; background: var(--secondary-container); color: var(--on-secondary-container); font: 700 20px var(--sans); pointer-events: none; box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.35); }
 .ld-foot { display: flex; align-items: center; gap: 14px; }
 .ld-foot .hint { flex: 1; margin: 0; }
 .ld-foot .lbtn { font-size: 15px; }
@@ -720,6 +727,64 @@ html, body { overflow-x: clip; }
 .sync-screen .sv-cols { padding: 0 calc(var(--u) * 20); font-size: calc(var(--u) * 16); line-height: 1.5; letter-spacing: 0.031em; }
 .sync-screen .ap-line.fresh b { animation: fresh 1.6s ease-out; }
 @keyframes fresh { from { background: var(--primary-container); } }
+
+/* ---------- The song's menu and the Share song screen (feature-export) ---------- */
+.ap-bar { position: relative; z-index: 2; }
+.ap-ib { transition: background-color 0.2s; }
+.ap-ib.press { background: color-mix(in srgb, var(--on-background) 14%, transparent); }
+.xm { position: absolute; z-index: 6; top: calc(100% - var(--u) * 8); inset-inline-end: calc(var(--u) * 8); width: calc(var(--u) * 280); padding: calc(var(--u) * 8) 0; border-radius: calc(var(--u) * 16); background: var(--container); color: var(--on-background); box-shadow: 0 calc(var(--u) * 2) calc(var(--u) * 10) rgb(0 0 0 / 0.3); opacity: 0; transform: scale(0.9); transform-origin: top right; transition: opacity 0.2s, transform 0.25s cubic-bezier(.2,0,0,1); pointer-events: none; }
+.sv.menu-open .xm { opacity: 1; transform: none; }
+.xm-item { display: flex; align-items: center; gap: calc(var(--u) * 12); height: calc(var(--u) * 48); margin: 0 calc(var(--u) * 4); padding: 0 calc(var(--u) * 8); border-radius: calc(var(--u) * 12); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); transition: background-color 0.2s; }
+.xm-item .ic { color: var(--muted); }
+.xm-item.press { background: color-mix(in srgb, var(--on-background) 12%, transparent); }
+.xm-foot { display: flex; align-items: center; justify-content: space-between; height: calc(var(--u) * 48); padding: 0 calc(var(--u) * 12); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); }
+.xm-foot .cs-step { height: calc(var(--u) * 32); }
+.xm-foot .cs-step .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); padding: 0 calc(var(--u) * 8); box-sizing: content-box; }
+.xm-foot .cs-step b { min-width: calc(var(--u) * 44); text-align: center; font: 500 calc(var(--u) * 14)/1 var(--sans); }
+.xs { position: absolute; z-index: 7; inset: 0; display: flex; flex-direction: column; background: var(--background); color: var(--on-background); font-family: var(--sans); transform: translateX(100%); transition: transform 0.4s cubic-bezier(.2,0,0,1); }
+[dir="rtl"] .xs { transform: translateX(-100%); }
+.sv.share-open .xs { transform: none; }
+.xs .ic { width: calc(var(--u) * 24); height: calc(var(--u) * 24); fill: currentColor; flex: none; }
+.xs-title { flex: 1; min-width: 0; display: flex; flex-direction: column; padding-inline-start: calc(var(--u) * 4); }
+.xs-title b { font: 400 calc(var(--u) * 22)/calc(var(--u) * 28) var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xs-title span { font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.xs-send { opacity: 0; transform: scale(0.6); transition: opacity 0.25s, transform 0.25s; }
+.xs[data-state="shared"] .xs-send { opacity: 1; transform: none; }
+.xs-list { flex: 1; min-height: 0; overflow: hidden; padding: calc(var(--u) * 8) 0 calc(var(--u) * 88); }
+.xs-sec { margin: 0; padding: calc(var(--u) * 8) calc(var(--u) * 16); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--primary); }
+.xs-cards { display: grid; gap: calc(var(--u) * 8); padding: 0 calc(var(--u) * 16); }
+.xs-card { display: flex; align-items: center; gap: calc(var(--u) * 12); min-height: calc(var(--u) * 56); box-sizing: border-box; padding: calc(var(--u) * 10) calc(var(--u) * 16); border-radius: calc(var(--u) * 16); background: var(--container-low); box-shadow: inset 0 0 0 1px var(--outline-variant); }
+.xs-card > span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.xs-card b { font: 500 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); }
+.xs-card small { font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--muted); }
+.xs-card i { flex: none; display: grid; place-items: center; width: calc(var(--u) * 24); height: calc(var(--u) * 24); box-sizing: border-box; border-radius: 50%; border: calc(var(--u) * 2) solid var(--outline); }
+.xs-card.on { background: var(--secondary-container); color: var(--on-secondary-container); box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--primary); }
+.xs-card.on small { color: inherit; }
+.xs-card.on i { border-color: var(--primary); background: var(--primary); color: var(--on-primary); }
+.xs-card.on i .ic { width: calc(var(--u) * 16); height: calc(var(--u) * 16); }
+.xs-msg { margin: 0; padding: calc(var(--u) * 24) calc(var(--u) * 16) calc(var(--u) * 8); font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); letter-spacing: 0.016em; color: var(--muted); }
+.xs-making { display: none; flex-direction: column; align-items: center; gap: calc(var(--u) * 16); padding: calc(var(--u) * 40) 0 calc(var(--u) * 16); font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--muted); }
+.xs-making i { width: calc(var(--u) * 40); height: calc(var(--u) * 40); box-sizing: border-box; border-radius: 50%; border: calc(var(--u) * 4) solid var(--primary); border-inline-end-color: transparent; animation: xspin 0.9s linear infinite; }
+@keyframes xspin { to { rotate: 360deg; } }
+.xs-shared { display: none; flex-direction: column; align-items: center; gap: calc(var(--u) * 12); padding: calc(var(--u) * 24) 0 calc(var(--u) * 16); }
+.xs[data-state="making"] :is(.xs-msg, .xs-fab), .xs[data-state="shared"] .xs-msg { display: none; }
+.xs[data-state="making"] .xs-making, .xs[data-state="shared"] .xs-shared { display: flex; animation: xsin 0.3s; }
+@keyframes xsin { from { opacity: 0; } }
+.xs-qr { width: calc(var(--u) * 240); height: calc(var(--u) * 240); border-radius: calc(var(--u) * 12); overflow: hidden; background: #fff; }
+.xs-qr svg { display: block; width: 100%; height: 100%; }
+.xs-url { margin: 0; padding: 0 calc(var(--u) * 24); font: 400 calc(var(--u) * 12)/calc(var(--u) * 16) var(--mono); text-align: center; overflow-wrap: anywhere; direction: ltr; }
+.xs-on { margin: 0; font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--muted); }
+.xs-rows { align-self: stretch; padding-top: calc(var(--u) * 12); }
+.xs-row { display: flex; align-items: center; gap: calc(var(--u) * 16); height: calc(var(--u) * 56); padding: 0 calc(var(--u) * 16); font: 400 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); }
+.xs-row .ic { color: var(--muted); }
+.xs-fab { position: absolute; inset-inline-end: calc(var(--u) * 16); bottom: calc(var(--u) * 16); height: calc(var(--u) * 56); border-radius: calc(var(--u) * 16); background: var(--primary-container); color: var(--on-primary-container); box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 8) rgb(0 0 0 / 0.3); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); transition: transform 0.15s; }
+.xs-fab.press { transform: scale(0.94); }
+.xs-fab > span { display: flex; align-items: center; gap: calc(var(--u) * 12); height: 100%; padding: 0 calc(var(--u) * 20) 0 calc(var(--u) * 16); }
+.xs-fab .cp, .xs[data-state="shared"] .xs-fab .mk { display: none; }
+.xs[data-state="shared"] .xs-fab .cp { display: flex; }
+.device[data-shape="phone"] .xs-fab { bottom: calc(var(--u) * 40); }
+.device[data-shape="phone"] .xs-list { padding-bottom: calc(var(--u) * 112); }
+@media (max-width: 860px) { .device[data-shape="phone"] .xs-fab { bottom: calc(var(--u) * 16); } }
 
 /* ---------- The toolbox's sheets (CampfireBottomSheet and the four sheets in it) ---------- */
 .sheet.cs { width: min(calc(var(--u) * 640), 100%); max-height: 86%; padding: 0; border-radius: calc(var(--u) * 28) calc(var(--u) * 28) 0 0; background: var(--background); font-family: var(--sans); }
@@ -872,9 +937,8 @@ html, body { overflow-x: clip; }
 					<div class="base"></div>
 				</div>
 			</div>
-			<svg class="wire" id="wire" aria-hidden="true"><line id="wire-line"/></svg>
+			<svg class="wire" id="wire" aria-hidden="true"><path id="wire-line"/></svg>
 			<div class="ring" id="ring"></div>
-			<div class="loupe" id="loupe"></div>
 		</div>
 
 		<div class="tour-copy">
@@ -1062,9 +1126,9 @@ html, body { overflow-x: clip; }
 </footer>
 </div>
 
-<script src="campfire-data.js"></script>
+<script src="campfire-data.js?7"></script>
 <script src="campfire-staves.js"></script>
-<script src="app-ui.js"></script>
+<script src="app-ui.js?7"></script>
 <script>
 // The link the QR code and "Open the link" lead to. To be replaced by a real link to Amazing Grace, shared from the app.
 var SHARE_LINK = "https://campfire-songbook.com/app/";
@@ -1464,7 +1528,7 @@ function qrSVG(text) {
 			'<span class="ap-ib">' + APP.icon("back") + '</span><span class="ap-cover" style="background-image:url(' + coverSrc + ')"></span>' +
 			'<span class="ap-title"><b>' + esc(meta.title) + APP.icon("expand", "chev") + '</b><span>' + esc(meta.artist) + '</span></span>' +
 			'<span class="ap-key sv-key"><small>Key of</small><b class="k">' + songKey + '</b></span>' +
-			'<span class="ap-ib ap-star">' + APP.icon("setlists_outline") + '</span><span class="ap-ib sv-size" id="sv-more">' + APP.icon("more") + '</span></div>' +
+			'<span class="ap-ib ap-star">' + APP.icon("setlists_outline") + '</span><span class="ap-ib sv-size" id="sv-more">' + APP.icon("more") + '</span>' + menuHTML() + '</div>' +
 			'<div class="ap-main"><div class="ap-left"><div class="sv-body"><div class="sv-cols" id="sv-cols" data-live="read">';
 		var counts = {}, seen = {};
 		amazing.sections.forEach(function (sec) { counts[sec.kind] = (counts[sec.kind] || 0) + 1; });
@@ -1490,12 +1554,32 @@ function qrSVG(text) {
 			'<div class="ap-tempo sv-dock"><span class="ap-tl"><b id="dock-bpm">' + ui("song_details_tempo", songTempo) + '</b><span class="dots">' + beatDots() + '</span></span><span class="ap-round primary sv-gridplay pl">' + APP.icon("play") + '</span></div></aside></div>';
 		h += '<div class="scrim"></div>';
 		h += sheetsHTML();
-		h += '<div class="sheet share"><h5>Share</h5><p class="sub">Amazing Grace</p>' +
-			'<div class="share-opt" id="opt-link">' + icon.link + '<div>As a link<span>Through your Dropbox or Google Drive</span></div></div>' +
-			'<div class="share-opt">' + icon.zip + '<div>As a file<span>For other Campfire users</span></div></div>' +
-			'<div class="share-opt">' + icon.pdf + '<div>Print to PDF<span>With its chord diagrams</span></div></div></div>';
-		h += '<div class="sheet link link-sheet"><h5 style="justify-content:center">Amazing Grace</h5><div class="qr" id="qr-small">' + qrSVG(SHARE_LINK) + '</div><p class="addr">' + esc(SHARE_LINK.replace(/^https:\/\//, "")) + '</p><div class="btns"><span>Copy the link</span><span>Send</span></div></div>';
+		h += shareHTML();
 		return h + '</div>';
+	}
+
+	// The song's menu (SongActions.kt, OverflowMenu.kt) and the Share song screen it opens (feature-export): the formats as
+	// choice cards with Link chosen, then what the link is, its making, and the code with the link under it.
+	function menuHTML() {
+		var item = function (ic, label, id) { return '<span class="xm-item"' + (id ? ' id="' + id + '"' : '') + '>' + APP.icon(ic) + label + '</span>'; };
+		return '<div class="xm" id="xm">' + item("tune", UI.settings_preferences) + item("info", UI.song_details_song_info) + item("edit", UI.songs_edit_song) +
+			item("export", UI.share_or_export, "xm-share") + item("delete", UI.songs_delete_song) +
+			'<span class="xm-foot">' + UI.song_details_text_size + '<span class="cs-step">' + APP.icon("subtract") + '<b>100%</b>' + APP.icon("add") + '</span></span></div>';
+	}
+	function shareHTML() {
+		var card = function (title, text, on) { return '<div class="xs-card' + (on ? " on" : "") + '"><span><b>' + title + '</b><small>' + text + '</small></span><i>' + (on ? APP.icon("check") : "") + '</i></div>'; };
+		var row = function (ic, label) { return '<div class="xs-row">' + APP.icon(ic) + label + '</div>'; };
+		var day = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long" });
+		return '<div class="xs" id="xs" data-state="idle"><div class="ap-bar xs-bar"><span class="ap-ib">' + APP.icon("clear") + '</span>' +
+			'<span class="xs-title"><b>' + UI.songs_share_song + '</b><span>' + esc(UI.songs_artist_and_title.replace("%1$s", meta.artist).replace("%2$s", meta.title)) + '</span></span>' +
+			'<span class="ap-ib xs-send">' + APP.icon("share") + '</span></div>' +
+			'<div class="xs-list" id="xs-list"><p class="xs-sec">' + UI.print_format + '</p><div class="xs-cards">' +
+			card(UI.print_format_link, UI.print_format_link_description, true) + card(UI.print_format_chordpro, UI.print_format_chordpro_description) + card(UI.print_format_pdf, UI.print_format_pdf_description) + '</div>' +
+			'<p class="xs-msg">' + esc(UI.share_not_shared_song) + '</p>' +
+			'<div class="xs-making"><i></i>' + UI.share_creating + '</div>' +
+			'<div class="xs-shared"><div class="xs-qr" id="qr-small">' + qrSVG(SHARE_LINK) + '</div><p class="xs-url">' + esc(SHARE_LINK) + '</p><p class="xs-on">' + ui("share_shared_on", day) + '</p>' +
+			'<div class="xs-rows">' + row("save", UI.share_save_qr_code) + row("delete", UI.share_stop) + '</div></div></div>' +
+			'<span class="xs-fab" id="xs-fab"><span class="mk">' + APP.icon("link") + UI.share_create + '</span><span class="cp">' + APP.icon("duplicate") + UI.share_copy + '</span></span></div>';
 	}
 
 	var setlist = CAMPFIRE.setlist;
@@ -1797,25 +1881,33 @@ function qrSVG(text) {
 	});
 
 	// ---------- The loupe ----------
-	var loupe = $("loupe"), ring = $("ring"), wire = $("wire"), wireLine = $("wire-line"), loupeKey = null, loupeTarget = null;
+	// What a chapter lets the visitor try, magnified, under that chapter's copy: a ring marks its place in the device, and a
+	// wire runs from one to the other. Every chapter keeps its own, so the copy never jumps as chapters change.
+	var ring = $("ring"), wire = $("wire"), wireLine = $("wire-line"), loupeTarget = null, loupeEl = null, loupes = {};
+	chapters.forEach(function (ch) {
+		var el = d.createElement("div"); el.className = "loupe"; el.hidden = true;
+		var panels = ch.querySelectorAll(".panel"), before = panels.length ? panels[panels.length - 1] : ch.querySelector(".lead");
+		ch.insertBefore(el, before.nextSibling);
+		loupes[ch.dataset.key] = el;
+	});
 	function lbtn(act, label, cls) { return '<button type="button" class="lbtn' + (cls ? " " + cls : "") + '" data-act="' + act + '">' + label + '</button>'; }
-	function loupeSpec() {
-		if (!current || morphT < 0.98) return null;
-		var key = current.dataset.key, tab = current.dataset.tab;
+	function loupeSpec(ch) {
+		var key = ch.dataset.key, tab = ch.dataset.tab;
 		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">Drag the chords</p><div class="ld-line" id="ld-line"></div><div class="ld-foot"><p class="hint" id="ld-hint"></p><button type="button" class="lbtn primary" id="ld-save">' + UI.save + '</button></div>', bind: bindEditor };
 		if (key === "read") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">Text size</p><div class="loupe-row">' + lbtn("size-", "A−") + '<span class="lval" id="lv">' + Math.round(textSizes[sizeIndex] * 100) + '%<small>' + textCols() + '</small></span>' + lbtn("size+", "A+") + '</div>' };
 		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">Transpose</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">Key of <b>' + keyName(spell(keyIndex())) + '</b><small>' + (offset ? "Written in " + keyName(meta.key) : "As written") + '</small></span>' + lbtn("key+", "+") + '</div>' };
-		if (key === "tools" && tab === "scales") return { key: "scales", target: $("sv-scales"), html: '<p class="loupe-label">Scales that fit this song</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
-		if (key === "tools" && tab === "metronome") return { key: "metro", target: sv.querySelector(".sv-dock"), html: '<p class="loupe-label">Metronome</p><div class="loupe-row">' + lbtn("bpm-", "−") + '<span class="lval">♩ ' + bpm + '<small>3/4 · BPM</small></span>' + lbtn("bpm+", "+") + '</div><div class="loupe-row" style="margin-top:12px"><span class="lbeats"><i></i><i></i><i></i></span>' + lbtn("metro", metroOn ? "■" : "▶", "primary") + '</div>', after: function () { loupe.classList.toggle("ticking-l", metroOn); } };
+		if (key === "tools" && tab === "scales") return { key: "scales", target: $("sv-scales"), wide: true, html: '<p class="loupe-label">Scales that fit this song</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
+		if (key === "tools" && tab === "metronome") return { key: "metro", target: sv.querySelector(".sv-dock"), html: '<p class="loupe-label">Metronome</p><div class="loupe-row">' + lbtn("bpm-", "−") + '<span class="lval">♩ ' + bpm + '<small>3/4 · BPM</small></span>' + lbtn("bpm+", "+") + '</div><div class="loupe-row" style="margin-top:12px"><span class="lbeats"><i></i><i></i><i></i></span>' + lbtn("metro", metroOn ? "■" : "▶", "primary") + '</div>', after: function (el) { el.classList.toggle("ticking-l", metroOn); } };
 		if (key === "tools" && tab === "tuner") return { key: "tuner", target: $("ap-tuner"), html: '<p class="loupe-label">Reference pitch</p><div class="loupe-row">' + lbtn("hz-", "−") + '<span class="lval">A4 = <b>' + refHz + '</b> Hz<small>415 to 466 Hz</small></span>' + lbtn("hz+", "+") + '</div>' };
 		if (key === "backing") return { key: "backing", target: screen.querySelector(tab === "groove" ? ".gb-play" : ".sv-gridplay"), html: '<p class="loupe-label">Backing</p><div class="loupe-row">' + lbtn("play", playing ? "■ Stop" : "▶ Play", "primary") + '<span class="lval">' + esc(styles[styleNo].name) + '<small>' + songTime + ' · ' + ui("song_details_tempo", songTempo) + '</small></span></div><div class="loupe-row" style="margin-top:12px">' + lbtn("style-", "‹") + '<span class="lval"><small>' + UI.backing_style + ' · ' + (styleNo + 1) + ' of ' + styles.length + ' in ' + songTime + '</small></span>' + lbtn("style+", "›") + '</div>' };
-		if (key === "share" && tab === "link" && shareStage >= 2) return { key: "qr", target: $("qr-small"), html: '<p class="loupe-label">Amazing Grace</p><div class="qr-big">' + qrSVG(SHARE_LINK) + '</div><div class="loupe-row"><a class="lbtn primary" href="' + esc(SHARE_LINK) + '" target="_blank" rel="noopener">Open the link</a></div><p class="hint">Scan it with your phone’s camera.</p>' };
+		// The code is there from the start, so that the copy keeps its place; the ring finds it once the device shows its own.
+		if (key === "share" && tab === "link") return { key: "qr", target: $("qr-small"), ready: shareStage >= 2, html: '<p class="loupe-label">Amazing Grace</p><div class="qr-big">' + qrSVG(SHARE_LINK) + '</div><div class="loupe-row"><a class="lbtn primary" href="' + esc(SHARE_LINK) + '" target="_blank" rel="noopener">Open the link</a></div><p class="hint">Scan it with your phone’s camera.</p>' };
 		return null;
 	}
 	function textCols() { return textSizes[sizeIndex] === 1 ? "As many columns as fit" : "Fewer, larger columns"; }
 	var metroOn = true;
-	loupe.addEventListener("click", function (e) {
-		var b = e.target.closest("[data-act]"); if (!b) return;
+	d.querySelector(".tour-copy").addEventListener("click", function (e) {
+		var b = e.target.closest(".loupe [data-act]"); if (!b || b.closest(".chapter") !== current) return;
 		var a = b.dataset.act;
 		if (a === "size-" || a === "size+") { sizeIndex = clamp(sizeIndex + (a === "size+" ? 1 : -1), 0, textSizes.length - 1); page = 0; applySize(); }
 		if (a === "key-" || a === "key+") { offset = clamp(offset + (a === "key+" ? 1 : -1), -11, 11); retranspose(); }
@@ -1832,49 +1924,46 @@ function qrSVG(text) {
 		sv.style.setProperty("--ts", ts);
 		requestAnimationFrame(function () { showPage(); placeLoupe(); });
 	}
-	function refreshLoupe(force) {
-		var spec = loupeSpec();
-		if (!spec) { loupeKey = null; loupeTarget = null; [loupe, ring, wire].forEach(function (x) { x.classList.remove("on"); }); return; }
-		loupeTarget = spec.target;
-		if (spec.key === "editor" && loupeKey === "editor" && !force) { placeLoupe(); return; }
-		loupeKey = spec.key;
-		loupe.style.maxWidth = spec.wide ? "480px" : "";
-		loupe.innerHTML = spec.html;
+	// A chapter's loupe, drawn again. The editor's keeps its line while a chord is being dragged unless forced.
+	function renderLoupe(ch, force) {
+		var el = loupes[ch.dataset.key], spec = loupeSpec(ch);
+		if (!spec) { el.hidden = true; el.dataset.k = ""; return null; }
+		if (spec.key === "editor" && el.dataset.k === "editor" && !force) return spec;
+		// The control a click came from is drawn again with the rest: give it the focus back, for the keyboard.
+		var act = el.contains(d.activeElement) && d.activeElement.dataset.act;
+		el.hidden = false; el.dataset.k = spec.key;
+		el.classList.toggle("wide", !!spec.wide);
+		el.innerHTML = spec.html;
 		if (spec.bind) spec.bind();
-		if (spec.after) spec.after();
-		[loupe, ring, wire].forEach(function (x) { x.classList.add("on"); });
+		if (spec.after) spec.after(el);
+		if (act) { var again = el.querySelector('[data-act="' + act + '"]'); if (again) again.focus({ preventScroll: true }); }
+		return spec;
+	}
+	function refreshLoupe(force) {
+		var spec = current && renderLoupe(current, force);
+		var tied = spec && spec.target && spec.ready !== false && morphT >= 0.98;
+		loupeTarget = tied ? spec.target : null; loupeEl = tied ? loupes[current.dataset.key] : null;
+		ring.classList.toggle("on", !!tied);
+		if (!tied) wire.classList.remove("on");
 		placeLoupe();
 	}
 	function placeLoupe() {
 		if (!loupeTarget) return;
-		var c = col.getBoundingClientRect(), t = loupeTarget.getBoundingClientRect(), dv = screen.getBoundingClientRect();
-		var pad = 6, lw = loupe.offsetWidth, lh = loupe.offsetHeight;
+		var c = col.getBoundingClientRect(), t = loupeTarget.getBoundingClientRect(), l = loupeEl.getBoundingClientRect(), pad = 6, dv = screen.getBoundingClientRect();
+		// The ring keeps to what the screen shows of its target.
+		t = { left: Math.max(t.left, dv.left), top: Math.max(t.top, dv.top), right: Math.min(t.right, dv.right), bottom: Math.min(t.bottom, dv.bottom) };
+		t.width = Math.max(0, t.right - t.left); t.height = Math.max(0, t.bottom - t.top);
 		ring.style.left = (t.left - c.left - pad) + "px"; ring.style.top = (t.top - c.top - pad) + "px";
 		ring.style.width = (t.width + 2 * pad) + "px"; ring.style.height = (t.height + 2 * pad) + "px";
-		var x, y, wx1, wy1, wx2, wy2;
-		if (narrowQuery.matches) {
-			x = (c.width - lw) / 2; y = dv.bottom - c.top - lh - 10;
-			if (t.bottom - c.top > y - 10) y = dv.top - c.top + 10;
-		} else {
-			// Beside the device where there is room for it, otherwise overlapping its edge.
-			var beside = dv.left - c.left - lw - 28, right = dv.right - c.left + 28;
-			var over = beside < -24 && right + lw > c.width + 72;
-			x = !over ? (beside >= -24 ? beside : right) : Math.max(dv.left - c.left - lw * 0.42, -16);
-			y = clamp(t.top + t.height / 2 - c.top - lh / 2, Math.min(dv.top - c.top + 10, 0), Math.max(dv.bottom - c.top - lh - 10, 0));
-			// Over the device, the loupe takes the half the target is not in.
-			if (over) y = t.top + t.height / 2 > dv.top + dv.height / 2 ? dv.top - c.top + 16 : dv.bottom - c.top - lh - 16;
-			if (x === right) { wx1 = t.right - c.left + pad; wy1 = t.top - c.top + t.height / 2; wx2 = x; wy2 = y + lh / 2; }
-			else if (!over && t.left - c.left - pad < x + lw + 24) {
-				var below = t.bottom - c.top + 36;
-				y = below + lh < dv.bottom - c.top ? below : t.top - c.top - lh - 36;
-				x = clamp(t.left - c.left + t.width / 2 - lw / 2, dv.left - c.left - lw * 0.42, dv.right - c.left - lw * 0.6);
-				wx1 = t.left - c.left + t.width / 2; wy1 = y > t.top - c.top ? t.bottom - c.top + pad : t.top - c.top - pad;
-				wx2 = x + lw / 2; wy2 = y > t.top - c.top ? y : y + lh;
-			} else if (over) { wx1 = t.left - c.left + t.width / 2; wy1 = y < t.top - c.top ? t.top - c.top - pad : t.bottom - c.top + pad; wx2 = clamp(wx1, x + 24, x + lw - 24); wy2 = y < t.top - c.top ? y + lh : y; }
-			else { wx1 = t.left - c.left - pad; wy1 = t.top - c.top + t.height / 2; wx2 = x + lw; wy2 = y + lh / 2; }
-			wireLine.setAttribute("x1", wx1); wireLine.setAttribute("y1", wy1); wireLine.setAttribute("x2", wx2); wireLine.setAttribute("y2", wy2);
-		}
-		loupe.style.left = x + "px"; loupe.style.top = y + "px";
+		// The wire leaves the loupe's side and bends into the ring's, while the loupe is on screen.
+		var seen = !narrowQuery.matches && l.bottom > 73 + 24 && l.top < innerHeight - 24;
+		wire.classList.toggle("on", seen);
+		if (!seen) return;
+		var rtl = getComputedStyle(col).direction === "rtl";
+		var x1 = (rtl ? l.left - 2 : l.right + 2) - c.left, y1 = l.top + l.height / 2 - c.top;
+		var x2 = (rtl ? t.right + pad + 3 : t.left - pad - 3) - c.left, y2 = t.top + t.height / 2 - c.top;
+		var bend = Math.max(48, Math.abs(x2 - x1) * 0.5) * (rtl ? -1 : 1);
+		wireLine.setAttribute("d", "M" + x1 + " " + y1 + "C" + (x1 + bend) + " " + y1 + " " + (x2 - bend) + " " + y2 + " " + x2 + " " + y2);
 	}
 	// The device scales and slides as chapters change: keep the ring and the phone on their targets until it settles.
 	if (window.ResizeObserver) new ResizeObserver(function () { placeLoupe(); placeSync(); }).observe(screen);
@@ -1966,7 +2055,7 @@ function qrSVG(text) {
 		var c = col.getBoundingClientRect(), dv = screen.getBoundingClientRect(), narrow = narrowQuery.matches;
 		var w = narrow ? c.width * 0.4 : clamp(dv.width * 0.24, 130, 190);
 		syncCard.style.setProperty("--w", w + "px");
-		syncCard.style.left = (narrow ? c.width - w - 8 : Math.min(dv.right - c.left - w * 0.5, c.width - w + 40)) + "px";
+		syncCard.style.left = (narrow ? c.width - w - 8 : Math.min(dv.right - c.left - w * 0.5, c.width - w + 16)) + "px";
 		syncCard.style.top = (narrow ? dv.top - c.top + 8 : dv.top - c.top + dv.height * 0.22) + "px";
 	}
 
@@ -2045,16 +2134,33 @@ function qrSVG(text) {
 	// ---------- Sharing a song as a link, with a real QR code ----------
 	var shareTimers = [], shareStage = 0;
 	function shareStep(n) { $("share-steps").querySelectorAll("li").forEach(function (li, i) { li.classList.toggle("on", i === n); li.classList.toggle("done", i < n); }); }
-	function shareReset() { shareTimers.forEach(clearTimeout); shareTimers = []; shareStage = 0; $("sv-share").classList.remove("press"); $("opt-link").classList.remove("press"); shareStep(-1); }
+	function shareReset() {
+		shareTimers.forEach(clearTimeout); shareTimers = []; shareStage = 0;
+		$("sv-more").classList.remove("press"); $("xm-share").classList.remove("press"); $("xs-fab").classList.remove("press");
+		sv.classList.remove("menu-open", "share-open"); $("xs").dataset.state = "idle"; $("xs-list").scrollTop = 0;
+		shareStep(-1);
+	}
+	// The link is made and its code shown; a short screen scrolls down to it, as a visitor would.
+	function shareDone() {
+		$("xs").dataset.state = "shared"; shareStage = 2; shareStep(2);
+		var list = $("xs-list"), qr = $("qr-small"), on = list.querySelector(".xs-on");
+		requestAnimationFrame(function () {
+			// No further than it takes to see the code with its link and date, and never past the code's top.
+			var l = list.getBoundingClientRect(), k = list.clientHeight / l.height, top = (qr.getBoundingClientRect().top - l.top) * k + list.scrollTop, end = (on.getBoundingClientRect().bottom - l.top) * k + list.scrollTop;
+			list.scrollTo({ top: Math.max(0, Math.min(top - 8, end + 16 - list.clientHeight)), behavior: reduced.matches ? "auto" : "smooth" });
+			refreshLoupe(); followLoupe(900);
+		});
+	}
 	function sharePlay() {
 		shareReset();
-		if (reduced.matches) { shareStage = 2; setSheet("link"); shareStep(2); refreshLoupe(); return; }
-		setSheet(null);
-		at(shareTimers, 600, function () { $("sv-share").classList.add("press"); shareStep(0); });
-		at(shareTimers, 900, function () { $("sv-share").classList.remove("press"); setSheet("share"); shareStage = 1; });
-		at(shareTimers, 2000, function () { $("opt-link").classList.add("press"); });
-		at(shareTimers, 2400, function () { $("opt-link").classList.remove("press"); setSheet("link"); shareStep(1); });
-		at(shareTimers, 3300, function () { shareStage = 2; shareStep(2); refreshLoupe(); });
+		if (reduced.matches) { sv.classList.add("share-open"); shareDone(); return; }
+		at(shareTimers, 700, function () { $("sv-more").classList.add("press"); shareStep(0); });
+		at(shareTimers, 950, function () { $("sv-more").classList.remove("press"); sv.classList.add("menu-open"); });
+		at(shareTimers, 2000, function () { $("xm-share").classList.add("press"); });
+		at(shareTimers, 2350, function () { $("xm-share").classList.remove("press"); sv.classList.remove("menu-open"); sv.classList.add("share-open"); shareStep(1); shareStage = 1; });
+		at(shareTimers, 3700, function () { $("xs-fab").classList.add("press"); });
+		at(shareTimers, 3950, function () { $("xs-fab").classList.remove("press"); $("xs").dataset.state = "making"; });
+		at(shareTimers, 5100, shareDone);
 	}
 
 	// ---------- Tabs ----------
@@ -2076,10 +2182,14 @@ function qrSVG(text) {
 	d.querySelectorAll(".tabs").forEach(function (bar) {
 		bar.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) selectTab(bar.dataset.tabs, b.dataset.tab); });
 	});
-	d.getElementById("shapes").addEventListener("click", function (e) {
+	var shapePicked = false;
+	function syncShapePills() {
+		if (!shapePicked) byKey.read.dataset.shape = narrowQuery.matches ? "tablet" : "laptop";
+		$("shapes").querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.shape === byKey.read.dataset.shape); });
+	}
+	$("shapes").addEventListener("click", function (e) {
 		var b = e.target.closest("button"); if (!b) return;
-		this.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-		byKey.read.dataset.shape = b.dataset.shape; page = 0; render();
+		shapePicked = true; byKey.read.dataset.shape = b.dataset.shape; syncShapePills(); page = 0; render();
 	});
 
 	// ---------- The site's colors: Campfire's own at the top and the bottom, an accent of its own for each chapter ----------
@@ -2101,18 +2211,19 @@ function qrSVG(text) {
 	}
 
 	// ---------- Sizing the device to its shape ----------
-	var shapes = { phone: { a: 450 / 978, pad: 12, r: 52, sr: 40, max: [340, 700] }, tablet: { a: 4 / 3, pad: 18, r: 30, sr: 12, max: [700, 525] }, laptop: { a: 1200 / 753, pad: 12, r: 18, sr: 6, max: [760, 477] } };
+	var shapes = { phone: { a: 450 / 978, pad: 12, r: 52, sr: 40, max: [340, 740] }, tablet: { a: 4 / 3, pad: 18, r: 30, sr: 12, max: [960, 720] }, laptop: { a: 1200 / 753, pad: 12, r: 18, sr: 6, max: [1040, 653] } };
 	function fit() {
-		var shape = shapes[device.dataset.shape], narrow = narrowQuery.matches, W, H, pad = narrow ? 0 : shape.pad;
-		if (narrow) { W = col.clientWidth - 32; H = Math.min(innerHeight * 0.4, 380); }
-		else { W = col.clientWidth - 16; if (device.dataset.shape === "laptop") W = W / 1.16; H = innerHeight - 73 - 120; }
+		var name = device.dataset.shape, shape = shapes[name], narrow = narrowQuery.matches, W, H, pad = narrow ? 0 : shape.pad;
+		if (narrow) { W = col.clientWidth - 32; H = clamp(innerHeight * 0.46, 250, 440); }
+		else { W = col.clientWidth - 16; if (name === "laptop") W = W / 1.1; H = innerHeight - 73 - 104; }
 		var w = W - 2 * pad, h = H - 2 * pad;
-		if (w / h > shape.a) w = h * shape.a; else h = w / shape.a;
+		// On a narrow window a phone is not drawn whole: its screen fills the width and is cut off at the height there is.
+		if (!(narrow && name === "phone")) { if (w / h > shape.a) w = h * shape.a; else h = w / shape.a; }
 		if (!narrow && w > shape.max[0]) { w = shape.max[0]; h = w / shape.a; }
 		if (!narrow && h > shape.max[1]) { h = shape.max[1]; w = h * shape.a; }
-		var bottom = device.dataset.shape === "laptop" && !narrow ? pad * 1.6 : pad;
+		var bottom = name === "laptop" && !narrow ? pad * 1.6 : pad;
 		device.style.setProperty("--pad", pad + "px");
-		device.style.setProperty("--r", narrow ? "14px" : device.dataset.shape === "laptop" ? shape.r + "px " + shape.r + "px 0 0" : shape.r + "px");
+		device.style.setProperty("--r", narrow ? "14px" : name === "laptop" ? shape.r + "px " + shape.r + "px 0 0" : shape.r + "px");
 		device.style.setProperty("--sr", (narrow ? 13 : shape.sr) + "px");
 		device.style.width = Math.round(w + 2 * pad) + "px";
 		device.style.height = Math.round(h + pad + bottom) + "px";
@@ -2134,12 +2245,12 @@ function qrSVG(text) {
 
 	// ---------- Which chapter is being read ----------
 	var current = null;
-	function line() { if (narrowQuery.matches) { var b = col.getBoundingClientRect().bottom; return b + (innerHeight - b) * 0.4; } return innerHeight * 0.55; }
+	function line() { if (narrowQuery.matches) { var b = col.getBoundingClientRect().bottom; return b + (innerHeight - b) * 0.5; } return innerHeight * 0.62; }
 	function pick() {
 		var wasMorph = morphT;
 		morph();
 		var y = line(), active = chapters[0];
-		chapters.forEach(function (c) { if (c.getBoundingClientRect().top < y) active = c; });
+		chapters.forEach(function (c) { if (c.querySelector("h2").getBoundingClientRect().top < y) active = c; });
 		var inTour = narrowQuery.matches ? tour.getBoundingClientRect().top < 120 : morphT >= 0.98;
 		inTour = inTour && after.getBoundingClientRect().top > innerHeight * 0.6;
 		applyAccent(inTour ? active.dataset.accent : null);
@@ -2157,9 +2268,12 @@ function qrSVG(text) {
 	}
 	function screenFor(ch) {
 		var key = ch.dataset.key, tab = ch.dataset.tab;
-		if (key === "backing") return tab === "groove" ? ["groove", "laptop"] : ["song", "tablet"];
+		// A narrow window shows the app's phone layout, but for the chapter about columns and the printed page.
+		var narrow = narrowQuery.matches;
+		if (key === "backing") return tab === "groove" ? ["groove", "laptop"] : ["song", narrow ? "phone" : "tablet"];
 		if (key === "share") return tab === "link" ? ["song", "phone"] : tab === "pdf" ? ["pdf", "tablet"] : ["setlist", "phone"];
-		return [ch.dataset.screen, ch.dataset.shape];
+		if (key === "read") return ["song", ch.dataset.shape];
+		return [ch.dataset.screen, narrow ? "phone" : ch.dataset.shape];
 	}
 	function render() {
 		if (!current) return;
@@ -2169,8 +2283,7 @@ function qrSVG(text) {
 		if (device.dataset.shape !== sc[1]) { device.dataset.shape = sc[1]; page = 0; }
 		fit();
 		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
-		if (key === "tools") setSheet(current.dataset.tab);
-		else if (!(key === "share" && current.dataset.tab === "link")) setSheet(null);
+		setSheet(key === "tools" ? current.dataset.tab : null);
 		sv.style.setProperty("--ts", key === "read" ? textSizes[sizeIndex] : 1);
 		if (key !== "read") page = 0;
 		requestAnimationFrame(showPage);
@@ -2188,9 +2301,11 @@ function qrSVG(text) {
 	var queued = false;
 	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; pick(); placeLoupe(); placeCard(); }); } }, { passive: true });
 	addEventListener("resize", function () { fit(); pick(); showPage(); followLoupe(700); });
-	narrowQuery.addEventListener("change", function () { fit(); pick(); });
+	narrowQuery.addEventListener("change", function () { syncShapePills(); render(); pick(); });
 	setBpm(songTempo);
 	setTabUI("import", "web", false);
+	syncShapePills();
+	chapters.forEach(function (ch) { renderLoupe(ch, true); });
 	fit(); pick();
 	addEventListener("load", pick);
 	if (d.fonts) d.fonts.ready.then(pick);
@@ -2201,7 +2316,7 @@ function qrSVG(text) {
 		var target = chapters[+q.get("ch") - 1];
 		if (target) {
 			var top = target.getBoundingClientRect().top + scrollY;
-			scrollTo(0, narrowQuery.matches ? top - col.offsetHeight - 73 - 12 : top - innerHeight * 0.3 + (target.offsetHeight - innerHeight * 0.4) / 2);
+			scrollTo(0, narrowQuery.matches ? top - col.offsetHeight - 73 - 12 : top - 73 - innerHeight * 0.12);
 			pick();
 			if (q.get("tab")) selectTab(target.dataset.key, q.get("tab"));
 		}
