@@ -237,14 +237,6 @@ html, body { overflow-x: clip; }
 .scale-notes { display: flex; gap: calc(var(--u) * 6); margin-bottom: calc(var(--u) * 12); font-size: calc(var(--u) * 14); }
 .scale-notes span { padding: calc(var(--u) * 4) calc(var(--u) * 10); border-radius: calc(var(--u) * 8); background: var(--container-high); font-weight: 700; }
 .scale-notes span:first-child { background: var(--primary); color: var(--on-primary); }
-.fretboard { display: block; width: 100%; height: auto; margin-bottom: calc(var(--u) * 10); }
-.fretboard line { stroke: var(--outline-variant); stroke-width: 1.5; }
-.fretboard .str { stroke: var(--muted); stroke-width: 1; }
-.fretboard circle { fill: var(--container-high); stroke: var(--outline-variant); }
-.fretboard circle.root { fill: var(--primary); stroke: none; }
-.fretboard text { font: 700 8px var(--sans); fill: var(--on-background); text-anchor: middle; dominant-baseline: central; }
-.fretboard text.root { fill: var(--on-primary); }
-.fretboard text.no { fill: var(--muted); font-weight: 400; }
 .chips { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 6); font-size: calc(var(--u) * 13); }
 .chips span { padding: calc(var(--u) * 4) calc(var(--u) * 10); border-radius: calc(var(--u) * 8); box-shadow: inset 0 0 0 1px var(--outline-variant); color: var(--chord); font-weight: 700; }
 .mt { display: flex; align-items: center; gap: calc(var(--u) * 26); }
@@ -728,6 +720,104 @@ html, body { overflow-x: clip; }
 .sync-screen .sv-cols { padding: 0 calc(var(--u) * 20); font-size: calc(var(--u) * 16); line-height: 1.5; letter-spacing: 0.031em; }
 .sync-screen .ap-line.fresh b { animation: fresh 1.6s ease-out; }
 @keyframes fresh { from { background: var(--primary-container); } }
+
+/* ---------- The toolbox's sheets (CampfireBottomSheet and the four sheets in it) ---------- */
+.sheet.cs { width: min(calc(var(--u) * 640), 100%); max-height: 86%; padding: 0; border-radius: calc(var(--u) * 28) calc(var(--u) * 28) 0 0; background: var(--background); font-family: var(--sans); }
+@media (prefers-color-scheme: dark) { .sheet.cs { background: var(--container-low); } }
+.device[data-shape="phone"] .sheet.cs { padding-bottom: calc(var(--u) * 30); }
+.cs .ic { width: calc(var(--u) * 24); height: calc(var(--u) * 24); fill: currentColor; flex: none; }
+.cs-head { display: flex; align-items: center; gap: 0; padding: calc(var(--u) * 12) calc(var(--u) * 4) 0 calc(var(--u) * 4); min-height: calc(var(--u) * 48); }
+.cs-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.cs-t b { font: 500 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); letter-spacing: 0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-t span { font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--muted); letter-spacing: 0.016em; white-space: nowrap; }
+.cs-play { display: grid; place-items: center; width: calc(var(--u) * var(--s)); height: calc(var(--u) * var(--s)); flex: none; margin-inline-end: calc(var(--u) * 12); border-radius: 50%; background: var(--primary); color: var(--on-primary); }
+.cs-play .ic { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
+.cs-play.fab { margin: 0; }
+.cs-play.fab .ic { width: calc(var(--u) * 24); height: calc(var(--u) * 24); }
+.cs-body { padding: calc(var(--u) * 8) calc(var(--u) * 16) calc(var(--u) * 16); }
+.cs-body.flush { padding-inline: 0; }
+.cs-shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--u) * 128), 1fr)); gap: calc(var(--u) * 8); }
+.cs-shape { display: grid; place-items: center; padding: calc(var(--u) * 8) 0; border-radius: calc(var(--u) * 12); background: var(--container-low); box-shadow: inset 0 0 0 calc(var(--u) * 2) transparent; cursor: pointer; }
+@media (prefers-color-scheme: dark) { .cs-shape { background: var(--container); } }
+.cs-shape.on { background: var(--secondary-container); box-shadow: inset 0 0 0 calc(var(--u) * 2) var(--primary); }
+.dg.big .fd { fill: var(--background); font-family: var(--sans); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.cs-sec { margin: calc(var(--u) * 16) 0 calc(var(--u) * 8); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--muted); }
+.cs-body.flush .cs-sec { margin-inline: calc(var(--u) * 16); margin-top: calc(var(--u) * 20); }
+.cs-chips { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 8); }
+.cs-chips span { display: inline-flex; align-items: center; height: calc(var(--u) * 32); padding: 0 calc(var(--u) * 16); border-radius: calc(var(--u) * 8); box-shadow: inset 0 0 0 1px var(--outline-variant); font: 500 calc(var(--u) * 14)/1 var(--sans); color: var(--muted); }
+.cs .fretboard { display: block; margin: 0 calc(var(--u) * 16); width: calc(100% - var(--u) * 32) !important; height: auto; }
+.cs .fretboard line.fl { stroke: var(--on-background); }
+.cs .fretboard .inlay { fill: color-mix(in srgb, var(--muted) 18%, transparent); stroke: none; }
+.cs .fretboard .nd { fill: var(--on-background); stroke: none; }
+.cs .fretboard .nd.root { fill: var(--chord); }
+.cs .fretboard .nr { fill: var(--background); stroke: var(--on-background); }
+.cs .fretboard .nr.root { stroke: var(--chord); }
+.cs .fretboard .nl { fill: var(--background); font-family: var(--sans); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
+.cs .fretboard .nl.ring { fill: var(--on-background); }
+.cs .fretboard .nl.ring.root { fill: var(--chord); }
+.cs .fretboard .fno { fill: var(--muted); font-family: var(--sans); font-weight: 500; text-anchor: middle; dominant-baseline: central; }
+.cs-formula { display: flex; align-items: center; padding: calc(var(--u) * 16) calc(var(--u) * 16) 0; }
+.cs-formula .sp { width: calc(var(--u) * 48); flex: none; }
+.cs-formula .f { flex: 1; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 4); padding: 0 calc(var(--u) * 8); }
+.cs-formula b { font: 500 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); white-space: pre; }
+.cs-formula small { font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--muted); }
+.cs-formula .cs-play { margin: 0; }
+.cs-rel { margin: calc(var(--u) * 8) calc(var(--u) * 16) 0; text-align: center; font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--muted); }
+.cs-row { display: flex; gap: calc(var(--u) * 8); padding: 0 calc(var(--u) * 16); overflow: hidden; }
+.cs-cell { flex: none; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 2); width: calc(var(--u) * 94); padding: calc(var(--u) * 8) 0; border-radius: calc(var(--u) * 12); background: var(--container-low); }
+@media (prefers-color-scheme: dark) { .cs-cell { background: var(--container); } }
+.cs-cell b { font: 500 calc(var(--u) * 16)/calc(var(--u) * 22) var(--sans); color: var(--chord); }
+.cs-body.tempo { display: flex; flex-direction: column; gap: calc(var(--u) * 16); padding-top: calc(var(--u) * 12); }
+.cs-step { align-self: flex-start; display: inline-flex; align-items: center; height: calc(var(--u) * 40); border-radius: calc(var(--u) * 20); background: var(--container-highest); color: var(--on-background); }
+.cs-step .ic { width: calc(var(--u) * 20); height: calc(var(--u) * 20); padding: 0 calc(var(--u) * 8); box-sizing: content-box; }
+.cs-step b { min-width: calc(var(--u) * 44); text-align: center; font: 500 calc(var(--u) * 14)/1 var(--sans); font-variant-numeric: tabular-nums; }
+.cs-step b.changed { color: var(--primary); }
+.cs-step i { align-self: stretch; width: 1px; margin: calc(var(--u) * 8) calc(var(--u) * 4); background: var(--outline-variant); }
+.cs-step.small { height: calc(var(--u) * 32); }
+.cs-step.small b { min-width: calc(var(--u) * 60); }
+.cs-beatrow { display: flex; align-items: center; gap: calc(var(--u) * 16); }
+.tp-beats { flex: 1; display: flex; align-items: center; gap: calc(var(--u) * 6); height: calc(var(--u) * 48); }
+.cs .tp-beats i { width: auto; --lit: var(--chord); flex: 1; height: 60%; border-radius: calc(var(--u) * 8); background: color-mix(in srgb, var(--chord) 30%, transparent); }
+.cs .tp-beats i.acc { height: 100%; background: color-mix(in srgb, var(--chord) 50%, transparent); }
+.cs .tp-beats i { --rest: color-mix(in srgb, var(--chord) 30%, transparent); }
+.cs .tp-beats i.acc { --rest: color-mix(in srgb, var(--chord) 50%, transparent); }
+.sv.ticking .cs .tp-beats i { animation: tpflash var(--bar, 2.25s) infinite; }
+.sv.ticking .cs .tp-beats i:nth-child(2) { animation-delay: calc(var(--bar, 2.25s) / 3); }
+.sv.ticking .cs .tp-beats i:nth-child(3) { animation-delay: calc(var(--bar, 2.25s) * 2 / 3); }
+@keyframes tpflash { 0% { background: var(--chord); transform: scale(1.06); } 22%, 100% { background: var(--rest); transform: none; } }
+@media (prefers-reduced-motion: reduce) { .sv.ticking .cs .tp-beats i { animation: none; } }
+.cs-note { margin: 0; font: 400 calc(var(--u) * 12)/calc(var(--u) * 16) var(--sans); color: var(--muted); }
+.cs-seg { display: inline-flex; height: calc(var(--u) * 32); margin-inline-end: calc(var(--u) * 12); border-radius: calc(var(--u) * 16); box-shadow: inset 0 0 0 1px var(--outline); overflow: hidden; font: 500 calc(var(--u) * 12)/1 var(--sans); }
+.cs-seg span { display: flex; align-items: center; padding: 0 calc(var(--u) * 12); }
+.cs-seg span + span { box-shadow: inset 1px 0 0 var(--outline); }
+.cs-seg span.on { background: var(--secondary-container); color: var(--on-secondary-container); }
+.cs-body.tuner { padding: 0 0 calc(var(--u) * 8); }
+.tn-note { display: flex; align-items: flex-end; justify-content: center; margin-top: calc(var(--u) * -6); font: 700 calc(var(--u) * 96)/1 var(--sans); color: var(--on-background); }
+.tn-note small { margin: 0 0 calc(var(--u) * 10) calc(var(--u) * 2); font: 400 calc(var(--u) * 28)/1 var(--sans); }
+.tn-note.in { color: var(--chord); }
+.tn-meter { display: flex; align-items: center; gap: calc(var(--u) * 12); margin: calc(var(--u) * 8) calc(var(--u) * 16) 0; font: 500 calc(var(--u) * 12)/1 var(--sans); color: var(--muted); }
+.tn-svg { flex: 1; min-width: 0; height: calc(var(--u) * 48); }
+.tn-svg .band { fill: color-mix(in srgb, var(--chord) 18%, transparent); }
+.tn-svg .maj { stroke: var(--outline); stroke-width: 1.5; }
+.tn-svg .min { stroke: var(--outline-variant); stroke-width: 1; }
+.tn-svg .notch { stroke: var(--muted); stroke-width: 2; }
+.tn-svg .ok { fill: none; stroke: var(--chord); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.tn-svg .needle { stroke: var(--on-background); stroke-width: 3; stroke-linecap: round; }
+.sheet.tuner.in .tn-svg .ok { opacity: 1; }
+.sheet.tuner.in .tn-svg .notch, .sheet.tuner.in .tn-svg .needle { opacity: 0; }
+.tn-read { margin: calc(var(--u) * 4) 0 0; text-align: center; font: 500 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); }
+.sheet.tuner.in .tn-read { color: var(--chord); }
+.tn-freq { display: flex; justify-content: space-between; margin: calc(var(--u) * 4) calc(var(--u) * 16) 0; font: 500 calc(var(--u) * 12)/1 var(--sans); color: var(--muted); }
+.tn-strings { padding: calc(var(--u) * 12) calc(var(--u) * 16); }
+.tn-strings > b { display: block; margin-top: calc(var(--u) * 12); font: 400 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); }
+.tn-strings > span { display: block; font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--muted); }
+.tn-seg { display: flex; height: calc(var(--u) * 40); margin-top: calc(var(--u) * 12); border-radius: calc(var(--u) * 20); box-shadow: inset 0 0 0 1px var(--outline); overflow: hidden; }
+.tn-seg span { flex: 1; display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 4); font: 500 calc(var(--u) * 14)/1 var(--sans); }
+.tn-seg span + span { box-shadow: inset 1px 0 0 var(--outline); }
+.tn-seg span.cur { background: var(--secondary-container); color: var(--on-secondary-container); }
+.tn-seg span.ok::before { content: "✓"; font-size: calc(var(--u) * 13); }
+.tn-ref { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 8); padding-top: calc(var(--u) * 16); }
+.tn-ref .cs-play { margin: 0; }
 </style>
 </head>
 <body>
@@ -1309,6 +1399,50 @@ function qrSVG(text) {
 		$("ed-save").classList.toggle("off", lineSource(edLine) === edSaved);
 	}
 
+
+	// ---------- The toolbox's sheets, as CampfireBottomSheet draws them: 640 dp at most, a close button and a title ----------
+	function sheetHead(title, sub, action, ids) {
+		return '<div class="cs-head"><span class="ap-ib">' + APP.icon("clear") + '</span><span class="cs-t"><b' + (ids ? ' id="' + ids + '-t"' : '') + '>' + title + '</b>' +
+			(sub !== null ? '<span' + (ids ? ' id="' + ids + '-s"' : '') + '>' + sub + '</span>' : '') + '</span>' + (action || "") + '</div>';
+	}
+	function playButton(size, on) { return '<span class="cs-play" style="--s:' + size + '">' + APP.icon(on ? "stop" : "play") + '</span>'; }
+	var tunerStrings = [["E", 2, 82.41], ["A", 2, 110], ["D", 3, 146.83], ["G", 3, 196], ["B", 3, 246.94], ["E", 4, 329.63]];
+	function sheetsHTML() {
+		var h = '<div class="sheet cs chords">' + sheetHead("", "", playButton(48), "cs-chord") + '<div class="cs-body"><div class="cs-shapes" id="cs-shapes"></div>' +
+			'<p class="cs-sec">' + UI.song_details_chord_scales + '</p><div class="cs-chips" id="cs-chips"></div></div></div>';
+		h += '<div class="sheet cs scales">' + sheetHead("", "", '<span class="ap-ib">' + APP.icon("scale_degrees") + '</span>', "cs-scale") +
+			'<div class="cs-body flush"><div id="fretboard"></div><div class="cs-formula"><span class="sp"></span><span class="f" id="cs-formula"></span>' + playButton(48) + '</div>' +
+			'<div id="cs-rel"></div><div id="cs-rows"></div></div></div>';
+		h += '<div class="sheet cs metronome">' + sheetHead(UI.song_details_dock_tempo, esc(meta.title), "") + '<div class="cs-body tempo">' +
+			'<span class="cs-step">' + APP.icon("subtract") + '<b id="mt-bpm">' + songTempo + '</b>' + APP.icon("add") + '<i></i>' + APP.icon("tap_tempo") + '</span>' +
+			'<div class="cs-beatrow"><span class="mt-beats tp-beats"><i class="acc"></i><i></i><i></i></span><span class="cs-play fab" id="mt-play" style="--s:56">' + APP.icon("stop") + '</span></div>' +
+			'<p class="cs-note">' + UI.song_details_overrides_kept_app + '</p></div></div>';
+		h += '<div class="sheet cs tuner">' + sheetHead(UI.tuner, null, '<span class="cs-seg"><span class="on">' + UI.tuner_strings + '</span><span>' + UI.tuner_mode_chromatic + '</span></span>') +
+			'<div class="cs-body tuner"><div class="tn-note" id="tn-note">E<small>2</small></div>' +
+			'<div class="tn-meter"><span>' + UI.tuner_flat + '</span>' + meterSVG() + '<span>' + UI.tuner_sharp + '</span></div>' +
+			'<p class="tn-read" id="tn-read"></p><p class="tn-freq"><span id="tn-hz"></span><span id="tn-target"></span></p>' +
+			'<div class="tn-strings"><b>' + UI.tuner_strings + '</b><span>' + UI.tuner_strings_description + '</span><div class="tn-seg" id="strings">' +
+			tunerStrings.map(function (s) { return '<span>' + s[0] + s[1] + '</span>'; }).join("") + '</div></div>' +
+			'<div class="tn-ref"><span class="cs-step small">' + APP.icon("subtract") + '<b id="tuner-ref">' + ui("tuner_reference_pitch_value", refHz0) + '</b>' + APP.icon("add") + '</span>' + playButton(48) + '</div></div></div>';
+		return h;
+	}
+	var refHz0 = 440;
+	// The meter (TunerMeter.kt): ±50 cents across the width, a tick every 5 cents, the in-tune band ±5 cents, the needle.
+	function meterSVG() {
+		var W = 480, H = 48, usable = W - 3, x = function (c) { return 1.5 + usable * (c / 50 + 1) / 2; }, h = '<svg class="tn-svg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">';
+		h += '<rect class="band" x="' + x(-5) + '" y="' + H * 0.25 + '" width="' + (x(5) - x(-5)) + '" height="' + H * 0.5 + '" rx="4"/>';
+		for (var c = -50; c <= 50; c += 5) {
+			if (!c) continue;
+			var major = c % 10 === 0, len = H * (major ? 0.4 : 0.2);
+			h += '<line class="' + (major ? "maj" : "min") + '" x1="' + x(c) + '" x2="' + x(c) + '" y1="' + (H - len) / 2 + '" y2="' + (H + len) / 2 + '"/>';
+		}
+		h += '<line class="notch" id="tn-notch" x1="' + x(0) + '" x2="' + x(0) + '" y1="' + H * 0.15 + '" y2="' + H * 0.85 + '"/>';
+		var u = H * 0.7 / 4;
+		h += '<path class="ok" id="tn-ok" d="M' + (x(0) - 1.4 * u) + ' ' + (H / 2 + 0.1 * u) + 'L' + (x(0) - 0.3 * u) + ' ' + (H / 2 + 1.2 * u) + 'L' + (x(0) + 1.6 * u) + ' ' + (H / 2 - 1.2 * u) + '"/>';
+		return h + '<line class="needle" id="needle" x1="0" x2="0" y1="' + H * 0.05 + '" y2="' + H * 0.95 + '"/></svg>';
+	}
+	function meterX(c) { return 1.5 + 477 * (c / 50 + 1) / 2; }
+
 	// ---------- The song view, with its sheets ----------
 	function beatDots() { var h = ""; for (var i = 0; i < beatsPerBar; i++) h += "<i></i>"; return h; }
 	// A bar of the grid: each beat a chord or a dot holding the one before, as the file writes it.
@@ -1355,12 +1489,7 @@ function qrSVG(text) {
 			'<div class="ap-diagrams" id="ap-diagrams"></div>' +
 			'<div class="ap-tempo sv-dock"><span class="ap-tl"><b id="dock-bpm">' + ui("song_details_tempo", songTempo) + '</b><span class="dots">' + beatDots() + '</span></span><span class="ap-round primary sv-gridplay pl">' + APP.icon("play") + '</span></div></aside></div>';
 		h += '<div class="scrim"></div>';
-		h += '<div class="sheet chords"><h5>' + UI.chords + ' <small>' + UI.instrument_guitar + ' · ' + UI.instrument_tuning_standard + '</small></h5><p class="sub">Tap a chord in the song to see it here.</p><div class="shapes" id="shapes-row"></div></div>';
-		h += '<div class="sheet scales"><h5 id="scale-title">G major</h5><p class="sub" id="scale-sub"></p><div class="scale-notes" id="scale-notes"></div><div id="fretboard"></div><div class="chips" id="scale-chips"></div></div>';
-		h += '<div class="sheet metronome"><h5>' + UI.metronome + ' <small>From the song</small></h5><p class="sub">The first beat of each bar is accented.</p><div class="mt"><div class="mt-bpm"><span id="mt-bpm">' + songTempo + '</span><small>BPM · ' + songTime + '</small></div><div class="mt-beats">' + beatDots() + '</div><span class="mt-play" id="mt-play">■</span></div></div>';
-		h += '<div class="sheet tuner"><h5>' + UI.tuner + ' <small id="tuner-ref">' + UI.instrument_guitar + ' · ' + UI.instrument_tuning_standard + ' · A4 = 440 Hz</small></h5><div class="tuner-wrap"><div class="gauge"><svg viewBox="0 0 200 112">';
-		for (var t = -50; t <= 50; t += 10) { var a = t * 1.4 * Math.PI / 180, r1 = t === 0 ? 70 : 78; h += '<line class="tickm' + (t === 0 ? " mid" : "") + '" x1="' + (100 + Math.sin(a) * r1) + '" y1="' + (100 - Math.cos(a) * r1) + '" x2="' + (100 + Math.sin(a) * 90) + '" y2="' + (100 - Math.cos(a) * 90) + '"/>'; }
-		h += '<line class="needle" id="needle" x1="100" y1="100" x2="100" y2="22"/><circle class="hub" cx="100" cy="100" r="6"/></svg></div><div class="tuner-note" id="tuner-note">E<small id="tuner-cents">−12 cents</small></div></div><div class="strings" id="strings"><span>E</span><span>A</span><span>D</span><span>G</span><span>B</span><span>E</span></div></div>';
+		h += sheetsHTML();
 		h += '<div class="sheet share"><h5>Share</h5><p class="sub">Amazing Grace</p>' +
 			'<div class="share-opt" id="opt-link">' + icon.link + '<div>As a link<span>Through your Dropbox or Google Drive</span></div></div>' +
 			'<div class="share-opt">' + icon.zip + '<div>As a file<span>For other Campfire users</span></div></div>' +
@@ -1482,31 +1611,75 @@ function qrSVG(text) {
 			return '<span class="ap-dcell"><b class="c" data-c="' + c + '">' + tr(c) + '</b>' + APP.diagramSVG(chordShape(pc, m[2]), pc) + '</span>';
 		}).join("");
 	}
+	// Chord tones and names: the qualities the song and a seven-note scale need, as the app's table names them.
+	var qualities = { "": [0, 4, 7], m: [0, 3, 7], "7": [0, 4, 7, 10], maj7: [0, 4, 7, 11], m7: [0, 3, 7, 10], dim: [0, 3, 6], m7b5: [0, 3, 6, 10] };
+	function shapesOf(pc, q) { return CAMPFIRE.guitarAll[ascii[pc] + q] || CAMPFIRE.guitarAll[asciiSharp[pc] + q] || CAMPFIRE.guitarAll[asciiFlat[pc] + q] || []; }
+	function qName(q) { return q.replace("b5", "♭5"); }
+	var selectedShape = 0;
+	// The chord sheet (ChordShapeSheet.kt): every shape in the app's table, the one the song draws selected, then the
+	// scales that hold the chord. For a major chord the first four are in the order the app's B major sheet shows.
 	function renderShapes() {
 		renderPanel();
-		var h = "";
-		songChords.forEach(function (c) { var m = /^([A-G])(.*)$/.exec(c); h += '<div class="shape' + (c === selectedChord ? " sel" : "") + '"><b>' + tr(c) + '</b>' + diagram((idx[m[1]] + offset + 24) % 12, m[2]) + '</div>'; });
-		$("shapes-row").innerHTML = h;
+		var m = /^([A-G])(.*)$/.exec(selectedChord), pc = (idx[m[1]] + offset + 24) % 12, q = m[2], tones = qualities[q] || qualities[""];
+		$("cs-chord-t").textContent = ui("song_details_chord_shape_choose", tr(selectedChord));
+		$("cs-chord-s").textContent = tones.map(function (i) { return spell(pc + i); }).join(" ");
+		$("cs-shapes").innerHTML = shapesOf(pc, q).map(function (sh, i) { return '<span class="cs-shape' + (i === selectedShape ? " on" : "") + '" data-i="' + i + '">' + APP.chordSVG(sh, pc, 112, 140, true) + '</span>'; }).join("");
+		var first = q === "" ? ["major", "major_pentatonic", "mixolydian", "major_blues"] : [];
+		var fits = CAMPFIRE.scales.filter(function (s) { return tones.every(function (i) { return s.semitones.indexOf(i) !== -1; }); }).map(function (s) { return s.id; });
+		var order = first.filter(function (id) { return fits.indexOf(id) !== -1; }).concat(fits.filter(function (id) { return first.indexOf(id) === -1; }));
+		$("cs-chips").innerHTML = order.map(function (id) { return '<span>' + spell(pc) + " " + scaleById[id].name + '</span>'; }).join("");
 	}
+	// The scale sheet (ScaleSheet.kt): the neck with every note of the scale to the 12th fret, labelled with degrees, the
+	// formula, how it relates to others, and the chords on each step for a seven-note scale.
+	var modes = { dorian: [2, 2], phrygian: [3, 4], lydian: [4, 5], mixolydian: [5, 7], natural_minor: [6, 9], locrian: [7, 11] };
 	function renderScale() {
 		var defs = scaleDefs(), sc = defs[scaleKind], notes = sc.steps.map(function (s) { return spell(sc.root + s); });
 		$("sv-scales").innerHTML = defs.map(function (x, i) { return (suggested[i][2] ? '<em>' + esc(ui("song_details_scales_over", tr(suggested[i][2]))) + '</em>' : '') + '<span' + (i === scaleKind ? ' class="on"' : '') + '>' + x.name + '</span>'; }).join("");
-		$("scale-title").innerHTML = sc.name + (sc.aliases.length ? ' <small>' + esc(ui("scales_also_called", sc.aliases.join(", "))) + '</small>' : '');
-		$("scale-sub").textContent = sc.id === "major" ? ui("scales_relative_minor", spell(sc.root + 9) + " " + scaleById.natural_minor.name) + "." : sc.degrees.join(" ");
-		$("scale-notes").innerHTML = notes.map(function (n) { return "<span>" + n + "</span>"; }).join("");
-		var q = triads(sc);
-		$("scale-chips").innerHTML = q ? '<p class="sub">' + UI.scales_chords + '</p>' + notes.map(function (n, i) { return "<span>" + n + q[i] + "</span>"; }).join("") : "";
-		var strings = [4, 9, 2, 7, 11, 4], frets = 12, w = 300, x0 = 14, fw = (w - x0 - 6) / frets, y0 = 10, sh = 11, h = '<svg class="fretboard" viewBox="0 0 ' + w + ' 84">';
-		for (var f = 0; f <= frets; f++) h += '<line x1="' + (x0 + f * fw) + '" y1="' + y0 + '" x2="' + (x0 + f * fw) + '" y2="' + (y0 + 5 * sh) + '"' + (f === 0 ? ' style="stroke-width:3"' : '') + '/>';
-		for (var s = 0; s < 6; s++) h += '<line class="str" x1="' + x0 + '" y1="' + (y0 + s * sh) + '" x2="' + (x0 + frets * fw) + '" y2="' + (y0 + s * sh) + '"/>';
-		for (s = 0; s < 6; s++) for (f = 0; f <= frets; f++) {
-			var deg = sc.steps.indexOf(((strings[5 - s] + f) % 12 - sc.root + 12) % 12);
-			if (deg === -1) continue;
-			var cx = f === 0 ? x0 - 7 : x0 + (f - 0.5) * fw, cy = y0 + s * sh;
-			h += '<circle' + (deg === 0 ? ' class="root"' : '') + ' cx="' + cx + '" cy="' + cy + '" r="4.6"/><text' + (deg === 0 ? ' class="root"' : '') + ' x="' + cx + '" y="' + cy + '">' + sc.degrees[deg].replace("b", "♭").replace("#", "♯") + '</text>';
+		$("cs-scale-t").textContent = sc.name;
+		$("cs-scale-s").textContent = notes.join(" ");
+		var deg = sc.degrees.map(function (g) { return g.replace("b", "♭").replace("#", "♯"); });
+		var gaps = sc.steps.map(function (s, i) { var n = (i + 1 < sc.steps.length ? sc.steps[i + 1] : 12) - s; return n === 1 ? "H" : n === 2 ? "W" : n === 3 ? "W+H" : n + ""; });
+		$("cs-formula").innerHTML = '<b>' + deg.join("  ") + '</b><small>' + gaps.join(" ") + '</small>';
+		var rel = [];
+		if (modes[sc.id]) rel.push(ui("scales_mode_of", modes[sc.id][0]).replace("%2$s", spell(sc.root - modes[sc.id][1]) + " " + scaleById.major.name));
+		if (sc.id === "major") rel.push(ui("scales_relative_minor", spell(sc.root + 9) + " " + scaleById.natural_minor.name));
+		if (sc.aliases.length) rel.push(ui("scales_also_called", sc.aliases.join(", ")));
+		$("cs-rel").innerHTML = rel.map(function (r) { return '<p class="cs-rel">' + esc(r) + '</p>'; }).join("");
+		var rows = "";
+		if (sc.steps.length === 7) {
+			var tri = [], sev = [];
+			sc.steps.forEach(function (st, i) {
+				var third = (sc.steps[(i + 2) % 7] - st + 12) % 12, fifth = (sc.steps[(i + 4) % 7] - st + 12) % 12, sixth = (sc.steps[(i + 6) % 7] - st + 12) % 12, pc = (sc.root + st) % 12;
+				var t3 = third === 4 && fifth === 7 ? "" : third === 3 && fifth === 7 ? "m" : third === 3 && fifth === 6 ? "dim" : null;
+				var t7 = third === 4 && fifth === 7 && sixth === 11 ? "maj7" : third === 4 && fifth === 7 && sixth === 10 ? "7" : third === 3 && fifth === 7 && sixth === 10 ? "m7" : third === 3 && fifth === 6 && sixth === 10 ? "m7b5" : null;
+				if (t3 !== null) tri.push([pc, t3]);
+				if (t7 !== null) sev.push([pc, t7]);
+			});
+			var cell = function (c) { return '<span class="cs-cell"><b>' + spell(c[0]) + qName(c[1]) + '</b>' + APP.chordSVG(shapesOf(c[0], c[1])[0], c[0], 64, 80, false) + '</span>'; };
+			rows = '<p class="cs-sec">' + UI.scales_chords + '</p><div class="cs-row">' + tri.map(cell).join("") + '</div>' +
+				'<p class="cs-sec">' + UI.scales_sevenths + '</p><div class="cs-row">' + sev.map(cell).join("") + '</div>';
 		}
-		[3, 5, 7, 9, 12].forEach(function (f) { h += '<text class="no" x="' + (x0 + (f - 0.5) * fw) + '" y="' + (y0 + 5 * sh + 12) + '">' + f + '</text>'; });
-		$("fretboard").innerHTML = h + '</svg>';
+		$("cs-rows").innerHTML = rows;
+		$("fretboard").innerHTML = fretboardSVG(sc, deg);
+	}
+	// The neck (ScaleDiagram.kt, drawFretboard): 12 frets, the highest string on top, an open-note column left of the nut.
+	function fretboardSVG(sc, deg) {
+		var W = 608, strings = [4, 9, 2, 7, 11, 4], H = 16 + 22 * 6, fg = W / (12 + 0.62), nut = 0.62 * fg, band = nut, rg = (H - band) / 6;
+		var thin = Math.max(1, Math.min(rg, fg) * 0.06), r = Math.min(fg * 0.42, rg * 0.46), fx = function (f) { return nut + f * fg; };
+		var h = '<svg class="fretboard" viewBox="0 0 ' + W + ' ' + H + '" style="width:100%">', y0 = rg / 2, y5 = 5.5 * rg;
+		[3, 5, 7, 9].forEach(function (f) { h += '<circle class="inlay" cx="' + (fx(f) - fg / 2) + '" cy="' + (H - band) / 2 + '" r="' + r * 0.3 + '"/>'; });
+		[0.25, 0.75].forEach(function (k) { h += '<circle class="inlay" cx="' + (fx(12) - fg / 2) + '" cy="' + (H - band) * k + '" r="' + r * 0.3 + '"/>'; });
+		for (var f = 0; f <= 12; f++) h += '<line class="fl" x1="' + fx(f) + '" x2="' + fx(f) + '" y1="' + y0 + '" y2="' + y5 + '" stroke-width="' + (f ? thin : thin * 3) + '"/>';
+		for (var s = 0; s < 6; s++) h += '<line class="fl" x1="' + nut + '" x2="' + fx(12) + '" y1="' + (s + 0.5) * rg + '" y2="' + (s + 0.5) * rg + '" stroke-width="' + thin * (1 + s / 5 * 0.8) + '"/>';
+		for (s = 0; s < 6; s++) for (f = 0; f <= 12; f++) {
+			var dg = sc.steps.indexOf(((strings[5 - s] + f) % 12 - sc.root + 12) % 12);
+			if (dg === -1) continue;
+			var cx = f ? fx(f) - fg / 2 : nut / 2, cy = (s + 0.5) * rg, root = dg === 0, size = Math.min(r * 1.05, 1.8 * r / (deg[dg].length * 0.62));
+			h += f ? '<circle class="nd' + (root ? " root" : "") + '" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>' : '<circle class="nr' + (root ? " root" : "") + '" cx="' + cx + '" cy="' + cy + '" r="' + (r - thin / 2) + '" stroke-width="' + thin * 1.5 + '"/>';
+			h += '<text class="nl' + (f ? "" : " ring") + (root ? " root" : "") + '" x="' + cx + '" y="' + cy + '" font-size="' + size + '">' + deg[dg] + '</text>';
+		}
+		[3, 5, 7, 9, 12].forEach(function (f) { h += '<text class="fno" x="' + (fx(f) - fg / 2) + '" y="' + (H - band / 2) + '" font-size="' + fg * 0.44 + '">' + f + '</text>'; });
+		return h + '</svg>';
 	}
 	// The staves abc2svg engraved at this transposition, their chord symbols named as the lyrics' are; the tab's frets
 	// moved on the neck, an octave up where one would fall below the nut, its tuning left alone.
@@ -1536,7 +1709,7 @@ function qrSVG(text) {
 	}
 	function setBpm(v) {
 		bpm = clamp(v, 40, 220);
-		$("dock-bpm").textContent = ui("song_details_tempo", bpm); $("mt-bpm").textContent = bpm;
+		$("dock-bpm").textContent = ui("song_details_tempo", bpm); $("mt-bpm").textContent = bpm; $("mt-bpm").classList.toggle("changed", bpm !== songTempo);
 		var bar = (3 * 60 / bpm) + "s";
 		sv.style.setProperty("--bar", bar); col.style.setProperty("--bar", bar);
 	}
@@ -1551,20 +1724,25 @@ function qrSVG(text) {
 		sv.classList.toggle("ticking", name === "metronome" || playing);
 		if (name === "tuner") startTuner(); else stopTuner();
 	}
+	// The tuner hearing each string in turn, as a player tunes: flat, closer, in tune, the string checked off.
 	function startTuner() {
 		stopTuner();
-		var names = ["E", "A", "D", "G", "B", "E"], spans = d.querySelectorAll("#strings span"), needle = $("needle"), str = 0, k = 0, path = [-34, -20, -12, -6, 3, -2, 0, 0];
+		var spans = d.querySelectorAll("#strings span"), needle = $("needle"), str = 0, k = 0, path = [-34, -21, -12, -7, -3, 0, 0, 0];
 		function step() {
-			spans.forEach(function (s, i) { s.classList.toggle("ok", i < str); s.classList.toggle("cur", i === str); });
-			if (str >= 6) { str = 0; k = 0; return; }
-			var c = path[k];
-			needle.style.transform = "rotate(" + (c * 1.4) + "deg)";
-			$("tuner-note").firstChild.nodeValue = names[str];
-			$("tuner-cents").textContent = c === 0 ? "In tune" : (c > 0 ? "+" : "−") + Math.abs(c) + " cents";
+			if (str >= 6) { str = 0; k = 0; }
+			spans.forEach(function (s, i) { s.classList.toggle("ok", i < str || (i === str && path[k] === 0)); s.classList.toggle("cur", i === str); });
+			var c = path[k], s = tunerStrings[str], target = s[2] * refHz / 440, inTune = c === 0;
+			$("tn-note").innerHTML = s[0] + "<small>" + s[1] + "</small>";
+			$("tn-note").classList.toggle("in", inTune);
+			sv.querySelector(".sheet.tuner").classList.toggle("in", inTune);
+			needle.setAttribute("x1", meterX(c)); needle.setAttribute("x2", meterX(c));
+			$("tn-read").textContent = inTune ? UI.tuner_in_tune : (c > 0 ? "+" : "−") + Math.abs(c) + " cents";
+			$("tn-hz").textContent = ui("tuner_frequency", (target * Math.pow(2, c / 1200)).toFixed(1));
+			$("tn-target").textContent = ui("tuner_target_frequency", target.toFixed(1));
 			if (++k >= path.length) { k = 0; str++; }
 		}
 		step();
-		if (!reduced.matches) tunerTimer = setInterval(step, 260);
+		if (!reduced.matches) tunerTimer = setInterval(step, 320);
 	}
 	function stopTuner() { clearInterval(tunerTimer); tunerTimer = null; }
 
@@ -1603,7 +1781,9 @@ function qrSVG(text) {
 		if (key === "read" && t.closest("#sv-cols")) { var n = pageCount(); page = (page + 1) % n; showPage(); }
 		if (key === "tools") {
 			var ch = t.closest("b.c");
-			if (ch) { if (songChords.indexOf(ch.dataset.c) !== -1) selectedChord = ch.dataset.c; renderShapes(); selectTab("tools", "chords"); }
+			if (ch) { if (songChords.indexOf(ch.dataset.c) !== -1 && selectedChord !== ch.dataset.c) { selectedChord = ch.dataset.c; selectedShape = 0; } renderShapes(); selectTab("tools", "chords"); }
+			var card = t.closest(".cs-shape");
+			if (card) { selectedShape = +card.dataset.i; renderShapes(); }
 		}
 		if (key === "backing") {
 			var cell = t.closest(".gb-cell[data-live]");
@@ -1641,8 +1821,8 @@ function qrSVG(text) {
 		if (a === "key-" || a === "key+") { offset = clamp(offset + (a === "key+" ? 1 : -1), -11, 11); retranspose(); }
 		if (a === "scale") { scaleKind = +b.dataset.i; renderScale(); }
 		if (a === "bpm-" || a === "bpm+") setBpm(bpm + (a === "bpm+" ? 4 : -4));
-		if (a === "metro") { metroOn = !metroOn; sv.classList.toggle("ticking", metroOn || playing); }
-		if (a === "hz-" || a === "hz+") { refHz = clamp(refHz + (a === "hz+" ? 1 : -1), 415, 466); $("tuner-ref").textContent = UI.instrument_guitar + " · " + UI.instrument_tuning_standard + " · A4 = " + refHz + " Hz"; }
+		if (a === "metro") { metroOn = !metroOn; sv.classList.toggle("ticking", metroOn || playing); $("mt-play").innerHTML = APP.icon(metroOn ? "stop" : "play"); }
+		if (a === "hz-" || a === "hz+") { refHz = clamp(refHz + (a === "hz+" ? 1 : -1), 415, 466); $("tuner-ref").textContent = ui("tuner_reference_pitch_value", refHz); }
 		if (a === "play") setPlaying(!playing);
 		if (a === "style-" || a === "style+") setStyle(styleNo + (a === "style+" ? 1 : -1));
 		refreshLoupe(); chipFor();

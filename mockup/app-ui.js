@@ -135,5 +135,45 @@ var APP = (function () {
 		return s + "</svg>";
 	}
 
-	return { dp: dp, icon: icon, tabSVG: tabSVG, gridHTML: gridHTML, diagramSVG: diagramSVG, esc: esc };
+	// A fretted chord diagram as the chord sheet draws it (ChordDiagram.kt, drawFretted), W×H dp: the grid 70% of the width,
+	// bands of 18% over it and 8% under it, the base fret's number to its left, and the fingers' digits in the dots.
+	function chordSVG(shape, rootPc, W, H, digits) {
+		var frets = shape ? shape.frets : [-1, -1, -1, -1, -1, -1], fingers = shape && shape.fingers || [0, 0, 0, 0, 0, 0];
+		var played = frets.filter(function (f) { return f > 0; });
+		var base = played.length && Math.max.apply(null, played) > 4 ? Math.min.apply(null, played) : 1;
+		var span = Math.max(4, played.length ? Math.max.apply(null, played) - base + 1 : 4);
+		var gw = W * (1 - 0.22 - 0.08), top = H * 0.18, bottom = H - H * 0.08, sg = gw / 5, fg = (bottom - top) / span;
+		var thin = Math.max(1, Math.min(sg, fg) * 0.08), labelSize = fg * 0.7, reach = base > 1 ? String(base).length * labelSize * 0.6 + 2 * thin : 0;
+		var left = Math.min((W - gw + reach) / 2, W * 0.22), r = Math.min(sg * 0.46, fg * 0.36), m = Math.min(top * 0.32, sg * 0.32);
+		var s = '<svg class="dg big" viewBox="0 0 ' + W + " " + H + '" style="width:calc(var(--u) * ' + W + ');height:calc(var(--u) * ' + H + ')">', d = "";
+		for (var i = 0; i < 6; i++) d += "M" + (left + i * sg).toFixed(2) + " " + top.toFixed(2) + "V" + bottom.toFixed(2);
+		for (var f = 0; f <= span; f++) d += "M" + left.toFixed(2) + " " + (top + f * fg).toFixed(2) + "H" + (left + gw).toFixed(2);
+		s += '<path d="' + d + '" stroke-width="' + thin.toFixed(2) + '" stroke-linecap="square"/>';
+		if (base === 1) s += '<path d="M' + left.toFixed(2) + " " + top.toFixed(2) + "H" + (left + gw).toFixed(2) + '" stroke-width="' + (3 * thin).toFixed(2) + '" stroke-linecap="square"/>';
+		else s += '<text class="base" x="' + (left - r - thin).toFixed(2) + '" y="' + (top + fg * 0.5).toFixed(2) + '" font-size="' + labelSize.toFixed(1) + '" dominant-baseline="central">' + base + "</text>";
+		var barre = null;
+		fingers.forEach(function (fi, k) {
+			if (fi !== 1 || barre) return;
+			var same = []; fingers.forEach(function (g, j) { if (g === 1 && frets[j] === frets[k]) same.push(j); });
+			if (same.length > 1) barre = { fret: frets[k], from: same[0], to: same[same.length - 1] };
+		});
+		function digit(x, y, n) { return digits && n ? '<text class="fd" x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" font-size="' + (r * 1.2).toFixed(2) + '">' + n + "</text>" : ""; }
+		if (barre) {
+			var by = top + (barre.fret - base + 0.5) * fg;
+			s += '<rect class="dot" x="' + (left + barre.from * sg - r).toFixed(2) + '" y="' + (by - r).toFixed(2) + '" width="' + ((barre.to - barre.from) * sg + 2 * r).toFixed(2) + '" height="' + (2 * r).toFixed(2) + '" rx="' + r.toFixed(2) + '"/>';
+		}
+		frets.forEach(function (fr, k) {
+			var x = left + k * sg, root = fr >= 0 && (OPEN[k] + fr) % 12 === rootPc;
+			if (fr < 0) s += '<path class="mute" d="M' + (x - m).toFixed(2) + " " + (top / 2 - m).toFixed(2) + "l" + (2 * m).toFixed(2) + " " + (2 * m).toFixed(2) + "m0 " + (-2 * m).toFixed(2) + "l" + (-2 * m).toFixed(2) + " " + (2 * m).toFixed(2) + '" stroke-width="' + thin.toFixed(2) + '"/>';
+			else if (fr === 0) s += '<circle class="open' + (root ? " root" : "") + '" cx="' + x.toFixed(2) + '" cy="' + (top / 2).toFixed(2) + '" r="' + m.toFixed(2) + '" stroke-width="' + ((root ? 1.5 : 1) * thin).toFixed(2) + '"/>';
+			else {
+				var y = top + (fr - base + 0.5) * fg, inBarre = barre && fr === barre.fret && k >= barre.from && k <= barre.to;
+				if (!inBarre || root) s += '<circle class="dot' + (root ? " root" : "") + '" cx="' + x.toFixed(2) + '" cy="' + y.toFixed(2) + '" r="' + r.toFixed(2) + '"/>';
+				if (!inBarre || root || k === barre.from) s += digit(x, y, fingers[k]);
+			}
+		});
+		return s + "</svg>";
+	}
+
+	return { dp: dp, icon: icon, tabSVG: tabSVG, gridHTML: gridHTML, diagramSVG: diagramSVG, chordSVG: chordSVG, esc: esc };
 }());

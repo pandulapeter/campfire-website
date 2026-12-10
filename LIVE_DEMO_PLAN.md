@@ -64,13 +64,21 @@ widths (440, 1376, and 1470 dp):
   screenshot is, and the library's real covers (`mockup/covers/`, copied from the screenshot cache).
 - The visual editor: its app bar, transposition stepper, and Text, Visual, and Preview control, with section heads and
   plain chords. A dragged chord snaps to any letter, with the app's chip under the pointer, and jumps on release.
+- The toolbox's sheets, as `CampfireBottomSheet` draws them (640 dp at most, close button, title, and subtitle):
+  - Chords: the chord shape grid, every shape for the chord in `GuitarChordTable.kt` (the app's own sheet lists more,
+    from its voicing engine), finger numbers in the dots, then the scales that hold the chord. Those are ordered as the
+    app's B major sheet shows them for a major chord; for minor and seventh chords the order is the table's, unverified.
+  - Scales: the neck to the 12th fret with degrees, the formula, how the scale relates to others, and the chords on each
+    step. Steps of three semitones are written "W+H", a guess.
+  - Tempo: the stepper with Tap, the beat blocks, and the play button, as the dock's tempo chip opens it.
+  - Tuner: the straight meter with its in-tune band, the strings checked off one by one, and the reference pitch.
 - Sync, in the editor's chapter: Save, then the app's thin progress bar, and a phone beside the laptop updating its
   open song a few seconds later, as it does through Dropbox. The app shows no "Synced" message, so neither does this.
 
 Still invented: the chords website, the copied text (Scarborough Fair, as no third public domain song is in the app),
 the backup's file name, the share link (`SHARE_LINK`), Amazing Grace's cover (the library's is not in the screenshot
-cache, so the app icon stands in), the editor's Backing workbench (left out, not drawn), and the toolbox's sheets
-(chords, scales, metronome, and tuner), which still need the same rebuild.
+cache, so the app icon stands in), and the editor's Backing workbench (left out, not drawn). The magnified controls are the
+mockup's own, not the app's.
 
 Decided in the reviews of rounds 3 and 4:
 

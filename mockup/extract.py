@@ -63,6 +63,10 @@ wanted = [
 	"instrument_bass", "instrument_ukulele", "instrument_tuning_standard", "metronome_sound_hi_hat", "backing_organ",
 	"setlists_countdown", "song_details_section_abc", "song_details_section_tab", "song_editor_section_intro",
 	"song_details_scales_over", "save", "song_editor_redo", "visual_add_line", "song_editor_section_verse",
+	"song_details_chord_shape_choose", "song_details_chord_scales", "scales_sevenths", "scales_mode_of",
+	"song_details_dock_tempo", "song_details_overrides_kept_app", "tuner_strings", "tuner_mode_chromatic", "tuner_flat",
+	"tuner_sharp", "tuner_strings_description", "tuner_target_frequency", "tuner_frequency", "tuner_in_tune",
+	"tuner_reference_pitch_value", "close", "tuner_play_a_note",
 	"settings_sync_connect_dropbox", "settings_sync_connect_google_drive", "settings_sync_last_synced_moments_ago",
 ]
 ui = {key: english[key] for key in wanted if key in english}
@@ -137,12 +141,15 @@ for style_id in order:
 
 # ---------- Guitar chord shapes: the first, default shape of every chord a song in the walkthrough could need ----------
 table = (chordpro / "voicings/GuitarChordTable.kt").read_text()
-guitar = {}
+guitar, guitarAll = {}, {}
 for chord, frets, fingers in re.findall(r'"(\S+) frets ([x\d ]+?) fingers ([\d ]+)"', table):
-	if chord not in guitar:
-		guitar[chord] = {"frets": [-1 if f == "x" else int(f) for f in frets.split()], "fingers": [int(f) for f in fingers.split()]}
+	shape = {"frets": [-1 if f == "x" else int(f) for f in frets.split()], "fingers": [int(f) for f in fingers.split()]}
+	guitar.setdefault(chord, shape)
+	guitarAll.setdefault(chord, []).append(shape)
 roots = ["C", "C#", "Db", "D", "D#", "Eb", "E", "F", "F#", "Gb", "G", "G#", "Ab", "A", "A#", "Bb", "B"]
 shapes = {root + quality: guitar[root + quality] for root in roots for quality in ("", "m", "7") if root + quality in guitar}
+# Every shape in the table, in its order, for the chord sheet's grid and the scale sheet's chords.
+allShapes = {root + quality: guitarAll[root + quality] for root in roots for quality in ("", "m", "7", "maj7", "m7", "dim", "m7b5") if root + quality in guitarAll}
 
 
 # ---------- Scales ----------
@@ -184,6 +191,7 @@ data = {
 	"setlist": setlist,
 	"styles": styles,
 	"guitar": shapes,
+	"guitarAll": allShapes,
 	"scales": scales,
 	"icons": icons,
 	"covers": {"amazingGrace": by_file["john_newton-amazing_grace.cho"][8]},
