@@ -28,7 +28,8 @@ from a cluttered chords web page to its backing track and the Groovebox.
 
 ## The mockup
 
-`mockup/index.html` (round 6), with rounds 1 to 4 beside it as `index-v1.html` to `index-v4.html`, on this branch
+`mockup/index.html` (round 7), with rounds 1 to 4 and 6 beside it as `index-v1.html` to `index-v4.html` and
+`index-v6.html`, on this branch
 (`live-demo-plan`) only, so that neither they nor this file are published with `main`. `mockup/assets` is a symlink to
 `assets/`. Serve the repository locally (`python3 -m http.server`) and open `/mockup/`. `?ch=N` (1 to 6) opens it at a
 chapter, and `&tab=name` at one of its tabs.
@@ -48,8 +49,8 @@ changes:
   domain verses, in the same chords, so the song fills a laptop's columns. The library is that library's English songs by
   artist, and the setlist its "Friday Night by the Lake". The web page imports Amazing Grace; the PDF and the ChordPro
   file are the app's two demo songs (House of the Rising Sun, Home on the Range).
-- The Groovebox: the built-in styles in the song's meter, in the app's order (Waltz, then Waltz ballad), each track as
-  its `.cho` writes it; a tap cycles a step as the app does.
+- The Groovebox: the built-in grooves in the song's meter, in the app's order (Waltz, then Waltz ballad), each track as
+  its `.cho` writes it. A tap goes through what a step can be; the app opens a list of those instead.
 - Chord diagrams: the first, default shape of each chord in `GuitarChordTable.kt`. Scales: names, degrees, and other
   names from `Scales.kt`, the chords in a scale worked out from its steps.
 
@@ -75,10 +76,36 @@ widths (440, 1376, and 1470 dp):
 - Sync, in the editor's chapter: Save, then the app's thin progress bar, and a phone beside the laptop updating its
   open song a few seconds later, as it does through Dropbox. The app shows no "Synced" message, so neither does this.
 
+Round 7 began with a review of round 6 and changed four things:
+
+- **A bug.** The share flow called two elements that round 6 had removed, which threw on every tab change in the last
+  chapter and on leaving it, and stopped the tour.
+- **A larger device.** On wide windows the device was too small to read. The copy column is now 380 px and the device
+  takes the rest, running past the page's 1080 px column to the window's edge (up to 960 px wide for the tablet, 1040 for
+  the laptop).
+- **The loupe is in the copy.** It sat over the device and hid what it magnified. It is now under each chapter's lead,
+  with a curved dotted line to its ring on the device, so the chapter reads as text, then the control, then its bullets.
+- **Screens that were still made up now follow the app**, read from its Compose sources:
+  - Sharing: the song's overflow menu, "Share or export", then the full "Share song" screen (Link, ChordPro, or PDF;
+    "Create link"; the spinner; the QR code with its link, date, "Save QR code", and "Stop sharing").
+  - The Groovebox: the Backing screen as a tool beside the rail, with its pinned row (Visual and Text, undo, redo, click,
+    Play) and its three parts, Groove (the step grid with the file's own marks), Tempo, and Chart (the bars with repeat
+    signs, filling as they play). It is shown on a phone, where it is legible; the app lays it out the same way there.
+  - Setlists: the phone screen of the store screenshot, with the set's name in the bar, "Tomorrow" and the running time,
+    the note, and numbered cards with covers, keys, tempos, and durations.
+  - Imports: the app has no address field, no drop target, and no progress card, so those are gone. A copied address or
+    copied text goes in through the + button's "Paste from clipboard"; a web page shows "Reading the page…", then the
+    song opens in the editor, unsaved, with the app's snackbar, and Save puts it in the library. A dropped PDF or
+    ChordPro file opens as a preview with the "Preview: not in your library yet" card and its Import button. A backup
+    runs through the Import screen's progress ("3 of 12 processed") and ends on "12 songs imported · 1 setlist
+    imported". The app's review list before a backup's import is skipped.
+
 Still invented: the chords website, the copied text (Scarborough Fair, as no third public domain song is in the app),
 the backup's file name, the share link (`SHARE_LINK`), Amazing Grace's cover (the library's is not in the screenshot
-cache, so the app icon stands in), and the editor's Backing workbench (left out, not drawn). The magnified controls are the
-mockup's own, not the app's.
+cache, so the app icon stands in), the new row lighting up in the library after an import, and the tempo name
+"Andante". The magnified controls are the mockup's own, not the app's. On desktop and the web the app answers a pasted
+address with a "Copy from your browser" sheet of three steps; the mockup shows the phone's direct read instead, which
+the copy should not promise for the web app.
 
 Decided in the reviews of rounds 3 and 4:
 
@@ -112,11 +139,17 @@ Chapters as of rounds 4 and 5:
    link to Amazing Grace is shared from the app.
 7. What else is in it, Get Campfire, and the donation box, abbreviated.
 
-Known rough spots: at phone width the loupe covers most of the screen, and source windows overlap the library.
+Known rough spots: at phone width the source windows still overlap the library; the wide layout needs about 1200 px of
+window to look its best, and between 861 and 1100 px the device is small again; only the dark scheme was checked in
+round 7.
 
 ## Open questions
 
-- **Small screens.** Options, from most to least ambitious: the device's screen pinned to the top with copy cards
+- **Small screens.** Round 7 proposes this: under 860 px the device is a frameless window pinned under the header,
+  about half the screen tall, showing the app's phone layout at nearly its real size and cut off at the bottom instead of
+  shrunk to fit. Only the columns chapter and the PDF use a wider shape, since they are about width. The copy scrolls
+  beneath as cards, each with its loupe inside it, and no ring line. To be judged on a real phone, in an in-app browser.
+  The earlier options, from most to least ambitious: the device's screen pinned to the top with copy cards
   scrolling beneath (the mockup's approach, which breaks down for laptop-shaped chapters); the same with every chapter
   shown in the phone layout and no morphing; or a simpler page of posters or short clips per chapter with one "Try it in
   your browser" link to `/app`. Most visitors arrive from Facebook, WhatsApp, Instagram, and Reddit, on phones, often in
