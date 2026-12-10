@@ -1298,7 +1298,7 @@ function qrSVG(text) {
 	var stage = d.getElementById("stage"), awayWas = -1;
 	function away(t) {
 		t = Math.round(t * 1000) / 1000;
-		if (t !== awayWas) { awayWas = t; stage.style.setProperty("--away", t); stage.style.setProperty("--lift", Math.min(1, t)); }
+		if (t !== awayWas) { awayWas = t; stage.style.setProperty("--away", t); }
 	}
 	function morph() {
 		if (narrowQuery.matches) { morphT = 1; if (device.style.transform) device.style.transform = ""; away(0); return; }
@@ -1310,7 +1310,7 @@ function qrSVG(text) {
 		// page was scrolled back up.
 		device.classList.toggle("landing", morphT < 0.6);
 		// The hero's phone stands in front of the tablet, so it steps aside as the tablet leaves, and keeps going
-		// for as long as the hero is in sight. The laptop behind them drifts up meanwhile.
+		// for as long as the hero is in sight. The laptop behind them drifts up meanwhile, and the phone with it.
 		away(morphT / 0.65);
 		var e = morphT < 0.5 ? 2 * morphT * morphT : 1 - Math.pow(-2 * morphT + 2, 2) / 2;
 		var lid = heroFrame.getBoundingClientRect(), box = slot.getBoundingClientRect();

@@ -30,9 +30,10 @@ html, body { overflow-x: clip; }
 /* As the page leaves the hero its phone keeps sliding sideways while the hero is in sight, out of the way of the tablet
    behind it, and the laptop at the back drifts up faster than the page. */
 html { overflow-x: clip; }
-.stage .phone { transform: translateX(calc(var(--away, 0) * 250%)); }
-[dir="rtl"] .stage .phone { transform: translateX(calc(var(--away, 0) * -250%)); }
-.stage .laptop { transform: translateY(calc(var(--lift, 0) * -20%)); will-change: transform; }
+/* The phone rises by the same distance as the laptop: 23% of its own height is 20% of the laptop's. */
+.stage .phone { transform: translate(calc(var(--away, 0) * 250%), calc(var(--away, 0) * -23%)); }
+[dir="rtl"] .stage .phone { transform: translate(calc(var(--away, 0) * -250%), calc(var(--away, 0) * -23%)); }
+.stage .laptop { transform: translateY(calc(var(--away, 0) * -20%)); will-change: transform; }
 @media (max-width: 860px) { .stage .phone, .stage .laptop { transform: none; } }
 /* The hero's own tablet stands in until the tour's device is ready to take its place. */
 @media (min-width: 861px) { html:not(.booting) .stage .tablet { visibility: hidden; } }
