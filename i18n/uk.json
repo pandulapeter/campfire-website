@@ -1,7 +1,7 @@
 {
 	"Campfire: Songbook &amp; Chords": "Campfire: Пісенник і акорди",
-	"A free songbook app for lyrics and chords, with setlists, chord diagrams, a metronome, and a tuner. Works offline on phones, tablets, and computers.": "Безкоштовний пісенник для текстів і акордів, із сетлистами, діаграмами акордів, метрономом і тюнером. Працює офлайн на телефонах, планшетах і комп’ютерах.",
-	"A free songbook for your lyrics and chords, with chord diagrams and scales for your instrument, setlists, a metronome set to each song’s tempo, and a tuner. Works offline on phones, tablets, and computers, with optional sync through your own cloud storage: Dropbox or Google Drive.": "Безкоштовний пісенник для твоїх текстів і акордів, з діаграмами акордів і гамами для твого інструмента, сетлистами, метрономом, налаштованим на темп кожної пісні, і тюнером. Працює офлайн на телефонах, планшетах і комп’ютерах, з необов’язковою синхронізацією через твоє власне хмарне сховище: Dropbox або Google Диск.",
+	"A free songbook app for lyrics and chords, with setlists, chord diagrams, a metronome, a tuner, and backing tracks. Works offline on phones, tablets, and computers.": "Безкоштовний пісенник для текстів і акордів, із сетлистами, діаграмами акордів, метрономом, тюнером і акомпанементом. Працює офлайн на телефонах, планшетах і комп’ютерах.",
+	"A free songbook for your lyrics and chords, with chord diagrams and scales for your instrument, setlists, a metronome set to each song’s tempo, a tuner, and a backing band that plays along with your chords. Works offline on phones, tablets, and computers, with optional sync through your own cloud storage: Dropbox or Google Drive.": "Безкоштовний пісенник для твоїх текстів і акордів, з діаграмами акордів і гамами для твого інструмента, сетлистами, метрономом, налаштованим на темп кожної пісні, тюнером і гуртом, що акомпанує твоїм акордам. Працює офлайн на телефонах, планшетах і комп’ютерах, з необов’язковою синхронізацією через твоє власне хмарне сховище: Dropbox або Google Диск.",
 	"Campfire running on a laptop and a phone": "Campfire на ноутбуці й телефоні",
 	"Lyrics and chords in ChordPro": "Тексти й акорди у форматі ChordPro",
 	"Chord diagrams for guitar, ukulele, mandolin, banjo, and keyboard": "Діаграми акордів для гітари, укулеле, мандоліни, банджо та клавішних",
@@ -83,7 +83,7 @@
 	"Backing tracks": "Акомпанемент",
 	"From the song": "З пісні",
 	"The Groovebox": "Groovebox",
-	"Write a song’s chords as a grid, bar by bar, and Campfire plays a band under them, synthesized on your device.": "Запиши акорди пісні як сітку, такт за тактом, і Campfire зіграє під них гурт, синтезований на твоєму пристрої.",
+	"Any song with chords can play along with a backing band synthesized on your device: drums, bass, guitar, keys, and more follow its chords section by section, written as a grid, bar by bar.": "Будь-яка пісня з акордами може звучати разом із гуртом, синтезованим на твоєму пристрої: барабани, бас, гітара, клавішні та інші інструменти йдуть за її акордами частина за частиною, записаними як сітка, такт за тактом.",
 	"Built-in styles from boom-chuck and bluegrass to reggae, swing, bossa nova, and a worship pad, in 4/4, 3/4, and 6/8.": "Вбудовані стилі від бум-чак і блюграсу до реґі, свінгу, боса-нови та педу для прославлення, у розмірах 4/4, 3/4 і 6/8.",
 	"Each section has its own play button, so the band comes in from the verse or the chorus you are working on.": "Кожна частина має власну кнопку відтворення, тож гурт вступає з куплета чи приспіву, над яким ти працюєш.",
 	"The bar being played lights up.": "Такт, що звучить, підсвічується.",

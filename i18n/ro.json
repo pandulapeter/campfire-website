@@ -1,7 +1,7 @@
 {
 	"Campfire: Songbook &amp; Chords": "Campfire: Cântece și acorduri",
-	"A free songbook app for lyrics and chords, with setlists, chord diagrams, a metronome, and a tuner. Works offline on phones, tablets, and computers.": "O aplicație gratuită de cântece, cu versuri și acorduri, liste, diagrame de acorduri, metronom și acordor. Funcționează offline pe telefoane, tablete și computere.",
-	"A free songbook for your lyrics and chords, with chord diagrams and scales for your instrument, setlists, a metronome set to each song’s tempo, and a tuner. Works offline on phones, tablets, and computers, with optional sync through your own cloud storage: Dropbox or Google Drive.": "Un caiet de cântece gratuit pentru versurile și acordurile tale, cu diagrame de acorduri și game pentru instrumentul tău, liste, un metronom setat pe tempoul fiecărui cântec și un acordor. Funcționează offline pe telefoane, tablete și computere, cu sincronizare opțională prin propriul tău spațiu de stocare în cloud: Dropbox sau Google Drive.",
+	"A free songbook app for lyrics and chords, with setlists, chord diagrams, a metronome, a tuner, and backing tracks. Works offline on phones, tablets, and computers.": "O aplicație gratuită de cântece, cu versuri și acorduri, liste, diagrame de acorduri, metronom, acordor și piste de acompaniament. Funcționează offline pe telefoane, tablete și computere.",
+	"A free songbook for your lyrics and chords, with chord diagrams and scales for your instrument, setlists, a metronome set to each song’s tempo, a tuner, and a backing band that plays along with your chords. Works offline on phones, tablets, and computers, with optional sync through your own cloud storage: Dropbox or Google Drive.": "Un caiet de cântece gratuit pentru versurile și acordurile tale, cu diagrame de acorduri și game pentru instrumentul tău, liste, un metronom setat pe tempoul fiecărui cântec, un acordor și o trupă de acompaniament care cântă pe acordurile tale. Funcționează offline pe telefoane, tablete și computere, cu sincronizare opțională prin propriul tău spațiu de stocare în cloud: Dropbox sau Google Drive.",
 	"Campfire running on a laptop and a phone": "Campfire pe un laptop și pe un telefon",
 	"Lyrics and chords in ChordPro": "Versuri și acorduri în ChordPro",
 	"Chord diagrams for guitar, ukulele, mandolin, banjo, and keyboard": "Diagrame de acorduri pentru chitară, ukulele, mandolină, banjo și claviatură",
@@ -83,7 +83,7 @@
 	"Backing tracks": "Piste de acompaniament",
 	"From the song": "Din cântec",
 	"The Groovebox": "Groovebox",
-	"Write a song’s chords as a grid, bar by bar, and Campfire plays a band under them, synthesized on your device.": "Scrie acordurile unui cântec ca grilă, măsură cu măsură, iar Campfire pune o trupă să cânte pe ele, sintetizată pe dispozitivul tău.",
+	"Any song with chords can play along with a backing band synthesized on your device: drums, bass, guitar, keys, and more follow its chords section by section, written as a grid, bar by bar.": "Orice cântec cu acorduri poate fi acompaniat de o trupă sintetizată pe dispozitivul tău: tobe, bas, chitară, clape și altele îi urmează acordurile secțiune cu secțiune, scrise ca grilă, măsură cu măsură.",
 	"Built-in styles from boom-chuck and bluegrass to reggae, swing, bossa nova, and a worship pad, in 4/4, 3/4, and 6/8.": "Stiluri predefinite, de la boom-chuck și bluegrass la reggae, swing, bossa nova și un covor sonor de worship, în 4/4, 3/4 și 6/8.",
 	"Each section has its own play button, so the band comes in from the verse or the chorus you are working on.": "Fiecare secțiune are propriul buton de redare, așa că trupa intră de la strofa sau refrenul la care lucrezi.",
 	"The bar being played lights up.": "Măsura care se cântă se aprinde.",

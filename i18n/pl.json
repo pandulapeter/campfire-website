@@ -1,7 +1,7 @@
 {
 	"Campfire: Songbook &amp; Chords": "Campfire: Śpiewnik z akordami",
-	"A free songbook app for lyrics and chords, with setlists, chord diagrams, a metronome, and a tuner. Works offline on phones, tablets, and computers.": "Darmowa aplikacja-śpiewnik z tekstami i akordami, setlistami, diagramami akordów, metronomem i tunerem. Działa offline na telefonach, tabletach i komputerach.",
-	"A free songbook for your lyrics and chords, with chord diagrams and scales for your instrument, setlists, a metronome set to each song’s tempo, and a tuner. Works offline on phones, tablets, and computers, with optional sync through your own cloud storage: Dropbox or Google Drive.": "Darmowy śpiewnik na twoje teksty i akordy, z diagramami akordów i skalami dla twojego instrumentu, setlistami, metronomem ustawionym na tempo każdej piosenki i tunerem. Działa offline na telefonach, tabletach i komputerach, z opcjonalną synchronizacją przez twoją własną chmurę: Dropbox lub Dysk Google.",
+	"A free songbook app for lyrics and chords, with setlists, chord diagrams, a metronome, a tuner, and backing tracks. Works offline on phones, tablets, and computers.": "Darmowa aplikacja-śpiewnik z tekstami i akordami, setlistami, diagramami akordów, metronomem, tunerem i podkładami. Działa offline na telefonach, tabletach i komputerach.",
+	"A free songbook for your lyrics and chords, with chord diagrams and scales for your instrument, setlists, a metronome set to each song’s tempo, a tuner, and a backing band that plays along with your chords. Works offline on phones, tablets, and computers, with optional sync through your own cloud storage: Dropbox or Google Drive.": "Darmowy śpiewnik na twoje teksty i akordy, z diagramami akordów i skalami dla twojego instrumentu, setlistami, metronomem ustawionym na tempo każdej piosenki, tunerem i zespołem, który gra do twoich akordów. Działa offline na telefonach, tabletach i komputerach, z opcjonalną synchronizacją przez twoją własną chmurę: Dropbox lub Dysk Google.",
 	"Campfire running on a laptop and a phone": "Campfire na laptopie i telefonie",
 	"Lyrics and chords in ChordPro": "Teksty i akordy w formacie ChordPro",
 	"Chord diagrams for guitar, ukulele, mandolin, banjo, and keyboard": "Diagramy akordów na gitarę, ukulele, mandolinę, banjo i klawisze",
@@ -83,7 +83,7 @@
 	"Backing tracks": "Podkłady",
 	"From the song": "Z piosenki",
 	"The Groovebox": "Groovebox",
-	"Write a song’s chords as a grid, bar by bar, and Campfire plays a band under them, synthesized on your device.": "Zapisz akordy piosenki w siatce, takt po takcie, a Campfire zagra pod nimi zespół, syntetyzowany na twoim urządzeniu.",
+	"Any song with chords can play along with a backing band synthesized on your device: drums, bass, guitar, keys, and more follow its chords section by section, written as a grid, bar by bar.": "Każda piosenka z akordami może grać razem z zespołem syntetyzowanym na twoim urządzeniu: perkusja, bas, gitara, klawisze i inne instrumenty podążają za jej akordami sekcja po sekcji, zapisanymi w siatce, takt po takcie.",
 	"Built-in styles from boom-chuck and bluegrass to reggae, swing, bossa nova, and a worship pad, in 4/4, 3/4, and 6/8.": "Wbudowane style od boom-chuck i bluegrassu po reggae, swing, bossa novę i worshipowy pad, w 4/4, 3/4 i 6/8.",
 	"Each section has its own play button, so the band comes in from the verse or the chorus you are working on.": "Każda sekcja ma własny przycisk odtwarzania, więc zespół wchodzi od zwrotki lub refrenu, nad którym pracujesz.",
 	"The bar being played lights up.": "Grany takt jest podświetlony.",

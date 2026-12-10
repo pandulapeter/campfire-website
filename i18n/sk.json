@@ -1,7 +1,7 @@
 {
 	"Campfire: Songbook &amp; Chords": "Campfire: Spevník a akordy",
-	"A free songbook app for lyrics and chords, with setlists, chord diagrams, a metronome, and a tuner. Works offline on phones, tablets, and computers.": "Bezplatný spevník na texty a akordy so setlistami, diagramami akordov, metronómom a ladičkou. Funguje offline na telefónoch, tabletoch aj počítačoch.",
-	"A free songbook for your lyrics and chords, with chord diagrams and scales for your instrument, setlists, a metronome set to each song’s tempo, and a tuner. Works offline on phones, tablets, and computers, with optional sync through your own cloud storage: Dropbox or Google Drive.": "Bezplatný spevník na tvoje texty a akordy s diagramami akordov a stupnicami pre tvoj nástroj, setlistami, metronómom nastaveným na tempo každej piesne a ladičkou. Funguje offline na telefónoch, tabletoch aj počítačoch, s voliteľnou synchronizáciou cez tvoje vlastné cloudové úložisko: Dropbox alebo Disk Google.",
+	"A free songbook app for lyrics and chords, with setlists, chord diagrams, a metronome, a tuner, and backing tracks. Works offline on phones, tablets, and computers.": "Bezplatný spevník na texty a akordy so setlistami, diagramami akordov, metronómom, ladičkou a sprievodnými stopami. Funguje offline na telefónoch, tabletoch aj počítačoch.",
+	"A free songbook for your lyrics and chords, with chord diagrams and scales for your instrument, setlists, a metronome set to each song’s tempo, a tuner, and a backing band that plays along with your chords. Works offline on phones, tablets, and computers, with optional sync through your own cloud storage: Dropbox or Google Drive.": "Bezplatný spevník na tvoje texty a akordy s diagramami akordov a stupnicami pre tvoj nástroj, setlistami, metronómom nastaveným na tempo každej piesne, ladičkou a sprievodnou kapelou, ktorá hrá s tvojimi akordmi. Funguje offline na telefónoch, tabletoch aj počítačoch, s voliteľnou synchronizáciou cez tvoje vlastné cloudové úložisko: Dropbox alebo Disk Google.",
 	"Campfire running on a laptop and a phone": "Campfire na notebooku a telefóne",
 	"Lyrics and chords in ChordPro": "Texty a akordy vo formáte ChordPro",
 	"Chord diagrams for guitar, ukulele, mandolin, banjo, and keyboard": "Diagramy akordov pre gitaru, ukulele, mandolínu, banjo a klávesy",
@@ -83,7 +83,7 @@
 	"Backing tracks": "Sprievodné stopy",
 	"From the song": "Z piesne",
 	"The Groovebox": "Groovebox",
-	"Write a song’s chords as a grid, bar by bar, and Campfire plays a band under them, synthesized on your device.": "Zapíš akordy piesne do mriežky, takt po takte, a Campfire pod nimi zahrá kapelu syntetizovanú v tvojom zariadení.",
+	"Any song with chords can play along with a backing band synthesized on your device: drums, bass, guitar, keys, and more follow its chords section by section, written as a grid, bar by bar.": "Každá pieseň s akordmi môže hrať spolu so sprievodnou kapelou syntetizovanou v tvojom zariadení: bicie, basa, gitara, klávesy a ďalšie nástroje sledujú jej akordy časť po časti, zapísané v mriežke, takt po takte.",
 	"Built-in styles from boom-chuck and bluegrass to reggae, swing, bossa nova, and a worship pad, in 4/4, 3/4, and 6/8.": "Vstavané štýly od boom-chuck a bluegrassu po reggae, swing, bossa novu a worshipový pad, v 4/4, 3/4 a 6/8.",
 	"Each section has its own play button, so the band comes in from the verse or the chorus you are working on.": "Každá časť má vlastné tlačidlo prehrávania, takže kapela nastúpi od slohy alebo refrénu, na ktorom práve pracuješ.",
 	"The bar being played lights up.": "Práve hraný takt sa rozsvieti.",

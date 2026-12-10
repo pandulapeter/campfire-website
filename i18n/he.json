@@ -1,7 +1,7 @@
 {
 	"Campfire: Songbook &amp; Chords": "Campfire: שירון אקורדים",
-	"A free songbook app for lyrics and chords, with setlists, chord diagrams, a metronome, and a tuner. Works offline on phones, tablets, and computers.": "אפליקציית שירון חינמית למילים ולאקורדים, עם סט־ליסטים, דיאגרמות אקורדים, מטרונום וטיונר. עובדת אופליין בטלפונים, בטאבלטים ובמחשבים.",
-	"A free songbook for your lyrics and chords, with chord diagrams and scales for your instrument, setlists, a metronome set to each song’s tempo, and a tuner. Works offline on phones, tablets, and computers, with optional sync through your own cloud storage: Dropbox or Google Drive.": "שירון חינמי למילים ולאקורדים שלכם, עם דיאגרמות אקורדים וסולמות לכלי שלכם, סט־ליסטים, מטרונום שמכוון לטמפו של כל שיר וטיונר. עובד אופליין בטלפונים, בטאבלטים ובמחשבים, עם סנכרון אופציונלי דרך אחסון הענן שלכם: Dropbox או Google Drive.",
+	"A free songbook app for lyrics and chords, with setlists, chord diagrams, a metronome, a tuner, and backing tracks. Works offline on phones, tablets, and computers.": "אפליקציית שירון חינמית למילים ולאקורדים, עם סט־ליסטים, דיאגרמות אקורדים, מטרונום, טיונר ורצועות ליווי. עובדת אופליין בטלפונים, בטאבלטים ובמחשבים.",
+	"A free songbook for your lyrics and chords, with chord diagrams and scales for your instrument, setlists, a metronome set to each song’s tempo, a tuner, and a backing band that plays along with your chords. Works offline on phones, tablets, and computers, with optional sync through your own cloud storage: Dropbox or Google Drive.": "שירון חינמי למילים ולאקורדים שלכם, עם דיאגרמות אקורדים וסולמות לכלי שלכם, סט־ליסטים, מטרונום שמכוון לטמפו של כל שיר, טיונר ולהקת ליווי שמנגנת יחד עם האקורדים שלכם. עובד אופליין בטלפונים, בטאבלטים ובמחשבים, עם סנכרון אופציונלי דרך אחסון הענן שלכם: Dropbox או Google Drive.",
 	"Campfire running on a laptop and a phone": "Campfire על מחשב נייד ועל טלפון",
 	"Lyrics and chords in ChordPro": "מילים ואקורדים ב־ChordPro",
 	"Chord diagrams for guitar, ukulele, mandolin, banjo, and keyboard": "דיאגרמות אקורדים לגיטרה, יוקלילי, מנדולינה, בנג׳ו וקלידים",
@@ -83,7 +83,7 @@
 	"Backing tracks": "רצועות ליווי",
 	"From the song": "מהשיר",
 	"The Groovebox": "Groovebox",
-	"Write a song’s chords as a grid, bar by bar, and Campfire plays a band under them, synthesized on your device.": "כתבו את האקורדים של שיר כטבלה, תיבה אחר תיבה, ו־Campfire מנגן מתחתיהם להקה שמסונתזת במכשיר שלכם.",
+	"Any song with chords can play along with a backing band synthesized on your device: drums, bass, guitar, keys, and more follow its chords section by section, written as a grid, bar by bar.": "כל שיר עם אקורדים יכול להתנגן יחד עם להקת ליווי שמסונתזת במכשיר שלכם: תופים, בס, גיטרה, קלידים ועוד עוקבים אחרי האקורדים שלו קטע אחר קטע, כתובים כטבלה, תיבה אחר תיבה.",
 	"Built-in styles from boom-chuck and bluegrass to reggae, swing, bossa nova, and a worship pad, in 4/4, 3/4, and 6/8.": "סגנונות מובנים, מבום־צ׳אק ובלוגראס ועד רגאיי, סווינג, בוסה נובה ופד לשירי הלל, במשקלים 4/4, 3/4 ו־6/8.",
 	"Each section has its own play button, so the band comes in from the verse or the chorus you are working on.": "לכל קטע יש כפתור הפעלה משלו, כך שהלהקה נכנסת מהבית או מהפזמון שאתם עובדים עליו.",
 	"The bar being played lights up.": "התיבה שמתנגנת מוארת.",
