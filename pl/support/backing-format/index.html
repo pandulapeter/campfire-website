@@ -211,6 +211,7 @@
 			</tbody>
 		</table>
 		</div>
+		<p>Nazwy dyrektyw i atrybutów są odczytywane bez względu na wielkość liter, a wartość dyrektywy może, jak pozwala ChordPro, następować po nazwie po spacji zamiast dwukropka: <code>{x_campfire_groove folk}</code>. Campfire zapisuje je małymi literami, z dwukropkiem.</p>
 		<p>Same takty to standardowa siatka ChordPro, między <code>{start_of_grid}</code> a <code>{end_of_grid}</code>, opisana w <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">opisie siatek ChordPro</a>. Tempo i metrum to <code>{tempo}</code> i <code>{time}</code> piosenki: 120 i 4/4, gdy ich nie ma.</p>
 
 		<h2 id="groove">Wskazywanie stylu do zagrania</h2>
@@ -219,14 +220,18 @@
 		<ul>
 			<li>W nagłówku albo między sekcjami wskazuje styl piosenki.</li>
 			<li>Wewnątrz siatki albo wewnątrz zwrotki lub refrenu wskazuje styl tej sekcji.</li>
+			<li>Po <a href="#over">linii over</a> poprzedzającej sekcję wskazuje styl tej sekcji, w dowolnej odległości, aż do otwarcia sekcji. W ten sposób akapit bez własnego bloku dostaje własny styl.</li>
 		</ul>
-		<p>Siatka bez linii stylu gra styl piosenki, a zwrotka lub refren bez niej gra styl swojej siatki. Styl napisany dla innego metrum niż metrum siatki nie jest grany: zamiast niego gra automatyczny styl tego metrum.</p>
+		<p>Siatka bez linii stylu gra styl piosenki, a zwrotka lub refren bez niej gra styl swojej siatki. <code>{x_campfire_groove: none}</code> nie wskazuje żadnego stylu: takty sekcji mijają w ciszy.</p>
+		<h3 id="resolving">Który styl gra</h3>
+		<p>Sekcja gra pierwszy z tych stylów, który może zagrać: własny, styl siatki, na której jest śpiewana, i styl piosenki. Nazwa znajduje styl o tej nazwie w tym samym pliku, a jeśli go nie ma, wbudowany styl o tym identyfikatorze. Nazwa, która nie znajduje żadnego z nich, styl napisany dla innego metrum niż metrum sekcji lub styl, którego <code>requires</code> wymienia funkcję nieznaną programowi, jest pomijany na rzecz następnego. Gdy nie zostaje żaden, gra automatyczny styl danego metrum.</p>
 
 		<h2 id="start-of-groove">Styl</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Każda linia ścieżki i przejścia między linią początkową a końcową należy do stylu. Piosenka może zawierać dowolną liczbę stylów. Campfire zapisuje je na górze, po szczegółach piosenki.</p>
+		<p>Każda linia ścieżki i przejścia między linią początkową a końcową należy do stylu. Tak samo każda inna linia <code>x_campfire_</code> w tym miejscu, poza linią stylu, over lub hidden: to linia z późniejszej wersji, zachowana tak, jak ją zapisano, i przenoszona razem ze stylem, gdziekolwiek zostanie przeniesiony, skopiowany lub usunięty. Każda inna linia między nimi należy do piosenki. Styl pozostawiony otwarty kończy się na następnej linii początkowej, następnym <code>{new_song}</code> albo na końcu pliku.</p>
+		<p>Piosenka może zawierać dowolną liczbę stylów. Campfire zapisuje je na górze, po danych piosenki, a w pliku z kilkoma piosenkami (<code>{new_song}</code>) na górze piosenki, która je gra, żeby po podzieleniu pliku style każdej piosenki zostały przy niej.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -235,11 +240,17 @@
 			<tbody>
 				<tr><td translate="no"><code>label</code></td><td>Nazwa stylu, po której wskazuje go linia stylu.</td><td>Brak</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Metrum, dla którego napisane są ścieżki, na przykład <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
-				<tr><td translate="no"><code>swing</code></td><td>O ile opóźnione są kroki poza miarą: ułamek dziesiętny od 0, równo, do 1, pełny puls triolowy.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>O ile opóźnione są części poza miarą (zobacz <a href="#swing">Swing</a>): ułamek dziesiętny od 0, równo, do 1, pełny puls triolowy.</td><td translate="no"><code>0</code></td></tr>
 				<tr><td translate="no"><code>requires</code></td><td>Funkcje, które program musi znać, żeby zagrać styl, oddzielone przecinkami. Campfire 6.0.0 nie definiuje żadnej.</td><td>Brak</td></tr>
 			</tbody>
 		</table>
 		</div>
+
+		<h3 id="step">Krok stylu</h3>
+		<p>Krok stylu to najdrobniejsza komórka, na której rozpisane są jego ścieżki: ćwierćnuty, ósemki, triole lub szesnastki, zależnie od tego, na co dzielą się takty większości jego ścieżek, a przy remisie dłuższa wartość. Liczą się tylko ścieżki instrumentów, które Campfire gra, ze wszystkimi krokami czytelnymi.</p>
+		<h3 id="swing">Swing</h3>
+		<p>Swing opóźnia części poza miarą. Licząc od początku taktu, pierwszy z każdych dwóch podziałów jest wydłużany o <code>swing</code> razy jedną trzecią podziału, a drugi skracany o tyle samo, a każdy dźwięk w nich przesuwa się proporcjonalnie. Przy <code>swing="1"</code> część poza miarą wypada tam, gdzie ostatnia nuta trioli, a nuta na mierze nigdy się nie przesuwa.</p>
+		<p>Podział, który swinguje, to krok stylu, podwajany tak długo, jak żaden krok uderzany przez własne ścieżki stylu nie wypada na jego część poza miarą, i nigdy dłuższy niż pół miary: szesnastki z każdą nutą na ósemce swingują swoje ósemki. Przejścia nigdy o tym nie decydują, ale swingują razem z nim. Tam, gdzie miara zawiera trzy kroki, nic nie swinguje.</p>
 
 		<h2 id="track">Ścieżki</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
@@ -272,17 +283,27 @@
 				<tr><td translate="no"><code>.</code></td><td>Pauza.</td></tr>
 				<tr><td translate="no"><code>x</code></td><td>Uderzenie: uderzenie w bęben albo uderzony cały akord.</td></tr>
 				<tr><td translate="no"><code>X</code></td><td>Akcentowane uderzenie.</td></tr>
-				<tr><td translate="no"><code>R</code></td><td>Pryma akordu.</td></tr>
-				<tr><td translate="no"><code>3</code> <code>5</code> <code>7</code></td><td>Tercja, kwinta lub septyma akordu.</td></tr>
+				<tr><td translate="no"><code>R</code></td><td>Najniższa nuta akordu: jego pryma albo bas akordu z ukośnikiem.</td></tr>
+				<tr><td translate="no"><code>2</code> <code>3</code> <code>4</code> <code>5</code> <code>6</code> <code>7</code></td><td>Sekunda, tercja, kwarta, kwinta, seksta lub septyma akordu (zobacz <a href="#notes">Którą nutę gra krok</a>).</td></tr>
 				<tr><td translate="no"><code>8</code></td><td>Pryma o oktawę wyżej.</td></tr>
-				<tr><td translate="no"><code>-</code></td><td>Poprzedni dźwięk trwa także przez ten krok.</td></tr>
-				<tr><td translate="no"><code>~</code></td><td>Cały akord, trzymany do następnego kroku, który brzmi, albo do końca taktu.</td></tr>
+				<tr><td translate="no"><code>-</code></td><td>Poprzedni dźwięk trwa także przez ten krok, ponad kreską taktową tam, gdzie takt od niego się zaczyna (zobacz <a href="#holds">Przetrzymania przez kreskę taktową</a>). Po pauzie jest pauza.</td></tr>
+				<tr><td translate="no"><code>~</code></td><td>Cały akord, trzymany do następnego kroku, który brzmi, albo do końca taktu, i dalej przez <code>-</code> na początku następnego taktu.</td></tr>
 				<tr><td translate="no"><code>u</code></td><td>Uderzenie w górę: cały akord uderzony w górę, ciszej.</td></tr>
 				<tr><td translate="no"><code>m</code></td><td>Uderzenie tłumione: krótkie, ciche stuknięcie.</td></tr>
 			</tbody>
 		</table>
 		</div>
 		<p>Krok, którego Campfire nie potrafi odczytać, gra jako pauza i jest zachowywany tak, jak go zapisano.</p>
+		<h3 id="notes">Którą nutę gra krok</h3>
+		<p>Każdy krok poza <code>R</code> jest liczony w górę od własnej prymy akordu, w obrębie oktawy nad nią, więc <code>R 2 3 4 5 6 7 8</code> idzie w górę. Krok gra własną nutę akordu na tym stopniu: nona to jego sekunda, undecyma jego kwarta, a tercdecyma jego seksta. Gdy akord takiej nuty nie ma:</p>
+		<ul>
+			<li><code>3</code> i <code>5</code> grają to, co gra <code>R</code>, a <code>7</code> gra prymę o oktawę wyżej.</li>
+			<li><code>2</code>, <code>4</code> i <code>6</code> grają nutę, którą rodzaj akordu czyni najbardziej prawdopodobną, nigdy prymę: na C grają D, F i A; na Am B, D i F; na G7 A, C i E; na Bdim C, E i G.</li>
+		</ul>
+		<p>Krok nigdy nie patrzy na tonację piosenki, więc styl gra te same nuty na tym samym akordzie w każdej piosence. Bas gra najpierw prymę każdego nowego akordu, bez względu na to, co wskazuje krok.</p>
+		<h3 id="holds">Przetrzymania przez kreskę taktową</h3>
+		<p>Takt zaczynający się od <code>-</code> przetrzymuje dźwięk, który dotrwał do końca taktu zagranego tuż przed nim przez tę samą ścieżkę, jakby kreski taktowej nie było: na tym samym akordzie dźwięk trwa dalej, na innym jest uderzany ponownie na kresce taktowej. Poprzedni takt to ten słyszany tuż wcześniej, także przy powrocie pętli. Tam, gdzie zaczyna się odtwarzanie, po takcie kończącym się pauzą oraz przez przejście lub zmianę stylu, metrum albo tempa nic nie jest przenoszone, a początkowe <code>-</code> są pauzami. Uderzenie w bęben trwa tyle, ile jego własny dźwięk.</p>
+		<p>Dźwięk przetrzymany przez <code>-</code> lub <code>~</code> kończy się na każdej zmianie akordu, do której dotrze, a nowy akord jest tam uderzany tak samo jak przetrzymany.</p>
 
 		<h2 id="fill">Przejścia</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
@@ -294,6 +315,7 @@
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
 		<p>Siatka zawierająca tę linię ani nie jest pokazywana, ani nie gra w swoim miejscu, tylko tam, gdzie sekcja jest na niej śpiewana. Zwrotka lub refren, który nie wskazuje żadnej siatki, jest śpiewany na ukrytej siatce o tej samej etykiecie: <code>{start_of_verse}</code> znajduje ukrytą siatkę z etykietą <code>Verse</code>.</p>
+		<p>Campfire zapisuje tę linię bez wartości. Każda wartość też ukrywa siatkę, łącznie z <code>false</code>: usuń linię, żeby ją pokazać.</p>
 
 		<h2 id="over">Śpiewana na siatce</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
@@ -307,8 +329,8 @@
 				<tr><th>Atrybut</th><th>Wartość</th><th>Domyślnie</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Etykieta siatki. <code>{x_campfire_over: Intro}</code> to forma skrócona.</td><td>Brak</td></tr>
-				<tr><td translate="no"><code>times</code></td><td>Ile razy siatka gra pod sekcją, od 1 do 16.</td><td>Tyle, ile zajmują akordy sekcji</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Etykieta siatki, a dla siatki bez etykiety etykieta sekcji, w której stoi, a w przeciwnym razie rodzaj tej sekcji (<code>intro</code>). <code>{x_campfire_over: Intro}</code> to forma skrócona.</td><td>Brak</td></tr>
+				<tr><td translate="no"><code>times</code></td><td>Ile razy siatka gra pod sekcją, od 1 do 16: mniejsza liczba jest odczytywana jako 1, a większa jako 16.</td><td>Tyle, ile zajmują akordy sekcji</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -351,13 +373,14 @@
 		</div>
 
 		<h2 id="files">Pliki stylów</h2>
-		<p>Styl zapisany w bibliotece to plik tekstowy z rozszerzeniem <em>.groove</em>, który zawiera jeden styl, od linii początkowej do końcowej.</p>
+		<p>Styl zapisany w bibliotece to plik tekstowy z rozszerzeniem <em>.groove</em>, który zawiera jeden styl, od linii początkowej do końcowej, z każdą linią, którą późniejsza wersja zapisze w jego wnętrzu.</p>
 
 		<h2 id="later-versions">Dla innych programów</h2>
-		<p>Format nie ma numeru wersji. Program, który zapisuje te pliki, trzyma się zamiast tego dwóch zasad:</p>
+		<p>Format nie ma numeru wersji. Program, który zapisuje te pliki, trzyma się zamiast tego tych zasad:</p>
 		<ul>
-			<li>Zachowaj to, czego nie potrafisz odczytać. Nieznany ci atrybut, krok, instrument lub dyrektywa są zapisywane z powrotem bez zmian.</li>
-			<li>Styl, którego <code>requires</code> wymienia nieznaną ci funkcję, jest zachowywany tak, jak go zapisano, i nie jest grany.</li>
+			<li>Zachowaj to, czego nie potrafisz odczytać. Nieznany ci atrybut, krok, instrument lub dyrektywa są zapisywane z powrotem bez zmian, a dyrektywa wewnątrz stylu przenosi się razem z nim.</li>
+			<li>Styl, którego <code>requires</code> wymienia nieznaną ci funkcję, jest zachowywany tak, jak go zapisano, i nie jest grany: jego nazwa jest pomijana jak nazwa, która nic nie znajduje.</li>
+			<li>Nigdy nie nazywaj siatki, sekcji ani stylu <code>none</code>, bo oznacza to brak siatki i brak stylu.</li>
 		</ul>
 		<p>Atrybuty po <code>;</code> na końcu ścieżki, modyfikatory po kroku, takie jak <code>x@60</code>, i grupy w nawiasach są zarezerwowane: Campfire 6.0.0 je zachowuje i jeszcze ich nie gra.</p>
 		<p>Pełna specyfikacja, ze wszystkimi przypadkami brzegowymi, to <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md w repozytorium aplikacji</a>.</p>

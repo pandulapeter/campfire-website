@@ -211,6 +211,7 @@
 			</tbody>
 		</table>
 		</div>
+		<p>Namen van directieven en attributen worden zonder onderscheid tussen hoofdletters en kleine letters gelezen, en, zoals ChordPro toestaat, mag de waarde van een directief na een spatie in plaats van een dubbele punt op de naam volgen: <code>{x_campfire_groove folk}</code>. Campfire schrijft ze in kleine letters, met de dubbele punt.</p>
 		<p>De maten zelf zijn een standaard ChordPro-raster, tussen <code>{start_of_grid}</code> en <code>{end_of_grid}</code>, beschreven in <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">de rasternaslag van ChordPro</a>. Het tempo en de maatsoort zijn de <code>{tempo}</code> en <code>{time}</code> van het nummer: 120 en 4/4 als het er geen heeft.</p>
 
 		<h2 id="groove">De stijl noemen die speelt</h2>
@@ -219,14 +220,18 @@
 		<ul>
 			<li>In de kop, of tussen secties, noemt de regel de stijl van het nummer.</li>
 			<li>Binnen een raster, of binnen een couplet of een refrein, noemt de regel de stijl van die sectie.</li>
+			<li>Na de <a href="#over">over-regel</a> boven een sectie noemt de regel de stijl van die sectie, op elke afstand, tot de sectie begint. Zo krijgt een alinea zonder eigen blok een eigen stijl.</li>
 		</ul>
-		<p>Een raster zonder stijlregel speelt de stijl van het nummer, en een couplet of een refrein zonder stijlregel speelt die van zijn raster. Een stijl die voor een andere maatsoort is geschreven dan die van het raster, wordt niet gespeeld: in plaats daarvan speelt de automatische stijl van die maatsoort.</p>
+		<p>Een raster zonder stijlregel speelt de stijl van het nummer, en een couplet of een refrein zonder stijlregel speelt die van zijn raster. <code>{x_campfire_groove: none}</code> noemt geen stijl: de maten van de sectie gaan in stilte voorbij.</p>
+		<h3 id="resolving">Welke stijl speelt</h3>
+		<p>Een sectie speelt de eerste van deze stijlen die kan spelen: haar eigen stijl, die van het raster waarover ze wordt gezongen, en die van het nummer. Een naam vindt de stijl met die naam in het bestand zelf, en anders de ingebouwde stijl met die id. Een naam die geen van beide vindt, een stijl die voor een andere maatsoort is geschreven dan die van de sectie, of een stijl waarvan <code>requires</code> een functie noemt die het programma niet kent, wordt overgeslagen voor de volgende. Waar er geen meer over is, speelt de automatische stijl van de maatsoort.</p>
 
 		<h2 id="start-of-groove">Een stijl</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Elke spoor- en fillregel tussen de beginregel en de eindregel hoort bij de stijl. Een nummer kan een willekeurig aantal stijlen bevatten. Campfire schrijft ze bovenaan, na de gegevens van het nummer.</p>
+		<p>Elke spoor- en fillregel tussen de beginregel en de eindregel hoort bij de stijl. Dat geldt ook voor elke andere <code>x_campfire_</code>-regel daar, behalve een stijl-, over- of hidden-regel: dat is een regel van een latere versie, die wordt bewaard zoals hij is geschreven en met de stijl meegaat, waar die ook naartoe wordt verplaatst, gekopieerd of verwijderd. Elke andere regel ertussen hoort bij het nummer. Een stijl die open blijft, eindigt bij de volgende beginregel, de volgende <code>{new_song}</code> of het einde van het bestand.</p>
+		<p>Een nummer kan een willekeurig aantal stijlen bevatten. Campfire schrijft ze bovenaan, na de gegevens van het nummer, en in een bestand met meerdere nummers (<code>{new_song}</code>) bovenaan het nummer dat ze speelt, zodat bij het splitsen van het bestand de stijlen van elk nummer bij dat nummer blijven.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -235,11 +240,17 @@
 			<tbody>
 				<tr><td translate="no"><code>label</code></td><td>De naam van de stijl, waarmee een stijlregel hem noemt.</td><td>Geen</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>De maatsoort waarvoor de sporen zijn geschreven, zoals <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
-				<tr><td translate="no"><code>swing</code></td><td>Hoe ver de stappen tussen de tellen naar achteren worden geschoven: een decimaal getal van 0, recht, tot 1, een volledig triolengevoel.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>Hoe ver de offbeats naar achteren worden geschoven (zie <a href="#swing">Swing</a>): een decimaal getal van 0, recht, tot 1, een volledig triolengevoel.</td><td translate="no"><code>0</code></td></tr>
 				<tr><td translate="no"><code>requires</code></td><td>De functies die een programma moet kennen om de stijl te spelen, gescheiden door komma’s. Campfire 6.0.0 definieert er geen.</td><td>Geen</td></tr>
 			</tbody>
 		</table>
 		</div>
+
+		<h3 id="step">De stap van de stijl</h3>
+		<p>De stap van de stijl is het fijnste vak waarop zijn sporen zijn getekend: kwartnoten, achtsten, triolen of zestienden, afhankelijk van waarin de maten van de meeste sporen zich verdelen, en bij gelijkspel de grofste. Alleen de sporen van instrumenten die Campfire speelt en waarvan elke stap leesbaar is, tellen mee.</p>
+		<h3 id="swing">Swing</h3>
+		<p>Swing schuift de offbeats naar achteren. Geteld vanaf het begin van de maat wordt de eerste van elke twee onderverdelingen verlengd met <code>swing</code> maal een derde van een onderverdeling, en de tweede met evenveel ingekort, waarbij elke klank daarbinnen naar verhouding meeschuift. Bij <code>swing="1"</code> valt de offbeat waar de laatste noot van een triool valt, en een noot op de tel schuift nooit op.</p>
+		<p>De onderverdeling die swingt, is de stap van de stijl, verdubbeld zolang geen stap die de eigen sporen van de stijl aanslaan op een offbeat ervan valt, en nooit langer dan een halve tel: zestienden met elke noot op een achtste swingen hun achtsten. Fills bepalen het nooit, maar swingen wel mee. Waar een tel drie stappen bevat, swingt er niets.</p>
 
 		<h2 id="track">Sporen</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
@@ -272,17 +283,27 @@
 				<tr><td translate="no"><code>.</code></td><td>Een rust.</td></tr>
 				<tr><td translate="no"><code>x</code></td><td>Een slag: de slag van een drum, of het hele akkoord aangeslagen.</td></tr>
 				<tr><td translate="no"><code>X</code></td><td>Een geaccentueerde slag.</td></tr>
-				<tr><td translate="no"><code>R</code></td><td>De grondtoon van het akkoord.</td></tr>
-				<tr><td translate="no"><code>3</code> <code>5</code> <code>7</code></td><td>De terts, kwint of septiem van het akkoord.</td></tr>
+				<tr><td translate="no"><code>R</code></td><td>De laagste noot van het akkoord: de grondtoon, of de bas van een slash-akkoord.</td></tr>
+				<tr><td translate="no"><code>2</code> <code>3</code> <code>4</code> <code>5</code> <code>6</code> <code>7</code></td><td>De secunde, terts, kwart, kwint, sext of septiem van het akkoord (zie <a href="#notes">Welke noot een stap speelt</a>).</td></tr>
 				<tr><td translate="no"><code>8</code></td><td>De grondtoon een octaaf hoger.</td></tr>
-				<tr><td translate="no"><code>-</code></td><td>De klank ervoor duurt ook deze stap door.</td></tr>
-				<tr><td translate="no"><code>~</code></td><td>Het hele akkoord, aangehouden tot de volgende stap die klinkt, of tot het einde van de maat.</td></tr>
+				<tr><td translate="no"><code>-</code></td><td>De klank ervoor duurt ook deze stap door, over de maatstreep heen waar een maat ermee begint (zie <a href="#holds">Aanhouden over de maatstreep</a>). Na een rust een rust.</td></tr>
+				<tr><td translate="no"><code>~</code></td><td>Het hele akkoord, aangehouden tot de volgende stap die klinkt, of tot het einde van de maat, en verder door de <code>-</code> waarmee de volgende maat begint.</td></tr>
 				<tr><td translate="no"><code>u</code></td><td>Een opwaartse slag: het hele akkoord naar boven aangeslagen, zachter.</td></tr>
 				<tr><td translate="no"><code>m</code></td><td>Een gedempte slag: een korte, zachte chuck.</td></tr>
 			</tbody>
 		</table>
 		</div>
 		<p>Een stap die Campfire niet kan lezen, klinkt als een rust en wordt bewaard zoals hij is geschreven.</p>
+		<h3 id="notes">Welke noot een stap speelt</h3>
+		<p>Elke stap behalve <code>R</code> wordt omhoog geteld vanaf de eigen grondtoon van het akkoord, binnen het octaaf erboven, dus <code>R 2 3 4 5 6 7 8</code> stijgt. Een stap speelt de eigen noot van het akkoord op die trap: een none is zijn secunde, een undecime zijn kwart en een tredecime zijn sext. Waar het akkoord die noot niet heeft:</p>
+		<ul>
+			<li><code>3</code> en <code>5</code> spelen wat <code>R</code> speelt, en <code>7</code> speelt de grondtoon een octaaf hoger.</li>
+			<li><code>2</code>, <code>4</code> en <code>6</code> spelen de noot die het akkoordtype het waarschijnlijkst maakt, nooit de grondtoon: op C spelen ze D, F en A; op Am B, D en F; op G7 A, C en E; op Bdim C, E en G.</li>
+		</ul>
+		<p>Een stap kijkt nooit naar de toonsoort van het nummer, dus een stijl speelt in elk nummer dezelfde noten op hetzelfde akkoord. Een bas speelt bij elk nieuw akkoord eerst de grondtoon, welke noot de stap ook noemt.</p>
+		<h3 id="holds">Aanhouden over de maatstreep</h3>
+		<p>Een maat die met <code>-</code> begint, houdt de klank aan die het einde bereikte van de maat die hetzelfde spoor vlak ervoor speelde, alsof de maatstreep er niet is: op hetzelfde akkoord klinkt de klank door, op een ander akkoord wordt hij op de maatstreep opnieuw aangeslagen. De maat ervoor is de maat die vlak ervoor klonk, ook bij het rondgaan van de lus. Waar het afspelen begint, na een maat die op een rust eindigt, en over een fill of een wissel van stijl, maatsoort of tempo heen wordt niets meegenomen, en zijn de <code>-</code> aan het begin rusten. De slag van een drum duurt zo lang als zijn eigen klank.</p>
+		<p>Een klank die wordt aangehouden, door <code>-</code> of <code>~</code>, eindigt bij elke akkoordwissel die hij bereikt, waar het nieuwe akkoord op dezelfde manier wordt aangeslagen als het aangehouden akkoord.</p>
 
 		<h2 id="fill">Fills</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
@@ -294,6 +315,7 @@
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
 		<p>Een raster met deze regel wordt op zijn eigen plek niet getoond en niet gespeeld, alleen waar een sectie erover wordt gezongen. Een couplet of een refrein dat geen raster noemt, wordt gezongen over het verborgen raster met zijn label: <code>{start_of_verse}</code> vindt het verborgen raster met het label <code>Verse</code>.</p>
+		<p>Campfire schrijft de regel zonder waarde. Elke waarde verbergt het raster ook, <code>false</code> inbegrepen: haal de regel weg om het te tonen.</p>
 
 		<h2 id="over">Gezongen over een raster</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
@@ -307,8 +329,8 @@
 				<tr><th>Attribuut</th><th>Waarde</th><th>Standaard</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Het label van het raster. <code>{x_campfire_over: Intro}</code> is de korte vorm.</td><td>Geen</td></tr>
-				<tr><td translate="no"><code>times</code></td><td>Hoe vaak het raster onder de sectie speelt, van 1 tot 16.</td><td>Zo vaak als de akkoorden van de sectie nodig hebben</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Het label van het raster, of voor een raster zonder label het label van de sectie waarin het staat, en anders de soort van die sectie (<code>intro</code>). <code>{x_campfire_over: Intro}</code> is de korte vorm.</td><td>Geen</td></tr>
+				<tr><td translate="no"><code>times</code></td><td>Hoe vaak het raster onder de sectie speelt, van 1 tot 16: een kleiner getal wordt als 1 gelezen, en een groter als 16.</td><td>Zo vaak als de akkoorden van de sectie nodig hebben</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -351,13 +373,14 @@
 		</div>
 
 		<h2 id="files">Stijlbestanden</h2>
-		<p>Een stijl die in de bibliotheek is opgeslagen, is een tekstbestand dat op <em>.groove</em> eindigt en één stijl bevat, van de beginregel tot de eindregel.</p>
+		<p>Een stijl die in de bibliotheek is opgeslagen, is een tekstbestand dat op <em>.groove</em> eindigt en één stijl bevat, van de beginregel tot de eindregel, met elke regel die een latere versie erin schrijft.</p>
 
 		<h2 id="later-versions">Voor andere programma’s</h2>
-		<p>Het formaat heeft geen versienummer. Een programma dat deze bestanden schrijft, volgt in plaats daarvan twee regels:</p>
+		<p>Het formaat heeft geen versienummer. Een programma dat deze bestanden schrijft, volgt in plaats daarvan deze regels:</p>
 		<ul>
-			<li>Bewaar wat je niet kunt lezen. Een attribuut, een stap, een instrument of een directief dat je niet kent, wordt teruggeschreven zoals het was.</li>
-			<li>Een stijl waarvan <code>requires</code> een functie noemt die je niet kent, wordt bewaard zoals hij is geschreven en niet gespeeld.</li>
+			<li>Bewaar wat je niet kunt lezen. Een attribuut, een stap, een instrument of een directief dat je niet kent, wordt teruggeschreven zoals het was, en een directief binnen een stijl verhuist mee met de stijl.</li>
+			<li>Een stijl waarvan <code>requires</code> een functie noemt die je niet kent, wordt bewaard zoals hij is geschreven en niet gespeeld: zijn naam wordt overgeslagen, als een naam die niets vindt.</li>
+			<li>Noem een raster, een sectie of een stijl nooit <code>none</code>, want dat betekent geen raster en geen stijl.</li>
 		</ul>
 		<p>Attributen na een <code>;</code> aan het einde van een spoor, toevoegingen na een stap zoals <code>x@60</code>, en groepen tussen haakjes zijn gereserveerd: Campfire 6.0.0 bewaart ze en speelt ze nog niet.</p>
 		<p>De volledige specificatie, met elk randgeval, is <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md in de repository van de app</a>.</p>

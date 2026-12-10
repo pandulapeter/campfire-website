@@ -211,6 +211,7 @@
 			</tbody>
 		</table>
 		</div>
+		<p>Namen von Direktiven und Attributen werden in beliebiger Groß- und Kleinschreibung gelesen, und wie ChordPro es erlaubt, darf der Wert einer Direktive ihrem Namen nach einem Leerzeichen statt einem Doppelpunkt folgen: <code>{x_campfire_groove folk}</code>. Campfire schreibt sie kleingeschrieben, mit Doppelpunkt.</p>
 		<p>Die Takte selbst sind ein normales ChordPro-Raster zwischen <code>{start_of_grid}</code> und <code>{end_of_grid}</code>, beschrieben in der <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Raster-Referenz von ChordPro</a>. Tempo und Taktart sind <code>{tempo}</code> und <code>{time}</code> des Songs: 120 und 4/4, wo er keine hat.</p>
 
 		<h2 id="groove">Einen Stil zum Spielen nennen</h2>
@@ -219,14 +220,18 @@
 		<ul>
 			<li>Im Kopf der Datei oder zwischen Abschnitten nennt sie den Stil des Songs.</li>
 			<li>In einem Raster oder in einer Strophe oder einem Refrain nennt sie den Stil dieses Abschnitts.</li>
+			<li>Nach der <a href="#over">Over-Zeile</a> am Anfang eines Abschnitts nennt sie den Stil dieses Abschnitts, in beliebigem Abstand, bis der Abschnitt beginnt. So bekommt ein Absatz ohne eigenen Block einen.</li>
 		</ul>
-		<p>Ein Raster ohne Stil-Zeile spielt den Stil des Songs, und eine Strophe oder ein Refrain ohne eine spielt den seines Rasters. Ein Stil, der für eine andere Taktart als die des Rasters geschrieben ist, wird nicht gespielt: An seiner Stelle spielt der automatische Stil dieser Taktart.</p>
+		<p>Ein Raster ohne Stil-Zeile spielt den Stil des Songs, und eine Strophe oder ein Refrain ohne eine spielt den seines Rasters. <code>{x_campfire_groove: none}</code> nennt keinen Stil: Die Takte des Abschnitts vergehen in Stille.</p>
+		<h3 id="resolving">Welcher Stil spielt</h3>
+		<p>Ein Abschnitt spielt den ersten dieser Stile, der spielen kann: seinen eigenen, den des Rasters, über das er gesungen wird, und den des Songs. Ein Name findet den gleichnamigen Stil der Datei selbst, sonst den mitgelieferten Stil mit dieser ID. Ein Name, der keinen von beiden findet, ein Stil, der für eine andere Taktart als die des Abschnitts geschrieben ist, oder einer, dessen <code>requires</code> eine Funktion verlangt, die das Programm nicht kennt, wird zugunsten des nächsten übergangen. Bleibt keiner übrig, spielt der automatische Stil der Taktart.</p>
 
 		<h2 id="start-of-groove">Ein Stil</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Jede Spur- und Fill-Zeile zwischen der Startzeile und der Endzeile gehört zum Stil. Ein Song kann beliebig viele Stile enthalten. Campfire schreibt sie an den Anfang, nach den Details des Songs.</p>
+		<p>Jede Spur- und Fill-Zeile zwischen der Startzeile und der Endzeile gehört zum Stil. Ebenso jede andere <code>x_campfire_</code>-Zeile dort, außer einer Stil-, Over- oder Hidden-Zeile: die einer späteren Version, so behalten, wie sie geschrieben ist, und mit dem Stil mitgenommen, wohin er auch verschoben, kopiert oder entfernt wird. Jede andere Zeile dazwischen gehört zum Song. Ein offen gelassener Stil endet an der nächsten Startzeile, am nächsten <code>{new_song}</code> oder am Ende der Datei.</p>
+		<p>Ein Song kann beliebig viele Stile enthalten. Campfire schreibt sie an den Anfang, nach den Angaben zum Song, und in einer Datei mit mehreren Songs (<code>{new_song}</code>) an den Anfang des Songs, der sie spielt, sodass beim Aufteilen der Datei jeder Song seine Stile behält.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -235,11 +240,17 @@
 			<tbody>
 				<tr><td translate="no"><code>label</code></td><td>Der Name des Stils, mit dem eine Stil-Zeile ihn nennt.</td><td>Keiner</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Die Taktart, für die die Spuren geschrieben sind, etwa <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
-				<tr><td translate="no"><code>swing</code></td><td>Wie weit die Schritte auf den Off-Beats nach hinten verschoben werden: eine Dezimalzahl von 0, gerade, bis 1, volles Triolen-Feeling.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>Wie weit die Off-Beats nach hinten verschoben werden (siehe <a href="#swing">Swing</a>): eine Dezimalzahl von 0, gerade, bis 1, volles Triolen-Feeling.</td><td translate="no"><code>0</code></td></tr>
 				<tr><td translate="no"><code>requires</code></td><td>Die Funktionen, die ein Programm kennen muss, um den Stil zu spielen, durch Kommas getrennt. Campfire 6.0.0 definiert keine.</td><td>Keiner</td></tr>
 			</tbody>
 		</table>
 		</div>
+
+		<h3 id="step">Der Schritt des Stils</h3>
+		<p>Der Schritt des Stils ist die feinste Zelle, auf der seine Spuren gezeichnet werden: Viertel, Achtel, Triolen oder Sechzehntel, je nachdem, worin sich die Takte der meisten seiner Spuren teilen, bei Gleichstand die gröbere. Es zählen nur die Spuren von Instrumenten, die Campfire spielt, deren Schritte alle lesbar sind.</p>
+		<h3 id="swing">Swing</h3>
+		<p>Swing verschiebt die Off-Beats nach hinten. Vom Taktanfang an gezählt wird die erste von je zwei Unterteilungen um <code>swing</code> mal ein Drittel einer Unterteilung verlängert und die zweite um ebenso viel verkürzt, wobei sich jeder Klang darin anteilig verschiebt. Bei <code>swing="1"</code> fällt der Off-Beat dorthin, wo der letzte Ton einer Triole liegt, und ein On-Beat verschiebt sich nie.</p>
+		<p>Die geswingte Unterteilung ist der Schritt des Stils, verdoppelt, solange kein von den eigenen Spuren des Stils angeschlagener Schritt auf einen ihrer Off-Beats fällt, und nie länger als ein halber Schlag: Sechzehntel, deren Töne alle auf Achteln liegen, swingen ihre Achtel. Fills entscheiden das nie, werden aber mitgeswingt. Wo ein Schlag drei Schritte enthält, swingt nichts.</p>
 
 		<h2 id="track">Spuren</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
@@ -272,17 +283,27 @@
 				<tr><td translate="no"><code>.</code></td><td>Eine Pause.</td></tr>
 				<tr><td translate="no"><code>x</code></td><td>Ein Schlag: der Schlag einer Trommel oder der ganze Akkord, angeschlagen.</td></tr>
 				<tr><td translate="no"><code>X</code></td><td>Ein betonter Schlag.</td></tr>
-				<tr><td translate="no"><code>R</code></td><td>Der Grundton des Akkords.</td></tr>
-				<tr><td translate="no"><code>3</code> <code>5</code> <code>7</code></td><td>Die Terz, Quinte oder Septime des Akkords.</td></tr>
+				<tr><td translate="no"><code>R</code></td><td>Der tiefste Ton des Akkords: sein Grundton oder der Bass eines Slash-Akkords.</td></tr>
+				<tr><td translate="no"><code>2</code> <code>3</code> <code>4</code> <code>5</code> <code>6</code> <code>7</code></td><td>Die Sekunde, Terz, Quarte, Quinte, Sexte oder Septime des Akkords (siehe <a href="#notes">Welchen Ton ein Schritt spielt</a>).</td></tr>
 				<tr><td translate="no"><code>8</code></td><td>Der Grundton eine Oktave höher.</td></tr>
-				<tr><td translate="no"><code>-</code></td><td>Der Klang davor hält auch über diesen Schritt an.</td></tr>
-				<tr><td translate="no"><code>~</code></td><td>Der ganze Akkord, gehalten bis zum nächsten klingenden Schritt oder bis zum Ende des Takts.</td></tr>
+				<tr><td translate="no"><code>-</code></td><td>Der Klang davor klingt auch durch diesen Schritt, über den Taktstrich hinweg, wo ein Takt damit beginnt (siehe <a href="#holds">Halten über Taktstriche</a>). Nach einer Pause eine Pause.</td></tr>
+				<tr><td translate="no"><code>~</code></td><td>Der ganze Akkord, gehalten bis zum nächsten klingenden Schritt oder bis zum Ende des Takts, und weiter durch die <code>-</code> am Anfang des nächsten Takts.</td></tr>
 				<tr><td translate="no"><code>u</code></td><td>Ein Aufschlag: der ganze Akkord, nach oben angeschlagen, leiser.</td></tr>
 				<tr><td translate="no"><code>m</code></td><td>Ein gedämpfter Schlag: ein kurzer, leiser Chuck.</td></tr>
 			</tbody>
 		</table>
 		</div>
 		<p>Ein Schritt, den Campfire nicht lesen kann, wird als Pause gespielt und so behalten, wie er geschrieben ist.</p>
+		<h3 id="notes">Welchen Ton ein Schritt spielt</h3>
+		<p>Jeder Schritt außer <code>R</code> wird vom eigenen Grundton des Akkords aufwärts gezählt, innerhalb der Oktave darüber, sodass <code>R 2 3 4 5 6 7 8</code> ansteigt. Ein Schritt spielt den eigenen Ton des Akkords auf dieser Stufe: Eine None ist seine Sekunde, eine Undezime seine Quarte und eine Tredezime seine Sexte. Wo der Akkord keinen hat:</p>
+		<ul>
+			<li><code>3</code> und <code>5</code> spielen, was <code>R</code> spielt, und <code>7</code> spielt den Grundton eine Oktave höher.</li>
+			<li><code>2</code>, <code>4</code> und <code>6</code> spielen den Ton, den der Akkordtyp am wahrscheinlichsten macht, nie den Grundton: auf C spielen sie D, F und A; auf Am B, D und F; auf G7 A, C und E; auf Bdim C, E und G.</li>
+		</ul>
+		<p>Ein Schritt achtet nie auf die Tonart des Songs, sodass ein Stil auf demselben Akkord in jedem Song dieselben Töne spielt. Ein Bass spielt zuerst den Grundton jedes neuen Akkords, egal, was sein Schritt nennt.</p>
+		<h3 id="holds">Halten über Taktstriche</h3>
+		<p>Ein Takt, der mit <code>-</code> beginnt, hält den Klang, der das Ende des Takts erreicht hat, den dieselbe Spur direkt davor gespielt hat, als gäbe es den Taktstrich nicht: über demselben Akkord klingt der Klang weiter, über einem anderen wird er auf dem Taktstrich neu angeschlagen. Der Takt davor ist der, der direkt davor zu hören war, auch über die Schleife hinweg. Wo das Spielen beginnt, nach einem Takt, der mit einer Pause endet, und über ein Fill oder einen Wechsel von Stil, Taktart oder Tempo hinweg wird nichts übertragen, und die <code>-</code> am Anfang sind Pausen. Der Schlag einer Trommel dauert so lange wie sein eigener Klang.</p>
+		<p>Ein gehaltener Klang, ob durch <code>-</code> oder <code>~</code>, endet an jedem Akkordwechsel, den er erreicht, wo der neue Akkord so angeschlagen wird wie der gehaltene.</p>
 
 		<h2 id="fill">Fills</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
@@ -294,6 +315,7 @@
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
 		<p>Ein Raster mit dieser Zeile wird an seiner eigenen Stelle weder angezeigt noch gespielt, nur dort, wo ein Abschnitt darüber gesungen wird. Eine Strophe oder ein Refrain, die kein Raster nennen, werden über das verborgene Raster mit ihrem Namen gesungen: <code>{start_of_verse}</code> findet das verborgene Raster mit dem Namen <code>Verse</code>.</p>
+		<p>Campfire schreibt die Zeile ohne Wert. Jeder Wert verbirgt das Raster ebenfalls, auch <code>false</code>: Entferne die Zeile, um es anzuzeigen.</p>
 
 		<h2 id="over">Über ein Raster gesungen</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
@@ -307,8 +329,8 @@
 				<tr><th>Attribut</th><th>Wert</th><th>Standard</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Der Name des Rasters. <code>{x_campfire_over: Intro}</code> ist die Kurzform.</td><td>Keiner</td></tr>
-				<tr><td translate="no"><code>times</code></td><td>Wie oft das Raster unter dem Abschnitt gespielt wird, von 1 bis 16.</td><td>So oft, wie die Akkorde des Abschnitts es brauchen</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Der Name des Rasters, oder bei einem Raster ohne Namen der Name des Abschnitts, in dem es steht, sonst die Art dieses Abschnitts (<code>intro</code>). <code>{x_campfire_over: Intro}</code> ist die Kurzform.</td><td>Keiner</td></tr>
+				<tr><td translate="no"><code>times</code></td><td>Wie oft das Raster unter dem Abschnitt gespielt wird, von 1 bis 16: Eine kleinere Zahl wird als 1 gelesen, eine größere als 16.</td><td>So oft, wie die Akkorde des Abschnitts es brauchen</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -351,13 +373,14 @@
 		</div>
 
 		<h2 id="files">Stil-Dateien</h2>
-		<p>Ein in der Bibliothek gespeicherter Stil ist eine Textdatei mit der Endung <em>.groove</em>, die einen Stil enthält, von seiner Startzeile bis zu seiner Endzeile.</p>
+		<p>Ein in der Bibliothek gespeicherter Stil ist eine Textdatei mit der Endung <em>.groove</em>, die einen Stil enthält, von seiner Startzeile bis zu seiner Endzeile, mit jeder Zeile, die eine spätere Version darin schreibt.</p>
 
 		<h2 id="later-versions">Für andere Programme</h2>
-		<p>Das Format hat keine Versionsnummer. Ein Programm, das diese Dateien schreibt, hält sich stattdessen an zwei Regeln:</p>
+		<p>Das Format hat keine Versionsnummer. Ein Programm, das diese Dateien schreibt, hält sich stattdessen an diese Regeln:</p>
 		<ul>
-			<li>Behalte, was du nicht lesen kannst. Ein Attribut, ein Schritt, ein Instrument oder eine Direktive, die du nicht kennst, wird so zurückgeschrieben, wie es war.</li>
-			<li>Ein Stil, dessen <code>requires</code> eine Funktion nennt, die du nicht kennst, wird so behalten, wie er geschrieben ist, und nicht gespielt.</li>
+			<li>Behalte, was du nicht lesen kannst. Ein Attribut, ein Schritt, ein Instrument oder eine Direktive, die du nicht kennst, wird so zurückgeschrieben, wie es war, und eine Direktive in einem Stil zieht mit dem Stil um.</li>
+			<li>Ein Stil, dessen <code>requires</code> eine Funktion nennt, die du nicht kennst, wird so behalten, wie er geschrieben ist, und nicht gespielt: Sein Name wird übergangen wie einer, der nichts findet.</li>
+			<li>Nenne nie ein Raster, einen Abschnitt oder einen Stil <code>none</code>, was „kein Raster und kein Stil“ bedeutet.</li>
 		</ul>
 		<p>Attribute nach einem <code>;</code> am Ende einer Spur, Zusätze nach einem Schritt wie <code>x@60</code> und Gruppen in Klammern sind reserviert: Campfire 6.0.0 behält sie und spielt sie noch nicht.</p>
 		<p>Die vollständige Spezifikation mit allen Sonderfällen ist <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md im Repository der App</a>.</p>

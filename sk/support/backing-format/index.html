@@ -211,6 +211,7 @@
 			</tbody>
 		</table>
 		</div>
+		<p>Názvy direktív a atribútov sa čítajú bez ohľadu na veľkosť písmen a, ako ChordPro dovoľuje, hodnota direktívy môže nasledovať za jej názvom po medzere namiesto dvojbodky: <code>{x_campfire_groove folk}</code>. Campfire ich zapisuje malými písmenami a s dvojbodkou.</p>
 		<p>Samotné takty sú štandardná mriežka ChordPro medzi <code>{start_of_grid}</code> a <code>{end_of_grid}</code>, opísaná v <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">prehľade mriežok ChordPro</a>. Tempo a taktové označenie sú <code>{tempo}</code> a <code>{time}</code> piesne: 120 a 4/4, ak ich nemá.</p>
 
 		<h2 id="groove">Určenie štýlu, ktorý má hrať</h2>
@@ -219,14 +220,18 @@
 		<ul>
 			<li>V hlavičke alebo medzi časťami určuje štýl piesne.</li>
 			<li>Vnútri mriežky alebo vnútri slohy či refrénu určuje štýl tejto časti.</li>
+			<li>Za <a href="#over">riadkom over</a>, ktorý stojí na čele časti, určuje štýl tejto časti, v ľubovoľnej vzdialenosti, kým sa časť neotvorí. Tak dostane štýl aj odsek, ktorý nemá vlastný blok.</li>
 		</ul>
-		<p>Mriežka bez riadka so štýlom hrá štýl piesne a sloha alebo refrén bez neho hrá štýl svojej mriežky. Štýl napísaný pre iné taktové označenie, než má mriežka, sa nehrá: namiesto neho hrá automatický štýl daného taktového označenia.</p>
+		<p>Mriežka bez riadka so štýlom hrá štýl piesne a sloha alebo refrén bez neho hrá štýl svojej mriežky. <code>{x_campfire_groove: none}</code> neurčuje žiadny štýl: takty časti prejdú v tichu.</p>
+		<h3 id="resolving">Ktorý štýl hrá</h3>
+		<p>Časť hrá prvý z týchto štýlov, ktorý hrať môže: svoj vlastný, štýl mriežky, na ktorú sa spieva, a štýl piesne. Názov nájde rovnomenný štýl zo súboru, inak vstavaný štýl s týmto id. Názov, ktorý nenájde ani jeden, štýl napísaný pre iné taktové označenie, než má časť, alebo štýl, ktorého <code>requires</code> uvádza funkciu, ktorú program nepozná, sa preskočí a príde na rad ďalší. Kde už žiadny nezostáva, hrá automatický štýl daného taktového označenia.</p>
 
 		<h2 id="start-of-groove">Štýl</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Každý riadok stopy a prechodu medzi začiatočným a koncovým riadkom patrí k štýlu. Pieseň môže obsahovať ľubovoľný počet štýlov. Campfire ich zapisuje na začiatok, za údaje o piesni.</p>
+		<p>Každý riadok stopy a prechodu medzi začiatočným a koncovým riadkom patrí k štýlu. Rovnako aj každý ďalší riadok <code>x_campfire_</code> v tomto úseku, okrem riadkov so štýlom, over a hidden: patrí neskoršej verzii, zachová sa tak, ako je zapísaný, a presúva, kopíruje aj odstraňuje sa spolu so štýlom. Akýkoľvek iný riadok medzi nimi patrí piesni. Neuzavretý štýl končí pri ďalšom začiatočnom riadku, pri ďalšom <code>{new_song}</code> alebo na konci súboru.</p>
+		<p>Pieseň môže obsahovať ľubovoľný počet štýlov. Campfire ich zapisuje na začiatok, za údaje o piesni, a v súbore s viacerými piesňami (<code>{new_song}</code>) na začiatok piesne, ktorá ich hrá, aby si pri rozdelení súboru každá pieseň ponechala svoje štýly.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -235,11 +240,17 @@
 			<tbody>
 				<tr><td translate="no"><code>label</code></td><td>Názov štýlu, ktorým naň odkazuje riadok so štýlom.</td><td>Žiadne</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Taktové označenie, pre ktoré sú stopy napísané, napríklad <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
-				<tr><td translate="no"><code>swing</code></td><td>O koľko neskôr zaznejú kroky mimo doby: desatinné číslo od 0, rovno, po 1, plný triolový feeling.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>O koľko neskôr zaznejú miesta mimo doby (pozri <a href="#swing">Swing</a>): desatinné číslo od 0, rovno, po 1, plný triolový feeling.</td><td translate="no"><code>0</code></td></tr>
 				<tr><td translate="no"><code>requires</code></td><td>Funkcie, ktoré program musí poznať, aby štýl zahral, oddelené čiarkami. Campfire 6.0.0 nedefinuje žiadne.</td><td>Žiadne</td></tr>
 			</tbody>
 		</table>
 		</div>
+
+		<h3 id="step">Krok štýlu</h3>
+		<p>Krok štýlu je najjemnejšia bunka, na ktorej sú nakreslené jeho stopy: štvrťové noty, osminy, trioly alebo šestnástiny, podľa toho, na čo sa delia takty väčšiny jeho stôp, a pri zhode tá hrubšia. Počítajú sa len stopy nástrojov, ktoré Campfire hrá, a len tie, ktorých každý krok sa dá prečítať.</p>
+		<h3 id="swing">Swing</h3>
+		<p>Swing posúva miesta mimo doby neskôr. Počítané od začiatku taktu sa prvý z každých dvoch dielov predĺži o <code>swing</code> tretiny dielu a druhý sa o rovnako skráti, pričom sa každý zvuk v nich posunie úmerne. Pri <code>swing="1"</code> padne miesto mimo doby tam, kam posledná nota trioly, a miesto na dobe sa nikdy neposunie.</p>
+		<p>Swingovaný diel je krok štýlu, zdvojovaný dovtedy, kým žiadny krok zahraný vlastnými stopami štýlu nepadne mimo doby takého dielu, a nikdy dlhší než polovica doby: šestnástiny, ktoré majú každú notu na osmine, swingujú svoje osminy. Prechody o ňom nikdy nerozhodujú, ale swingujú s ním. Kde doba obsahuje tri kroky, nič neswinguje.</p>
 
 		<h2 id="track">Stopy</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
@@ -272,17 +283,27 @@
 				<tr><td translate="no"><code>.</code></td><td>Pauza.</td></tr>
 				<tr><td translate="no"><code>x</code></td><td>Úder: úder na bubon alebo zahraný celý akord.</td></tr>
 				<tr><td translate="no"><code>X</code></td><td>Úder s akcentom.</td></tr>
-				<tr><td translate="no"><code>R</code></td><td>Základný tón akordu.</td></tr>
-				<tr><td translate="no"><code>3</code> <code>5</code> <code>7</code></td><td>Tercia, kvinta alebo septima akordu.</td></tr>
+				<tr><td translate="no"><code>R</code></td><td>Najnižší tón akordu: jeho základný tón alebo bas lomeného akordu.</td></tr>
+				<tr><td translate="no"><code>2</code> <code>3</code> <code>4</code> <code>5</code> <code>6</code> <code>7</code></td><td>Sekunda, tercia, kvarta, kvinta, sexta alebo septima akordu (pozri <a href="#notes">Ktorý tón krok hrá</a>).</td></tr>
 				<tr><td translate="no"><code>8</code></td><td>Základný tón o oktávu vyššie.</td></tr>
-				<tr><td translate="no"><code>-</code></td><td>Predchádzajúci zvuk znie aj počas tohto kroku.</td></tr>
-				<tr><td translate="no"><code>~</code></td><td>Celý akord, držaný do ďalšieho kroku, ktorý znie, alebo do konca taktu.</td></tr>
+				<tr><td translate="no"><code>-</code></td><td>Predchádzajúci zvuk znie aj počas tohto kroku, a ak ním takt začína, aj cez taktovú čiaru (pozri <a href="#holds">Držanie cez taktovú čiaru</a>). Po pauze je to pauza.</td></tr>
+				<tr><td translate="no"><code>~</code></td><td>Celý akord, držaný do ďalšieho kroku, ktorý znie, alebo do konca taktu a ďalej cez úvodné <code>-</code> nasledujúceho taktu.</td></tr>
 				<tr><td translate="no"><code>u</code></td><td>Úder nahor: celý akord zahraný smerom nahor, tichšie.</td></tr>
 				<tr><td translate="no"><code>m</code></td><td>Tlmený úder: krátky, tichý úder do zatlmených strún.</td></tr>
 			</tbody>
 		</table>
 		</div>
 		<p>Krok, ktorý Campfire nevie prečítať, zaznie ako pauza a zachová sa tak, ako je zapísaný.</p>
+		<h3 id="notes">Ktorý tón krok hrá</h3>
+		<p>Každý krok okrem <code>R</code> sa počíta nahor od vlastného základného tónu akordu, v oktáve nad ním, takže <code>R 2 3 4 5 6 7 8</code> stúpa. Krok hrá vlastný tón akordu na tomto stupni: nóna je jeho sekunda, undecima jeho kvarta a tercdecima jeho sexta. Kde akord taký tón nemá:</p>
+		<ul>
+			<li><code>3</code> a <code>5</code> hrajú to, čo hrá <code>R</code>, a <code>7</code> hrá základný tón o oktávu vyššie.</li>
+			<li><code>2</code>, <code>4</code> a <code>6</code> hrajú tón, ktorý je podľa typu akordu najpravdepodobnejší, nikdy nie základný tón: na C hrajú D, F a A; na Am B, D a F; na G7 A, C a E; na Bdim C, E a G.</li>
+		</ul>
+		<p>Krok sa nikdy neriadi tóninou piesne, takže štýl hrá na rovnakom akorde rovnaké tóny v každej piesni. Basa hrá pri každom novom akorde najprv základný tón, nech krok určuje čokoľvek.</p>
+		<h3 id="holds">Držanie cez taktovú čiaru</h3>
+		<p>Takt začínajúci na <code>-</code> drží zvuk, ktorý dozvučal až na koniec taktu, ktorý tá istá stopa hrala tesne pred ním, akoby tam taktová čiara nebola: na rovnakom akorde zvuk znie ďalej, na inom sa na taktovej čiare zahrá znova. Predchádzajúci takt je ten, ktorý zaznel tesne predtým, a to aj cez začiatok slučky. Kde sa prehrávanie začína, po takte končiacom pauzou a cez prechod alebo zmenu štýlu, taktového označenia či tempa sa nič neprenáša a úvodné <code>-</code> sú pauzy. Úder bubna trvá tak dlho ako jeho vlastný zvuk.</p>
+		<p>Zvuk držaný pomocou <code>-</code> alebo <code>~</code> končí pri každej zmene akordu, ku ktorej dôjde, a nový akord sa tam zahrá rovnako, ako bol zahraný ten držaný.</p>
 
 		<h2 id="fill">Prechody</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
@@ -294,6 +315,7 @@
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
 		<p>Mriežka s týmto riadkom sa na svojom mieste nezobrazuje ani nehrá, len tam, kde sa na ňu spieva niektorá časť. Sloha alebo refrén, ktoré neurčujú žiadnu mriežku, sa spievajú na skrytú mriežku so svojím názvom: <code>{start_of_verse}</code> nájde skrytú mriežku s názvom <code>Verse</code>.</p>
+		<p>Campfire zapisuje tento riadok bez hodnoty. Mriežku skryje aj akákoľvek hodnota, vrátane <code>false</code>: ak ju chceš zobraziť, riadok odstráň.</p>
 
 		<h2 id="over">Spieva sa na mriežku</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
@@ -307,8 +329,8 @@
 				<tr><th>Atribút</th><th>Hodnota</th><th>Predvolené</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Názov mriežky. <code>{x_campfire_over: Intro}</code> je krátky tvar.</td><td>Žiadne</td></tr>
-				<tr><td translate="no"><code>times</code></td><td>Koľkokrát mriežka zaznie pod časťou, od 1 do 16.</td><td>Toľkokrát, koľko zaberú akordy časti</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Názov mriežky, alebo pri mriežke bez neho názov časti, v ktorej stojí, inak druh tejto časti (<code>intro</code>). <code>{x_campfire_over: Intro}</code> je krátky tvar.</td><td>Žiadne</td></tr>
+				<tr><td translate="no"><code>times</code></td><td>Koľkokrát mriežka zaznie pod časťou, od 1 do 16: menšie číslo sa číta ako 1 a väčšie ako 16.</td><td>Toľkokrát, koľko zaberú akordy časti</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -351,13 +373,14 @@
 		</div>
 
 		<h2 id="files">Súbory štýlov</h2>
-		<p>Štýl uložený do knižnice je textový súbor s príponou <em>.groove</em>, ktorý obsahuje jeden štýl, od začiatočného po koncový riadok.</p>
+		<p>Štýl uložený do knižnice je textový súbor s príponou <em>.groove</em>, ktorý obsahuje jeden štýl, od začiatočného po koncový riadok, vrátane všetkých riadkov, ktoré doň zapíše neskoršia verzia.</p>
 
 		<h2 id="later-versions">Pre iné programy</h2>
-		<p>Formát nemá číslo verzie. Program, ktorý tieto súbory zapisuje, sa namiesto toho riadi dvoma pravidlami:</p>
+		<p>Formát nemá číslo verzie. Program, ktorý tieto súbory zapisuje, sa namiesto toho riadi týmito pravidlami:</p>
 		<ul>
-			<li>Zachovaj, čo nevieš prečítať. Atribút, krok, nástroj alebo direktíva, ktoré nepoznáš, sa zapíšu späť tak, ako boli.</li>
-			<li>Štýl, ktorého <code>requires</code> uvádza funkciu, ktorú nepoznáš, sa zachová tak, ako je zapísaný, a nehrá sa.</li>
+			<li>Zachovaj, čo nevieš prečítať. Atribút, krok, nástroj alebo direktíva, ktoré nepoznáš, sa zapíšu späť tak, ako boli, a direktíva vnútri štýlu sa presúva spolu so štýlom.</li>
+			<li>Štýl, ktorého <code>requires</code> uvádza funkciu, ktorú nepoznáš, sa zachová tak, ako je zapísaný, a nehrá sa: jeho názov sa preskočí, akoby nič nenašiel.</li>
+			<li>Nikdy nepomenuj mriežku, časť ani štýl <code>none</code>, čo znamená žiadnu mriežku a žiadny štýl.</li>
 		</ul>
 		<p>Atribúty za <code>;</code> na konci stopy, modifikátory za krokom, napríklad <code>x@60</code>, a skupiny v zátvorkách sú vyhradené: Campfire 6.0.0 ich zachová, ale zatiaľ ich nehrá.</p>
 		<p>Úplná špecifikácia so všetkými okrajovými prípadmi je <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md v repozitári aplikácie</a>.</p>

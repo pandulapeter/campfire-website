@@ -211,6 +211,7 @@
 			</tbody>
 		</table>
 		</div>
+		<p>Numele directivelor și ale atributelor se citesc indiferent de majuscule sau minuscule, iar, așa cum permite ChordPro, valoarea unei directive poate urma numelui după un spațiu în loc de două puncte: <code>{x_campfire_groove folk}</code>. Campfire le scrie cu litere mici, cu două puncte.</p>
 		<p>Măsurile propriu-zise sunt o grilă ChordPro standard, între <code>{start_of_grid}</code> și <code>{end_of_grid}</code>, descrisă în <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">referința ChordPro pentru grile</a>. Tempoul și indicația de măsură sunt <code>{tempo}</code> și <code>{time}</code> ale cântecului: 120 și 4/4 acolo unde lipsesc.</p>
 
 		<h2 id="groove">Numirea stilului care se cântă</h2>
@@ -219,14 +220,18 @@
 		<ul>
 			<li>În antet sau între secțiuni, numește stilul cântecului.</li>
 			<li>În interiorul unei grile, al unei strofe sau al unui refren, numește stilul acelei secțiuni.</li>
+			<li>După <a href="#over">rândul over</a> care precedă o secțiune, numește stilul acelei secțiuni, la orice distanță, până se deschide secțiunea. Așa primește un stil propriu un paragraf fără bloc propriu.</li>
 		</ul>
-		<p>O grilă fără rând de stil cântă stilul cântecului, iar o strofă sau un refren fără un astfel de rând îl cântă pe cel al grilei sale. Un stil scris pentru altă indicație de măsură decât a grilei nu se cântă: în locul lui cântă stilul automat al acelei indicații de măsură.</p>
+		<p>O grilă fără rând de stil cântă stilul cântecului, iar o strofă sau un refren fără un astfel de rând îl cântă pe cel al grilei sale. <code>{x_campfire_groove: none}</code> nu numește niciun stil: măsurile secțiunii trec în liniște.</p>
+		<h3 id="resolving">Ce stil se cântă</h3>
+		<p>O secțiune cântă primul dintre aceste stiluri care se poate cânta: al ei, cel al grilei peste care e cântată și cel al cântecului. Un nume găsește stilul cu acel nume din fișierul însuși, altfel stilul predefinit cu acel id. Un nume care nu găsește niciunul dintre ele, un stil scris pentru altă indicație de măsură decât a secțiunii sau un stil al cărui <code>requires</code> numește o funcție pe care programul nu o cunoaște este sărit în favoarea următorului. Acolo unde nu mai rămâne niciunul, se cântă stilul automat al indicației de măsură.</p>
 
 		<h2 id="start-of-groove">Un stil</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Fiecare rând de pistă și de fill dintre rândul de început și rândul de sfârșit ține de stil. Un cântec poate conține oricâte stiluri. Campfire le scrie sus, după detaliile cântecului.</p>
+		<p>Fiecare rând de pistă și de fill dintre rândul de început și rândul de sfârșit aparține stilului. La fel și orice alt rând <code>x_campfire_</code> de acolo, în afară de un rând de stil, over sau hidden: e rândul unei versiuni ulterioare, păstrat așa cum e scris și purtat împreună cu stilul oriunde e mutat, copiat sau eliminat. Orice alt rând dintre ele ține de cântec. Un stil lăsat deschis se termină la următorul rând de început, la următorul <code>{new_song}</code> sau la sfârșitul fișierului.</p>
+		<p>Un cântec poate conține oricâte stiluri. Campfire le scrie la început, după detaliile cântecului, iar într-un fișier cu mai multe cântece (<code>{new_song}</code>), la începutul cântecului care le cântă, astfel încât împărțirea fișierului să păstreze stilurile fiecărui cântec alături de el.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -235,11 +240,17 @@
 			<tbody>
 				<tr><td translate="no"><code>label</code></td><td>Numele stilului, prin care îl numește un rând de stil.</td><td>Niciuna</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Indicația de măsură pentru care sunt scrise pistele, cum ar fi <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
-				<tr><td translate="no"><code>swing</code></td><td>Cât de mult sunt întârziați pașii de pe contratimp: o zecimală de la 0, drept, până la 1, swing complet de triolet.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>Cât de mult sunt întârziați contratimpii (vezi <a href="#swing">Swing</a>): o zecimală de la 0, drept, până la 1, swing complet de triolet.</td><td translate="no"><code>0</code></td></tr>
 				<tr><td translate="no"><code>requires</code></td><td>Funcțiile pe care un program trebuie să le cunoască pentru a cânta stilul, separate prin virgule. Campfire 6.0.0 nu definește niciuna.</td><td>Niciuna</td></tr>
 			</tbody>
 		</table>
 		</div>
+
+		<h3 id="step">Pasul stilului</h3>
+		<p>Pasul stilului este cea mai fină celulă pe care sunt desenate pistele lui: pătrimi, optimi, triolete sau șaisprezecimi, după cum se împart măsurile majorității pistelor lui, cea mai lungă la egalitate. Contează doar pistele instrumentelor pe care Campfire le cântă, cu toți pașii lizibili.</p>
+		<h3 id="swing">Swing</h3>
+		<p>Swingul întârzie contratimpii. Numărând de la începutul măsurii, prima din fiecare două subdiviziuni este lungită cu <code>swing</code> ori o treime dintr-o subdiviziune, iar a doua este scurtată cu tot atât, fiecare sunet din ele mutându-se proporțional. La <code>swing="1"</code>, contratimpul cade acolo unde cade ultima notă a unui triolet, iar o notă de pe timp nu se mută niciodată.</p>
+		<p>Subdiviziunea cu swing este pasul stilului, dublat atâta timp cât niciun pas lovit de pistele proprii ale stilului nu cade pe un contratimp al ei, și niciodată mai lungă de o jumătate de timp: șaisprezecimile cu fiecare notă pe o optime aplică swingul optimilor. Fillurile nu o decid niciodată, dar primesc swing odată cu ea. Acolo unde un timp conține trei pași, nimic nu are swing.</p>
 
 		<h2 id="track">Piste</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
@@ -272,17 +283,27 @@
 				<tr><td translate="no"><code>.</code></td><td>O pauză.</td></tr>
 				<tr><td translate="no"><code>x</code></td><td>O lovitură: lovitura unei tobe sau acordul întreg, lovit.</td></tr>
 				<tr><td translate="no"><code>X</code></td><td>O lovitură accentuată.</td></tr>
-				<tr><td translate="no"><code>R</code></td><td>Fundamentala acordului.</td></tr>
-				<tr><td translate="no"><code>3</code> <code>5</code> <code>7</code></td><td>Terța, cvinta sau septima acordului.</td></tr>
+				<tr><td translate="no"><code>R</code></td><td>Cea mai joasă notă a acordului: fundamentala sau basul unui acord cu bas separat.</td></tr>
+				<tr><td translate="no"><code>2</code> <code>3</code> <code>4</code> <code>5</code> <code>6</code> <code>7</code></td><td>Secunda, terța, cvarta, cvinta, sexta sau septima acordului (vezi <a href="#notes">Ce notă cântă un pas</a>).</td></tr>
 				<tr><td translate="no"><code>8</code></td><td>Fundamentala cu o octavă mai sus.</td></tr>
-				<tr><td translate="no"><code>-</code></td><td>Sunetul dinainte ține și pe durata acestui pas.</td></tr>
-				<tr><td translate="no"><code>~</code></td><td>Acordul întreg, ținut până la următorul pas care sună sau până la sfârșitul măsurii.</td></tr>
+				<tr><td translate="no"><code>-</code></td><td>Sunetul dinainte durează și pe acest pas, peste bara de măsură acolo unde o măsură începe cu el (vezi <a href="#holds">Prelungiri peste bara de măsură</a>). După o pauză, o pauză.</td></tr>
+				<tr><td translate="no"><code>~</code></td><td>Acordul întreg, ținut până la următorul pas care sună sau până la sfârșitul măsurii, și mai departe pe <code>-</code> de la începutul măsurii următoare.</td></tr>
 				<tr><td translate="no"><code>u</code></td><td>O lovitură în sus: acordul întreg lovit în sus, mai încet.</td></tr>
 				<tr><td translate="no"><code>m</code></td><td>O lovitură înăbușită: un sunet sec, scurt și încet.</td></tr>
 			</tbody>
 		</table>
 		</div>
 		<p>Un pas pe care Campfire nu îl poate citi sună ca o pauză și este păstrat așa cum e scris.</p>
+		<h3 id="notes">Ce notă cântă un pas</h3>
+		<p>Fiecare pas în afară de <code>R</code> se numără în sus de la fundamentala acordului, în octava de deasupra ei, așa că <code>R 2 3 4 5 6 7 8</code> urcă. Un pas cântă nota acordului de pe acea treaptă: o nonă e secunda lui, o undecimă cvarta lui, iar o terțdecimă sexta lui. Acolo unde acordul nu are o astfel de notă:</p>
+		<ul>
+			<li><code>3</code> și <code>5</code> cântă ce cântă <code>R</code>, iar <code>7</code> cântă fundamentala cu o octavă mai sus.</li>
+			<li><code>2</code>, <code>4</code> și <code>6</code> cântă nota pe care calitatea acordului o face cea mai probabilă, niciodată fundamentala: pe C cântă D, F și A; pe Am, B, D și F; pe G7, A, C și E; pe Bdim, C, E și G.</li>
+		</ul>
+		<p>Un pas nu ține niciodată cont de tonalitatea cântecului, așa că un stil cântă aceleași note pe același acord în orice cântec. Un bas cântă mai întâi fundamentala fiecărui acord nou, orice notă ar numi pasul.</p>
+		<h3 id="holds">Prelungiri peste bara de măsură</h3>
+		<p>O măsură care începe cu <code>-</code> prelungește sunetul care a ajuns la sfârșitul măsurii cântate de aceeași pistă chiar înainte, ca și cum bara de măsură n-ar exista: pe același acord sunetul continuă, pe altul este lovit din nou pe bara de măsură. Măsura dinainte este cea auzită chiar înainte, inclusiv la reluarea buclei. Acolo unde începe redarea, după o măsură care se termină cu o pauză și peste un fill sau o schimbare de stil, de indicație de măsură sau de tempo, nu se duce nimic mai departe, iar <code>-</code> de la început sunt pauze. Lovitura unei tobe durează cât propriul ei sunet.</p>
+		<p>Un sunet prelungit, prin <code>-</code> sau <code>~</code>, se termină la fiecare schimbare de acord la care ajunge, unde noul acord este lovit la fel ca cel prelungit.</p>
 
 		<h2 id="fill">Filluri</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
@@ -294,6 +315,7 @@
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
 		<p>O grilă care conține acest rând nu e nici afișată, nici cântată în locul ei, ci doar acolo unde o secțiune e cântată peste ea. O strofă sau un refren care nu numește nicio grilă se cântă peste grila ascunsă care îi poartă eticheta: <code>{start_of_verse}</code> găsește grila ascunsă cu eticheta <code>Verse</code>.</p>
+		<p>Campfire scrie rândul fără valoare. Orice valoare ascunde și ea grila, inclusiv <code>false</code>: scoate rândul ca s-o afișezi.</p>
 
 		<h2 id="over">Cântată peste o grilă</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
@@ -307,8 +329,8 @@
 				<tr><th>Atribut</th><th>Valoare</th><th>Implicit</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Eticheta grilei. <code>{x_campfire_over: Intro}</code> este forma scurtă.</td><td>Niciuna</td></tr>
-				<tr><td translate="no"><code>times</code></td><td>De câte ori se cântă grila sub secțiune, de la 1 la 16.</td><td>De atâtea ori cât cer acordurile secțiunii</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Eticheta grilei sau, pentru o grilă fără etichetă, eticheta secțiunii în care se află, altfel tipul acelei secțiuni (<code>intro</code>). <code>{x_campfire_over: Intro}</code> este forma scurtă.</td><td>Niciuna</td></tr>
+				<tr><td translate="no"><code>times</code></td><td>De câte ori se cântă grila sub secțiune, de la 1 la 16: un număr mai mic se citește ca 1, iar unul mai mare ca 16.</td><td>De atâtea ori cât cer acordurile secțiunii</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -351,13 +373,14 @@
 		</div>
 
 		<h2 id="files">Fișiere de stil</h2>
-		<p>Un stil salvat în bibliotecă este un fișier text cu extensia <em>.groove</em>, care conține un singur stil, de la rândul de început până la rândul de sfârșit.</p>
+		<p>Un stil salvat în bibliotecă este un fișier text cu extensia <em>.groove</em>, care conține un singur stil, de la rândul de început până la rândul de sfârșit, cu orice rând pe care o versiune ulterioară îl scrie în interiorul lui.</p>
 
 		<h2 id="later-versions">Pentru alte programe</h2>
-		<p>Formatul nu are număr de versiune. Un program care scrie aceste fișiere respectă în schimb două reguli:</p>
+		<p>Formatul nu are număr de versiune. Un program care scrie aceste fișiere respectă în schimb aceste reguli:</p>
 		<ul>
-			<li>Păstrează ce nu poți citi. Un atribut, un pas, un instrument sau o directivă pe care nu o cunoști se scrie înapoi așa cum era.</li>
-			<li>Un stil al cărui <code>requires</code> numește o funcție pe care nu o cunoști este păstrat așa cum e scris și nu se cântă.</li>
+			<li>Păstrează ce nu poți citi. Un atribut, un pas, un instrument sau o directivă pe care nu o cunoști se scrie înapoi așa cum era, iar o directivă din interiorul unui stil se mută odată cu stilul.</li>
+			<li>Un stil al cărui <code>requires</code> numește o funcție pe care nu o cunoști este păstrat așa cum e scris și nu se cântă: numele lui este sărit, ca unul care nu găsește nimic.</li>
+			<li>Nu numi niciodată o grilă, o secțiune sau un stil <code>none</code>, care înseamnă nicio grilă și niciun stil.</li>
 		</ul>
 		<p>Atributele de după un <code>;</code> de la sfârșitul unei piste, modificatorii de după un pas, cum ar fi <code>x@60</code>, și grupurile dintre paranteze sunt rezervate: Campfire 6.0.0 le păstrează și încă nu le cântă.</p>
 		<p>Specificația completă, cu toate cazurile-limită, este <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md din depozitul aplicației</a>.</p>

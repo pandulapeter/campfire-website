@@ -211,6 +211,7 @@
 			</tbody>
 		</table>
 		</div>
+		<p>Los nombres de directivas y atributos se leen sin distinguir mayúsculas de minúsculas y, como permite ChordPro, el valor de una directiva puede seguir a su nombre tras un espacio en lugar de dos puntos: <code>{x_campfire_groove folk}</code>. Campfire los escribe en minúsculas, con los dos puntos.</p>
 		<p>Los compases en sí son una cuadrícula estándar de ChordPro, entre <code>{start_of_grid}</code> y <code>{end_of_grid}</code>, descrita en la <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">referencia de cuadrículas de ChordPro</a>. El tempo y la indicación de compás son el <code>{tempo}</code> y el <code>{time}</code> de la canción: 120 y 4/4 cuando no los tiene.</p>
 
 		<h2 id="groove">Indicar qué estilo suena</h2>
@@ -219,14 +220,18 @@
 		<ul>
 			<li>En el encabezado, o entre secciones, indica el estilo de la canción.</li>
 			<li>Dentro de una cuadrícula, o dentro de una estrofa o un estribillo, indica el estilo de esa sección.</li>
+			<li>Después de la <a href="#over">línea over</a> que encabeza una sección, indica el estilo de esa sección, a cualquier distancia, hasta que la sección se abre. Así es como un párrafo sin bloque propio recibe uno.</li>
 		</ul>
-		<p>Una cuadrícula sin línea de estilo suena con el estilo de la canción, y una estrofa o un estribillo sin ella suena con el de su cuadrícula. Un estilo escrito para una indicación de compás distinta de la de la cuadrícula no suena: en su lugar suena el estilo automático de esa indicación de compás.</p>
+		<p>Una cuadrícula sin línea de estilo suena con el estilo de la canción, y una estrofa o un estribillo sin ella suena con el de su cuadrícula. <code>{x_campfire_groove: none}</code> no indica ningún estilo: los compases de la sección pasan en silencio.</p>
+		<h3 id="resolving">Qué estilo suena</h3>
+		<p>Una sección suena con el primero de estos estilos que pueda sonar: el suyo, el de la cuadrícula sobre la que se canta y el de la canción. Un nombre encuentra el estilo del propio archivo con ese nombre o, si no, el estilo incluido con ese id. Un nombre que no encuentra ninguno de los dos, un estilo escrito para una indicación de compás distinta de la de la sección o uno cuyo <code>requires</code> exige una función que el programa no conoce se salta en favor del siguiente. Cuando no queda ninguno, suena el estilo automático de la indicación de compás.</p>
 
 		<h2 id="start-of-groove">Un estilo</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Todas las líneas de pista y de fill que hay entre la línea de inicio y la línea de fin pertenecen al estilo. Una canción puede contener cualquier número de estilos. Campfire los escribe al principio, después de los detalles de la canción.</p>
+		<p>Cada línea de pista y de fill entre la línea de inicio y la línea de fin pertenece al estilo. También cualquier otra línea <code>x_campfire_</code> que haya ahí, salvo una línea de estilo, over o hidden: la de una versión posterior, que se conserva tal como está escrita y viaja con el estilo dondequiera que se mueva, se copie o se elimine. Cualquier otra línea entre ellas es de la canción. Un estilo que queda abierto termina en la siguiente línea de inicio, en el siguiente <code>{new_song}</code> o al final del archivo.</p>
+		<p>Una canción puede contener cualquier número de estilos. Campfire los escribe al principio, después de los datos de la canción, y en un archivo con varias canciones (<code>{new_song}</code>) al principio de la canción que los toca, para que al dividir el archivo cada canción conserve sus estilos.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -235,11 +240,17 @@
 			<tbody>
 				<tr><td translate="no"><code>label</code></td><td>El nombre del estilo, con el que lo indica una línea de estilo.</td><td>Ninguno</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>La indicación de compás para la que están escritas las pistas, como <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
-				<tr><td translate="no"><code>swing</code></td><td>Cuánto se retrasan los pasos a contratiempo: un decimal de 0, recto, a 1, un aire de tresillo completo.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>Cuánto se retrasan los contratiempos (consulta <a href="#swing">Swing</a>): un decimal de 0, recto, a 1, un aire de tresillo completo.</td><td translate="no"><code>0</code></td></tr>
 				<tr><td translate="no"><code>requires</code></td><td>Las funciones que un programa debe conocer para tocar el estilo, separadas por comas. Campfire 6.0.0 no define ninguna.</td><td>Ninguno</td></tr>
 			</tbody>
 		</table>
 		</div>
+
+		<h3 id="step">El paso del estilo</h3>
+		<p>El paso del estilo es la celda más fina sobre la que se dibujan sus pistas: negras, corcheas, tresillos o semicorcheas, según en qué se dividan los compases de la mayoría de sus pistas, y la más gruesa en caso de empate. Solo cuentan las pistas de instrumentos que Campfire toca, con todos sus pasos legibles.</p>
+		<h3 id="swing">Swing</h3>
+		<p>El swing retrasa los contratiempos. Contando desde el inicio del compás, la primera de cada dos subdivisiones se alarga <code>swing</code> veces un tercio de subdivisión, y la segunda se acorta lo mismo, y cada sonido dentro de ellas se desplaza en proporción. Con <code>swing="1"</code>, el contratiempo cae donde cae la última nota de un tresillo, y un tiempo fuerte nunca se mueve.</p>
+		<p>La subdivisión que se swinguea es el paso del estilo, duplicado mientras ningún paso tocado por las propias pistas del estilo caiga en uno de sus contratiempos, y nunca más largo que medio tiempo: unas semicorcheas con todas sus notas en corcheas swinguean sus corcheas. Los fills nunca lo deciden, pero se swinguean con él. Donde un tiempo contiene tres pasos, nada se swinguea.</p>
 
 		<h2 id="track">Pistas</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
@@ -272,17 +283,27 @@
 				<tr><td translate="no"><code>.</code></td><td>Un silencio.</td></tr>
 				<tr><td translate="no"><code>x</code></td><td>Un golpe: un golpe de batería, o el acorde completo tocado de una vez.</td></tr>
 				<tr><td translate="no"><code>X</code></td><td>Un golpe acentuado.</td></tr>
-				<tr><td translate="no"><code>R</code></td><td>La fundamental del acorde.</td></tr>
-				<tr><td translate="no"><code>3</code> <code>5</code> <code>7</code></td><td>La tercera, la quinta o la séptima del acorde.</td></tr>
+				<tr><td translate="no"><code>R</code></td><td>La nota más grave del acorde: su fundamental, o el bajo de un acorde con barra.</td></tr>
+				<tr><td translate="no"><code>2</code> <code>3</code> <code>4</code> <code>5</code> <code>6</code> <code>7</code></td><td>La segunda, la tercera, la cuarta, la quinta, la sexta o la séptima del acorde (consulta <a href="#notes">Qué nota toca un paso</a>).</td></tr>
 				<tr><td translate="no"><code>8</code></td><td>La fundamental una octava más arriba.</td></tr>
-				<tr><td translate="no"><code>-</code></td><td>El sonido anterior dura también este paso.</td></tr>
-				<tr><td translate="no"><code>~</code></td><td>El acorde completo, sostenido hasta el siguiente paso que suena o hasta el final del compás.</td></tr>
+				<tr><td translate="no"><code>-</code></td><td>El sonido anterior dura también durante este paso, más allá de la barra de compás cuando un compás empieza con él (consulta <a href="#holds">Sostenidos más allá de la barra de compás</a>). Después de un silencio, un silencio.</td></tr>
+				<tr><td translate="no"><code>~</code></td><td>El acorde completo, sostenido hasta el siguiente paso que suena o hasta el final del compás, y a través de los <code>-</code> con los que empieza el compás siguiente.</td></tr>
 				<tr><td translate="no"><code>u</code></td><td>Un rasgueo hacia arriba: el acorde completo tocado hacia arriba, más suave.</td></tr>
 				<tr><td translate="no"><code>m</code></td><td>Un rasgueo apagado: un golpe seco, corto y suave.</td></tr>
 			</tbody>
 		</table>
 		</div>
 		<p>Un paso que Campfire no puede leer suena como un silencio y se conserva tal como está escrito.</p>
+		<h3 id="notes">Qué nota toca un paso</h3>
+		<p>Cada paso salvo <code>R</code> se cuenta hacia arriba desde la propia fundamental del acorde, dentro de la octava superior, así que <code>R 2 3 4 5 6 7 8</code> sube. Un paso toca la nota del acorde de ese grado: una novena es su segunda, una undécima su cuarta y una decimotercera su sexta. Donde el acorde no la tiene:</p>
+		<ul>
+			<li><code>3</code> y <code>5</code> tocan lo que toca <code>R</code>, y <code>7</code> toca la fundamental una octava más arriba.</li>
+			<li><code>2</code>, <code>4</code> y <code>6</code> tocan la nota que la calidad del acorde hace más probable, nunca la fundamental: sobre C tocan D, F y A; sobre Am, B, D y F; sobre G7, A, C y E; sobre Bdim, C, E y G.</li>
+		</ul>
+		<p>Un paso nunca mira la tonalidad de la canción, así que un estilo toca las mismas notas sobre el mismo acorde en cualquier canción. Un bajo toca primero la fundamental de cada acorde nuevo, indique lo que indique su paso.</p>
+		<h3 id="holds">Sostenidos más allá de la barra de compás</h3>
+		<p>Un compás que empieza con <code>-</code> sostiene el sonido que llegó al final del compás que la misma pista tocó justo antes, como si la barra de compás no estuviera: sobre el mismo acorde el sonido continúa, sobre otro se vuelve a tocar en la barra de compás. El compás anterior es el que se oyó justo antes, también al dar la vuelta al bucle. Donde empieza la reproducción, después de un compás que termina en silencio, y a través de un fill o de un cambio de estilo, de indicación de compás o de tempo, no se arrastra nada y los <code>-</code> iniciales son silencios. Un golpe de batería dura lo que su propio sonido.</p>
+		<p>Un sonido sostenido, con <code>-</code> o <code>~</code>, termina en cada cambio de acorde al que llega, donde el nuevo acorde se toca igual que el sostenido.</p>
 
 		<h2 id="fill">Fills</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
@@ -294,6 +315,7 @@
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
 		<p>Una cuadrícula que contiene esta línea ni se muestra ni suena en su propio lugar, solo donde una sección se canta sobre ella. Una estrofa o un estribillo que no indica ninguna cuadrícula se canta sobre la cuadrícula oculta que lleva su etiqueta: <code>{start_of_verse}</code> encuentra la cuadrícula oculta con la etiqueta <code>Verse</code>.</p>
+		<p>Campfire escribe la línea sin valor. Cualquier valor también oculta la cuadrícula, incluido <code>false</code>: quita la línea para mostrarla.</p>
 
 		<h2 id="over">Cantada sobre una cuadrícula</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
@@ -307,8 +329,8 @@
 				<tr><th>Atributo</th><th>Valor</th><th>Predeterminado</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>La etiqueta de la cuadrícula. <code>{x_campfire_over: Intro}</code> es la forma abreviada.</td><td>Ninguno</td></tr>
-				<tr><td translate="no"><code>times</code></td><td>Cuántas veces suena la cuadrícula bajo la sección, de 1 a 16.</td><td>Tantas como necesiten los acordes de la sección</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>La etiqueta de la cuadrícula o, en una cuadrícula sin etiqueta, la de la sección en la que está, o si no, el tipo de esa sección (<code>intro</code>). <code>{x_campfire_over: Intro}</code> es la forma abreviada.</td><td>Ninguno</td></tr>
+				<tr><td translate="no"><code>times</code></td><td>Cuántas veces suena la cuadrícula bajo la sección, de 1 a 16: un número menor se lee como 1, y uno mayor como 16.</td><td>Tantas como necesiten los acordes de la sección</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -351,13 +373,14 @@
 		</div>
 
 		<h2 id="files">Archivos de estilos</h2>
-		<p>Un estilo guardado en la biblioteca es un archivo de texto que termina en <em>.groove</em> y contiene un solo estilo, desde su línea de inicio hasta su línea de fin.</p>
+		<p>Un estilo guardado en la biblioteca es un archivo de texto que termina en <em>.groove</em> y contiene un solo estilo, desde su línea de inicio hasta su línea de fin, con cualquier línea que una versión posterior escriba dentro.</p>
 
 		<h2 id="later-versions">Para otros programas</h2>
-		<p>El formato no tiene número de versión. En su lugar, un programa que escribe estos archivos sigue dos reglas:</p>
+		<p>El formato no tiene número de versión. En su lugar, un programa que escribe estos archivos sigue estas reglas:</p>
 		<ul>
-			<li>Conserva lo que no puedas leer. Un atributo, un paso, un instrumento o una directiva que no conozcas se vuelve a escribir tal como estaba.</li>
-			<li>Un estilo cuyo <code>requires</code> nombra una función que no conoces se conserva tal como está escrito y no se toca.</li>
+			<li>Conserva lo que no puedas leer. Un atributo, un paso, un instrumento o una directiva que no conozcas se vuelve a escribir tal como estaba, y una directiva dentro de un estilo se mueve con el estilo.</li>
+			<li>Un estilo cuyo <code>requires</code> nombra una función que no conoces se conserva tal como está escrito y no se toca: su nombre se salta, como uno que no encuentra nada.</li>
+			<li>Nunca llames <code>none</code> a una cuadrícula, una sección o un estilo, porque significa «ninguna cuadrícula y ningún estilo».</li>
 		</ul>
 		<p>Los atributos después de un <code>;</code> al final de una pista, los modificadores después de un paso, como <code>x@60</code>, y los grupos entre paréntesis están reservados: Campfire 6.0.0 los conserva y todavía no los toca.</p>
 		<p>La especificación completa, con todos los casos límite, es <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md en el repositorio de la app</a>.</p>

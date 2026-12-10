@@ -211,6 +211,7 @@
 			</tbody>
 		</table>
 		</div>
+		<p>Názvy direktiv a atributů se čtou bez ohledu na velikost písmen a, jak ChordPro dovoluje, hodnota direktivy může za jejím názvem následovat po mezeře místo dvojtečky: <code>{x_campfire_groove folk}</code>. Campfire je zapisuje malými písmeny a s dvojtečkou.</p>
 		<p>Samotné takty jsou standardní mřížka ChordPro mezi <code>{start_of_grid}</code> a <code>{end_of_grid}</code>, popsaná v <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">přehledu mřížek ChordPro</a>. Tempo a taktové označení jsou <code>{tempo}</code> a <code>{time}</code> písně: 120 a 4/4, pokud je nemá.</p>
 
 		<h2 id="groove">Určení stylu, který se má hrát</h2>
@@ -219,14 +220,18 @@
 		<ul>
 			<li>V hlavičce nebo mezi částmi určuje styl písně.</li>
 			<li>Uvnitř mřížky nebo uvnitř sloky či refrénu určuje styl té části.</li>
+			<li>Za <a href="#over">řádkem over</a>, který stojí v čele části, určuje styl té části, v libovolné vzdálenosti, dokud se část neotevře. Tak dostane styl i odstavec, který nemá vlastní blok.</li>
 		</ul>
-		<p>Mřížka bez řádku se stylem hraje styl písně a sloka nebo refrén bez něj hraje styl své mřížky. Styl napsaný pro jiné taktové označení, než má mřížka, se nehraje: místo něj hraje automatický styl toho taktového označení.</p>
+		<p>Mřížka bez řádku se stylem hraje styl písně a sloka nebo refrén bez něj hraje styl své mřížky. <code>{x_campfire_groove: none}</code> neurčuje žádný styl: takty části uplynou v tichu.</p>
+		<h3 id="resolving">Který styl hraje</h3>
+		<p>Část hraje první z těchto stylů, který hrát může: svůj vlastní, styl mřížky, na kterou se zpívá, a styl písně. Název najde stejnojmenný styl ze souboru, jinak vestavěný styl s tímto id. Název, který nenajde ani jeden, styl napsaný pro jiné taktové označení, než má část, nebo styl, jehož <code>requires</code> uvádí funkci, kterou program nezná, se přeskočí a přijde na řadu další. Kde už žádný nezbývá, hraje automatický styl daného taktového označení.</p>
 
 		<h2 id="start-of-groove">Styl</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Každý řádek stopy a přechodu mezi úvodním a závěrečným řádkem patří ke stylu. Píseň může obsahovat libovolný počet stylů. Campfire je zapisuje nahoru, za údaje o písni.</p>
+		<p>Každý řádek stopy a přechodu mezi úvodním a závěrečným řádkem patří ke stylu. Stejně tak každý další řádek <code>x_campfire_</code> tam, kromě řádků se stylem, over a hidden: patří pozdější verzi, zachová se tak, jak je zapsaný, a přesouvá, kopíruje i odstraňuje se spolu se stylem. Jakýkoli jiný řádek mezi nimi patří písni. Neuzavřený styl končí u dalšího úvodního řádku, u dalšího <code>{new_song}</code> nebo na konci souboru.</p>
+		<p>Píseň může obsahovat libovolný počet stylů. Campfire je zapisuje nahoru, za údaje o písni, a v souboru s více písněmi (<code>{new_song}</code>) na začátek písně, která je hraje, aby si při rozdělení souboru každá píseň ponechala své styly.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -235,11 +240,17 @@
 			<tbody>
 				<tr><td translate="no"><code>label</code></td><td>Název stylu, kterým na něj odkazuje řádek se stylem.</td><td>Žádná</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Taktové označení, pro které jsou stopy napsané, například <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
-				<tr><td translate="no"><code>swing</code></td><td>O kolik se kroky mimo dobu posunou později: desetinné číslo od 0, rovně, do 1, plný triolový feeling.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>O kolik se místa mimo dobu posunou později (viz <a href="#swing">Swing</a>): desetinné číslo od 0, rovně, do 1, plný triolový feeling.</td><td translate="no"><code>0</code></td></tr>
 				<tr><td translate="no"><code>requires</code></td><td>Funkce, které program musí znát, aby styl zahrál, oddělené čárkami. Campfire 6.0.0 nedefinuje žádnou.</td><td>Žádná</td></tr>
 			</tbody>
 		</table>
 		</div>
+
+		<h3 id="step">Krok stylu</h3>
+		<p>Krok stylu je nejjemnější buňka, na které jsou jeho stopy nakreslené: čtvrťové noty, osminy, trioly nebo šestnáctiny, podle toho, na co se dělí takty většiny jeho stop, a při shodě ta hrubší. Počítají se jen stopy nástrojů, které Campfire hraje, a jen ty, jejichž každý krok jde přečíst.</p>
+		<h3 id="swing">Swing</h3>
+		<p>Swing posouvá místa mimo dobu později. Počítáno od začátku taktu se první z každých dvou dílů prodlouží o <code>swing</code> třetiny dílu a druhý se o stejně zkrátí, přičemž se každý zvuk uvnitř nich posune úměrně. Při <code>swing="1"</code> padne místo mimo dobu tam, kam poslední nota trioly, a místo na době se nikdy neposune.</p>
+		<p>Swingovaný díl je krok stylu, zdvojovaný tak dlouho, dokud žádný krok zahraný vlastními stopami stylu nepadne mimo dobu takového dílu, a nikdy delší než polovina doby: šestnáctiny, které mají každou notu na osmině, swingují své osminy. Přechody o něm nikdy nerozhodují, ale swingují s ním. Kde doba obsahuje tři kroky, nic neswinguje.</p>
 
 		<h2 id="track">Stopy</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
@@ -272,17 +283,27 @@
 				<tr><td translate="no"><code>.</code></td><td>Pauza.</td></tr>
 				<tr><td translate="no"><code>x</code></td><td>Úder: úder na buben nebo zahraný celý akord.</td></tr>
 				<tr><td translate="no"><code>X</code></td><td>Úder s akcentem.</td></tr>
-				<tr><td translate="no"><code>R</code></td><td>Základní tón akordu.</td></tr>
-				<tr><td translate="no"><code>3</code> <code>5</code> <code>7</code></td><td>Tercie, kvinta nebo septima akordu.</td></tr>
+				<tr><td translate="no"><code>R</code></td><td>Nejnižší tón akordu: jeho základní tón, nebo bas akordu s lomítkem.</td></tr>
+				<tr><td translate="no"><code>2</code> <code>3</code> <code>4</code> <code>5</code> <code>6</code> <code>7</code></td><td>Sekunda, tercie, kvarta, kvinta, sexta nebo septima akordu (viz <a href="#notes">Který tón krok hraje</a>).</td></tr>
 				<tr><td translate="no"><code>8</code></td><td>Základní tón o oktávu výš.</td></tr>
-				<tr><td translate="no"><code>-</code></td><td>Předchozí zvuk zní i přes tento krok.</td></tr>
-				<tr><td translate="no"><code>~</code></td><td>Celý akord, držený do dalšího znějícího kroku nebo do konce taktu.</td></tr>
+				<tr><td translate="no"><code>-</code></td><td>Předchozí zvuk zní i přes tento krok, a pokud jím takt začíná, i přes taktovou čáru (viz <a href="#holds">Držení přes taktovou čáru</a>). Po pauze je to pauza.</td></tr>
+				<tr><td translate="no"><code>~</code></td><td>Celý akord, držený do dalšího znějícího kroku nebo do konce taktu a dál přes úvodní <code>-</code> následujícího taktu.</td></tr>
 				<tr><td translate="no"><code>u</code></td><td>Úder nahoru: celý akord zahraný směrem nahoru, tišeji.</td></tr>
 				<tr><td translate="no"><code>m</code></td><td>Tlumený úder: krátké, tiché škrtnutí.</td></tr>
 			</tbody>
 		</table>
 		</div>
 		<p>Krok, který Campfire neumí přečíst, zazní jako pauza a zachová se tak, jak je zapsaný.</p>
+		<h3 id="notes">Který tón krok hraje</h3>
+		<p>Každý krok kromě <code>R</code> se počítá nahoru od vlastního základního tónu akordu, v oktávě nad ním, takže <code>R 2 3 4 5 6 7 8</code> stoupá. Krok hraje vlastní tón akordu na tomto stupni: nona je jeho sekunda, undecima jeho kvarta a tercdecima jeho sexta. Kde akord takový tón nemá:</p>
+		<ul>
+			<li><code>3</code> a <code>5</code> hrají to, co hraje <code>R</code>, a <code>7</code> hraje základní tón o oktávu výš.</li>
+			<li><code>2</code>, <code>4</code> a <code>6</code> hrají tón, který je podle typu akordu nejpravděpodobnější, nikdy ne základní tón: na C hrají D, F a A; na Am B, D a F; na G7 A, C a E; na Bdim C, E a G.</li>
+		</ul>
+		<p>Krok se nikdy neřídí tóninou písně, takže styl hraje na stejném akordu stejné tóny v každé písni. Basa hraje u každého nového akordu nejdřív základní tón, ať krok určuje cokoli.</p>
+		<h3 id="holds">Držení přes taktovou čáru</h3>
+		<p>Takt začínající na <code>-</code> drží zvuk, který dozněl až na konec taktu, jejž stejná stopa hrála těsně před ním, jako by tam taktová čára nebyla: na stejném akordu zvuk zní dál, na jiném se na taktové čáře zahraje znovu. Předchozí takt je ten, který zazněl těsně předtím, a to i přes začátek smyčky. Kde přehrávání začíná, po taktu končícím pauzou a přes přechod nebo změnu stylu, taktového označení či tempa se nic nepřenáší a úvodní <code>-</code> jsou pauzy. Úder bubnu trvá tak dlouho jako jeho vlastní zvuk.</p>
+		<p>Zvuk držený pomocí <code>-</code> nebo <code>~</code> končí na každé změně akordu, ke které dojde, a nový akord se tam zahraje stejně, jako byl zahraný ten držený.</p>
 
 		<h2 id="fill">Přechody</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
@@ -294,6 +315,7 @@
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
 		<p>Mřížka s tímto řádkem se na svém místě nezobrazuje ani nehraje, jen tam, kde se na ni zpívá nějaká část. Sloka nebo refrén, které neurčují žádnou mřížku, se zpívají na skrytou mřížku se svým označením: <code>{start_of_verse}</code> najde skrytou mřížku označenou <code>Verse</code>.</p>
+		<p>Campfire zapisuje tento řádek bez hodnoty. Mřížku skryje i jakákoli hodnota, včetně <code>false</code>: chceš-li ji zobrazit, řádek odstraň.</p>
 
 		<h2 id="over">Zpívá se na mřížku</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
@@ -307,8 +329,8 @@
 				<tr><th>Atribut</th><th>Hodnota</th><th>Výchozí</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Označení mřížky. <code>{x_campfire_over: Intro}</code> je zkrácený zápis.</td><td>Žádná</td></tr>
-				<tr><td translate="no"><code>times</code></td><td>Kolikrát mřížka pod částí zazní, od 1 do 16.</td><td>Tolik, kolik zaberou akordy části</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Označení mřížky, nebo u mřížky bez něj označení části, ve které stojí, jinak druh té části (<code>intro</code>). <code>{x_campfire_over: Intro}</code> je zkrácený zápis.</td><td>Žádná</td></tr>
+				<tr><td translate="no"><code>times</code></td><td>Kolikrát mřížka pod částí zazní, od 1 do 16: menší číslo se čte jako 1 a větší jako 16.</td><td>Tolik, kolik zaberou akordy části</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -351,13 +373,14 @@
 		</div>
 
 		<h2 id="files">Soubory stylů</h2>
-		<p>Styl uložený do knihovny je textový soubor s příponou <em>.groove</em>, který obsahuje jeden styl, od úvodního po závěrečný řádek.</p>
+		<p>Styl uložený do knihovny je textový soubor s příponou <em>.groove</em>, který obsahuje jeden styl, od úvodního po závěrečný řádek, včetně všech řádků, které do něj zapíše pozdější verze.</p>
 
 		<h2 id="later-versions">Pro jiné programy</h2>
-		<p>Formát nemá číslo verze. Program, který tyto soubory zapisuje, se místo toho řídí dvěma pravidly:</p>
+		<p>Formát nemá číslo verze. Program, který tyto soubory zapisuje, se místo toho řídí těmito pravidly:</p>
 		<ul>
-			<li>Zachovej, co neumíš přečíst. Atribut, krok, nástroj nebo direktiva, které neznáš, se zapíšou zpět tak, jak byly.</li>
-			<li>Styl, jehož <code>requires</code> uvádí funkci, kterou neznáš, se zachová tak, jak je zapsaný, a nehraje se.</li>
+			<li>Zachovej, co neumíš přečíst. Atribut, krok, nástroj nebo direktiva, které neznáš, se zapíšou zpět tak, jak byly, a direktiva uvnitř stylu se přesouvá spolu se stylem.</li>
+			<li>Styl, jehož <code>requires</code> uvádí funkci, kterou neznáš, se zachová tak, jak je zapsaný, a nehraje se: jeho název se přeskočí, jako by nic nenašel.</li>
+			<li>Nikdy nepojmenuj mřížku, část ani styl <code>none</code>, což znamená žádnou mřížku a žádný styl.</li>
 		</ul>
 		<p>Atributy za <code>;</code> na konci stopy, modifikátory za krokem, například <code>x@60</code>, a skupiny v závorkách jsou vyhrazené: Campfire 6.0.0 je zachovává a zatím je nehraje.</p>
 		<p>Úplná specifikace se všemi okrajovými případy je <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md v repozitáři aplikace</a>.</p>

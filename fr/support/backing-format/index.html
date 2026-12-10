@@ -211,6 +211,7 @@
 			</tbody>
 		</table>
 		</div>
+		<p>Les noms de directives et d’attributs sont lus sans tenir compte de la casse, et, comme ChordPro le permet, la valeur d’une directive peut suivre son nom après une espace au lieu d’un deux-points : <code>{x_campfire_groove folk}</code>. Campfire les écrit en minuscules, avec le deux-points.</p>
 		<p>Les mesures elles-mêmes sont une grille ChordPro standard, entre <code>{start_of_grid}</code> et <code>{end_of_grid}</code>, décrite dans la <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">référence des grilles de ChordPro</a>. Le tempo et la signature rythmique sont le <code>{tempo}</code> et le <code>{time}</code> de la chanson : 120 et 4/4 quand elle n’en a pas.</p>
 
 		<h2 id="groove">Nommer un style à jouer</h2>
@@ -219,14 +220,18 @@
 		<ul>
 			<li>Dans l’en-tête, ou entre les sections, elle nomme le style de la chanson.</li>
 			<li>Dans une grille, ou dans un couplet ou un refrain, elle nomme le style de cette section.</li>
+			<li>Après la <a href="#over">ligne over</a> en tête d’une section, elle nomme le style de cette section, à n’importe quelle distance, jusqu’à l’ouverture de la section. C’est ainsi qu’un paragraphe sans bloc propre en reçoit un.</li>
 		</ul>
-		<p>Une grille sans ligne de style joue le style de la chanson, et un couplet ou un refrain qui n’en a pas joue celui de sa grille. Un style écrit pour une autre signature rythmique que celle de la grille n’est pas joué : le style automatique de cette signature rythmique joue à sa place.</p>
+		<p>Une grille sans ligne de style joue le style de la chanson, et un couplet ou un refrain qui n’en a pas joue celui de sa grille. <code>{x_campfire_groove: none}</code> ne nomme aucun style : les mesures de la section passent en silence.</p>
+		<h3 id="resolving">Quel style est joué</h3>
+		<p>Une section joue le premier de ces styles qui peut être joué : le sien, celui de la grille sur laquelle elle est chantée, puis celui de la chanson. Un nom trouve le style du fichier qui porte ce nom, sinon le style intégré de cet identifiant. Un nom qui ne trouve ni l’un ni l’autre, un style écrit pour une autre signature rythmique que celle de la section, ou un style dont le <code>requires</code> demande une fonctionnalité que le programme ne connaît pas est ignoré au profit du suivant. Quand il n’en reste aucun, le style automatique de la signature rythmique est joué.</p>
 
 		<h2 id="start-of-groove">Un style</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Toutes les lignes de piste et de fill entre la ligne de début et la ligne de fin appartiennent au style. Une chanson peut contenir autant de styles que l’on veut. Campfire les écrit en haut, après les infos de la chanson.</p>
+		<p>Chaque ligne de piste et de fill entre la ligne de début et la ligne de fin appartient au style. De même que toute autre ligne <code>x_campfire_</code> qui s’y trouve, sauf une ligne de style, over ou hidden : celle d’une version ultérieure, conservée telle qu’écrite et emportée avec le style partout où il est déplacé, copié ou supprimé. Toute autre ligne entre les deux appartient à la chanson. Un style laissé ouvert se termine à la ligne de début suivante, au <code>{new_song}</code> suivant ou à la fin du fichier.</p>
+		<p>Une chanson peut contenir autant de styles que l’on veut. Campfire les écrit en haut, après les informations de la chanson, et dans un fichier de plusieurs chansons (<code>{new_song}</code>) en haut de la chanson qui les joue, afin qu’en découpant le fichier chaque chanson garde ses styles.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -235,11 +240,17 @@
 			<tbody>
 				<tr><td translate="no"><code>label</code></td><td>Le nom du style, par lequel une ligne de style le désigne.</td><td>Aucune</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>La signature rythmique pour laquelle les pistes sont écrites, comme <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
-				<tr><td translate="no"><code>swing</code></td><td>De combien les pas à contretemps sont retardés : un nombre décimal de 0, droit, à 1, un ternaire complet.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>De combien les contretemps sont retardés (voir <a href="#swing">Swing</a>) : un nombre décimal de 0, droit, à 1, un ternaire complet.</td><td translate="no"><code>0</code></td></tr>
 				<tr><td translate="no"><code>requires</code></td><td>Les fonctionnalités qu’un programme doit connaître pour jouer le style, séparées par des virgules. Campfire 6.0.0 n’en définit aucune.</td><td>Aucune</td></tr>
 			</tbody>
 		</table>
 		</div>
+
+		<h3 id="step">Le pas du style</h3>
+		<p>Le pas du style est la case la plus fine sur laquelle ses pistes sont dessinées : noires, croches, triolets ou doubles croches, selon ce en quoi se divisent les mesures de la plupart de ses pistes, la plus grossière en cas d’égalité. Seules comptent les pistes des instruments que Campfire joue, dont tous les pas sont lisibles.</p>
+		<h3 id="swing">Swing</h3>
+		<p>Le swing retarde les contretemps. En comptant depuis le début de la mesure, la première de chaque paire de subdivisions est allongée de <code>swing</code> fois un tiers de subdivision, et la seconde raccourcie d’autant, chaque son qu’elles contiennent se déplaçant en proportion. À <code>swing="1"</code>, le contretemps tombe là où tombe la dernière note d’un triolet, et un temps fort ne bouge jamais.</p>
+		<p>La subdivision swinguée est le pas du style, doublé tant qu’aucun pas frappé par les propres pistes du style ne tombe sur l’un de ses contretemps, et jamais plus longue qu’un demi-temps : des doubles croches dont toutes les notes sont sur des croches swinguent leurs croches. Les fills n’en décident jamais, mais sont swingués avec. Là où un temps contient trois pas, rien ne swingue.</p>
 
 		<h2 id="track">Pistes</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
@@ -272,17 +283,27 @@
 				<tr><td translate="no"><code>.</code></td><td>Un silence.</td></tr>
 				<tr><td translate="no"><code>x</code></td><td>Une frappe : un coup de batterie, ou l’accord entier plaqué.</td></tr>
 				<tr><td translate="no"><code>X</code></td><td>Une frappe accentuée.</td></tr>
-				<tr><td translate="no"><code>R</code></td><td>La fondamentale de l’accord.</td></tr>
-				<tr><td translate="no"><code>3</code> <code>5</code> <code>7</code></td><td>La tierce, la quinte ou la septième de l’accord.</td></tr>
+				<tr><td translate="no"><code>R</code></td><td>La note la plus grave de l’accord : sa fondamentale, ou la basse d’un accord avec basse.</td></tr>
+				<tr><td translate="no"><code>2</code> <code>3</code> <code>4</code> <code>5</code> <code>6</code> <code>7</code></td><td>La seconde, la tierce, la quarte, la quinte, la sixte ou la septième de l’accord (voir <a href="#notes">Quelle note joue un pas</a>).</td></tr>
 				<tr><td translate="no"><code>8</code></td><td>La fondamentale à l’octave supérieure.</td></tr>
-				<tr><td translate="no"><code>-</code></td><td>Le son précédent dure aussi pendant ce pas.</td></tr>
-				<tr><td translate="no"><code>~</code></td><td>L’accord entier, tenu jusqu’au prochain pas qui sonne, ou jusqu’à la fin de la mesure.</td></tr>
+				<tr><td translate="no"><code>-</code></td><td>Le son précédent dure aussi pendant ce pas, par-delà la barre de mesure quand une mesure commence par lui (voir <a href="#holds">Tenues par-delà les barres de mesure</a>). Après un silence, un silence.</td></tr>
+				<tr><td translate="no"><code>~</code></td><td>L’accord entier, tenu jusqu’au prochain pas qui sonne, ou jusqu’à la fin de la mesure, et au-delà, à travers les <code>-</code> qui ouvrent la mesure suivante.</td></tr>
 				<tr><td translate="no"><code>u</code></td><td>Un coup vers le haut : l’accord entier gratté vers le haut, plus doucement.</td></tr>
 				<tr><td translate="no"><code>m</code></td><td>Un coup étouffé : un « chuck » court et doux.</td></tr>
 			</tbody>
 		</table>
 		</div>
 		<p>Un pas que Campfire ne peut pas lire est joué comme un silence et conservé tel qu’écrit.</p>
+		<h3 id="notes">Quelle note joue un pas</h3>
+		<p>Chaque pas sauf <code>R</code> se compte vers le haut à partir de la fondamentale de l’accord, dans l’octave au-dessus, si bien que <code>R 2 3 4 5 6 7 8</code> monte. Un pas joue la note de l’accord à ce degré : une neuvième est sa seconde, une onzième sa quarte et une treizième sa sixte. Là où l’accord n’en a pas :</p>
+		<ul>
+			<li><code>3</code> et <code>5</code> jouent ce que joue <code>R</code>, et <code>7</code> joue la fondamentale à l’octave supérieure.</li>
+			<li><code>2</code>, <code>4</code> et <code>6</code> jouent la note que la qualité de l’accord rend la plus probable, jamais la fondamentale : sur C, ils jouent D, F et A ; sur Am, B, D et F ; sur G7, A, C et E ; sur Bdim, C, E et G.</li>
+		</ul>
+		<p>Un pas ne regarde jamais la tonalité de la chanson, si bien qu’un style joue les mêmes notes sur le même accord dans chaque chanson. Une basse joue d’abord la fondamentale de chaque nouvel accord, quel que soit le pas indiqué.</p>
+		<h3 id="holds">Tenues par-delà les barres de mesure</h3>
+		<p>Une mesure qui commence par <code>-</code> prolonge le son qui a atteint la fin de la mesure jouée juste avant par la même piste, comme si la barre de mesure n’existait pas : sur le même accord, le son continue ; sur un autre, il est rejoué sur la barre de mesure. La mesure précédente est celle entendue juste avant, y compris en revenant au début de la boucle. Là où la lecture commence, après une mesure qui finit sur un silence, et à travers un fill ou un changement de style, de signature rythmique ou de tempo, rien n’est prolongé, et les <code>-</code> du début sont des silences. Une frappe de batterie dure le temps de son propre son.</p>
+		<p>Un son tenu, par <code>-</code> ou <code>~</code>, s’arrête à chaque changement d’accord qu’il atteint, où le nouvel accord est joué de la même façon que celui qui était tenu.</p>
 
 		<h2 id="fill">Fills</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
@@ -294,6 +315,7 @@
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
 		<p>Une grille qui contient cette ligne n’est ni affichée ni jouée à son propre emplacement, seulement là où une section est chantée dessus. Un couplet ou un refrain qui ne nomme aucune grille est chanté sur la grille masquée qui porte son libellé : <code>{start_of_verse}</code> trouve la grille masquée dont le libellé est <code>Verse</code>.</p>
+		<p>Campfire écrit la ligne sans valeur. Toute valeur masque aussi la grille, <code>false</code> compris : retire la ligne pour l’afficher.</p>
 
 		<h2 id="over">Chanté sur une grille</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
@@ -307,8 +329,8 @@
 				<tr><th>Attribut</th><th>Valeur</th><th>Par défaut</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Le libellé de la grille. <code>{x_campfire_over: Intro}</code> est la forme courte.</td><td>Aucune</td></tr>
-				<tr><td translate="no"><code>times</code></td><td>Le nombre de fois où la grille est jouée sous la section, de 1 à 16.</td><td>Autant que les accords de la section en demandent</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Le libellé de la grille, ou, pour une grille qui n’en a pas, le libellé de la section où elle se trouve, sinon le type de cette section (<code>intro</code>). <code>{x_campfire_over: Intro}</code> est la forme courte.</td><td>Aucune</td></tr>
+				<tr><td translate="no"><code>times</code></td><td>Le nombre de fois où la grille est jouée sous la section, de 1 à 16 : un nombre plus petit est lu comme 1, et un plus grand comme 16.</td><td>Autant que les accords de la section en demandent</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -351,13 +373,14 @@
 		</div>
 
 		<h2 id="files">Fichiers de style</h2>
-		<p>Un style enregistré dans la bibliothèque est un fichier texte se terminant par <em>.groove</em>, qui contient un seul style, de sa ligne de début à sa ligne de fin.</p>
+		<p>Un style enregistré dans la bibliothèque est un fichier texte se terminant par <em>.groove</em>, qui contient un seul style, de sa ligne de début à sa ligne de fin, avec toute ligne qu’une version ultérieure y écrit.</p>
 
 		<h2 id="later-versions">Pour les autres programmes</h2>
-		<p>Le format n’a pas de numéro de version. Un programme qui écrit ces fichiers suit plutôt deux règles :</p>
+		<p>Le format n’a pas de numéro de version. Un programme qui écrit ces fichiers suit plutôt ces règles :</p>
 		<ul>
-			<li>Garde ce que tu ne sais pas lire. Un attribut, un pas, un instrument ou une directive que tu ne connais pas est réécrit tel quel.</li>
-			<li>Un style dont le <code>requires</code> nomme une fonctionnalité que tu ne connais pas est conservé tel qu’écrit et n’est pas joué.</li>
+			<li>Garde ce que tu ne sais pas lire. Un attribut, un pas, un instrument ou une directive que tu ne connais pas est réécrit tel quel, et une directive placée dans un style se déplace avec lui.</li>
+			<li>Un style dont le <code>requires</code> nomme une fonctionnalité que tu ne connais pas est conservé tel qu’écrit et n’est pas joué : son nom est ignoré, comme un nom qui ne trouve rien.</li>
+			<li>N’appelle jamais une grille, une section ou un style <code>none</code>, qui signifie « aucune grille et aucun style ».</li>
 		</ul>
 		<p>Les attributs après un <code>;</code> à la fin d’une piste, les modificateurs après un pas, comme <code>x@60</code>, et les groupes entre parenthèses sont réservés : Campfire 6.0.0 les conserve et ne les joue pas encore.</p>
 		<p>La spécification complète, avec tous les cas limites, est <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md dans le dépôt de l’app</a>.</p>

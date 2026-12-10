@@ -211,6 +211,7 @@
 			</tbody>
 		</table>
 		</div>
+		<p>Directive and attribute names are read in any case, and, as ChordPro allows, a directive's value may follow its name after a space instead of a colon: <code>{x_campfire_groove folk}</code>. Campfire writes them in lower case, with the colon.</p>
 		<p>The bars themselves are a standard ChordPro grid, between <code>{start_of_grid}</code> and <code>{end_of_grid}</code>, described in <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">ChordPro's grid reference</a>. The tempo and the time signature are the song's <code>{tempo}</code> and <code>{time}</code>: 120 and 4/4 where it has none.</p>
 
 		<h2 id="groove">Naming a groove to play</h2>
@@ -219,14 +220,18 @@
 		<ul>
 			<li>In the header, or between sections, it names the song's groove.</li>
 			<li>Inside a grid, or inside a verse or a chorus, it names that section's groove.</li>
+			<li>After the <a href="#over">over line</a> heading a section, it names that section's groove, at any distance, until the section opens. That is how a paragraph with no block of its own gets one.</li>
 		</ul>
-		<p>A grid with no groove line plays the song's groove, and a verse or a chorus with none plays its grid's. A groove written for another time signature than the grid's is not played: the automatic groove of that time signature plays in its place.</p>
+		<p>A grid with no groove line plays the song's groove, and a verse or a chorus with none plays its grid's. <code>{x_campfire_groove: none}</code> names no groove: the section's bars pass in silence.</p>
+		<h3 id="resolving">Which groove plays</h3>
+		<p>A section plays the first of these grooves that can play: its own, that of the grid it is sung over, and the song's. A name finds the file's own groove of that name, else the built-in groove of that id. A name that finds neither, a groove written for another time signature than the section's, or one that <code>requires</code> a feature the program does not know is passed over for the next. Where none is left, the automatic groove of the time signature plays.</p>
 
 		<h2 id="start-of-groove">A groove</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Every track and fill line between the start line and the end line belongs to the groove. A song can hold any number of grooves. Campfire writes them at the top, after the song's details.</p>
+		<p>Every track and fill line between the start line and the end line belongs to the groove. So does every other <code>x_campfire_</code> line there, but a groove, over, or hidden line: a later version's, kept as written and carried with the groove wherever it is moved, copied, or removed. Any other line between them is the song's. A groove left open ends at the next start line, the next <code>{new_song}</code>, or the end of the file.</p>
+		<p>A song can hold any number of grooves. Campfire writes them at the top, after the song's details, and in a file of several songs (<code>{new_song}</code>) at the top of the song that plays them, so that splitting the file keeps each song's grooves with it.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -235,11 +240,17 @@
 			<tbody>
 				<tr><td translate="no"><code>label</code></td><td>The groove's name, which a groove line names it by.</td><td>None</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>The time signature the tracks are written for, such as <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
-				<tr><td translate="no"><code>swing</code></td><td>How far the off-beat steps are moved later: a decimal from 0, straight, to 1, a full triplet feel.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>How far the off-beats are moved later (see <a href="#swing">Swing</a>): a decimal from 0, straight, to 1, a full triplet feel.</td><td translate="no"><code>0</code></td></tr>
 				<tr><td translate="no"><code>requires</code></td><td>The features a program must know to play the groove, separated by commas. Campfire 6.0.0 defines none.</td><td>None</td></tr>
 			</tbody>
 		</table>
 		</div>
+
+		<h3 id="step">The groove's step</h3>
+		<p>The groove's step is the finest cell its tracks are drawn on: quarters, eighths, triplets, or sixteenths, whichever the bars of most of its tracks divide into, the coarser where several tie. Only the tracks of instruments Campfire plays, with every step readable, count.</p>
+		<h3 id="swing">Swing</h3>
+		<p>Swing moves the off-beats later. Counted from the bar's start, the first of every two subdivisions is lengthened by <code>swing</code> of a third of one, and the second shortened by as much, every sound inside them moving in proportion. At <code>swing="1"</code> the off-beat falls where a triplet's last note does, and an on-beat never moves.</p>
+		<p>The subdivision swung is the groove's step, doubled for as long as no step struck by the groove's own tracks falls on an off-beat of it, and never longer than half a beat: sixteenths with every note on an eighth swing their eighths. Fills never decide it, but are swung with it. Where a beat holds three steps, nothing swings.</p>
 
 		<h2 id="track">Tracks</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
@@ -272,17 +283,27 @@
 				<tr><td translate="no"><code>.</code></td><td>A rest.</td></tr>
 				<tr><td translate="no"><code>x</code></td><td>A hit: a drum's hit, or the whole chord struck.</td></tr>
 				<tr><td translate="no"><code>X</code></td><td>An accented hit.</td></tr>
-				<tr><td translate="no"><code>R</code></td><td>The chord's root.</td></tr>
-				<tr><td translate="no"><code>3</code> <code>5</code> <code>7</code></td><td>The chord's third, fifth, or seventh.</td></tr>
+				<tr><td translate="no"><code>R</code></td><td>The chord's lowest note: its root, or a slash chord's bass.</td></tr>
+				<tr><td translate="no"><code>2</code> <code>3</code> <code>4</code> <code>5</code> <code>6</code> <code>7</code></td><td>The chord's second, third, fourth, fifth, sixth, or seventh (see <a href="#notes">Which note a step plays</a>).</td></tr>
 				<tr><td translate="no"><code>8</code></td><td>The root an octave up.</td></tr>
-				<tr><td translate="no"><code>-</code></td><td>The sound before lasts through this step too.</td></tr>
-				<tr><td translate="no"><code>~</code></td><td>The whole chord, held until the next step that sounds, or the end of the bar.</td></tr>
+				<tr><td translate="no"><code>-</code></td><td>The sound before lasts through this step too, across the bar line where a bar opens on it (see <a href="#holds">Holds across bar lines</a>). After a rest, a rest.</td></tr>
+				<tr><td translate="no"><code>~</code></td><td>The whole chord, held until the next step that sounds, or the end of the bar, and on through the next bar's opening <code>-</code>.</td></tr>
 				<tr><td translate="no"><code>u</code></td><td>An upstroke: the whole chord struck upward, softer.</td></tr>
 				<tr><td translate="no"><code>m</code></td><td>A muted stroke: a short, soft chuck.</td></tr>
 			</tbody>
 		</table>
 		</div>
 		<p>A step Campfire cannot read plays as a rest and is kept as written.</p>
+		<h3 id="notes">Which note a step plays</h3>
+		<p>Every step but <code>R</code> is counted up from the chord's own root, within the octave above it, so <code>R 2 3 4 5 6 7 8</code> rises. A step plays the chord's own note of that degree: a ninth is its second, an eleventh its fourth, and a thirteenth its sixth. Where the chord has none:</p>
+		<ul>
+			<li><code>3</code> and <code>5</code> play what <code>R</code> plays, and <code>7</code> plays the root an octave up.</li>
+			<li><code>2</code>, <code>4</code>, and <code>6</code> play the note the chord's quality makes likeliest, never the root: on C they play D, F, and A; on Am B, D, and F; on G7 A, C, and E; on Bdim C, E, and G.</li>
+		</ul>
+		<p>A step never looks at the song's key, so a groove plays the same notes on the same chord in every song. A bass plays the root of each new chord first, whatever its step names.</p>
+		<h3 id="holds">Holds across bar lines</h3>
+		<p>A bar opening on <code>-</code> holds on the sound that reached the end of the bar the same track played just before it, as if the bar line were not there: over the same chord the sound goes on, over another it is struck again on the bar line. The bar before is the one heard just before, round the loop too. Where playing starts, after a bar ending on a rest, and across a fill or a change of groove, time signature, or tempo, nothing is carried and the opening <code>-</code> are rests. A drum's hit lasts its own sound.</p>
+		<p>A sound held on, by <code>-</code> or <code>~</code>, ends at every chord change it reaches, where the new chord is struck the way the held one was.</p>
 
 		<h2 id="fill">Fills</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
@@ -294,6 +315,7 @@
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
 		<p>A grid holding this line is neither shown nor played at its own place, only where a section is sung over it. A verse or a chorus that names no grid is sung over the hidden grid with its label: <code>{start_of_verse}</code> finds the hidden grid labelled <code>Verse</code>.</p>
+		<p>Campfire writes the line with no value. Any value hides the grid too, <code>false</code> included: take the line out to show it.</p>
 
 		<h2 id="over">Sung over a grid</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
@@ -307,8 +329,8 @@
 				<tr><th>Attribute</th><th>Value</th><th>Default</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>The label of the grid. <code>{x_campfire_over: Intro}</code> is the short form.</td><td>None</td></tr>
-				<tr><td translate="no"><code>times</code></td><td>How many times the grid plays under the section, from 1 to 16.</td><td>As many as the section's chords take</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>The label of the grid, or for a grid with none, the label of the section it stands in, else that section's kind (<code>intro</code>). <code>{x_campfire_over: Intro}</code> is the short form.</td><td>None</td></tr>
+				<tr><td translate="no"><code>times</code></td><td>How many times the grid plays under the section, from 1 to 16: a smaller number is read as 1, and a larger one as 16.</td><td>As many as the section's chords take</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -351,13 +373,14 @@
 		</div>
 
 		<h2 id="files">Groove files</h2>
-		<p>A groove saved to the library is a text file ending in <em>.groove</em>, which holds one groove, from its start line to its end line.</p>
+		<p>A groove saved to the library is a text file ending in <em>.groove</em>, which holds one groove, from its start line to its end line, with any line a later version writes inside it.</p>
 
 		<h2 id="later-versions">For other programs</h2>
-		<p>The format has no version number. A program that writes these files follows two rules instead:</p>
+		<p>The format has no version number. A program that writes these files follows these rules instead:</p>
 		<ul>
-			<li>Keep what you cannot read. An attribute, a step, an instrument, or a directive you do not know is written back as it was.</li>
-			<li>A groove whose <code>requires</code> names a feature you do not know is kept as written and not played.</li>
+			<li>Keep what you cannot read. An attribute, a step, an instrument, or a directive you do not know is written back as it was, and a directive inside a groove moves with the groove.</li>
+			<li>A groove whose <code>requires</code> names a feature you do not know is kept as written and not played: its name is passed over, as one that finds nothing.</li>
+			<li>Never call a grid, a section, or a groove <code>none</code>, which means no grid and no groove.</li>
 		</ul>
 		<p>Attributes after a <code>;</code> at the end of a track, modifiers after a step such as <code>x@60</code>, and groups in parentheses are reserved: Campfire 6.0.0 keeps them and does not play them yet.</p>
 		<p>The full specification, with every edge case, is <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md in the app's repository</a>.</p>

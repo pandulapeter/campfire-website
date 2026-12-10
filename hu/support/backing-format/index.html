@@ -211,6 +211,7 @@
 			</tbody>
 		</table>
 		</div>
+		<p>A direktívák és az attribútumok nevét kis- és nagybetűtől függetlenül olvassa a program, és ahogy a ChordPro megengedi, a direktíva értéke kettőspont helyett szóközzel elválasztva is követheti a nevét: <code>{x_campfire_groove folk}</code>. A Campfire kisbetűvel és kettősponttal írja őket.</p>
 		<p>Maguk az ütemek szabványos ChordPro-rácsot alkotnak a <code>{start_of_grid}</code> és az <code>{end_of_grid}</code> között, ahogy <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">a ChordPro rácsreferenciája</a> leírja. A tempó és az ütemmutató a dal <code>{tempo}</code> és <code>{time}</code> értéke: 120 és 4/4, ha a dalban nincs megadva.</p>
 
 		<h2 id="groove">A játszandó stílus megnevezése</h2>
@@ -219,14 +220,18 @@
 		<ul>
 			<li>A fejlécben vagy szakaszok között a dal stílusát nevezi meg.</li>
 			<li>Egy rácson, versszakon vagy refrénen belül annak a szakasznak a stílusát nevezi meg.</li>
+			<li>Egy szakasz előtt álló <a href="#over">over sor</a> után annak a szakasznak a stílusát nevezi meg, bármilyen távolságban, amíg a szakasz el nem kezdődik. Így kap stílust egy olyan bekezdés is, amelynek nincs saját blokkja.</li>
 		</ul>
-		<p>Az a rács, amelyben nincs stílussor, a dal stílusát játssza, az a versszak vagy refrén pedig, amelyben nincs, a rácsáét. A rácsétól eltérő ütemmutatóra írt stílus nem szólal meg: helyette az adott ütemmutató automatikus stílusa szól.</p>
+		<p>Az a rács, amelyben nincs stílussor, a dal stílusát játssza, az a versszak vagy refrén pedig, amelyben nincs, a rácsáét. A <code>{x_campfire_groove: none}</code> nem nevez meg stílust: a szakasz ütemei csendben telnek el.</p>
+		<h3 id="resolving">Melyik stílus szól</h3>
+		<p>Egy szakasz az alábbi stílusok közül az elsőt játssza, amely meg tud szólalni: a sajátját, annak a rácsnak a stílusát, amelyre éneklik, és a dalét. Egy név a fájl saját, ilyen nevű stílusát találja meg, ennek híján az ilyen azonosítójú beépített stílust. Az a név, amely egyiket sem találja, a szakaszétól eltérő ütemmutatóra írt stílus, és az, amelynek <code>requires</code> attribútuma a program számára ismeretlen funkciót nevez meg, kimarad, és a következő jön. Ha egy sem marad, az ütemmutató automatikus stílusa szól.</p>
 
 		<h2 id="start-of-groove">Egy stílus</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>A kezdősor és a zárósor közötti minden sáv- és átvezetéssor a stílushoz tartozik. Egy dalban akárhány stílus lehet. A Campfire a fájl elejére írja őket, a dal adatai után.</p>
+		<p>A kezdősor és a zárósor közötti minden sáv- és átvezetéssor a stílushoz tartozik. Ugyanígy minden más ott álló <code>x_campfire_</code> sor is, a stílus-, az over- és a hidden sor kivételével: ezek egy későbbi verzió sorai, amelyek úgy maradnak meg, ahogy le vannak írva, és bárhová helyezik át, másolják vagy távolítják el a stílust, vele együtt mozognak. Minden más sor közöttük a dalhoz tartozik. A nyitva hagyott stílus a következő kezdősornál, a következő <code>{new_song}</code> sornál vagy a fájl végén ér véget.</p>
+		<p>Egy dalban akárhány stílus lehet. A Campfire a fájl elejére írja őket, a dal adatai után, több dalt tartalmazó fájlban (<code>{new_song}</code>) pedig annak a dalnak az elejére, amelyik játssza őket, hogy a fájl szétbontásakor minden dal megtartsa a saját stílusait.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -235,11 +240,17 @@
 			<tbody>
 				<tr><td translate="no"><code>label</code></td><td>A stílus neve, amellyel egy stílussor megnevezi.</td><td>Nincs</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Az ütemmutató, amelyre a sávok íródtak, például <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
-				<tr><td translate="no"><code>swing</code></td><td>Mennyivel kerülnek későbbre a súlytalan lépések: tizedes szám 0-tól, ami egyenes, 1-ig, ami teljes triolás lüktetés.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>Mennyivel kerülnek későbbre a súlytalan részek (lásd <a href="#swing">Swing</a>): tizedes szám 0-tól, ami egyenes, 1-ig, ami teljes triolás lüktetés.</td><td translate="no"><code>0</code></td></tr>
 				<tr><td translate="no"><code>requires</code></td><td>Azok a funkciók, amelyeket egy programnak ismernie kell a stílus lejátszásához, vesszővel elválasztva. A Campfire 6.0.0 egyet sem határoz meg.</td><td>Nincs</td></tr>
 			</tbody>
 		</table>
 		</div>
+
+		<h3 id="step">A stílus lépése</h3>
+		<p>A stílus lépése a legfinomabb cella, amelyre a sávjai rajzolódnak: negyed, nyolcad, triola vagy tizenhatod, amelyikre a legtöbb sávjának ütemei oszlanak, holtversenynél a durvább. Csak azoknak a hangszereknek a sávjai számítanak, amelyeket a Campfire megszólaltat, és csak akkor, ha minden lépésük olvasható.</p>
+		<h3 id="swing">Swing</h3>
+		<p>A swing későbbre tolja a súlytalan részeket. Az ütem elejétől számolva minden osztáspár első tagja egy osztás harmadának <code>swing</code>-szeresével hosszabb lesz, a második ugyanennyivel rövidebb, és a bennük lévő minden hang arányosan elmozdul. <code>swing="1"</code> esetén a súlytalan rész oda esik, ahová a triola utolsó hangja, a súlyos rész pedig sosem mozdul.</p>
+		<p>A swingelt osztás a stílus lépése, amely addig duplázódik, amíg a stílus saját sávjainak egyetlen megszólaló lépése sem esik a súlytalan részére, de sosem lesz hosszabb fél ütésnél: azok a tizenhatodok, amelyeknek minden hangja nyolcadra esik, a nyolcadaikat swingelik. Az átvezetések sosem döntenek róla, de velük együtt swingelnek. Ahol egy ütésre három lépés jut, semmi sem swingel.</p>
 
 		<h2 id="track">Sávok</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
@@ -272,17 +283,27 @@
 				<tr><td translate="no"><code>.</code></td><td>Szünet.</td></tr>
 				<tr><td translate="no"><code>x</code></td><td>Ütés: egy dob ütése, vagy a teljes akkord megpendítése.</td></tr>
 				<tr><td translate="no"><code>X</code></td><td>Hangsúlyos ütés.</td></tr>
-				<tr><td translate="no"><code>R</code></td><td>Az akkord alaphangja.</td></tr>
-				<tr><td translate="no"><code>3</code> <code>5</code> <code>7</code></td><td>Az akkord terce, kvintje vagy szeptimje.</td></tr>
+				<tr><td translate="no"><code>R</code></td><td>Az akkord legmélyebb hangja: az alaphangja, vagy perjeles akkordnál a basszushang.</td></tr>
+				<tr><td translate="no"><code>2</code> <code>3</code> <code>4</code> <code>5</code> <code>6</code> <code>7</code></td><td>Az akkord szekundja, terce, kvartja, kvintje, szextje vagy szeptimje (lásd <a href="#notes">Melyik hangot játssza egy lépés</a>).</td></tr>
 				<tr><td translate="no"><code>8</code></td><td>Az alaphang egy oktávval feljebb.</td></tr>
-				<tr><td translate="no"><code>-</code></td><td>Az előző hang ezen a lépésen is tovább szól.</td></tr>
-				<tr><td translate="no"><code>~</code></td><td>A teljes akkord, kitartva a következő megszólaló lépésig vagy az ütem végéig.</td></tr>
+				<tr><td translate="no"><code>-</code></td><td>Az előző hang ezen a lépésen is tovább szól, az ütemvonalon át is, ha egy ütem ezzel kezdődik (lásd <a href="#holds">Kitartás ütemvonalakon át</a>). Szünet után szünet.</td></tr>
+				<tr><td translate="no"><code>~</code></td><td>A teljes akkord, kitartva a következő megszólaló lépésig vagy az ütem végéig, és tovább a következő ütem elején álló <code>-</code> lépéseken át.</td></tr>
 				<tr><td translate="no"><code>u</code></td><td>Felfelé pengetés: a teljes akkord felfelé pengetve, halkabban.</td></tr>
 				<tr><td translate="no"><code>m</code></td><td>Tompított pengetés: rövid, halk, tompa hang.</td></tr>
 			</tbody>
 		</table>
 		</div>
 		<p>Az a lépés, amelyet a Campfire nem tud olvasni, szünetként szól, és úgy marad meg, ahogy le van írva.</p>
+		<h3 id="notes">Melyik hangot játssza egy lépés</h3>
+		<p>Az <code>R</code> kivételével minden lépés az akkord saját alaphangjától felfelé számít, az afölötti oktávon belül, így az <code>R 2 3 4 5 6 7 8</code> emelkedik. Egy lépés az akkord saját hangját játssza az adott fokon: a nóna a szekundja, az undecima a kvartja, a tercdecima a szextje. Ahol az akkordnak nincs ilyen hangja:</p>
+		<ul>
+			<li>A <code>3</code> és az <code>5</code> azt játssza, amit az <code>R</code>, a <code>7</code> pedig az alaphangot egy oktávval feljebb.</li>
+			<li>A <code>2</code>, a <code>4</code> és a <code>6</code> azt a hangot játssza, amelyet az akkord jellege a legvalószínűbbé tesz, sosem az alaphangot: C-n D-t, F-et és A-t; Am-en B-t, D-t és F-et; G7-en A-t, C-t és E-t; Bdim-en C-t, E-t és G-t.</li>
+		</ul>
+		<p>Egy lépés sosem veszi figyelembe a dal hangnemét, így egy stílus ugyanazon az akkordon minden dalban ugyanazokat a hangokat játssza. A basszus minden új akkordnál először az alaphangot játssza, bármit nevez is meg a lépése.</p>
+		<h3 id="holds">Kitartás ütemvonalakon át</h3>
+		<p>A <code>-</code> lépéssel kezdődő ütem kitartja azt a hangot, amely ugyanannak a sávnak a közvetlenül előtte játszott üteme végéig eljutott, mintha ott sem lenne az ütemvonal: azonos akkord fölött a hang tovább szól, másik fölött az ütemvonalon újra megszólal. Az előző ütem az, amely közvetlenül előtte hallatszott, az ismétlés körbeérésekor is. Ahol a lejátszás elkezdődik, szünettel végződő ütem után, valamint átvezetésen, stílus-, ütemmutató- vagy tempóváltáson át semmi sem öröklődik, és az ütem elején álló <code>-</code> lépések szünetek. Egy dob ütése a saját hangja hosszáig tart.</p>
+		<p>A <code>-</code> vagy <code>~</code> lépéssel kitartott hang minden akkordváltásnál véget ér, amelyhez elér, és ott az új akkord ugyanúgy szólal meg, ahogy a kitartott.</p>
 
 		<h2 id="fill">Átvezetések</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
@@ -294,6 +315,7 @@
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
 		<p>Az a rács, amelyben ez a sor szerepel, a saját helyén nem látszik és nem szól, csak ott, ahol egy szakaszt énekelnek rá. Az a versszak vagy refrén, amely nem nevez meg rácsot, a vele azonos nevű rejtett rácsra szól: a <code>{start_of_verse}</code> a <code>Verse</code> nevű rejtett rácsot találja meg.</p>
+		<p>A Campfire érték nélkül írja ezt a sort. Bármilyen érték, a <code>false</code> is, ugyanúgy elrejti a rácsot: a megjelenítéshez töröld a sort.</p>
 
 		<h2 id="over">Rácsra énekelve</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
@@ -307,8 +329,8 @@
 				<tr><th>Attribútum</th><th>Érték</th><th>Alapértelmezés</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>A rács neve. A <code>{x_campfire_over: Intro}</code> a rövid alak.</td><td>Nincs</td></tr>
-				<tr><td translate="no"><code>times</code></td><td>Hányszor szól a rács a szakasz alatt, 1-től 16-ig.</td><td>Ahányszor a szakasz akkordjai megkívánják</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>A rács neve, vagy név nélküli rácsnál annak a szakasznak a neve, amelyben áll, ennek híján a szakasz típusa (<code>intro</code>). A <code>{x_campfire_over: Intro}</code> a rövid alak.</td><td>Nincs</td></tr>
+				<tr><td translate="no"><code>times</code></td><td>Hányszor szól a rács a szakasz alatt, 1-től 16-ig: a kisebb számot 1-nek, a nagyobbat 16-nak veszi.</td><td>Ahányszor a szakasz akkordjai megkívánják</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -351,13 +373,14 @@
 		</div>
 
 		<h2 id="files">Stílusfájlok</h2>
-		<p>A könyvtárba mentett stílus egy <em>.groove</em> végződésű szövegfájl, amely egyetlen stílust tartalmaz, a kezdősorától a zárósoráig.</p>
+		<p>A könyvtárba mentett stílus egy <em>.groove</em> végződésű szövegfájl, amely egyetlen stílust tartalmaz, a kezdősorától a zárósoráig, benne minden olyan sorral, amelyet egy későbbi verzió ír bele.</p>
 
 		<h2 id="later-versions">Más programoknak</h2>
-		<p>A formátumnak nincs verziószáma. Az a program, amely ilyen fájlokat ír, ehelyett két szabályt követ:</p>
+		<p>A formátumnak nincs verziószáma. Az a program, amely ilyen fájlokat ír, ehelyett ezeket a szabályokat követi:</p>
 		<ul>
-			<li>Tartsd meg, amit nem tudsz olvasni. Az ismeretlen attribútumot, lépést, hangszert vagy direktívát úgy kell visszaírni, ahogy volt.</li>
-			<li>Az a stílus, amelynek a <code>requires</code> attribútuma számodra ismeretlen funkciót nevez meg, úgy marad meg, ahogy le van írva, és nem szólal meg.</li>
+			<li>Tartsd meg, amit nem tudsz olvasni. Az ismeretlen attribútumot, lépést, hangszert vagy direktívát úgy kell visszaírni, ahogy volt, a stíluson belüli direktíva pedig a stílussal együtt mozog.</li>
+			<li>Az a stílus, amelynek a <code>requires</code> attribútuma számodra ismeretlen funkciót nevez meg, úgy marad meg, ahogy le van írva, és nem szólal meg: a neve kimarad, mintha semmit sem találna.</li>
+			<li>Soha ne nevezz el rácsot, szakaszt vagy stílust <code>none</code> néven, mert az azt jelenti: nincs rács és nincs stílus.</li>
 		</ul>
 		<p>A sáv végén <code>;</code> után álló attribútumok, a lépés utáni módosítók, például <code>x@60</code>, és a zárójeles csoportok fenntartottak: a Campfire 6.0.0 megtartja őket, de még nem játssza le.</p>
 		<p>A teljes specifikáció, minden szélső esettel, <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">az alkalmazás repójában, a BACKING_FORMAT.md fájlban</a> található.</p>
