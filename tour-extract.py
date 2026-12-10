@@ -89,7 +89,6 @@ plurals = {name: dict(re.findall(r'<item quantity="(\w+)">(.*?)</item>', body, r
 for key in ("backing_pattern_bars", "setlists_countdown_in_days", "import_result_songs", "import_result_setlists"):
 	if key in plurals:
 		ui[key] = [plurals[key].get("one", plurals[key]["other"]), plurals[key]["other"]]
-ui.update({key: value for key, value in english.items() if key.startswith("scale_") and "_family" not in key and not key.startswith("scale_family")})
 
 
 # ---------- Songs ----------
@@ -187,21 +186,22 @@ order = re.findall(r'^\s+"([\w-]+)",$', (app / "presentation/music/src/commonMai
 styles = []
 for style_id in order:
 	text = (resources / "files/backing" / (style_id + ".cho")).read_text()
-	head = re.search(r'\{x_campfire_(?:groove|style): name="(.*?)" time="(.*?)"(?: swing="(.*?)")?\}', text)
+	# A groove's head line, as the app writes it now and as it wrote it before grooves became blocks.
+	head = re.search(r'\{x_campfire_(?:start_of_groove|groove|style): (?:label|name)="(.*?)" time="(.*?)"(?: swing="(.*?)")?[^}]*\}', text)
+	assert head, "No groove in " + style_id + ".cho"
 	tracks = [[header.strip(), steps.strip()] for header, steps in re.findall(r"\{x_campfire_track:\s*([^:]+):\s*(.*?)\}", text)]
 	styles.append({"id": style_id, "name": head[1], "time": head[2], "swing": head[3], "tracks": tracks})
 
 
-# ---------- Guitar chord shapes: the first, default shape of every chord a song in the walkthrough could need ----------
+# ---------- Guitar chord shapes: every shape of every chord the tour could need ----------
 table = (chordpro / "voicings/GuitarChordTable.kt").read_text()
-guitar, guitarAll = {}, {}
+guitarAll = {}
 for chord, frets, fingers in re.findall(r'"(\S+) frets ([x\d ]+?) fingers ([\d ]+)"', table):
 	shape = {"frets": [-1 if f == "x" else int(f) for f in frets.split()], "fingers": [int(f) for f in fingers.split()]}
-	guitar.setdefault(chord, shape)
 	guitarAll.setdefault(chord, []).append(shape)
 roots = ["C", "C#", "Db", "D", "D#", "Eb", "E", "F", "F#", "Gb", "G", "G#", "Ab", "A", "A#", "Bb", "B"]
-shapes = {root + quality: guitar[root + quality] for root in roots for quality in ("", "m", "7") if root + quality in guitar}
-# Every shape in the table, in its order, for the chord sheet's grid and the scale sheet's chords.
+# Every shape in the table, in its order, the first being the one a song draws, for the dock's diagrams, the chord
+# sheet's grid, and the scale sheet's chords.
 allShapes = {root + quality: guitarAll[root + quality] for root in roots for quality in ("", "m", "7", "maj7", "m7", "dim", "m7b5") if root + quality in guitarAll}
 
 
@@ -229,8 +229,26 @@ tag_colors = {name.lower(): ["#" + light, "#" + dark] for name, light, dark in r
 preferences = json.loads((app / "tools/screenshots/library/preferences/preferences.json").read_text())
 
 
+# Only what the tour draws goes out: the strings and icons its scripts name, the palettes its chapters are in, and the
+# covers its lists show.
+scripts = (here / "assets/tour.js").read_text() + (here / "assets/tour-ui.js").read_text()
+
+
+def named(name):
+	return re.search(r"(?<![\w$])" + re.escape(name) + r"(?![\w$])", scripts) is not None
+
+
+ui = {key: value for key, value in ui.items() if named(key)}
+icons = {key: value for key, value in icons.items() if named(key)}
+pages = "".join(page.read_text() for page in (here / "next/index.html", here / "index.html") if page.is_file())
+schemes = {name: scheme for name, scheme in schemes.items() if name == "Campfire" or 'data-accent="' + name + '"' in pages}
+shown = [row for row in rows if row[6] == "en"]
+listed = {row[8] for row in shown} | {song[5] for song in setlist["songs"]}
+for cover in covers_out.glob("*.jpg"):
+	if cover.name not in listed:
+		cover.unlink()
+
 data = {
-	"source": "Copied from the app's repository by tour-extract.py; do not edit by hand.",
 	"schemes": schemes,
 	"ui": ui,
 	"songs": {
@@ -239,16 +257,14 @@ data = {
 		"houseOfTheRisingSun": without_notes(rising_sun),
 	},
 	# Only the songs in English, as the store screenshots filter the list.
-	"library": [row[:5] + row[7:9] for row in rows if row[6] == "en"],
+	"library": [row[:5] + row[7:9] for row in shown],
 	"librarySize": len(rows),
 	"setlist": setlist,
 	"styles": styles,
-	"guitar": shapes,
 	"guitarAll": allShapes,
 	"scales": scales,
 	"icons": icons,
-	"covers": {"amazingGrace": by_file["john_newton-amazing_grace.cho"][8]},
 	"tagColors": {tag: tag_colors.get(color) for tag, color in preferences.get("tagColors", {}).items()},
 }
 (here / "assets/tour-data.js").write_text("// Written by tour-extract.py from the app's repository: what the home page's tour shows of the app.\nvar CAMPFIRE = " + json.dumps(data, ensure_ascii=False, indent="\t") + ";\n")
-print(f"Wrote assets/tour-data.js: {len(schemes)} palettes, {len(ui)} strings, {len(rows)} songs, {len(styles)} styles, {len(shapes)} chord shapes, {len(scales)} scales.")
+print(f"Wrote assets/tour-data.js: {len(schemes)} palettes, {len(ui)} strings, {len(rows)} songs, {len(styles)} styles, {len(allShapes)} chords' shapes, {len(scales)} scales, {len(icons)} icons, {len(listed - {""})} covers.")

@@ -21,9 +21,9 @@ next/index.html       the next home page, tried out at /next/ until it replaces 
 assets/tour.css       the tour's styles, on top of site.css
 assets/tour.js        the tour: the device, its chapters and tabs, and the controls that drive it. The screens in the device are HTML stand-ins of the app, not the app
 assets/tour-ui.js     the app's icons, chord diagrams, and tablature as the stand-ins draw them
-assets/tour-data.js   what the stand-ins show of the app (colors, words, songs, grooves, chord shapes, scales), written by tour-extract.py from the app's repository
+assets/tour-data.js   what the stand-ins show of the app (colors, words, songs, grooves, chord shapes, scales, icons), written by tour-extract.py from the app's repository: only the words and icons the tour's scripts name and the colors its chapters are in
 assets/tour-staves.js the staves of the tour's song at every transposition, written by tour-engrave.js
-assets/covers/        the covers of the songs in the tour's library, copied by tour-extract.py
+assets/covers/        the covers of the songs in the tour's library, copied by tour-extract.py, which removes the ones no list shows any more
 tour-extract.py       copies the tour's data out of the app's repository: python3 tour-extract.py [../Campfire], then node tour-engrave.js
 s/index.html          the landing page of a shared song or setlist link, see Shared links
 .well-known/          assetlinks.json and apple-app-site-association, which let the Android and iOS apps open those links

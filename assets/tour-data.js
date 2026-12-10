@@ -1,6 +1,5 @@
-// Written by extract.py from the app's repository: what the walkthrough mockup shows of the app.
+// Written by tour-extract.py from the app's repository: what the home page's tour shows of the app.
 var CAMPFIRE = {
-	"source": "Copied from the app's repository by mockup/extract.py; do not edit by hand.",
 	"schemes": {
 		"Campfire": {
 			"light": {
@@ -154,88 +153,6 @@ var CAMPFIRE = {
 			"chord": [
 				"#904A45",
 				"#FFB3AC"
-			]
-		},
-		"Yellow": {
-			"light": {
-				"primary": "#785A0B",
-				"onPrimary": "#FFFFFF",
-				"primaryContainer": "#FFDFA0",
-				"onPrimaryContainer": "#5C4300",
-				"inversePrimary": "#EAC16C",
-				"secondary": "#6B5C3F",
-				"onSecondary": "#FFFFFF",
-				"secondaryContainer": "#F5E0BB",
-				"onSecondaryContainer": "#53452A",
-				"tertiary": "#4A6546",
-				"onTertiary": "#FFFFFF",
-				"tertiaryContainer": "#CCEBC4",
-				"onTertiaryContainer": "#334D30",
-				"background": "#FFF8F2",
-				"onBackground": "#1F1B13",
-				"surface": "#FFF8F2",
-				"onSurface": "#1F1B13",
-				"surfaceVariant": "#EDE1CF",
-				"onSurfaceVariant": "#4D4639",
-				"surfaceTint": "#785A0B",
-				"inverseSurface": "#353027",
-				"inverseOnSurface": "#FAEFE2",
-				"error": "#BA1A1A",
-				"onError": "#FFFFFF",
-				"errorContainer": "#FFDAD6",
-				"onErrorContainer": "#93000A",
-				"outline": "#7F7667",
-				"outlineVariant": "#D0C5B4",
-				"scrim": "#000000",
-				"surfaceBright": "#FFF8F2",
-				"surfaceDim": "#E2D9CC",
-				"surfaceContainerLowest": "#FFFFFF",
-				"surfaceContainerLow": "#FCF2E5",
-				"surfaceContainer": "#F7ECDF",
-				"surfaceContainerHigh": "#F1E7D9",
-				"surfaceContainerHighest": "#EBE1D4"
-			},
-			"dark": {
-				"primary": "#EAC16C",
-				"onPrimary": "#402D00",
-				"primaryContainer": "#5C4300",
-				"onPrimaryContainer": "#FFDFA0",
-				"inversePrimary": "#785A0B",
-				"secondary": "#D8C4A0",
-				"onSecondary": "#3B2F15",
-				"secondaryContainer": "#53452A",
-				"onSecondaryContainer": "#F5E0BB",
-				"tertiary": "#B1CFA9",
-				"onTertiary": "#1D361B",
-				"tertiaryContainer": "#334D30",
-				"onTertiaryContainer": "#CCEBC4",
-				"background": "#17130B",
-				"onBackground": "#EBE1D4",
-				"surface": "#17130B",
-				"onSurface": "#EBE1D4",
-				"surfaceVariant": "#4D4639",
-				"onSurfaceVariant": "#D0C5B4",
-				"surfaceTint": "#EAC16C",
-				"inverseSurface": "#EBE1D4",
-				"inverseOnSurface": "#353027",
-				"error": "#FFB4AB",
-				"onError": "#690005",
-				"errorContainer": "#93000A",
-				"onErrorContainer": "#FFDAD6",
-				"outline": "#998F80",
-				"outlineVariant": "#4D4639",
-				"scrim": "#000000",
-				"surfaceBright": "#3E382F",
-				"surfaceDim": "#17130B",
-				"surfaceContainerLowest": "#110E07",
-				"surfaceContainerLow": "#1F1B13",
-				"surfaceContainer": "#241F17",
-				"surfaceContainerHigh": "#2E2921",
-				"surfaceContainerHighest": "#39342B"
-			},
-			"chord": [
-				"#785A0B",
-				"#EAC16C"
 			]
 		},
 		"Green": {
@@ -484,88 +401,6 @@ var CAMPFIRE = {
 				"#A6C8FF"
 			]
 		},
-		"Purple": {
-			"light": {
-				"primary": "#765084",
-				"onPrimary": "#FFFFFF",
-				"primaryContainer": "#F8D8FF",
-				"onPrimaryContainer": "#5D386B",
-				"inversePrimary": "#E4B7F3",
-				"secondary": "#69596D",
-				"onSecondary": "#FFFFFF",
-				"secondaryContainer": "#F1DCF4",
-				"onSecondaryContainer": "#504255",
-				"tertiary": "#815250",
-				"onTertiary": "#FFFFFF",
-				"tertiaryContainer": "#FFDAD8",
-				"onTertiaryContainer": "#663B39",
-				"background": "#FFF7FB",
-				"onBackground": "#1F1A1F",
-				"surface": "#FFF7FB",
-				"onSurface": "#1F1A1F",
-				"surfaceVariant": "#EBDFE9",
-				"onSurfaceVariant": "#4C444D",
-				"surfaceTint": "#765084",
-				"inverseSurface": "#342F34",
-				"inverseOnSurface": "#F8EEF5",
-				"error": "#BA1A1A",
-				"onError": "#FFFFFF",
-				"errorContainer": "#FFDAD6",
-				"onErrorContainer": "#93000A",
-				"outline": "#7D747D",
-				"outlineVariant": "#CEC3CD",
-				"scrim": "#000000",
-				"surfaceBright": "#FFF7FB",
-				"surfaceDim": "#E1D7DF",
-				"surfaceContainerLowest": "#FFFFFF",
-				"surfaceContainerLow": "#FBF1F8",
-				"surfaceContainer": "#F5EBF2",
-				"surfaceContainerHigh": "#EFE5ED",
-				"surfaceContainerHighest": "#E9E0E7"
-			},
-			"dark": {
-				"primary": "#E4B7F3",
-				"onPrimary": "#442253",
-				"primaryContainer": "#5D386B",
-				"onPrimaryContainer": "#F8D8FF",
-				"inversePrimary": "#765084",
-				"secondary": "#D4C0D7",
-				"onSecondary": "#392C3D",
-				"secondaryContainer": "#504255",
-				"onSecondaryContainer": "#F1DCF4",
-				"tertiary": "#F5B7B5",
-				"onTertiary": "#4C2524",
-				"tertiaryContainer": "#663B39",
-				"onTertiaryContainer": "#FFDAD8",
-				"background": "#161217",
-				"onBackground": "#E9E0E7",
-				"surface": "#161217",
-				"onSurface": "#E9E0E7",
-				"surfaceVariant": "#4C444D",
-				"onSurfaceVariant": "#CEC3CD",
-				"surfaceTint": "#E4B7F3",
-				"inverseSurface": "#E9E0E7",
-				"inverseOnSurface": "#342F34",
-				"error": "#FFB4AB",
-				"onError": "#690005",
-				"errorContainer": "#93000A",
-				"onErrorContainer": "#FFDAD6",
-				"outline": "#978E97",
-				"outlineVariant": "#4C444D",
-				"scrim": "#000000",
-				"surfaceBright": "#3D373D",
-				"surfaceDim": "#161217",
-				"surfaceContainerLowest": "#110D12",
-				"surfaceContainerLow": "#1F1A1F",
-				"surfaceContainer": "#231E23",
-				"surfaceContainerHigh": "#2D282E",
-				"surfaceContainerHighest": "#383339"
-			},
-			"chord": [
-				"#765084",
-				"#E4B7F3"
-			]
-		},
 		"Pink": {
 			"light": {
 				"primary": "#874B6D",
@@ -729,88 +564,6 @@ var CAMPFIRE = {
 				"#8B5000",
 				"#FFB77C"
 			]
-		},
-		"Gray": {
-			"light": {
-				"primary": "#606060",
-				"onPrimary": "#FFFFFF",
-				"primaryContainer": "#C4C4C4",
-				"onPrimaryContainer": "#353535",
-				"inversePrimary": "#C9C9C9",
-				"secondary": "#5F5F5F",
-				"onSecondary": "#FFFFFF",
-				"secondaryContainer": "#CFCFCF",
-				"onSecondaryContainer": "#494949",
-				"tertiary": "#5D5D5D",
-				"onTertiary": "#FFFFFF",
-				"tertiaryContainer": "#E1E1E1",
-				"onTertiaryContainer": "#464646",
-				"background": "#FAFAFA",
-				"onBackground": "#1C1C1C",
-				"surface": "#FAFAFA",
-				"onSurface": "#1C1C1C",
-				"surfaceVariant": "#E3E3E3",
-				"onSurfaceVariant": "#474747",
-				"surfaceTint": "#606060",
-				"inverseSurface": "#303030",
-				"inverseOnSurface": "#F1F1F1",
-				"error": "#BA1A1A",
-				"onError": "#FFFFFF",
-				"errorContainer": "#FFDAD6",
-				"onErrorContainer": "#93000A",
-				"outline": "#787878",
-				"outlineVariant": "#C7C7C7",
-				"scrim": "#000000",
-				"surfaceBright": "#FAFAFA",
-				"surfaceDim": "#DBDBDB",
-				"surfaceContainerLowest": "#FFFFFF",
-				"surfaceContainerLow": "#F4F4F4",
-				"surfaceContainer": "#EEEEEE",
-				"surfaceContainerHigh": "#E8E8E8",
-				"surfaceContainerHighest": "#E3E3E3"
-			},
-			"dark": {
-				"primary": "#C9C9C9",
-				"onPrimary": "#313131",
-				"primaryContainer": "#9F9F9F",
-				"onPrimaryContainer": "#1D1D1D",
-				"inversePrimary": "#606060",
-				"secondary": "#C7C7C7",
-				"onSecondary": "#313131",
-				"secondaryContainer": "#4A4A4A",
-				"onSecondaryContainer": "#D5D5D5",
-				"tertiary": "#C5C5C5",
-				"onTertiary": "#303030",
-				"tertiaryContainer": "#464646",
-				"onTertiaryContainer": "#E1E1E1",
-				"background": "#141414",
-				"onBackground": "#E3E3E3",
-				"surface": "#141414",
-				"onSurface": "#E3E3E3",
-				"surfaceVariant": "#474747",
-				"onSurfaceVariant": "#C7C7C7",
-				"surfaceTint": "#C9C9C9",
-				"inverseSurface": "#E3E3E3",
-				"inverseOnSurface": "#313131",
-				"error": "#FFB4AB",
-				"onError": "#690005",
-				"errorContainer": "#93000A",
-				"onErrorContainer": "#FFDAD6",
-				"outline": "#919191",
-				"outlineVariant": "#474747",
-				"scrim": "#000000",
-				"surfaceBright": "#393939",
-				"surfaceDim": "#141414",
-				"surfaceContainerLowest": "#0E0E0E",
-				"surfaceContainerLow": "#1C1C1C",
-				"surfaceContainer": "#202020",
-				"surfaceContainerHigh": "#2A2A2A",
-				"surfaceContainerHighest": "#353535"
-			},
-			"chord": [
-				"#606060",
-				"#C9C9C9"
-			]
 		}
 	},
 	"ui": {
@@ -822,12 +575,9 @@ var CAMPFIRE = {
 		"tuner": "Tuner",
 		"chords": "Chords",
 		"scales": "Scales",
-		"songs_search": "Search in songs",
 		"import_files": "Import files",
 		"import_preview_import": "Import",
 		"songs_paste_from_clipboard": "Paste from clipboard",
-		"song_details_dock_key_short": "Key of %1$s",
-		"song_details_capo": "Capo %1$d",
 		"song_details_tempo": "%1$s BPM",
 		"song_details_text_size": "Text size",
 		"backing_view_text": "Text",
@@ -841,34 +591,24 @@ var CAMPFIRE = {
 		"print_format_pdf": "PDF",
 		"share_create": "Create link",
 		"share_copy": "Copy link",
-		"backing_count_in": "Count-in",
 		"backing_add_track": "Add track",
-		"backing_track_mute": "Mute",
-		"backing_track_solo": "Solo",
 		"backing_style": "Style",
-		"backing_groove": "Groove",
 		"backing_chart": "Chart",
-		"backing_drums": "Drums",
 		"backing_pad": "Pad",
 		"backing_keys": "Keys",
-		"backing_save_as_song": "Save as song…",
 		"scales_chords": "Chords in this scale",
 		"scales_relative_minor": "Relative minor: %1$s",
 		"scales_also_called": "Also called %1$s",
 		"backing_kick": "Kick",
 		"backing_snare": "Snare",
-		"backing_tracks": "Backing tracks",
 		"backing_steps_quarters": "Quarters",
 		"backing_steps_eighths": "Eighths",
-		"backing_pattern_length": "Pattern length",
-		"backing_hold": "held",
 		"instrument_guitar": "Guitar",
 		"instrument_bass": "Bass",
 		"instrument_ukulele": "Ukulele",
 		"instrument_tuning_standard": "Standard",
 		"metronome_sound_hi_hat": "Hi-hat",
 		"backing_organ": "Organ",
-		"setlists_countdown": "Countdown",
 		"song_details_section_abc": "Sheet music",
 		"song_details_section_tab": "Tab",
 		"song_editor_section_intro": "Intro",
@@ -893,18 +633,12 @@ var CAMPFIRE = {
 		"tuner_in_tune": "In tune",
 		"tuner_reference_pitch_value": "%1$d Hz",
 		"close": "Close",
-		"tuner_play_a_note": "Play a note",
-		"settings_sync_connect_dropbox": "Connect Dropbox",
-		"settings_sync_connect_google_drive": "Connect Google Drive",
-		"settings_sync_last_synced_moments_ago": "Last synced successfully moments ago",
-		"songs_choose_setlists": "Choose setlists",
 		"settings_preferences": "Preferences",
 		"song_details_song_info": "About the song",
 		"songs_edit_song": "Edit song file",
 		"songs_delete_song": "Delete song",
 		"songs_share_song": "Share song",
 		"songs_artist_and_title": "%1$s - %2$s",
-		"share_send": "Send link",
 		"print_format_link_description": "Recommended for current and future Campfire users",
 		"print_format_chordpro": "ChordPro",
 		"print_format_chordpro_description": "Standard file format that works with most songbook apps",
@@ -914,12 +648,10 @@ var CAMPFIRE = {
 		"share_shared_on": "Shared on %1$s",
 		"share_save_qr_code": "Save QR code",
 		"share_stop": "Stop sharing",
-		"share_link_copied": "Link copied",
 		"backing_groove_titled": "Groove · %1$s",
 		"backing_steps_triplets": "Triplets",
 		"backing_steps_sixteenths": "Sixteenths",
 		"song_editor_insert_tempo": "Tempo",
-		"backing_section_untitled": "Section %1$d",
 		"backing_section_passes": "×%1$d",
 		"backing_section_pass": "%1$d / %2$d",
 		"backing_add_section": "Add section",
@@ -935,20 +667,13 @@ var CAMPFIRE = {
 		"import_progress_wait": "Please keep Campfire open until the import finishes.",
 		"import_preview_title": "Preview: not in your library yet",
 		"import_preview_imported": "Added to your library",
-		"cancel": "Cancel",
 		"setlists_total_duration": "%1$s running time",
 		"setlists_total_duration_minimum": "%1$s+",
 		"setlists_countdown_tomorrow": "Tomorrow",
-		"setlists_choose_songs": "Choose songs",
 		"tools": "Tools",
-		"songs_new_song": "New song",
 		"backing_pattern_bars": [
 			"%1$s bar",
 			"%1$s bars"
-		],
-		"setlists_countdown_in_days": [
-			"In %1$d day",
-			"In %1$d days"
 		],
 		"import_result_songs": [
 			"%1$d song imported",
@@ -957,97 +682,7 @@ var CAMPFIRE = {
 		"import_result_setlists": [
 			"%1$d setlist imported",
 			"%1$d setlists imported"
-		],
-		"scale_major": "major",
-		"scale_dorian": "Dorian",
-		"scale_phrygian": "Phrygian",
-		"scale_lydian": "Lydian",
-		"scale_mixolydian": "Mixolydian",
-		"scale_natural_minor": "natural minor",
-		"scale_locrian": "Locrian",
-		"scale_harmonic_minor": "harmonic minor",
-		"scale_locrian_natural_6": "Locrian ♮6",
-		"scale_ionian_sharp_5": "Ionian ♯5",
-		"scale_dorian_sharp_4": "Dorian ♯4",
-		"scale_phrygian_dominant": "Phrygian dominant",
-		"scale_lydian_sharp_2": "Lydian ♯2",
-		"scale_ultralocrian": "ultralocrian",
-		"scale_melodic_minor": "melodic minor",
-		"scale_dorian_flat_2": "Dorian ♭2",
-		"scale_lydian_augmented": "Lydian augmented",
-		"scale_lydian_dominant": "Lydian dominant",
-		"scale_mixolydian_flat_6": "Mixolydian ♭6",
-		"scale_locrian_natural_2": "Locrian ♮2",
-		"scale_altered": "altered",
-		"scale_harmonic_major": "harmonic major",
-		"scale_double_harmonic": "double harmonic",
-		"scale_hungarian_minor": "Hungarian minor",
-		"scale_hungarian_major": "Hungarian major",
-		"scale_neapolitan_major": "Neapolitan major",
-		"scale_neapolitan_minor": "Neapolitan minor",
-		"scale_major_pentatonic": "major pentatonic",
-		"scale_minor_pentatonic": "minor pentatonic",
-		"scale_minor_6_pentatonic": "minor 6 pentatonic",
-		"scale_dominant_pentatonic": "dominant pentatonic",
-		"scale_egyptian": "Egyptian",
-		"scale_man_gong": "Man Gong",
-		"scale_ritusen": "Ritusen",
-		"scale_hirajoshi": "Hirajoshi",
-		"scale_in": "In",
-		"scale_insen": "Insen",
-		"scale_iwato": "Iwato",
-		"scale_kumoi": "Kumoi",
-		"scale_chinese": "Chinese",
-		"scale_blues": "blues",
-		"scale_major_blues": "major blues",
-		"scale_major_hexatonic": "major hexatonic",
-		"scale_minor_hexatonic": "minor hexatonic",
-		"scale_prometheus": "Prometheus",
-		"scale_tritone": "tritone",
-		"scale_whole_tone": "whole tone",
-		"scale_augmented": "augmented",
-		"scale_diminished": "diminished (whole–half)",
-		"scale_dominant_diminished": "dominant diminished (half–whole)",
-		"scale_chromatic": "chromatic",
-		"scale_bebop_dominant": "bebop dominant",
-		"scale_bebop_major": "bebop major",
-		"scale_bebop_dorian": "bebop Dorian",
-		"scale_bebop_melodic_minor": "bebop melodic minor",
-		"scale_bebop_harmonic_minor": "bebop harmonic minor",
-		"scale_persian": "Persian",
-		"scale_enigmatic": "Enigmatic",
-		"scale_oriental": "Oriental",
-		"scale_major_locrian": "major Locrian",
-		"scale_lydian_minor": "Lydian minor",
-		"scale_leading_whole_tone": "leading whole tone",
-		"scale_flamenco": "Flamenco",
-		"scale_spanish_eight_tone": "Spanish eight-tone",
-		"scale_aliases_major": "Ionian",
-		"scale_aliases_mixolydian": "Dominant scale",
-		"scale_aliases_natural_minor": "Aeolian",
-		"scale_aliases_ionian_sharp_5": "Augmented major",
-		"scale_aliases_dorian_sharp_4": "Romanian minor, Ukrainian Dorian",
-		"scale_aliases_phrygian_dominant": "Spanish Phrygian, Phrygian major, Hijaz, Freygish, Ahava Rabbah",
-		"scale_aliases_ultralocrian": "Super Locrian ♭♭7",
-		"scale_aliases_melodic_minor": "Jazz minor",
-		"scale_aliases_dorian_flat_2": "Phrygian ♮6",
-		"scale_aliases_lydian_dominant": "Acoustic, Overtone, Lydian ♭7, Mixolydian ♯4",
-		"scale_aliases_mixolydian_flat_6": "Aeolian dominant, Hindu",
-		"scale_aliases_locrian_natural_2": "Half-diminished",
-		"scale_aliases_altered": "Super Locrian, Diminished whole tone",
-		"scale_aliases_double_harmonic": "Byzantine, Hijaz Kar, Arabic, Gypsy major",
-		"scale_aliases_hungarian_minor": "Gypsy minor, Double harmonic minor",
-		"scale_aliases_egyptian": "Suspended pentatonic",
-		"scale_aliases_man_gong": "Blues minor pentatonic",
-		"scale_aliases_minor_6_pentatonic": "Minor sixth pentatonic, Dorian pentatonic",
-		"scale_aliases_dominant_pentatonic": "Mixolydian pentatonic, Dominant seventh pentatonic",
-		"scale_aliases_ritusen": "Yo, Blues major pentatonic",
-		"scale_aliases_in": "Sakura",
-		"scale_aliases_blues": "Minor blues",
-		"scale_aliases_prometheus": "Mystic",
-		"scale_aliases_tritone": "Petrushka",
-		"scale_aliases_augmented": "Hexatonic",
-		"scale_aliases_diminished": "Octatonic"
+		]
 	},
 	"songs": {
 		"amazingGrace": "{title: Amazing Grace}\n{artist: John Newton}\n{year: 1779}\n{key: G}\n{capo: 0}\n{tempo: 80}\n{time: 3/4}\n{meta: language en}\n\n{start_of_intro}\n{start_of_grid}\n|: G . . | G7 . . | C . G | Em D . :| x2\n{end_of_grid}\n{end_of_intro}\n\n{start_of_abc}\nX:1\nM:3/4\nL:1/4\nK:G\nD | \"G\"G2 B/G/ | \"G7\"B2 A | \"C\"G2 E | \"G\"D2 D | \"G\"G2 B/G/ | \"G\"B2 A | \"D\"d3- | d2 |]\nw: A-maz-ing_ grace, how sweet the sound that saved a_ wretch like me.\n{end_of_abc}\n\n{start_of_tab: Picking pattern}\n  G             G7            C\ne|-------3-----|-------1-----|-------0-----|\nB|-----0---0---|-----0---0---|-----1---1---|\nG|---0-------0-|---0-------0-|---0-------0-|\nD|-------------|-------------|-------------|\nA|-------------|-------------|-3-----------|\nE|-3-----------|-3-----------|-------------|\n\n  Em            D             G\ne|-------0-----|-------2-----|-------3-----|\nB|-----0---0---|-----3---3---|-----0---0---|\nG|---0-------0-|---2-------2-|---0-------0-|\nD|-------------|-0-----------|-------------|\nA|-------------|-------------|-------------|\nE|-0-----------|-------------|-3-----------|\n{end_of_tab}\n\n{start_of_verse}\nA[G]mazing [G7]grace, how [C]sweet the [G]sound\nThat saved a wretch like [D]me.\nI [G]once was [G7]lost, but [C]now am [G]found,\nWas [Em]blind, but [D]now I [G]see.\n{end_of_verse}\n\n{start_of_verse}\n'Twas [G]grace that [G7]taught my [C]heart to [G]fear,\nAnd grace my fears re[D]lieved.\nHow [G]precious [G7]did that [C]grace ap[G]pear\nThe [Em]hour I [D]first be[G]lieved.\n{end_of_verse}\n\n{start_of_verse}\nThrough [G]many [G7]dangers, [C]toils, and [G]snares\nI have already [D]come;\n'Tis [G]grace hath [G7]brought me [C]safe thus [G]far,\nAnd [Em]grace will [D]lead me [G]home.\n{end_of_verse}\n\n{start_of_verse}\nThe [G]Lord has [G7]promised [C]good to [G]me,\nHis word my hope se[D]cures;\nHe [G]will my [G7]shield and [C]portion [G]be\nAs [Em]long as [D]life en[G]dures.\n{end_of_verse}\n\n{start_of_verse}\nYea, [G]when this [G7]flesh and [C]heart shall [G]fail,\nAnd mortal life shall [D]cease,\nI [G]shall pos[G7]sess, with[C]in the [G]veil,\nA [Em]life of [D]joy and [G]peace.\n{end_of_verse}\n\n{start_of_verse}\nWhen [G]we've been [G7]there ten [C]thousand [G]years,\nBright shining as the [D]sun,\nWe've [G]no less [G7]days to [C]sing God's [G]praise\nThan [Em]when we'd [D]first be[G]gun.\n{end_of_verse}\n",
@@ -4155,710 +3790,6 @@ var CAMPFIRE = {
 			]
 		}
 	],
-	"guitar": {
-		"C": {
-			"frets": [
-				-1,
-				3,
-				2,
-				0,
-				1,
-				0
-			],
-			"fingers": [
-				0,
-				3,
-				2,
-				0,
-				1,
-				0
-			]
-		},
-		"Cm": {
-			"frets": [
-				-1,
-				3,
-				5,
-				5,
-				4,
-				3
-			],
-			"fingers": [
-				0,
-				1,
-				3,
-				4,
-				2,
-				1
-			]
-		},
-		"C7": {
-			"frets": [
-				-1,
-				3,
-				2,
-				3,
-				1,
-				0
-			],
-			"fingers": [
-				0,
-				3,
-				2,
-				4,
-				1,
-				0
-			]
-		},
-		"C#": {
-			"frets": [
-				-1,
-				4,
-				6,
-				6,
-				6,
-				4
-			],
-			"fingers": [
-				0,
-				1,
-				2,
-				3,
-				4,
-				1
-			]
-		},
-		"C#m": {
-			"frets": [
-				-1,
-				4,
-				6,
-				6,
-				5,
-				4
-			],
-			"fingers": [
-				0,
-				1,
-				3,
-				4,
-				2,
-				1
-			]
-		},
-		"C#7": {
-			"frets": [
-				-1,
-				4,
-				6,
-				4,
-				6,
-				4
-			],
-			"fingers": [
-				0,
-				1,
-				3,
-				1,
-				4,
-				1
-			]
-		},
-		"D": {
-			"frets": [
-				-1,
-				-1,
-				0,
-				2,
-				3,
-				2
-			],
-			"fingers": [
-				0,
-				0,
-				0,
-				1,
-				3,
-				2
-			]
-		},
-		"Dm": {
-			"frets": [
-				-1,
-				-1,
-				0,
-				2,
-				3,
-				1
-			],
-			"fingers": [
-				0,
-				0,
-				0,
-				2,
-				3,
-				1
-			]
-		},
-		"D7": {
-			"frets": [
-				-1,
-				-1,
-				0,
-				2,
-				1,
-				2
-			],
-			"fingers": [
-				0,
-				0,
-				0,
-				2,
-				1,
-				3
-			]
-		},
-		"D#": {
-			"frets": [
-				-1,
-				-1,
-				1,
-				3,
-				4,
-				3
-			],
-			"fingers": [
-				0,
-				0,
-				1,
-				2,
-				4,
-				3
-			]
-		},
-		"D#m": {
-			"frets": [
-				-1,
-				-1,
-				1,
-				3,
-				4,
-				2
-			],
-			"fingers": [
-				0,
-				0,
-				1,
-				3,
-				4,
-				2
-			]
-		},
-		"D#7": {
-			"frets": [
-				-1,
-				-1,
-				1,
-				3,
-				2,
-				3
-			],
-			"fingers": [
-				0,
-				0,
-				1,
-				3,
-				2,
-				4
-			]
-		},
-		"Eb": {
-			"frets": [
-				-1,
-				6,
-				5,
-				3,
-				4,
-				3
-			],
-			"fingers": [
-				0,
-				4,
-				3,
-				1,
-				2,
-				1
-			]
-		},
-		"Ebm": {
-			"frets": [
-				-1,
-				-1,
-				1,
-				3,
-				-1,
-				2
-			],
-			"fingers": [
-				0,
-				0,
-				1,
-				3,
-				0,
-				2
-			]
-		},
-		"Eb7": {
-			"frets": [
-				-1,
-				6,
-				8,
-				6,
-				8,
-				6
-			],
-			"fingers": [
-				0,
-				1,
-				3,
-				1,
-				4,
-				1
-			]
-		},
-		"E": {
-			"frets": [
-				0,
-				2,
-				2,
-				1,
-				0,
-				0
-			],
-			"fingers": [
-				0,
-				2,
-				3,
-				1,
-				0,
-				0
-			]
-		},
-		"Em": {
-			"frets": [
-				0,
-				2,
-				2,
-				0,
-				0,
-				0
-			],
-			"fingers": [
-				0,
-				2,
-				3,
-				0,
-				0,
-				0
-			]
-		},
-		"E7": {
-			"frets": [
-				0,
-				2,
-				0,
-				1,
-				0,
-				0
-			],
-			"fingers": [
-				0,
-				2,
-				0,
-				1,
-				0,
-				0
-			]
-		},
-		"F": {
-			"frets": [
-				1,
-				3,
-				3,
-				2,
-				1,
-				1
-			],
-			"fingers": [
-				1,
-				3,
-				4,
-				2,
-				1,
-				1
-			]
-		},
-		"Fm": {
-			"frets": [
-				1,
-				3,
-				3,
-				1,
-				1,
-				1
-			],
-			"fingers": [
-				1,
-				3,
-				4,
-				1,
-				1,
-				1
-			]
-		},
-		"F7": {
-			"frets": [
-				1,
-				3,
-				1,
-				2,
-				1,
-				1
-			],
-			"fingers": [
-				1,
-				3,
-				1,
-				2,
-				1,
-				1
-			]
-		},
-		"F#": {
-			"frets": [
-				2,
-				4,
-				4,
-				3,
-				2,
-				2
-			],
-			"fingers": [
-				1,
-				3,
-				4,
-				2,
-				1,
-				1
-			]
-		},
-		"F#m": {
-			"frets": [
-				2,
-				4,
-				4,
-				2,
-				2,
-				2
-			],
-			"fingers": [
-				1,
-				3,
-				4,
-				1,
-				1,
-				1
-			]
-		},
-		"F#7": {
-			"frets": [
-				2,
-				4,
-				2,
-				3,
-				2,
-				2
-			],
-			"fingers": [
-				1,
-				3,
-				1,
-				2,
-				1,
-				1
-			]
-		},
-		"G": {
-			"frets": [
-				3,
-				2,
-				0,
-				0,
-				0,
-				3
-			],
-			"fingers": [
-				2,
-				1,
-				0,
-				0,
-				0,
-				3
-			]
-		},
-		"Gm": {
-			"frets": [
-				3,
-				5,
-				5,
-				3,
-				3,
-				3
-			],
-			"fingers": [
-				1,
-				3,
-				4,
-				1,
-				1,
-				1
-			]
-		},
-		"G7": {
-			"frets": [
-				3,
-				2,
-				0,
-				0,
-				0,
-				1
-			],
-			"fingers": [
-				3,
-				2,
-				0,
-				0,
-				0,
-				1
-			]
-		},
-		"Ab": {
-			"frets": [
-				4,
-				6,
-				6,
-				5,
-				4,
-				4
-			],
-			"fingers": [
-				1,
-				3,
-				4,
-				2,
-				1,
-				1
-			]
-		},
-		"Abm": {
-			"frets": [
-				4,
-				6,
-				6,
-				4,
-				4,
-				4
-			],
-			"fingers": [
-				1,
-				3,
-				4,
-				1,
-				1,
-				1
-			]
-		},
-		"Ab7": {
-			"frets": [
-				4,
-				6,
-				4,
-				5,
-				4,
-				4
-			],
-			"fingers": [
-				1,
-				3,
-				1,
-				2,
-				1,
-				1
-			]
-		},
-		"A": {
-			"frets": [
-				-1,
-				0,
-				2,
-				2,
-				2,
-				0
-			],
-			"fingers": [
-				0,
-				0,
-				1,
-				2,
-				3,
-				0
-			]
-		},
-		"Am": {
-			"frets": [
-				-1,
-				0,
-				2,
-				2,
-				1,
-				0
-			],
-			"fingers": [
-				0,
-				0,
-				2,
-				3,
-				1,
-				0
-			]
-		},
-		"A7": {
-			"frets": [
-				-1,
-				0,
-				2,
-				0,
-				2,
-				0
-			],
-			"fingers": [
-				0,
-				0,
-				2,
-				0,
-				3,
-				0
-			]
-		},
-		"Bb": {
-			"frets": [
-				-1,
-				1,
-				3,
-				3,
-				3,
-				1
-			],
-			"fingers": [
-				0,
-				1,
-				2,
-				3,
-				4,
-				1
-			]
-		},
-		"Bbm": {
-			"frets": [
-				-1,
-				1,
-				3,
-				3,
-				2,
-				1
-			],
-			"fingers": [
-				0,
-				1,
-				3,
-				4,
-				2,
-				1
-			]
-		},
-		"Bb7": {
-			"frets": [
-				-1,
-				1,
-				3,
-				1,
-				3,
-				1
-			],
-			"fingers": [
-				0,
-				1,
-				3,
-				1,
-				4,
-				1
-			]
-		},
-		"B": {
-			"frets": [
-				-1,
-				2,
-				4,
-				4,
-				4,
-				2
-			],
-			"fingers": [
-				0,
-				1,
-				3,
-				3,
-				3,
-				1
-			]
-		},
-		"Bm": {
-			"frets": [
-				-1,
-				2,
-				4,
-				4,
-				3,
-				2
-			],
-			"fingers": [
-				0,
-				1,
-				3,
-				4,
-				2,
-				1
-			]
-		},
-		"B7": {
-			"frets": [
-				-1,
-				2,
-				1,
-				2,
-				0,
-				2
-			],
-			"fingers": [
-				0,
-				2,
-				1,
-				3,
-				0,
-				4
-			]
-		}
-	},
 	"guitarAll": {
 		"C": [
 			{
@@ -13011,32 +11942,6 @@ var CAMPFIRE = {
 				}
 			]
 		},
-		"archive": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M20,21H4V10H6V19H18V10H20V21M3,3H21V9H3V3M5,5V7H19V5H5M10.5,10H13.5V13H16L12,17L8,13H10.5V10Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"attachment_audio": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M12,1c-4.97,0 -9,4.03 -9,9v7c0,1.66 1.34,3 3,3h3v-8H5v-2c0,-3.87 3.13,-7 7,-7s7,3.13 7,7v2h-4v8h3c1.66,0 3,-1.34 3,-3v-7c0,-4.97 -4.03,-9 -9,-9z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
 		"attachment_document": {
 			"box": [
 				24.0,
@@ -13045,32 +11950,6 @@ var CAMPFIRE = {
 			"paths": [
 				{
 					"d": "M8,16h8v2H8zM8,12h8v2H8zM14,2H6c-1.1,0 -2,0.9 -2,2v16c0,1.1 0.89,2 1.99,2H18c1.1,0 2,-0.9 2,-2V8l-6,-6zM18,20H6V4h7v5h5v11z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"attachment_file": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M14,2H6c-1.1,0 -1.99,0.9 -1.99,2L4,20c0,1.1 0.89,2 1.99,2H18c1.1,0 2,-0.9 2,-2V8l-6,-6zM6,20V4h7v5h5v11H6z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"attachment_video": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M18,4l2,4h-3l-2,-4h-2l2,4h-3l-2,-4H8l2,4H7L5,4H4c-1.1,0 -1.99,0.9 -1.99,2L2,18c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V4h-4z",
 					"fill": true,
 					"stroke": null
 				}
@@ -13110,19 +11989,6 @@ var CAMPFIRE = {
 			"paths": [
 				{
 					"d": "M20,3H19V1H17V3H7V1H5V3H4C2.9,3 2,3.9 2,5V21C2,22.1 2.9,23 4,23H20C21.1,23 22,22.1 22,21V5C22,3.9 21.1,3 20,3M20,21H4V8H20V21Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"call_split": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M14,4l2.29,2.29 -2.88,2.88 1.42,1.42 2.88,-2.88L20,10L20,4zM10,4L4,4v6l2.29,-2.29 4.71,4.7L11,20h2v-8.41l-5.29,-5.3z",
 					"fill": true,
 					"stroke": null
 				}
@@ -13211,32 +12077,6 @@ var CAMPFIRE = {
 				}
 			]
 		},
-		"cloud_off": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M19.35,10.04C18.67,6.59 15.64,4 12,4c-1.48,0 -2.85,0.43 -4.01,1.17l1.46,1.46C10.21,6.23 11.08,6 12,6c3.04,0 5.5,2.46 5.5,5.5v0.5H19c1.66,0 3,1.34 3,3 0,1.13 -0.64,2.11 -1.56,2.62l1.45,1.45C23.16,18.16 24,16.68 24,15c0,-2.64 -2.05,-4.78 -4.65,-4.96zM3,5.27l2.75,2.74C2.56,8.15 0,10.77 0,14c0,3.31 2.69,6 6,6h11.73l2,2L21,20.73 4.27,4 3,5.27z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"coffee": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M2,21V19H20V21H2M20,8V5H18V8H20M20,3A2,2 0 0,1 22,5V8A2,2 0 0,1 20,10H18V13A4,4 0 0,1 14,17H8A4,4 0 0,1 4,13V3H20Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
 		"content_paste": {
 			"box": [
 				24.0,
@@ -13263,45 +12103,6 @@ var CAMPFIRE = {
 				}
 			]
 		},
-		"deselect": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M3,13h2v-2H3V13zM7,21h2v-2H7V21zM13,3h-2v2h2V3zM19,3v2h2C21,3.9 20.1,3 19,3zM5,21v-2H3C3,20.1 3.9,21 5,21zM3,17h2v-2H3V17zM11,21h2v-2h-2V21zM19,13h2v-2h-2V13zM19,9h2V7h-2V9zM15,5h2V3h-2V5zM7.83,5L7,4.17V3h2v2H7.83zM19.83,17L19,16.17V15h2v2H19.83zM21.19,21.19L2.81,2.81L1.39,4.22L4.17,7H3v2h2V7.83l2,2V17h7.17l2,2H15v2h2v-1.17l2.78,2.78L21.19,21.19zM9,15v-3.17L12.17,15H9zM15,12.17V9h-3.17l-2,-2H17v7.17L15,12.17z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"devices": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M4,6h18V4H4c-1.1,0 -2,0.9 -2,2v11H0v3h14v-3H4V6zM23,8h-6c-0.55,0 -1,0.45 -1,1v10c0,0.55 0.45,1 1,1h6c0.55,0 1,-0.45 1,-1V9c0,-0.55 -0.45,-1 -1,-1zM22,17h-4v-7h4v7z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"dice": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M14 8C13.45 8 13 7.55 13 7S13.45 6 14 6C14.55 6 15 6.45 15 7C15 7.55 14.55 8 14 8M12 12V19H5V12H12M12.78 10H4.22C3.55 10 3 10.55 3 11.22V19.78C3 20.45 3.55 21 4.22 21H12.78C13.45 21 14 20.45 14 19.78V11.22C14 10.55 13.45 10 12.78 10M19.78 3H11.22C10.55 3 10 3.55 10 4.22V8H12V5H19V12H16V14H19.78C20.45 14 21 13.45 21 12.78V4.22C21 3.55 20.45 3 19.78 3M17 8C16.45 8 16 7.55 16 7S16.45 6 17 6C17.55 6 18 6.45 18 7C18 7.55 17.55 8 17 8M17 11C16.45 11 16 10.55 16 10S16.45 9 17 9C17.55 9 18 9.45 18 10C18 10.55 17.55 11 17 11M7 15C6.45 15 6 14.55 6 14S6.45 13 7 13C7.55 13 8 13.45 8 14C8 14.55 7.55 15 7 15M10 18C9.45 18 9 17.55 9 17S9.45 16 10 16C10.55 16 11 16.45 11 17C11 17.55 10.55 18 10 18",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
 		"dot": {
 			"box": [
 				24.0,
@@ -13310,19 +12111,6 @@ var CAMPFIRE = {
 			"paths": [
 				{
 					"d": "M12,10A2,2 0 0,0 10,12C10,13.11 10.9,14 12,14C13.11,14 14,13.11 14,12A2,2 0 0,0 12,10Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"drag_handle": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M11,18c0,1.1 -0.9,2 -2,2s-2,-0.9 -2,-2 0.9,-2 2,-2 2,0.9 2,2zM9,10c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2zM9,4c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2zM15,8c1.1,0 2,-0.9 2,-2s-0.9,-2 -2,-2 -2,0.9 -2,2 0.9,2 2,2zM15,10c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2zM15,16c-1.1,0 -2,0.9 -2,2s0.9,2 2,2 2,-0.9 2,-2 -0.9,-2 -2,-2z",
 					"fill": true,
 					"stroke": null
 				}
@@ -13406,32 +12194,6 @@ var CAMPFIRE = {
 				}
 			]
 		},
-		"filter_outline": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M7,6h10l-5.01,6.3L7,6zM4.25,5.61C6.27,8.2 10,13 10,13v6c0,0.55 0.45,1 1,1h2c0.55,0 1,-0.45 1,-1v-6c0,0 3.72,-4.8 5.74,-7.39C20.25,4.95 19.78,4 18.95,4H5.04C4.21,4 3.74,4.95 4.25,5.61z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"find_replace": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M11,6C12.38,6 13.63,6.56 14.54,7.46L12,10H18V4L15.95,6.05C14.68,4.78 12.93,4 11,4C7.47,4 4.57,6.61 4.08,10H6.1C6.56,7.72 8.58,6 11,6M16.64,15.14C17.3,14.24 17.76,13.17 17.92,12H15.9C15.44,14.28 13.42,16 11,16C9.62,16 8.37,15.44 7.46,14.54L10,12H4V18L6.05,15.95C7.32,17.22 9.07,18 11,18C12.55,18 14,17.5 15.14,16.64L20,21.5L21.5,20L16.64,15.14Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
 		"folder": {
 			"box": [
 				24.0,
@@ -13440,71 +12202,6 @@ var CAMPFIRE = {
 			"paths": [
 				{
 					"d": "M9.17,6l2,2H20v10H4V6h5.17M10,4H4c-1.1,0 -1.99,0.9 -1.99,2L2,18c0,1.1 0.9,2 2,2h16c1.1,0 2,-0.9 2,-2V8c0,-1.1 -0.9,-2 -2,-2h-8l-2,-2z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"format_bold": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M15.6,10.79c0.97,-0.67 1.65,-1.77 1.65,-2.79 0,-2.26 -1.75,-4 -4,-4L7,4v14h7.04c2.09,0 3.71,-1.7 3.71,-3.79 0,-1.52 -0.86,-2.82 -2.15,-3.42zM10,6.5h3c0.83,0 1.5,0.67 1.5,1.5s-0.67,1.5 -1.5,1.5h-3v-3zM13.5,15.5L10,15.5v-3h3.5c0.83,0 1.5,0.67 1.5,1.5s-0.67,1.5 -1.5,1.5z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"format_italic": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M10,4v3h2.21l-3.42,8H6v3h8v-3h-2.21l3.42,-8H18V4z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"format_underlined": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M12,17c3.31,0 6,-2.69 6,-6V3h-2.5v8c0,1.93 -1.57,3.5 -3.5,3.5S8.5,12.93 8.5,11V3H6v8c0,3.31 2.69,6 6,6zM5,19v2h14v-2H5z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"git_hub": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M12,2A10,10 0 0,0 2,12C2,16.42 4.87,20.17 8.84,21.5C9.34,21.58 9.5,21.27 9.5,21C9.5,20.77 9.5,20.14 9.5,19.31C6.73,19.91 6.14,17.97 6.14,17.97C5.68,16.81 5.03,16.5 5.03,16.5C4.12,15.88 5.1,15.9 5.1,15.9C6.1,15.97 6.63,16.93 6.63,16.93C7.5,18.45 8.97,18 9.54,17.76C9.63,17.11 9.89,16.67 10.17,16.42C7.95,16.17 5.62,15.31 5.62,11.5C5.62,10.39 6,9.5 6.65,8.79C6.55,8.54 6.2,7.5 6.75,6.15C6.75,6.15 7.59,5.88 9.5,7.17C10.29,6.95 11.15,6.84 12,6.84C12.85,6.84 13.71,6.95 14.5,7.17C16.41,5.88 17.25,6.15 17.25,6.15C17.8,7.5 17.45,8.54 17.35,8.79C18,9.5 18.38,10.39 18.38,11.5C18.38,15.32 16.04,16.16 13.81,16.41C14.17,16.72 14.5,17.33 14.5,18.26C14.5,19.6 14.5,20.68 14.5,21C14.5,21.27 14.66,21.59 15.17,21.5C19.14,20.16 22,16.42 22,12A10,10 0 0,0 12,2Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"help": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M11,18h2v-2h-2v2zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10 10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8 8,3.59 8,8 -3.59,8 -8,8zM12,6c-2.21,0 -4,1.79 -4,4h2c0,-1.1 0.9,-2 2,-2s2,0.9 2,2c0,2 -3,1.75 -3,5h2c0,-2.25 3,-2.5 3,-5 0,-2.21 -1.79,-4 -4,-4z",
 					"fill": true,
 					"stroke": null
 				}
@@ -13601,19 +12298,6 @@ var CAMPFIRE = {
 				}
 			]
 		},
-		"license": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M11.88,9.14c1.28,0.06 1.61,1.15 1.63,1.66h1.79c-0.08,-1.98 -1.49,-3.19 -3.45,-3.19C9.64,7.61 8,9 8,12.14c0,1.94 0.93,4.24 3.86,4.24c2.24,0 3.44,-1.66 3.47,-2.97h-1.79c-0.03,0.59 -0.45,1.38 -1.67,1.44C10.51,14.81 10,13.74 10,12.14C10,9.37 11.22,9.16 11.88,9.14zM12,2C6.48,2 2,6.48 2,12s4.48,10 10,10s10,-4.48 10,-10S17.52,2 12,2zM12,20c-4.41,0 -8,-3.59 -8,-8s3.59,-8 8,-8s8,3.59 8,8S16.41,20 12,20z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
 		"link": {
 			"box": [
 				24.0,
@@ -13622,58 +12306,6 @@ var CAMPFIRE = {
 			"paths": [
 				{
 					"d": "M3.9,12C3.9,10.29 5.29,8.9 7,8.9H11V7H7C4.24,7 2,9.24 2,12C2,14.76 4.24,17 7,17H11V15.1H7C5.29,15.1 3.9,13.71 3.9,12M8,13H16V11H8V13M17,7H13V8.9H17C18.71,8.9 20.1,10.29 20.1,12C20.1,13.71 18.71,15.1 17,15.1H13V17H17C19.76,17 22,14.76 22,12C22,9.24 19.76,7 17,7Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"lock": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M18,8h-1V6c0,-2.76 -2.24,-5 -5,-5S7,3.24 7,6v2H6c-1.1,0 -2,0.9 -2,2v10c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V10c0,-1.1 -0.9,-2 -2,-2zM12,17c-1.1,0 -2,-0.9 -2,-2s0.9,-2 2,-2 2,0.9 2,2 -0.9,2 -2,2zM15.1,8H8.9V6c0,-1.71 1.39,-3.1 3.1,-3.1 1.71,0 3.1,1.39 3.1,3.1v2z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"log": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M19.5,3.5L18,2L16.5,3.5L15,2L13.5,3.5L12,2L10.5,3.5L9,2L7.5,3.5L6,2V16H3V19C3,20.66 4.34,22 6,22H18C19.66,22 21,20.66 21,19V2L19.5,3.5M19,19C19,19.55 18.55,20 18,20C17.45,20 17,19.55 17,19V16H8V5H19V19M9,7H15V9H9V7M16,7H18V9H16V7M9,10H15V12H9V10M16,10H18V12H16V10Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"manage_search": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M15.5,14L20.5,19L19,20.5L14,15.5V14.71L13.73,14.43C12.59,15.41 11.11,16 9.5,16A6.5,6.5 0 0,1 3,9.5A6.5,6.5 0 0,1 9.5,3A6.5,6.5 0 0,1 16,9.5C16,11.11 15.41,12.59 14.43,13.73L14.71,14H15.5M9.5,4.5L8.95,4.53C8.71,5.05 8.34,5.93 8.07,7H10.93C10.66,5.93 10.29,5.05 10.05,4.53C9.87,4.5 9.69,4.5 9.5,4.5M13.83,7C13.24,5.97 12.29,5.17 11.15,4.78C11.39,5.31 11.7,6.08 11.93,7H13.83M5.17,7H7.07C7.3,6.08 7.61,5.31 7.85,4.78C6.71,5.17 5.76,5.97 5.17,7M4.5,9.5C4.5,10 4.58,10.53 4.73,11H6.87L6.75,9.5L6.87,8H4.73C4.58,8.47 4.5,9 4.5,9.5M14.27,11C14.42,10.53 14.5,10 14.5,9.5C14.5,9 14.42,8.47 14.27,8H12.13C12.21,8.5 12.25,9 12.25,9.5C12.25,10 12.21,10.5 12.13,11H14.27M7.87,8L7.75,9.5L7.87,11H11.13C11.21,10.5 11.25,10 11.25,9.5C11.25,9 11.21,8.5 11.13,8H7.87M9.5,14.5C9.68,14.5 9.86,14.5 10.03,14.47C10.28,13.95 10.66,13.07 10.93,12H8.07C8.34,13.07 8.72,13.95 8.97,14.47L9.5,14.5M13.83,12H11.93C11.7,12.92 11.39,13.69 11.15,14.22C12.29,13.83 13.24,13.03 13.83,12M5.17,12C5.76,13.03 6.71,13.83 7.85,14.22C7.61,13.69 7.3,12.92 7.07,12H5.17Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"merge": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M17,20.41L18.41,19 15,15.59 13.59,17 17,20.41zM7.5,8H11v5.59L5.59,19 7,20.41l6,-6V8h3.5L12,3.5 7.5,8z",
 					"fill": true,
 					"stroke": null
 				}
@@ -13728,32 +12360,6 @@ var CAMPFIRE = {
 				}
 			]
 		},
-		"move_down": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M20,12l-1.41,-1.41L13,16.17V4h-2v12.17l-5.58,-5.59L4,12l8,8 8,-8z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"move_up": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M4,12l1.41,1.41L11,7.83V20h2V7.83l5.58,5.59L20,12l-8,-8 -8,8z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
 		"next": {
 			"box": [
 				24.0,
@@ -13762,32 +12368,6 @@ var CAMPFIRE = {
 			"paths": [
 				{
 					"d": "M10,6L8.59,7.41 13.17,12l-4.58,4.59L10,18l6,-6z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"open_in_new": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M19,19H5V5h7V3H5c-1.11,0 -2,0.9 -2,2v14c0,1.1 0.89,2 2,2h14c1.1,0 2,-0.9 2,-2v-7h-2v7zM14,3v2h3.59l-9.83,9.83 1.41,1.41L19,6.41V10h2V3h-7z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"palette": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M12,3c-4.97,0 -9,4.03 -9,9s4.03,9 9,9c0.83,0 1.5,-0.67 1.5,-1.5 0,-0.39 -0.15,-0.74 -0.39,-1.01 -0.23,-0.26 -0.38,-0.61 -0.38,-0.99 0,-0.83 0.67,-1.5 1.5,-1.5L16,16c2.76,0 5,-2.24 5,-5 0,-4.42 -4.03,-8 -9,-8zM6.5,12c-0.83,0 -1.5,-0.67 -1.5,-1.5S5.67,9 6.5,9 8,9.67 8,10.5 7.33,12 6.5,12zM9.5,8C8.67,8 8,7.33 8,6.5S8.67,5 9.5,5s1.5,0.67 1.5,1.5S10.33,8 9.5,8zM14.5,8c-0.83,0 -1.5,-0.67 -1.5,-1.5S13.67,5 14.5,5s1.5,0.67 1.5,1.5S15.33,8 14.5,8zM17.5,12c-0.83,0 -1.5,-0.67 -1.5,-1.5S16.67,9 17.5,9s1.5,0.67 1.5,1.5 -0.67,1.5 -1.5,1.5z",
 					"fill": true,
 					"stroke": null
 				}
@@ -13806,71 +12386,6 @@ var CAMPFIRE = {
 				}
 			]
 		},
-		"photo_library": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M20,4v12H8V4h12m0,-2H8c-1.1,0 -2,0.9 -2,2v12c0,1.1 0.9,2 2,2h12c1.1,0 2,-0.9 2,-2V4c0,-1.1 -0.9,-2 -2,-2zM12.5,11.67l1.69,2.26 2.48,-3.1L20,15H8l3.5,-4.33zM2,6v14c0,1.1 0.9,2 2,2h14v-2H4V6H2z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"piano": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M20 2H4C2.9 2 2 2.9 2 4V20C2 21.11 2.9 22 4 22H20C21.11 22 22 21.11 22 20V4C22 2.9 21.11 2 20 2M14.74 14H15V20H9V14H9.31C9.86 14 10.3 13.56 10.3 13V4H13.75V13C13.75 13.56 14.19 14 14.74 14M4 4H6.8V13C6.8 13.56 7.24 14 7.79 14H8V20H4V4M20 20H16V14H16.26C16.81 14 17.25 13.56 17.25 13V4H20V20Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"prettify": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M3,5H21V7H3ZM3,11H15V13H3ZM3,17H21V19H3Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"previous": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M15.41,7.41L14,6l-6,6 6,6 1.41,-1.41L10.83,12l4.58,-4.59z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"privacy_policy": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M12,3.19l7,3.11V11c0,4.52 -2.98,8.69 -7,9.93C7.98,19.69 5,15.52 5,11V6.3L12,3.19M12,1L3,5v6c0,5.55 3.84,10.74 9,12c5.16,-1.26 9,-6.45 9,-12V5L12,1L12,1zM11,7h2v2h-2V7zM11,11h2v6h-2V11z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
 		"redo": {
 			"box": [
 				24.0,
@@ -13879,58 +12394,6 @@ var CAMPFIRE = {
 			"paths": [
 				{
 					"d": "M18.4,10.6C16.55,9 14.15,8 11.5,8C6.85,8 2.92,11.03 1.54,15.22L3.9,16C4.95,12.81 7.95,10.5 11.5,10.5C13.45,10.5 15.23,11.22 16.62,12.38L13,16H22V7L18.4,10.6Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"refresh": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M17.65,6.35C16.2,4.9 14.21,4 12,4c-4.42,0 -7.99,3.58 -7.99,8s3.57,8 7.99,8c3.73,0 6.84,-2.55 7.73,-6h-2.08c-0.82,2.33 -3.04,4 -5.65,4 -3.31,0 -6,-2.69 -6,-6s2.69,-6 6,-6c1.66,0 3.14,0.69 4.22,1.78L13,11h7V4l-2.35,2.35z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"rename": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M18,17H10.5L12.5,15H18M6,17V14.5L13.88,6.64C14.07,6.45 14.39,6.45 14.59,6.64L16.35,8.41C16.55,8.61 16.55,8.92 16.35,9.12L8.47,17M19,3H5C3.89,3 3,3.89 3,5V19C3,20.11 3.9,21 5,21H19C20.11,21 21,20.11 21,19V5C21,3.89 20.1,3 19,3Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"reorder_songs": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M3,15H21V13H3V15M3,19H21V17H3V19M3,11H21V9H3V11M3,5V7H21V5H3Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"reorder_songs_done": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M3,15H12V13H3V15M3,19H12V17H3V19M3,11H21V9H3V11M3,5V7H21V5H3Z M14,18L15.4,16.6L18,19.2L22,15.2L23.4,16.6L18,22Z",
 					"fill": true,
 					"stroke": null
 				}
@@ -13957,19 +12420,6 @@ var CAMPFIRE = {
 			"paths": [
 				{
 					"d": "M4,17V9H2V7H6V17H4M22,15C22,16.11 21.1,17 20,17H16V15H20V13H18V11H20V9H16V7H20A2,2 0 0,1 22,9V10.5A1.5,1.5 0 0,1 20.5,12A1.5,1.5 0 0,1 22,13.5V15M14,15V17H8V13C8,11.89 8.9,11 10,11H12V9H8V7H12A2,2 0 0,1 14,9V11C14,12.11 13.1,13 12,13H10V15H14Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"scale_notes": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M21,3V15.5A3.5,3.5 0 0,1 17.5,19A3.5,3.5 0 0,1 14,15.5A3.5,3.5 0 0,1 17.5,12C18.04,12 18.55,12.12 19,12.34V6.47L9,8.6V17.5A3.5,3.5 0 0,1 5.5,21A3.5,3.5 0 0,1 2,17.5A3.5,3.5 0 0,1 5.5,14C6.04,14 6.55,14.12 7,14.34V6L21,3Z",
 					"fill": true,
 					"stroke": null
 				}
@@ -14006,32 +12456,6 @@ var CAMPFIRE = {
 				}
 			]
 		},
-		"select": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M22,7h-9v2h9V7zM22,15h-9v2h9V15zM5.54,11L2,7.46l1.41,-1.41l2.12,2.12l4.24,-4.24l1.41,1.41L5.54,11zM5.54,19L2,15.46l1.41,-1.41l2.12,2.12l4.24,-4.24l1.41,1.41L5.54,19z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"select_all": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M3,5h2L5,3c-1.1,0 -2,0.9 -2,2zM3,13h2v-2L3,11v2zM7,21h2v-2L7,19v2zM3,9h2L5,7L3,7v2zM13,3h-2v2h2L13,3zM19,3v2h2c0,-1.1 -0.9,-2 -2,-2zM5,21v-2L3,19c0,1.1 0.9,2 2,2zM3,17h2v-2L3,15v2zM9,3L7,3v2h2L9,3zM11,21h2v-2h-2v2zM19,13h2v-2h-2v2zM19,21c1.1,0 2,-0.9 2,-2h-2v2zM19,9h2L21,7h-2v2zM19,17h2v-2h-2v2zM15,21h2v-2h-2v2zM15,5h2L17,3h-2v2zM7,17h10L17,7L7,7v10zM9,9h6v6L9,15L9,9z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
 		"setlists": {
 			"box": [
 				24.0,
@@ -14053,19 +12477,6 @@ var CAMPFIRE = {
 			"paths": [
 				{
 					"d": "M22,9.24L14.81,8.62L12,2L9.19,8.63L2,9.24L7.45,13.97L5.82,21L12,17.27L18.18,21L16.55,13.97L22,9.24ZM12,15.4L8.24,17.67L9.24,13.39L5.92,10.51L10.3,10.13L12,6.1L13.71,10.14L18.09,10.52L14.77,13.4L15.77,17.68L12,15.4Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"setlists_remove": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M2,6V8H14V6H2M2,10V12H14V10H2M2,14V16H10V14H2M14,14V16H20V14H14Z",
 					"fill": true,
 					"stroke": null
 				}
@@ -14123,45 +12534,6 @@ var CAMPFIRE = {
 				}
 			]
 		},
-		"sort_by_alpha": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M19 17H22L18 21L14 17H17V3H19M11 13V15L7.67 19H11V21H5V19L8.33 15H5V13M9 3H7C5.9 3 5 3.9 5 5V11H7V9H9V11H11V5C11 3.9 10.11 3 9 3M9 7H7V5H9Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"sort_by_usage": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M19,7H22L18,3L14,7H17V21H19M2,17H12V19H2M6,5V7H2V5M2,11H9V13H2V11Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"sound": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M3,9v6h4l5,5V4L7,9H3zM16.5,12c0,-1.77 -1.02,-3.29 -2.5,-4.03v8.05c1.48,-0.73 2.5,-2.25 2.5,-4.02zM14,3.23v2.06c2.89,0.86 5,3.54 5,6.71s-2.11,5.85 -5,6.71v2.06c4.01,-0.91 7,-4.49 7,-8.77s-2.99,-7.86 -7,-8.77z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
 		"star": {
 			"box": [
 				24.0,
@@ -14209,45 +12581,6 @@ var CAMPFIRE = {
 			"paths": [
 				{
 					"d": "M10,9A1,1 0 0,1 11,8A1,1 0 0,1 12,9V13.47L13.21,13.6L18.15,15.79C18.68,16.03 19,16.56 19,17.14V21.5C18.97,22.32 18.32,22.97 17.5,23H11C10.62,23 10.26,22.85 10,22.57L5.1,18.37L5.84,17.6C6.03,17.39 6.3,17.28 6.58,17.28H6.8L10,19V9M11,5A4,4 0 0,1 15,9C15,10.5 14.2,11.77 13,12.46V11.24C13.61,10.69 14,9.89 14,9A3,3 0 0,0 11,6A3,3 0 0,0 8,9C8,9.89 8.39,10.69 9,11.24V12.46C7.8,11.77 7,10.5 7,9A4,4 0 0,1 11,5M11,3A6,6 0 0,1 17,9C17,10.7 16.29,12.23 15.16,13.33L14.16,12.88C15.28,11.96 16,10.56 16,9A5,5 0 0,0 11,4A5,5 0 0,0 6,9C6,11.05 7.23,12.81 9,13.58V14.66C6.67,13.83 5,11.61 5,9A6,6 0 0,1 11,3Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"text_decrease": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M0.99,19h2.42l1.27,-3.58h5.65L11.59,19h2.42L8.75,5h-2.5L0.99,19zm4.42,-5.61 2.03,-5.79h0.12l2.03,5.79H5.41zM22,11v2h-8v-2h8z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"text_increase": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M0.99,19h2.42l1.27,-3.58h5.65L11.59,19h2.42L8.75,5h-2.5L0.99,19zm4.42,-5.61 2.03,-5.79h0.12l2.03,5.79H5.41zM20,11h3v2h-3v3h-2v-3h-3v-2h3V8h2v3z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"toggle_on": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M17,7H7c-2.76,0 -5,2.24 -5,5s2.24,5 5,5h10c2.76,0 5,-2.24 5,-5S19.76,7 17,7zM17,15c-1.66,0 -3,-1.34 -3,-3s1.34,-3 3,-3s3,1.34 3,3S18.66,15 17,15z",
 					"fill": true,
 					"stroke": null
 				}
@@ -14305,19 +12638,6 @@ var CAMPFIRE = {
 				}
 			]
 		},
-		"unarchive": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M20,21H4V10H6V19H18V10H20V21M3,3H21V9H3V3M5,5V7H19V5H5M13.5,17H10.5V14H8L12,10L16,14H13.5V17Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
 		"undo": {
 			"box": [
 				24.0,
@@ -14326,45 +12646,6 @@ var CAMPFIRE = {
 			"paths": [
 				{
 					"d": "M12.5,8C9.85,8 7.45,9 5.6,10.6L2,7V16H11L7.38,12.38C8.77,11.22 10.54,10.5 12.5,10.5C16.04,10.5 19.05,12.81 20.1,16L22.47,15.22C21.08,11.03 17.15,8 12.5,8Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"update": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M12,1L5,1c-1.1,0 -2,0.9 -2,2v18c0,1.1 0.9,2 2,2h14c1.1,0 2,-0.9 2,-2L21,3c0,-1.1 -0.9,-2 -2,-2zM19,19L5,19L5,5h14v14zM8,13h3L11,9h2v4h3l-4,4 -4,-4z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"visibility_off": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M11.83,9L15,12.16C15,12.11 15,12.05 15,12A3,3 0 0,0 12,9C11.94,9 11.89,9 11.83,9M7.53,9.8L9.08,11.35C9.03,11.56 9,11.77 9,12A3,3 0 0,0 12,15C12.22,15 12.44,14.97 12.65,14.92L14.2,16.47C13.53,16.8 12.79,17 12,17A5,5 0 0,1 7,12C7,11.21 7.2,10.47 7.53,9.8M2,4.27L4.28,6.55L4.73,7C3.08,8.3 1.78,10 1,12C2.73,16.39 7,19.5 12,19.5C13.55,19.5 15.03,19.2 16.38,18.66L16.81,19.08L19.73,22L21,20.73L3.27,3M12,7A5,5 0 0,1 17,12C17,12.64 16.87,13.26 16.64,13.82L19.57,16.75C21.07,15.5 22.27,13.86 23,12C21.27,7.61 17,4.5 12,4.5C10.6,4.5 9.26,4.75 8,5.2L10.17,7.35C10.74,7.13 11.35,7 12,7Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
-		},
-		"warning": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M12,5.99L19.53,19H4.47L12,5.99M12,2L1,21h22L12,2L12,2zM13,16h-2v2h2V16zM13,10h-2v4h2V10z",
 					"fill": true,
 					"stroke": null
 				}
@@ -14382,23 +12663,7 @@ var CAMPFIRE = {
 					"stroke": null
 				}
 			]
-		},
-		"widgets": {
-			"box": [
-				24.0,
-				24.0
-			],
-			"paths": [
-				{
-					"d": "M3,3H11V11H3V3ZM5,5V9H9V5H5ZM3,13H11V21H3V13ZM5,15V19H9V15H5ZM13,13H21V21H13V13ZM15,15V19H19V15H15ZM16.66,2.34L21.32,7L16.66,11.66L12,7L16.66,2.34ZM16.66,5.17L14.83,7L16.66,8.83L18.49,7L16.66,5.17Z",
-					"fill": true,
-					"stroke": null
-				}
-			]
 		}
-	},
-	"covers": {
-		"amazingGrace": ""
 	},
 	"tagColors": {
 		"rock": [
