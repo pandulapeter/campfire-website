@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="booting">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -108,6 +108,8 @@ html, body { overflow-x: clip; }
 /* ---------- The fake chords website (always a white web page, whatever the theme) ---------- */
 .web { position: absolute; inset: 0; display: flex; flex-direction: column; background: #fff; color: #222; font-family: Arial, Helvetica, sans-serif; font-size: calc(var(--u) * 13); }
 .web.instant, .web.instant * { transition: none !important; }
+/* Until the page has been laid out once, nothing in the tour moves into place. */
+.booting .device, .booting .device *, .booting .ring, .booting .wire { transition: none !important; }
 .br-top { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 14); height: calc(var(--u) * 44); padding: 0 calc(var(--u) * 14); background: #E8E8EA; border-bottom: 1px solid #D0D0D4; }
 .br-top .dots { display: flex; gap: calc(var(--u) * 7); }
 .br-top .dots i { width: calc(var(--u) * 11); height: calc(var(--u) * 11); border-radius: 50%; background: #C4C4C8; }
@@ -181,7 +183,9 @@ html, body { overflow-x: clip; }
 .sv-tab b { color: var(--chord); }
 .sv-bar-cell { padding: calc(var(--u) * 6 * var(--ts)) 0; border-radius: calc(var(--u) * 7); box-shadow: inset 0 0 0 1px var(--outline-variant); text-align: center; font-weight: 700; color: var(--chord); transition: background-color 0.15s; }
 .sv-bar-cell.now { background: var(--primary-container); box-shadow: none; color: var(--on-primary-container); }
-.sv-gridplay { display: inline-grid; place-items: center; width: calc(var(--u) * 24 * var(--ts)); height: calc(var(--u) * 24 * var(--ts)); margin-inline-start: calc(var(--u) * 6); border-radius: 50%; background: var(--primary); color: var(--on-primary); font-size: calc(var(--u) * 10 * var(--ts)); vertical-align: top; }
+.sv-secplay { display: inline-grid; place-items: center; width: calc(var(--u) * 28 * var(--ts)); height: calc(var(--u) * 28 * var(--ts)); margin: calc(var(--u) * 4 * var(--ts)) 0 0 calc(var(--u) * 6); border-radius: 50%; background: var(--secondary-container); color: var(--on-secondary-container); vertical-align: top; }
+.sv-secplay .ic { width: calc(var(--u) * 18 * var(--ts)); height: calc(var(--u) * 18 * var(--ts)); }
+.screen.playing .sv-gridplay { background: var(--primary); color: var(--on-primary); }
 .sv-page { position: absolute; right: calc(var(--u) * 16); bottom: calc(var(--u) * 18); font: 700 calc(var(--u) * 12) var(--mono); color: var(--muted); }
 .device[data-shape="phone"] .sv-page { bottom: calc(var(--u) * 36); left: calc(var(--u) * 16); right: auto; }
 /* The dock: the metronome's chip, as in the screenshots' bottom corner */
@@ -1045,19 +1049,20 @@ html, body { overflow-x: clip; }
 					<p class="lead">Write a song’s chords as a grid, bar by bar, and Campfire plays a band under them, synthesized on your device.</p>
 					<ul class="points">
 						<li>Built-in styles from boom-chuck and bluegrass to reggae, swing, bossa nova, and a worship pad, in 4/4, 3/4, and 6/8.</li>
+						<li>Each section has its own play button, so the band comes in from the verse or the chorus you are working on.</li>
 						<li>The bar being played lights up.</li>
 						<li>The mixer remembers each instrument’s level per device, so you can leave out your own part.</li>
 					</ul>
 				</div>
 				<div class="panel" data-panel="groove" hidden>
-					<p class="lead">Open the style behind a backing and change it while it loops. Every change is heard from the next beat.</p>
+					<p class="lead">Write a groove of your own for a song and change it while it loops. Every change is heard from the next beat.</p>
 					<ul class="points">
 						<li>A step grid with a row per track, each with its instrument, mute, solo, and volume.</li>
 						<li>Under it, the chords as a chart of named sections, with repeat signs.</li>
 						<li>Save a groove of your own, or start a new song from it.</li>
 					</ul>
 				</div>
-				<p class="mock-note"><b>Try it:</b> play and change the style in the magnified control; in the Groovebox, tap a step to change it. The styles are the app’s own 3/4 ones. Silent in the mockup.</p>
+				<p class="mock-note"><b>Try it:</b> play from the Intro’s button and change the style in the magnified control; in the Groovebox, tap a step to change it. The styles are the app’s own 3/4 ones. Silent in the mockup.</p>
 			</article>
 
 			<article class="chapter" data-key="share" data-accent="Red" data-shape="phone" data-screen="setlist" data-tab="setlist">
@@ -1523,7 +1528,11 @@ function qrSVG(text) {
 	// The song details screen, laid out as the app lays it out (feature-song-details, song-view): the app bar, the song in
 	// columns, the scales under it, and the dock's side panel (or, on a phone, its rows under the song).
 	var coverSrc = "assets/demo-cover.png";
-	function sectionHead(name) { return '<span class="ap-pill">' + (name ? '<span>' + esc(name) + '</span>' : '') + APP.icon("expand", "up") + '</span>'; }
+	// A section's head: its name, and on the song page the small button that starts the backing from that section.
+	function sectionHead(name, play) {
+		return '<span class="ap-pill">' + (name ? '<span>' + esc(name) + '</span>' : '') + APP.icon("expand", "up") + '</span>' +
+			(play ? '<span class="sv-secplay' + (play === "first" ? ' sv-gridplay' : '') + '">' + APP.icon("play") + '</span>' : '');
+	}
 	function lyricLine(line) {
 		var h = '<div class="ap-line">', parts = line.split("[");
 		if (parts[0]) h += '<span class="ap-seg"><b></b><span>' + esc(parts[0]) + '</span></span>';
@@ -1544,13 +1553,13 @@ function qrSVG(text) {
 			seen[sec.kind] = (seen[sec.kind] || 0) + 1;
 			var n = counts[sec.kind] > 1 ? " " + seen[sec.kind] : "";
 			if (sec.kind === "grid") {
-				h += '<div class="sv-sec">' + sectionHead(UI.song_editor_section_intro) + APP.gridHTML(gridBars, gridRepeat) + '</div>';
+				h += '<div class="sv-sec">' + sectionHead(UI.song_editor_section_intro, "first") + APP.gridHTML(gridBars, gridRepeat) + '</div>';
 			} else if (sec.kind === "abc") {
 				h += '<div class="sv-sec">' + sectionHead(UI.song_details_section_abc) + '<div class="staff sv-staff" id="sv-staff" translate="no"></div></div>';
 			} else if (sec.kind === "tab") {
 				h += '<div class="sv-sec">' + sectionHead(sec.label || UI.song_details_section_tab) + '<div class="sv-tab" data-tab="' + esc(sec.lines.join("\n")) + '"></div></div>';
 			} else if (sec.kind === "verse") {
-				h += '<div class="sv-sec">' + sectionHead((sec.label || "Verse") + n);
+				h += '<div class="sv-sec">' + sectionHead((sec.label || "Verse") + n, true);
 				sec.lines.filter(function (l) { return l.trim(); }).forEach(function (line) { h += lyricLine(line); });
 				h += '</div>';
 			}
@@ -1558,7 +1567,7 @@ function qrSVG(text) {
 		h += '</div><span class="sv-page" id="sv-page"></span></div><div class="ap-scalebar" id="sv-scales"></div></div>';
 		h += '<aside class="ap-panel"><div class="ap-inst"><span><b>' + UI.instrument_guitar + '</b><i></i><b class="s">' + UI.instrument_tuning_standard + '</b></span><span class="ap-round" id="ap-tuner">' + APP.icon("tuner") + '</span></div>' +
 			'<div class="ap-diagrams" id="ap-diagrams"></div>' +
-			'<div class="ap-tempo sv-dock"><span class="ap-tl"><b id="dock-bpm">' + ui("song_details_tempo", songTempo) + '</b><span class="dots">' + beatDots() + '</span></span><span class="ap-round primary sv-gridplay pl">' + APP.icon("play") + '</span></div></aside></div>';
+			'<div class="ap-tempo sv-dock"><span class="ap-tl"><b id="dock-bpm">' + ui("song_details_tempo", songTempo) + '</b><span class="dots">' + beatDots() + '</span></span><span class="ap-round primary pl">' + APP.icon("play") + '</span></div></aside></div>';
 		h += '<div class="scrim"></div>';
 		h += sheetsHTML();
 		h += shareHTML();
@@ -1897,7 +1906,7 @@ function qrSVG(text) {
 	}
 	function setPlaying(on) {
 		playing = on; clearInterval(timer);
-		$("gb").classList.toggle("playing", on); $("gb").style.setProperty("--beat", (60 / songTempo) + "s");
+		screen.classList.toggle("playing", on); $("gb").classList.toggle("playing", on); $("gb").style.setProperty("--beat", (60 / songTempo) + "s");
 		if (!on) $("gb-pass").textContent = gridRepeat > 1 ? UI.backing_section_passes.replace("%1$d", gridRepeat) : "";
 		screen.querySelectorAll(".gb-play, .sv-gridplay").forEach(function (p) { p.innerHTML = APP.icon(on ? "stop" : "play"); });
 		sv.classList.toggle("ticking", on || sheet === "metronome");
@@ -2391,7 +2400,10 @@ function qrSVG(text) {
 	syncShapePills();
 	chapters.forEach(function (ch) { renderLoupe(ch, true); });
 	fit(); pick();
-	addEventListener("load", pick);
+	addEventListener("load", function () {
+		fit(); pick();
+		requestAnimationFrame(function () { requestAnimationFrame(function () { d.documentElement.classList.remove("booting"); }); });
+	});
 	if (d.fonts) d.fonts.ready.then(pick);
 
 	// Review hook: ?ch=N (1 to 6) &tab=name
