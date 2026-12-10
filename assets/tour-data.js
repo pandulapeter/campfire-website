@@ -1286,7 +1286,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"98ecfb0a55d49d62f02d5ef014ea9251b871a38d012c3747d4c6150575aef9da.jpg"
 		],
 		[
 			"Big Bang Theory Theme",
@@ -1319,7 +1319,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"80713f56ed31f9b52325f79f7177de4137bef16b07377748b2b5ba5185ebbabb.jpg"
 		],
 		[
 			"Uptown Girl",
@@ -1341,7 +1341,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"03bc2447388d36d896e17095753b894b6e1bcb04f8590dda7780d5e1b3968d2a.jpg"
 		],
 		[
 			"All the Small Things",
@@ -1352,7 +1352,7 @@ var CAMPFIRE = {
 			[
 				"Punk"
 			],
-			""
+			"1e72fc91c124837ffdc88461d2d14809656238d91012b655a2f33078360ebb0d.jpg"
 		],
 		[
 			"Blowin' in the Wind",
@@ -1363,7 +1363,7 @@ var CAMPFIRE = {
 			[
 				"Folk"
 			],
-			""
+			"0904b7cd75c699c0d6b6d1b6cf19ba290a760efa3e2c269d4e3419b12ccc0b89.jpg"
 		],
 		[
 			"Knockin' on Heaven's Door",
@@ -1374,7 +1374,7 @@ var CAMPFIRE = {
 			[
 				"Folk"
 			],
-			""
+			"771295f31085d2680689dc829a570473829a039438fc9ff57e96cd69dfd484c2.jpg"
 		],
 		[
 			"No Woman, No Cry",
@@ -1385,7 +1385,7 @@ var CAMPFIRE = {
 			[
 				"Reggae"
 			],
-			""
+			"b02a49eeac5db7bff3cf26f51f7493817eb62f0aaac661e67fdc0f9520ee0b5e.jpg"
 		],
 		[
 			"Redemption Song",
@@ -1396,7 +1396,7 @@ var CAMPFIRE = {
 			[
 				"Reggae"
 			],
-			""
+			"773a99979e52e0e73b1026823529e9628828892ee003b5d824596098f6a180d7.jpg"
 		],
 		[
 			"Always",
@@ -1429,7 +1429,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"bc87ab030f979bed1e2dbb8b11ba892fe093c604034fcdba9f9a031b135386f1.jpg"
 		],
 		[
 			"Have a Nice Day",
@@ -1451,7 +1451,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"bc87ab030f979bed1e2dbb8b11ba892fe093c604034fcdba9f9a031b135386f1.jpg"
 		],
 		[
 			"It's My Life",
@@ -1462,7 +1462,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"ee1f52994bbf400d11a913394398d66703fa8e07ac4f39049e60c7d7c4c33bcc.jpg"
 		],
 		[
 			"Livin' on a Prayer",
@@ -1473,7 +1473,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"bf7ad7a710227ec35668b013e735e8476d3c6503379f5b4b242b75aac7009d82.jpg"
 		],
 		[
 			"Livin' on a Prayer",
@@ -1484,7 +1484,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"bf7ad7a710227ec35668b013e735e8476d3c6503379f5b4b242b75aac7009d82.jpg"
 		],
 		[
 			"Who Says You Can't Go Home",
@@ -1495,7 +1495,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"cf8f9e1be59e62f84a5355d3b71414776735d188e4985bc19e13057d0bcc5e5b.jpg"
 		],
 		[
 			"You Give Love a Bad Name",
@@ -1506,7 +1506,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"bf7ad7a710227ec35668b013e735e8476d3c6503379f5b4b242b75aac7009d82.jpg"
 		],
 		[
 			"Rasputin",
@@ -1517,7 +1517,7 @@ var CAMPFIRE = {
 			[
 				"Disco"
 			],
-			""
+			"35c7160b0f55637b3e1fc219d73678ab1c33b386dd9e2c5b6d46cbd17f562655.jpg"
 		],
 		[
 			"Holding Out for a Hero",
@@ -1539,7 +1539,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"38bc48ae989e212e6faa1fdf444d8ea027f3b8a655a1573450103b6cf1f7b305.jpg"
 		],
 		[
 			"Lazy Song",
@@ -1550,7 +1550,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"e02e51685055907c8da875126470371c3bd63e15402215dd0496a909ead8182f.jpg"
 		],
 		[
 			"Uptown Funk",
@@ -1561,7 +1561,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"dd2f3db3a01f992c59aa9791d0348328ac7c56280a6ee6a5413924fd8d794d55.jpg"
 		],
 		[
 			"Summer of '69",
@@ -1572,7 +1572,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"e692b509ed29fce8cad33788c3909af81c3b1d722a08d1bc65d845afabdf5a5d.jpg"
 		],
 		[
 			"Wild World",
@@ -1583,7 +1583,7 @@ var CAMPFIRE = {
 			[
 				"Folk"
 			],
-			""
+			"df2b9cb754be078ddbd50db7efe3ccdcc27affa1addb7d33fd1aba9d72aa89ce.jpg"
 		],
 		[
 			"Strong Enough",
@@ -1594,7 +1594,7 @@ var CAMPFIRE = {
 			[
 				"Disco"
 			],
-			""
+			"76a886360aafc573bb58ba88450e5313dd4e435c0329bc43011d0d3d30623c61.jpg"
 		],
 		[
 			"Wicked Game",
@@ -1617,7 +1617,7 @@ var CAMPFIRE = {
 				"Olive Room",
 				"Rock and Roll"
 			],
-			""
+			"b7d6701e76c16adc61c97e73aecca034db73b139d9d297ec7d4673000dc8427e.jpg"
 		],
 		[
 			"Johnny B. Goode",
@@ -1629,7 +1629,7 @@ var CAMPFIRE = {
 				"Olive Room",
 				"Rock and Roll"
 			],
-			""
+			"80cd0910d7638cf09490e90befc9c62ff7a62e12d99715497468fbd270c00ec7.jpg"
 		],
 		[
 			"Viva La Vida",
@@ -1640,7 +1640,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"99f208b6b52c9d3f131b90e34f39521c910033cee9885167683cea05e4b7aa33.jpg"
 		],
 		[
 			"Accidentally in Love",
@@ -1673,7 +1673,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"0d84a2e7d7dd88f5100d209055c98e27831484e37e0d34a34de585e7ef9e5de9.jpg"
 		],
 		[
 			"Fortunate Son",
@@ -1684,7 +1684,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"ddb266ae6e1195f90cb066cc1cfd3859bd11f24105143335f8cf44cd315754e0.jpg"
 		],
 		[
 			"Green River",
@@ -1728,7 +1728,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"02f209b81b8066841cea6fd5c33493a24e01247b25cecf84fed681458eaa2d4c.jpg"
 		],
 		[
 			"Bad Day",
@@ -1750,7 +1750,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"61d356a57a198384868ae984408909077a175344a5eae4fa23dddc97f6c489b2.jpg"
 		],
 		[
 			"Get Back",
@@ -1761,7 +1761,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"8d2414485036611154425c8f0dc64c9ab23d188b97ee1ddc52bb5b83c0b6cf48.jpg"
 		],
 		[
 			"Walk of Life",
@@ -1772,7 +1772,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"43945a4a5b3b03c78b3c00a19a3d2cb722ce3e92db23fcdcf5769e7b3f4d2036.jpg"
 		],
 		[
 			"American Pie",
@@ -1783,7 +1783,7 @@ var CAMPFIRE = {
 			[
 				"Folk"
 			],
-			""
+			"9a84b51deb640a5a7cbed25a64c851d3eded8dd71afc5af6036f2b7708b03e99.jpg"
 		],
 		[
 			"Hot Stuff",
@@ -1806,7 +1806,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"06d1cfe9128803dce13e6582a7d01636a246dd0c47ad9ab0c32eee00a522e5b1.jpg"
 		],
 		[
 			"Hotel California",
@@ -1828,7 +1828,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"9942a7407d9bda4c87745b6b58d51de7472b01c60513af0b291635cf96fdb254.jpg"
 		],
 		[
 			"Thinking Out Loud",
@@ -1852,7 +1852,7 @@ var CAMPFIRE = {
 			[
 				"Reggae"
 			],
-			""
+			"a228bf5cc3c69a76f653b6bf9838eeaa360094bb5fcdab3eaa4db3e2e58634df.jpg"
 		],
 		[
 			"Can You Fell the Love Tonight",
@@ -1863,7 +1863,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"eff95e32064d00afb0f86bff028c06370bc753bcb424acd6d568a28b9bb74982.jpg"
 		],
 		[
 			"Candle in the Wind",
@@ -1874,7 +1874,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"73dbf1fb8df7198ee87c7db5d4fa06377877771a71df9546d7d16da616a52e3e.jpg"
 		],
 		[
 			"I'm Still Standing",
@@ -1896,7 +1896,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"2d046f637fd515f17efddbbced91c6f3d7057f7bfd92dcb989c83c1ff3d4b6c1.jpg"
 		],
 		[
 			"Baby What You Want Me to Do",
@@ -1907,7 +1907,7 @@ var CAMPFIRE = {
 			[
 				"Blues"
 			],
-			""
+			"eb5fc468883c3cd03dab02138a46b4fbe62a540fa1c6223b4763e88f1ac7481d.jpg"
 		],
 		[
 			"Blue Suede Shoes",
@@ -1918,7 +1918,7 @@ var CAMPFIRE = {
 			[
 				"Rock and Roll"
 			],
-			""
+			"328d5293db85d681d80eecd34294e4f39043f01733dcf24a4d0cca1bf39e5561.jpg"
 		],
 		[
 			"Can't Help Falling in Love with You",
@@ -1929,7 +1929,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"31a3c4d525460cdfdec6d17f28fe2edd73f810ce4500ad857a208eb259799d49.jpg"
 		],
 		[
 			"Jailhouse Rock",
@@ -1952,7 +1952,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"45e999c414b455bc23688173477d5d8550fbb6cee66a4f431718ad7191bd649c.jpg"
 		],
 		[
 			"Love Me Tender",
@@ -1963,7 +1963,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"b4273492dbbc3fc2f37d052709d4970826c7c65c7145489410979ce2fdb3d9f4.jpg"
 		],
 		[
 			"Hero",
@@ -1985,7 +1985,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"8bd19e3cdd198d6828a85b4a36d6496b338c35eaebcfe6361bb8bd65df4bb84c.jpg"
 		],
 		[
 			"Wonderful Tonight",
@@ -1996,7 +1996,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"c1035a64b581487a3a1d3b71815385fd1a9d70c28a15462881784eb2e4e5500f.jpg"
 		],
 		[
 			"More Than Words",
@@ -2007,7 +2007,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"881780c1bfe327d4fa40265c27cbcd2f02cb20b5d3581e3fad44a54d9c323c51.jpg"
 		],
 		[
 			"Girl with One Eye",
@@ -2018,7 +2018,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"b88e5f5cde1227feec5936b344a0218688cafc886767c9033b9efd0ca1f1e72c.jpg"
 		],
 		[
 			"Learn to Fly",
@@ -2029,7 +2029,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"1a275a8f453d7625097c43ab2ca39a184e53164a8fcb6badefbdc8a1d540b6be.jpg"
 		],
 		[
 			"Lemon Tree",
@@ -2040,7 +2040,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"90b27e53b5f2332488aa72b4a92c71590234c7b088276aa90501480bdbe0dddb.jpg"
 		],
 		[
 			"Can't Take My Eyes Off You",
@@ -2052,7 +2052,7 @@ var CAMPFIRE = {
 				"Olive Room",
 				"Pop"
 			],
-			""
+			"80292c2d68e9eb7404a01c24372d97277de23bf2f9b2c7b50b837cd64134391c.jpg"
 		],
 		[
 			"Still Got the Blues",
@@ -2063,7 +2063,7 @@ var CAMPFIRE = {
 			[
 				"Blues"
 			],
-			""
+			"ad8551a87376de58f96de268488f4cc3063fd49112036318a1d33ba1c0455f1d.jpg"
 		],
 		[
 			"Got My Mind Set on You",
@@ -2074,7 +2074,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"0c4afee254705c2dcbcfc21f022ded1b7683b4b9fa1e95e6c324f2918d64fa05.jpg"
 		],
 		[
 			"Amarillo by Morning",
@@ -2085,7 +2085,7 @@ var CAMPFIRE = {
 			[
 				"Country"
 			],
-			""
+			"9095a393cb6db1728bf5ad15784c2a28f2570dab8c1dd2b191e6dbba22654e00.jpg"
 		],
 		[
 			"I Will Survive",
@@ -2096,7 +2096,7 @@ var CAMPFIRE = {
 			[
 				"Disco"
 			],
-			""
+			"2bd7b0a051eba1a8d15cc5f20f23aaed79166a384a65fb3e6de2da5283cf6e9b.jpg"
 		],
 		[
 			"Crazy",
@@ -2107,7 +2107,7 @@ var CAMPFIRE = {
 			[
 				"Soul"
 			],
-			""
+			"d39c69abc2f4ce3e74a0b1411f854046534ea0480877d5c4fb6d09fb47ada35d.jpg"
 		],
 		[
 			"The Anthem",
@@ -2118,7 +2118,7 @@ var CAMPFIRE = {
 			[
 				"Punk"
 			],
-			""
+			"3053eb622e34c838a33cd2e15d8edfd5a1fbc005029fac6b6887f98676652b4d.jpg"
 		],
 		[
 			"Lonely People",
@@ -2129,7 +2129,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"dada5e1eca1c3320808431f052029fd3b3c9023e59e9e52a94a14f82457cd77a.jpg"
 		],
 		[
 			"Basket Case",
@@ -2140,7 +2140,7 @@ var CAMPFIRE = {
 			[
 				"Punk"
 			],
-			""
+			"eefe8d99b131d9b92db5199c64761148a8eaf3e742ca3e0ef62c5d5fe8ece06d.jpg"
 		],
 		[
 			"Good Riddance",
@@ -2151,7 +2151,7 @@ var CAMPFIRE = {
 			[
 				"Punk"
 			],
-			""
+			"c00bdb2be3631346cdc896187376d4632a5085f769b3def39f9629f6c2afbe52.jpg"
 		],
 		[
 			"Don't Cry",
@@ -2162,7 +2162,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"c2685ea03af462ed373ace65be190afa5f3a208014526e1d6921d337ddf491f5.jpg"
 		],
 		[
 			"Knockin' on Heaven's Door",
@@ -2173,7 +2173,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"82a91b6cc7fc235cb79cb5fc97c8039087caba89b1056f162b40da4b8ea2ec8f.jpg"
 		],
 		[
 			"Paradise City",
@@ -2184,7 +2184,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"86b36a17cba924c4ac1c1e29586193e8bb5e3d0a02360d5c5487f3ead1083c6e.jpg"
 		],
 		[
 			"Patience",
@@ -2195,7 +2195,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"e92b8c595039b25de0747cf522df8ce5b653f19e381053bdee9f4a5c32971092.jpg"
 		],
 		[
 			"Sweet Child O' Mine",
@@ -2206,7 +2206,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"86b36a17cba924c4ac1c1e29586193e8bb5e3d0a02360d5c5487f3ead1083c6e.jpg"
 		],
 		[
 			"Cats in the Cradle",
@@ -2217,7 +2217,7 @@ var CAMPFIRE = {
 			[
 				"Folk"
 			],
-			""
+			"fd632c2f577a933ab04a5535803a00bdab6d94375819256b758e3e3ef37ae1bc.jpg"
 		],
 		[
 			"Give Me One Reason",
@@ -2228,7 +2228,7 @@ var CAMPFIRE = {
 			[
 				"Blues"
 			],
-			""
+			"3415cb585a8191b3c659aaf066b08b6e3ed248e48e8b42f5cb45cf9e8bd613c6.jpg"
 		],
 		[
 			"Bad Things",
@@ -2250,7 +2250,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"74df24aafac9527fd84d30463216e01ec2b6c92829d6da3559e34e4638090960.jpg"
 		],
 		[
 			"I Feel Good",
@@ -2261,7 +2261,7 @@ var CAMPFIRE = {
 			[
 				"Soul"
 			],
-			""
+			"39d0df77a280aac471ee8eeae99c88f960363dd4282d03cb4d96e2fffe532995.jpg"
 		],
 		[
 			"I'm Yours",
@@ -2272,7 +2272,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"1bd025afe3b3eae0d51d5c0595fa78aaea7ef32e9b6e614010b46e5717065348.jpg"
 		],
 		[
 			"You Are My Sunshine",
@@ -2283,7 +2283,7 @@ var CAMPFIRE = {
 			[
 				"Country"
 			],
-			""
+			"d8d7c23f37e3877056d560a51eb90a2ca8ab22ab9db14874f3ae0d11a053a0e2.jpg"
 		],
 		[
 			"I Love Rock 'n' Roll",
@@ -2294,7 +2294,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"15b9c634ab6a157356ef8f81168cf1f75e64b2f094250c8e3def61ee519cd002.jpg"
 		],
 		[
 			"Take Me Home, Country Roads",
@@ -2316,7 +2316,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"c4d382414df4131a3929192fcfe9323446553e2b02cc4d7487d0c4ff842890e5.jpg"
 		],
 		[
 			"Authority Song",
@@ -2327,7 +2327,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"11688696693dff217fad05c7c3c7060aee3e17fb7addbfcabd48adfa75a59b13.jpg"
 		],
 		[
 			"Amazing Grace",
@@ -2336,7 +2336,7 @@ var CAMPFIRE = {
 			"80",
 			"3/4",
 			[],
-			""
+			"40523227d1cd93bdef01ce9cb1ad7c12b404417407ed93a011204d1951259041.jpg"
 		],
 		[
 			"You're The One That I Want",
@@ -2347,7 +2347,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"22cf60c344af06ac65a818f972660baa18e5e203093478570c5beb1f83158bda.jpg"
 		],
 		[
 			"Folsom Prison Blues",
@@ -2358,7 +2358,7 @@ var CAMPFIRE = {
 			[
 				"Country"
 			],
-			""
+			"68a57df3dd501e0ad6b4d39ccde540f4371b04ec7a656b9d58dba11dc9351f20.jpg"
 		],
 		[
 			"Ring of Fire",
@@ -2400,7 +2400,7 @@ var CAMPFIRE = {
 			[
 				"Country"
 			],
-			""
+			"4a02382705f79fa6007e1ba02c3fd0461cd67fba6f52e4fe0631289f059cb669.jpg"
 		],
 		[
 			"Your Man",
@@ -2411,7 +2411,7 @@ var CAMPFIRE = {
 			[
 				"Country"
 			],
-			""
+			"5f0583e496c56611313f796a180eb83061f357307b07e9ac8be4c1b7e0e9445b.jpg"
 		],
 		[
 			"Don't Stop Believing",
@@ -2422,7 +2422,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"ac3527f7a0697e5542010ec34e116012866c64378093f62b6097a3ebc513ef17.jpg"
 		],
 		[
 			"Living After Midnight",
@@ -2433,7 +2433,7 @@ var CAMPFIRE = {
 			[
 				"Metal"
 			],
-			""
+			"065d863143182941d534f7024a3e9bd2b42cdaea1f8f734ab6c4b0f4ea8b1500.jpg"
 		],
 		[
 			"Walking on Sunshine",
@@ -2455,7 +2455,7 @@ var CAMPFIRE = {
 			[
 				"Blues"
 			],
-			""
+			"540848b9dfac344d687b10e1d1d512c85fd4fd71404ddc1191eff983b5d10189.jpg"
 		],
 		[
 			"All Summer Long",
@@ -2466,7 +2466,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"48e581ae9e6ddfed8ceb83f24b6e889dc4bf7b46d138804b0ce2f8007a908199.jpg"
 		],
 		[
 			"Sex on Fire",
@@ -2477,7 +2477,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"f9b7e87491da8c405fed7d50d1650fe37acb7b40b352e1733fd5fbd83bd8144d.jpg"
 		],
 		[
 			"Use Somebody",
@@ -2488,7 +2488,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"f9b7e87491da8c405fed7d50d1650fe37acb7b40b352e1733fd5fbd83bd8144d.jpg"
 		],
 		[
 			"Forever",
@@ -2499,7 +2499,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"6f66c74f27a9d2c35e9e271905ae2d76c796042c466239f64cee82af5f03f2b9.jpg"
 		],
 		[
 			"Rock and Roll All Nite",
@@ -2510,7 +2510,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"673c6c31457cd6d6653bf9d3958a352a8b6cc866d8b3983e36cb622f219348d3.jpg"
 		],
 		[
 			"Yoü and I",
@@ -2521,7 +2521,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"66fe5ed9b7c7b7b8081f47a26aa6b7ae96d470b22345a90814428425885821a4.jpg"
 		],
 		[
 			"Shallow",
@@ -2532,7 +2532,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"bf24a874f1fa3ce9d1a5b98d7e1cf2cd435314dfe6ebc7ed12abbfb63f8183e4.jpg"
 		],
 		[
 			"Stairway to Heaven",
@@ -2543,7 +2543,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"cc49ed7c2d76f00b79bd581e79d3bd430604ef34c909bc49fb1a187b4308655a.jpg"
 		],
 		[
 			"Hallelujah",
@@ -2566,7 +2566,7 @@ var CAMPFIRE = {
 				"Olive Room",
 				"Rock"
 			],
-			""
+			"e3bb38e9b30a3fb7ac3bc2e6940fe940428ed68bc9e356aea7c45ee5a11cabba.jpg"
 		],
 		[
 			"What a Wonderful World",
@@ -2588,7 +2588,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"009effd9ffe41c66b4f692a472ab87373b81b5396610791ac795921fb6a1fd2f.jpg"
 		],
 		[
 			"Simple Man",
@@ -2599,7 +2599,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"5b4a162165630d0311a5981418efea742471b623a248d016c7f265a1654c4a1d.jpg"
 		],
 		[
 			"Sweet Home Alabama",
@@ -2610,7 +2610,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"07b4d2866aade89997514087ebfb441aa5d2b7dfa98158b6111d08fe8079b6b1.jpg"
 		],
 		[
 			"Material Girl",
@@ -2621,7 +2621,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"86d9b192acce41e1f7ae72e3abf85d41f342112fbcc6cc221593fe2c1acd1b2e.jpg"
 		],
 		[
 			"Everything",
@@ -2632,7 +2632,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"0f2acdfb75fb0f8fa0008d7524ccfad52754112312d6097ae0c587129a01640e.jpg"
 		],
 		[
 			"Happy Ending",
@@ -2643,7 +2643,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"fc9f080b6673c73d25277caf1f834ed3830a6ab49148a63d29593f914fae0d07.jpg"
 		],
 		[
 			"Rome Wasn't Built in a Day",
@@ -2666,7 +2666,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"9dfb9be941f672bc345bae0d9d75668e0bcc25dd7291440b1ee018adb6be8b99.jpg"
 		],
 		[
 			"Wild World",
@@ -2688,7 +2688,7 @@ var CAMPFIRE = {
 			[
 				"Punk"
 			],
-			""
+			"3d0f37645418dffe688ae8f1c80a8abbee144331fad48bf9665412b67ed5c3eb.jpg"
 		],
 		[
 			"Runnin'",
@@ -2699,7 +2699,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"cdec5fdb6297a3865729df33b79f723e4499d312f1977bef3e0b76530079f3d2.jpg"
 		],
 		[
 			"Photograph",
@@ -2710,7 +2710,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"368909023f16e87f4490cc21b3c3b97082ff5db2cbed945112317a8155bd399e.jpg"
 		],
 		[
 			"Rockstar",
@@ -2721,7 +2721,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"368909023f16e87f4490cc21b3c3b97082ff5db2cbed945112317a8155bd399e.jpg"
 		],
 		[
 			"So Easy",
@@ -2733,7 +2733,7 @@ var CAMPFIRE = {
 				"Olive Room",
 				"Soul"
 			],
-			""
+			"04a7cbed76f7bc6ece712b6a4836103ba8ab1f7a03390fb8edb6d975d2ad19f3.jpg"
 		],
 		[
 			"The Banks of the Ohio",
@@ -2744,7 +2744,7 @@ var CAMPFIRE = {
 			[
 				"Country"
 			],
-			""
+			"53122f15854f76a6ea5874c1a9fc82d64d829023e048ac3aad1193c1dc443a18.jpg"
 		],
 		[
 			"What Makes You Beautiful",
@@ -2755,7 +2755,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"dfb6d7c264e720421e0842fc7637f39b47f437ff02c73daa81108fb474383d3f.jpg"
 		],
 		[
 			"Mama I'm Coming Home",
@@ -2766,7 +2766,7 @@ var CAMPFIRE = {
 			[
 				"Metal"
 			],
-			""
+			"82f323c69dc1737a80cc7391127f5693c83e7ff04e550dc9831cd9915c1c5e2a.jpg"
 		],
 		[
 			"Hit Me With Your Best Shot",
@@ -2877,7 +2877,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"cb685b2f820e3dd73099363e08893b88c90e52f6bff86582dac925ff8a3ee43e.jpg"
 		],
 		[
 			"If Tomorrow Never Comes",
@@ -2899,7 +2899,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"daa08f70481625060d941480c834f517a9db9b4f0b3dae18ce00e4e720fab0da.jpg"
 		],
 		[
 			"How Do You Do",
@@ -2921,7 +2921,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"b60f882079a9d6a47d56937d7f59e4c598fb6745ba7da0d38fdb98cfafff8126.jpg"
 		],
 		[
 			"Smooth",
@@ -2932,7 +2932,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"0f7f7019c3675f565e263b03bffe73e4a257309ae2c660cb65fdaef9140b2f20.jpg"
 		],
 		[
 			"Rock You Like a Hurricane",
@@ -2943,7 +2943,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"9a5ff606f026f02309e122f11fb36217c30f776c9d7123ce01100fcc09bfe02e.jpg"
 		],
 		[
 			"Wind of Change",
@@ -2954,7 +2954,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"b73b999612de24e1a5528f6b25742a095fb76d96caf4a3818992da12ea0bc73d.jpg"
 		],
 		[
 			"18 and Life",
@@ -2965,7 +2965,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"8a050a4592cd110ba1867b26fa84d84370a10f688cf481f109d2cba53335d917.jpg"
 		],
 		[
 			"I Remember You",
@@ -2976,7 +2976,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"8a050a4592cd110ba1867b26fa84d84370a10f688cf481f109d2cba53335d917.jpg"
 		],
 		[
 			"Living Next Door to Alice",
@@ -2988,7 +2988,7 @@ var CAMPFIRE = {
 				"Olive Room",
 				"Pop"
 			],
-			""
+			"d6eca119f3d98b11018c12688f40faa7688b5c86a065ab5b60567dbb00c8d921.jpg"
 		],
 		[
 			"Girl from Oklahoma",
@@ -2999,7 +2999,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"aa909cb5d41cec024060407f42ca39c916d0505d7e03a628279ddce02d03f824.jpg"
 		],
 		[
 			"Born To Be Wild",
@@ -3010,7 +3010,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"d1a46c068a77f51db5261a49577e8082f993da41b615cb9d7aa81df1a0ca73ad.jpg"
 		],
 		[
 			"Pride and Joy",
@@ -3021,7 +3021,7 @@ var CAMPFIRE = {
 			[
 				"Blues"
 			],
-			""
+			"8afac90e00c6301eb1219e97ab5ff76517be72418898f6c4b46b043342882dfc.jpg"
 		],
 		[
 			"Shape of My Heart",
@@ -3032,7 +3032,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"da0d7a209ae16028f5309d6aa7969f1add0a571c64d077b1c1280975997e90ea.jpg"
 		],
 		[
 			"In Too Deep",
@@ -3043,7 +3043,7 @@ var CAMPFIRE = {
 			[
 				"Punk"
 			],
-			""
+			"34fe793fde7e157ab3a24742638cda778e1ec733c521eb9be36ec4af2849e52b.jpg"
 		],
 		[
 			"Kickapoo",
@@ -3076,7 +3076,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"c88eb28964f6a0bd4479a011e479440c43095a46c46099d5cfb52968791a4668.jpg"
 		],
 		[
 			"Let It Be",
@@ -3087,7 +3087,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"e020bb1a905335732feaebfe3053256b4c92d788c2e5c49205075b0577083346.jpg"
 		],
 		[
 			"Yellow Submarine",
@@ -3098,7 +3098,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"44317c253385292d7cdb9e8c8ed01d21100b72659172b093f92407dd11557137.jpg"
 		],
 		[
 			"Yesterday",
@@ -3109,7 +3109,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"a219d44f31117819bc5a07be781e5a90563244eb1b42be9add257ab2ca81d79e.jpg"
 		],
 		[
 			"74 - '75",
@@ -3120,7 +3120,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"7f34b1976a36d75d39e9e6f66d6b8679d6bfb7264446a39aaf0f64e2f6b935df.jpg"
 		],
 		[
 			"Solid Gold",
@@ -3131,7 +3131,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"fda55d624f6d5e0a004b6d819b600faca2a6553d6783a0cf40545d788e25cbf8.jpg"
 		],
 		[
 			"Can't You See",
@@ -3142,7 +3142,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"6a287dba33a034d6a2b5d9d3087eabad42fd3b35669dfebfc3fae94bcc56fc67.jpg"
 		],
 		[
 			"I'm a Believer",
@@ -3153,7 +3153,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"26235794f423808817373d2fd4e53f7cb41820660cb2b570c52c6a387c65b498.jpg"
 		],
 		[
 			"The Kids Aren't Alright",
@@ -3164,7 +3164,7 @@ var CAMPFIRE = {
 			[
 				"Punk"
 			],
-			""
+			"1de1a4ad66a49daf7fa3921a7e55dfbf5e7bcc6740a158c9d3178995a80bf131.jpg"
 		],
 		[
 			"I'm So Excited",
@@ -3175,7 +3175,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"2abc11edb83bf8798028be5c96db6ccf29ce32ca917e5be15a230a1b3df28cb4.jpg"
 		],
 		[
 			"Every Breath You Take",
@@ -3186,7 +3186,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"32f6f3697e03ad4fa241c922424f301d43cb427e56f7bbdf04de21cda9d544e5.jpg"
 		],
 		[
 			"I'm Gonna Be",
@@ -3223,7 +3223,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"e21ae41e568fa5dc019486e5e7f1a8f22e534b5af862084698115b50cbcfb3bd.jpg"
 		],
 		[
 			"Sympathy for the Devil",
@@ -3234,7 +3234,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"9ca0ebbb5a9530e3ca5a16b3ed7879023e299900bca0924753655cfd4a54aad3.jpg"
 		],
 		[
 			"Seven Nation Army",
@@ -3245,7 +3245,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"a430a46a9b8001a43b8e49ce1ad3b718bb00d929cd7e35ddbe152ac446561dcc.jpg"
 		],
 		[
 			"Proud Mary",
@@ -3256,7 +3256,7 @@ var CAMPFIRE = {
 			[
 				"Soul"
 			],
-			""
+			"8231318d58b6aee3692833cf2339fc7efa1aa2534a3ca5a346cdfa63431bc6e6.jpg"
 		],
 		[
 			"Simply the Best",
@@ -3267,7 +3267,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"83033eb54de0c61abb9804ac34b20f0e1720e1ac53fe231486c52b332a80308d.jpg"
 		],
 		[
 			"Baby Doll",
@@ -3276,7 +3276,7 @@ var CAMPFIRE = {
 			"",
 			"",
 			[],
-			""
+			"fb443a422f3fdcf22b8f6d83ecece139e45f3153e9e0736f63a73d1d7c5049bc.jpg"
 		],
 		[
 			"Give Me One Reason",
@@ -3287,7 +3287,7 @@ var CAMPFIRE = {
 			[
 				"Blues"
 			],
-			""
+			"5dedabb3a2389c94e7fee45e8a8de00749800c38a4ace56893d942e9c233f5f4.jpg"
 		],
 		[
 			"Home on the Range",
@@ -3323,7 +3323,7 @@ var CAMPFIRE = {
 			[
 				"Metal"
 			],
-			""
+			"cd54dd865c4d59d218543124151588ee9f954ef3177a3654cc73bccd90ec0d9e.jpg"
 		],
 		[
 			"Wings",
@@ -3334,7 +3334,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"dc0a6d28d543d4dac974ff9ac309aa9e86bcbc85a26823f44111a79ad8f8a0dd.jpg"
 		],
 		[
 			"One",
@@ -3345,7 +3345,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"855b648c0067e509ec126a2a490f4476fdf599f7cfb304f9831ff6164de32a31.jpg"
 		],
 		[
 			"With or Without You",
@@ -3367,7 +3367,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"240eab59fb7785411ab849775ee500c5666868ec99e42b299a7c20ccdef1ff56.jpg"
 		],
 		[
 			"Everything About You",
@@ -3378,7 +3378,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"240eab59fb7785411ab849775ee500c5666868ec99e42b299a7c20ccdef1ff56.jpg"
 		],
 		[
 			"Follow Me",
@@ -3389,7 +3389,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"21c98eb8164d6a24792588db3234d4328f25749962b6009b88f56fa1bfdb67cd.jpg"
 		],
 		[
 			"Lady in Black",
@@ -3400,7 +3400,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"784d107722033d11d232a4b214f9edcf8bd84f91ce0893073a891194ada28786.jpg"
 		],
 		[
 			"Jump",
@@ -3411,7 +3411,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"5cd9f95aa67efdf88787a20a0c0dca02a8b24a3835ddad9d42e9e6c80b8ff337.jpg"
 		],
 		[
 			"Brown Eyed Girl",
@@ -3422,7 +3422,7 @@ var CAMPFIRE = {
 			[
 				"Rock"
 			],
-			""
+			"8d9cb395ee9508c415fb1e7a1df91c16e627178c814ff1ad7556255688e00536.jpg"
 		],
 		[
 			"Fall to Pieces",
@@ -3433,7 +3433,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"5b953c0bd9fd54e798d241b2dbe6d4cd621d0ae696732e70da35a095fccaab7d.jpg"
 		],
 		[
 			"Y.M.C.A.",
@@ -3445,7 +3445,7 @@ var CAMPFIRE = {
 				"Olive Room",
 				"Disco"
 			],
-			""
+			"4b773835bb707bf951149576ea16fbe25859f9d5eed36813b3465a7ee667269b.jpg"
 		],
 		[
 			"Shut Up and Dance",
@@ -3456,7 +3456,7 @@ var CAMPFIRE = {
 			[
 				"Pop"
 			],
-			""
+			"2ad2145a776cc837ee758c4e0ca107104fca23b5ac5ffd2195356ed89f921e9d.jpg"
 		],
 		[
 			"Here I Go Again",
@@ -3467,7 +3467,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"0fbc8f873318b10cace5e963f6c4fbfd1f5ec6c97a722ab04b058ced13d0deea.jpg"
 		],
 		[
 			"Is This Love",
@@ -3478,7 +3478,7 @@ var CAMPFIRE = {
 			[
 				"Hard Rock"
 			],
-			""
+			"0fbc8f873318b10cace5e963f6c4fbfd1f5ec6c97a722ab04b058ced13d0deea.jpg"
 		]
 	],
 	"librarySize": 328,

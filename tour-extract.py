@@ -1,14 +1,17 @@
 #!/usr/bin/env python3
 # Copies what the home page's tour shows of the app out of the app's repository into assets/tour-data.js, so that its
 # screens are drawn in the app's own colors, words, songs, styles, chord shapes, and scales rather than in made-up ones.
-# Run it with the app's repository next to this one or named: python3 tour-extract.py [../Campfire]
+# Run it with the app's repository next to this one or named: python3 tour-extract.py [../Campfire] [--fetch-covers]
+# With --fetch-covers it also downloads the covers the app has not cached, so the site serves every one of them itself.
 import json
 import pathlib
 import re
 import sys
 
 here = pathlib.Path(__file__).resolve().parent
-app = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else here.parent / "Campfire").resolve()
+fetch_covers = "--fetch-covers" in sys.argv
+named = [arg for arg in sys.argv[1:] if not arg.startswith("--")]
+app = pathlib.Path(named[0] if named else here.parent / "Campfire").resolve()
 theme = app / "presentation/foundation/src/commonMain/kotlin/com/pandulapeter/campfire/presentation/ui/theme"
 resources = app / "presentation/resources/src/commonMain/composeResources"
 chordpro = app / "libs/chordpro/src/commonMain/kotlin/com/pandulapeter/campfire/chordpro"
@@ -116,26 +119,60 @@ def without_notes(text):
 
 # The library the store screenshots show, sorted by artist as they are: title, artist, key, tempo, time, the file, its
 # language, its tags, and its cover. A cover is the file the app caches it in, named by the SHA-256 of its address
-# (CoverArtRepositoryImpl.kt), copied into assets/covers/ as a JPEG.
+# (CoverArtRepositoryImpl.kt), copied into assets/covers/ as a JPEG. A cover the app has not cached stays as it is in
+# assets/covers/ if it is there already, and is otherwise downloaded from its address when that is asked for, for the
+# English songs, which are the ones the tour lists. Every cover is saved 160 pixels wide.
 import hashlib
 import shutil
 covers_in = app / "tools/screenshots/library/covers"
 covers_out = here / "assets/covers"
 covers_out.mkdir(exist_ok=True)
+
+
+def fetch_cover(address, target):
+	"""Downloads an image and saves it as a small JPEG. False if it is not there or is not an image."""
+	import time
+	import urllib.request
+	try:
+		with urllib.request.urlopen(urllib.request.Request(address, headers={"User-Agent": "cover-fetch/1.0"}), timeout=30) as reply:
+			data = reply.read()
+	except Exception as error:
+		print("no cover:", address, error)
+		return False
+	if not (data[:3] == b"\xff\xd8\xff" or data[:8] == b"\x89PNG\r\n\x1a\n"):
+		print("not an image:", address)
+		return False
+	target.write_bytes(data)
+	if not shrink(target):
+		target.unlink()
+		return False
+	time.sleep(0.3)
+	return True
+
+
+def shrink(target):
+	"""Makes a cover a JPEG of 160 pixels, which is all the tour's lists need on the sharpest screens."""
+	import subprocess
+	return not subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "70", "-Z", "160", str(target)], capture_output=True).returncode
+
+
 rows = []
 for file in sorted((library / "songs").glob("*.cho")):
 	text = file.read_text()
 	meta = directives(text)
 	cover = re.search(r"^\{meta: cover (https?://\S+)\}$", text, re.M)
+	language = re.search(r"^\{meta: language (\w+)\}$", text, re.M)
 	cover_name = ""
 	if cover:
 		name = hashlib.sha256(cover[1].strip().encode()).hexdigest()
 		if (covers_in / name).is_file():
 			shutil.copyfile(covers_in / name, covers_out / (name + ".jpg"))
+			shrink(covers_out / (name + ".jpg"))
+			cover_name = name + ".jpg"
+		elif (covers_out / (name + ".jpg")).is_file() or (fetch_covers and language and language[1] == "en" and fetch_cover(cover[1].strip(), covers_out / (name + ".jpg"))):
 			cover_name = name + ".jpg"
 	meta["tags"] = re.findall(r"^\{tag: (.*?)\}$", text, re.M)
 	meta["cover"] = cover_name
-	language = re.search(r"^\{meta: language (\w+)\}$", file.read_text(), re.M)
 	rows.append([meta.get("title", file.stem), meta.get("artist", ""), meta.get("key", ""), meta.get("tempo", ""), meta.get("time", ""), file.name, language[1] if language else "", meta["tags"], meta["cover"]])
 rows.sort(key=lambda row: (row[1].lower(), row[0].lower()))
 by_file = {row[5]: row for row in rows}
