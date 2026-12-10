@@ -11,10 +11,14 @@
 		// <details>, closed by a click anywhere else, by one of their links, or by Escape. A page in another language
 		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
 		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		// The header, the hero's devices, and the tour's device, its docks, and its loupes stay in sight or change with what
+		// is shown, so the place is never taken from them.
 		(function (d, l) {
 			var languages = ["cs", "de", "el", "en", "es", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
 			var picked = null;
 			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			var still = ".site-header, .stage, .device-col, .dock, .loupe";
+			function anchors() { return [].filter.call(d.querySelectorAll(blocks), function (element) { return !element.closest(still); }); }
 			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
 			try { picked = localStorage.getItem("language"); } catch (e) {}
 			d.addEventListener("click", function (event) {
@@ -23,11 +27,11 @@
 					localStorage.setItem("language", link.hreflang);
 					sessionStorage.removeItem("position");
 					var line = top();
-					var elements = d.querySelectorAll(blocks);
+					var elements = anchors();
 					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
 					else for (var index = 0; scrollY && index < elements.length; index++) {
 						var box = elements[index].getBoundingClientRect();
-						if (box.height && box.bottom > line && !elements[index].closest(".site-header")) {
+						if (box.height && box.bottom > line) {
 							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
 							break;
 						}
@@ -49,7 +53,7 @@
 						scrolled = scrollY;
 						return;
 					}
-					var element = d.querySelectorAll(blocks)[position[1]];
+					var element = anchors()[position[1]];
 					if (!element) return;
 					var box = element.getBoundingClientRect();
 					scrollBy(0, box.top + position[2] * box.height - top());
