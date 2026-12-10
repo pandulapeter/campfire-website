@@ -1170,13 +1170,16 @@ function qrSVG(text) {
 
 	// ---------- Sizing the device to its shape ----------
 	var shapes = { phone: { a: 450 / 978, pad: 12, r: 52, sr: 40, max: [340, 740] }, tablet: { a: 4 / 3, pad: 18, r: 30, sr: 12, max: [960, 720] }, laptop: { a: 1200 / 753, pad: 12, r: 18, sr: 6, max: [1040, 653] } };
+	var phoneWidth = 440;
 	function fit() {
 		var name = device.dataset.shape, shape = shapes[name], narrow = narrowQuery.matches, W, H, pad = narrow ? 0 : shape.pad;
-		if (narrow) { W = dockWidth(); H = clamp(innerHeight * 0.6, 320, 540); tour.style.setProperty("--dock", Math.round(H) + "px"); }
+		if (narrow) { W = dockWidth(); H = Math.min(clamp(innerHeight * 0.55, 260, 520), Math.max(160, innerHeight - 73 - 24)); tour.style.setProperty("--dock", Math.round(H) + "px"); }
 		else { W = col.clientWidth - 16; if (name === "laptop") W = W / 1.1; H = innerHeight - 73 - 104; }
 		var w = W - 2 * pad, h = H - 2 * pad;
 		// On a narrow window a phone is not drawn whole: its screen fills the width and is cut off at the height there is.
 		if (!(narrow && name === "phone")) { if (w / h > shape.a) w = h * shape.a; else h = w / shape.a; }
+		// Nor is it drawn larger than the app is on a phone, however wide the window.
+		else w = Math.min(w, phoneWidth);
 		if (!narrow && w > shape.max[0]) { w = shape.max[0]; h = w / shape.a; }
 		if (!narrow && h > shape.max[1]) { h = shape.max[1]; w = h * shape.a; }
 		var bottom = name === "laptop" && !narrow ? pad * 1.6 : pad;
@@ -1208,7 +1211,7 @@ function qrSVG(text) {
 			copy.querySelectorAll(".layer").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
 			copy.querySelectorAll(".sheet.on, .scrim.on, .menu-open, .share-open, .im-open").forEach(function (el) { el.classList.remove("on", "menu-open", "share-open", "im-open"); });
 			var shape = shapes[sc[1]], w = dockWidth(), h = parseFloat(tour.style.getPropertyValue("--dock")) || 440;
-			if (sc[1] !== "phone") { if (w / h > shape.a) w = h * shape.a; else h = w / shape.a; }
+			if (sc[1] !== "phone") { if (w / h > shape.a) w = h * shape.a; else h = w / shape.a; } else w = Math.min(w, phoneWidth);
 			copy.style.width = Math.round(w) + "px"; copy.style.height = Math.round(h) + "px"; copy.style.transform = "";
 		}
 		copy.querySelectorAll(".layer:not(.on), .hero-shot").forEach(function (l) { l.remove(); });
