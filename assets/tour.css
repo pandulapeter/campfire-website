@@ -55,7 +55,7 @@ html, body { overflow-x: clip; }
 @media (min-width: 861px) {
 	.chapter:last-child { box-sizing: border-box; padding-bottom: 104px; }
 	.after { margin-top: -104px; }
-	.after #features h2 { max-width: 380px; }
+	.after #features h2 { max-width: 380px; margin-bottom: 52px; }
 }
 .chapter h2 { font-size: clamp(26px, 2.8vw, 34px); letter-spacing: -0.025em; margin: 0 0 14px; }
 .chapter .lead { font-size: 18px; }
