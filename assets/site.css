@@ -142,6 +142,7 @@ html { scroll-padding-top: 73px; }
 .legal .source { display: inline-flex; align-items: center; gap: 8px; }
 .legal .source svg { width: 16px; height: 16px; fill: currentColor; }
 .legal a { color: inherit; }
+.legal nav a[aria-current] { color: var(--on-background); font-weight: 700; text-decoration: none; }
 /* Every language of the page, on a row of its own under the rest. */
 .language-links { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
 .language-links a { text-decoration: none; }

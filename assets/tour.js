@@ -245,9 +245,9 @@ function qrSVG(text) {
 		return '<div class="lib ls" id="lib"><nav class="ls-rail">' + navItems.map(function (n, i) { return '<span' + (i ? '' : ' class="on"') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>' +
 			'<nav class="ls-bottom">' + bottomItems.map(function (n, i) { return '<span' + (i ? '' : ' class="on"') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>' +
 			'<div class="lib-main"><div class="ls-list" id="lib-list"></div><small id="lib-count" hidden></small>' +
-			'<div class="ls-bar"><span class="ls-tools">' + APP.icon("search") + APP.icon("sort") + '<span class="ls-filter">' + APP.icon("filter") + '<i></i></span></span><span class="ls-fab lib-add" id="lib-fab">' + APP.icon("add") + '</span>' +
+			'<div class="ls-bar"><span class="ls-tools">' + APP.icon("search") + APP.icon("sort") + '<span class="ls-filter">' + APP.icon("filter") + '<i></i></span></span><span class="ls-fab" id="lib-fab">' + APP.icon("add") + '</span>' +
 			'<div class="nm xm-like">' + [["edit", UI.songs_create_song], ["import", UI.import_files], ["content_paste", UI.songs_paste_from_clipboard, "nm-paste"]].map(function (n) { return '<span class="xm-item"' + (n[2] ? ' id="' + n[2] + '"' : '') + '>' + APP.icon(n[0]) + n[1] + '</span>'; }).join("") + '</div></div></div>' +
-			'<div class="im ae ap-song" id="im"></div><div class="snack" id="snack"></div></div>';
+			'<div class="im ae ap-song" id="im"></div></div>';
 	}
 	function libReset() {
 		shownSongs = CAMPFIRE.library.filter(function (s) { return imported.indexOf(s[0]) === -1; });
@@ -1087,15 +1087,12 @@ function qrSVG(text) {
 			'<div class="im-body">' + song.parts.map(function (p) { return '<div class="im-sec">' + sectionHead(p[0]) + p[1].map(lyricLine).join("") + '</div>'; }).join("") + '</div>' +
 			'<div class="im-card" id="im-card"><b>' + UI.import_preview_title + '</b><span class="im-btn" id="im-import">' + APP.icon("import") + UI.import_preview_import + '</span></div>');
 	}
-	var snackTimer;
-	function snack(text) { var el = $("snack"); el.textContent = text; el.classList.add("on"); clearTimeout(snackTimer); snackTimer = setTimeout(function () { el.classList.remove("on"); }, 3200); }
 	function at(list, ms, fn) { list.push(setTimeout(fn, ms)); }
 	function clearImport() {
 		importTimers.forEach(clearTimeout); importTimers = [];
 		Object.keys(cards).forEach(function (k) { cards[k].className = "src"; });
 		cursor.classList.remove("on");
 		lib.classList.remove("menu-open", "im-open"); $("lib-fab").classList.remove("press"); $("nm-paste").classList.remove("press");
-		clearTimeout(snackTimer); $("snack").classList.remove("on");
 		srcWeb.className = "web instant"; void srcWeb.offsetWidth; srcWeb.classList.remove("instant");
 		activeCard = null; cardState = "";
 	}
@@ -1129,10 +1126,10 @@ function qrSVG(text) {
 			at(T, t + 1350, function () { $("nm-paste").classList.remove("press"); lib.classList.remove("menu-open"); then(); });
 		};
 		// The song is saved from the editor, or imported from its preview, and is in the library.
-		var keep = function (t, button, message) {
+		var keep = function (t, button, preview) {
 			at(T, t, function () { $(button).classList.add("press"); });
-			at(T, t + 300, function () { $(button).classList.remove("press"); if (message) { $("im-card").classList.add("gone"); snack(message); } });
-			at(T, t + (message ? 1300 : 300), function () { lib.classList.remove("im-open"); addRow(s.song); });
+			at(T, t + 300, function () { $(button).classList.remove("press"); if (preview) $("im-card").classList.add("gone"); });
+			at(T, t + (preview ? 600 : 300), function () { lib.classList.remove("im-open"); addRow(s.song); });
 		};
 		// A file is dropped onto the window. The app draws nothing while it hovers.
 		var drop = function (then) {
@@ -1149,21 +1146,21 @@ function qrSVG(text) {
 			at(T, 3000, function () { srcWeb.classList.remove("copied"); });
 			paste(3000, function () { imProgress(UI.import_progress_reading_page, host, UI.import_progress_reading); srcWeb.classList.add("clean"); });
 			at(T, 5300, function () { cardTo("fly"); });
-			at(T, 5900, function () { imEdit(s.edit); snack(UI.songs_paste_converted); });
+			at(T, 5900, function () { imEdit(s.edit); });
 			keep(8600, "im-save");
 		} else if (key === "clip") {
 			at(T, 900, function () { $("clip-text").innerHTML = "<mark>" + esc($("clip-text").textContent) + "</mark>"; });
 			at(T, 1700, function () { card.classList.add("copied"); });
 			at(T, 2500, function () { card.classList.remove("copied"); });
-			paste(2500, function () { cardTo("fly"); $("clip-text").textContent = $("clip-text").textContent; imEdit(s.edit); snack(UI.songs_paste_converted); });
+			paste(2500, function () { cardTo("fly"); $("clip-text").textContent = $("clip-text").textContent; imEdit(s.edit); });
 			keep(6500, "im-save");
 		} else if (key === "doc") {
 			drop(function () { imProgress(UI.import_loading_title, s.file, UI.import_progress_reading); });
 			at(T, 3600, function () { imPreview(s.edit); });
-			keep(5500, "im-import", UI.import_preview_imported);
+			keep(5500, "im-import", true);
 		} else if (key === "cho") {
 			drop(function () { imPreview(s.edit); });
-			keep(4400, "im-import", UI.import_preview_imported);
+			keep(4400, "im-import", true);
 		} else {
 			var all = CAMPFIRE.setlist.songs, rows = all.map(function (r) { return CAMPFIRE.library.filter(function (x) { return x[0] === r[0]; })[0] || [r[0], r[1], r[2], r[3], r[4], [], r[5]]; });
 			drop(function () { imProgress(UI.import_loading_title, s.file, UI.import_progress_reading); });
@@ -1174,7 +1171,6 @@ function qrSVG(text) {
 			}); });
 			at(T, 3400 + all.length * 190 + 400, function () {
 				lib.classList.remove("im-open"); rows.forEach(function (r) { addRow(r); });
-				snack(plural("import_result_songs", all.length) + " · " + plural("import_result_setlists", 1));
 			});
 		}
 		at(T, srcDur[key], function () { runSource(srcOrder[(srcOrder.indexOf(key) + 1) % srcOrder.length]); });

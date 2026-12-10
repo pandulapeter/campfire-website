@@ -301,7 +301,6 @@ html, body { overflow-x: clip; }
 .lib { position: absolute; inset: 0; display: flex; background: var(--background); color: var(--on-background); font-family: var(--sans); }
 .lib-main { position: relative; flex: 1; min-width: 0; padding: calc(var(--u) * 20) calc(var(--u) * 26); overflow: hidden; }
 .device[data-shape="phone"] .lib-main { padding-top: calc(var(--u) * 54); }
-.lib-add { padding: calc(var(--u) * 9) calc(var(--u) * 18); border-radius: calc(var(--u) * 20); background: var(--primary); color: var(--on-primary); font-weight: 700; font-size: calc(var(--u) * 13); white-space: nowrap; }
 
 /* The things songs come in from, as small windows beside the device: clearly something else than this page. */
 .src { position: absolute; z-index: 25; width: var(--w, 300px); container-type: inline-size; opacity: 0; transform: translateY(16px) scale(0.96); transition: opacity 0.35s, transform 0.5s cubic-bezier(.2,0,0,1), left 0.7s cubic-bezier(.5,0,.3,1), top 0.7s cubic-bezier(.5,0,.3,1); pointer-events: none; }
@@ -379,7 +378,7 @@ html, body { overflow-x: clip; }
 	.ld-line, .ld-chord, .ld-float { font-size: 17px; }
 }
 @media (prefers-reduced-motion: reduce) {
-	.src, .loupe, .ring, .wire, .cursor, .im, .nm, .snack { transition: none !important; animation: none !important; }
+	.src, .loupe, .ring, .wire, .cursor, .im, .nm { transition: none !important; animation: none !important; }
 }
 .tabs.auto button.paused::after { animation: none; transform: scaleX(0); }
 .sv.ticking .sv-dock .dots i, .sv.ticking .mt-beats i { animation-duration: var(--bar, 2.25s); }
@@ -599,15 +598,7 @@ html, body { overflow-x: clip; }
 .im .im-btn .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
 .im-btn.press { transform: scale(0.93); }
 .device[data-shape="phone"] .im-card { bottom: calc(var(--u) * 34); }
-.snack { position: absolute; z-index: 9; left: 50%; bottom: calc(var(--u) * 16); translate: -50% 0; width: max-content; max-width: min(calc(100% - var(--u) * 32), calc(var(--u) * 600)); box-sizing: border-box; padding: calc(var(--u) * 14) calc(var(--u) * 16); border-radius: calc(var(--u) * 4); background: var(--on-background); color: var(--background); font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); letter-spacing: 0.016em; box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 8) rgb(0 0 0 / 0.3); opacity: 0; transform: translateY(30%); transition: opacity 0.25s, transform 0.3s; pointer-events: none; }
-.snack.on { opacity: 1; transform: none; }
-/* On a phone the messages sit above the navigation bar, as the app draws them, and drop to the bottom inset while a
-   screen that covers the bar (the editor, an import) is open. */
-.device[data-shape="phone"] .snack { bottom: calc(var(--u) * 92); transition: opacity 0.25s, transform 0.3s, bottom 0.4s cubic-bezier(.2,0,0,1); }
-.device[data-shape="phone"] .lib.im-open .snack { bottom: calc(var(--u) * 40); }
 @media (max-width: 860px) {
-	.device[data-shape="phone"] .snack { bottom: calc(var(--u) * 76); }
-	.device[data-shape="phone"] .lib.im-open .snack { bottom: calc(var(--u) * 12); }
 	.device[data-shape="phone"] .im-card { bottom: calc(var(--u) * 8); }
 }
 
