@@ -211,6 +211,13 @@ function qrSVG(text) {
 		return (top ? top + "\n" : "") + text;
 	}
 	var risingSun = parseSong(CAMPFIRE.songs.houseOfTheRisingSun), homeOnTheRange = parseSong(CAMPFIRE.songs.homeOnTheRange);
+	// A song's sung parts, each with its name and its lines, as an import shows the whole song.
+	function songParts(song) {
+		var n = 0;
+		return song.sections.filter(function (s) { return /^(verse|chorus|bridge)$/.test(s.kind); }).map(function (s) {
+			return [s.label || (s.kind === "verse" ? UI.song_editor_section_verse + " " + (++n) : UI["song_editor_section_" + s.kind] || s.kind.charAt(0).toUpperCase() + s.kind.slice(1)), s.lines.filter(function (l) { return l.trim(); })];
+		});
+	}
 	function firstVerse(song) { return song.sections.filter(function (s) { return s.kind === "verse"; })[0].lines.filter(function (l) { return l.trim(); }); }
 
 	// ---------- The library: the Songs screen as the app lays it out (design-system songCard, shell chrome) ----------
@@ -289,12 +296,12 @@ function qrSVG(text) {
 			'<div class="junk" style="--rot:-4deg"><div class="late p3"><div class="modal-back"></div><div class="modal"><span class="x">×</span><h4>Never miss a new tab</h4><p>The week’s most popular chords in your inbox.</p><div class="in"></div><div class="go">Subscribe</div></div></div></div></div></div>';
 	}
 	var sources = {
-		web: { label: "A chords website", song: [meta.title, meta.artist, meta.key], edit: { title: meta.title, artist: meta.artist, key: meta.key, lines: verses[0] }, html: function () { return '<div class="src-win">' + webHTML() + '</div>'; } },
-		clip: { label: "Text you copied", song: ["Scarborough Fair", "Traditional", "Am"], edit: { title: "Scarborough Fair", artist: "Traditional", key: "Am", lines: ["[Am]Are you going to [G]Scarborough [Am]Fair?", "[C]Parsley, [Am]sage, rose[D]mary, and [Am]thyme;", "Re[Am]member me to [C]one who lives [G]there,", "She [Am]once was a [G]true love of [Am]mine."] }, html: function () {
+		web: { label: "A chords website", song: [meta.title, meta.artist, meta.key], edit: { title: meta.title, artist: meta.artist, key: meta.key, parts: songParts(amazing) }, html: function () { return '<div class="src-win">' + webHTML() + '</div>'; } },
+		clip: { label: "Text you copied", song: ["Scarborough Fair", "Traditional", "Am"], edit: { title: "Scarborough Fair", artist: "Traditional", key: "Am", parts: [[UI.song_editor_section_verse + " 1", ["[Am]Are you going to [G]Scarborough [Am]Fair?", "[C]Parsley, [Am]sage, rose[D]mary, and [Am]thyme;", "Re[Am]member me to [C]one who lives [G]there,", "She [Am]once was a [G]true love of [Am]mine."]]] }, html: function () {
 			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>Notes</span></div><b class="src-copied">Copied</b><pre class="src-text" id="clip-text">Scarborough Fair\n\nAm             G        Am\nAre you going to Scarborough Fair?\nC        Am   D     Am\nParsley, sage, rosemary, and thyme;\nAm          C         G\nRemember me to one who lives there,\n Am      G        Am\nShe once was a true love of mine.</pre></div>'; } },
-		doc: { label: "A PDF", file: "house-of-the-rising-sun.pdf", song: [risingSun.meta.title, risingSun.meta.artist, risingSun.meta.key], edit: { title: risingSun.meta.title, artist: risingSun.meta.artist, key: risingSun.meta.key, lines: firstVerse(risingSun) }, html: function () {
+		doc: { label: "A PDF", file: "house-of-the-rising-sun.pdf", song: [risingSun.meta.title, risingSun.meta.artist, risingSun.meta.key], edit: { title: risingSun.meta.title, artist: risingSun.meta.artist, key: risingSun.meta.key, parts: songParts(risingSun) }, html: function () {
 			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>house-of-the-rising-sun.pdf</span></div><div class="src-pdf"><h6>' + esc(risingSun.meta.title) + '</h6><small>' + esc(risingSun.meta.artist) + ' · ' + risingSun.meta.time + '</small>' + firstVerse(risingSun).map(function (l) { return "<p>" + overLyrics(esc(l), true) + "</p>"; }).join("") + '</div></div>'; } },
-		cho: { label: "A ChordPro file", song: [homeOnTheRange.meta.title, homeOnTheRange.meta.artist, homeOnTheRange.meta.key], edit: { title: homeOnTheRange.meta.title, artist: homeOnTheRange.meta.artist, key: homeOnTheRange.meta.key, lines: firstVerse(homeOnTheRange) }, html: function () {
+		cho: { label: "A ChordPro file", song: [homeOnTheRange.meta.title, homeOnTheRange.meta.artist, homeOnTheRange.meta.key], edit: { title: homeOnTheRange.meta.title, artist: homeOnTheRange.meta.artist, key: homeOnTheRange.meta.key, parts: songParts(homeOnTheRange) }, html: function () {
 			var m = homeOnTheRange.meta, head = ["title", "artist", "key", "capo", "time"].map(function (k) { return "{" + k + ": " + m[k] + "}"; }).join("\n");
 			var verse = firstVerse(homeOnTheRange).map(function (l) { return esc(l).replace(/\[([^\]]+)\]/g, '[<span class="ch">$1</span>]'); }).join("\n");
 			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>home-on-the-range.cho</span></div><pre class="src-text"><span class="cp">' + esc(head) + '\n\n{start_of_verse: Verse 1}</span>\n' + verse + '\n<span class="cp">{end_of_verse}</span></pre></div>'; } },
@@ -1022,11 +1029,11 @@ function qrSVG(text) {
 	function imEdit(song) {
 		imShow(imBar("close", song.title, song.artist, false, '<span class="ap-ib off">' + APP.icon("undo") + '</span><span class="ap-ib off">' + APP.icon("redo") + '</span><span class="ap-ib" id="im-save" style="color:var(--primary)">' + APP.icon("save") + '</span><span class="ap-ib">' + APP.icon("more") + '</span>') +
 			'<div class="ae-ctl"><span class="ae-step"><span>−</span><b>' + keyName(song.key) + '</b><span>+</span></span><span class="ae-seg"><span>' + UI.backing_view_text + '</span><span class="on">' + APP.icon("check") + UI.backing_view_visual + '</span><span>' + UI.song_editor_preview + '</span></span></div>' +
-			'<div class="ae-body">' + partHTML(UI.song_editor_section_verse + " 1", song.lines, false) + '</div>');
+			'<div class="ae-body">' + song.parts.map(function (p) { return partHTML(p[0], p[1], false); }).join("") + '</div>');
 	}
 	function imPreview(song) {
 		imShow(imBar("back", song.title, song.artist, false, '<span class="ap-key"><small>Key of</small><b>' + keyName(song.key) + '</b></span><span class="ap-ib">' + APP.icon("more") + '</span>') +
-			'<div class="im-body">' + sectionHead(UI.song_editor_section_verse + " 1") + song.lines.map(lyricLine).join("") + '</div>' +
+			'<div class="im-body">' + song.parts.map(function (p) { return '<div class="im-sec">' + sectionHead(p[0]) + p[1].map(lyricLine).join("") + '</div>'; }).join("") + '</div>' +
 			'<div class="im-card" id="im-card"><b>' + UI.import_preview_title + '</b><span class="im-btn" id="im-import">' + APP.icon("import") + UI.import_preview_import + '</span></div>');
 	}
 	var snackTimer;

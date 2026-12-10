@@ -265,7 +265,7 @@ html, body { overflow-x: clip; }
 .sl-card .ls-det { gap: calc(var(--u) * 6); }
 .sl-card > .ic { margin: 0 calc(var(--u) * 16) 0 calc(var(--u) * 12); color: var(--muted); }
 .sl .ls-bottom { display: flex; }
-.device[data-shape="phone"] .sl { flex-direction: column; }
+.device[data-shape="phone"] .sl.ls { flex-direction: column; }
 @media (max-width: 860px) { .sl-main { padding-top: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -673,7 +673,9 @@ html, body { overflow-x: clip; }
 @keyframes imrun { from { translate: -100% 0; } to { translate: 250% 0; } }
 .im-prog small { font: 400 calc(var(--u) * 12)/calc(var(--u) * 16) var(--sans); color: var(--muted); }
 .im-prog span { font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.im-body { flex: 1; min-height: 0; overflow: hidden; padding: calc(var(--u) * 5) calc(var(--u) * 20); font: 400 calc(var(--u) * 16)/1.5 var(--sans); letter-spacing: 0.031em; }
+.im-body { flex: 1; min-height: 0; overflow: hidden; padding: calc(var(--u) * 5) calc(var(--u) * 20); font: 400 calc(var(--u) * 16)/1.5 var(--sans); letter-spacing: 0.031em; columns: calc(var(--u) * 420); column-gap: calc(var(--u) * 24); }
+.device[data-shape="phone"] .im-body { columns: auto; }
+.im-sec { break-inside: avoid; margin-bottom: calc(var(--u) * 12); }
 .im-card { position: absolute; left: calc(var(--u) * 8); right: calc(var(--u) * 8); bottom: calc(var(--u) * 8); max-width: calc(var(--u) * 720); margin: 0 auto; display: flex; align-items: center; gap: calc(var(--u) * 12); padding: calc(var(--u) * 12) calc(var(--u) * 16); border-radius: calc(var(--u) * 16); background: var(--secondary-container); color: var(--on-secondary-container); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); transition: transform 0.3s, opacity 0.3s; }
 .im-card.gone { transform: translateY(120%); opacity: 0; }
 .im-card b { flex: 1; font-weight: 500; }
