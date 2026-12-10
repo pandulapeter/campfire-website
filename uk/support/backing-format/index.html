@@ -65,7 +65,7 @@
 		}(document, location));
 	</script>
 	<title>Формат акомпанементу – Campfire</title>
-	<meta name="description" content="Довідник директив ChordPro, якими Campfire записує акомпанемент пісні: ритми, доріжки, кроки, збивки та частини, що співаються на сітку.">
+	<meta name="description" content="Довідник директив ChordPro, якими Campfire записує акомпанемент пісні: стилі, доріжки, кроки, збивки та частини, що співаються на сітку.">
 	<link rel="canonical" href="https://campfire-songbook.com/uk/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -90,7 +90,7 @@
 	<meta property="og:locale" content="uk_UA">
 	<meta property="og:url" content="https://campfire-songbook.com/uk/support/backing-format/">
 	<meta property="og:title" content="Формат акомпанементу – Campfire">
-	<meta property="og:description" content="Довідник директив ChordPro, якими Campfire записує акомпанемент пісні: ритми, доріжки, кроки, збивки та частини, що співаються на сітку.">
+	<meta property="og:description" content="Довідник директив ChordPro, якими Campfire записує акомпанемент пісні: стилі, доріжки, кроки, збивки та частини, що співаються на сітку.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -202,9 +202,9 @@
 				<tr><th>Директива</th><th>Що вона робить</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Називає ритм, який грає пісня або одна частина.</td></tr>
-				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Відкривають і закривають ритм: його назва, розмір і свінг.</td></tr>
-				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Патерн одного інструмента в ритмі.</td></tr>
+				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Називає стиль, який грає пісня або одна частина.</td></tr>
+				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Відкривають і закривають стиль: його назва, розмір і свінг.</td></tr>
+				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Патерн одного інструмента в стилі.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Що доріжка грає в останньому такті частини.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Прибирає сітку зі сторінки, щоб вона звучала лише під текстом.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Називає сітку, на яку співається куплет чи приспів.</td></tr>
@@ -213,30 +213,30 @@
 		</div>
 		<p>Самі такти – це стандартна сітка ChordPro між <code>{start_of_grid}</code> і <code>{end_of_grid}</code>, описана в <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">довіднику сіток ChordPro</a>. Темп і розмір – це <code>{tempo}</code> і <code>{time}</code> пісні: 120 і 4/4, якщо їх у ній немає.</p>
 
-		<h2 id="groove">Як назвати ритм, який має грати</h2>
+		<h2 id="groove">Як назвати стиль, який має грати</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
-		<p>Назва – це назва ритму, записаного в тому самому файлі, або ідентифікатор <a href="#built-in-grooves">вбудованого ритму</a>, як-от <code>boom-chuck</code>. Від того, де стоїть рядок, залежить, що саме грає цей ритм:</p>
+		<p>Назва – це назва стилю, записаного в тому самому файлі, або ідентифікатор <a href="#built-in-grooves">вбудованого стилю</a>, як-от <code>boom-chuck</code>. У рядках файлу стиль називається «groove». Від того, де стоїть рядок, залежить, що саме грає цей стиль:</p>
 		<ul>
-			<li>У заголовку або між частинами він називає ритм пісні.</li>
-			<li>Усередині сітки або всередині куплета чи приспіву він називає ритм цієї частини.</li>
+			<li>У заголовку або між частинами він називає стиль пісні.</li>
+			<li>Усередині сітки або всередині куплета чи приспіву він називає стиль цієї частини.</li>
 		</ul>
-		<p>Сітка без рядка ритму грає ритм пісні, а куплет чи приспів без нього – ритм своєї сітки. Ритм, написаний для іншого розміру, ніж у сітки, не грає: замість нього грає автоматичний ритм цього розміру.</p>
+		<p>Сітка без рядка стилю грає стиль пісні, а куплет чи приспів без нього – стиль своєї сітки. Стиль, написаний для іншого розміру, ніж у сітки, не грає: замість нього грає автоматичний стиль цього розміру.</p>
 
-		<h2 id="start-of-groove">Ритм</h2>
+		<h2 id="start-of-groove">Стиль</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Кожен рядок доріжки та збивки між початковим і кінцевим рядками належить до ритму. Пісня може містити скільки завгодно ритмів. Campfire записує їх угорі, після відомостей про пісню.</p>
+		<p>Кожен рядок доріжки та збивки між початковим і кінцевим рядками належить до стилю. Пісня може містити скільки завгодно стилів. Campfire записує їх угорі, після відомостей про пісню.</p>
 		<div class="table">
 		<table>
 			<thead>
 				<tr><th>Атрибут</th><th>Значення</th><th>Типово</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Назва ритму, за якою його називає рядок ритму.</td><td>Немає</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Назва стилю, за якою його називає рядок стилю.</td><td>Немає</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Розмір, для якого написано доріжки, як-от <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>Наскільки пізніше звучать кроки між долями: десяткове число від 0, рівно, до 1, повна тріольна пульсація.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>Можливості, які програма має знати, щоб зіграти ритм, розділені комами. Campfire 6.0.0 не визначає жодної.</td><td>Немає</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Можливості, які програма має знати, щоб зіграти стиль, розділені комами. Campfire 6.0.0 не визначає жодної.</td><td>Немає</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -300,7 +300,7 @@
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>Усередині куплета чи приспіву цей рядок називає сітку, на яку співається частина: акомпанемент грає такти цієї сітки на місці частини. Рядок ритму одразу після нього називає власний ритм частини.</p>
+		<p>Усередині куплета чи приспіву цей рядок називає сітку, на яку співається частина: акомпанемент грає такти цієї сітки на місці частини. Рядок стилю одразу після нього називає власний стиль частини.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -317,8 +317,8 @@
 			<li>Акорди над текстом самі нічого не грають: вони підсвічуються, коли чути акорди сітки.</li>
 		</ul>
 
-		<h2 id="built-in-grooves">Вбудовані ритми</h2>
-		<p>Рядок ритму називає вбудований ритм за його ідентифікатором, який завжди грає той самий ритм.</p>
+		<h2 id="built-in-grooves">Вбудовані стилі</h2>
+		<p>Рядок стилю називає вбудований стиль за його ідентифікатором, який завжди грає той самий стиль.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -350,14 +350,14 @@
 		</table>
 		</div>
 
-		<h2 id="files">Файли ритмів</h2>
-		<p>Ритм, збережений у бібліотеці, – це текстовий файл із розширенням <em>.groove</em>, який містить один ритм, від його початкового рядка до кінцевого.</p>
+		<h2 id="files">Файли стилів</h2>
+		<p>Стиль, збережений у бібліотеці, – це текстовий файл із розширенням <em>.groove</em>, який містить один стиль, від його початкового рядка до кінцевого.</p>
 
 		<h2 id="later-versions">Для інших програм</h2>
 		<p>Формат не має номера версії. Натомість програма, що записує ці файли, дотримується двох правил:</p>
 		<ul>
 			<li>Зберігай те, чого не можеш прочитати. Атрибут, крок, інструмент чи директива, яких ти не знаєш, записуються назад такими, як були.</li>
-			<li>Ритм, у якого <code>requires</code> називає можливість, якої ти не знаєш, зберігається як записано й не грає.</li>
+			<li>Стиль, у якого <code>requires</code> називає можливість, якої ти не знаєш, зберігається як записано й не грає.</li>
 		</ul>
 		<p>Атрибути після <code>;</code> у кінці доріжки, модифікатори після кроку, як-от <code>x@60</code>, і групи в дужках зарезервовано: Campfire 6.0.0 зберігає їх і поки що не відтворює.</p>
 		<p>Повна специфікація з усіма граничними випадками – це <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md у репозиторії застосунку</a>.</p>

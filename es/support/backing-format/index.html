@@ -65,7 +65,7 @@
 		}(document, location));
 	</script>
 	<title>Formato de las bases – Campfire</title>
-	<meta name="description" content="Referencia de las directivas de ChordPro con las que Campfire escribe la pista de acompañamiento de una canción: ritmos, pistas, pasos, fills y secciones cantadas sobre una cuadrícula.">
+	<meta name="description" content="Referencia de las directivas de ChordPro con las que Campfire escribe la pista de acompañamiento de una canción: estilos, pistas, pasos, fills y secciones cantadas sobre una cuadrícula.">
 	<link rel="canonical" href="https://campfire-songbook.com/es/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -90,7 +90,7 @@
 	<meta property="og:locale" content="es_ES">
 	<meta property="og:url" content="https://campfire-songbook.com/es/support/backing-format/">
 	<meta property="og:title" content="Formato de las bases – Campfire">
-	<meta property="og:description" content="Referencia de las directivas de ChordPro con las que Campfire escribe la pista de acompañamiento de una canción: ritmos, pistas, pasos, fills y secciones cantadas sobre una cuadrícula.">
+	<meta property="og:description" content="Referencia de las directivas de ChordPro con las que Campfire escribe la pista de acompañamiento de una canción: estilos, pistas, pasos, fills y secciones cantadas sobre una cuadrícula.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -202,9 +202,9 @@
 				<tr><th>Directiva</th><th>Qué hace</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Indica el ritmo que toca la canción, o una sección.</td></tr>
-				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Abren y cierran un ritmo: su nombre, su indicación de compás y su swing.</td></tr>
-				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>El patrón de un instrumento en un ritmo.</td></tr>
+				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Indica el estilo que toca la canción, o una sección.</td></tr>
+				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Abren y cierran un estilo: su nombre, su indicación de compás y su swing.</td></tr>
+				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>El patrón de un instrumento en un estilo.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Lo que toca una pista en el último compás de una sección.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Mantiene una cuadrícula fuera de la página, para que suene solo bajo la letra.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Indica la cuadrícula sobre la que se canta una estrofa o un estribillo.</td></tr>
@@ -213,30 +213,30 @@
 		</div>
 		<p>Los compases en sí son una cuadrícula estándar de ChordPro, entre <code>{start_of_grid}</code> y <code>{end_of_grid}</code>, descrita en la <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">referencia de cuadrículas de ChordPro</a>. El tempo y la indicación de compás son el <code>{tempo}</code> y el <code>{time}</code> de la canción: 120 y 4/4 cuando no los tiene.</p>
 
-		<h2 id="groove">Indicar qué ritmo suena</h2>
+		<h2 id="groove">Indicar qué estilo suena</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
-		<p>El nombre es el de un ritmo escrito en el mismo archivo, o el id de un <a href="#built-in-grooves">ritmo incluido</a>, como <code>boom-chuck</code>. El lugar donde está la línea decide qué lo toca:</p>
+		<p>El nombre es el de un estilo escrito en el mismo archivo, o el id de un <a href="#built-in-grooves">estilo incluido</a>, como <code>boom-chuck</code>. En las líneas del archivo, el estilo se llama «groove». El lugar donde está la línea decide qué lo toca:</p>
 		<ul>
-			<li>En el encabezado, o entre secciones, indica el ritmo de la canción.</li>
-			<li>Dentro de una cuadrícula, o dentro de una estrofa o un estribillo, indica el ritmo de esa sección.</li>
+			<li>En el encabezado, o entre secciones, indica el estilo de la canción.</li>
+			<li>Dentro de una cuadrícula, o dentro de una estrofa o un estribillo, indica el estilo de esa sección.</li>
 		</ul>
-		<p>Una cuadrícula sin línea de ritmo suena con el ritmo de la canción, y una estrofa o un estribillo sin ella suena con el de su cuadrícula. Un ritmo escrito para una indicación de compás distinta de la de la cuadrícula no suena: en su lugar suena el ritmo automático de esa indicación de compás.</p>
+		<p>Una cuadrícula sin línea de estilo suena con el estilo de la canción, y una estrofa o un estribillo sin ella suena con el de su cuadrícula. Un estilo escrito para una indicación de compás distinta de la de la cuadrícula no suena: en su lugar suena el estilo automático de esa indicación de compás.</p>
 
-		<h2 id="start-of-groove">Un ritmo</h2>
+		<h2 id="start-of-groove">Un estilo</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Todas las líneas de pista y de fill que hay entre la línea de inicio y la línea de fin pertenecen al ritmo. Una canción puede contener cualquier número de ritmos. Campfire los escribe al principio, después de los detalles de la canción.</p>
+		<p>Todas las líneas de pista y de fill que hay entre la línea de inicio y la línea de fin pertenecen al estilo. Una canción puede contener cualquier número de estilos. Campfire los escribe al principio, después de los detalles de la canción.</p>
 		<div class="table">
 		<table>
 			<thead>
 				<tr><th>Atributo</th><th>Valor</th><th>Predeterminado</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>El nombre del ritmo, con el que lo indica una línea de ritmo.</td><td>Ninguno</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>El nombre del estilo, con el que lo indica una línea de estilo.</td><td>Ninguno</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>La indicación de compás para la que están escritas las pistas, como <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>Cuánto se retrasan los pasos a contratiempo: un decimal de 0, recto, a 1, un aire de tresillo completo.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>Las funciones que un programa debe conocer para tocar el ritmo, separadas por comas. Campfire 6.0.0 no define ninguna.</td><td>Ninguno</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Las funciones que un programa debe conocer para tocar el estilo, separadas por comas. Campfire 6.0.0 no define ninguna.</td><td>Ninguno</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -300,7 +300,7 @@
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>Dentro de una estrofa o un estribillo, esta línea indica la cuadrícula sobre la que se canta la sección: la base toca los compases de esa cuadrícula en el lugar de la sección. Una línea de ritmo justo después indica el ritmo propio de la sección.</p>
+		<p>Dentro de una estrofa o un estribillo, esta línea indica la cuadrícula sobre la que se canta la sección: la base toca los compases de esa cuadrícula en el lugar de la sección. Una línea de estilo justo después indica el estilo propio de la sección.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -317,8 +317,8 @@
 			<li>Los acordes que hay sobre la letra no hacen sonar nada por sí mismos: se iluminan a medida que se oyen los acordes de la cuadrícula.</li>
 		</ul>
 
-		<h2 id="built-in-grooves">Ritmos incluidos</h2>
-		<p>Una línea de ritmo indica un ritmo incluido por su id, que siempre toca el mismo ritmo.</p>
+		<h2 id="built-in-grooves">Estilos incluidos</h2>
+		<p>Una línea de estilo indica un estilo incluido por su id, que siempre toca el mismo estilo.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -350,14 +350,14 @@
 		</table>
 		</div>
 
-		<h2 id="files">Archivos de ritmos</h2>
-		<p>Un ritmo guardado en la biblioteca es un archivo de texto que termina en <em>.groove</em> y contiene un solo ritmo, desde su línea de inicio hasta su línea de fin.</p>
+		<h2 id="files">Archivos de estilos</h2>
+		<p>Un estilo guardado en la biblioteca es un archivo de texto que termina en <em>.groove</em> y contiene un solo estilo, desde su línea de inicio hasta su línea de fin.</p>
 
 		<h2 id="later-versions">Para otros programas</h2>
 		<p>El formato no tiene número de versión. En su lugar, un programa que escribe estos archivos sigue dos reglas:</p>
 		<ul>
 			<li>Conserva lo que no puedas leer. Un atributo, un paso, un instrumento o una directiva que no conozcas se vuelve a escribir tal como estaba.</li>
-			<li>Un ritmo cuyo <code>requires</code> nombra una función que no conoces se conserva tal como está escrito y no se toca.</li>
+			<li>Un estilo cuyo <code>requires</code> nombra una función que no conoces se conserva tal como está escrito y no se toca.</li>
 		</ul>
 		<p>Los atributos después de un <code>;</code> al final de una pista, los modificadores después de un paso, como <code>x@60</code>, y los grupos entre paréntesis están reservados: Campfire 6.0.0 los conserva y todavía no los toca.</p>
 		<p>La especificación completa, con todos los casos límite, es <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md en el repositorio de la app</a>.</p>

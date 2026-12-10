@@ -65,7 +65,7 @@
 		}(document, location));
 	</script>
 	<title>Formát sprievodu – Campfire</title>
-	<meta name="description" content="Prehľad direktív ChordPro, ktorými Campfire zapisuje sprievodnú stopu piesne: rytmy, stopy, kroky, prechody a časti spievané na mriežku.">
+	<meta name="description" content="Prehľad direktív ChordPro, ktorými Campfire zapisuje sprievodnú stopu piesne: štýly, stopy, kroky, prechody a časti spievané na mriežku.">
 	<link rel="canonical" href="https://campfire-songbook.com/sk/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -90,7 +90,7 @@
 	<meta property="og:locale" content="sk_SK">
 	<meta property="og:url" content="https://campfire-songbook.com/sk/support/backing-format/">
 	<meta property="og:title" content="Formát sprievodu – Campfire">
-	<meta property="og:description" content="Prehľad direktív ChordPro, ktorými Campfire zapisuje sprievodnú stopu piesne: rytmy, stopy, kroky, prechody a časti spievané na mriežku.">
+	<meta property="og:description" content="Prehľad direktív ChordPro, ktorými Campfire zapisuje sprievodnú stopu piesne: štýly, stopy, kroky, prechody a časti spievané na mriežku.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -202,9 +202,9 @@
 				<tr><th>Direktíva</th><th>Čo robí</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Určuje rytmus, ktorý hrá pieseň alebo jedna časť.</td></tr>
-				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Otvárajú a zatvárajú rytmus: jeho názov, taktové označenie a swing.</td></tr>
-				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Vzor jedného nástroja v rytme.</td></tr>
+				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Určuje štýl, ktorý hrá pieseň alebo jedna časť.</td></tr>
+				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Otvárajú a zatvárajú štýl: jeho názov, taktové označenie a swing.</td></tr>
+				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Vzor jedného nástroja v štýle.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Čo stopa hrá v poslednom takte časti.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Nechá mriežku mimo strany, aby hrala len pod textom.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Určuje mriežku, na ktorú sa spieva sloha alebo refrén.</td></tr>
@@ -213,30 +213,30 @@
 		</div>
 		<p>Samotné takty sú štandardná mriežka ChordPro medzi <code>{start_of_grid}</code> a <code>{end_of_grid}</code>, opísaná v <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">prehľade mriežok ChordPro</a>. Tempo a taktové označenie sú <code>{tempo}</code> a <code>{time}</code> piesne: 120 a 4/4, ak ich nemá.</p>
 
-		<h2 id="groove">Určenie rytmu, ktorý má hrať</h2>
+		<h2 id="groove">Určenie štýlu, ktorý má hrať</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
-		<p>Názov patrí rytmu zapísanému v tom istom súbore alebo je to id <a href="#built-in-grooves">vstavaného rytmu</a>, napríklad <code>boom-chuck</code>. O tom, čo ho hrá, rozhoduje miesto, kde riadok stojí:</p>
+		<p>Názov patrí štýlu zapísanému v tom istom súbore alebo je to id <a href="#built-in-grooves">vstavaného štýlu</a>, napríklad <code>boom-chuck</code>. V riadkoch súboru sa štýl volá „groove“. O tom, čo ho hrá, rozhoduje miesto, kde riadok stojí:</p>
 		<ul>
-			<li>V hlavičke alebo medzi časťami určuje rytmus piesne.</li>
-			<li>Vnútri mriežky alebo vnútri slohy či refrénu určuje rytmus tejto časti.</li>
+			<li>V hlavičke alebo medzi časťami určuje štýl piesne.</li>
+			<li>Vnútri mriežky alebo vnútri slohy či refrénu určuje štýl tejto časti.</li>
 		</ul>
-		<p>Mriežka bez riadka s rytmom hrá rytmus piesne a sloha alebo refrén bez neho hrá rytmus svojej mriežky. Rytmus napísaný pre iné taktové označenie, než má mriežka, sa nehrá: namiesto neho hrá automatický rytmus daného taktového označenia.</p>
+		<p>Mriežka bez riadka so štýlom hrá štýl piesne a sloha alebo refrén bez neho hrá štýl svojej mriežky. Štýl napísaný pre iné taktové označenie, než má mriežka, sa nehrá: namiesto neho hrá automatický štýl daného taktového označenia.</p>
 
-		<h2 id="start-of-groove">Rytmus</h2>
+		<h2 id="start-of-groove">Štýl</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Každý riadok stopy a prechodu medzi začiatočným a koncovým riadkom patrí k rytmu. Pieseň môže obsahovať ľubovoľný počet rytmov. Campfire ich zapisuje na začiatok, za údaje o piesni.</p>
+		<p>Každý riadok stopy a prechodu medzi začiatočným a koncovým riadkom patrí k štýlu. Pieseň môže obsahovať ľubovoľný počet štýlov. Campfire ich zapisuje na začiatok, za údaje o piesni.</p>
 		<div class="table">
 		<table>
 			<thead>
 				<tr><th>Atribút</th><th>Hodnota</th><th>Predvolené</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Názov rytmu, ktorým naň odkazuje riadok s rytmom.</td><td>Žiadne</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Názov štýlu, ktorým naň odkazuje riadok so štýlom.</td><td>Žiadne</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Taktové označenie, pre ktoré sú stopy napísané, napríklad <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>O koľko neskôr zaznejú kroky mimo doby: desatinné číslo od 0, rovno, po 1, plný triolový feeling.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>Funkcie, ktoré program musí poznať, aby rytmus zahral, oddelené čiarkami. Campfire 6.0.0 nedefinuje žiadne.</td><td>Žiadne</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Funkcie, ktoré program musí poznať, aby štýl zahral, oddelené čiarkami. Campfire 6.0.0 nedefinuje žiadne.</td><td>Žiadne</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -300,7 +300,7 @@
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>Vnútri slohy alebo refrénu tento riadok určuje mriežku, na ktorú sa časť spieva: sprievod hrá takty tejto mriežky na mieste časti. Riadok s rytmom hneď za ním určuje vlastný rytmus časti.</p>
+		<p>Vnútri slohy alebo refrénu tento riadok určuje mriežku, na ktorú sa časť spieva: sprievod hrá takty tejto mriežky na mieste časti. Riadok so štýlom hneď za ním určuje vlastný štýl časti.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -317,8 +317,8 @@
 			<li>Akordy nad textom samy nič nehrajú: rozsvecujú sa, keď zaznejú akordy mriežky.</li>
 		</ul>
 
-		<h2 id="built-in-grooves">Vstavané rytmy</h2>
-		<p>Riadok s rytmom určuje vstavaný rytmus jeho id, ktoré vždy hrá ten istý rytmus.</p>
+		<h2 id="built-in-grooves">Vstavané štýly</h2>
+		<p>Riadok so štýlom určuje vstavaný štýl jeho id, ktoré vždy hrá ten istý štýl.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -350,14 +350,14 @@
 		</table>
 		</div>
 
-		<h2 id="files">Súbory rytmov</h2>
-		<p>Rytmus uložený do knižnice je textový súbor s príponou <em>.groove</em>, ktorý obsahuje jeden rytmus, od začiatočného po koncový riadok.</p>
+		<h2 id="files">Súbory štýlov</h2>
+		<p>Štýl uložený do knižnice je textový súbor s príponou <em>.groove</em>, ktorý obsahuje jeden štýl, od začiatočného po koncový riadok.</p>
 
 		<h2 id="later-versions">Pre iné programy</h2>
 		<p>Formát nemá číslo verzie. Program, ktorý tieto súbory zapisuje, sa namiesto toho riadi dvoma pravidlami:</p>
 		<ul>
 			<li>Zachovaj, čo nevieš prečítať. Atribút, krok, nástroj alebo direktíva, ktoré nepoznáš, sa zapíšu späť tak, ako boli.</li>
-			<li>Rytmus, ktorého <code>requires</code> uvádza funkciu, ktorú nepoznáš, sa zachová tak, ako je zapísaný, a nehrá sa.</li>
+			<li>Štýl, ktorého <code>requires</code> uvádza funkciu, ktorú nepoznáš, sa zachová tak, ako je zapísaný, a nehrá sa.</li>
 		</ul>
 		<p>Atribúty za <code>;</code> na konci stopy, modifikátory za krokom, napríklad <code>x@60</code>, a skupiny v zátvorkách sú vyhradené: Campfire 6.0.0 ich zachová, ale zatiaľ ich nehrá.</p>
 		<p>Úplná špecifikácia so všetkými okrajovými prípadmi je <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md v repozitári aplikácie</a>.</p>

@@ -65,7 +65,7 @@
 		}(document, location));
 	</script>
 	<title>Begeleidingsformaat – Campfire</title>
-	<meta name="description" content="Naslag van de ChordPro-directieven waarmee Campfire de begeleidingstrack van een nummer schrijft: ritmes, sporen, stappen, fills en secties die over een raster worden gezongen.">
+	<meta name="description" content="Naslag van de ChordPro-directieven waarmee Campfire de begeleidingstrack van een nummer schrijft: stijlen, sporen, stappen, fills en secties die over een raster worden gezongen.">
 	<link rel="canonical" href="https://campfire-songbook.com/nl/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -90,7 +90,7 @@
 	<meta property="og:locale" content="nl_NL">
 	<meta property="og:url" content="https://campfire-songbook.com/nl/support/backing-format/">
 	<meta property="og:title" content="Begeleidingsformaat – Campfire">
-	<meta property="og:description" content="Naslag van de ChordPro-directieven waarmee Campfire de begeleidingstrack van een nummer schrijft: ritmes, sporen, stappen, fills en secties die over een raster worden gezongen.">
+	<meta property="og:description" content="Naslag van de ChordPro-directieven waarmee Campfire de begeleidingstrack van een nummer schrijft: stijlen, sporen, stappen, fills en secties die over een raster worden gezongen.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -202,9 +202,9 @@
 				<tr><th>Directief</th><th>Wat het doet</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Noemt het ritme dat het nummer, of één sectie, speelt.</td></tr>
-				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Openen en sluiten een ritme: de naam, de maatsoort en de swing.</td></tr>
-				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Het patroon van één instrument in een ritme.</td></tr>
+				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Noemt de stijl die het nummer, of één sectie, speelt.</td></tr>
+				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Openen en sluiten een stijl: de naam, de maatsoort en de swing.</td></tr>
+				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Het patroon van één instrument in een stijl.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Wat een spoor speelt in de laatste maat van een sectie.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Houdt een raster van de pagina, zodat het alleen onder songtekst wordt gespeeld.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Noemt het raster waarover een couplet of een refrein wordt gezongen.</td></tr>
@@ -213,30 +213,30 @@
 		</div>
 		<p>De maten zelf zijn een standaard ChordPro-raster, tussen <code>{start_of_grid}</code> en <code>{end_of_grid}</code>, beschreven in <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">de rasternaslag van ChordPro</a>. Het tempo en de maatsoort zijn de <code>{tempo}</code> en <code>{time}</code> van het nummer: 120 en 4/4 als het er geen heeft.</p>
 
-		<h2 id="groove">Het ritme noemen dat speelt</h2>
+		<h2 id="groove">De stijl noemen die speelt</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
-		<p>De naam is die van een ritme dat in hetzelfde bestand is geschreven, of de id van een <a href="#built-in-grooves">ingebouwd ritme</a>, zoals <code>boom-chuck</code>. Waar de regel staat, bepaalt wat het speelt:</p>
+		<p>De naam is die van een stijl die in hetzelfde bestand is geschreven, of de id van een <a href="#built-in-grooves">ingebouwde stijl</a>, zoals <code>boom-chuck</code>. In de regels van het bestand heet een stijl ‘groove’. Waar de regel staat, bepaalt wat de stijl speelt:</p>
 		<ul>
-			<li>In de kop, of tussen secties, noemt de regel het ritme van het nummer.</li>
-			<li>Binnen een raster, of binnen een couplet of een refrein, noemt de regel het ritme van die sectie.</li>
+			<li>In de kop, of tussen secties, noemt de regel de stijl van het nummer.</li>
+			<li>Binnen een raster, of binnen een couplet of een refrein, noemt de regel de stijl van die sectie.</li>
 		</ul>
-		<p>Een raster zonder ritmeregel speelt het ritme van het nummer, en een couplet of een refrein zonder ritmeregel speelt dat van zijn raster. Een ritme dat voor een andere maatsoort is geschreven dan die van het raster, wordt niet gespeeld: in plaats daarvan speelt het automatische ritme van die maatsoort.</p>
+		<p>Een raster zonder stijlregel speelt de stijl van het nummer, en een couplet of een refrein zonder stijlregel speelt die van zijn raster. Een stijl die voor een andere maatsoort is geschreven dan die van het raster, wordt niet gespeeld: in plaats daarvan speelt de automatische stijl van die maatsoort.</p>
 
-		<h2 id="start-of-groove">Een ritme</h2>
+		<h2 id="start-of-groove">Een stijl</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Elke spoor- en fillregel tussen de beginregel en de eindregel hoort bij het ritme. Een nummer kan een willekeurig aantal ritmes bevatten. Campfire schrijft ze bovenaan, na de gegevens van het nummer.</p>
+		<p>Elke spoor- en fillregel tussen de beginregel en de eindregel hoort bij de stijl. Een nummer kan een willekeurig aantal stijlen bevatten. Campfire schrijft ze bovenaan, na de gegevens van het nummer.</p>
 		<div class="table">
 		<table>
 			<thead>
 				<tr><th>Attribuut</th><th>Waarde</th><th>Standaard</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>De naam van het ritme, waarmee een ritmeregel het noemt.</td><td>Geen</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>De naam van de stijl, waarmee een stijlregel hem noemt.</td><td>Geen</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>De maatsoort waarvoor de sporen zijn geschreven, zoals <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>Hoe ver de stappen tussen de tellen naar achteren worden geschoven: een decimaal getal van 0, recht, tot 1, een volledig triolengevoel.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>De functies die een programma moet kennen om het ritme te spelen, gescheiden door komma’s. Campfire 6.0.0 definieert er geen.</td><td>Geen</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>De functies die een programma moet kennen om de stijl te spelen, gescheiden door komma’s. Campfire 6.0.0 definieert er geen.</td><td>Geen</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -300,7 +300,7 @@
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>Binnen een couplet of een refrein noemt deze regel het raster waarover de sectie wordt gezongen: de begeleiding speelt de maten van dat raster op de plek van de sectie. Een ritmeregel direct erna noemt het eigen ritme van de sectie.</p>
+		<p>Binnen een couplet of een refrein noemt deze regel het raster waarover de sectie wordt gezongen: de begeleiding speelt de maten van dat raster op de plek van de sectie. Een stijlregel direct erna noemt de eigen stijl van de sectie.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -317,8 +317,8 @@
 			<li>De akkoorden boven de songtekst spelen zelf niets: ze lichten op zodra de akkoorden van het raster klinken.</li>
 		</ul>
 
-		<h2 id="built-in-grooves">Ingebouwde ritmes</h2>
-		<p>Een ritmeregel noemt een ingebouwd ritme bij zijn id, die altijd hetzelfde ritme speelt.</p>
+		<h2 id="built-in-grooves">Ingebouwde stijlen</h2>
+		<p>Een stijlregel noemt een ingebouwde stijl bij zijn id, die altijd dezelfde stijl speelt.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -350,14 +350,14 @@
 		</table>
 		</div>
 
-		<h2 id="files">Ritmebestanden</h2>
-		<p>Een ritme dat in de bibliotheek is opgeslagen, is een tekstbestand dat op <em>.groove</em> eindigt en één ritme bevat, van de beginregel tot de eindregel.</p>
+		<h2 id="files">Stijlbestanden</h2>
+		<p>Een stijl die in de bibliotheek is opgeslagen, is een tekstbestand dat op <em>.groove</em> eindigt en één stijl bevat, van de beginregel tot de eindregel.</p>
 
 		<h2 id="later-versions">Voor andere programma’s</h2>
 		<p>Het formaat heeft geen versienummer. Een programma dat deze bestanden schrijft, volgt in plaats daarvan twee regels:</p>
 		<ul>
 			<li>Bewaar wat je niet kunt lezen. Een attribuut, een stap, een instrument of een directief dat je niet kent, wordt teruggeschreven zoals het was.</li>
-			<li>Een ritme waarvan <code>requires</code> een functie noemt die je niet kent, wordt bewaard zoals het is geschreven en niet gespeeld.</li>
+			<li>Een stijl waarvan <code>requires</code> een functie noemt die je niet kent, wordt bewaard zoals hij is geschreven en niet gespeeld.</li>
 		</ul>
 		<p>Attributen na een <code>;</code> aan het einde van een spoor, toevoegingen na een stap zoals <code>x@60</code>, en groepen tussen haakjes zijn gereserveerd: Campfire 6.0.0 bewaart ze en speelt ze nog niet.</p>
 		<p>De volledige specificatie, met elk randgeval, is <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md in de repository van de app</a>.</p>

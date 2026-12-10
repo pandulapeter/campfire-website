@@ -65,7 +65,7 @@
 		}(document, location));
 	</script>
 	<title>Format podkładu – Campfire</title>
-	<meta name="description" content="Opis dyrektyw ChordPro, którymi Campfire zapisuje podkład piosenki: rytmy, ścieżki, kroki, przejścia i sekcje śpiewane na siatce.">
+	<meta name="description" content="Opis dyrektyw ChordPro, którymi Campfire zapisuje podkład piosenki: style, ścieżki, kroki, przejścia i sekcje śpiewane na siatce.">
 	<link rel="canonical" href="https://campfire-songbook.com/pl/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -90,7 +90,7 @@
 	<meta property="og:locale" content="pl_PL">
 	<meta property="og:url" content="https://campfire-songbook.com/pl/support/backing-format/">
 	<meta property="og:title" content="Format podkładu – Campfire">
-	<meta property="og:description" content="Opis dyrektyw ChordPro, którymi Campfire zapisuje podkład piosenki: rytmy, ścieżki, kroki, przejścia i sekcje śpiewane na siatce.">
+	<meta property="og:description" content="Opis dyrektyw ChordPro, którymi Campfire zapisuje podkład piosenki: style, ścieżki, kroki, przejścia i sekcje śpiewane na siatce.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -202,9 +202,9 @@
 				<tr><th>Dyrektywa</th><th>Co robi</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Wskazuje rytm, który gra piosenka albo jedna sekcja.</td></tr>
-				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Otwierają i zamykają rytm: jego nazwę, metrum i swing.</td></tr>
-				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Wzór jednego instrumentu w rytmie.</td></tr>
+				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Wskazuje styl, który gra piosenka albo jedna sekcja.</td></tr>
+				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Otwierają i zamykają styl: jego nazwę, metrum i swing.</td></tr>
+				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Wzór jednego instrumentu w stylu.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Co ścieżka gra w ostatnim takcie sekcji.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Ukrywa siatkę na stronie, żeby grała tylko pod tekstem.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Wskazuje siatkę, na której śpiewana jest zwrotka lub refren.</td></tr>
@@ -213,30 +213,30 @@
 		</div>
 		<p>Same takty to standardowa siatka ChordPro, między <code>{start_of_grid}</code> a <code>{end_of_grid}</code>, opisana w <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">opisie siatek ChordPro</a>. Tempo i metrum to <code>{tempo}</code> i <code>{time}</code> piosenki: 120 i 4/4, gdy ich nie ma.</p>
 
-		<h2 id="groove">Wskazywanie rytmu do zagrania</h2>
+		<h2 id="groove">Wskazywanie stylu do zagrania</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
-		<p>Nazwa to nazwa rytmu zapisanego w tym samym pliku albo identyfikator <a href="#built-in-grooves">wbudowanego rytmu</a>, na przykład <code>boom-chuck</code>. Miejsce, w którym stoi linia, decyduje o tym, co go gra:</p>
+		<p>Nazwa to nazwa stylu zapisanego w tym samym pliku albo identyfikator <a href="#built-in-grooves">wbudowanego stylu</a>, na przykład <code>boom-chuck</code>. W liniach pliku styl nazywa się „groove”. Miejsce, w którym stoi linia, decyduje o tym, co go gra:</p>
 		<ul>
-			<li>W nagłówku albo między sekcjami wskazuje rytm piosenki.</li>
-			<li>Wewnątrz siatki albo wewnątrz zwrotki lub refrenu wskazuje rytm tej sekcji.</li>
+			<li>W nagłówku albo między sekcjami wskazuje styl piosenki.</li>
+			<li>Wewnątrz siatki albo wewnątrz zwrotki lub refrenu wskazuje styl tej sekcji.</li>
 		</ul>
-		<p>Siatka bez linii rytmu gra rytm piosenki, a zwrotka lub refren bez niej gra rytm swojej siatki. Rytm napisany dla innego metrum niż metrum siatki nie jest grany: zamiast niego gra automatyczny rytm tego metrum.</p>
+		<p>Siatka bez linii stylu gra styl piosenki, a zwrotka lub refren bez niej gra styl swojej siatki. Styl napisany dla innego metrum niż metrum siatki nie jest grany: zamiast niego gra automatyczny styl tego metrum.</p>
 
-		<h2 id="start-of-groove">Rytm</h2>
+		<h2 id="start-of-groove">Styl</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Każda linia ścieżki i przejścia między linią początkową a końcową należy do rytmu. Piosenka może zawierać dowolną liczbę rytmów. Campfire zapisuje je na górze, po szczegółach piosenki.</p>
+		<p>Każda linia ścieżki i przejścia między linią początkową a końcową należy do stylu. Piosenka może zawierać dowolną liczbę stylów. Campfire zapisuje je na górze, po szczegółach piosenki.</p>
 		<div class="table">
 		<table>
 			<thead>
 				<tr><th>Atrybut</th><th>Wartość</th><th>Domyślnie</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Nazwa rytmu, po której wskazuje go linia rytmu.</td><td>Brak</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Nazwa stylu, po której wskazuje go linia stylu.</td><td>Brak</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Metrum, dla którego napisane są ścieżki, na przykład <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>O ile opóźnione są kroki poza miarą: ułamek dziesiętny od 0, równo, do 1, pełny puls triolowy.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>Funkcje, które program musi znać, żeby zagrać rytm, oddzielone przecinkami. Campfire 6.0.0 nie definiuje żadnej.</td><td>Brak</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Funkcje, które program musi znać, żeby zagrać styl, oddzielone przecinkami. Campfire 6.0.0 nie definiuje żadnej.</td><td>Brak</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -300,7 +300,7 @@
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>Wewnątrz zwrotki lub refrenu ta linia wskazuje siatkę, na której sekcja jest śpiewana: podkład gra takty tej siatki w miejscu sekcji. Linia rytmu tuż po niej wskazuje własny rytm sekcji.</p>
+		<p>Wewnątrz zwrotki lub refrenu ta linia wskazuje siatkę, na której sekcja jest śpiewana: podkład gra takty tej siatki w miejscu sekcji. Linia stylu tuż po niej wskazuje własny styl sekcji.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -317,8 +317,8 @@
 			<li>Akordy nad tekstem same nic nie grają: podświetlają się, gdy słychać akordy siatki.</li>
 		</ul>
 
-		<h2 id="built-in-grooves">Wbudowane rytmy</h2>
-		<p>Linia rytmu wskazuje wbudowany rytm po jego identyfikatorze, który zawsze gra ten sam rytm.</p>
+		<h2 id="built-in-grooves">Wbudowane style</h2>
+		<p>Linia stylu wskazuje wbudowany styl po jego identyfikatorze, który zawsze gra ten sam styl.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -350,14 +350,14 @@
 		</table>
 		</div>
 
-		<h2 id="files">Pliki rytmów</h2>
-		<p>Rytm zapisany w bibliotece to plik tekstowy z rozszerzeniem <em>.groove</em>, który zawiera jeden rytm, od linii początkowej do końcowej.</p>
+		<h2 id="files">Pliki stylów</h2>
+		<p>Styl zapisany w bibliotece to plik tekstowy z rozszerzeniem <em>.groove</em>, który zawiera jeden styl, od linii początkowej do końcowej.</p>
 
 		<h2 id="later-versions">Dla innych programów</h2>
 		<p>Format nie ma numeru wersji. Program, który zapisuje te pliki, trzyma się zamiast tego dwóch zasad:</p>
 		<ul>
 			<li>Zachowaj to, czego nie potrafisz odczytać. Nieznany ci atrybut, krok, instrument lub dyrektywa są zapisywane z powrotem bez zmian.</li>
-			<li>Rytm, którego <code>requires</code> wymienia nieznaną ci funkcję, jest zachowywany tak, jak go zapisano, i nie jest grany.</li>
+			<li>Styl, którego <code>requires</code> wymienia nieznaną ci funkcję, jest zachowywany tak, jak go zapisano, i nie jest grany.</li>
 		</ul>
 		<p>Atrybuty po <code>;</code> na końcu ścieżki, modyfikatory po kroku, takie jak <code>x@60</code>, i grupy w nawiasach są zarezerwowane: Campfire 6.0.0 je zachowuje i jeszcze ich nie gra.</p>
 		<p>Pełna specyfikacja, ze wszystkimi przypadkami brzegowymi, to <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md w repozytorium aplikacji</a>.</p>

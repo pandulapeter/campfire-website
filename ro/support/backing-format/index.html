@@ -65,7 +65,7 @@
 		}(document, location));
 	</script>
 	<title>Formatul acompaniamentului – Campfire</title>
-	<meta name="description" content="Referința directivelor ChordPro cu care Campfire scrie pista de acompaniament a unui cântec: ritmuri, piste, pași, filluri și secțiuni cântate peste o grilă.">
+	<meta name="description" content="Referința directivelor ChordPro cu care Campfire scrie pista de acompaniament a unui cântec: stiluri, piste, pași, filluri și secțiuni cântate peste o grilă.">
 	<link rel="canonical" href="https://campfire-songbook.com/ro/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -90,7 +90,7 @@
 	<meta property="og:locale" content="ro_RO">
 	<meta property="og:url" content="https://campfire-songbook.com/ro/support/backing-format/">
 	<meta property="og:title" content="Formatul acompaniamentului – Campfire">
-	<meta property="og:description" content="Referința directivelor ChordPro cu care Campfire scrie pista de acompaniament a unui cântec: ritmuri, piste, pași, filluri și secțiuni cântate peste o grilă.">
+	<meta property="og:description" content="Referința directivelor ChordPro cu care Campfire scrie pista de acompaniament a unui cântec: stiluri, piste, pași, filluri și secțiuni cântate peste o grilă.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -202,9 +202,9 @@
 				<tr><th>Directivă</th><th>Ce face</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Numește ritmul pe care îl cântă cântecul sau o secțiune.</td></tr>
-				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Deschid și închid un ritm: numele, indicația de măsură și swingul lui.</td></tr>
-				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Modelul unui instrument într-un ritm.</td></tr>
+				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Numește stilul pe care îl cântă cântecul sau o secțiune.</td></tr>
+				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Deschid și închid un stil: numele, indicația de măsură și swingul lui.</td></tr>
+				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Modelul unui instrument într-un stil.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Ce cântă o pistă în ultima măsură a unei secțiuni.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Ține o grilă în afara paginii, ca să sune doar sub versuri.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Numește grila peste care se cântă o strofă sau un refren.</td></tr>
@@ -213,30 +213,30 @@
 		</div>
 		<p>Măsurile propriu-zise sunt o grilă ChordPro standard, între <code>{start_of_grid}</code> și <code>{end_of_grid}</code>, descrisă în <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">referința ChordPro pentru grile</a>. Tempoul și indicația de măsură sunt <code>{tempo}</code> și <code>{time}</code> ale cântecului: 120 și 4/4 acolo unde lipsesc.</p>
 
-		<h2 id="groove">Numirea ritmului care se cântă</h2>
+		<h2 id="groove">Numirea stilului care se cântă</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
-		<p>Numele este cel al unui ritm scris în același fișier sau id-ul unui <a href="#built-in-grooves">ritm predefinit</a>, cum ar fi <code>boom-chuck</code>. Locul în care stă rândul hotărăște cine îl cântă:</p>
+		<p>Numele este cel al unui stil scris în același fișier sau id-ul unui <a href="#built-in-grooves">stil predefinit</a>, cum ar fi <code>boom-chuck</code>. În rândurile fișierului, stilul se numește „groove”. Locul în care stă rândul hotărăște cine îl cântă:</p>
 		<ul>
-			<li>În antet sau între secțiuni, numește ritmul cântecului.</li>
-			<li>În interiorul unei grile, al unei strofe sau al unui refren, numește ritmul acelei secțiuni.</li>
+			<li>În antet sau între secțiuni, numește stilul cântecului.</li>
+			<li>În interiorul unei grile, al unei strofe sau al unui refren, numește stilul acelei secțiuni.</li>
 		</ul>
-		<p>O grilă fără rând de ritm cântă ritmul cântecului, iar o strofă sau un refren fără un astfel de rând îl cântă pe cel al grilei sale. Un ritm scris pentru altă indicație de măsură decât a grilei nu se cântă: în locul lui cântă ritmul automat al acelei indicații de măsură.</p>
+		<p>O grilă fără rând de stil cântă stilul cântecului, iar o strofă sau un refren fără un astfel de rând îl cântă pe cel al grilei sale. Un stil scris pentru altă indicație de măsură decât a grilei nu se cântă: în locul lui cântă stilul automat al acelei indicații de măsură.</p>
 
-		<h2 id="start-of-groove">Un ritm</h2>
+		<h2 id="start-of-groove">Un stil</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Fiecare rând de pistă și de fill dintre rândul de început și rândul de sfârșit ține de ritm. Un cântec poate conține oricâte ritmuri. Campfire le scrie sus, după detaliile cântecului.</p>
+		<p>Fiecare rând de pistă și de fill dintre rândul de început și rândul de sfârșit ține de stil. Un cântec poate conține oricâte stiluri. Campfire le scrie sus, după detaliile cântecului.</p>
 		<div class="table">
 		<table>
 			<thead>
 				<tr><th>Atribut</th><th>Valoare</th><th>Implicit</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Numele ritmului, prin care îl numește un rând de ritm.</td><td>Niciuna</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Numele stilului, prin care îl numește un rând de stil.</td><td>Niciuna</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Indicația de măsură pentru care sunt scrise pistele, cum ar fi <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>Cât de mult sunt întârziați pașii de pe contratimp: o zecimală de la 0, drept, până la 1, swing complet de triolet.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>Funcțiile pe care un program trebuie să le cunoască pentru a cânta ritmul, separate prin virgule. Campfire 6.0.0 nu definește niciuna.</td><td>Niciuna</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Funcțiile pe care un program trebuie să le cunoască pentru a cânta stilul, separate prin virgule. Campfire 6.0.0 nu definește niciuna.</td><td>Niciuna</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -300,7 +300,7 @@
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>În interiorul unei strofe sau al unui refren, acest rând numește grila peste care se cântă secțiunea: acompaniamentul cântă măsurile acelei grile în locul secțiunii. Un rând de ritm aflat imediat după el numește ritmul propriu al secțiunii.</p>
+		<p>În interiorul unei strofe sau al unui refren, acest rând numește grila peste care se cântă secțiunea: acompaniamentul cântă măsurile acelei grile în locul secțiunii. Un rând de stil aflat imediat după el numește stilul propriu al secțiunii.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -317,8 +317,8 @@
 			<li>Acordurile de deasupra versurilor nu cântă nimic ele însele: se aprind pe măsură ce se aud acordurile grilei.</li>
 		</ul>
 
-		<h2 id="built-in-grooves">Ritmuri predefinite</h2>
-		<p>Un rând de ritm numește un ritm predefinit prin id-ul lui, care cântă mereu același ritm.</p>
+		<h2 id="built-in-grooves">Stiluri predefinite</h2>
+		<p>Un rând de stil numește un stil predefinit prin id-ul lui, care cântă mereu același stil.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -350,14 +350,14 @@
 		</table>
 		</div>
 
-		<h2 id="files">Fișiere de ritm</h2>
-		<p>Un ritm salvat în bibliotecă este un fișier text cu extensia <em>.groove</em>, care conține un singur ritm, de la rândul de început până la rândul de sfârșit.</p>
+		<h2 id="files">Fișiere de stil</h2>
+		<p>Un stil salvat în bibliotecă este un fișier text cu extensia <em>.groove</em>, care conține un singur stil, de la rândul de început până la rândul de sfârșit.</p>
 
 		<h2 id="later-versions">Pentru alte programe</h2>
 		<p>Formatul nu are număr de versiune. Un program care scrie aceste fișiere respectă în schimb două reguli:</p>
 		<ul>
 			<li>Păstrează ce nu poți citi. Un atribut, un pas, un instrument sau o directivă pe care nu o cunoști se scrie înapoi așa cum era.</li>
-			<li>Un ritm al cărui <code>requires</code> numește o funcție pe care nu o cunoști este păstrat așa cum e scris și nu se cântă.</li>
+			<li>Un stil al cărui <code>requires</code> numește o funcție pe care nu o cunoști este păstrat așa cum e scris și nu se cântă.</li>
 		</ul>
 		<p>Atributele de după un <code>;</code> de la sfârșitul unei piste, modificatorii de după un pas, cum ar fi <code>x@60</code>, și grupurile dintre paranteze sunt rezervate: Campfire 6.0.0 le păstrează și încă nu le cântă.</p>
 		<p>Specificația completă, cu toate cazurile-limită, este <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md din depozitul aplicației</a>.</p>

@@ -65,7 +65,7 @@
 		}(document, location));
 	</script>
 	<title>Begleitformat – Campfire</title>
-	<meta name="description" content="Referenz der ChordPro-Direktiven, mit denen Campfire die Begleitspur eines Songs schreibt: Rhythmen, Spuren, Schritte, Fills und Abschnitte, die über ein Raster gesungen werden.">
+	<meta name="description" content="Referenz der ChordPro-Direktiven, mit denen Campfire die Begleitspur eines Songs schreibt: Stile, Spuren, Schritte, Fills und Abschnitte, die über ein Raster gesungen werden.">
 	<link rel="canonical" href="https://campfire-songbook.com/de/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -90,7 +90,7 @@
 	<meta property="og:locale" content="de_DE">
 	<meta property="og:url" content="https://campfire-songbook.com/de/support/backing-format/">
 	<meta property="og:title" content="Begleitformat – Campfire">
-	<meta property="og:description" content="Referenz der ChordPro-Direktiven, mit denen Campfire die Begleitspur eines Songs schreibt: Rhythmen, Spuren, Schritte, Fills und Abschnitte, die über ein Raster gesungen werden.">
+	<meta property="og:description" content="Referenz der ChordPro-Direktiven, mit denen Campfire die Begleitspur eines Songs schreibt: Stile, Spuren, Schritte, Fills und Abschnitte, die über ein Raster gesungen werden.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -202,9 +202,9 @@
 				<tr><th>Direktive</th><th>Was sie tut</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Nennt den Rhythmus, den der Song oder ein Abschnitt spielt.</td></tr>
-				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Öffnen und schließen einen Rhythmus: Name, Taktart und Swing.</td></tr>
-				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Das Muster eines Instruments in einem Rhythmus.</td></tr>
+				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Nennt den Stil, den der Song oder ein Abschnitt spielt.</td></tr>
+				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Öffnen und schließen einen Stil: Name, Taktart und Swing.</td></tr>
+				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Das Muster eines Instruments in einem Stil.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Was eine Spur im letzten Takt eines Abschnitts spielt.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Hält ein Raster von der Seite fern, damit es nur unter dem Songtext gespielt wird.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Nennt das Raster, über das eine Strophe oder ein Refrain gesungen wird.</td></tr>
@@ -213,30 +213,30 @@
 		</div>
 		<p>Die Takte selbst sind ein normales ChordPro-Raster zwischen <code>{start_of_grid}</code> und <code>{end_of_grid}</code>, beschrieben in der <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Raster-Referenz von ChordPro</a>. Tempo und Taktart sind <code>{tempo}</code> und <code>{time}</code> des Songs: 120 und 4/4, wo er keine hat.</p>
 
-		<h2 id="groove">Einen Rhythmus zum Spielen nennen</h2>
+		<h2 id="groove">Einen Stil zum Spielen nennen</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
-		<p>Der Name ist der eines Rhythmus, der in derselben Datei steht, oder die ID eines <a href="#built-in-grooves">mitgelieferten Rhythmus</a>, etwa <code>boom-chuck</code>. Wo die Zeile steht, entscheidet, was ihn spielt:</p>
+		<p>Der Name ist der eines Stils, der in derselben Datei steht, oder die ID eines <a href="#built-in-grooves">mitgelieferten Stils</a>, etwa <code>boom-chuck</code>. In den Zeilen der Datei heißt ein Stil „groove“. Wo die Zeile steht, entscheidet, was ihn spielt:</p>
 		<ul>
-			<li>Im Kopf der Datei oder zwischen Abschnitten nennt sie den Rhythmus des Songs.</li>
-			<li>In einem Raster oder in einer Strophe oder einem Refrain nennt sie den Rhythmus dieses Abschnitts.</li>
+			<li>Im Kopf der Datei oder zwischen Abschnitten nennt sie den Stil des Songs.</li>
+			<li>In einem Raster oder in einer Strophe oder einem Refrain nennt sie den Stil dieses Abschnitts.</li>
 		</ul>
-		<p>Ein Raster ohne Rhythmus-Zeile spielt den Rhythmus des Songs, und eine Strophe oder ein Refrain ohne eine spielt den seines Rasters. Ein Rhythmus, der für eine andere Taktart als die des Rasters geschrieben ist, wird nicht gespielt: An seiner Stelle spielt der automatische Rhythmus dieser Taktart.</p>
+		<p>Ein Raster ohne Stil-Zeile spielt den Stil des Songs, und eine Strophe oder ein Refrain ohne eine spielt den seines Rasters. Ein Stil, der für eine andere Taktart als die des Rasters geschrieben ist, wird nicht gespielt: An seiner Stelle spielt der automatische Stil dieser Taktart.</p>
 
-		<h2 id="start-of-groove">Ein Rhythmus</h2>
+		<h2 id="start-of-groove">Ein Stil</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Jede Spur- und Fill-Zeile zwischen der Startzeile und der Endzeile gehört zum Rhythmus. Ein Song kann beliebig viele Rhythmen enthalten. Campfire schreibt sie an den Anfang, nach den Details des Songs.</p>
+		<p>Jede Spur- und Fill-Zeile zwischen der Startzeile und der Endzeile gehört zum Stil. Ein Song kann beliebig viele Stile enthalten. Campfire schreibt sie an den Anfang, nach den Details des Songs.</p>
 		<div class="table">
 		<table>
 			<thead>
 				<tr><th>Attribut</th><th>Wert</th><th>Standard</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Der Name des Rhythmus, mit dem eine Rhythmus-Zeile ihn nennt.</td><td>Keiner</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Der Name des Stils, mit dem eine Stil-Zeile ihn nennt.</td><td>Keiner</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Die Taktart, für die die Spuren geschrieben sind, etwa <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>Wie weit die Schritte auf den Off-Beats nach hinten verschoben werden: eine Dezimalzahl von 0, gerade, bis 1, volles Triolen-Feeling.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>Die Funktionen, die ein Programm kennen muss, um den Rhythmus zu spielen, durch Kommas getrennt. Campfire 6.0.0 definiert keine.</td><td>Keiner</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Die Funktionen, die ein Programm kennen muss, um den Stil zu spielen, durch Kommas getrennt. Campfire 6.0.0 definiert keine.</td><td>Keiner</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -300,7 +300,7 @@
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>In einer Strophe oder einem Refrain nennt diese Zeile das Raster, über das der Abschnitt gesungen wird: Die Begleitung spielt die Takte dieses Rasters an der Stelle des Abschnitts. Eine Rhythmus-Zeile direkt danach nennt den eigenen Rhythmus des Abschnitts.</p>
+		<p>In einer Strophe oder einem Refrain nennt diese Zeile das Raster, über das der Abschnitt gesungen wird: Die Begleitung spielt die Takte dieses Rasters an der Stelle des Abschnitts. Eine Stil-Zeile direkt danach nennt den eigenen Stil des Abschnitts.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -317,8 +317,8 @@
 			<li>Die Akkorde über dem Text spielen selbst nichts: Sie leuchten auf, wenn die Akkorde des Rasters zu hören sind.</li>
 		</ul>
 
-		<h2 id="built-in-grooves">Mitgelieferte Rhythmen</h2>
-		<p>Eine Rhythmus-Zeile nennt einen mitgelieferten Rhythmus über seine ID, die immer denselben Rhythmus spielt.</p>
+		<h2 id="built-in-grooves">Mitgelieferte Stile</h2>
+		<p>Eine Stil-Zeile nennt einen mitgelieferten Stil über seine ID, die immer denselben Stil spielt.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -350,14 +350,14 @@
 		</table>
 		</div>
 
-		<h2 id="files">Rhythmus-Dateien</h2>
-		<p>Ein in der Bibliothek gespeicherter Rhythmus ist eine Textdatei mit der Endung <em>.groove</em>, die einen Rhythmus enthält, von seiner Startzeile bis zu seiner Endzeile.</p>
+		<h2 id="files">Stil-Dateien</h2>
+		<p>Ein in der Bibliothek gespeicherter Stil ist eine Textdatei mit der Endung <em>.groove</em>, die einen Stil enthält, von seiner Startzeile bis zu seiner Endzeile.</p>
 
 		<h2 id="later-versions">Für andere Programme</h2>
 		<p>Das Format hat keine Versionsnummer. Ein Programm, das diese Dateien schreibt, hält sich stattdessen an zwei Regeln:</p>
 		<ul>
 			<li>Behalte, was du nicht lesen kannst. Ein Attribut, ein Schritt, ein Instrument oder eine Direktive, die du nicht kennst, wird so zurückgeschrieben, wie es war.</li>
-			<li>Ein Rhythmus, dessen <code>requires</code> eine Funktion nennt, die du nicht kennst, wird so behalten, wie er geschrieben ist, und nicht gespielt.</li>
+			<li>Ein Stil, dessen <code>requires</code> eine Funktion nennt, die du nicht kennst, wird so behalten, wie er geschrieben ist, und nicht gespielt.</li>
 		</ul>
 		<p>Attribute nach einem <code>;</code> am Ende einer Spur, Zusätze nach einem Schritt wie <code>x@60</code> und Gruppen in Klammern sind reserviert: Campfire 6.0.0 behält sie und spielt sie noch nicht.</p>
 		<p>Die vollständige Spezifikation mit allen Sonderfällen ist <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md im Repository der App</a>.</p>

@@ -65,7 +65,7 @@
 		}(document, location));
 	</script>
 	<title>Kíséretformátum – Campfire</title>
-	<meta name="description" content="Azoknak a ChordPro-direktíváknak a referenciája, amelyekkel a Campfire egy dal kísérősávját leírja: ritmusok, sávok, lépések, átvezetések és rácsra énekelt szakaszok.">
+	<meta name="description" content="Azoknak a ChordPro-direktíváknak a referenciája, amelyekkel a Campfire egy dal kísérősávját leírja: stílusok, sávok, lépések, átvezetések és rácsra énekelt szakaszok.">
 	<link rel="canonical" href="https://campfire-songbook.com/hu/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -90,7 +90,7 @@
 	<meta property="og:locale" content="hu_HU">
 	<meta property="og:url" content="https://campfire-songbook.com/hu/support/backing-format/">
 	<meta property="og:title" content="Kíséretformátum – Campfire">
-	<meta property="og:description" content="Azoknak a ChordPro-direktíváknak a referenciája, amelyekkel a Campfire egy dal kísérősávját leírja: ritmusok, sávok, lépések, átvezetések és rácsra énekelt szakaszok.">
+	<meta property="og:description" content="Azoknak a ChordPro-direktíváknak a referenciája, amelyekkel a Campfire egy dal kísérősávját leírja: stílusok, sávok, lépések, átvezetések és rácsra énekelt szakaszok.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -202,9 +202,9 @@
 				<tr><th>Direktíva</th><th>Mit csinál</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Megnevezi azt a ritmust, amelyet a dal vagy egy szakasz játszik.</td></tr>
-				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Megnyit és lezár egy ritmust: a nevét, az ütemmutatóját és a swingjét.</td></tr>
-				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Egy hangszer mintája egy ritmusban.</td></tr>
+				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Megnevezi azt a stílust, amelyet a dal vagy egy szakasz játszik.</td></tr>
+				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Megnyit és lezár egy stílust: a nevét, az ütemmutatóját és a swingjét.</td></tr>
+				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Egy hangszer mintája egy stílusban.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Amit egy sáv egy szakasz utolsó ütemében játszik.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Nem engedi megjelenni a rácsot az oldalon, így az csak dalszöveg alatt szól.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Megnevezi azt a rácsot, amelyre egy versszakot vagy refrént énekelnek.</td></tr>
@@ -213,30 +213,30 @@
 		</div>
 		<p>Maguk az ütemek szabványos ChordPro-rácsot alkotnak a <code>{start_of_grid}</code> és az <code>{end_of_grid}</code> között, ahogy <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">a ChordPro rácsreferenciája</a> leírja. A tempó és az ütemmutató a dal <code>{tempo}</code> és <code>{time}</code> értéke: 120 és 4/4, ha a dalban nincs megadva.</p>
 
-		<h2 id="groove">A játszandó ritmus megnevezése</h2>
+		<h2 id="groove">A játszandó stílus megnevezése</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
-		<p>A név egy ugyanabban a fájlban leírt ritmus neve, vagy egy <a href="#built-in-grooves">beépített ritmus</a> azonosítója, például <code>boom-chuck</code>. Az, hogy a sor hol áll, eldönti, mi játssza:</p>
+		<p>A név egy ugyanabban a fájlban leírt stílus neve, vagy egy <a href="#built-in-grooves">beépített stílus</a> azonosítója, például <code>boom-chuck</code>. A fájl soraiban a stílus neve „groove”. Az, hogy a sor hol áll, eldönti, mi játssza:</p>
 		<ul>
-			<li>A fejlécben vagy szakaszok között a dal ritmusát nevezi meg.</li>
-			<li>Egy rácson, versszakon vagy refrénen belül annak a szakasznak a ritmusát nevezi meg.</li>
+			<li>A fejlécben vagy szakaszok között a dal stílusát nevezi meg.</li>
+			<li>Egy rácson, versszakon vagy refrénen belül annak a szakasznak a stílusát nevezi meg.</li>
 		</ul>
-		<p>Az a rács, amelyben nincs ritmussor, a dal ritmusát játssza, az a versszak vagy refrén pedig, amelyben nincs, a rácsáét. A rácsétól eltérő ütemmutatóra írt ritmus nem szólal meg: helyette az adott ütemmutató automatikus ritmusa szól.</p>
+		<p>Az a rács, amelyben nincs stílussor, a dal stílusát játssza, az a versszak vagy refrén pedig, amelyben nincs, a rácsáét. A rácsétól eltérő ütemmutatóra írt stílus nem szólal meg: helyette az adott ütemmutató automatikus stílusa szól.</p>
 
-		<h2 id="start-of-groove">Egy ritmus</h2>
+		<h2 id="start-of-groove">Egy stílus</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>A kezdősor és a zárósor közötti minden sáv- és átvezetéssor a ritmushoz tartozik. Egy dalban akárhány ritmus lehet. A Campfire a fájl elejére írja őket, a dal adatai után.</p>
+		<p>A kezdősor és a zárósor közötti minden sáv- és átvezetéssor a stílushoz tartozik. Egy dalban akárhány stílus lehet. A Campfire a fájl elejére írja őket, a dal adatai után.</p>
 		<div class="table">
 		<table>
 			<thead>
 				<tr><th>Attribútum</th><th>Érték</th><th>Alapértelmezés</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>A ritmus neve, amellyel egy ritmussor megnevezi.</td><td>Nincs</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>A stílus neve, amellyel egy stílussor megnevezi.</td><td>Nincs</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Az ütemmutató, amelyre a sávok íródtak, például <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>Mennyivel kerülnek későbbre a súlytalan lépések: tizedes szám 0-tól, ami egyenes, 1-ig, ami teljes triolás lüktetés.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>Azok a funkciók, amelyeket egy programnak ismernie kell a ritmus lejátszásához, vesszővel elválasztva. A Campfire 6.0.0 egyet sem határoz meg.</td><td>Nincs</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Azok a funkciók, amelyeket egy programnak ismernie kell a stílus lejátszásához, vesszővel elválasztva. A Campfire 6.0.0 egyet sem határoz meg.</td><td>Nincs</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -300,7 +300,7 @@
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>Versszakon vagy refrénen belül ez a sor megnevezi azt a rácsot, amelyre a szakaszt éneklik: a kíséret annak a rácsnak az ütemeit játssza a szakasz helyén. A közvetlenül utána álló ritmussor a szakasz saját ritmusát nevezi meg.</p>
+		<p>Versszakon vagy refrénen belül ez a sor megnevezi azt a rácsot, amelyre a szakaszt éneklik: a kíséret annak a rácsnak az ütemeit játssza a szakasz helyén. A közvetlenül utána álló stílussor a szakasz saját stílusát nevezi meg.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -317,8 +317,8 @@
 			<li>A dalszöveg fölötti akkordok maguk semmit sem játszanak: akkor látszanak kiemelve, amikor a rács akkordjai megszólalnak.</li>
 		</ul>
 
-		<h2 id="built-in-grooves">Beépített ritmusok</h2>
-		<p>Egy ritmussor az azonosítójával nevez meg egy beépített ritmust, amely mindig ugyanazt a ritmust játssza.</p>
+		<h2 id="built-in-grooves">Beépített stílusok</h2>
+		<p>Egy stílussor az azonosítójával nevez meg egy beépített stílust, amely mindig ugyanazt a stílust játssza.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -350,14 +350,14 @@
 		</table>
 		</div>
 
-		<h2 id="files">Ritmusfájlok</h2>
-		<p>A könyvtárba mentett ritmus egy <em>.groove</em> végződésű szövegfájl, amely egyetlen ritmust tartalmaz, a kezdősorától a zárósoráig.</p>
+		<h2 id="files">Stílusfájlok</h2>
+		<p>A könyvtárba mentett stílus egy <em>.groove</em> végződésű szövegfájl, amely egyetlen stílust tartalmaz, a kezdősorától a zárósoráig.</p>
 
 		<h2 id="later-versions">Más programoknak</h2>
 		<p>A formátumnak nincs verziószáma. Az a program, amely ilyen fájlokat ír, ehelyett két szabályt követ:</p>
 		<ul>
 			<li>Tartsd meg, amit nem tudsz olvasni. Az ismeretlen attribútumot, lépést, hangszert vagy direktívát úgy kell visszaírni, ahogy volt.</li>
-			<li>Az a ritmus, amelynek a <code>requires</code> attribútuma számodra ismeretlen funkciót nevez meg, úgy marad meg, ahogy le van írva, és nem szólal meg.</li>
+			<li>Az a stílus, amelynek a <code>requires</code> attribútuma számodra ismeretlen funkciót nevez meg, úgy marad meg, ahogy le van írva, és nem szólal meg.</li>
 		</ul>
 		<p>A sáv végén <code>;</code> után álló attribútumok, a lépés utáni módosítók, például <code>x@60</code>, és a zárójeles csoportok fenntartottak: a Campfire 6.0.0 megtartja őket, de még nem játssza le.</p>
 		<p>A teljes specifikáció, minden szélső esettel, <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">az alkalmazás repójában, a BACKING_FORMAT.md fájlban</a> található.</p>

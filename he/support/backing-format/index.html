@@ -65,7 +65,7 @@
 		}(document, location));
 	</script>
 	<title>פורמט הליווי – Campfire</title>
-	<meta name="description" content="מדריך עזר להנחיות ChordPro שבהן Campfire כותב את רצועת הליווי של שיר: קצבים, ערוצים, צעדים, מילויים וקטעים שמושרים על טבלה.">
+	<meta name="description" content="מדריך עזר להנחיות ChordPro שבהן Campfire כותב את רצועת הליווי של שיר: סגנונות, ערוצים, צעדים, מילויים וקטעים שמושרים על טבלה.">
 	<link rel="canonical" href="https://campfire-songbook.com/he/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -90,7 +90,7 @@
 	<meta property="og:locale" content="he_IL">
 	<meta property="og:url" content="https://campfire-songbook.com/he/support/backing-format/">
 	<meta property="og:title" content="פורמט הליווי – Campfire">
-	<meta property="og:description" content="מדריך עזר להנחיות ChordPro שבהן Campfire כותב את רצועת הליווי של שיר: קצבים, ערוצים, צעדים, מילויים וקטעים שמושרים על טבלה.">
+	<meta property="og:description" content="מדריך עזר להנחיות ChordPro שבהן Campfire כותב את רצועת הליווי של שיר: סגנונות, ערוצים, צעדים, מילויים וקטעים שמושרים על טבלה.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -202,9 +202,9 @@
 				<tr><th>הנחיה</th><th>מה היא עושה</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>מציינת את הקצב שהשיר, או קטע אחד, מתנגן בו.</td></tr>
-				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>פותחות וסוגרות קצב: השם, המשקל והסווינג שלו.</td></tr>
-				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>התבנית של כלי אחד בקצב.</td></tr>
+				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>מציינת את הסגנון שהשיר, או קטע אחד, מתנגן בו.</td></tr>
+				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>פותחות וסוגרות סגנון: השם, המשקל והסווינג שלו.</td></tr>
+				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>התבנית של כלי אחד בסגנון.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>מה שערוץ מנגן בתיבה האחרונה של קטע.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>משאירה טבלה מחוץ לעמוד, כדי שתתנגן רק מתחת למילים.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>מציינת את הטבלה שעליה מושרים בית או פזמון.</td></tr>
@@ -213,30 +213,30 @@
 		</div>
 		<p>התיבות עצמן הן טבלת ChordPro רגילה, בין <code>{start_of_grid}</code> ל־<code>{end_of_grid}</code>, שמתוארת ב<a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">מדריך הטבלאות של ChordPro</a>. הטמפו והמשקל הם <code>{tempo}</code> ו־<code>{time}</code> של השיר: 120 ו־4/4 כשאין לו כאלה.</p>
 
-		<h2 id="groove">ציון הקצב שמתנגן</h2>
+		<h2 id="groove">ציון הסגנון שמתנגן</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
-		<p>השם הוא של קצב שכתוב באותו קובץ, או המזהה של <a href="#built-in-grooves">קצב מובנה</a>, כמו <code>boom-chuck</code>. המקום של השורה קובע מה מתנגן בו:</p>
+		<p>השם הוא של סגנון שכתוב באותו קובץ, או המזהה של <a href="#built-in-grooves">סגנון מובנה</a>, כמו <code>boom-chuck</code>. בשורות הקובץ הסגנון נקרא “groove”. המקום של השורה קובע מה מתנגן בו:</p>
 		<ul>
-			<li>בראש הקובץ, או בין קטעים, היא מציינת את הקצב של השיר.</li>
-			<li>בתוך טבלה, או בתוך בית או פזמון, היא מציינת את הקצב של הקטע הזה.</li>
+			<li>בראש הקובץ, או בין קטעים, היא מציינת את הסגנון של השיר.</li>
+			<li>בתוך טבלה, או בתוך בית או פזמון, היא מציינת את הסגנון של הקטע הזה.</li>
 		</ul>
-		<p>טבלה בלי שורת קצב מתנגנת בקצב של השיר, ובית או פזמון בלי שורה כזו מתנגנים בקצב של הטבלה שלהם. קצב שנכתב למשקל אחר משל הטבלה לא מתנגן: במקומו מתנגן הקצב האוטומטי של אותו משקל.</p>
+		<p>טבלה בלי שורת סגנון מתנגנת בסגנון של השיר, ובית או פזמון בלי שורה כזו מתנגנים בסגנון של הטבלה שלהם. סגנון שנכתב למשקל אחר משל הטבלה לא מתנגן: במקומו מתנגן הסגנון האוטומטי של אותו משקל.</p>
 
-		<h2 id="start-of-groove">קצב</h2>
+		<h2 id="start-of-groove">סגנון</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>כל שורת ערוץ ומילוי בין שורת הפתיחה לשורת הסיום שייכת לקצב. שיר יכול להכיל כמה קצבים שרוצים. Campfire כותב אותם בראש הקובץ, אחרי פרטי השיר.</p>
+		<p>כל שורת ערוץ ומילוי בין שורת הפתיחה לשורת הסיום שייכת לסגנון. שיר יכול להכיל כמה סגנונות שרוצים. Campfire כותב אותם בראש הקובץ, אחרי פרטי השיר.</p>
 		<div class="table">
 		<table>
 			<thead>
 				<tr><th>מאפיין</th><th>ערך</th><th>ברירת מחדל</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>שם הקצב, שלפיו שורת קצב מציינת אותו.</td><td>אין</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>שם הסגנון, שלפיו שורת סגנון מציינת אותו.</td><td>אין</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>המשקל שעבורו נכתבו הערוצים, כמו <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>כמה מאחרים את הצעדים שמחוץ לפעמה: מספר עשרוני מ־0, ישר, עד 1, תחושת טריולות מלאה.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>התכונות שתוכנה חייבת להכיר כדי לנגן את הקצב, מופרדות בפסיקים. Campfire 6.0.0 לא מגדיר אף אחת.</td><td>אין</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>התכונות שתוכנה חייבת להכיר כדי לנגן את הסגנון, מופרדות בפסיקים. Campfire 6.0.0 לא מגדיר אף אחת.</td><td>אין</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -300,7 +300,7 @@
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>בתוך בית או פזמון, השורה הזו מציינת את הטבלה שעליה הקטע מושר: הליווי מנגן את התיבות של הטבלה הזו במקום של הקטע. שורת קצב מיד אחריה מציינת את הקצב של הקטע עצמו.</p>
+		<p>בתוך בית או פזמון, השורה הזו מציינת את הטבלה שעליה הקטע מושר: הליווי מנגן את התיבות של הטבלה הזו במקום של הקטע. שורת סגנון מיד אחריה מציינת את הסגנון של הקטע עצמו.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -317,8 +317,8 @@
 			<li>האקורדים שמעל המילים לא מנגנים כלום בעצמם: הם מוארים כשהאקורדים של הטבלה נשמעים.</li>
 		</ul>
 
-		<h2 id="built-in-grooves">קצבים מובנים</h2>
-		<p>שורת קצב מציינת קצב מובנה לפי המזהה שלו, שתמיד מנגן את אותו קצב.</p>
+		<h2 id="built-in-grooves">סגנונות מובנים</h2>
+		<p>שורת סגנון מציינת סגנון מובנה לפי המזהה שלו, שתמיד מנגן את אותו סגנון.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -350,14 +350,14 @@
 		</table>
 		</div>
 
-		<h2 id="files">קובצי קצב</h2>
-		<p>קצב שנשמר בספרייה הוא קובץ טקסט עם הסיומת <em>.groove</em>, שמכיל קצב אחד, משורת הפתיחה שלו ועד שורת הסיום שלו.</p>
+		<h2 id="files">קובצי סגנון</h2>
+		<p>סגנון שנשמר בספרייה הוא קובץ טקסט עם הסיומת <em>.groove</em>, שמכיל סגנון אחד, משורת הפתיחה שלו ועד שורת הסיום שלו.</p>
 
 		<h2 id="later-versions">לתוכנות אחרות</h2>
 		<p>לפורמט אין מספר גרסה. במקום זה, תוכנה שכותבת את הקבצים האלה פועלת לפי שני כללים:</p>
 		<ul>
 			<li>שמרו את מה שאתם לא יודעים לקרוא. מאפיין, צעד, כלי או הנחיה שאתם לא מכירים נכתבים בחזרה כמו שהיו.</li>
-			<li>קצב שה־<code>requires</code> שלו מציין תכונה שאתם לא מכירים נשמר כפי שנכתב ולא מתנגן.</li>
+			<li>סגנון שה־<code>requires</code> שלו מציין תכונה שאתם לא מכירים נשמר כפי שנכתב ולא מתנגן.</li>
 		</ul>
 		<p>מאפיינים אחרי <code>;</code> בסוף ערוץ, תוספות אחרי צעד כמו <code>x@60</code>, וקבוצות בסוגריים שמורים לשימוש עתידי: Campfire 6.0.0 שומר אותם ועדיין לא מנגן אותם.</p>
 		<p>המפרט המלא, עם כל מקרי הקצה, נמצא ב<a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">קובץ BACKING_FORMAT.md במאגר של האפליקציה</a>.</p>

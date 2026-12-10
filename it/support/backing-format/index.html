@@ -65,7 +65,7 @@
 		}(document, location));
 	</script>
 	<title>Formato delle basi – Campfire</title>
-	<meta name="description" content="Riferimento delle direttive ChordPro con cui Campfire scrive la base di accompagnamento di una canzone: ritmi, tracce, passi, fill e sezioni cantate su una griglia.">
+	<meta name="description" content="Riferimento delle direttive ChordPro con cui Campfire scrive la base di accompagnamento di una canzone: stili, tracce, passi, fill e sezioni cantate su una griglia.">
 	<link rel="canonical" href="https://campfire-songbook.com/it/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -90,7 +90,7 @@
 	<meta property="og:locale" content="it_IT">
 	<meta property="og:url" content="https://campfire-songbook.com/it/support/backing-format/">
 	<meta property="og:title" content="Formato delle basi – Campfire">
-	<meta property="og:description" content="Riferimento delle direttive ChordPro con cui Campfire scrive la base di accompagnamento di una canzone: ritmi, tracce, passi, fill e sezioni cantate su una griglia.">
+	<meta property="og:description" content="Riferimento delle direttive ChordPro con cui Campfire scrive la base di accompagnamento di una canzone: stili, tracce, passi, fill e sezioni cantate su una griglia.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -202,9 +202,9 @@
 				<tr><th>Direttiva</th><th>Cosa fa</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Indica il ritmo che suona la canzone, o una sezione.</td></tr>
-				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Aprono e chiudono un ritmo: nome, indicazione di tempo e swing.</td></tr>
-				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Il pattern di uno strumento in un ritmo.</td></tr>
+				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Indica lo stile che suona la canzone, o una sezione.</td></tr>
+				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Aprono e chiudono uno stile: nome, indicazione di tempo e swing.</td></tr>
+				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Il pattern di uno strumento in uno stile.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Ciò che una traccia suona nell’ultima battuta di una sezione.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Tiene una griglia fuori dalla pagina, perché suoni solo sotto il testo.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Indica la griglia su cui viene cantata una strofa o un ritornello.</td></tr>
@@ -213,30 +213,30 @@
 		</div>
 		<p>Le battute sono una normale griglia ChordPro, tra <code>{start_of_grid}</code> e <code>{end_of_grid}</code>, descritta nel <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">riferimento delle griglie di ChordPro</a>. Il tempo e l’indicazione di tempo sono <code>{tempo}</code> e <code>{time}</code> della canzone: 120 e 4/4 dove non li ha.</p>
 
-		<h2 id="groove">Indicare un ritmo da suonare</h2>
+		<h2 id="groove">Indicare uno stile da suonare</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
-		<p>Il nome è quello di un ritmo scritto nello stesso file, o l’id di un <a href="#built-in-grooves">ritmo incluso</a>, come <code>boom-chuck</code>. La posizione della riga decide chi lo suona:</p>
+		<p>Il nome è quello di uno stile scritto nello stesso file, o l’id di uno <a href="#built-in-grooves">stile incluso</a>, come <code>boom-chuck</code>. Nelle righe del file lo stile si chiama «groove». La posizione della riga decide chi lo suona:</p>
 		<ul>
-			<li>Nell’intestazione, o tra le sezioni, indica il ritmo della canzone.</li>
-			<li>Dentro una griglia, o dentro una strofa o un ritornello, indica il ritmo di quella sezione.</li>
+			<li>Nell’intestazione, o tra le sezioni, indica lo stile della canzone.</li>
+			<li>Dentro una griglia, o dentro una strofa o un ritornello, indica lo stile di quella sezione.</li>
 		</ul>
-		<p>Una griglia senza riga del ritmo suona il ritmo della canzone, e una strofa o un ritornello che non ne ha suona quello della sua griglia. Un ritmo scritto per un’indicazione di tempo diversa da quella della griglia non viene suonato: al suo posto suona il ritmo automatico di quell’indicazione di tempo.</p>
+		<p>Una griglia senza riga dello stile suona lo stile della canzone, e una strofa o un ritornello che non ne ha suona quello della sua griglia. Uno stile scritto per un’indicazione di tempo diversa da quella della griglia non viene suonato: al suo posto suona lo stile automatico di quell’indicazione di tempo.</p>
 
-		<h2 id="start-of-groove">Un ritmo</h2>
+		<h2 id="start-of-groove">Uno stile</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_groove}</code></pre>
-		<p>Ogni riga di traccia e di fill tra la riga di apertura e la riga di chiusura appartiene al ritmo. Una canzone può contenere un numero qualsiasi di ritmi. Campfire li scrive in cima, dopo i dettagli della canzone.</p>
+		<p>Ogni riga di traccia e di fill tra la riga di apertura e la riga di chiusura appartiene allo stile. Una canzone può contenere un numero qualsiasi di stili. Campfire li scrive in cima, dopo i dettagli della canzone.</p>
 		<div class="table">
 		<table>
 			<thead>
 				<tr><th>Attributo</th><th>Valore</th><th>Predefinito</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Il nome del ritmo, con cui una riga del ritmo lo indica.</td><td>Nessuno</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Il nome dello stile, con cui una riga dello stile lo indica.</td><td>Nessuno</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>L’indicazione di tempo per cui sono scritte le tracce, come <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>Di quanto vengono ritardati i passi in levare: un decimale da 0, dritto, a 1, andamento pienamente terzinato.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>Le funzionalità che un programma deve conoscere per suonare il ritmo, separate da virgole. Campfire 6.0.0 non ne definisce nessuna.</td><td>Nessuno</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Le funzionalità che un programma deve conoscere per suonare lo stile, separate da virgole. Campfire 6.0.0 non ne definisce nessuna.</td><td>Nessuno</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -300,7 +300,7 @@
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>Dentro una strofa o un ritornello, questa riga indica la griglia su cui viene cantata la sezione: la base suona le battute di quella griglia al posto della sezione. Una riga del ritmo subito dopo indica il ritmo proprio della sezione.</p>
+		<p>Dentro una strofa o un ritornello, questa riga indica la griglia su cui viene cantata la sezione: la base suona le battute di quella griglia al posto della sezione. Una riga dello stile subito dopo indica lo stile proprio della sezione.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -317,8 +317,8 @@
 			<li>Gli accordi sopra il testo non suonano nulla da soli: si illuminano man mano che si sentono gli accordi della griglia.</li>
 		</ul>
 
-		<h2 id="built-in-grooves">Ritmi inclusi</h2>
-		<p>Una riga del ritmo indica un ritmo incluso con il suo id, che suona sempre lo stesso ritmo.</p>
+		<h2 id="built-in-grooves">Stili inclusi</h2>
+		<p>Una riga dello stile indica uno stile incluso con il suo id, che suona sempre lo stesso stile.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -350,14 +350,14 @@
 		</table>
 		</div>
 
-		<h2 id="files">File dei ritmi</h2>
-		<p>Un ritmo salvato nella libreria è un file di testo che termina in <em>.groove</em> e contiene un solo ritmo, dalla riga di apertura alla riga di chiusura.</p>
+		<h2 id="files">File degli stili</h2>
+		<p>Uno stile salvato nella libreria è un file di testo che termina in <em>.groove</em> e contiene un solo stile, dalla riga di apertura alla riga di chiusura.</p>
 
 		<h2 id="later-versions">Per altri programmi</h2>
 		<p>Il formato non ha un numero di versione. Un programma che scrive questi file segue invece due regole:</p>
 		<ul>
 			<li>Conserva ciò che non sai leggere. Un attributo, un passo, uno strumento o una direttiva che non conosci viene riscritto com’era.</li>
-			<li>Un ritmo il cui <code>requires</code> indica una funzionalità che non conosci viene conservato così com’è scritto e non viene suonato.</li>
+			<li>Uno stile il cui <code>requires</code> indica una funzionalità che non conosci viene conservato così com’è scritto e non viene suonato.</li>
 		</ul>
 		<p>Gli attributi dopo un <code>;</code> alla fine di una traccia, i modificatori dopo un passo come <code>x@60</code> e i gruppi tra parentesi sono riservati: Campfire 6.0.0 li conserva e non li suona ancora.</p>
 		<p>La specifica completa, con tutti i casi limite, è <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md nel repository dell’app</a>.</p>
