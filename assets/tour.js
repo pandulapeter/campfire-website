@@ -125,7 +125,38 @@ function qrSVG(text) {
 	var offset = 0;
 	function keyIndex() { return (idx[songKey.charAt(0)] + offset + 24) % 12; }
 	function spell(i) { return ([5, 10, 3, 8, 1].indexOf(keyIndex()) !== -1 ? flats : sharps)[(i + 24) % 12]; }
-	function tr(chord) { var m = /^([A-G])([#b]?)(.*)$/.exec(chord); return spell(idx[m[1]] + (m[2] === "#" ? 1 : m[2] === "b" ? -1 : 0) + offset) + m[3]; }
+	// A chord as the song page shows it: transposed, in the notation picked. Letters, German (H for B, B for B♭), and Latin
+	// (Do, Re, Mi) name the note; Nashville numbers, Roman numerals, and Sargam count from the key's own note, so they stay
+	// the same whatever the transposition. As in the app, a number's minor is a minus, a numeral's is its small letters,
+	// and Sargam's komal swaras are in small letters.
+	var chordNotation = "standard";
+	var notations = [["standard", "Letters"], ["german", "German"], ["latin", "Latin"], ["nashville", "Nashville"], ["roman", "Roman"], ["sargam", "Sargam"]];
+	var latinNames = { C: "Do", D: "Re", E: "Mi", F: "Fa", G: "Sol", A: "La", B: "Si" };
+	var degreeNames = ["1", "♭2", "2", "♭3", "3", "4", "♯4", "5", "♭6", "6", "♭7", "7"], numeralNames = ["I", "♭II", "II", "♭III", "III", "IV", "♯IV", "V", "♭VI", "VI", "♭VII", "VII"];
+	var swaraNames = ["Sa", "re", "Re", "ga", "Ga", "Ma", "Ma♯", "Pa", "dha", "Dha", "ni", "Ni"];
+	function pitch(name) { return idx[name.charAt(0)] + (name.charAt(1) === "#" ? 1 : name.charAt(1) === "b" ? -1 : 0); }
+	function tr(chord) {
+		var m = /^([A-G][#b]?)(.*?)(?:\/([A-G][#b]?))?$/.exec(chord), root = m[1], rest = m[2], bass = m[3], home = pitch(songKey);
+		function step(name) { return (pitch(name) - home + 24) % 12; }
+		function note(name) {
+			var n = spell(pitch(name) + offset);
+			return chordNotation === "german" ? (n === "B" ? "H" : n === "B♭" ? "B" : n) : chordNotation === "latin" ? latinNames[n.charAt(0)] + n.slice(1) : n;
+		}
+		if (chordNotation === "sargam") return swaraNames[step(root)] + rest + (bass ? "/" + swaraNames[step(bass)] : "");
+		if (chordNotation === "nashville" || chordNotation === "roman") {
+			var after = bass ? "/" + degreeNames[step(bass)] : "", quality = (rest.match(/^(?:min|mi|m(?!aj)|-|dim|°|ø|aug|\+)/) || [""])[0];
+			rest = rest.slice(quality.length);
+			var minor = /^(?:min|mi|m|-)$/.test(quality);
+			if (chordNotation === "nashville") return degreeNames[step(root)] + (minor ? "-" : "") + (quality && !minor ? quality + rest : rest) + after;
+			var numeral = numeralNames[step(root)];
+			if (minor) return numeral.toLowerCase() + rest + after;
+			if (quality === "dim" || quality === "°") return numeral.toLowerCase() + "°" + rest + after;
+			if (quality === "ø") return numeral.toLowerCase() + "ø" + rest + after;
+			if (quality === "aug" || quality === "+") return numeral + "+" + rest + after;
+			return numeral + rest + after;
+		}
+		return note(root) + rest + (bass ? "/" + note(bass) : "");
+	}
 
 	// ---------- Guitar chord shapes: the first, default shape of each chord in the app's table ----------
 	var ascii = ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"], asciiSharp = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"], asciiFlat = ["C", "Db", "D", "Eb", "E", "F", "Gb", "G", "Ab", "A", "Bb", "B"];
@@ -804,7 +835,8 @@ function qrSVG(text) {
 		var key = ch.dataset.key, tab = ch.dataset.tab;
 		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">Drag the chords</p><div class="ld-line" id="ld-line"></div><div class="ld-foot"><p class="hint" id="ld-hint"></p><button type="button" class="lbtn primary" id="ld-save">' + UI.save + '</button></div>', bind: bindEditor };
 		if (key === "read") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">Text size</p><div class="loupe-row">' + lbtn("size-", "A−") + '<span class="lval" id="lv">' + Math.round(textSizes[sizeIndex] * 100) + '%<small>' + textCols() + '</small></span>' + lbtn("size+", "A+") + '</div>' };
-		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">Transpose</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">Key of <b>' + keyName(spell(keyIndex())) + '</b><small>' + (offset ? "Written in " + keyName(meta.key) : "As written") + '</small></span>' + lbtn("key+", "+") + '</div>' };
+		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">Transpose</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">Key of <b>' + keyName(spell(keyIndex())) + '</b><small>' + (offset ? "Written in " + keyName(meta.key) : "As written") + '</small></span>' + lbtn("key+", "+") + '</div>' +
+			'<p class="loupe-label" style="margin-top:14px">Chords as</p><div class="lchips three">' + notations.map(function (n) { return '<button type="button" data-act="notation" data-n="' + n[0] + '" aria-pressed="' + (n[0] === chordNotation) + '">' + n[1] + '</button>'; }).join("") + '</div>' };
 		if (key === "tools" && tab === "scales") return { key: "scales", target: $("sv-scales"), wide: true, html: '<p class="loupe-label">Scales that fit this song</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
 		if (key === "tools" && tab === "metronome") return { key: "metro", target: sv.querySelector(".sv-dock"), html: '<p class="loupe-label">Metronome</p><div class="loupe-row">' + lbtn("bpm-", "−") + '<span class="lval">♩ ' + bpm + '<small>3/4 · BPM</small></span>' + lbtn("bpm+", "+") + '</div><div class="loupe-row" style="margin-top:12px"><span class="lbeats"><i></i><i></i><i></i></span>' + lbtn("metro", metroOn ? "■" : "▶", "primary") + '</div>', after: function (el) { el.classList.toggle("ticking-l", metroOn); } };
 		if (key === "tools" && tab === "tuner") return { key: "tuner", target: $("ap-tuner"), html: '<p class="loupe-label">Reference pitch</p><div class="loupe-row">' + lbtn("hz-", "−") + '<span class="lval">A4 = <b>' + refHz + '</b> Hz<small>415 to 466 Hz</small></span>' + lbtn("hz+", "+") + '</div>' };
@@ -819,6 +851,7 @@ function qrSVG(text) {
 		var a = b.dataset.act;
 		if (a === "size-" || a === "size+") { sizeIndex = clamp(sizeIndex + (a === "size+" ? 1 : -1), 0, textSizes.length - 1); page = 0; applySize(); }
 		if (a === "key-" || a === "key+") { offset = clamp(offset + (a === "key+" ? 1 : -1), -11, 11); retranspose(); }
+		if (a === "notation") { chordNotation = b.dataset.n; retranspose(); }
 		if (a === "scale") { scaleKind = +b.dataset.i; renderScale(); }
 		if (a === "bpm-" || a === "bpm+") setBpm(bpm + (a === "bpm+" ? 4 : -4));
 		if (a === "metro") { metroOn = !metroOn; sv.classList.toggle("ticking", metroOn || playing); $("mt-play").innerHTML = APP.icon(metroOn ? "stop" : "play"); }

@@ -33,7 +33,8 @@ The mockup became the site's own files after round 7 and was removed (its rounds
 `assets/tour*`; it replaces `index.html` once the English version is agreed. `?ch=N` and `&tab=name` still open it at a
 chapter. What follows describes the mockup as it was, and holds for the page except where this section says otherwise.
 
-- After the tour the page keeps the live page's Notation example, feature list, download section, and footer. The four
+- After the tour the page keeps the live page's feature list, download section, and footer. The Notation example is
+  gone: the toolbox chapter's chord control transposes and switches between the six notations instead. The four
   highlights (every platform, offline, uncluttered, no ads) moved from under the hero to after the tour, so that the
   device can travel from the hero into the tour without crossing them. To be reviewed.
 - **Small screens.** The pinned screen with text scrolling under it was dropped: it left too little room for either.

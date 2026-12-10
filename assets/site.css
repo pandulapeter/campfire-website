@@ -407,7 +407,7 @@ section > .lead { max-width: none; text-wrap: wrap; }
 .platforms span { color: var(--muted); }
 .platforms strong { display: block; color: var(--on-background); font-size: 16px; line-height: 1.3; }
 /* The version the channel serves, under its name: a line short enough that a button with one still fits in its 80 pixels.
-   home.js?v=b20f1f0c fills it in once the versions arrive; until then, and for a channel with none, it keeps its room unseen. */
+   home.js?v=7e832e15 fills it in once the versions arrive; until then, and for a channel with none, it keeps its room unseen. */
 .platforms .version { display: block; font-size: 12px; line-height: 1.2; visibility: hidden; opacity: 0; transition: opacity 0.3s; }
 .platforms .version.shown { visibility: visible; opacity: 1; }
 @media (prefers-reduced-motion: reduce) { .platforms .version { transition: none; } }

@@ -400,6 +400,8 @@ html, body { overflow-x: clip; }
 .lval b { color: var(--chord); }
 .lchips { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .lchips button { height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: var(--container-high); color: var(--on-background); font: 700 15px var(--sans); text-align: start; cursor: pointer; }
+.lchips.three { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.lchips.three button { height: 40px; padding: 0 6px; font-size: 14px; text-align: center; }
 .lchips button[aria-pressed="true"] { background: var(--primary-container); color: var(--on-primary-container); }
 .lbeats { display: flex; gap: 6px; }
 .lbeats i { width: 22px; height: 10px; border-radius: 5px; background: var(--outline-variant); }

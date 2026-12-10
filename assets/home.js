@@ -32,6 +32,8 @@ document.addEventListener("click", function (event) {
 	// and the rest of the chord as written, so in A minor Am is Sam and C is ga.
 	var swaras = ["Sa", "re", "Re", "ga", "Ga", "Ma", "Ma#", "Pa", "dha", "Dha", "ni", "Ni"];
 	var sourceElement = document.getElementById("chordpro-source");
+	// A page without the example has nothing for this to do.
+	if (!sourceElement) return;
 	var sheet = document.getElementById("chordpro-sheet");
 	var value = document.getElementById("transpose-value");
 	var source = sourceElement.textContent;
