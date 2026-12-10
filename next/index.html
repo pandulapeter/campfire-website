@@ -162,7 +162,7 @@
 	<link rel="preload" href="assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="assets/site.css?v=f6c30f4d">
-	<link rel="stylesheet" href="assets/tour.css?v=1c5768ed">
+	<link rel="stylesheet" href="assets/tour.css?v=9162c199">
 	<style id="theme-style"></style>
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
@@ -396,6 +396,7 @@
 						<button type="button" role="tab" data-tab="pdf" aria-selected="false">Print to PDF</button>
 					</div>
 					<div class="panel" data-panel="setlist">
+						<h3 class="pick"><button type="button" data-pick="setlist">Setlists</button></h3>
 						<p class="lead">Play through a set in order, with the next song always one tap away.</p>
 						<ul class="points">
 							<li>Each song’s key, capo, and tempo for this set.</li>
@@ -403,6 +404,7 @@
 						</ul>
 					</div>
 					<div class="panel" data-panel="link" hidden>
+						<h3 class="pick"><button type="button" data-pick="link">Share as a link</button></h3>
 						<p class="lead">Share a song or a set as a link or a QR code, kept in your own Dropbox or Google Drive. Opening it needs no account.</p>
 						<ol class="steps" id="share-steps">
 							<li>Share the song as a link</li>
@@ -411,7 +413,13 @@
 						</ol>
 					</div>
 					<div class="panel" data-panel="pdf" hidden>
+						<h3 class="pick"><button type="button" data-pick="pdf">Print to PDF</button></h3>
 						<p class="lead">Print a song or a whole set as a PDF, with its chord diagrams and sheet music.</p>
+						<ul class="points">
+							<li>A4 or Letter, upright or sideways, in one column or several.</li>
+							<li>Your own text size and margins, with page numbers.</li>
+							<li>A set prints in its running order.</li>
+						</ul>
 					</div>
 				</article>
 			</div>
@@ -527,7 +535,7 @@
 <script src="assets/tour-data.js?v=eeb3f083"></script>
 <script src="assets/tour-staves.js?v=c3f5de7e"></script>
 <script src="assets/tour-ui.js?v=8fa4fb53"></script>
-<script src="assets/tour.js?v=4550e513"></script>
+<script src="assets/tour.js?v=f21ec484"></script>
 <script src="assets/home.js?v=7e832e15"></script>
 <script>
 // Only while this page is tried out under /next/: its addresses are read from the site's root, so a link to a place on

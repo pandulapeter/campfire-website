@@ -1180,6 +1180,11 @@ function qrSVG(text) {
 		if (chKey === "share") { shareReset(); if (tab === "link") sharePlay(); }
 		render();
 	}
+	// Where a chapter shows all of its parts at once, a click anywhere on one puts it on the device.
+	byKey.share.addEventListener("click", function (e) {
+		var panel = e.target.closest(".panel");
+		if (panel && !narrowQuery.matches && byKey.share.dataset.tab !== panel.dataset.panel) selectTab("share", panel.dataset.panel);
+	});
 	d.querySelectorAll(".tabs").forEach(function (bar) {
 		bar.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) selectTab(bar.dataset.tabs, b.dataset.tab); });
 	});
