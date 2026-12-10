@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Writes the home page, the support page, and the privacy policy in every language of LANGUAGES but English, each in a
+# Writes the home page, the support page and the help pages under it, and the privacy policy in every language of LANGUAGES but English, each in a
 # folder named after its language (hu/, hu/support/, …), from the English pages, which stay the only ones edited by
 # hand. Every piece of text an English page shows is looked up in i18n/<language>.json, which maps it, exactly as the
 # page's HTML has it (inline tags included, runs of white space as one space), to its translation, also as HTML: the
@@ -50,7 +50,14 @@ LANGUAGES = {
 # The languages written from the right, whose pages are marked dir="rtl": the stylesheet mirrors the layout from that.
 RIGHT_TO_LEFT = {"he"}
 # The pages that are translated, by their address.
-PAGES = {"/": "index.html", "/support/": "support/index.html", "/privacy/": "privacy/index.html"}
+PAGES = {
+	"/": "index.html",
+	"/support/": "support/index.html",
+	"/support/backing-tracks/": "support/backing-tracks/index.html",
+	"/support/backing-format/": "support/backing-format/index.html",
+	"/support/song-format/": "support/song-format/index.html",
+	"/privacy/": "privacy/index.html",
+}
 
 TOKEN = re.compile(r"<!--.*?-->|<![^>]*>|<(script|style)\b[^>]*>.*?</\1\s*>|</?[A-Za-z][^>]*>|[^<]+", re.S)
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}

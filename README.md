@@ -12,9 +12,12 @@ Plain HTML and CSS served by GitHub Pages straight from the root of `main`, with
 
 ```
 index.html            the home page: the hero, then a tour in which a device beside the text shows the app as each chapter describes it, then the rest of the features and the downloads
-support/index.html    support and frequently asked questions
+support/index.html    support: the list of guides, frequently asked questions, and how to get in touch
+support/backing-tracks/index.html  the guide to backing tracks and grooves
+support/backing-format/index.html  the reference of the backing format, the app's x_campfire_ directives, written from documentation/BACKING_FORMAT.md in the app's repository
+support/song-format/index.html     what a song file holds, with links to the ChordPro and ABC references
 privacy/index.html    the privacy policy
-cs/ de/ el/ es/ fr/ he/ hu/ it/ nl/ pl/ pt/ ro/ sk/ uk/  the three pages above in each of the other languages, written by localize.py, see Languages
+cs/ de/ el/ es/ fr/ he/ hu/ it/ nl/ pl/ pt/ ro/ sk/ uk/  the pages above in each of the other languages, written by localize.py, see Languages
 i18n/                 the translations of the English pages' texts, one file per language
 404.html              the page GitHub Pages serves for an address that does not exist
 assets/tour.css       the tour's styles, on top of site.css
@@ -31,7 +34,7 @@ s/index.html          the landing page of a shared song or setlist link, see Sha
 assets/site.css       the one stylesheet every page shares
 assets/home.js        the placeholder of a hero screenshot that is missing, and the versions of the download section
 assets/fonts/         Inter, JetBrains Mono, and Noto Sans Hebrew, the fonts the app itself uses, as WOFF2 cut down to Latin, Cyrillic, Greek, and Hebrew, and abc2svg's music font, with their licenses
-assets/screenshots/   the screenshots of the hero's three devices and of the tour's PDF export, in a light and a dark version, those of the other languages in a folder per language
+assets/screenshots/   the screenshots of the hero's three devices, of the tour's PDF export, and of the Backing screen for the help pages, in a light and a dark version, those of the other languages in a folder per language
 assets/icon.svg       the app icon, for the header and the browser tab
 assets/peter.webp     the photo of the author in the donation card, cropped square to 480 × 480
 assets/icon-192.png   the Play Store icon (`app/android/appIcon.png` in the app's repository), for home screens
@@ -40,7 +43,7 @@ latest/versions.json  the version each channel serves, shown under its button in
 CNAME                 the custom domain, managed by GitHub Pages
 robots.txt            points search engines to the sitemap
 llms.txt              a plain-text summary of the app and its links, for AI assistants (llmstxt.org)
-sitemap.xml           the pages search engines should list: the home page, support, and privacy, in every language, written by localize.py
+sitemap.xml           the pages search engines should list: the home page, support and its help pages, and privacy, in every language, written by localize.py
 localize.py           writes the pages of the other languages from the English ones and their translations, see Languages
 stamp.py              runs localize.py, marks the links to every file in assets/ with the file's hash, and writes the support pages' FAQ for search engines, see Publishing
 .githooks/pre-commit  runs stamp.py before every commit
@@ -87,16 +90,18 @@ pyftsubset inter_regular.ttf --unicodes="U+0370-03FF" --layout-features='*' --fl
 ```
 
 Every visitor is offered two versions first: on Android, iOS, and iPadOS the app from the store, then the web app; on
-Windows, macOS, and Linux the web app, then the app for that system. A short script in the head of `index.html`, `support/`,
-and `privacy/` names the system, the stylesheet swaps the buttons marked `for-desktop` for those marked `for-mobile`, and
+Windows, macOS, and Linux the web app, then the app for that system. A short script in the head of `index.html`, `privacy/`,
+and `support/` and its help pages names the system, the stylesheet swaps the buttons marked `for-desktop` for those marked `for-mobile`, and
 every link marked `data-native` is pointed at the system's own version (and renamed after it when also marked
-`data-native-label`); the store links appear in all three scripts. The list of every platform follows in the download
+`data-native-label`); the store links appear in each of those scripts. The list of every platform follows in the download
 section.
 
 The home page draws the device frames around its screenshots in CSS, so the screenshots are taken without frames. They
 are rendered by the app's own screenshot tool (`tools/screenshots` in its repository, the set in `Website.kt`), which
 its `website-screenshots` skill copies here: `laptop-setlists`, `tablet-song`, and `phone-songs` for the hero, and
-`tablet-export` for the tour's Print to PDF tab, the one screen of the tour that is a screenshot. Each is saved as WebP
+`tablet-export` for the tour's Print to PDF tab, the one screen of the tour that is a screenshot. `tablet-backing`, the app's
+Backing screen, is for the guide to backing tracks under `support/`, which also shows `tablet-song`, as the song files
+page does. Each is saved as WebP
 and named `<device>-<screen>-<theme>.webp`: the device is `laptop` (1200 × 753), `tablet` (1200 × 900, an iPad held
 sideways), or `phone` (450 × 978, an iPhone), about as wide as the page ever draws them on a 2x screen, and the theme
 `light` or `dark`. A hero screenshot that is missing keeps its place, striped and named after the file it waits for.
@@ -219,7 +224,7 @@ reads, and file names and folders in a sentence, which keep their own direction.
 its sheets read from the left on every page, as the app lays out a song in its own language's direction. An English word next to another across a sentence break (*Péter. Campfire*) is read as one
 run from the left, so a Hebrew sentence never starts with one right after another ends with one.
 
-To add a language, add it to `LANGUAGES` in `localize.py` (and to `RIGHT_TO_LEFT` if it is written from the right), to the list in the head script of the three English pages, to
+To add a language, add it to `LANGUAGES` in `localize.py` (and to `RIGHT_TO_LEFT` if it is written from the right), to the list in the head script of every English page `localize.py` translates (its `PAGES`), to
 `languages` in `.githooks/pre-commit`, and to the texts of `404.html` and `s/index.html`; then start its file from
 `python3 localize.py --keys`.
 

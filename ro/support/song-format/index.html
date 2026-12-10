@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ro">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker is a <details>, closed by a click anywhere else or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		(function (d, l) {
+			var languages = ["cs", "de", "el", "en", "es", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = d.querySelectorAll(blocks);
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line && !elements[index].closest(".site-header")) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll("details.languages[open]").forEach(function (picker) { if (!picker.contains(event.target)) picker.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll("details.languages[open]").forEach(function (picker) { picker.open = false; picker.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = d.querySelectorAll(blocks)[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Fișierele cântecelor – Campfire</title>
+	<meta name="description" content="Ce conține fișierul unui cântec din Campfire: ChordPro și notația ABC, cu linkuri către referințele lor.">
+	<link rel="canonical" href="https://campfire-songbook.com/ro/support/song-format/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/song-format/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/song-format/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/song-format/">
+	<link rel="alternate" hreflang="el" href="https://campfire-songbook.com/el/support/song-format/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/song-format/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/support/song-format/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/support/song-format/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/support/song-format/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/support/song-format/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/support/song-format/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/support/song-format/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/song-format/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/support/song-format/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/support/song-format/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/support/song-format/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/song-format/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="ro_RO">
+	<meta property="og:url" content="https://campfire-songbook.com/ro/support/song-format/">
+	<meta property="og:title" content="Fișierele cântecelor – Campfire">
+	<meta property="og:description" content="Ce conține fișierul unui cântec din Campfire: ChordPro și notația ABC, cu linkuri către referințele lor.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire pe un laptop și pe un telefon">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="stylesheet" href="../../../assets/site.css?v=6d47f628">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Descarcă de pe Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Descarcă din App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Descarcă pentru Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Descarcă pentru macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Descarcă pentru Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Salt la conținut</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../../"><img src="../../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Principal">
+			<a class="optional" href="../../#download">Descărcare</a>
+			<a class="optional" href="../" aria-current="page">Asistență</a>
+			<a class="optional" href="../../privacy/">Confidențialitate</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Limbă: Română"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>RO</span></summary>
+				<ul>
+					<li><a href="../../../support/song-format/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../../cs/support/song-format/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../../de/support/song-format/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../../el/support/song-format/" hreflang="el" lang="el">Ελληνικά</a></li>
+					<li><a href="../../../es/support/song-format/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../../fr/support/song-format/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../../he/support/song-format/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../../hu/support/song-format/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../../it/support/song-format/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../../../nl/support/song-format/" hreflang="nl" lang="nl">Nederlands</a></li>
+					<li><a href="../../../pl/support/song-format/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../../pt/support/song-format/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="./" hreflang="ro" lang="ro" aria-current="true">Română</a></li>
+					<li><a href="../../../sk/support/song-format/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="../../../uk/support/song-format/" hreflang="uk" lang="uk">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../../app/" target="_blank" rel="noopener">Aplicația web</a>
+			<a class="button small for-mobile" href="../../#download" data-native>Descarcă aplicația</a>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<p class="crumb"><a href="../">Asistență</a></p>
+		<h1>Fișierele cântecelor</h1>
+		<p>Fiecare cântec din Campfire este un fișier text simplu în formatul <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>, pe care îl citesc și multe alte aplicații de cântece. Panoul <em>Text</em> al editorului arată fișierul așa cum este, iar panoul <em>Vizual</em> editează același fișier fără să scrii nimic de mână. Această pagină arată ce conține un fișier și trimite la referințele complete.</p>
+
+		<h2 id="chordpro">ChordPro</h2>
+		<p>Acordurile stau între paranteze drepte, în fața silabei pe care se cântă, iar rândurile dintre acolade, numite directive, spun tot restul: detaliile cântecului, unde începe și unde se termină o strofă sau un refren și ce este un comentariu.</p>
+		<pre translate="no" dir="ltr"><code>{title: Home on the Range}
+{artist: Traditional American}
+{key: G}
+{capo: 2}
+{tempo: 100}
+{time: 3/4}
+{tag: Singalong}
+
+{start_of_verse: Verse 1}
+Oh, [G]give me a [G7]home where the [C]buffalo [Cm]roam
+Where the [G/B]deer and the [Em]antelope [A7]play [D7]
+{end_of_verse}
+
+{start_of_chorus}
+[D7]Home, [G]home on the [C]range
+{end_of_chorus}
+
+{chorus}</code></pre>
+		<ul>
+			<li>Campfire citește un fișier așa cum o cere standardul ChordPro, iar editorul marchează rândurile pe care nu le poate înțelege.</li>
+			<li>În fișier, acordurile sunt scrise cu litere. Notația germană, cea latină, numerele Nashville, cifrele romane și Sargam sunt feluri de a le afișa și nu schimbă niciodată fișierul.</li>
+			<li>Fișierele au extensia <em>.cho</em>. Campfire importă și <em>.chopro</em>, <em>.chordpro</em>, <em>.crd</em>, <em>.chord</em> și <em>.pro</em>.</li>
+		</ul>
+		<h3>Referințe</h3>
+		<ul>
+			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">Directivele ChordPro</a>: toate directivele standardului, de la detaliile cântecului la secțiuni, comentarii și poziții de acorduri.</li>
+			<li><a href="https://www.chordpro.org/chordpro/chordpro-chords/" target="_blank" rel="noopener">Acordurile ChordPro</a>: cum se scriu și cum se citesc numele acordurilor.</li>
+			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Grilele ChordPro</a>: acorduri scrise măsură cu măsură, pe care le cântă pistele de acompaniament din Campfire.</li>
+			<li><a href="../backing-format/">Formatul acompaniamentului</a>: directivele proprii ale Campfire pentru pistele de acompaniament, pe care alte aplicații ChordPro le ignoră.</li>
+		</ul>
+
+		<h2 id="abc">Notația ABC</h2>
+		<p>O melodie scrisă în notația ABC între <code>{start_of_abc}</code> și <code>{end_of_abc}</code> este desenată ca partitură pe pagina cântecului și în PDF-ul lui.</p>
+		<pre translate="no" dir="ltr"><code>{start_of_abc}
+X:1
+M:3/4
+L:1/4
+K:G
+D|"G"DGA|"G7"B2G/F/|"C"Ecc|"Cm"c2B/c/|
+w:Oh, give me a home where the buf-fa-lo roam,
+{end_of_abc}</code></pre>
+		<figure class="shot">
+			<div class="tablet"><div class="frame"><picture class="screen">
+				<source srcset="../../../assets/screenshots/ro/tablet-song-dark.webp?v=20d82403" media="(prefers-color-scheme: dark)">
+				<img src="../../../assets/screenshots/ro/tablet-song-light.webp?v=a8f7156f" width="1200" height="900" loading="lazy" alt="Un cântec pe un iPad, cu melodia desenată ca partitură sub acorduri.">
+			</picture></div></div>
+			<figcaption>O melodie desenată ca partitură, lângă tabulatura și versurile cântecului.</figcaption>
+		</figure>
+		<ul>
+			<li>Melodia se transpune odată cu cântecul, iar simbolurile ei de acorduri sunt afișate în notația acordurilor pe care ai ales-o.</li>
+			<li>Un fișier ABC importat singur devine un cântec care îi conține melodia.</li>
+		</ul>
+		<h3>Referințe</h3>
+		<ul>
+			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Învață ABC</a>: tutoriale și exemple de pe abcnotation.com.</li>
+			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">Standardul ABC 2.1</a>: specificația completă a notației.</li>
+			<li><a href="https://www.chordpro.org/chordpro/directives-env_abc/" target="_blank" rel="noopener">ABC în ChordPro</a>: cum se așază o melodie într-un fișier ChordPro.</li>
+		</ul>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Cod sursă</a>
+			<ul class="language-links" translate="no" aria-label="Limbă">
+				<li><a href="../../../support/song-format/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../../cs/support/song-format/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../../de/support/song-format/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../../el/support/song-format/" hreflang="el" lang="el">Ελληνικά</a></li>
+				<li><a href="../../../es/support/song-format/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../../fr/support/song-format/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../../he/support/song-format/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../../hu/support/song-format/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../../it/support/song-format/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../../../nl/support/song-format/" hreflang="nl" lang="nl">Nederlands</a></li>
+				<li><a href="../../../pl/support/song-format/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../../pt/support/song-format/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="./" hreflang="ro" lang="ro" aria-current="true">Română</a></li>
+				<li><a href="../../../sk/support/song-format/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="../../../uk/support/song-format/" hreflang="uk" lang="uk">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>

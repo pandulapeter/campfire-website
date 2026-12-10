@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="pl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker is a <details>, closed by a click anywhere else or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		(function (d, l) {
+			var languages = ["cs", "de", "el", "en", "es", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = d.querySelectorAll(blocks);
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line && !elements[index].closest(".site-header")) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll("details.languages[open]").forEach(function (picker) { if (!picker.contains(event.target)) picker.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll("details.languages[open]").forEach(function (picker) { picker.open = false; picker.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = d.querySelectorAll(blocks)[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Podkłady – Campfire</title>
+	<meta name="description" content="Jak zagrać zespół pod piosenką w Campfire: siatki akordów, rytmy, ekran Podkład i mikser.">
+	<link rel="canonical" href="https://campfire-songbook.com/pl/support/backing-tracks/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/backing-tracks/">
+	<link rel="alternate" hreflang="el" href="https://campfire-songbook.com/el/support/backing-tracks/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/backing-tracks/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/support/backing-tracks/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/support/backing-tracks/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/support/backing-tracks/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/support/backing-tracks/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/support/backing-tracks/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/support/backing-tracks/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/backing-tracks/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/support/backing-tracks/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/support/backing-tracks/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/support/backing-tracks/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/backing-tracks/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="pl_PL">
+	<meta property="og:url" content="https://campfire-songbook.com/pl/support/backing-tracks/">
+	<meta property="og:title" content="Podkłady – Campfire">
+	<meta property="og:description" content="Jak zagrać zespół pod piosenką w Campfire: siatki akordów, rytmy, ekran Podkład i mikser.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire na laptopie i telefonie">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="stylesheet" href="../../../assets/site.css?v=6d47f628">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Pobierz z Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Pobierz z App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Pobierz na Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Pobierz na macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Pobierz na Linuksa"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../../"><img src="../../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Menu główne">
+			<a class="optional" href="../../#download">Pobierz</a>
+			<a class="optional" href="../" aria-current="page">Pomoc</a>
+			<a class="optional" href="../../privacy/">Prywatność</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Język: Polski"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>PL</span></summary>
+				<ul>
+					<li><a href="../../../support/backing-tracks/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../../cs/support/backing-tracks/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../../de/support/backing-tracks/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../../el/support/backing-tracks/" hreflang="el" lang="el">Ελληνικά</a></li>
+					<li><a href="../../../es/support/backing-tracks/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../../fr/support/backing-tracks/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../../he/support/backing-tracks/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../../hu/support/backing-tracks/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../../it/support/backing-tracks/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../../../nl/support/backing-tracks/" hreflang="nl" lang="nl">Nederlands</a></li>
+					<li><a href="./" hreflang="pl" lang="pl" aria-current="true">Polski</a></li>
+					<li><a href="../../../pt/support/backing-tracks/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../../ro/support/backing-tracks/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../../sk/support/backing-tracks/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="../../../uk/support/backing-tracks/" hreflang="uk" lang="uk">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../../app/" target="_blank" rel="noopener">Otwórz aplikację internetową</a>
+			<a class="button small for-mobile" href="../../#download" data-native>Pobierz aplikację</a>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<p class="crumb"><a href="../">Pomoc</a></p>
+		<h1>Podkłady</h1>
+		<p>Campfire gra zespół pod akordami piosenki, syntetyzowany na twoim urządzeniu: perkusja, bas, gitara, klawisze i plamy. Potrzebuje akordów zapisanych w siatce, takt po takcie, i gra je w wybranym przez ciebie rytmie. Podkłady są częścią Campfire 6.0.0 i nowszych wersji.</p>
+		<figure class="shot">
+			<div class="tablet"><div class="frame"><picture class="screen">
+				<source srcset="../../../assets/screenshots/pl/tablet-song-dark.webp?v=644742a7" media="(prefers-color-scheme: dark)">
+				<img src="../../../assets/screenshots/pl/tablet-song-light.webp?v=270a0a2a" width="1200" height="900" alt="Piosenka na iPadzie: jej intro to siatka akordów z przyciskiem odtwarzania i nazwą rytmu obok.">
+			</picture></div></div>
+			<figcaption>Intro to siatka, z przyciskiem odtwarzania i rytmem obok nazwy.</figcaption>
+		</figure>
+
+		<h2 id="grid">Dodaj siatkę akordów</h2>
+		<ul>
+			<li><em>Akordy z piosenki</em>, w widoku <em>Wizualnie</em> edytora, tworzy siatkę z akordów, które już są nad tekstem.</li>
+			<li><em>Dodaj takty</em>, w tym samym widoku, zaczyna pustą siatkę do wypełnienia takt po takcie.</li>
+			<li>W widoku <em>Tekst</em> siatkę wpisuje się tak:</li>
+		</ul>
+		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
+|: G . . . | C . . . | G . . . | D . . . :|
+{end_of_grid}</code></pre>
+		<p>Komórki taktu dzielą go równo, <code>.</code> przedłuża poprzedni akord, a <code>|:</code> i <code>:|</code> powtarzają to, co jest między nimi. Resztę znajdziesz w <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">opisie siatek ChordPro</a>.</p>
+
+		<h2 id="play">Odtwórz ją</h2>
+		<p>Stuknij przycisk odtwarzania obok siatki na ekranie piosenki. Zespół wchodzi od tej sekcji, grany takt jest podświetlony, a strona podąża za muzyką.</p>
+
+		<h2 id="groove">Wybierz rytm</h2>
+		<p>Nazwa obok przycisku odtwarzania to rytm sekcji. Stuknij ją, żeby wybrać inny:</p>
+		<ul>
+			<li><em>Wbudowane</em>: 21 rytmów w 4/4, 3/4 i 6/8, od boom-chuck i bluegrass po reggae, swing i bossa nova.</li>
+			<li><em>Twoje</em>: rytmy zapisane przez ciebie na ekranie Podkład.</li>
+			<li><em>Z piosenek</em>: rytmy innych piosenek z twojej biblioteki.</li>
+		</ul>
+		<p>Sekcja bez własnego rytmu gra rytm piosenki.</p>
+
+		<h2 id="sung">Zaśpiewaj zwrotkę na siatce</h2>
+		<p>Zwrotka lub refren dostaje podkład, gdy jest śpiewany na siatce: takty siatki grają w miejscu tej sekcji, a akordy nad tekstem podświetlają się, gdy je słychać. W edytorze w arkuszu każdej sekcji wybierasz jej siatkę, liczbę powtórzeń i rytm.</p>
+		<p>Wyłącz <em>Pokaż w piosence</em> dla siatki, żeby nie było jej na stronie. Gra wtedy tylko pod sekcjami, które są na niej śpiewane.</p>
+
+		<h2 id="backing-screen">Ekran Podkład</h2>
+		<p>Ekran Podkład służy do pisania rytmu i wypróbowywania akordów bez piosenki. Gra w pętli, gdy edytujesz, a każdą zmianę słychać od następnej miary.</p>
+		<figure class="shot">
+			<div class="tablet"><div class="frame"><picture class="screen">
+				<source srcset="../../../assets/screenshots/pl/tablet-backing-dark.webp?v=6def961d" media="(prefers-color-scheme: dark)">
+				<img src="../../../assets/screenshots/pl/tablet-backing-light.webp?v=55fbbaf6" width="1200" height="900" loading="lazy" alt="Ekran Podkład na iPadzie: siatka kroków z wierszem dla każdego instrumentu, a pod nią rozpisane akordy.">
+			</picture></div></div>
+			<figcaption>Rytm jako siatka kroków, nad akordami, które gra.</figcaption>
+		</figure>
+		<ul>
+			<li>Każdy wiersz siatki kroków to ścieżka, z własnym instrumentem oraz opcjami <em>Wycisz</em>, <em>Solo</em> i <em>Poziom</em>.</li>
+			<li>Krok to pauza, uderzenie, akcent albo dźwięk akordu.</li>
+			<li>Wzór ma od 1 do 8 taktów ćwierćnut, ósemek, triol lub szesnastek, równo lub ze swingiem.</li>
+			<li>Akordy to lista nazwanych sekcji z taktami, każda z własnym rytmem.</li>
+			<li><em>Zapisz jako nowy…</em> zachowuje rytm w twojej bibliotece, a <em>Zapisz jako piosenkę…</em> zaczyna od niego piosenkę.</li>
+		</ul>
+
+		<h2 id="mixer">Mikser</h2>
+		<p>Karta <em>Podkład</em> w ustawieniach ma przełącznik i głośność dla perkusji, basu, instrumentów szarpanych, plamy i klawiszy, więc możesz pominąć partię, którą grasz samodzielnie. Ustawia się tam też odliczanie. Mikser jest zapamiętywany osobno dla każdego urządzenia.</p>
+
+		<h2 id="storage">W pliku piosenki</h2>
+		<p>Podkład jest zapisywany w pliku piosenki, więc jest synchronizowany, eksportowany i udostępniany razem z nią, a inne aplikacje ChordPro go ignorują. <a href="../backing-format/">Opis formatu podkładu</a> omawia każdą linię.</p>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Kod źródłowy</a>
+			<ul class="language-links" translate="no" aria-label="Język">
+				<li><a href="../../../support/backing-tracks/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../../cs/support/backing-tracks/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../../de/support/backing-tracks/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../../el/support/backing-tracks/" hreflang="el" lang="el">Ελληνικά</a></li>
+				<li><a href="../../../es/support/backing-tracks/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../../fr/support/backing-tracks/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../../he/support/backing-tracks/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../../hu/support/backing-tracks/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../../it/support/backing-tracks/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../../../nl/support/backing-tracks/" hreflang="nl" lang="nl">Nederlands</a></li>
+				<li><a href="./" hreflang="pl" lang="pl" aria-current="true">Polski</a></li>
+				<li><a href="../../../pt/support/backing-tracks/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../../ro/support/backing-tracks/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../../sk/support/backing-tracks/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="../../../uk/support/backing-tracks/" hreflang="uk" lang="uk">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>

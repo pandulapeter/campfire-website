@@ -327,6 +327,35 @@ section > .lead { max-width: none; text-wrap: wrap; }
 .document .contact h2 { margin-top: 0; }
 .document .contact p:last-child { margin-bottom: 0; }
 
+/* The help pages under support: the cards that lead to them and to the questions, a link back above each page's
+   heading, a screenshot in its device, and what a reference is made of. A song's text and its directives read from the
+   left on every page. */
+.guides { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 28px 0 0; }
+.guides a { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; border-radius: 16px; background: var(--container-low); border: 1px solid var(--outline-variant); color: var(--muted); text-decoration: none; font-size: 15px; line-height: 1.4; }
+.guides svg { flex: none; width: 28px; height: 28px; color: var(--primary); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.guides strong { display: block; margin-bottom: 2px; font-size: 16px; line-height: 1.3; }
+@media (hover: hover) and (pointer: fine) { .guides a:hover { background: color-mix(in srgb, var(--primary) 8%, var(--container-low)); border-color: var(--outline); } }
+@media (hover: none) { .guides a:active { background: color-mix(in srgb, var(--primary) 18%, var(--container-low)); border-color: var(--primary); transform: scale(0.98); } }
+@media (max-width: 560px) { .guides { grid-template-columns: 1fr; } }
+.document .crumb { margin: 0 0 12px; font-size: 14px; }
+.document .crumb a { text-decoration: none; }
+.document .crumb a::before { content: "← "; content: "← " / ""; }
+[dir="rtl"] .document .crumb a::before { content: "→ "; content: "→ " / ""; }
+.document .shot { margin: 32px 0; }
+.document .shot figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); text-align: center; }
+.document :is(p, li, td) code { padding: 1px 5px; border-radius: 6px; background: var(--container); color: var(--on-background); overflow-wrap: anywhere; }
+.document a code { color: inherit; }
+.document pre { direction: ltr; text-align: left; overflow-x: auto; margin: 16px 0; padding: 16px 20px; border-radius: 12px; background: var(--container); color: var(--on-background); font: 14px/1.6 var(--mono); }
+.document pre code { font-size: inherit; }
+/* A table wider than a phone scrolls by itself, so the page never does. */
+.document .table { overflow-x: auto; margin: 16px 0; }
+.document table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.document :is(th, td) { padding: 10px 0; padding-inline-end: 20px; border-bottom: 1px solid var(--outline-variant); text-align: start; vertical-align: top; color: var(--muted); }
+.document :is(th, td):last-child { padding-inline-end: 0; }
+.document th { font-size: 13px; font-weight: 600; color: var(--on-background); white-space: nowrap; }
+.document td:first-child code { white-space: nowrap; }
+.document td[translate="no"] { line-height: 2; }
+
 @media (max-width: 860px) {
 	.hero { grid-template-columns: 1fr; gap: 40px; }
 

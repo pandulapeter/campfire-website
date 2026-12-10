@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="uk">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker is a <details>, closed by a click anywhere else or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		(function (d, l) {
+			var languages = ["cs", "de", "el", "en", "es", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = d.querySelectorAll(blocks);
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line && !elements[index].closest(".site-header")) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll("details.languages[open]").forEach(function (picker) { if (!picker.contains(event.target)) picker.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll("details.languages[open]").forEach(function (picker) { picker.open = false; picker.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = d.querySelectorAll(blocks)[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Формат акомпанементу – Campfire</title>
+	<meta name="description" content="Довідник директив ChordPro, якими Campfire записує акомпанемент пісні: ритми, доріжки, кроки, збивки та частини, що співаються на сітку.">
+	<link rel="canonical" href="https://campfire-songbook.com/uk/support/backing-format/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/backing-format/">
+	<link rel="alternate" hreflang="el" href="https://campfire-songbook.com/el/support/backing-format/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/backing-format/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/support/backing-format/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/support/backing-format/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/support/backing-format/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/support/backing-format/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/support/backing-format/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/support/backing-format/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/backing-format/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/support/backing-format/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/support/backing-format/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/support/backing-format/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/backing-format/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="uk_UA">
+	<meta property="og:url" content="https://campfire-songbook.com/uk/support/backing-format/">
+	<meta property="og:title" content="Формат акомпанементу – Campfire">
+	<meta property="og:description" content="Довідник директив ChordPro, якими Campfire записує акомпанемент пісні: ритми, доріжки, кроки, збивки та частини, що співаються на сітку.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire на ноутбуці й телефоні">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="stylesheet" href="../../../assets/site.css?v=6d47f628">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Доступно в Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Завантажити в App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Завантажити для Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Завантажити для macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Завантажити для Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Перейти до вмісту</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../../"><img src="../../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Головна навігація">
+			<a class="optional" href="../../#download">Завантажити</a>
+			<a class="optional" href="../" aria-current="page">Підтримка</a>
+			<a class="optional" href="../../privacy/">Конфіденційність</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Мова: Українська"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>UK</span></summary>
+				<ul>
+					<li><a href="../../../support/backing-format/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../../cs/support/backing-format/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../../de/support/backing-format/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../../el/support/backing-format/" hreflang="el" lang="el">Ελληνικά</a></li>
+					<li><a href="../../../es/support/backing-format/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../../fr/support/backing-format/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../../he/support/backing-format/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../../hu/support/backing-format/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../../it/support/backing-format/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../../../nl/support/backing-format/" hreflang="nl" lang="nl">Nederlands</a></li>
+					<li><a href="../../../pl/support/backing-format/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../../pt/support/backing-format/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../../ro/support/backing-format/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../../sk/support/backing-format/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="./" hreflang="uk" lang="uk" aria-current="true">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../../app/" target="_blank" rel="noopener">Відкрити вебзастосунок</a>
+			<a class="button small for-mobile" href="../../#download" data-native>Завантажити застосунок</a>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<p class="crumb"><a href="../">Підтримка</a></p>
+		<h1>Формат акомпанементу</h1>
+		<p>Campfire записує акомпанемент пісні в її власний файл ChordPro як директиви, що починаються з <code>x_campfire_</code>. Усі інші програми ChordPro їх ігнорують. Ця сторінка описує кожну з них, щоб написати акомпанемент вручну на панелі <em>Текст</em> редактора або прочитати його в іншій програмі. Застосунок записує все це за тебе: дивись <a href="../backing-tracks/">посібник з акомпанементу</a>.</p>
+		<pre translate="no" dir="ltr"><code>{title: Example}
+{tempo: 96}
+{time: 4/4}
+{x_campfire_groove: Driving rock}
+
+{x_campfire_start_of_groove: label="Driving rock" time="4/4"}
+{x_campfire_track: kick:          x . . . x . x .}
+{x_campfire_track: snare:         . . X . . . X .}
+{x_campfire_track: bass:          R . . R 5 . R .}
+{x_campfire_track: rhythm guitar: . . X . . . X . | . . X . X - X .}
+{x_campfire_track: pad:           ~}
+{x_campfire_fill: snare:          . . X . x x X X}
+{x_campfire_end_of_groove}
+
+{start_of_grid: Chorus}
+{x_campfire_groove: funk}
+{x_campfire_hidden}
+|: G . . . | C . . . :|
+{end_of_grid}
+
+{start_of_verse}
+{x_campfire_over: label="Chorus" times="2"}
+{x_campfire_groove: folk}
+[G]Words of the [C]verse
+{end_of_verse}</code></pre>
+
+		<h2 id="directives">Директиви</h2>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Директива</th><th>Що вона робить</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Називає ритм, який грає пісня або одна частина.</td></tr>
+				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Відкривають і закривають ритм: його назва, розмір і свінг.</td></tr>
+				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Патерн одного інструмента в ритмі.</td></tr>
+				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Що доріжка грає в останньому такті частини.</td></tr>
+				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Прибирає сітку зі сторінки, щоб вона звучала лише під текстом.</td></tr>
+				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Називає сітку, на яку співається куплет чи приспів.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>Самі такти – це стандартна сітка ChordPro між <code>{start_of_grid}</code> і <code>{end_of_grid}</code>, описана в <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">довіднику сіток ChordPro</a>. Темп і розмір – це <code>{tempo}</code> і <code>{time}</code> пісні: 120 і 4/4, якщо їх у ній немає.</p>
+
+		<h2 id="groove">Як назвати ритм, який має грати</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
+		<p>Назва – це назва ритму, записаного в тому самому файлі, або ідентифікатор <a href="#built-in-grooves">вбудованого ритму</a>, як-от <code>boom-chuck</code>. Від того, де стоїть рядок, залежить, що саме грає цей ритм:</p>
+		<ul>
+			<li>У заголовку або між частинами він називає ритм пісні.</li>
+			<li>Усередині сітки або всередині куплета чи приспіву він називає ритм цієї частини.</li>
+		</ul>
+		<p>Сітка без рядка ритму грає ритм пісні, а куплет чи приспів без нього – ритм своєї сітки. Ритм, написаний для іншого розміру, ніж у сітки, не грає: замість нього грає автоматичний ритм цього розміру.</p>
+
+		<h2 id="start-of-groove">Ритм</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
+…
+{x_campfire_end_of_groove}</code></pre>
+		<p>Кожен рядок доріжки та збивки між початковим і кінцевим рядками належить до ритму. Пісня може містити скільки завгодно ритмів. Campfire записує їх угорі, після відомостей про пісню.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Атрибут</th><th>Значення</th><th>Типово</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>label</code></td><td>Назва ритму, за якою його називає рядок ритму.</td><td>Немає</td></tr>
+				<tr><td translate="no"><code>time</code></td><td>Розмір, для якого написано доріжки, як-от <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>Наскільки пізніше звучать кроки між долями: десяткове число від 0, рівно, до 1, повна тріольна пульсація.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Можливості, які програма має знати, щоб зіграти ритм, розділені комами. Campfire 6.0.0 не визначає жодної.</td><td>Немає</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h2 id="track">Доріжки</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
+{x_campfire_track: &lt;name&gt; &lt;instrument&gt;: &lt;steps&gt;}</code></pre>
+		<p>Доріжка – це заголовок, що закінчується двокрапкою, а потім її кроки. Останнє слово заголовка – інструмент, а слова перед ним називають доріжку: <code>rhythm guitar:</code>, <code>lead guitar:</code>.</p>
+		<h3 id="instruments">Інструменти</h3>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Тип</th><th>Інструменти</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>Барабани</td><td translate="no"><code>kick</code> <code>snare</code> <code>hat</code> <code>openhat</code> <code>rim</code> <code>clap</code> <code>lowtom</code> <code>midtom</code> <code>hightom</code> <code>crash</code> <code>ride</code> <code>shaker</code> <code>tambourine</code> <code>cowbell</code></td></tr>
+				<tr><td>Бас</td><td translate="no"><code>bass</code></td></tr>
+				<tr><td>Щипкові інструменти</td><td translate="no"><code>guitar</code> <code>ukulele</code> <code>mandolin</code> <code>banjo</code></td></tr>
+				<tr><td>Пед</td><td translate="no"><code>pad</code></td></tr>
+				<tr><td>Клавішні</td><td translate="no"><code>keys</code> <code>organ</code> <code>vibraphone</code> <code>marimba</code></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>Доріжка інструмента, якого Campfire не знає, мовчить і зберігається як записано.</p>
+		<h3 id="steps">Кроки</h3>
+		<p>Кроки розділяються пробілами, а <code>|</code> стоїть між тактами патерну, довшого за один такт. Кількість кроків у такті – це його поділ: вісім кроків у 4/4 – це восьмі, а дванадцять – тріолі.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Крок</th><th>Що він грає</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>.</code></td><td>Пауза.</td></tr>
+				<tr><td translate="no"><code>x</code></td><td>Удар: удар барабана або весь акорд одним ударом.</td></tr>
+				<tr><td translate="no"><code>X</code></td><td>Акцентований удар.</td></tr>
+				<tr><td translate="no"><code>R</code></td><td>Основний тон акорду.</td></tr>
+				<tr><td translate="no"><code>3</code> <code>5</code> <code>7</code></td><td>Терція, квінта або септима акорду.</td></tr>
+				<tr><td translate="no"><code>8</code></td><td>Основний тон на октаву вище.</td></tr>
+				<tr><td translate="no"><code>-</code></td><td>Попередній звук триває і на цьому кроці.</td></tr>
+				<tr><td translate="no"><code>~</code></td><td>Весь акорд, утриманий до наступного кроку, що звучить, або до кінця такту.</td></tr>
+				<tr><td translate="no"><code>u</code></td><td>Удар угору: весь акорд ударом угору, тихіше.</td></tr>
+				<tr><td translate="no"><code>m</code></td><td>Приглушений удар: короткий тихий «чак».</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>Крок, який Campfire не може прочитати, звучить як пауза й зберігається як записано.</p>
+
+		<h2 id="fill">Збивки</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
+		<p>Збивка записується так само, як доріжка, під заголовком доріжки, яку вона заміняє. Вона звучить замість патерну цієї доріжки в останньому такті частини.</p>
+
+		<h2 id="hidden">Приховані сітки</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_grid: Verse}
+{x_campfire_hidden}
+| G . . . | C . . . | G . . . | D . . . |
+{end_of_grid}</code></pre>
+		<p>Сітка з цим рядком не показується й не звучить на власному місці, а лише там, де на неї співається частина. Куплет чи приспів, що не називає жодної сітки, співається на приховану сітку зі своєю міткою: <code>{start_of_verse}</code> знаходить приховану сітку з міткою <code>Verse</code>.</p>
+
+		<h2 id="over">Співається на сітку</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_verse}
+{x_campfire_over: label="Chorus" times="2"}
+[G]Words of the [C]verse
+{end_of_verse}</code></pre>
+		<p>Усередині куплета чи приспіву цей рядок називає сітку, на яку співається частина: акомпанемент грає такти цієї сітки на місці частини. Рядок ритму одразу після нього називає власний ритм частини.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Атрибут</th><th>Значення</th><th>Типово</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>label</code></td><td>Мітка сітки. <code>{x_campfire_over: Intro}</code> – це коротка форма.</td><td>Немає</td></tr>
+				<tr><td translate="no"><code>times</code></td><td>Скільки разів сітка звучить під частиною, від 1 до 16.</td><td>Стільки, скільки потребують акорди частини</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<ul>
+			<li><code>{x_campfire_over: none}</code> лишає частину без акомпанементу.</li>
+			<li>Акорди над текстом самі нічого не грають: вони підсвічуються, коли чути акорди сітки.</li>
+		</ul>
+
+		<h2 id="built-in-grooves">Вбудовані ритми</h2>
+		<p>Рядок ритму називає вбудований ритм за його ідентифікатором, який завжди грає той самий ритм.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Ідентифікатор</th><th>Назва в застосунку</th><th>Розмір</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>boom-chuck</code></td><td translate="no">Boom-chuck</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>bluegrass</code></td><td translate="no">Bluegrass</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>waltz</code></td><td translate="no">Waltz</td><td translate="no">3/4</td></tr>
+				<tr><td translate="no"><code>strum</code></td><td translate="no">Strum</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>folk</code></td><td translate="no">Folk</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>island</code></td><td translate="no">Island</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>pop</code></td><td translate="no">Pop</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>rock</code></td><td translate="no">Rock</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>soul</code></td><td translate="no">Soul</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>ballad</code></td><td translate="no">Ballad</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>keys-ballad</code></td><td translate="no">Keys ballad</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>waltz-ballad</code></td><td translate="no">Waltz ballad</td><td translate="no">3/4</td></tr>
+				<tr><td translate="no"><code>ballad-six-eight</code></td><td translate="no">6/8 ballad</td><td translate="no">6/8</td></tr>
+				<tr><td translate="no"><code>soul-six-eight</code></td><td translate="no">6/8 soul</td><td translate="no">6/8</td></tr>
+				<tr><td translate="no"><code>worship-pad</code></td><td translate="no">Worship pad</td><td translate="no">4/4</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h2 id="files">Файли ритмів</h2>
+		<p>Ритм, збережений у бібліотеці, – це текстовий файл із розширенням <em>.groove</em>, який містить один ритм, від його початкового рядка до кінцевого.</p>
+
+		<h2 id="later-versions">Для інших програм</h2>
+		<p>Формат не має номера версії. Натомість програма, що записує ці файли, дотримується двох правил:</p>
+		<ul>
+			<li>Зберігай те, чого не можеш прочитати. Атрибут, крок, інструмент чи директива, яких ти не знаєш, записуються назад такими, як були.</li>
+			<li>Ритм, у якого <code>requires</code> називає можливість, якої ти не знаєш, зберігається як записано й не грає.</li>
+		</ul>
+		<p>Атрибути після <code>;</code> у кінці доріжки, модифікатори після кроку, як-от <code>x@60</code>, і групи в дужках зарезервовано: Campfire 6.0.0 зберігає їх і поки що не відтворює.</p>
+		<p>Повна специфікація з усіма граничними випадками – це <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md у репозиторії застосунку</a>.</p>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Вихідний код</a>
+			<ul class="language-links" translate="no" aria-label="Мова">
+				<li><a href="../../../support/backing-format/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../../cs/support/backing-format/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../../de/support/backing-format/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../../el/support/backing-format/" hreflang="el" lang="el">Ελληνικά</a></li>
+				<li><a href="../../../es/support/backing-format/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../../fr/support/backing-format/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../../he/support/backing-format/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../../hu/support/backing-format/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../../it/support/backing-format/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../../../nl/support/backing-format/" hreflang="nl" lang="nl">Nederlands</a></li>
+				<li><a href="../../../pl/support/backing-format/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../../pt/support/backing-format/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../../ro/support/backing-format/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../../sk/support/backing-format/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="./" hreflang="uk" lang="uk" aria-current="true">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>

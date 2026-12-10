@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ro">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker is a <details>, closed by a click anywhere else or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		(function (d, l) {
+			var languages = ["cs", "de", "el", "en", "es", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = d.querySelectorAll(blocks);
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line && !elements[index].closest(".site-header")) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll("details.languages[open]").forEach(function (picker) { if (!picker.contains(event.target)) picker.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll("details.languages[open]").forEach(function (picker) { picker.open = false; picker.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = d.querySelectorAll(blocks)[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Piste de acompaniament – Campfire</title>
+	<meta name="description" content="Cum pui o trupă să cânte pe un cântec în Campfire: grile de acorduri, ritmuri, ecranul Acompaniament și mixerul.">
+	<link rel="canonical" href="https://campfire-songbook.com/ro/support/backing-tracks/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/backing-tracks/">
+	<link rel="alternate" hreflang="el" href="https://campfire-songbook.com/el/support/backing-tracks/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/backing-tracks/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/support/backing-tracks/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/support/backing-tracks/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/support/backing-tracks/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/support/backing-tracks/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/support/backing-tracks/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/support/backing-tracks/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/backing-tracks/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/support/backing-tracks/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/support/backing-tracks/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/support/backing-tracks/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/backing-tracks/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="ro_RO">
+	<meta property="og:url" content="https://campfire-songbook.com/ro/support/backing-tracks/">
+	<meta property="og:title" content="Piste de acompaniament – Campfire">
+	<meta property="og:description" content="Cum pui o trupă să cânte pe un cântec în Campfire: grile de acorduri, ritmuri, ecranul Acompaniament și mixerul.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire pe un laptop și pe un telefon">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="stylesheet" href="../../../assets/site.css?v=6d47f628">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Descarcă de pe Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Descarcă din App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Descarcă pentru Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Descarcă pentru macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Descarcă pentru Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Salt la conținut</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../../"><img src="../../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Principal">
+			<a class="optional" href="../../#download">Descărcare</a>
+			<a class="optional" href="../" aria-current="page">Asistență</a>
+			<a class="optional" href="../../privacy/">Confidențialitate</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Limbă: Română"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>RO</span></summary>
+				<ul>
+					<li><a href="../../../support/backing-tracks/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../../cs/support/backing-tracks/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../../de/support/backing-tracks/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../../el/support/backing-tracks/" hreflang="el" lang="el">Ελληνικά</a></li>
+					<li><a href="../../../es/support/backing-tracks/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../../fr/support/backing-tracks/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../../he/support/backing-tracks/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../../hu/support/backing-tracks/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../../it/support/backing-tracks/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../../../nl/support/backing-tracks/" hreflang="nl" lang="nl">Nederlands</a></li>
+					<li><a href="../../../pl/support/backing-tracks/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../../pt/support/backing-tracks/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="./" hreflang="ro" lang="ro" aria-current="true">Română</a></li>
+					<li><a href="../../../sk/support/backing-tracks/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="../../../uk/support/backing-tracks/" hreflang="uk" lang="uk">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../../app/" target="_blank" rel="noopener">Aplicația web</a>
+			<a class="button small for-mobile" href="../../#download" data-native>Descarcă aplicația</a>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<p class="crumb"><a href="../">Asistență</a></p>
+		<h1>Piste de acompaniament</h1>
+		<p>Campfire pune o trupă să cânte pe acordurile unui cântec, sintetizată pe dispozitivul tău: tobe, bas, chitară, clape și covoare sonore. Are nevoie de acordurile scrise ca grilă, măsură cu măsură, și le cântă în ritmul pe care îl alegi. Pistele de acompaniament fac parte din Campfire 6.0.0 și din versiunile ulterioare.</p>
+		<figure class="shot">
+			<div class="tablet"><div class="frame"><picture class="screen">
+				<source srcset="../../../assets/screenshots/ro/tablet-song-dark.webp?v=20d82403" media="(prefers-color-scheme: dark)">
+				<img src="../../../assets/screenshots/ro/tablet-song-light.webp?v=a8f7156f" width="1200" height="900" alt="Un cântec pe un iPad: introul lui e o grilă de acorduri, cu un buton de redare și numele ritmului alături.">
+			</picture></div></div>
+			<figcaption>Introul e o grilă, cu butonul de redare și ritmul lângă numele lui.</figcaption>
+		</figure>
+
+		<h2 id="grid">Adaugă o grilă de acorduri</h2>
+		<ul>
+			<li><em>Acorduri din cântec</em>, din panoul <em>Vizual</em> al editorului, face o grilă din acordurile aflate deja deasupra versurilor.</li>
+			<li><em>Adaugă măsuri</em>, din același panou, pornește o grilă goală, de completat măsură cu măsură.</li>
+			<li>În panoul <em>Text</em>, o grilă se scrie așa:</li>
+		</ul>
+		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
+|: G . . . | C . . . | G . . . | D . . . :|
+{end_of_grid}</code></pre>
+		<p>Celulele unei măsuri o împart în părți egale, un <code>.</code> prelungește acordul dinaintea lui, iar <code>|:</code> și <code>:|</code> repetă ce se află între ele. Restul se găsește în <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">referința ChordPro pentru grile</a>.</p>
+
+		<h2 id="play">Pornește-o</h2>
+		<p>Atinge butonul de redare de lângă o grilă, pe ecranul cântecului. Trupa intră de la acea secțiune, măsura care se cântă se aprinde, iar pagina o urmează.</p>
+
+		<h2 id="groove">Alege un ritm</h2>
+		<p>Numele de lângă butonul de redare este ritmul secțiunii. Atinge-l ca să alegi altul:</p>
+		<ul>
+			<li><em>Predefinite</em>: 21 de ritmuri în 4/4, 3/4 și 6/8, de la boom-chuck și bluegrass la reggae, swing și bossa nova.</li>
+			<li><em>Ale tale</em>: ritmurile pe care le-ai salvat pe ecranul Acompaniament.</li>
+			<li><em>Din cântece</em>: ritmurile celorlalte cântece din biblioteca ta.</li>
+		</ul>
+		<p>O secțiune fără ritm propriu îl cântă pe cel al cântecului.</p>
+
+		<h2 id="sung">Cântă o strofă peste o grilă</h2>
+		<p>O strofă sau un refren primește acompaniament dacă e cântat peste o grilă: măsurile grilei sună în locul secțiunii, iar acordurile de deasupra versurilor se aprind pe măsură ce se aud. În editor, panoul fiecărei secțiuni alege grila ei, de câte ori se cântă și ritmul ei.</p>
+		<p>Dezactivează <em>Afișează în cântec</em> la o grilă ca să n-o arăți pe pagină. Atunci sună doar sub secțiunile cântate peste ea.</p>
+
+		<h2 id="backing-screen">Ecranul Acompaniament</h2>
+		<p>Ecranul Acompaniament e pentru a scrie un ritm și a încerca acorduri fără un cântec. Cântă în buclă cât timp editezi, iar fiecare schimbare se aude de la timpul următor.</p>
+		<figure class="shot">
+			<div class="tablet"><div class="frame"><picture class="screen">
+				<source srcset="../../../assets/screenshots/ro/tablet-backing-dark.webp?v=042cfbca" media="(prefers-color-scheme: dark)">
+				<img src="../../../assets/screenshots/ro/tablet-backing-light.webp?v=a99f3053" width="1200" height="900" loading="lazy" alt="Ecranul Acompaniament pe un iPad: o grilă de pași cu un rând pentru fiecare instrument și, sub ea, o grilă de acorduri.">
+			</picture></div></div>
+			<figcaption>Un ritm ca grilă de pași, deasupra grilei de acorduri pe care o cântă.</figcaption>
+		</figure>
+		<ul>
+			<li>Fiecare rând al grilei de pași este o pistă, cu instrumentul ei, <em>Fără sunet</em>, <em>Solo</em> și <em>Nivel</em>.</li>
+			<li>Un pas este o pauză, o lovitură, un accent sau o notă a acordului.</li>
+			<li>Un model are între 1 și 8 măsuri de pătrimi, optimi, triolete sau șaisprezecimi, drept sau cu swing.</li>
+			<li>Grila de acorduri este o listă de secțiuni cu nume, formate din măsuri, fiecare cu propriul ritm.</li>
+			<li><em>Salvează ca nou…</em> păstrează ritmul în biblioteca ta, iar <em>Salvează ca cântec…</em> pornește un cântec de la el.</li>
+		</ul>
+
+		<h2 id="mixer">Mixerul</h2>
+		<p>Fila <em>Acompaniament</em> din setări are un comutator și un volum pentru tobe, bas, instrumentele cu coarde ciupite, covorul sonor și clape, ca să poți lăsa deoparte partida pe care o cânți chiar tu. Tot acolo se setează numărătoarea. Mixerul se păstrează pe fiecare dispozitiv în parte.</p>
+
+		<h2 id="storage">În fișierul cântecului</h2>
+		<p>Un acompaniament este salvat în fișierul cântecului, așa că se sincronizează, se exportă și se partajează odată cu el, iar alte aplicații ChordPro îl ignoră. <a href="../backing-format/">Referința formatului de acompaniament</a> descrie fiecare rând.</p>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Cod sursă</a>
+			<ul class="language-links" translate="no" aria-label="Limbă">
+				<li><a href="../../../support/backing-tracks/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../../cs/support/backing-tracks/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../../de/support/backing-tracks/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../../el/support/backing-tracks/" hreflang="el" lang="el">Ελληνικά</a></li>
+				<li><a href="../../../es/support/backing-tracks/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../../fr/support/backing-tracks/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../../he/support/backing-tracks/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../../hu/support/backing-tracks/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../../it/support/backing-tracks/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../../../nl/support/backing-tracks/" hreflang="nl" lang="nl">Nederlands</a></li>
+				<li><a href="../../../pl/support/backing-tracks/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../../pt/support/backing-tracks/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="./" hreflang="ro" lang="ro" aria-current="true">Română</a></li>
+				<li><a href="../../../sk/support/backing-tracks/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="../../../uk/support/backing-tracks/" hreflang="uk" lang="uk">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>

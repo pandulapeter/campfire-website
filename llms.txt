@@ -23,6 +23,9 @@ Campfire is made by Péter Pandula and licensed under the Mozilla Public License
 - [Home page](https://campfire-songbook.com/): the features, screenshots, and download links for every platform
 - [Web app](https://campfire-songbook.com/app/): the full app in the browser, with nothing to install
 - [Support and FAQ](https://campfire-songbook.com/support/): how to import, share setlists, use the tuner, sync, and back up
+- [Backing tracks guide](https://campfire-songbook.com/support/backing-tracks/): chord grids, grooves, the Backing screen, and the mixer
+- [Backing format reference](https://campfire-songbook.com/support/backing-format/): the x_campfire_ directives a backing track is written with in a song's ChordPro file, with the built-in grooves' ids
+- [Song files](https://campfire-songbook.com/support/song-format/): what a song file holds, with links to the ChordPro and ABC references
 - [Privacy policy](https://campfire-songbook.com/privacy/)
 - [Source code](https://github.com/pandulapeter/campfire)
 

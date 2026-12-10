@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="nl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker is a <details>, closed by a click anywhere else or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		(function (d, l) {
+			var languages = ["cs", "de", "el", "en", "es", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = d.querySelectorAll(blocks);
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line && !elements[index].closest(".site-header")) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll("details.languages[open]").forEach(function (picker) { if (!picker.contains(event.target)) picker.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll("details.languages[open]").forEach(function (picker) { picker.open = false; picker.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = d.querySelectorAll(blocks)[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Begeleidingsformaat – Campfire</title>
+	<meta name="description" content="Naslag van de ChordPro-directieven waarmee Campfire de begeleidingstrack van een nummer schrijft: ritmes, sporen, stappen, fills en secties die over een raster worden gezongen.">
+	<link rel="canonical" href="https://campfire-songbook.com/nl/support/backing-format/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/backing-format/">
+	<link rel="alternate" hreflang="el" href="https://campfire-songbook.com/el/support/backing-format/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/backing-format/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/support/backing-format/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/support/backing-format/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/support/backing-format/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/support/backing-format/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/support/backing-format/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/support/backing-format/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/backing-format/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/support/backing-format/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/support/backing-format/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/support/backing-format/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/backing-format/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="nl_NL">
+	<meta property="og:url" content="https://campfire-songbook.com/nl/support/backing-format/">
+	<meta property="og:title" content="Begeleidingsformaat – Campfire">
+	<meta property="og:description" content="Naslag van de ChordPro-directieven waarmee Campfire de begeleidingstrack van een nummer schrijft: ritmes, sporen, stappen, fills en secties die over een raster worden gezongen.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f6d21213">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire op een laptop en een telefoon">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="stylesheet" href="../../../assets/site.css?v=6d47f628">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Ontdek het op Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Download in de App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Downloaden voor Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Downloaden voor macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Downloaden voor Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../../"><img src="../../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Hoofdmenu">
+			<a class="optional" href="../../#download">Downloaden</a>
+			<a class="optional" href="../" aria-current="page">Ondersteuning</a>
+			<a class="optional" href="../../privacy/">Privacy</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>NL</span></summary>
+				<ul>
+					<li><a href="../../../support/backing-format/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../../cs/support/backing-format/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../../de/support/backing-format/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../../el/support/backing-format/" hreflang="el" lang="el">Ελληνικά</a></li>
+					<li><a href="../../../es/support/backing-format/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../../fr/support/backing-format/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../../he/support/backing-format/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../../hu/support/backing-format/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../../it/support/backing-format/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="./" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li>
+					<li><a href="../../../pl/support/backing-format/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../../pt/support/backing-format/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../../ro/support/backing-format/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../../sk/support/backing-format/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="../../../uk/support/backing-format/" hreflang="uk" lang="uk">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../../app/" target="_blank" rel="noopener">Open de web-app</a>
+			<a class="button small for-mobile" href="../../#download" data-native>Download de app</a>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<p class="crumb"><a href="../">Ondersteuning</a></p>
+		<h1>Begeleidingsformaat</h1>
+		<p>Campfire schrijft de begeleidingstrack van een nummer in het ChordPro-bestand van het nummer zelf, als directieven die met <code>x_campfire_</code> beginnen. Elk ander ChordPro-programma negeert ze. Deze pagina beschrijft ze een voor een, om een begeleiding met de hand te schrijven in de weergave <em>Tekst</em> van de editor of er een te lezen in een ander programma. De app schrijft het allemaal voor je: zie de <a href="../backing-tracks/">handleiding voor begeleidingstracks</a>.</p>
+		<pre translate="no" dir="ltr"><code>{title: Example}
+{tempo: 96}
+{time: 4/4}
+{x_campfire_groove: Driving rock}
+
+{x_campfire_start_of_groove: label="Driving rock" time="4/4"}
+{x_campfire_track: kick:          x . . . x . x .}
+{x_campfire_track: snare:         . . X . . . X .}
+{x_campfire_track: bass:          R . . R 5 . R .}
+{x_campfire_track: rhythm guitar: . . X . . . X . | . . X . X - X .}
+{x_campfire_track: pad:           ~}
+{x_campfire_fill: snare:          . . X . x x X X}
+{x_campfire_end_of_groove}
+
+{start_of_grid: Chorus}
+{x_campfire_groove: funk}
+{x_campfire_hidden}
+|: G . . . | C . . . :|
+{end_of_grid}
+
+{start_of_verse}
+{x_campfire_over: label="Chorus" times="2"}
+{x_campfire_groove: folk}
+[G]Words of the [C]verse
+{end_of_verse}</code></pre>
+
+		<h2 id="directives">De directieven</h2>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Directief</th><th>Wat het doet</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Noemt het ritme dat het nummer, of één sectie, speelt.</td></tr>
+				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Openen en sluiten een ritme: de naam, de maatsoort en de swing.</td></tr>
+				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Het patroon van één instrument in een ritme.</td></tr>
+				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Wat een spoor speelt in de laatste maat van een sectie.</td></tr>
+				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Houdt een raster van de pagina, zodat het alleen onder songtekst wordt gespeeld.</td></tr>
+				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Noemt het raster waarover een couplet of een refrein wordt gezongen.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>De maten zelf zijn een standaard ChordPro-raster, tussen <code>{start_of_grid}</code> en <code>{end_of_grid}</code>, beschreven in <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">de rasternaslag van ChordPro</a>. Het tempo en de maatsoort zijn de <code>{tempo}</code> en <code>{time}</code> van het nummer: 120 en 4/4 als het er geen heeft.</p>
+
+		<h2 id="groove">Het ritme noemen dat speelt</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
+		<p>De naam is die van een ritme dat in hetzelfde bestand is geschreven, of de id van een <a href="#built-in-grooves">ingebouwd ritme</a>, zoals <code>boom-chuck</code>. Waar de regel staat, bepaalt wat het speelt:</p>
+		<ul>
+			<li>In de kop, of tussen secties, noemt de regel het ritme van het nummer.</li>
+			<li>Binnen een raster, of binnen een couplet of een refrein, noemt de regel het ritme van die sectie.</li>
+		</ul>
+		<p>Een raster zonder ritmeregel speelt het ritme van het nummer, en een couplet of een refrein zonder ritmeregel speelt dat van zijn raster. Een ritme dat voor een andere maatsoort is geschreven dan die van het raster, wordt niet gespeeld: in plaats daarvan speelt het automatische ritme van die maatsoort.</p>
+
+		<h2 id="start-of-groove">Een ritme</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
+…
+{x_campfire_end_of_groove}</code></pre>
+		<p>Elke spoor- en fillregel tussen de beginregel en de eindregel hoort bij het ritme. Een nummer kan een willekeurig aantal ritmes bevatten. Campfire schrijft ze bovenaan, na de gegevens van het nummer.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Attribuut</th><th>Waarde</th><th>Standaard</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>label</code></td><td>De naam van het ritme, waarmee een ritmeregel het noemt.</td><td>Geen</td></tr>
+				<tr><td translate="no"><code>time</code></td><td>De maatsoort waarvoor de sporen zijn geschreven, zoals <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>Hoe ver de stappen tussen de tellen naar achteren worden geschoven: een decimaal getal van 0, recht, tot 1, een volledig triolengevoel.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>De functies die een programma moet kennen om het ritme te spelen, gescheiden door komma’s. Campfire 6.0.0 definieert er geen.</td><td>Geen</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h2 id="track">Sporen</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
+{x_campfire_track: &lt;name&gt; &lt;instrument&gt;: &lt;steps&gt;}</code></pre>
+		<p>Een spoor is een kop die op een dubbele punt eindigt, gevolgd door zijn stappen. Het laatste woord van de kop is het instrument, en de woorden ervoor geven het spoor een naam: <code>rhythm guitar:</code>, <code>lead guitar:</code>.</p>
+		<h3 id="instruments">Instrumenten</h3>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Soort</th><th>Instrumenten</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>Slagwerk</td><td translate="no"><code>kick</code> <code>snare</code> <code>hat</code> <code>openhat</code> <code>rim</code> <code>clap</code> <code>lowtom</code> <code>midtom</code> <code>hightom</code> <code>crash</code> <code>ride</code> <code>shaker</code> <code>tambourine</code> <code>cowbell</code></td></tr>
+				<tr><td>Bas</td><td translate="no"><code>bass</code></td></tr>
+				<tr><td>Tokkelinstrumenten</td><td translate="no"><code>guitar</code> <code>ukulele</code> <code>mandolin</code> <code>banjo</code></td></tr>
+				<tr><td>Klanktapijt</td><td translate="no"><code>pad</code></td></tr>
+				<tr><td>Toetsen</td><td translate="no"><code>keys</code> <code>organ</code> <code>vibraphone</code> <code>marimba</code></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>Een spoor met een instrument dat Campfire niet kent, blijft stil en wordt bewaard zoals het is geschreven.</p>
+		<h3 id="steps">Stappen</h3>
+		<p>Stappen worden gescheiden door spaties, en een <code>|</code> staat tussen de maten van een patroon dat langer is dan één maat. Het aantal stappen in een maat is de onderverdeling ervan: acht stappen in 4/4 zijn achtsten, en twaalf zijn triolen.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Stap</th><th>Wat hij speelt</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>.</code></td><td>Een rust.</td></tr>
+				<tr><td translate="no"><code>x</code></td><td>Een slag: de slag van een drum, of het hele akkoord aangeslagen.</td></tr>
+				<tr><td translate="no"><code>X</code></td><td>Een geaccentueerde slag.</td></tr>
+				<tr><td translate="no"><code>R</code></td><td>De grondtoon van het akkoord.</td></tr>
+				<tr><td translate="no"><code>3</code> <code>5</code> <code>7</code></td><td>De terts, kwint of septiem van het akkoord.</td></tr>
+				<tr><td translate="no"><code>8</code></td><td>De grondtoon een octaaf hoger.</td></tr>
+				<tr><td translate="no"><code>-</code></td><td>De klank ervoor duurt ook deze stap door.</td></tr>
+				<tr><td translate="no"><code>~</code></td><td>Het hele akkoord, aangehouden tot de volgende stap die klinkt, of tot het einde van de maat.</td></tr>
+				<tr><td translate="no"><code>u</code></td><td>Een opwaartse slag: het hele akkoord naar boven aangeslagen, zachter.</td></tr>
+				<tr><td translate="no"><code>m</code></td><td>Een gedempte slag: een korte, zachte chuck.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>Een stap die Campfire niet kan lezen, klinkt als een rust en wordt bewaard zoals hij is geschreven.</p>
+
+		<h2 id="fill">Fills</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
+		<p>Een fill wordt geschreven zoals een spoor, onder de kop van het spoor waarvoor hij invalt. Hij speelt in plaats van het patroon van dat spoor in de laatste maat van een sectie.</p>
+
+		<h2 id="hidden">Verborgen rasters</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_grid: Verse}
+{x_campfire_hidden}
+| G . . . | C . . . | G . . . | D . . . |
+{end_of_grid}</code></pre>
+		<p>Een raster met deze regel wordt op zijn eigen plek niet getoond en niet gespeeld, alleen waar een sectie erover wordt gezongen. Een couplet of een refrein dat geen raster noemt, wordt gezongen over het verborgen raster met zijn label: <code>{start_of_verse}</code> vindt het verborgen raster met het label <code>Verse</code>.</p>
+
+		<h2 id="over">Gezongen over een raster</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_verse}
+{x_campfire_over: label="Chorus" times="2"}
+[G]Words of the [C]verse
+{end_of_verse}</code></pre>
+		<p>Binnen een couplet of een refrein noemt deze regel het raster waarover de sectie wordt gezongen: de begeleiding speelt de maten van dat raster op de plek van de sectie. Een ritmeregel direct erna noemt het eigen ritme van de sectie.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Attribuut</th><th>Waarde</th><th>Standaard</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>label</code></td><td>Het label van het raster. <code>{x_campfire_over: Intro}</code> is de korte vorm.</td><td>Geen</td></tr>
+				<tr><td translate="no"><code>times</code></td><td>Hoe vaak het raster onder de sectie speelt, van 1 tot 16.</td><td>Zo vaak als de akkoorden van de sectie nodig hebben</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<ul>
+			<li><code>{x_campfire_over: none}</code> geeft de sectie geen begeleiding.</li>
+			<li>De akkoorden boven de songtekst spelen zelf niets: ze lichten op zodra de akkoorden van het raster klinken.</li>
+		</ul>
+
+		<h2 id="built-in-grooves">Ingebouwde ritmes</h2>
+		<p>Een ritmeregel noemt een ingebouwd ritme bij zijn id, die altijd hetzelfde ritme speelt.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Id</th><th>Naam in de app</th><th>Maatsoort</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>boom-chuck</code></td><td translate="no">Boom-chuck</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>bluegrass</code></td><td translate="no">Bluegrass</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>waltz</code></td><td translate="no">Waltz</td><td translate="no">3/4</td></tr>
+				<tr><td translate="no"><code>strum</code></td><td translate="no">Strum</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>folk</code></td><td translate="no">Folk</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>island</code></td><td translate="no">Island</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>pop</code></td><td translate="no">Pop</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>rock</code></td><td translate="no">Rock</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>soul</code></td><td translate="no">Soul</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>ballad</code></td><td translate="no">Ballad</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>keys-ballad</code></td><td translate="no">Keys ballad</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>waltz-ballad</code></td><td translate="no">Waltz ballad</td><td translate="no">3/4</td></tr>
+				<tr><td translate="no"><code>ballad-six-eight</code></td><td translate="no">6/8 ballad</td><td translate="no">6/8</td></tr>
+				<tr><td translate="no"><code>soul-six-eight</code></td><td translate="no">6/8 soul</td><td translate="no">6/8</td></tr>
+				<tr><td translate="no"><code>worship-pad</code></td><td translate="no">Worship pad</td><td translate="no">4/4</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h2 id="files">Ritmebestanden</h2>
+		<p>Een ritme dat in de bibliotheek is opgeslagen, is een tekstbestand dat op <em>.groove</em> eindigt en één ritme bevat, van de beginregel tot de eindregel.</p>
+
+		<h2 id="later-versions">Voor andere programma’s</h2>
+		<p>Het formaat heeft geen versienummer. Een programma dat deze bestanden schrijft, volgt in plaats daarvan twee regels:</p>
+		<ul>
+			<li>Bewaar wat je niet kunt lezen. Een attribuut, een stap, een instrument of een directief dat je niet kent, wordt teruggeschreven zoals het was.</li>
+			<li>Een ritme waarvan <code>requires</code> een functie noemt die je niet kent, wordt bewaard zoals het is geschreven en niet gespeeld.</li>
+		</ul>
+		<p>Attributen na een <code>;</code> aan het einde van een spoor, toevoegingen na een stap zoals <code>x@60</code>, en groepen tussen haakjes zijn gereserveerd: Campfire 6.0.0 bewaart ze en speelt ze nog niet.</p>
+		<p>De volledige specificatie, met elk randgeval, is <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md in de repository van de app</a>.</p>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Broncode</a>
+			<ul class="language-links" translate="no" aria-label="Taal">
+				<li><a href="../../../support/backing-format/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../../cs/support/backing-format/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../../de/support/backing-format/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../../el/support/backing-format/" hreflang="el" lang="el">Ελληνικά</a></li>
+				<li><a href="../../../es/support/backing-format/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../../fr/support/backing-format/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../../he/support/backing-format/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../../hu/support/backing-format/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../../it/support/backing-format/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="./" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li>
+				<li><a href="../../../pl/support/backing-format/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../../pt/support/backing-format/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../../ro/support/backing-format/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../../sk/support/backing-format/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="../../../uk/support/backing-format/" hreflang="uk" lang="uk">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>
