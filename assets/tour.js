@@ -1217,6 +1217,17 @@ function qrSVG(text) {
 	// ---------- Sizing the device to its shape ----------
 	var shapes = { phone: { a: 450 / 978, pad: 12, r: 52, sr: 40, max: [340, 740] }, tablet: { a: 4 / 3, pad: 18, r: 30, sr: 12, max: [960, 720] }, laptop: { a: 1200 / 753, pad: 12, r: 18, sr: 6, max: [1040, 653] } };
 	var phoneWidth = 440;
+	// A segmented control is as wide as its buttons. One that breaks into rows would otherwise keep the full width, so
+	// it is narrowed to its longest row.
+	function fitTabs() {
+		d.querySelectorAll(".tabs").forEach(function (bar) {
+			bar.style.width = "";
+			var box = bar.getBoundingClientRect(), far = 0, rtl = getComputedStyle(bar).direction === "rtl";
+			if (!box.width) return;
+			[].forEach.call(bar.children, function (b) { var r = b.getBoundingClientRect(); far = Math.max(far, rtl ? box.right - r.left : r.right - box.left); });
+			if (far + 4 < box.width - 1) bar.style.width = Math.ceil(far + 4) + "px";
+		});
+	}
 	function fit() {
 		var name = device.dataset.shape, shape = shapes[name], narrow = narrowQuery.matches, W, H, pad = narrow ? 0 : shape.pad;
 		if (narrow) { W = dockWidth(); H = Math.min(clamp(innerHeight * 0.55, 260, 520), Math.max(160, innerHeight - 73 - 24)); tour.style.setProperty("--dock", Math.round(H) + "px"); }
@@ -1382,20 +1393,20 @@ function qrSVG(text) {
 	}
 	var queued = false;
 	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; scrolled(); placeLoupe(); placeCard(); }); } }, { passive: true });
-	addEventListener("resize", function () { morphEnd = null; fit(); fillDocks(); pick(); showPage(); followLoupe(700); });
+	addEventListener("resize", function () { morphEnd = null; fitTabs(); fit(); fillDocks(); pick(); showPage(); followLoupe(700); });
 	narrowQuery.addEventListener("change", function () { syncShapePills(); seat(); render(); fillDocks(); pick(); });
 	setBpm(songTempo);
 	setTabUI("import", "web", false);
 	syncShapePills();
 	chapters.forEach(function (ch) { renderLoupe(ch, true); });
-	fit(); pick(); fillDocks();
+	fitTabs(); fit(); pick(); fillDocks();
 	// The device stays hidden over the hero's own tablet until the page has settled and its copy of the hero's screenshot
 	// is decoded, so that neither a stale position nor the library under the screenshot is ever seen.
 	addEventListener("load", function () {
 		var shot = heroShot.querySelector("img"), ready = shot && shot.decode ? shot.decode().catch(function () {}) : Promise.resolve();
 		var fonts = d.fonts ? d.fonts.ready : Promise.resolve();
 		Promise.all([ready, fonts]).then(function () {
-			fit(); pick(); fillDocks();
+			fitTabs(); fit(); pick(); fillDocks();
 			requestAnimationFrame(function () { requestAnimationFrame(function () { fit(); pick(); d.documentElement.classList.remove("booting"); }); });
 		});
 	});
