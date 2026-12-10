@@ -110,6 +110,7 @@ html, body { overflow-x: clip; }
 .web.instant, .web.instant * { transition: none !important; }
 /* Until the page has been laid out once, nothing in the tour moves into place. */
 .booting .device, .booting .device *, .booting .ring, .booting .wire { transition: none !important; }
+.booting .device, .booting .ring, .booting .wire { visibility: hidden; }
 .br-top { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 14); height: calc(var(--u) * 44); padding: 0 calc(var(--u) * 14); background: #E8E8EA; border-bottom: 1px solid #D0D0D4; }
 .br-top .dots { display: flex; gap: calc(var(--u) * 7); }
 .br-top .dots i { width: calc(var(--u) * 11); height: calc(var(--u) * 11); border-radius: 50%; background: #C4C4C8; }
@@ -2400,10 +2401,18 @@ function qrSVG(text) {
 	syncShapePills();
 	chapters.forEach(function (ch) { renderLoupe(ch, true); });
 	fit(); pick();
+	// The device stays hidden over the hero's own tablet until the page has settled and its copy of the hero's screenshot
+	// is decoded, so that neither a stale position nor the library under the screenshot is ever seen.
 	addEventListener("load", function () {
-		fit(); pick();
-		requestAnimationFrame(function () { requestAnimationFrame(function () { d.documentElement.classList.remove("booting"); }); });
+		var shot = heroShot.querySelector("img"), ready = shot && shot.decode ? shot.decode().catch(function () {}) : Promise.resolve();
+		var fonts = d.fonts ? d.fonts.ready : Promise.resolve();
+		Promise.all([ready, fonts]).then(function () {
+			fit(); pick();
+			requestAnimationFrame(function () { requestAnimationFrame(function () { fit(); pick(); d.documentElement.classList.remove("booting"); }); });
+		});
 	});
+	// The hero's tablet moves when anything above or beside it is laid out again; the device follows it.
+	if (window.ResizeObserver) { var heroWatch = new ResizeObserver(function () { morph(); }); heroWatch.observe(heroFrame); heroWatch.observe(d.body); }
 	if (d.fonts) d.fonts.ready.then(pick);
 
 	// Review hook: ?ch=N (1 to 6) &tab=name
