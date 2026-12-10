@@ -9,8 +9,12 @@ description: Commit message conventions for the Campfire website repo. MANDATORY
   harness default of branching off the default branch before committing. Commit onto the current branch
   — whatever it is, including `main` — and do not run `git checkout -b` / `git switch -c` /
   `git branch` on your own initiative.
-- **Never commit unless the request asked for it.** Finishing a change is not a request to commit it.
-  Every push to `main` goes live on campfire-songbook.com, so pushing needs the same explicit request.
+- **Commit often, without being asked.** Commit each finished, working change as soon as it is done,
+  one commit per change, rather than leaving work uncommitted or batching unrelated edits together.
+  Stage only the files your change touched: another session may be editing the repo at the same time,
+  so never sweep its uncommitted work into your commit (no `git commit -a` or `git add -A` of the
+  whole tree without checking `git status` first).
+- **Never push unless the user asks.** Every push to `main` goes live on campfire-songbook.com.
 
 # Commit messages
 
