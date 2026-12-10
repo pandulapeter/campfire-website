@@ -1303,23 +1303,45 @@ function qrSVG(text) {
 	// ---------- Which chapter is being read ----------
 	var current = null;
 	function line() { return innerHeight * (narrowQuery.matches ? 0.8 : 0.62); }
-	function pick() {
-		var wasMorph = morphT;
-		morph();
+	// Where the page stands: the chapter being read, whether the tour has begun, and whether it is still going on.
+	function standing() {
 		var y = line(), active = chapters[0];
 		chapters.forEach(function (c) { if (c.querySelector("h2").getBoundingClientRect().top < y) active = c; });
 		var inTour = narrowQuery.matches ? tour.getBoundingClientRect().top < innerHeight * 0.5 : morphT >= 0.98;
 		// The tour begins at its first chapter: beside the points above it the page keeps its own colors, and the device
 		// the hero's screenshot.
 		var started = chapters[0].querySelector("h2").getBoundingClientRect().top < innerHeight * 0.85;
-		inTour = inTour && started && after.getBoundingClientRect().top > innerHeight * 0.6;
+		return { active: active, started: started, inTour: inTour && started && after.getBoundingClientRect().top > innerHeight * 0.6 };
+	}
+	var tiedWas = false;
+	function pick() {
+		clearTimeout(pickTimer); pickTimer = 0;
+		morph();
+		var at = standing(), active = at.active, inTour = at.inTour;
+		pickedAs = headedFor = active.dataset.key + inTour;
 		applyAccent(inTour ? active.dataset.accent : null);
-		heroShot.classList.toggle("gone", morphT >= 0.98 && started);
+		heroShot.classList.toggle("gone", morphT >= 0.98 && at.started);
 		var importLive = inTour && active === byKey.import;
 		if (importLive && !importRunning) importStart(byKey.import.dataset.tab);
 		if (!importLive && importRunning) importStop();
+		var tied = morphT >= 0.98;
 		if (active !== current) { leave(current); current = active; seat(); render(); }
-		else if ((wasMorph >= 0.98) !== (morphT >= 0.98)) refreshLoupe(true);
+		else if (tied !== tiedWas) refreshLoupe(true);
+		tiedWas = tied;
+	}
+	// While the page scrolls, the device follows on every frame, which is cheap. A change of chapter is not: it redraws the
+	// screen and recolors the page. So it waits a moment for the scrolling to settle on a chapter, and a fast scroll past
+	// several of them, or all the way back to the top, changes nothing on its way and leaves the frames to the device.
+	var pickTimer = 0, pickedAs = "", headedFor = "";
+	function scrolled() {
+		morph();
+		var at = standing();
+		heroShot.classList.toggle("gone", morphT >= 0.98 && at.started);
+		var now = at.active.dataset.key + at.inTour;
+		// Back at the hero nothing waits: the device has to be the hero's tablet by the time it lands there.
+		if (now !== pickedAs && morphT < 0.98) { pick(); return; }
+		if (now !== headedFor) { headedFor = now; clearTimeout(pickTimer); pickTimer = now === pickedAs ? 0 : setTimeout(pick, 90); }
+		if ((morphT >= 0.98) !== tiedWas) { tiedWas = morphT >= 0.98; refreshLoupe(true); }
 	}
 	function leave(ch) {
 		if (!ch) return;
@@ -1351,7 +1373,7 @@ function qrSVG(text) {
 		followLoupe(750);
 	}
 	var queued = false;
-	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; pick(); placeLoupe(); placeCard(); }); } }, { passive: true });
+	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; scrolled(); placeLoupe(); placeCard(); }); } }, { passive: true });
 	addEventListener("resize", function () { morphEnd = null; fit(); fillDocks(); pick(); showPage(); followLoupe(700); });
 	narrowQuery.addEventListener("change", function () { syncShapePills(); seat(); render(); fillDocks(); pick(); });
 	setBpm(songTempo);
