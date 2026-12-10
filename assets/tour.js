@@ -855,28 +855,32 @@ function qrSVG(text) {
 		if (!tied) wire.classList.remove("on");
 		placeLoupe();
 	}
+	// A place is written only when it has changed, so a frame in which nothing moved leaves the page's layout alone.
+	function put(el, name, value) { value = Math.round(value * 2) / 2 + "px"; if (el.style[name] !== value) el.style[name] = value; }
+	function putVar(el, name, value) { value = Math.round(value * 2) / 2 + "px"; if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value); }
 	function placeLoupe() {
 		if (!loupeTarget) return;
 		var c = col.getBoundingClientRect(), t = loupeTarget.getBoundingClientRect(), l = loupeEl.getBoundingClientRect(), pad = 6, dv = screen.getBoundingClientRect();
 		// The ring keeps to what the screen shows of its target.
 		t = { left: Math.max(t.left, dv.left), top: Math.max(t.top, dv.top), right: Math.min(t.right, dv.right), bottom: Math.min(t.bottom, dv.bottom) };
 		t.width = Math.max(0, t.right - t.left); t.height = Math.max(0, t.bottom - t.top);
-		ring.style.left = (t.left - c.left - pad) + "px"; ring.style.top = (t.top - c.top - pad) + "px";
-		ring.style.width = (t.width + 2 * pad) + "px"; ring.style.height = (t.height + 2 * pad) + "px";
+		put(ring, "left", t.left - c.left - pad); put(ring, "top", t.top - c.top - pad);
+		put(ring, "width", t.width + 2 * pad); put(ring, "height", t.height + 2 * pad);
 		// The wire leaves the loupe's side and bends into the ring's, while the loupe is on screen.
 		var seen = !narrowQuery.matches && l.bottom > 73 + 24 && l.top < innerHeight - 24;
 		wire.classList.toggle("on", seen);
 		if (!seen) return;
-		var rtl = getComputedStyle(col).direction === "rtl";
 		var x1 = (rtl ? l.left - 2 : l.right + 2) - c.left, y1 = l.top + l.height / 2 - c.top;
 		var x2 = (rtl ? t.right + pad + 3 : t.left - pad - 3) - c.left, y2 = t.top + t.height / 2 - c.top;
 		var bend = Math.max(48, Math.abs(x2 - x1) * 0.5) * (rtl ? -1 : 1);
-		wireLine.setAttribute("d", "M" + x1 + " " + y1 + "C" + (x1 + bend) + " " + y1 + " " + (x2 - bend) + " " + y2 + " " + x2 + " " + y2);
+		var path = "M" + Math.round(x1) + " " + Math.round(y1) + "C" + Math.round(x1 + bend) + " " + Math.round(y1) + " " + Math.round(x2 - bend) + " " + Math.round(y2) + " " + Math.round(x2) + " " + Math.round(y2);
+		if (path !== wirePath) wireLine.setAttribute("d", wirePath = path);
 	}
 	// The device scales and slides as chapters change: keep the ring and the phone on their targets until it settles.
 	if (window.ResizeObserver) new ResizeObserver(function () { placeLoupe(); placeSync(); }).observe(screen);
 	device.addEventListener("transitionend", function () { placeLoupe(); placeSync(); });
 	screen.addEventListener("transitionend", function () { placeLoupe(); placeSync(); });
+	var wirePath = "", rtl = getComputedStyle(d.documentElement).direction === "rtl";
 	function followLoupe(ms) { var end = performance.now() + ms; (function f() { placeLoupe(); placeCard(); if (performance.now() < end) requestAnimationFrame(f); }()); }
 
 	// The editor's line in the loupe, drawn larger. As in the app, a chord at rest is plain text; dragging it hides it where it
@@ -962,9 +966,9 @@ function qrSVG(text) {
 		if (!syncCard.firstChild) syncCard.innerHTML = phoneHTML();
 		var c = col.getBoundingClientRect(), dv = screen.getBoundingClientRect(), narrow = narrowQuery.matches;
 		var w = narrow ? c.width * 0.4 : clamp(dv.width * 0.24, 130, 190);
-		syncCard.style.setProperty("--w", w + "px");
-		syncCard.style.left = (narrow ? c.width - w - 8 : Math.min(dv.right - c.left - w * 0.5, c.width - w + 16)) + "px";
-		syncCard.style.top = (narrow ? dv.top - c.top + 8 : dv.top - c.top + dv.height * 0.22) + "px";
+		putVar(syncCard, "--w", w);
+		put(syncCard, "left", narrow ? c.width - w - 8 : Math.min(dv.right - c.left - w * 0.5, c.width - w + 16));
+		put(syncCard, "top", narrow ? dv.top - c.top + 8 : dv.top - c.top + dv.height * 0.22);
 	}
 
 	// ---------- Chapter 1: songs coming in from everywhere, one source after another ----------
@@ -1010,14 +1014,14 @@ function qrSVG(text) {
 		if (!activeCard) return;
 		var c = col.getBoundingClientRect(), dv = screen.getBoundingClientRect(), narrow = narrowQuery.matches;
 		var w = narrow ? c.width * 0.5 : clamp(dv.width * 0.42, 220, 330);
-		activeCard.style.setProperty("--w", w + "px");
+		putVar(activeCard, "--w", w);
 		var h = activeCard.offsetHeight, x, y;
 		if (cardState === "fly") { x = dv.left - c.left + dv.width * 0.35 - w / 2; y = dv.top - c.top + dv.height * 0.12; }
 		else if (cardState === "drag") { x = dv.left - c.left + dv.width * 0.55 - w / 2; y = dv.top - c.top + dv.height * 0.45 - h / 2; }
 		else if (narrow) { x = 10; y = dv.bottom - c.top - h - 8; }
 		else { x = Math.max(dv.left - c.left - w * 0.38, -16); y = dv.top - c.top + dv.height * 0.28; }
-		activeCard.style.left = x + "px"; activeCard.style.top = y + "px";
-		cursor.style.left = (x + w * 0.62) + "px"; cursor.style.top = (y + h * 0.55) + "px";
+		put(activeCard, "left", x); put(activeCard, "top", y);
+		put(cursor, "left", x + w * 0.62); put(cursor, "top", y + h * 0.55);
 	}
 	function cardTo(state) { cardState = state; activeCard.classList.toggle("drag", state === "drag"); activeCard.classList.toggle("fly", state === "fly"); placeCard(); }
 	function runSource(key) {
@@ -1214,6 +1218,8 @@ function qrSVG(text) {
 			copy.style.width = Math.round(w) + "px"; copy.style.height = Math.round(h) + "px"; copy.style.transform = "";
 		}
 		copy.querySelectorAll(".layer:not(.on), .hero-shot").forEach(function (l) { l.remove(); });
+		var list = copy.querySelector(".ls-list");
+		if (list) [].slice.call(list.children, 24).forEach(function (el) { el.remove(); });
 		copy.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
 		return copy;
 	}
@@ -1234,11 +1240,16 @@ function qrSVG(text) {
 	}
 
 	// ---------- The hero's laptop is the tour's device: it leaves the hero, and the tablet and phone stay behind ----------
-	var morphT = 1;
+	var morphT = 1, morphEnd = null;
 	function morph() {
-		if (narrowQuery.matches) { morphT = 1; device.style.transform = ""; return; }
-		var end = tour.getBoundingClientRect().top + scrollY - 73;
-		morphT = clamp(scrollY / Math.max(1, end), 0, 1);
+		if (narrowQuery.matches) { morphT = 1; if (device.style.transform) device.style.transform = ""; return; }
+		if (morphEnd === null) morphEnd = tour.getBoundingClientRect().top + scrollY - 73;
+		var t = clamp(scrollY / Math.max(1, morphEnd), 0, 1);
+		if (t === 1 && morphT === 1 && !device.style.transform) return;
+		morphT = t;
+		// Near the hero the device is the hero's tablet: it takes that shape and its screenshot at once, however fast the
+		// page was scrolled back up.
+		device.classList.toggle("landing", morphT < 0.6);
 		var e = morphT < 0.5 ? 2 * morphT * morphT : 1 - Math.pow(-2 * morphT + 2, 2) / 2;
 		var lid = heroFrame.getBoundingClientRect(), box = slot.getBoundingClientRect();
 		var W = parseFloat(device.style.width), H = parseFloat(device.style.height);
@@ -1291,11 +1302,11 @@ function qrSVG(text) {
 		if (key !== "read") page = 0;
 		requestAnimationFrame(showPage);
 		refreshLoupe(true);
-		followLoupe(1500);
+		followLoupe(750);
 	}
 	var queued = false;
 	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; pick(); placeLoupe(); placeCard(); }); } }, { passive: true });
-	addEventListener("resize", function () { fit(); fillDocks(); pick(); showPage(); followLoupe(700); });
+	addEventListener("resize", function () { morphEnd = null; fit(); fillDocks(); pick(); showPage(); followLoupe(700); });
 	narrowQuery.addEventListener("change", function () { syncShapePills(); seat(); render(); fillDocks(); pick(); });
 	setBpm(songTempo);
 	setTabUI("import", "web", false);
@@ -1313,7 +1324,7 @@ function qrSVG(text) {
 		});
 	});
 	// The hero's tablet moves when anything above or beside it is laid out again; the device follows it.
-	if (window.ResizeObserver) { var heroWatch = new ResizeObserver(function () { morph(); }); heroWatch.observe(heroFrame); heroWatch.observe(d.body); }
+	if (window.ResizeObserver) { var heroWatch = new ResizeObserver(function () { morphEnd = null; morph(); }); heroWatch.observe(heroFrame); heroWatch.observe(d.body); }
 	if (d.fonts) d.fonts.ready.then(pick);
 
 	// Review hook: ?ch=N (1 to 6) &tab=name
