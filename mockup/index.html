@@ -39,7 +39,8 @@ html, body { overflow-x: clip; }
 .hero::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vmax; background: var(--band); }
 .hero .stage { isolation: auto; }
 .stage .tablet, .stage .phone { z-index: 30; will-change: transform, opacity; }
-@media (min-width: 861px) { .stage .tablet { visibility: hidden; } }
+/* The hero's own tablet stands in until the tour's device is ready to take its place. */
+@media (min-width: 861px) { html:not(.booting) .stage .tablet { visibility: hidden; } }
 
 /* The tour: chapters on the left, the device pinned on the right. */
 .tour { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1100px); gap: 56px; }
