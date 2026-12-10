@@ -17,6 +17,14 @@ privacy/index.html    the privacy policy
 cs/ de/ el/ es/ fr/ he/ hu/ it/ nl/ pl/ pt/ ro/ sk/ uk/  the three pages above in each of the other languages, written by localize.py, see Languages
 i18n/                 the translations of the English pages' texts, one file per language
 404.html              the page GitHub Pages serves for an address that does not exist
+next/index.html       the next home page, tried out at /next/ until it replaces index.html: the hero, then a tour in which a device beside the text shows the app as each chapter describes it. It reads its addresses from the root and is kept out of search engines
+assets/tour.css       the tour's styles, on top of site.css
+assets/tour.js        the tour: the device, its chapters and tabs, and the controls that drive it. The screens in the device are HTML stand-ins of the app, not the app
+assets/tour-ui.js     the app's icons, chord diagrams, and tablature as the stand-ins draw them
+assets/tour-data.js   what the stand-ins show of the app (colors, words, songs, grooves, chord shapes, scales), written by tour-extract.py from the app's repository
+assets/tour-staves.js the staves of the tour's song at every transposition, written by tour-engrave.js
+assets/covers/        the covers of the songs in the tour's library, copied by tour-extract.py
+tour-extract.py       copies the tour's data out of the app's repository: python3 tour-extract.py [../Campfire], then node tour-engrave.js
 s/index.html          the landing page of a shared song or setlist link, see Shared links
 .well-known/          assetlinks.json and apple-app-site-association, which let the Android and iOS apps open those links
 assets/site.css       the one stylesheet every page shares

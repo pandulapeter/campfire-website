@@ -1172,7 +1172,7 @@ function qrSVG(text) {
 	var shapes = { phone: { a: 450 / 978, pad: 12, r: 52, sr: 40, max: [340, 740] }, tablet: { a: 4 / 3, pad: 18, r: 30, sr: 12, max: [960, 720] }, laptop: { a: 1200 / 753, pad: 12, r: 18, sr: 6, max: [1040, 653] } };
 	function fit() {
 		var name = device.dataset.shape, shape = shapes[name], narrow = narrowQuery.matches, W, H, pad = narrow ? 0 : shape.pad;
-		if (narrow) { W = col.clientWidth - 32; H = clamp(innerHeight * 0.46, 250, 440); }
+		if (narrow) { W = dockWidth(); H = clamp(innerHeight * 0.6, 320, 540); tour.style.setProperty("--dock", Math.round(H) + "px"); }
 		else { W = col.clientWidth - 16; if (name === "laptop") W = W / 1.1; H = innerHeight - 73 - 104; }
 		var w = W - 2 * pad, h = H - 2 * pad;
 		// On a narrow window a phone is not drawn whole: its screen fills the width and is cut off at the height there is.
@@ -1185,7 +1185,50 @@ function qrSVG(text) {
 		device.style.setProperty("--sr", (narrow ? 13 : shape.sr) + "px");
 		device.style.width = Math.round(w + 2 * pad) + "px";
 		device.style.height = Math.round(h + pad + bottom) + "px";
-		col.style.height = narrow ? Math.round(H + 26) + "px" : "";
+		// A chapter's place for the screen is as tall as the screen it holds.
+		if (narrow && current) docks[current.dataset.key].style.height = device.style.height;
+	}
+
+	// ---------- Narrow windows: the screen sits in the chapter being read ----------
+	// Each chapter has a place for the screen under its tabs. The live one, with everything that is placed over it, is
+	// moved into the chapter being read, and every other chapter shows a still copy: of how the screen was left there,
+	// or, before it has been there, of the screen the chapter opens on.
+	var docks = {};
+	chapters.forEach(function (ch) {
+		var dock = d.createElement("div"); dock.className = "dock";
+		ch.insertBefore(dock, ch.querySelector(".tabs") ? ch.querySelector(".tabs").nextSibling : ch.querySelector("h2").nextSibling);
+		docks[ch.dataset.key] = dock;
+	});
+	function dockWidth() { var any = docks[chapters[0].dataset.key]; return any.clientWidth || tour.clientWidth - 34; }
+	function still(ch) {
+		var copy = device.cloneNode(true), sc = ch ? screenFor(ch) : null;
+		copy.removeAttribute("id"); copy.setAttribute("aria-hidden", "true");
+		if (sc) {
+			copy.dataset.shape = sc[1];
+			copy.querySelectorAll(".layer").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
+			copy.querySelectorAll(".sheet.on, .scrim.on, .menu-open, .share-open, .im-open").forEach(function (el) { el.classList.remove("on", "menu-open", "share-open", "im-open"); });
+			var shape = shapes[sc[1]], w = dockWidth(), h = parseFloat(tour.style.getPropertyValue("--dock")) || 440;
+			if (sc[1] !== "phone") { if (w / h > shape.a) w = h * shape.a; else h = w / shape.a; }
+			copy.style.width = Math.round(w) + "px"; copy.style.height = Math.round(h) + "px"; copy.style.transform = "";
+		}
+		copy.querySelectorAll(".layer:not(.on), .hero-shot").forEach(function (l) { l.remove(); });
+		copy.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
+		return copy;
+	}
+	function fillDocks() {
+		chapters.forEach(function (ch) {
+			var dock = docks[ch.dataset.key];
+			if (col.parentNode === dock) return;
+			var old = dock.querySelector(":scope > .device"); if (old) old.remove();
+			if (narrowQuery.matches) { var copy = still(ch); dock.style.height = copy.style.height; dock.appendChild(copy); }
+		});
+	}
+	function seat() {
+		var to = narrowQuery.matches && current ? docks[current.dataset.key] : tour, from = col.parentNode;
+		if (from === to) return;
+		if (from !== tour && narrowQuery.matches) from.appendChild(still(null));
+		var old = to.querySelector(":scope > .device"); if (old) old.remove();
+		if (to === tour) tour.insertBefore(col, tour.firstChild); else to.appendChild(col);
 	}
 
 	// ---------- The hero's laptop is the tour's device: it leaves the hero, and the tablet and phone stay behind ----------
@@ -1203,20 +1246,20 @@ function qrSVG(text) {
 
 	// ---------- Which chapter is being read ----------
 	var current = null;
-	function line() { if (narrowQuery.matches) { var b = col.getBoundingClientRect().bottom; return b + (innerHeight - b) * 0.5; } return innerHeight * 0.62; }
+	function line() { return innerHeight * (narrowQuery.matches ? 0.8 : 0.62); }
 	function pick() {
 		var wasMorph = morphT;
 		morph();
 		var y = line(), active = chapters[0];
 		chapters.forEach(function (c) { if (c.querySelector("h2").getBoundingClientRect().top < y) active = c; });
-		var inTour = narrowQuery.matches ? tour.getBoundingClientRect().top < 120 : morphT >= 0.98;
+		var inTour = narrowQuery.matches ? tour.getBoundingClientRect().top < innerHeight * 0.5 : morphT >= 0.98;
 		inTour = inTour && after.getBoundingClientRect().top > innerHeight * 0.6;
 		applyAccent(inTour ? active.dataset.accent : null);
 		heroShot.classList.toggle("gone", morphT >= 0.98);
 		var importLive = inTour && active === byKey.import;
 		if (importLive && !importRunning) importStart(byKey.import.dataset.tab);
 		if (!importLive && importRunning) importStop();
-		if (active !== current) { leave(current); current = active; render(); }
+		if (active !== current) { leave(current); current = active; seat(); render(); }
 		else if ((wasMorph >= 0.98) !== (morphT >= 0.98)) refreshLoupe(true);
 	}
 	function leave(ch) {
@@ -1250,20 +1293,20 @@ function qrSVG(text) {
 	}
 	var queued = false;
 	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; pick(); placeLoupe(); placeCard(); }); } }, { passive: true });
-	addEventListener("resize", function () { fit(); pick(); showPage(); followLoupe(700); });
-	narrowQuery.addEventListener("change", function () { syncShapePills(); render(); pick(); });
+	addEventListener("resize", function () { fit(); fillDocks(); pick(); showPage(); followLoupe(700); });
+	narrowQuery.addEventListener("change", function () { syncShapePills(); seat(); render(); fillDocks(); pick(); });
 	setBpm(songTempo);
 	setTabUI("import", "web", false);
 	syncShapePills();
 	chapters.forEach(function (ch) { renderLoupe(ch, true); });
-	fit(); pick();
+	fit(); pick(); fillDocks();
 	// The device stays hidden over the hero's own tablet until the page has settled and its copy of the hero's screenshot
 	// is decoded, so that neither a stale position nor the library under the screenshot is ever seen.
 	addEventListener("load", function () {
 		var shot = heroShot.querySelector("img"), ready = shot && shot.decode ? shot.decode().catch(function () {}) : Promise.resolve();
 		var fonts = d.fonts ? d.fonts.ready : Promise.resolve();
 		Promise.all([ready, fonts]).then(function () {
-			fit(); pick();
+			fit(); pick(); fillDocks();
 			requestAnimationFrame(function () { requestAnimationFrame(function () { fit(); pick(); d.documentElement.classList.remove("booting"); }); });
 		});
 	});
@@ -1277,7 +1320,7 @@ function qrSVG(text) {
 		var target = chapters[+q.get("ch") - 1];
 		if (target) {
 			var top = target.getBoundingClientRect().top + scrollY;
-			scrollTo(0, narrowQuery.matches ? top - col.offsetHeight - 73 - 12 : top - 73 - innerHeight * 0.12);
+			scrollTo(0, narrowQuery.matches ? top - 73 - 16 : top - 73 - innerHeight * 0.12);
 			pick();
 			if (q.get("tab")) selectTab(target.dataset.key, q.get("tab"));
 		}

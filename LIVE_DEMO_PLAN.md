@@ -26,6 +26,22 @@ from a cluttered chords web page to its backing track and the Groovebox.
   data so that they look and behave like it. The live app stays one tap away ("Open the web app"). The sections below on
   the live app's feasibility and its plan are kept as the record of why.
 
+## Where it stands
+
+The mockup became the site's own files after round 7 and was removed (its rounds are in the history, last at
+`d8c9415`). The page is `next/index.html`, served at `/next/` and linked from nowhere, with its styles and scripts in
+`assets/tour*`; it replaces `index.html` once the English version is agreed. `?ch=N` and `&tab=name` still open it at a
+chapter. What follows describes the mockup as it was, and holds for the page except where this section says otherwise.
+
+- After the tour the page keeps the live page's Notation example, feature list, download section, and footer. The four
+  highlights (every platform, offline, uncluttered, no ads) moved from under the hero to after the tour, so that the
+  device can travel from the hero into the tour without crossing them. To be reviewed.
+- **Small screens.** The pinned screen with text scrolling under it was dropped: it left too little room for either.
+  Under 860 px each chapter is a card holding its heading, its tabs, the screen, the control, and then the text. One
+  live screen is moved into the chapter being read; the others show a still copy of it.
+- Still to do, in order: page weight (the data file holds more than the page shows), what the page is without
+  JavaScript, light mode, a real shared link for the QR code, then translations, last.
+
 ## The mockup
 
 `mockup/index.html` (round 7), with rounds 1 to 4 and 6 beside it as `index-v1.html` to `index-v4.html` and
