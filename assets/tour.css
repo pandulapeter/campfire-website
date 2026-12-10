@@ -231,19 +231,17 @@ html, body { overflow-x: clip; }
 	.sv.ticking .sv-dock .dots i, .sv.ticking .mt-beats i { animation: none; }
 }
 
-/* Narrow: each chapter is a card with the screen in it, under its tabs, then the control it offers, then its text. The
+/* Narrow: each chapter is a card with the screen in it, then its tabs, then the control it offers, then its text. The
    one live screen sits in the chapter being read; the others hold a still copy of it (tour.js). */
 .dock { display: none; }
 @media (max-width: 860px) {
 	.tour { display: block; }
-	.chapter > .dock { order: 2; position: relative; display: flex; align-items: center; justify-content: center; height: var(--dock, 440px); margin: 4px 0 14px; }
+	.chapter > .dock { order: 1; position: relative; display: flex; align-items: center; justify-content: center; height: var(--dock, 440px); margin: 4px 0 14px; }
 	.dock > .device { flex: none; pointer-events: none; content-visibility: auto; }
-	/* The colors change at once here: a glide restyles the whole page on every frame, which a phone has better uses for. */
-	:root { transition: none; }
 	.dock .device, .dock .device * { transition: none !important; animation: none !important; }
 	.device-col { position: absolute; inset: 0; top: 0; z-index: 2; height: auto; padding: 0; margin: 0; gap: 0; background: none; }
 	.chapter > h2 { order: 0; }
-	.chapter > .tabs { order: 1; margin-bottom: 12px; }
+	.chapter > .tabs { order: 2; margin-bottom: 12px; }
 	/* Slightly tighter buttons, so the four tools fit one row on a phone. */
 	.tour-copy .tabs button { padding: 0 11px; }
 	.chapter > .loupe { order: 3; }
@@ -603,8 +601,15 @@ html, body { overflow-x: clip; }
 .device[data-shape="phone"] .im-card { bottom: calc(var(--u) * 34); }
 .snack { position: absolute; z-index: 9; left: 50%; bottom: calc(var(--u) * 16); translate: -50% 0; width: max-content; max-width: min(calc(100% - var(--u) * 32), calc(var(--u) * 600)); box-sizing: border-box; padding: calc(var(--u) * 14) calc(var(--u) * 16); border-radius: calc(var(--u) * 4); background: var(--on-background); color: var(--background); font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); letter-spacing: 0.016em; box-shadow: 0 calc(var(--u) * 3) calc(var(--u) * 8) rgb(0 0 0 / 0.3); opacity: 0; transform: translateY(30%); transition: opacity 0.25s, transform 0.3s; pointer-events: none; }
 .snack.on { opacity: 1; transform: none; }
-.device[data-shape="phone"] .snack { bottom: calc(var(--u) * 40); }
-@media (max-width: 860px) { .device[data-shape="phone"] .snack { bottom: calc(var(--u) * 12); } .device[data-shape="phone"] .im-card { bottom: calc(var(--u) * 8); } }
+/* On a phone the messages sit above the navigation bar, as the app draws them, and drop to the bottom inset while a
+   screen that covers the bar (the editor, an import) is open. */
+.device[data-shape="phone"] .snack { bottom: calc(var(--u) * 92); transition: opacity 0.25s, transform 0.3s, bottom 0.4s cubic-bezier(.2,0,0,1); }
+.device[data-shape="phone"] .lib.im-open .snack { bottom: calc(var(--u) * 40); }
+@media (max-width: 860px) {
+	.device[data-shape="phone"] .snack { bottom: calc(var(--u) * 76); }
+	.device[data-shape="phone"] .lib.im-open .snack { bottom: calc(var(--u) * 12); }
+	.device[data-shape="phone"] .im-card { bottom: calc(var(--u) * 8); }
+}
 
 /* ---------- The Backing screen, the Groovebox (feature-backing, song-view's workbench and chart) ---------- */
 .gb { position: absolute; inset: 0; display: flex; background: var(--background); color: var(--on-background); font-family: var(--sans); }

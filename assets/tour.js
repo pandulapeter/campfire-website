@@ -1235,7 +1235,7 @@ function qrSVG(text) {
 	var docks = {};
 	chapters.forEach(function (ch) {
 		var dock = d.createElement("div"); dock.className = "dock";
-		ch.insertBefore(dock, ch.querySelector(".tabs") ? ch.querySelector(".tabs").nextSibling : ch.querySelector("h2").nextSibling);
+		ch.insertBefore(dock, ch.querySelector("h2").nextSibling);
 		docks[ch.dataset.key] = dock;
 	});
 	function dockWidth() { var any = docks[chapters[0].dataset.key]; return any.clientWidth || tour.clientWidth - 34; }
@@ -1317,7 +1317,8 @@ function qrSVG(text) {
 		morph();
 		var at = standing(), active = at.active, inTour = at.inTour;
 		pickedAs = headedFor = active.dataset.key + inTour;
-		applyAccent(inTour ? active.dataset.accent : null);
+		// A narrow window keeps the app's own colors throughout: the chapters' accents go with the device beside the text.
+		applyAccent(inTour && !narrowQuery.matches ? active.dataset.accent : null);
 		heroShot.classList.toggle("gone", morphT >= 0.98 && at.started);
 		var importLive = inTour && active === byKey.import;
 		if (importLive && !importRunning) importStart(byKey.import.dataset.tab);
