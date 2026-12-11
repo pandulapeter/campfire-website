@@ -280,7 +280,8 @@ html, body { overflow-x: clip; }
 	:is(.device-col, .dock) .device[data-shape="phone"] .ls-list { padding-top: calc(var(--u) * 64); }
 	:is(.device-col, .dock) .device[data-shape="phone"] .ls-bar { top: calc(var(--u) * 8); }
 	:is(.device-col, .dock) .device[data-shape="phone"] .gb-main { padding-top: calc(var(--u) * 8); }
-	:is(.device-col, .dock) .device[data-shape="phone"] .ls-bottom { height: calc(var(--u) * 64); padding-bottom: 0; }
+	/* The bottom navigation bar takes room the screen needs for what each chapter shows, so a small screen goes without it. */
+	:is(.device-col, .dock) .device[data-shape="phone"] .ls-bottom { display: none; }
 	:is(.device-col, .dock) .device[data-shape="phone"] .ap-panel { padding-bottom: calc(var(--u) * 8); }
 	:is(.device-col, .dock) .device[data-shape="phone"] .sheet.cs { padding-bottom: 0; }
 	.device[data-shape="tablet"] .screen { --logical: 1000; }
