@@ -1208,8 +1208,8 @@ function qrSVG(text) {
 			at(T, 500, function () { srcWeb.classList.add("pop1"); });
 			at(T, 900, function () { srcWeb.classList.add("pop2"); });
 			at(T, 1300, function () { srcWeb.classList.add("pop3"); });
-			at(T, 2200, function () { srcWeb.classList.add("copied"); showToast(word("copied") + ' <b>chords-and-tabs.example/t/john-newton/amazing-grace</b>'); });
-			at(T, 3400, function () { srcWeb.classList.remove("copied"); toast.classList.remove("on"); });
+			at(T, 2200, function () { srcWeb.classList.add("copied"); showToast(word("copied-url")); });
+			at(T, 4600, function () { srcWeb.classList.remove("copied"); toast.classList.remove("on"); });
 			paste(3000, function () { imProgress(UI.import_progress_reading_page, host, UI.import_progress_reading); srcWeb.classList.add("clean"); });
 			at(T, 5300, function () { cardTo("fly"); });
 			at(T, 5900, function () { imPreview(s.edit); });
@@ -1217,7 +1217,7 @@ function qrSVG(text) {
 		} else if (key === "clip") {
 			at(T, 900, function () { $("clip-text").innerHTML = "<mark>" + esc($("clip-text").textContent) + "</mark>"; });
 			at(T, 1700, function () { showToast(word("copied")); });
-			at(T, 2900, function () { toast.classList.remove("on"); });
+			at(T, 4100, function () { toast.classList.remove("on"); });
 			paste(2500, function () { cardTo("fly"); $("clip-text").textContent = $("clip-text").textContent; imPreview(s.edit); });
 			keep(6500, "im-import", true);
 		} else if (key === "doc") {
