@@ -393,7 +393,8 @@ function qrSVG(text) {
 		$("ed-line1").innerHTML = edLineHTML(edLine);
 		$("ed-key").textContent = keyName(spell(keyIndex()));
 		$("ed-undo").classList.toggle("off", lineSource(edLine) === edStart);
-		$("ed-save").classList.toggle("off", lineSource(edLine) === edSaved);
+		// Save is there to press under the Sync tab, whose loupe saves even an unchanged song, so it is never off there.
+		$("ed-save").classList.toggle("off", lineSource(edLine) === edSaved && d.querySelector('.chapter[data-key="editor"]').dataset.tab !== "sync");
 	}
 
 
@@ -1287,6 +1288,7 @@ function qrSVG(text) {
 			if (on && bar.classList.contains("auto")) { b.style.setProperty("--dur", srcDur[tab] + "ms"); b.style.animation = "none"; b.offsetWidth; b.style.animation = ""; b.classList.toggle("paused", !running); }
 		});
 		ch.querySelectorAll(".panel").forEach(function (p) { p.hidden = p.dataset.panel !== tab; });
+		if (chKey === "editor") renderEdLine();
 	}
 	function selectTab(chKey, tab) {
 		setTabUI(chKey, tab, chKey === "import" && importRunning);
