@@ -82,7 +82,6 @@ CAMPFIRE.ui = {
 	"share_shared_on": "Shared on %1$s",
 	"share_save_qr_code": "Save QR code",
 	"share_stop": "Stop sharing",
-	"backing_groove_titled": "Groove · %1$s",
 	"backing_steps_triplets": "Triplets",
 	"backing_steps_sixteenths": "Sixteenths",
 	"song_editor_insert_tempo": "Tempo",
@@ -110,7 +109,12 @@ CAMPFIRE.ui = {
 	"tuner_cents": {
 		"one": "%1$s cent",
 		"other": "%1$s cents"
-	}
+	},
+	"backing_groove_automatic": "Automatic",
+	"backing_no_backing": "No backing",
+	"groove_starting_point": "Starting point",
+	"backing_swing": "Swing %1$s",
+	"groove_songs_plays_in": "Song’s groove · plays in %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "major",

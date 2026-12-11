@@ -82,7 +82,6 @@ CAMPFIRE.ui = {
 	"share_shared_on": "Κοινοποιήθηκε: %1$s",
 	"share_save_qr_code": "Αποθήκευση κωδικού QR",
 	"share_stop": "Διακοπή κοινοποίησης",
-	"backing_groove_titled": "Στιλ · %1$s",
 	"backing_steps_triplets": "Τρίηχα",
 	"backing_steps_sixteenths": "Δέκατα έκτα",
 	"song_editor_insert_tempo": "Τέμπο",
@@ -110,7 +109,12 @@ CAMPFIRE.ui = {
 	"tuner_cents": {
 		"one": "%1$s σεντ",
 		"other": "%1$s σεντ"
-	}
+	},
+	"backing_groove_automatic": "Αυτόματος",
+	"backing_no_backing": "Χωρίς συνοδεία",
+	"groove_starting_point": "Σημείο εκκίνησης",
+	"backing_swing": "Swing %1$s",
+	"groove_songs_plays_in": "Στιλ του τραγουδιού · παίζει σε: %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "ματζόρε",

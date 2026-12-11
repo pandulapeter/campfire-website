@@ -82,7 +82,6 @@ CAMPFIRE.ui = {
 	"share_shared_on": "Udostępniono %1$s",
 	"share_save_qr_code": "Zapisz kod QR",
 	"share_stop": "Zakończ udostępnianie",
-	"backing_groove_titled": "Styl · %1$s",
 	"backing_steps_triplets": "Triole",
 	"backing_steps_sixteenths": "Szesnastki",
 	"song_editor_insert_tempo": "Tempo",
@@ -112,7 +111,12 @@ CAMPFIRE.ui = {
 		"one": "%1$s cent",
 		"few": "%1$s centy",
 		"other": "%1$s centów"
-	}
+	},
+	"backing_groove_automatic": "Automatyczny",
+	"backing_no_backing": "Bez podkładu",
+	"groove_starting_point": "Punkt wyjścia",
+	"backing_swing": "Swing %1$s",
+	"groove_songs_plays_in": "Styl piosenki · grany w częściach: %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "dur",

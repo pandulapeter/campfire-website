@@ -335,21 +335,47 @@ function qrSVG(text) {
 		});
 		return h + esc(m.text.slice(last));
 	}
-	function partHTML(title, lines, first) {
-		var h = '<div class="ae-part"><div class="ae-head">' + APP.icon("drag") + '<b>' + esc(title) + '</b>' + APP.icon("edit") + '</div>';
+	// A part as the Visual pane heads it: its handle, its name in a pill, and its pencil; under the head, what backs it.
+	function partHTML(title, lines, first, note) {
+		var h = '<div class="ae-part"><div class="ae-head">' + APP.icon("drag") + '<span class="ae-pill">' + esc(title) + '</span>' + APP.icon("edit") + '</div>' +
+			(note ? '<p class="ae-note">' + esc(note) + '</p>' : '');
 		lines.forEach(function (line, i) { h += '<div class="ae-line"' + (first && !i ? ' id="ed-line1"' : '') + '>' + (first && !i ? "" : edLineHTML(lineModel(line))) + '</div>'; });
 		return h + '<span class="ae-add">' + APP.icon("add") + UI.visual_add_line + '</span></div>';
 	}
+	// The editor's app bar and the row under it: the key's stepper and the three panes, Visual picked.
+	function edBar(lead, title, artist, cover, ids) {
+		return '<div class="ae-bar"><span class="ap-ib">' + APP.icon(lead) + '</span><span class="ap-cover" style="background-image:url(' + cover + ')"></span>' +
+			'<span class="ap-title"><b>' + esc(title) + APP.icon("expand", "chev") + '</b><span>' + esc(artist) + '</span></span>' +
+			'<span class="ap-ib off"' + (ids ? ' id="ed-undo"' : '') + ' title="' + UI.song_editor_undo + '">' + APP.icon("undo") + '</span><span class="ap-ib off" title="' + UI.song_editor_redo + '">' + APP.icon("redo") + '</span>' +
+			'<span class="ap-ib' + (ids ? ' off" id="ed-save"' : '" id="im-save"') + ' title="' + UI.save + '">' + APP.icon("save") + '</span>' +
+			'<span class="ap-ib ae-wide">' + APP.icon("search") + '</span><span class="ap-ib ae-wide">' + APP.icon("find_replace") + '</span><span class="ap-ib">' + APP.icon("more") + '</span></div>';
+	}
+	function edControls(key, id) {
+		return '<div class="ae-ctl"><span class="cs-step ae-step">' + APP.icon("subtract") + '<b' + (id ? ' id="' + id + '"' : '') + '>' + key + '</b>' + APP.icon("add") + '</span>' +
+			'<span class="ae-seg"><span>' + UI.backing_view_text + '</span><span class="on">' + UI.backing_view_visual + '</span><span>' + UI.song_editor_preview + '</span></span></div>';
+	}
+	// The song's backing: its metronome, menu, and play button, then its grooves. Beside the song in a wide window, above it on a phone.
+	function edTransport() {
+		return '<div class="ae-transport"><span class="gb-pill"><span class="click">' + APP.icon("metronome_body") + APP.icon("metronome_pendulum") + '</span>' + APP.icon("more") + '</span><span class="cs-play fab" style="--s:56">' + APP.icon("play") + '</span></div>';
+	}
 	function editorHTML() {
-		var h = '<div class="ed ae"><div class="ae-bar"><span class="ap-ib">' + APP.icon("close") + '</span><span class="ap-cover" style="background-image:url(' + songCover + ')"></span>' +
-			'<span class="ap-title"><b>' + esc(meta.title) + '</b><span>' + esc(meta.artist) + '</span></span>' +
-			'<span class="ap-ib off" id="ed-undo" title="' + UI.song_editor_undo + '">' + APP.icon("undo") + '</span><span class="ap-ib off" title="' + UI.song_editor_redo + '">' + APP.icon("redo") + '</span>' +
-			'<span class="ap-ib off" id="ed-save" title="' + UI.save + '">' + APP.icon("save") + '</span><span class="ap-ib">' + APP.icon("more") + '</span></div>' +
-			'<div class="ae-sync" id="ed-sync"><i></i></div>' +
-			'<div class="ae-ctl"><span class="ae-step"><span>−</span><b id="ed-key"></b><span>+</span></span><span class="ae-seg"><span>' + UI.backing_view_text + '</span><span class="on">' + APP.icon("check") + UI.backing_view_visual + '</span><span>' + UI.song_editor_preview + '</span></span></div>' +
-			'<div class="ae-body">';
-		verses.forEach(function (v, i) { h += partHTML(UI.song_editor_section_verse + " " + (i + 1), v, i === 0); });
-		return h + '</div></div>';
+		var intro = UI.song_editor_section_intro;
+		var h = '<div class="ed ae">' + edBar("close", meta.title, meta.artist, songCover, true) +
+			'<div class="ae-sync" id="ed-sync"><i></i></div>' + edControls("", "ed-key") +
+			'<div class="ae-main"><div class="ae-body">' +
+			'<div class="ae-phone">' + edTransport() + '<p class="ae-label">' + UI.backing_groove + '</p><div class="ae-chips"><span class="ae-chip">' + APP.icon("backing") + '</span><span class="ae-new">' + APP.icon("add") + '</span></div></div>' +
+			'<p class="ae-label">' + UI.backing_chart + '</p>' +
+			'<div class="ae-part"><div class="ae-head">' + APP.icon("drag") + '<span class="ae-pill">' + esc(intro) + (gridRepeat > 1 ? ' <span>×' + gridRepeat + '</span>' : '') + '</span>' + APP.icon("edit") +
+			'<span class="ae-runs"><span class="ae-play">' + APP.icon("play") + '</span><span class="ae-groove">' + APP.icon("backing") + UI.backing_groove_automatic + '</span></span></div>' +
+			'<div class="ae-grid">' + gridBars.map(function (beats, i) {
+				var last = i === gridBars.length - 1;
+				return '<span' + (gridRepeat > 1 && !i ? ' class="rs"' : gridRepeat > 1 && last ? ' class="re"' : '') + '>' + beats.map(function (b) { return b === "." ? '<i>·</i>' : '<b class="c" data-c="' + b + '">' + b + '</b>'; }).join("") + '</span>';
+			}).join("") + APP.icon("add") + '</div></div>';
+		verses.forEach(function (v, i) { h += partHTML(UI.song_editor_section_verse + " " + (i + 1), v, i === 0, UI.backing_no_backing); });
+		h += '</div><aside class="ae-side">' + edTransport() + '<p class="ae-label">' + UI.backing_groove_automatic + '</p>' +
+			'<div class="ae-chips"><span class="ae-chip">' + APP.icon("backing") + UI.groove_starting_point + '</span><span class="ae-chip">' + APP.icon("subtract", "dim") + ui("backing_swing", "0%") + APP.icon("add", "dim") + '</span></div>' +
+			'<span class="ae-new">' + APP.icon("add") + '</span><p class="ae-plays">' + ui("groove_songs_plays_in", esc(intro)) + '</p></aside></div></div>';
+		return h;
 	}
 	function renderEdLine() {
 		$("ed-line1").innerHTML = edLineHTML(edLine);
@@ -560,7 +586,7 @@ function qrSVG(text) {
 	}
 	function renderGroove() {
 		$("gb-steps-wrap").innerHTML = stepsHTML();
-		$("gb-title").textContent = ui("backing_groove_titled", styles[styleNo].name); $("gb-style").textContent = styles[styleNo].name;
+		$("gb-title").textContent = UI.backing_groove + " · " + styles[styleNo].name; $("gb-style").textContent = styles[styleNo].name;
 		$("gb-res").textContent = stepsName(); $("gb-bars").textContent = barsName();
 		stepCells = screen.querySelectorAll(".gb-cell");
 	}
@@ -1062,7 +1088,7 @@ function qrSVG(text) {
 		var w = narrow ? c.width * 0.4 : clamp(dv.width * 0.24, 130, 190);
 		putVar(syncCard, "--w", w);
 		put(syncCard, "left", narrow ? c.width - w - 8 : Math.min(dv.right - c.left - w * 0.5, c.width - w + 16));
-		put(syncCard, "top", narrow ? dv.top - c.top + 8 : dv.top - c.top + dv.height * 0.22);
+		put(syncCard, "top", narrow ? dv.top - c.top + 8 : dv.top - c.top + dv.height * 0.42);
 	}
 
 	// ---------- Chapter 1: songs coming in from everywhere, one source after another ----------
@@ -1081,9 +1107,8 @@ function qrSVG(text) {
 			(count ? '<small id="im-count"></small><span id="im-file"></span>' : "") + '<small>' + UI.import_progress_wait + '</small></div>');
 	}
 	function imEdit(song) {
-		imShow(imBar("close", song.title, song.artist, false, '<span class="ap-ib off">' + APP.icon("undo") + '</span><span class="ap-ib off">' + APP.icon("redo") + '</span><span class="ap-ib" id="im-save" style="color:var(--primary)">' + APP.icon("save") + '</span><span class="ap-ib">' + APP.icon("more") + '</span>') +
-			'<div class="ae-ctl"><span class="ae-step"><span>−</span><b>' + keyName(song.key) + '</b><span>+</span></span><span class="ae-seg"><span>' + UI.backing_view_text + '</span><span class="on">' + APP.icon("check") + UI.backing_view_visual + '</span><span>' + UI.song_editor_preview + '</span></span></div>' +
-			'<div class="ae-body">' + song.parts.map(function (p) { return partHTML(p[0], p[1], false); }).join("") + '</div>');
+		imShow(edBar("close", song.title, song.artist, coverOf(song.title), false) + edControls(keyName(song.key)) +
+			'<div class="ae-main"><div class="ae-body">' + song.parts.map(function (p) { return partHTML(p[0], p[1], false); }).join("") + '</div></div>');
 	}
 	function imPreview(song) {
 		imShow(imBar("back", song.title, song.artist, false, '<span class="ap-key">' + keyChip(keyName(song.key)) + '</span><span class="ap-ib">' + APP.icon("more") + '</span>') +
@@ -1307,7 +1332,7 @@ function qrSVG(text) {
 	var docks = {};
 	chapters.forEach(function (ch) {
 		var dock = d.createElement("div"); dock.className = "dock";
-		ch.insertBefore(dock, ch.querySelector("h2").nextSibling);
+		var heading = ch.querySelector("h2"); heading.parentNode.insertBefore(dock, heading.nextSibling);
 		docks[ch.dataset.key] = dock;
 	});
 	function dockWidth() { var any = docks[chapters[0].dataset.key]; return any.clientWidth || tour.clientWidth - 34; }
@@ -1439,6 +1464,9 @@ function qrSVG(text) {
 		fit();
 		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
 		setSheet(key === "tools" ? current.dataset.tab : null);
+		// A phone's editor is scrolled past the song's grooves, to its chart and the line the loupe magnifies.
+		var edBody = screen.querySelector(".ed .ae-body");
+		edBody.scrollTop = sc[1] === "phone" ? screen.querySelector(".ed .ae-phone").offsetHeight : 0;
 		sv.style.setProperty("--ts", key === "read" ? textSizes[sizeIndex] : 1);
 		if (key !== "read") page = 0;
 		requestAnimationFrame(showPage);

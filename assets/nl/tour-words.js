@@ -82,7 +82,6 @@ CAMPFIRE.ui = {
 	"share_shared_on": "Gedeeld op %1$s",
 	"share_save_qr_code": "QR-code opslaan",
 	"share_stop": "Delen stoppen",
-	"backing_groove_titled": "Stijl · %1$s",
 	"backing_steps_triplets": "Triolen",
 	"backing_steps_sixteenths": "Zestienden",
 	"song_editor_insert_tempo": "Tempo",
@@ -110,7 +109,12 @@ CAMPFIRE.ui = {
 	"tuner_cents": {
 		"one": "%1$s cent",
 		"other": "%1$s cent"
-	}
+	},
+	"backing_groove_automatic": "Automatisch",
+	"backing_no_backing": "Geen begeleiding",
+	"groove_starting_point": "Startpunt",
+	"backing_swing": "Swing %1$s",
+	"groove_songs_plays_in": "Stijl van het liedje · speelt in %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "majeur",

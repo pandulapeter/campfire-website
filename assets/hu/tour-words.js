@@ -82,7 +82,6 @@ CAMPFIRE.ui = {
 	"share_shared_on": "Megosztva: %1$s",
 	"share_save_qr_code": "QR-kód mentése",
 	"share_stop": "Megosztás leállítása",
-	"backing_groove_titled": "Stílus · %1$s",
 	"backing_steps_triplets": "Triolák",
 	"backing_steps_sixteenths": "Tizenhatodok",
 	"song_editor_insert_tempo": "Tempó",
@@ -110,7 +109,12 @@ CAMPFIRE.ui = {
 	"tuner_cents": {
 		"one": "%1$s cent",
 		"other": "%1$s cent"
-	}
+	},
+	"backing_groove_automatic": "Automatikus",
+	"backing_no_backing": "Nincs kíséret",
+	"groove_starting_point": "Kiindulópont",
+	"backing_swing": "Swing %1$s",
+	"groove_songs_plays_in": "A dal stílusa · ezekben szól: %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "dúr",

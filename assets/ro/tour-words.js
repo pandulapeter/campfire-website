@@ -82,7 +82,6 @@ CAMPFIRE.ui = {
 	"share_shared_on": "Partajat pe %1$s",
 	"share_save_qr_code": "Salvează codul QR",
 	"share_stop": "Oprește partajarea",
-	"backing_groove_titled": "Stil · %1$s",
 	"backing_steps_triplets": "Triolete",
 	"backing_steps_sixteenths": "Șaisprezecimi",
 	"song_editor_insert_tempo": "Tempo",
@@ -112,7 +111,12 @@ CAMPFIRE.ui = {
 		"one": "%1$s cent",
 		"few": "%1$s cenți",
 		"other": "%1$s de cenți"
-	}
+	},
+	"backing_groove_automatic": "Automat",
+	"backing_no_backing": "Fără acompaniament",
+	"groove_starting_point": "Punct de pornire",
+	"backing_swing": "Swing %1$s",
+	"groove_songs_plays_in": "Stilul cântecului · se aude în %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "major",

@@ -82,7 +82,6 @@ CAMPFIRE.ui = {
 	"share_shared_on": "Sdíleno %1$s",
 	"share_save_qr_code": "Uložit QR kód",
 	"share_stop": "Přestat sdílet",
-	"backing_groove_titled": "Styl · %1$s",
 	"backing_steps_triplets": "Trioly",
 	"backing_steps_sixteenths": "Šestnáctiny",
 	"song_editor_insert_tempo": "Tempo",
@@ -112,7 +111,12 @@ CAMPFIRE.ui = {
 		"one": "%1$s cent",
 		"few": "%1$s centy",
 		"other": "%1$s centů"
-	}
+	},
+	"backing_groove_automatic": "Automatický",
+	"backing_no_backing": "Bez doprovodu",
+	"groove_starting_point": "Výchozí bod",
+	"backing_swing": "Swing %1$s",
+	"groove_songs_plays_in": "Styl písně · zní v částech: %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "dur",

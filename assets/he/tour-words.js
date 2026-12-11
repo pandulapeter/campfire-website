@@ -82,7 +82,6 @@ CAMPFIRE.ui = {
 	"share_shared_on": "שותף בתאריך %1$s",
 	"share_save_qr_code": "שמירת קוד QR",
 	"share_stop": "הפסקת השיתוף",
-	"backing_groove_titled": "סגנון · %1$s",
 	"backing_steps_triplets": "טריולות",
 	"backing_steps_sixteenths": "שש־עשריות",
 	"song_editor_insert_tempo": "טמפו",
@@ -111,7 +110,12 @@ CAMPFIRE.ui = {
 	"tuner_cents": {
 		"one": "%1$s סנט",
 		"other": "%1$s סנטים"
-	}
+	},
+	"backing_groove_automatic": "אוטומטי",
+	"backing_no_backing": "ללא ליווי",
+	"groove_starting_point": "נקודת התחלה",
+	"backing_swing": "סווינג %1$s",
+	"groove_songs_plays_in": "סגנון השיר · נשמע בחלקים: %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "מז׳ור",

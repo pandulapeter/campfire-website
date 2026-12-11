@@ -82,7 +82,6 @@ CAMPFIRE.ui = {
 	"share_shared_on": "Поширено %1$s",
 	"share_save_qr_code": "Зберегти QR-код",
 	"share_stop": "Припинити поширення",
-	"backing_groove_titled": "Стиль · %1$s",
 	"backing_steps_triplets": "Тріолі",
 	"backing_steps_sixteenths": "Шістнадцяті",
 	"song_editor_insert_tempo": "Темп",
@@ -112,7 +111,12 @@ CAMPFIRE.ui = {
 		"one": "%1$s цент",
 		"few": "%1$s центи",
 		"other": "%1$s центів"
-	}
+	},
+	"backing_groove_automatic": "Автоматичний",
+	"backing_no_backing": "Без акомпанементу",
+	"groove_starting_point": "Початкова точка",
+	"backing_swing": "Свінг %1$s",
+	"groove_songs_plays_in": "Стиль пісні · звучить у частинах: %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "мажор",
