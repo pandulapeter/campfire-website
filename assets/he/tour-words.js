@@ -16,7 +16,6 @@ CAMPFIRE.ui = {
 	"song_details_text_size": "גודל טקסט",
 	"backing_view_text": "טקסט",
 	"backing_view_visual": "חזותי",
-	"song_editor_preview": "תצוגה מקדימה",
 	"song_editor_undo": "ביטול פעולה",
 	"done": "סיום",
 	"share_or_export": "שיתוף או ייצוא",
@@ -112,11 +111,21 @@ CAMPFIRE.ui = {
 		"one": "%1$s סנט",
 		"other": "%1$s סנטים"
 	},
+	"backing_add": "הוספת ליווי",
 	"backing_no_backing": "ללא ליווי",
-	"style_starting_point": "נקודת התחלה",
+	"backing_songs_style_automatic": "סגנון הליווי של השיר · אוטומטי",
+	"backing_sung_suggestion_action": "להשתמש בתיבות שלו",
+	"style_play": "לנגן את הסגנון הזה",
+	"backing_songs_style_automatic_note": "לא הוגדר סגנון ליווי לשיר כולו, ולכן חלקים ללא סגנון משלהם מנגנים ליווי פשוט. בחר סגנון ליווי לשיר, או התחל סגנון חדש.",
+	"backing_new_style": "סגנון חדש",
 	"backing_style_automatic": "אוטומטי",
 	"backing_section_times": "מספר הפעמים שמתנגן",
-	"backing_swing": "סווינג %1$s",
+	"backing_sung_suggestion": {
+		"one": "לחלק %1$d יש את האקורדים של %2$s",
+		"two": "ל־%1$d חלקים יש את האקורדים של %2$s",
+		"other": "ל־%1$d חלקים יש את האקורדים של %2$s"
+	},
+	"style_plays_in": "נשמע בחלקים: %1$s",
 	"style_songs_plays_in": "סגנון הליווי של השיר · נשמע בחלקים: %1$s"
 };
 CAMPFIRE.scaleNames = {

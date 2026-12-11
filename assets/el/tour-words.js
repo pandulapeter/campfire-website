@@ -16,7 +16,6 @@ CAMPFIRE.ui = {
 	"song_details_text_size": "Μέγεθος κειμένου",
 	"backing_view_text": "Κείμενο",
 	"backing_view_visual": "Οπτικά",
-	"song_editor_preview": "Προβολή",
 	"song_editor_undo": "Αναίρεση",
 	"done": "Τέλος",
 	"share_or_export": "Κοινοποίηση ή εξαγωγή",
@@ -111,11 +110,20 @@ CAMPFIRE.ui = {
 		"one": "%1$s σεντ",
 		"other": "%1$s σεντ"
 	},
+	"backing_add": "Προσθήκη συνοδείας",
 	"backing_no_backing": "Χωρίς συνοδεία",
-	"style_starting_point": "Σημείο εκκίνησης",
+	"backing_songs_style_automatic": "Στιλ συνοδείας του τραγουδιού · Αυτόματος",
+	"backing_sung_suggestion_action": "Χρήση των μέτρων του",
+	"style_play": "Αναπαραγωγή αυτού του στιλ",
+	"backing_songs_style_automatic_note": "Δεν έχει οριστεί στιλ συνοδείας για όλο το τραγούδι, οπότε τα μέρη χωρίς δικό τους στιλ παίζουν απλή συνοδεία. Διάλεξε ένα στιλ συνοδείας για το τραγούδι ή ξεκίνα ένα καινούργιο.",
+	"backing_new_style": "Νέο στιλ",
 	"backing_style_automatic": "Αυτόματος",
 	"backing_section_times": "Φορές που παίζεται",
-	"backing_swing": "Swing %1$s",
+	"backing_sung_suggestion": {
+		"one": "%1$d μέρος έχει τις συγχορδίες του %2$s",
+		"other": "%1$d μέρη έχουν τις συγχορδίες του %2$s"
+	},
+	"style_plays_in": "Παίζει σε: %1$s",
 	"style_songs_plays_in": "Στιλ συνοδείας του τραγουδιού · παίζει σε: %1$s"
 };
 CAMPFIRE.scaleNames = {

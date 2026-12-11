@@ -16,7 +16,6 @@ CAMPFIRE.ui = {
 	"song_details_text_size": "Szövegméret",
 	"backing_view_text": "Szöveg",
 	"backing_view_visual": "Vizuális",
-	"song_editor_preview": "Előnézet",
 	"song_editor_undo": "Visszavonás",
 	"done": "Kész",
 	"share_or_export": "Megosztás vagy exportálás",
@@ -111,11 +110,20 @@ CAMPFIRE.ui = {
 		"one": "%1$s cent",
 		"other": "%1$s cent"
 	},
+	"backing_add": "Kíséret hozzáadása",
 	"backing_no_backing": "Nincs kíséret",
-	"style_starting_point": "Kiindulópont",
+	"backing_songs_style_automatic": "A dal kíséretstílusa · Automatikus",
+	"backing_sung_suggestion_action": "Ütemeinek használata",
+	"style_play": "E stílus lejátszása",
+	"backing_songs_style_automatic_note": "Az egész dalhoz nincs kíséretstílus beállítva, így a saját stílus nélküli részei egyszerű kíséretet játszanak. Válassz kíséretstílust a dalhoz, vagy kezdj egy újat.",
+	"backing_new_style": "Új stílus",
 	"backing_style_automatic": "Automatikus",
 	"backing_section_times": "Ennyiszer szól",
-	"backing_swing": "Swing %1$s",
+	"backing_sung_suggestion": {
+		"one": "%1$d rész %2$s akkordjaira épül",
+		"other": "%1$d rész %2$s akkordjaira épül"
+	},
+	"style_plays_in": "Ezekben szól: %1$s",
 	"style_songs_plays_in": "A dal kíséretstílusa · ezekben szól: %1$s"
 };
 CAMPFIRE.scaleNames = {

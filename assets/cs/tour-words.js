@@ -16,7 +16,6 @@ CAMPFIRE.ui = {
 	"song_details_text_size": "Velikost textu",
 	"backing_view_text": "Text",
 	"backing_view_visual": "Vizuálně",
-	"song_editor_preview": "Náhled",
 	"song_editor_undo": "Vrátit zpět",
 	"done": "Hotovo",
 	"share_or_export": "Sdílet nebo exportovat",
@@ -113,11 +112,21 @@ CAMPFIRE.ui = {
 		"few": "%1$s centy",
 		"other": "%1$s centů"
 	},
+	"backing_add": "Přidat doprovod",
 	"backing_no_backing": "Bez doprovodu",
-	"style_starting_point": "Výchozí bod",
+	"backing_songs_style_automatic": "Styl doprovodu písně · Automatický",
+	"backing_sung_suggestion_action": "Použít její takty",
+	"style_play": "Přehrát tento styl",
+	"backing_songs_style_automatic_note": "Pro celou píseň není nastaven žádný styl doprovodu, takže části bez vlastního stylu hrají jednoduchý doprovod. Vyber styl doprovodu pro píseň, nebo začni nový.",
+	"backing_new_style": "Nový styl",
 	"backing_style_automatic": "Automatický",
 	"backing_section_times": "Kolikrát zazní",
-	"backing_swing": "Swing %1$s",
+	"backing_sung_suggestion": {
+		"one": "%1$d část má akordy mřížky %2$s",
+		"few": "%1$d části mají akordy mřížky %2$s",
+		"other": "%1$d částí má akordy mřížky %2$s"
+	},
+	"style_plays_in": "Zní v částech: %1$s",
 	"style_songs_plays_in": "Styl doprovodu písně · zní v částech: %1$s"
 };
 CAMPFIRE.scaleNames = {

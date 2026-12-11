@@ -16,7 +16,6 @@ CAMPFIRE.ui = {
 	"song_details_text_size": "Розмір тексту",
 	"backing_view_text": "Текст",
 	"backing_view_visual": "Візуально",
-	"song_editor_preview": "Перегляд",
 	"song_editor_undo": "Скасувати дію",
 	"done": "Готово",
 	"share_or_export": "Поділитися або експортувати",
@@ -113,11 +112,21 @@ CAMPFIRE.ui = {
 		"few": "%1$s центи",
 		"other": "%1$s центів"
 	},
+	"backing_add": "Додати акомпанемент",
 	"backing_no_backing": "Без акомпанементу",
-	"style_starting_point": "Початкова точка",
+	"backing_songs_style_automatic": "Стиль супроводу пісні · Автоматичний",
+	"backing_sung_suggestion_action": "Використати її такти",
+	"style_play": "Відтворити цей стиль",
+	"backing_songs_style_automatic_note": "Для всієї пісні не задано стилю супроводу, тож частини без власного стилю грають простий акомпанемент. Вибери стиль супроводу для пісні або почни новий.",
+	"backing_new_style": "Новий стиль",
 	"backing_style_automatic": "Автоматичний",
 	"backing_section_times": "Скільки разів звучить",
-	"backing_swing": "Свінг %1$s",
+	"backing_sung_suggestion": {
+		"one": "%1$d частина має акорди %2$s",
+		"few": "%1$d частини мають акорди %2$s",
+		"other": "%1$d частин мають акорди %2$s"
+	},
+	"style_plays_in": "Звучить у частинах: %1$s",
 	"style_songs_plays_in": "Стиль супроводу пісні · звучить у частинах: %1$s"
 };
 CAMPFIRE.scaleNames = {

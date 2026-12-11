@@ -16,7 +16,6 @@ CAMPFIRE.ui = {
 	"song_details_text_size": "Tamaño del texto",
 	"backing_view_text": "Texto",
 	"backing_view_visual": "Visual",
-	"song_editor_preview": "Vista previa",
 	"song_editor_undo": "Deshacer",
 	"done": "Listo",
 	"share_or_export": "Compartir o exportar",
@@ -111,11 +110,20 @@ CAMPFIRE.ui = {
 		"one": "%1$s cent",
 		"other": "%1$s cents"
 	},
+	"backing_add": "Añadir base",
 	"backing_no_backing": "Sin base",
-	"style_starting_point": "Punto de partida",
+	"backing_songs_style_automatic": "Estilo de acompañamiento de la canción · Automático",
+	"backing_sung_suggestion_action": "Usar sus compases",
+	"style_play": "Reproducir este estilo",
+	"backing_songs_style_automatic_note": "No hay ningún estilo de acompañamiento para toda la canción, así que las partes sin uno propio tocan un acompañamiento sencillo. Elige un estilo de acompañamiento para la canción o empieza uno nuevo.",
+	"backing_new_style": "Estilo nuevo",
 	"backing_style_automatic": "Automático",
 	"backing_section_times": "Veces que suena",
-	"backing_swing": "Swing %1$s",
+	"backing_sung_suggestion": {
+		"one": "%1$d parte tiene los acordes de %2$s",
+		"other": "%1$d partes tienen los acordes de %2$s"
+	},
+	"style_plays_in": "Suena en %1$s",
 	"style_songs_plays_in": "Estilo de acompañamiento de la canción · suena en %1$s"
 };
 CAMPFIRE.scaleNames = {

@@ -16,7 +16,6 @@ CAMPFIRE.ui = {
 	"song_details_text_size": "Mărimea textului",
 	"backing_view_text": "Text",
 	"backing_view_visual": "Vizual",
-	"song_editor_preview": "Previzualizare",
 	"song_editor_undo": "Anulează",
 	"done": "Gata",
 	"share_or_export": "Partajează sau exportă",
@@ -113,11 +112,21 @@ CAMPFIRE.ui = {
 		"few": "%1$s cenți",
 		"other": "%1$s de cenți"
 	},
+	"backing_add": "Adaugă acompaniament",
 	"backing_no_backing": "Fără acompaniament",
-	"style_starting_point": "Punct de pornire",
+	"backing_songs_style_automatic": "Stilul de acompaniament al cântecului · Automat",
+	"backing_sung_suggestion_action": "Folosește-i măsurile",
+	"style_play": "Redă acest stil",
+	"backing_songs_style_automatic_note": "Nu este setat niciun stil de acompaniament pentru tot cântecul, așa că părțile fără un stil propriu cântă un acompaniament simplu. Alege un stil de acompaniament pentru cântec sau începe unul nou.",
+	"backing_new_style": "Stil nou",
 	"backing_style_automatic": "Automat",
 	"backing_section_times": "De câte ori se cântă",
-	"backing_swing": "Swing %1$s",
+	"backing_sung_suggestion": {
+		"one": "%1$d parte are acordurile din %2$s",
+		"few": "%1$d părți au acordurile din %2$s",
+		"other": "%1$d de părți au acordurile din %2$s"
+	},
+	"style_plays_in": "Se aude în %1$s",
 	"style_songs_plays_in": "Stilul de acompaniament al cântecului · se aude în %1$s"
 };
 CAMPFIRE.scaleNames = {

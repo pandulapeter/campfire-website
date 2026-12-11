@@ -16,7 +16,6 @@ CAMPFIRE.ui = {
 	"song_details_text_size": "Veľkosť textu",
 	"backing_view_text": "Text",
 	"backing_view_visual": "Vizuálne",
-	"song_editor_preview": "Náhľad",
 	"song_editor_undo": "Späť",
 	"done": "Hotovo",
 	"share_or_export": "Zdieľať alebo exportovať",
@@ -113,11 +112,21 @@ CAMPFIRE.ui = {
 		"few": "%1$s centy",
 		"other": "%1$s centov"
 	},
+	"backing_add": "Pridať sprievod",
 	"backing_no_backing": "Bez sprievodu",
-	"style_starting_point": "Východiskový bod",
+	"backing_songs_style_automatic": "Štýl sprievodu piesne · Automatický",
+	"backing_sung_suggestion_action": "Použiť jej takty",
+	"style_play": "Prehrať tento štýl",
+	"backing_songs_style_automatic_note": "Pre celú pieseň nie je nastavený žiadny štýl sprievodu, takže časti bez vlastného štýlu hrajú jednoduchý sprievod. Vyber štýl sprievodu pre pieseň alebo začni nový.",
+	"backing_new_style": "Nový štýl",
 	"backing_style_automatic": "Automatický",
 	"backing_section_times": "Koľkokrát zaznie",
-	"backing_swing": "Swing %1$s",
+	"backing_sung_suggestion": {
+		"one": "%1$d časť má akordy mriežky %2$s",
+		"few": "%1$d časti majú akordy mriežky %2$s",
+		"other": "%1$d častí má akordy mriežky %2$s"
+	},
+	"style_plays_in": "Znie v častiach: %1$s",
 	"style_songs_plays_in": "Štýl sprievodu piesne · znie v častiach: %1$s"
 };
 CAMPFIRE.scaleNames = {

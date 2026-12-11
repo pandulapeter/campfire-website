@@ -16,7 +16,6 @@ CAMPFIRE.ui = {
 	"song_details_text_size": "Tekstgrootte",
 	"backing_view_text": "Tekst",
 	"backing_view_visual": "Visueel",
-	"song_editor_preview": "Voorbeeld",
 	"song_editor_undo": "Ongedaan maken",
 	"done": "Klaar",
 	"share_or_export": "Delen of exporteren",
@@ -111,11 +110,20 @@ CAMPFIRE.ui = {
 		"one": "%1$s cent",
 		"other": "%1$s cent"
 	},
+	"backing_add": "Begeleiding toevoegen",
 	"backing_no_backing": "Geen begeleiding",
-	"style_starting_point": "Startpunt",
+	"backing_songs_style_automatic": "Begeleidingsstijl van het liedje · Automatisch",
+	"backing_sung_suggestion_action": "Zijn maten gebruiken",
+	"style_play": "Deze stijl afspelen",
+	"backing_songs_style_automatic_note": "Er is geen begeleidingsstijl ingesteld voor het hele liedje, dus delen zonder eigen stijl spelen een eenvoudige begeleiding. Kies een begeleidingsstijl voor het liedje of begin een nieuwe.",
+	"backing_new_style": "Nieuwe stijl",
 	"backing_style_automatic": "Automatisch",
 	"backing_section_times": "Aantal keer gespeeld",
-	"backing_swing": "Swing %1$s",
+	"backing_sung_suggestion": {
+		"one": "%1$d deel heeft de akkoorden van %2$s",
+		"other": "%1$d delen hebben de akkoorden van %2$s"
+	},
+	"style_plays_in": "Speelt in %1$s",
 	"style_songs_plays_in": "Begeleidingsstijl van het liedje · speelt in %1$s"
 };
 CAMPFIRE.scaleNames = {

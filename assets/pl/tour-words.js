@@ -16,7 +16,6 @@ CAMPFIRE.ui = {
 	"song_details_text_size": "Rozmiar tekstu",
 	"backing_view_text": "Tekst",
 	"backing_view_visual": "Wizualnie",
-	"song_editor_preview": "Podgląd",
 	"song_editor_undo": "Cofnij",
 	"done": "Gotowe",
 	"share_or_export": "Udostępnij lub eksportuj",
@@ -113,11 +112,21 @@ CAMPFIRE.ui = {
 		"few": "%1$s centy",
 		"other": "%1$s centów"
 	},
+	"backing_add": "Dodaj podkład",
 	"backing_no_backing": "Bez podkładu",
-	"style_starting_point": "Punkt wyjścia",
+	"backing_songs_style_automatic": "Styl akompaniamentu piosenki · Automatyczny",
+	"backing_sung_suggestion_action": "Użyj jej taktów",
+	"style_play": "Odtwórz ten styl",
+	"backing_songs_style_automatic_note": "Dla całej piosenki nie ustawiono stylu akompaniamentu, więc części bez własnego stylu grają prosty akompaniament. Wybierz styl akompaniamentu dla piosenki albo zacznij nowy.",
+	"backing_new_style": "Nowy styl",
 	"backing_style_automatic": "Automatyczny",
 	"backing_section_times": "Ile razy grana",
-	"backing_swing": "Swing %1$s",
+	"backing_sung_suggestion": {
+		"one": "%1$d część ma akordy %2$s",
+		"few": "%1$d części mają akordy %2$s",
+		"other": "%1$d części ma akordy %2$s"
+	},
+	"style_plays_in": "Grany w częściach: %1$s",
 	"style_songs_plays_in": "Styl akompaniamentu piosenki · grany w częściach: %1$s"
 };
 CAMPFIRE.scaleNames = {
