@@ -648,7 +648,7 @@ html, body { overflow-x: clip; }
 .sync-card { position: absolute; z-index: 24; width: var(--w, 170px); opacity: 0; transform: translateY(16px); transition: opacity 0.35s, transform 0.5s cubic-bezier(.2,0,0,1); pointer-events: none; }
 .sync-card.on { opacity: 1; transform: none; }
 .sync-card.over { z-index: 60; }
-.sync-card .src-label { display: table; padding: 2px 6px; border-radius: 4px; background: var(--background); }
+.src .src-label, .sync-card .src-label { display: table; padding: 2px 6px; border-radius: 4px; background: var(--background); }
 .sync-phone { padding: 5px; border-radius: 22px; background: #1d1b20; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 18px 40px -12px rgb(0 0 0 / 0.5); }
 .sync-screen { --u: calc(100cqw / 440); --ts: 1; container-type: inline-size; position: relative; height: calc(var(--w, 170px) * 1.15); overflow: hidden; border-radius: 17px; background: var(--background); color: var(--on-background); }
 .sync-screen .ap-bar { margin-top: calc(var(--u) * 30); }
