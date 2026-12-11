@@ -1242,6 +1242,7 @@ function qrSVG(text) {
 	// ---------- Tabs ----------
 	function setTabUI(chKey, tab, running) {
 		var ch = byKey[chKey]; ch.dataset.tab = tab;
+		if (chKey === "read") ch.dataset.shape = tab;
 		var bar = ch.querySelector(".tabs");
 		bar.querySelectorAll("button").forEach(function (b) {
 			var on = b.dataset.tab === tab; b.setAttribute("aria-selected", on);
@@ -1329,15 +1330,10 @@ function qrSVG(text) {
 		ch.appendChild(stick);
 		ch.style.setProperty("--n", tabNames(ch).length);
 	});
+	// The chapter about columns has a tab for each screen. A narrow window opens it on the tablet, until one is picked.
 	var shapePicked = false;
-	function syncShapePills() {
-		if (!shapePicked) byKey.read.dataset.shape = narrowQuery.matches ? "tablet" : "laptop";
-		$("shapes").querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.shape === byKey.read.dataset.shape); });
-	}
-	$("shapes").addEventListener("click", function (e) {
-		var b = e.target.closest("button"); if (!b) return;
-		shapePicked = true; byKey.read.dataset.shape = b.dataset.shape; syncShapePills(); page = 0; render();
-	});
+	function syncShapePills() { if (!shapePicked) setTabUI("read", narrowQuery.matches ? "tablet" : "laptop", false); }
+	byKey.read.querySelector(".tabs").addEventListener("click", function () { shapePicked = true; });
 
 	// ---------- The site's colors: Campfire's own at the top and the bottom, an accent of its own for each chapter ----------
 	// The app's own palettes (tour-data.js), each role as the app's Material scheme names it, the chords in its second accent.

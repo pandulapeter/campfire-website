@@ -166,9 +166,9 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=cc442e90">
-	<link rel="stylesheet" href="../assets/tour.css?v=eb1cfb27">
+	<link rel="stylesheet" href="../assets/tour.css?v=0b77cfc8">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
-	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick, .tour .controls { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
+	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
@@ -333,22 +333,19 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song">
+				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="laptop">
 					<h2>Colunas que acompanham o tamanho do texto</h2>
+					<div class="tabs" role="tablist" data-tabs="read">
+						<button type="button" role="tab" data-tab="laptop" aria-selected="true">Notebook</button>
+						<button type="button" role="tab" data-tab="tablet" aria-selected="false">Tablet</button>
+						<button type="button" role="tab" data-tab="phone" aria-selected="false">Celular</button>
+					</div>
 					<p class="lead">Deixe o texto tão grande quanto precisar para ler da estante, e a música é distribuída em tantas colunas quanto couberem nesse tamanho, em qualquer tela em que estiver aberta.</p>
 					<ul class="points">
 						<li>Vire as páginas com um toque ou um pedal virador de páginas, uma página inteira ou uma coluna por vez.</li>
 						<li>A rolagem automática mostra a música em uma só coluna, no ritmo da duração dela.</li>
 						<li>Um modo só com a letra esconde os acordes para quem canta.</li>
 					</ul>
-					<div class="controls">
-						<span class="control-label">Tela</span>
-						<div class="pills" id="shapes">
-							<button type="button" data-shape="laptop" aria-pressed="true">Notebook</button>
-							<button type="button" data-shape="tablet" aria-pressed="false">Tablet</button>
-							<button type="button" data-shape="phone" aria-pressed="false">Celular</button>
-						</div>
-					</div>
 				</article>
 	
 				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
@@ -605,7 +602,7 @@
 <script src="../assets/pt/tour-words.js?v=7f048d51"></script>
 <script src="../assets/tour-staves.js?v=1270ba09"></script>
 <script src="../assets/tour-ui.js?v=8a72228b"></script>
-<script src="../assets/tour.js?v=76d8a73c"></script>
+<script src="../assets/tour.js?v=9f55d343"></script>
 <script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

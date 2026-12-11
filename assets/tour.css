@@ -77,8 +77,6 @@ html, body { overflow-x: clip; }
 	.tour-copy .tabs { margin-bottom: 14px; }
 	.chapter .loupe { margin: 20px 0 12px; }
 }
-.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
-.control-label { font-size: 13px; font-weight: 700; flex-basis: 100%; margin-bottom: -4px; }
 
 /* Steps of a flow that plays by itself */
 .steps { list-style: none; margin: 24px 0 24px; padding: 0; display: grid; gap: 10px; counter-reset: step; }
@@ -89,10 +87,6 @@ html, body { overflow-x: clip; }
 .steps li.done { color: var(--on-background); }
 
 /* Pills, as the site's slide switchers */
-.pills { display: inline-flex; flex-wrap: wrap; background: var(--container-high); border-radius: 20px; font-size: 13px; }
-.pills button { height: 40px; padding: 0 16px; border: 0; border-radius: 20px; background: none; color: var(--on-background); font: inherit; font-weight: 700; cursor: pointer; }
-.pills button[aria-pressed="true"] { background: var(--primary-container); color: var(--on-primary-container); }
-@media (hover: hover) and (pointer: fine) { .pills button[aria-pressed="false"]:hover { background: color-mix(in srgb, var(--on-background) 8%, transparent); } }
 
 /* The device. Sizes are set by the script; the frame animates between them. */
 @property --logical { syntax: "<number>"; inherits: true; initial-value: 400; }
