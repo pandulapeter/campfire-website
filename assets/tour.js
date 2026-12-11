@@ -1422,7 +1422,7 @@ function qrSVG(text) {
 	}
 	function fit() {
 		var name = device.dataset.shape, shape = shapes[name], narrow = narrowQuery.matches, W, H, pad = narrow ? 0 : shape.pad;
-		if (narrow) { W = dockWidth(); H = Math.min(clamp(innerHeight * 0.55, 260, 520), Math.max(160, innerHeight - 73 - 24)); tour.style.setProperty("--dock", Math.round(H) + "px"); }
+		if (narrow) { W = dockWidth(); H = Math.min(clamp(innerHeight * 0.45, 260, 520), Math.max(160, innerHeight - 73 - 24)); tour.style.setProperty("--dock", Math.round(H) + "px"); }
 		else { W = col.clientWidth - 16; if (name === "laptop") W = W / 1.1; H = innerHeight - 73 - 104; }
 		var w = W - 2 * pad, h = H - 2 * pad;
 		// On a narrow window a phone is not drawn whole: its screen fills the width and is cut off at the height there is.

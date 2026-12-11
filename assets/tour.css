@@ -282,6 +282,9 @@ html, body { overflow-x: clip; }
 	:is(.device-col, .dock) .device[data-shape="phone"] .gb-main { padding-top: calc(var(--u) * 8); }
 	/* The bottom navigation bar takes room the screen needs for what each chapter shows, so a small screen goes without it. */
 	:is(.device-col, .dock) .device[data-shape="phone"] .ls-bottom { display: none; }
+	/* So does the app bar, in the tabs that point at nothing in it: those of the editor and the tools but Sync and Chords,
+	   which point at Save and the key, and the backing's first, which points at the play button over the song. */
+	:is(.chapter[data-key="editor"]:not([data-tab="sync"]), .chapter[data-key="tools"]:not([data-tab="chords"]), .chapter[data-key="backing"][data-tab="song"]) > .dock .device[data-shape="phone"] :is(.ae-bar, .sv > .ap-bar) { display: none; }
 	:is(.device-col, .dock) .device[data-shape="phone"] .ap-panel { padding-bottom: calc(var(--u) * 8); }
 	:is(.device-col, .dock) .device[data-shape="phone"] .sheet.cs { padding-bottom: 0; }
 	.device[data-shape="tablet"] .screen { --logical: 1000; }
