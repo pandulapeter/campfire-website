@@ -139,7 +139,6 @@
 	"Another app’s backup": "Резервна копія іншого застосунку",
 	"Your phone, through Dropbox": "Твій телефон, через Dropbox",
 	"SongbookPro backup · {songs} songs · 1 set": "Резервна копія SongbookPro · пісень: {songs} · 1 сет",
-	"Copied": "Скопійовано",
 	"Notes": "Нотатки",
 	"Drag the chords": "Перетягни акорди",
 	"Transpose": "Транспонування",
@@ -536,5 +535,6 @@
 	"Play fewer times": "Грати менше разів",
 	"Play more times": "Грати більше разів",
 	"Save, and the phone follows": "Збережи, і телефон підхопить",
-	"Copied the website URL": "URL-адресу сайту скопійовано"
+	"Copied the website URL": "URL-адресу сайту скопійовано",
+	"Copied the song text": "Текст пісні скопійовано"
 }

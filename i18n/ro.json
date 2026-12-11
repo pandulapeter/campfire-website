@@ -139,7 +139,6 @@
 	"Another app’s backup": "Backupul altei aplicații",
 	"Your phone, through Dropbox": "Telefonul tău, prin Dropbox",
 	"SongbookPro backup · {songs} songs · 1 set": "Backup SongbookPro · Cântece: {songs} · Liste: 1",
-	"Copied": "Copiat",
 	"Notes": "Notițe",
 	"Drag the chords": "Trage acordurile",
 	"Transpose": "Transpune",
@@ -536,5 +535,6 @@
 	"Play fewer times": "Cântă de mai puține ori",
 	"Play more times": "Cântă de mai multe ori",
 	"Save, and the phone follows": "Salvează, iar telefonul urmează",
-	"Copied the website URL": "Adresa URL a site-ului a fost copiată"
+	"Copied the website URL": "Adresa URL a site-ului a fost copiată",
+	"Copied the song text": "Textul cântecului a fost copiat"
 }

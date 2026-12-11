@@ -139,7 +139,6 @@
 	"Another app’s backup": "Egy másik alkalmazás mentése",
 	"Your phone, through Dropbox": "A telefonod, Dropboxon keresztül",
 	"SongbookPro backup · {songs} songs · 1 set": "SongbookPro-mentés · {songs} dal · 1 lista",
-	"Copied": "Kimásolva",
 	"Notes": "Jegyzetek",
 	"Drag the chords": "Húzd az akkordokat",
 	"Transpose": "Transzponálás",
@@ -536,5 +535,6 @@
 	"Play fewer times": "Kevesebbszer szóljon",
 	"Play more times": "Többször szóljon",
 	"Save, and the phone follows": "Ments, és a telefon követi",
-	"Copied the website URL": "A weboldal címe kimásolva"
+	"Copied the website URL": "A weboldal címe kimásolva",
+	"Copied the song text": "A dal szövege kimásolva"
 }

@@ -139,7 +139,6 @@
 	"Another app’s backup": "Il backup di un’altra app",
 	"Your phone, through Dropbox": "Il tuo telefono, tramite Dropbox",
 	"SongbookPro backup · {songs} songs · 1 set": "Backup di SongbookPro · {songs} canzoni · 1 scaletta",
-	"Copied": "Copiato",
 	"Notes": "Note",
 	"Drag the chords": "Trascina gli accordi",
 	"Transpose": "Trasponi",
@@ -536,5 +535,6 @@
 	"Play fewer times": "Suona meno volte",
 	"Play more times": "Suona più volte",
 	"Save, and the phone follows": "Salva, e il telefono segue",
-	"Copied the website URL": "URL del sito web copiato"
+	"Copied the website URL": "URL del sito web copiato",
+	"Copied the song text": "Testo della canzone copiato"
 }

@@ -139,7 +139,6 @@
 	"Another app’s backup": "Αντίγραφο ασφαλείας άλλης εφαρμογής",
 	"Your phone, through Dropbox": "Το κινητό σου, μέσω Dropbox",
 	"SongbookPro backup · {songs} songs · 1 set": "Αντίγραφο ασφαλείας SongbookPro · {songs} τραγούδια · 1 setlist",
-	"Copied": "Αντιγράφηκε",
 	"Notes": "Σημειώσεις",
 	"Drag the chords": "Σύρε τις συγχορδίες",
 	"Transpose": "Αλλαγή τόνου",
@@ -536,5 +535,6 @@
 	"Play fewer times": "Λιγότερες φορές",
 	"Play more times": "Περισσότερες φορές",
 	"Save, and the phone follows": "Αποθήκευσε, και το κινητό ακολουθεί",
-	"Copied the website URL": "Η διεύθυνση του ιστότοπου αντιγράφηκε"
+	"Copied the website URL": "Η διεύθυνση του ιστότοπου αντιγράφηκε",
+	"Copied the song text": "Το κείμενο του τραγουδιού αντιγράφηκε"
 }

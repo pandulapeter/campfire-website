@@ -139,7 +139,6 @@
 	"Another app’s backup": "De back-up van een andere app",
 	"Your phone, through Dropbox": "Je telefoon, via Dropbox",
 	"SongbookPro backup · {songs} songs · 1 set": "SongbookPro-back-up · {songs} nummers · 1 set",
-	"Copied": "Gekopieerd",
 	"Notes": "Notities",
 	"Drag the chords": "Sleep de akkoorden",
 	"Transpose": "Transponeren",
@@ -536,5 +535,6 @@
 	"Play fewer times": "Minder vaak spelen",
 	"Play more times": "Vaker spelen",
 	"Save, and the phone follows": "Opslaan, en de telefoon volgt",
-	"Copied the website URL": "URL van de website gekopieerd"
+	"Copied the website URL": "URL van de website gekopieerd",
+	"Copied the song text": "Tekst van het nummer gekopieerd"
 }

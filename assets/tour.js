@@ -1216,7 +1216,7 @@ function qrSVG(text) {
 			keep(8600, "im-import", true);
 		} else if (key === "clip") {
 			at(T, 900, function () { $("clip-text").innerHTML = "<mark>" + esc($("clip-text").textContent) + "</mark>"; });
-			at(T, 1700, function () { showToast(word("copied")); });
+			at(T, 1700, function () { showToast(word("copied-text")); });
 			at(T, 4100, function () { toast.classList.remove("on"); });
 			paste(2500, function () { cardTo("fly"); $("clip-text").textContent = $("clip-text").textContent; imPreview(s.edit); });
 			keep(6500, "im-import", true);

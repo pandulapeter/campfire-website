@@ -139,7 +139,6 @@
 	"Another app’s backup": "Záloha z inej aplikácie",
 	"Your phone, through Dropbox": "Tvoj telefón, cez Dropbox",
 	"SongbookPro backup · {songs} songs · 1 set": "Záloha SongbookPro · piesne: {songs} · 1 setlist",
-	"Copied": "Skopírované",
 	"Notes": "Poznámky",
 	"Drag the chords": "Presuň akordy",
 	"Transpose": "Transponovať",
@@ -536,5 +535,6 @@
 	"Play fewer times": "Hrať menejkrát",
 	"Play more times": "Hrať viackrát",
 	"Save, and the phone follows": "Ulož a telefón sa prispôsobí",
-	"Copied the website URL": "Adresa webu skopírovaná"
+	"Copied the website URL": "Adresa webu skopírovaná",
+	"Copied the song text": "Text piesne skopírovaný"
 }
