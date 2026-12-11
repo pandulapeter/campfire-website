@@ -19,6 +19,20 @@ html, body { overflow-x: clip; }
 @property --chord { syntax: "<color>"; inherits: true; initial-value: #A04F03; }
 @property --band { syntax: "<color>"; inherits: true; initial-value: #E9E1FC; }
 :root { transition: --background 0.8s, --on-background 0.8s, --muted 0.8s, --primary 0.8s, --on-primary 0.8s, --primary-container 0.8s, --on-primary-container 0.8s, --container-low 0.8s, --container 0.8s, --container-high 0.8s, --outline-variant 0.8s, --chord 0.8s, --band 0.8s; }
+/* The header and the coffee box keep Campfire's own colors throughout, as a quick scroll would otherwise show them
+   catching up with the chapters' accents. */
+.site-header, .coffee {
+	--background: #FAF8FE; --on-background: #2B2733; --muted: #625C6E; --primary: #5A49CA; --on-primary: #FFFFFF;
+	--primary-container: #E7DEFE; --on-primary-container: #573190; --container-low: #F5F2FB; --container: #EFEDF5;
+	--container-high: #E9E7F0; --outline: #7A7488; --outline-variant: #C9C3D9;
+}
+@media (prefers-color-scheme: dark) {
+	.site-header, .coffee {
+		--background: #15121C; --on-background: #D6D2DE; --muted: #A8A2B6; --primary: #D0BCFF; --on-primary: #3D2068;
+		--primary-container: #573190; --on-primary-container: #E7DEFE; --container-low: #1D1A25; --container: #211E29;
+		--container-high: #2C2834; --outline: #938EA2; --outline-variant: #494456;
+	}
+}
 
 /* The hero, as on the live site, with its band drawn so that the tablet and the phone can stand in front of the tour's
    device, which begins as the hero's laptop. */
