@@ -1269,10 +1269,41 @@ function qrSVG(text) {
 	// meanwhile, the tab on show follows the scroll, and a line under it fills as the next one comes closer (and stays full on the last), so a visitor
 	// who only scrolls still sees every tab. A click on a tab scrolls to that tab's stretch. Narrow windows keep plain tabs.
 	var walked = chapters.filter(function (ch) { return ch.querySelector(".tabs"); }), walkHold = 0;
-	function walking(ch) { return !narrowQuery.matches && walked.indexOf(ch) !== -1; }
+	function walking(ch) { return !narrowQuery.matches && ch.classList.contains("walked"); }
 	function tabNames(ch) { return [].map.call(ch.querySelectorAll(".tabs button"), function (b) { return b.dataset.tab; }); }
 	function stretch() { return innerHeight * 0.5; }
-	function stickTop(ch) { return parseFloat(getComputedStyle(ch.querySelector(".stick")).top) || 0; }
+	function stickTop(ch) { return parseFloat(ch.querySelector(".stick").style.top) || 0; }
+	// The text stays in place only where all of it fits the window, under whichever tab is on show. It is measured under
+	// each tab, its card in the loupe included, and keeps the height of the tallest, so the text never moves as tabs change.
+	// Where the tallest is taller than the window, the text stops higher, its heading out of sight above, so that its foot
+	// is in sight; where even the tabs would leave the top of the window, the chapter keeps plain tabs and scrolls as
+	// any other text does.
+	function fitWalks() {
+		walked.forEach(function (ch) {
+			var stick = ch.querySelector(".stick"), loupe = loupes[ch.dataset.key], tab = ch.dataset.tab, tall = 0;
+			ch.classList.remove("walked"); stick.style.minHeight = ""; stick.style.top = "";
+			if (narrowQuery.matches) return;
+			var kept = { html: loupe.innerHTML, cls: loupe.className, hidden: loupe.hidden, k: loupe.dataset.k };
+			var panels = [].slice.call(ch.querySelectorAll(".panel")), shown = panels.map(function (p) { return p.hidden; });
+			stick.classList.add("measured");
+			tabNames(ch).forEach(function (name) {
+				ch.dataset.tab = name;
+				panels.forEach(function (p) { p.hidden = p.dataset.panel !== name; });
+				var spec = loupeSpec(ch);
+				loupe.hidden = !spec; if (spec) { loupe.innerHTML = spec.html; loupe.classList.toggle("wide", !!spec.wide); }
+				tall = Math.max(tall, stick.offsetHeight);
+			});
+			var lead = ch.querySelector(".tabs").offsetHeight ? ch.querySelector(".tabs") : panels[0], leadTop = lead.offsetTop - stick.offsetTop;
+			stick.classList.remove("measured");
+			ch.dataset.tab = tab;
+			panels.forEach(function (p, i) { p.hidden = shown[i]; });
+			loupe.innerHTML = kept.html; loupe.className = kept.cls; loupe.hidden = kept.hidden; loupe.dataset.k = kept.k;
+			var header = 73, top = Math.min(header + innerHeight * 0.06, innerHeight - tall - 24);
+			if (top + leadTop < header + 8) return;
+			ch.classList.add("walked");
+			stick.style.minHeight = Math.ceil(tall) + "px"; stick.style.top = Math.floor(top) + "px";
+		});
+	}
 	// Where the scroll stands in a chapter, in tabs: 0 at its first tab, 1.5 halfway from its second to its third.
 	function walkAt(ch) { return clamp((stickTop(ch) - ch.getBoundingClientRect().top) / stretch() + 0.25, 0, tabNames(ch).length - 0.001); }
 	function walk() {
@@ -1295,7 +1326,7 @@ function qrSVG(text) {
 	walked.forEach(function (ch) {
 		var stick = d.createElement("div"); stick.className = "stick";
 		while (ch.firstChild) stick.appendChild(ch.firstChild);
-		ch.appendChild(stick); ch.classList.add("walked");
+		ch.appendChild(stick);
 		ch.style.setProperty("--n", tabNames(ch).length);
 	});
 	var shapePicked = false;
@@ -1511,26 +1542,26 @@ function qrSVG(text) {
 	}
 	var queued = false;
 	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; scrolled(); walk(); placeLoupe(); placeCard(); }); } }, { passive: true });
-	addEventListener("resize", function () { morphEnd = null; fitTabs(); fit(); fillDocks(); pick(); showPage(); followLoupe(700); });
-	narrowQuery.addEventListener("change", function () { syncShapePills(); seat(); render(); fillDocks(); pick(); });
+	addEventListener("resize", function () { morphEnd = null; fitTabs(); fitWalks(); fit(); fillDocks(); pick(); showPage(); followLoupe(700); });
+	narrowQuery.addEventListener("change", function () { syncShapePills(); fitWalks(); seat(); render(); fillDocks(); pick(); });
 	setBpm(songTempo);
 	setTabUI("import", "web", false);
 	syncShapePills();
 	chapters.forEach(function (ch) { renderLoupe(ch, true); });
-	fitTabs(); fit(); pick(); fillDocks();
+	fitTabs(); fitWalks(); fit(); pick(); fillDocks();
 	// The device stays hidden over the hero's own tablet until the page has settled and its copy of the hero's screenshot
 	// is decoded, so that neither a stale position nor the library under the screenshot is ever seen.
 	addEventListener("load", function () {
 		var shot = heroShot.querySelector("img"), ready = shot && shot.decode ? shot.decode().catch(function () {}) : Promise.resolve();
 		var fonts = d.fonts ? d.fonts.ready : Promise.resolve();
 		Promise.all([ready, fonts]).then(function () {
-			fitTabs(); fit(); pick(); fillDocks();
+			fitTabs(); fitWalks(); morphEnd = null; fit(); pick(); fillDocks();
 			requestAnimationFrame(function () { requestAnimationFrame(function () { fit(); pick(); d.documentElement.classList.remove("booting"); }); });
 		});
 	});
 	// The hero's tablet moves when anything above or beside it is laid out again; the device follows it.
 	if (window.ResizeObserver) { var heroWatch = new ResizeObserver(function () { morphEnd = null; morph(); }); heroWatch.observe(heroFrame); heroWatch.observe(d.body); }
-	if (d.fonts) d.fonts.ready.then(pick);
+	if (d.fonts) d.fonts.ready.then(function () { fitWalks(); morphEnd = null; pick(); });
 
 	// For looking at one chapter: ?ch=N (1 to 6) opens the page there, and &tab=name on one of its tabs.
 	var q = new URLSearchParams(location.search);
