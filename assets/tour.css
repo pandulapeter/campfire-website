@@ -248,7 +248,7 @@ html, body { overflow-x: clip; }
 	.sv.ticking .sv-dock .dots i, .sv.ticking .mt-beats i { animation: none; }
 }
 
-/* Narrow: each chapter is a card with the screen in it, then its tabs, then the control it offers, then its text. The
+/* Narrow: each chapter is its heading, the screen, then its tabs, then the control it offers, then its text. The
    one live screen sits in the chapter being read; the others hold a still copy of it (tour.js). */
 .dock { display: none; }
 @media (max-width: 860px) {
@@ -260,7 +260,7 @@ html, body { overflow-x: clip; }
 	:is(.chapter, .stick) > h2 { order: 0; }
 	:is(.chapter, .stick) > .tabs { order: 2; margin-bottom: 12px; }
 	/* Slightly tighter buttons, so the four tools fit one row on a phone. */
-	.tour-copy .tabs button { padding: 0 11px; }
+	.tour-copy .tabs { --tab-pad: 11px; }
 	:is(.chapter, .stick) > .loupe { order: 3; }
 	:is(.chapter, .stick) > * { order: 4; }
 	.device { box-shadow: 0 0 0 1px var(--outline-variant) !important; background: var(--outline-variant); }
@@ -280,8 +280,8 @@ html, body { overflow-x: clip; }
 	.device[data-shape="laptop"] .screen { --logical: 1400; }
 	.device .screen { --u: max(calc(100cqw / var(--logical)), min(0.75px, calc(100cqh / 420))); }
 	.tour-copy { padding: 8px 0 24px; }
-	.tour-copy .highlights { margin: 32px 0 40px; }
-	.chapter { min-height: 0; display: flex; margin: 0 0 28px; padding: 20px 16px; border-radius: 20px; background: var(--container-low); border: 1px solid var(--outline-variant); }
+	.tour-copy .highlights { margin: 32px 0 64px; }
+	.chapter { min-height: 0; display: flex; margin: 0 0 64px; }
 	.chapter:last-child { min-height: 0; }
 	.chapter:not(.active) { opacity: 1; }
 	.chapter h2 { font-size: 24px; }
@@ -291,8 +291,8 @@ html, body { overflow-x: clip; }
 }
 
 /* Tabs in the copy, with the text under them changing with the tab. An automatic tab shows its time running out. */
-.tabs { display: inline-flex; align-self: flex-start; max-width: 100%; box-sizing: border-box; flex-wrap: wrap; gap: 4px; margin: 0 0 20px; padding: 4px; border-radius: 22px; background: var(--container-high); font-size: 13px; }
-.tabs button { position: relative; overflow: hidden; height: 36px; padding: 0 14px; border: 0; border-radius: 18px; background: none; color: var(--on-background); font: inherit; font-weight: 700; cursor: pointer; }
+.tabs { --tab-pad: 14px; display: flex; flex-wrap: wrap; gap: 4px; margin: 0 0 20px; margin-inline-start: calc(var(--tab-pad) * -1); font-size: 13px; }
+.tabs button { position: relative; overflow: hidden; height: 36px; padding: 0 var(--tab-pad); border: 0; border-radius: 18px; background: none; color: var(--on-background); font: inherit; font-weight: 700; cursor: pointer; }
 .tabs button[aria-selected="true"] { background: var(--primary-container); color: var(--on-primary-container); }
 @media (hover: hover) and (pointer: fine) { .tabs button[aria-selected="false"]:hover { background: color-mix(in srgb, var(--on-background) 8%, transparent); } }
 .tabs.auto button[aria-selected="true"]::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 2px; border-radius: 1px; background: currentColor; opacity: 0.5; transform-origin: left; animation: run var(--dur, 6s) linear forwards; }
