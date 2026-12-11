@@ -110,9 +110,10 @@ CAMPFIRE.ui = {
 		"one": "%1$s cent",
 		"other": "%1$s cents"
 	},
-	"backing_groove_automatic": "Automático",
 	"backing_no_backing": "Sin base",
 	"groove_starting_point": "Punto de partida",
+	"backing_groove_automatic": "Automático",
+	"backing_section_times": "Veces que suena",
 	"backing_swing": "Swing %1$s",
 	"groove_songs_plays_in": "Estilo de la canción · suena en %1$s"
 };

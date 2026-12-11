@@ -166,7 +166,7 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=cc442e90">
-	<link rel="stylesheet" href="../assets/tour.css?v=0b77cfc8">
+	<link rel="stylesheet" href="../assets/tour.css?v=ec0b6353">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -348,15 +348,41 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
 					<h2>De visuele editor</h2>
-					<p class="lead">Verbeter een nummer waar het op de pagina staat: sleep een akkoord naar de letter waar het bij hoort, en typ de songtekst eromheen.</p>
-					<ul class="points">
-						<li>Tik boven een letter om een akkoord toe te voegen, of tik op een akkoord om het te wijzigen.</li>
-						<li>Secties hernoemen, herhalen, herschikken en dupliceren.</li>
-						<li>De ChordPro-tekst is één tik verwijderd, en elke bewerking kan ongedaan worden gemaakt.</li>
-						<li>Verbind Dropbox of Google Drive, en een opgeslagen nummer bereikt je andere apparaten via een map die van jou is. Campfire heeft geen server.</li>
-					</ul>
+					<div class="tabs" role="tablist" data-tabs="editor">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">Akkoorden</button>
+						<button type="button" role="tab" data-tab="parts" aria-selected="false">Secties</button>
+						<button type="button" role="tab" data-tab="grooves" aria-selected="false">Stijlen</button>
+						<button type="button" role="tab" data-tab="sync" aria-selected="false">Sync</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">Verbeter een nummer waar het op de pagina staat: sleep een akkoord naar de letter waar het bij hoort, en typ de songtekst eromheen.</p>
+						<ul class="points">
+							<li>Tik boven een letter om een akkoord toe te voegen, of tik op een akkoord om het te wijzigen.</li>
+							<li>De ChordPro-tekst is één tik verwijderd, en elke bewerking kan ongedaan worden gemaakt.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="parts" hidden>
+						<p class="lead">Elke sectie heeft een greep: sleep eraan om het nummer in een nieuwe volgorde te zetten.</p>
+						<ul class="points">
+							<li>Secties hernoemen, herhalen en dupliceren, of er een samenvoegen met de sectie erboven.</li>
+							<li>Een regel omhoog of omlaag verplaatsen, of er een nieuwe sectie mee beginnen, vanaf het toetsenbord.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="grooves" hidden>
+						<p class="lead">Bewerk de begeleiding naast de tekst: de maten van een akkoordenraster zijn vakjes die je met een tik verandert.</p>
+						<ul class="points">
+							<li>Kies de stijl van elke sectie met de chip in de kop.</li>
+							<li>Geef het nummer eigen stijlen, met swing en een startpunt.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="sync" hidden>
+						<p class="lead">Verbind Dropbox of Google Drive, en een opgeslagen nummer bereikt je andere apparaten via een map die van jou is.</p>
+						<ul class="points">
+							<li>Campfire heeft geen server: je bestanden gaan rechtstreeks naar je eigen opslag.</li>
+						</ul>
+					</div>
 				</article>
 	
 				<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
@@ -595,14 +621,17 @@
 	<span data-word="pitch-higher">Referentietoonhoogte verhogen</span>
 	<span data-word="style-previous">Vorige stijl</span>
 	<span data-word="style-next">Volgende stijl</span>
+	<span data-word="times-fewer">Minder vaak spelen</span>
+	<span data-word="times-more">Vaker spelen</span>
+	<span data-word="sync-try">Opslaan, en de telefoon volgt</span>
 	<span data-word="metronome-start">Metronoom starten</span>
 	<span data-word="metronome-stop">Metronoom stoppen</span>
 </template>
 <script src="../assets/tour-data.js?v=e8719da3"></script>
-<script src="../assets/nl/tour-words.js?v=b846674d"></script>
+<script src="../assets/nl/tour-words.js?v=498c28fe"></script>
 <script src="../assets/tour-staves.js?v=1270ba09"></script>
 <script src="../assets/tour-ui.js?v=8a72228b"></script>
-<script src="../assets/tour.js?v=9f55d343"></script>
+<script src="../assets/tour.js?v=17597db8"></script>
 <script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

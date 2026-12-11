@@ -112,9 +112,10 @@ CAMPFIRE.ui = {
 		"few": "%1$s cenți",
 		"other": "%1$s de cenți"
 	},
-	"backing_groove_automatic": "Automat",
 	"backing_no_backing": "Fără acompaniament",
 	"groove_starting_point": "Punct de pornire",
+	"backing_groove_automatic": "Automat",
+	"backing_section_times": "De câte ori se cântă",
 	"backing_swing": "Swing %1$s",
 	"groove_songs_plays_in": "Stilul cântecului · se aude în %1$s"
 };

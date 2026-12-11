@@ -110,9 +110,10 @@ CAMPFIRE.ui = {
 		"one": "%1$s σεντ",
 		"other": "%1$s σεντ"
 	},
-	"backing_groove_automatic": "Αυτόματος",
 	"backing_no_backing": "Χωρίς συνοδεία",
 	"groove_starting_point": "Σημείο εκκίνησης",
+	"backing_groove_automatic": "Αυτόματος",
+	"backing_section_times": "Φορές που παίζεται",
 	"backing_swing": "Swing %1$s",
 	"groove_songs_plays_in": "Στιλ του τραγουδιού · παίζει σε: %1$s"
 };

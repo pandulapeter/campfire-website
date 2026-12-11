@@ -166,7 +166,7 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=cc442e90">
-	<link rel="stylesheet" href="../assets/tour.css?v=0b77cfc8">
+	<link rel="stylesheet" href="../assets/tour.css?v=ec0b6353">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -348,15 +348,41 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
 					<h2>O editor visual</h2>
-					<p class="lead">Corrija uma música ali mesmo onde ela está na página: arraste um acorde até a letra a que ele pertence e digite a letra da música em volta dele.</p>
-					<ul class="points">
-						<li>Toque acima de uma letra para adicionar um acorde, ou toque em um acorde para mudá-lo.</li>
-						<li>Renomeie, repita, reordene e duplique seções.</li>
-						<li>O texto ChordPro está a um toque de distância, e toda edição pode ser desfeita.</li>
-						<li>Conecte o Dropbox ou o Google Drive, e uma música salva chega aos seus outros dispositivos por uma pasta que é sua. O Campfire não tem servidor.</li>
-					</ul>
+					<div class="tabs" role="tablist" data-tabs="editor">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">Acordes</button>
+						<button type="button" role="tab" data-tab="parts" aria-selected="false">Seções</button>
+						<button type="button" role="tab" data-tab="grooves" aria-selected="false">Estilos</button>
+						<button type="button" role="tab" data-tab="sync" aria-selected="false">Sincronização</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">Corrija uma música ali mesmo onde ela está na página: arraste um acorde até a letra a que ele pertence e digite a letra da música em volta dele.</p>
+						<ul class="points">
+							<li>Toque acima de uma letra para adicionar um acorde, ou toque em um acorde para mudá-lo.</li>
+							<li>O texto ChordPro está a um toque de distância, e toda edição pode ser desfeita.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="parts" hidden>
+						<p class="lead">Cada seção tem uma alça: arraste-a para pôr a música em uma nova ordem.</p>
+						<ul class="points">
+							<li>Renomeie, repita e duplique seções, ou junte uma com a de cima.</li>
+							<li>Mova uma linha para cima ou para baixo, ou comece nela uma nova seção, pelo teclado.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="grooves" hidden>
+						<p class="lead">Edite a base ao lado da letra: os compassos de uma grade de acordes são células que você muda com um toque.</p>
+						<ul class="points">
+							<li>Escolha o estilo de cada seção pela etiqueta no seu cabeçalho.</li>
+							<li>Dê à música estilos próprios, com swing e um ponto de partida.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="sync" hidden>
+						<p class="lead">Conecte o Dropbox ou o Google Drive, e uma música salva chega aos seus outros dispositivos por uma pasta que é sua.</p>
+						<ul class="points">
+							<li>O Campfire não tem servidor: seus arquivos vão direto para o seu próprio armazenamento.</li>
+						</ul>
+					</div>
 				</article>
 	
 				<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
@@ -595,14 +621,17 @@
 	<span data-word="pitch-higher">Subir a frequência de referência</span>
 	<span data-word="style-previous">Estilo anterior</span>
 	<span data-word="style-next">Próximo estilo</span>
+	<span data-word="times-fewer">Tocar menos vezes</span>
+	<span data-word="times-more">Tocar mais vezes</span>
+	<span data-word="sync-try">Salve, e o celular acompanha</span>
 	<span data-word="metronome-start">Iniciar o metrônomo</span>
 	<span data-word="metronome-stop">Parar o metrônomo</span>
 </template>
 <script src="../assets/tour-data.js?v=e8719da3"></script>
-<script src="../assets/pt/tour-words.js?v=7f048d51"></script>
+<script src="../assets/pt/tour-words.js?v=1b2a17aa"></script>
 <script src="../assets/tour-staves.js?v=1270ba09"></script>
 <script src="../assets/tour-ui.js?v=8a72228b"></script>
-<script src="../assets/tour.js?v=9f55d343"></script>
+<script src="../assets/tour.js?v=17597db8"></script>
 <script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

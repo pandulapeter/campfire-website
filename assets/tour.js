@@ -365,17 +365,25 @@ function qrSVG(text) {
 			'<div class="ae-main"><div class="ae-body">' +
 			'<div class="ae-phone">' + edTransport() + '<p class="ae-label">' + UI.backing_groove + '</p><div class="ae-chips"><span class="ae-chip">' + APP.icon("backing") + '</span><span class="ae-new">' + APP.icon("add") + '</span></div></div>' +
 			'<p class="ae-label">' + UI.backing_chart + '</p>' +
-			'<div class="ae-part"><div class="ae-head">' + APP.icon("drag") + '<span class="ae-pill">' + esc(intro) + (gridRepeat > 1 ? ' <span>×' + gridRepeat + '</span>' : '') + '</span>' + APP.icon("edit") +
-			'<span class="ae-runs"><span class="ae-play">' + APP.icon("play") + '</span><span class="ae-groove">' + APP.icon("backing") + UI.backing_groove_automatic + '</span></span></div>' +
+			'<div class="ae-part"><div class="ae-head">' + APP.icon("drag") + '<span class="ae-pill ae-intro">' + esc(intro) + '<span id="ed-times"></span></span>' + APP.icon("edit") +
+			'<span class="ae-runs"><span class="ae-play">' + APP.icon("play") + '</span><span class="ae-groove">' + APP.icon("backing") + '<span id="ed-groove"></span></span></span></div>' +
 			'<div class="ae-grid">' + gridBars.map(function (beats, i) {
 				var last = i === gridBars.length - 1;
 				return '<span' + (gridRepeat > 1 && !i ? ' class="rs"' : gridRepeat > 1 && last ? ' class="re"' : '') + '>' + beats.map(function (b) { return b === "." ? '<i>·</i>' : '<b class="c" data-c="' + b + '">' + b + '</b>'; }).join("") + '</span>';
 			}).join("") + APP.icon("add") + '</div></div>';
 		verses.forEach(function (v, i) { h += partHTML(UI.song_editor_section_verse + " " + (i + 1), v, i === 0, UI.backing_no_backing); });
-		h += '</div><aside class="ae-side">' + edTransport() + '<p class="ae-label">' + UI.backing_groove_automatic + '</p>' +
+		h += '</div><aside class="ae-side">' + edTransport() + '<p class="ae-label" id="ed-groove-side"></p>' +
 			'<div class="ae-chips"><span class="ae-chip">' + APP.icon("backing") + UI.groove_starting_point + '</span><span class="ae-chip">' + APP.icon("subtract", "dim") + ui("backing_swing", "0%") + APP.icon("add", "dim") + '</span></div>' +
 			'<span class="ae-new">' + APP.icon("add") + '</span><p class="ae-plays">' + ui("groove_songs_plays_in", esc(intro)) + '</p></aside></div></div>';
 		return h;
+	}
+	// What the Parts and Grooves tabs change: how many times the intro is played, and the groove it plays, automatic or
+	// one of the built-in grooves in the song's time.
+	var edRepeat = gridRepeat, edGroove = 0;
+	function edGrooves() { return [UI.backing_groove_automatic].concat(styles.map(function (st) { return st.name; })); }
+	function renderEdParts() {
+		$("ed-times").textContent = edRepeat > 1 ? " " + ui("backing_section_passes", edRepeat) : "";
+		$("ed-groove").textContent = $("ed-groove-side").textContent = edGrooves()[edGroove];
 	}
 	function renderEdLine() {
 		$("ed-line1").innerHTML = edLineHTML(edLine);
@@ -613,6 +621,7 @@ function qrSVG(text) {
 		el.className = "layer"; el.dataset.screen = key; el.innerHTML = layers[key];
 		screen.insertBefore(el, chip);
 	});
+	renderEdParts();
 	var heroShot = d.createElement("div");
 	heroShot.className = "layer hero-shot";
 	// The hero's own screenshot, by the addresses the page names it with, so that it is downloaded once and is the
@@ -901,7 +910,7 @@ function qrSVG(text) {
 		loupes[ch.dataset.key] = el;
 	});
 	// What each button does, for a screen reader, which would otherwise read only its sign.
-	var actNames = { "size-": "smaller", "size+": "larger", "key-": "transpose-down", "key+": "transpose-up", "bpm-": "slower", "bpm+": "faster", "hz-": "pitch-lower", "hz+": "pitch-higher", "style-": "style-previous", "style+": "style-next" };
+	var actNames = { "size-": "smaller", "size+": "larger", "key-": "transpose-down", "key+": "transpose-up", "bpm-": "slower", "bpm+": "faster", "hz-": "pitch-lower", "hz+": "pitch-higher", "style-": "style-previous", "style+": "style-next", "rep-": "times-fewer", "rep+": "times-more" };
 	function lbtn(act, label, cls, name) {
 		name = name || (actNames[act] && word(actNames[act]));
 		return '<button type="button" class="lbtn' + (cls ? " " + cls : "") + '" data-act="' + act + '"' + (name ? ' aria-label="' + name + '"' : '') + '>' + label + '</button>';
@@ -911,6 +920,9 @@ function qrSVG(text) {
 		// On a narrow window the song is in its phone layout, where a tool's sheet covers the dock it opens from: the ring
 		// then marks the same control inside the sheet. The scales sheet covers the bar of scales on every screen.
 		var covered = narrowQuery.matches;
+		if (key === "editor" && tab === "parts") return { key: "parts", target: screen.querySelector(".ed .ae-intro"), html: '<p class="loupe-label">' + UI.backing_section_times + '</p><div class="loupe-row">' + lbtn("rep-", "−") + '<span class="lval">' + esc(UI.song_editor_section_intro) + '<small>' + ui("backing_section_passes", edRepeat) + '</small></span>' + lbtn("rep+", "+") + '</div>' };
+		if (key === "editor" && tab === "grooves") return { key: "grooves", target: screen.querySelector(".ed .ae-groove"), wide: true, html: '<p class="loupe-label">' + UI.backing_groove + ' · ' + esc(UI.song_editor_section_intro) + '</p><div class="lchips">' + edGrooves().map(function (name, i) { return '<button type="button" data-act="groove" data-i="' + i + '" aria-pressed="' + (i === edGroove) + '">' + esc(name) + '</button>'; }).join("") + '</div>' };
+		if (key === "editor" && tab === "sync") return { key: "sync", target: $("ed-save"), html: '<p class="loupe-label">' + word("sync-try") + '</p><div class="loupe-row">' + lbtn("sync", UI.save, "primary") + '</div>' };
 		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">' + word("drag") + '</p><div class="ld-line" id="ld-line"></div><div class="ld-foot"><button type="button" class="lbtn primary" id="ld-save">' + UI.save + '</button></div>', bind: bindEditor };
 		if (key === "read") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">' + UI.song_details_text_size + '</p><div class="loupe-row">' + lbtn("size-", "A−") + '<span class="lval" id="lv">' + Math.round(textSizes[sizeIndex] * 100) + '%<small>' + textCols() + '</small></span>' + lbtn("size+", "A+") + '</div>' };
 		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">' + word("transpose") + '</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">' + ui("song_details_dock_key_short", '<b>' + keyName(spell(keyIndex())) + '</b>') + '<small>' + (offset ? word("written-in", { key: keyName(meta.key) }) : word("as-written")) + '</small></span>' + lbtn("key+", "+") + '</div>' +
@@ -943,6 +955,10 @@ function qrSVG(text) {
 		if (a === "metro") setMetro(!metroOn);
 		if (a === "hz-" || a === "hz+") { refHz = clamp(refHz + (a === "hz+" ? 1 : -1), 415, 466); $("tuner-ref").textContent = ui("tuner_reference_pitch_value", refHz); }
 		if (a === "play") setPlaying(!playing);
+		if (a === "rep-" || a === "rep+") { edRepeat = clamp(edRepeat + (a === "rep+" ? 1 : -1), 1, 8); renderEdParts(); }
+		if (a === "groove") { edGroove = +b.dataset.i; renderEdParts(); }
+		// Saving sends the line to the phone; one left as it was is put right first, so that the phone has a change to show.
+		if (a === "sync") { if (lineSource(edLine) === edSaved) { edFix.at = edHome; renderEdLine(); } saveEdit(); }
 		if (a === "style-" || a === "style+") setStyle(styleNo + (a === "style+" ? 1 : -1));
 		refreshLoupe();
 	});
@@ -1078,8 +1094,9 @@ function qrSVG(text) {
 		}, 3200));
 	}
 	function placeSync() {
-		// On a narrow screen the loupe covers the device, so the phone appears over it only while a save travels.
-		var on = current && current.dataset.key === "editor" && morphT > 0.98 && (syncShow || !narrowQuery.matches);
+		// The phone is beside the device under the Sync tab. On a narrow screen the loupe covers the device, so the phone
+		// appears over it only while a save travels; elsewhere too, it shows while one does.
+		var on = current && current.dataset.key === "editor" && morphT > 0.98 && (syncShow || (!narrowQuery.matches && current.dataset.tab === "sync"));
 		syncCard.classList.toggle("over", narrowQuery.matches);
 		syncCard.classList.toggle("on", !!on);
 		if (!on) return;

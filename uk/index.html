@@ -166,7 +166,7 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=cc442e90">
-	<link rel="stylesheet" href="../assets/tour.css?v=0b77cfc8">
+	<link rel="stylesheet" href="../assets/tour.css?v=ec0b6353">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -348,15 +348,41 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
 					<h2>Візуальний редактор</h2>
-					<p class="lead">Виправляй пісню просто на сторінці: перетягни акорд на літеру, якій він належить, і набирай текст довкола нього.</p>
-					<ul class="points">
-						<li>Торкнися місця над літерою, щоб додати акорд, або торкнися акорду, щоб змінити його.</li>
-						<li>Перейменовуй, повторюй, переставляй і дублюй частини.</li>
-						<li>Текст ChordPro – на відстані одного дотику, а кожну правку можна скасувати.</li>
-						<li>Підключи Dropbox або Google Диск, і збережена пісня потрапить на інші твої пристрої через папку, яка належить тобі. У Campfire немає сервера.</li>
-					</ul>
+					<div class="tabs" role="tablist" data-tabs="editor">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">Акорди</button>
+						<button type="button" role="tab" data-tab="parts" aria-selected="false">Частини</button>
+						<button type="button" role="tab" data-tab="grooves" aria-selected="false">Стилі</button>
+						<button type="button" role="tab" data-tab="sync" aria-selected="false">Синхронізація</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">Виправляй пісню просто на сторінці: перетягни акорд на літеру, якій він належить, і набирай текст довкола нього.</p>
+						<ul class="points">
+							<li>Торкнися місця над літерою, щоб додати акорд, або торкнися акорду, щоб змінити його.</li>
+							<li>Текст ChordPro – на відстані одного дотику, а кожну правку можна скасувати.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="parts" hidden>
+						<p class="lead">Кожна частина має ручку: перетягни її, щоб розставити пісню в новому порядку.</p>
+						<ul class="points">
+							<li>Перейменовуй, повторюй і дублюй частини або об’єднуй частину з тією, що вище.</li>
+							<li>Переміщуй рядок угору чи вниз або починай з нього нову частину, з клавіатури.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="grooves" hidden>
+						<p class="lead">Редагуй акомпанемент поруч зі словами: такти сітки акордів — це клітинки, які змінюєш дотиком.</p>
+						<ul class="points">
+							<li>Обирай стиль кожної частини з мітки в її заголовку.</li>
+							<li>Дай пісні власні стилі, зі свінгом і початковою точкою.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="sync" hidden>
+						<p class="lead">Підключи Dropbox або Google Диск, і збережена пісня потрапить на інші твої пристрої через папку, яка належить тобі.</p>
+						<ul class="points">
+							<li>У Campfire немає сервера: твої файли йдуть просто у твоє власне сховище.</li>
+						</ul>
+					</div>
 				</article>
 	
 				<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
@@ -595,14 +621,17 @@
 	<span data-word="pitch-higher">Підвищити еталонну висоту</span>
 	<span data-word="style-previous">Попередній стиль</span>
 	<span data-word="style-next">Наступний стиль</span>
+	<span data-word="times-fewer">Грати менше разів</span>
+	<span data-word="times-more">Грати більше разів</span>
+	<span data-word="sync-try">Збережи, і телефон підхопить</span>
 	<span data-word="metronome-start">Запустити метроном</span>
 	<span data-word="metronome-stop">Зупинити метроном</span>
 </template>
 <script src="../assets/tour-data.js?v=e8719da3"></script>
-<script src="../assets/uk/tour-words.js?v=46a3cde1"></script>
+<script src="../assets/uk/tour-words.js?v=91de8c20"></script>
 <script src="../assets/tour-staves.js?v=1270ba09"></script>
 <script src="../assets/tour-ui.js?v=8a72228b"></script>
-<script src="../assets/tour.js?v=9f55d343"></script>
+<script src="../assets/tour.js?v=17597db8"></script>
 <script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

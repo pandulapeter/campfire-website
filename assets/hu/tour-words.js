@@ -110,9 +110,10 @@ CAMPFIRE.ui = {
 		"one": "%1$s cent",
 		"other": "%1$s cent"
 	},
-	"backing_groove_automatic": "Automatikus",
 	"backing_no_backing": "Nincs kíséret",
 	"groove_starting_point": "Kiindulópont",
+	"backing_groove_automatic": "Automatikus",
+	"backing_section_times": "Ennyiszer szól",
 	"backing_swing": "Swing %1$s",
 	"groove_songs_plays_in": "A dal stílusa · ezekben szól: %1$s"
 };

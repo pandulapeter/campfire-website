@@ -585,7 +585,7 @@ html, body { overflow-x: clip; }
 .ae-head { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 4) calc(var(--u) * 12); min-height: calc(var(--u) * 48); padding-top: calc(var(--u) * 8); color: var(--muted); }
 .ae-head .ic { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
 .ae-pill { padding: calc(var(--u) * 6) calc(var(--u) * 12); border-radius: calc(var(--u) * 16); background: var(--container-high); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgb(0 0 0 / 0.18); color: var(--on-background); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); white-space: nowrap; unicode-bidi: plaintext; }
-.ae-pill span { margin-inline-start: calc(var(--u) * 4); }
+.ae-pill span { white-space: pre; }
 .ae-runs { display: inline-flex; align-items: center; gap: calc(var(--u) * 10); margin-inline-start: calc(var(--u) * 12); }
 .device[data-shape="phone"] .ae-runs { flex-basis: 100%; margin-inline-start: calc(var(--u) * 32); }
 .ae-play { display: grid; place-items: center; width: calc(var(--u) * 40); height: calc(var(--u) * 28); border-radius: calc(var(--u) * 14); background: var(--secondary-container); color: var(--on-secondary-container); }

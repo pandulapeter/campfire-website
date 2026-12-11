@@ -111,9 +111,10 @@ CAMPFIRE.ui = {
 		"one": "%1$s סנט",
 		"other": "%1$s סנטים"
 	},
-	"backing_groove_automatic": "אוטומטי",
 	"backing_no_backing": "ללא ליווי",
 	"groove_starting_point": "נקודת התחלה",
+	"backing_groove_automatic": "אוטומטי",
+	"backing_section_times": "מספר הפעמים שמתנגן",
 	"backing_swing": "סווינג %1$s",
 	"groove_songs_plays_in": "סגנון השיר · נשמע בחלקים: %1$s"
 };

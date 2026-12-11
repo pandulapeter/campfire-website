@@ -166,7 +166,7 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=cc442e90">
-	<link rel="stylesheet" href="../assets/tour.css?v=0b77cfc8">
+	<link rel="stylesheet" href="../assets/tour.css?v=ec0b6353">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -348,15 +348,41 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
 					<h2>Vizuálny editor</h2>
-					<p class="lead">Oprav pieseň priamo tam, kde na strane stojí: presuň akord nad písmeno, ku ktorému patrí, a text píš okolo neho.</p>
-					<ul class="points">
-						<li>Ťuknutím nad písmeno pridáš akord, ťuknutím na akord ho zmeníš.</li>
-						<li>Časti môžeš premenovať, opakovať, preusporiadať a duplikovať.</li>
-						<li>Text vo formáte ChordPro je na jedno ťuknutie a každú úpravu možno vrátiť späť.</li>
-						<li>Pripoj Dropbox alebo Disk Google a uložená pieseň sa dostane do tvojich ďalších zariadení cez priečinok, ktorý patrí tebe. Campfire nemá žiadny server.</li>
-					</ul>
+					<div class="tabs" role="tablist" data-tabs="editor">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">Akordy</button>
+						<button type="button" role="tab" data-tab="parts" aria-selected="false">Časti</button>
+						<button type="button" role="tab" data-tab="grooves" aria-selected="false">Štýly</button>
+						<button type="button" role="tab" data-tab="sync" aria-selected="false">Synchronizácia</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">Oprav pieseň priamo tam, kde na strane stojí: presuň akord nad písmeno, ku ktorému patrí, a text píš okolo neho.</p>
+						<ul class="points">
+							<li>Ťuknutím nad písmeno pridáš akord, ťuknutím na akord ho zmeníš.</li>
+							<li>Text vo formáte ChordPro je na jedno ťuknutie a každú úpravu možno vrátiť späť.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="parts" hidden>
+						<p class="lead">Každá časť má úchyt: potiahnutím zaň zoradíš pieseň nanovo.</p>
+						<ul class="points">
+							<li>Časti môžeš premenovať, opakovať a duplikovať, alebo časť zlúčiť s tou nad ňou.</li>
+							<li>Z klávesnice posunieš riadok nahor alebo nadol, alebo od neho začneš novú časť.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="grooves" hidden>
+						<p class="lead">Sprievod upravíš hneď vedľa textu: takty akordovej mriežky sú políčka, ktoré zmeníš ťuknutím.</p>
+						<ul class="points">
+							<li>Štýl každej časti vyberieš zo štítku v jej záhlaví.</li>
+							<li>Daj piesni vlastné štýly, so swingom a východiskovým bodom.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="sync" hidden>
+						<p class="lead">Pripoj Dropbox alebo Disk Google a uložená pieseň sa dostane do tvojich ďalších zariadení cez priečinok, ktorý patrí tebe.</p>
+						<ul class="points">
+							<li>Campfire nemá žiadny server: tvoje súbory idú rovno do tvojho vlastného úložiska.</li>
+						</ul>
+					</div>
 				</article>
 	
 				<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
@@ -595,14 +621,17 @@
 	<span data-word="pitch-higher">Zvýšiť referenčnú výšku</span>
 	<span data-word="style-previous">Predchádzajúci štýl</span>
 	<span data-word="style-next">Ďalší štýl</span>
+	<span data-word="times-fewer">Hrať menejkrát</span>
+	<span data-word="times-more">Hrať viackrát</span>
+	<span data-word="sync-try">Ulož a telefón sa prispôsobí</span>
 	<span data-word="metronome-start">Spustiť metronóm</span>
 	<span data-word="metronome-stop">Zastaviť metronóm</span>
 </template>
 <script src="../assets/tour-data.js?v=e8719da3"></script>
-<script src="../assets/sk/tour-words.js?v=ff1f05ee"></script>
+<script src="../assets/sk/tour-words.js?v=6075916b"></script>
 <script src="../assets/tour-staves.js?v=1270ba09"></script>
 <script src="../assets/tour-ui.js?v=8a72228b"></script>
-<script src="../assets/tour.js?v=9f55d343"></script>
+<script src="../assets/tour.js?v=17597db8"></script>
 <script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

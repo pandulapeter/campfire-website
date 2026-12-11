@@ -166,7 +166,7 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=cc442e90">
-	<link rel="stylesheet" href="../assets/tour.css?v=0b77cfc8">
+	<link rel="stylesheet" href="../assets/tour.css?v=ec0b6353">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -348,15 +348,41 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
 					<h2>Editorul vizual</h2>
-					<p class="lead">Corectează un cântec chiar acolo unde stă pe pagină: trage un acord pe litera de care ține și scrie versurile în jurul lui.</p>
-					<ul class="points">
-						<li>Atinge deasupra unei litere ca să adaugi un acord sau atinge un acord ca să-l schimbi.</li>
-						<li>Redenumește, repetă, reordonează și duplică secțiunile.</li>
-						<li>Textul ChordPro e la o atingere distanță, iar orice modificare poate fi anulată.</li>
-						<li>Conectează Dropbox sau Google Drive, iar un cântec salvat ajunge pe celelalte dispozitive ale tale printr-un dosar care îți aparține. Campfire nu are server.</li>
-					</ul>
+					<div class="tabs" role="tablist" data-tabs="editor">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">Acorduri</button>
+						<button type="button" role="tab" data-tab="parts" aria-selected="false">Secțiuni</button>
+						<button type="button" role="tab" data-tab="grooves" aria-selected="false">Stiluri</button>
+						<button type="button" role="tab" data-tab="sync" aria-selected="false">Sincronizare</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">Corectează un cântec chiar acolo unde stă pe pagină: trage un acord pe litera de care ține și scrie versurile în jurul lui.</p>
+						<ul class="points">
+							<li>Atinge deasupra unei litere ca să adaugi un acord sau atinge un acord ca să-l schimbi.</li>
+							<li>Textul ChordPro e la o atingere distanță, iar orice modificare poate fi anulată.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="parts" hidden>
+						<p class="lead">Fiecare secțiune are un mâner: trage de el ca să pui cântecul într-o nouă ordine.</p>
+						<ul class="points">
+							<li>Redenumește, repetă și duplică secțiunile sau unește una cu cea de deasupra.</li>
+							<li>Mută un rând în sus sau în jos sau începe de la el o secțiune nouă, de la tastatură.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="grooves" hidden>
+						<p class="lead">Editează acompaniamentul lângă versuri: măsurile unei grile de acorduri sunt celule pe care le schimbi atingându-le.</p>
+						<ul class="points">
+							<li>Alege stilul fiecărei secțiuni din eticheta din capul ei.</li>
+							<li>Dă cântecului stiluri proprii, cu swing și un punct de pornire.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="sync" hidden>
+						<p class="lead">Conectează Dropbox sau Google Drive, iar un cântec salvat ajunge pe celelalte dispozitive ale tale printr-un dosar care îți aparține.</p>
+						<ul class="points">
+							<li>Campfire nu are server: fișierele tale ajung direct în propriul tău spațiu de stocare.</li>
+						</ul>
+					</div>
 				</article>
 	
 				<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
@@ -595,14 +621,17 @@
 	<span data-word="pitch-higher">Urcă diapazonul</span>
 	<span data-word="style-previous">Stilul anterior</span>
 	<span data-word="style-next">Stilul următor</span>
+	<span data-word="times-fewer">Cântă de mai puține ori</span>
+	<span data-word="times-more">Cântă de mai multe ori</span>
+	<span data-word="sync-try">Salvează, iar telefonul urmează</span>
 	<span data-word="metronome-start">Pornește metronomul</span>
 	<span data-word="metronome-stop">Oprește metronomul</span>
 </template>
 <script src="../assets/tour-data.js?v=e8719da3"></script>
-<script src="../assets/ro/tour-words.js?v=b3658191"></script>
+<script src="../assets/ro/tour-words.js?v=37e7b204"></script>
 <script src="../assets/tour-staves.js?v=1270ba09"></script>
 <script src="../assets/tour-ui.js?v=8a72228b"></script>
-<script src="../assets/tour.js?v=9f55d343"></script>
+<script src="../assets/tour.js?v=17597db8"></script>
 <script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

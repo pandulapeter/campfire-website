@@ -112,9 +112,10 @@ CAMPFIRE.ui = {
 		"few": "%1$s центи",
 		"other": "%1$s центів"
 	},
-	"backing_groove_automatic": "Автоматичний",
 	"backing_no_backing": "Без акомпанементу",
 	"groove_starting_point": "Початкова точка",
+	"backing_groove_automatic": "Автоматичний",
+	"backing_section_times": "Скільки разів звучить",
 	"backing_swing": "Свінг %1$s",
 	"groove_songs_plays_in": "Стиль пісні · звучить у частинах: %1$s"
 };

@@ -166,7 +166,7 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=cc442e90">
-	<link rel="stylesheet" href="../assets/tour.css?v=0b77cfc8">
+	<link rel="stylesheet" href="../assets/tour.css?v=ec0b6353">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -348,15 +348,41 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
 					<h2>Ο οπτικός επεξεργαστής</h2>
-					<p class="lead">Διόρθωσε ένα τραγούδι εκεί που βρίσκεται στη σελίδα: σύρε μια συγχορδία στο γράμμα όπου ανήκει και γράψε τους στίχους γύρω της.</p>
-					<ul class="points">
-						<li>Πάτησε πάνω από ένα γράμμα για να προσθέσεις μια συγχορδία, ή πάτησε μια συγχορδία για να την αλλάξεις.</li>
-						<li>Μετονόμασε, επανάλαβε, αναδιάταξε και αντίγραψε τα μέρη.</li>
-						<li>Το κείμενο ChordPro είναι ένα άγγιγμα μακριά, και κάθε αλλαγή μπορεί να αναιρεθεί.</li>
-						<li>Σύνδεσε το Dropbox ή το Google Drive, και ένα αποθηκευμένο τραγούδι φτάνει στις άλλες συσκευές σου μέσα από έναν φάκελο που σου ανήκει. Το Campfire δεν έχει διακομιστή.</li>
-					</ul>
+					<div class="tabs" role="tablist" data-tabs="editor">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">Συγχορδίες</button>
+						<button type="button" role="tab" data-tab="parts" aria-selected="false">Ενότητες</button>
+						<button type="button" role="tab" data-tab="grooves" aria-selected="false">Στιλ</button>
+						<button type="button" role="tab" data-tab="sync" aria-selected="false">Συγχρονισμός</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">Διόρθωσε ένα τραγούδι εκεί που βρίσκεται στη σελίδα: σύρε μια συγχορδία στο γράμμα όπου ανήκει και γράψε τους στίχους γύρω της.</p>
+						<ul class="points">
+							<li>Πάτησε πάνω από ένα γράμμα για να προσθέσεις μια συγχορδία, ή πάτησε μια συγχορδία για να την αλλάξεις.</li>
+							<li>Το κείμενο ChordPro είναι ένα άγγιγμα μακριά, και κάθε αλλαγή μπορεί να αναιρεθεί.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="parts" hidden>
+						<p class="lead">Κάθε ενότητα έχει μια λαβή: σύρε την για να βάλεις το τραγούδι σε νέα σειρά.</p>
+						<ul class="points">
+							<li>Μετονόμασε, επανάλαβε και αντίγραψε ενότητες, ή συγχώνευσε μία με την από πάνω.</li>
+							<li>Μετακίνησε μια γραμμή πάνω ή κάτω, ή ξεκίνα από αυτήν μια νέα ενότητα, από το πληκτρολόγιο.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="grooves" hidden>
+						<p class="lead">Επεξεργάσου τη συνοδεία δίπλα στους στίχους: τα μέτρα ενός πλέγματος συγχορδιών είναι κελιά που αλλάζεις με ένα πάτημα.</p>
+						<ul class="points">
+							<li>Διάλεξε το στιλ κάθε ενότητας από την ετικέτα στην κεφαλίδα της.</li>
+							<li>Δώσε στο τραγούδι δικά του στιλ, με swing και σημείο εκκίνησης.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="sync" hidden>
+						<p class="lead">Σύνδεσε το Dropbox ή το Google Drive, και ένα αποθηκευμένο τραγούδι φτάνει στις άλλες συσκευές σου μέσα από έναν φάκελο που σου ανήκει.</p>
+						<ul class="points">
+							<li>Το Campfire δεν έχει διακομιστή: τα αρχεία σου πηγαίνουν κατευθείαν στον δικό σου χώρο αποθήκευσης.</li>
+						</ul>
+					</div>
 				</article>
 	
 				<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
@@ -595,14 +621,17 @@
 	<span data-word="pitch-higher">Αύξηση της συχνότητας αναφοράς</span>
 	<span data-word="style-previous">Προηγούμενο στιλ</span>
 	<span data-word="style-next">Επόμενο στιλ</span>
+	<span data-word="times-fewer">Λιγότερες φορές</span>
+	<span data-word="times-more">Περισσότερες φορές</span>
+	<span data-word="sync-try">Αποθήκευσε, και το κινητό ακολουθεί</span>
 	<span data-word="metronome-start">Έναρξη μετρονόμου</span>
 	<span data-word="metronome-stop">Διακοπή μετρονόμου</span>
 </template>
 <script src="../assets/tour-data.js?v=e8719da3"></script>
-<script src="../assets/el/tour-words.js?v=6c22d139"></script>
+<script src="../assets/el/tour-words.js?v=99460f64"></script>
 <script src="../assets/tour-staves.js?v=1270ba09"></script>
 <script src="../assets/tour-ui.js?v=8a72228b"></script>
-<script src="../assets/tour.js?v=9f55d343"></script>
+<script src="../assets/tour.js?v=17597db8"></script>
 <script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

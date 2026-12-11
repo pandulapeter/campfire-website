@@ -166,7 +166,7 @@
 	<link rel="preload" href="assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="assets/site.css?v=cc442e90">
-	<link rel="stylesheet" href="assets/tour.css?v=0b77cfc8">
+	<link rel="stylesheet" href="assets/tour.css?v=ec0b6353">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -348,15 +348,41 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
 					<h2>The visual editor</h2>
-					<p class="lead">Fix a song where it stands on the page: drag a chord onto the letter it belongs on, and type the lyrics around it.</p>
-					<ul class="points">
-						<li>Tap above a letter to add a chord, or tap a chord to change it.</li>
-						<li>Rename, repeat, reorder, and duplicate sections.</li>
-						<li>The ChordPro text is one tap away, and every edit can be undone.</li>
-						<li>Connect Dropbox or Google Drive, and a saved song reaches your other devices through a folder you own. Campfire has no server.</li>
-					</ul>
+					<div class="tabs" role="tablist" data-tabs="editor">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">Chords</button>
+						<button type="button" role="tab" data-tab="parts" aria-selected="false">Parts</button>
+						<button type="button" role="tab" data-tab="grooves" aria-selected="false">Grooves</button>
+						<button type="button" role="tab" data-tab="sync" aria-selected="false">Sync</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">Fix a song where it stands on the page: drag a chord onto the letter it belongs on, and type the lyrics around it.</p>
+						<ul class="points">
+							<li>Tap above a letter to add a chord, or tap a chord to change it.</li>
+							<li>The ChordPro text is one tap away, and every edit can be undone.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="parts" hidden>
+						<p class="lead">Every part has a handle: drag it to put the song in a new order.</p>
+						<ul class="points">
+							<li>Rename, repeat, and duplicate parts, or merge one with the one above.</li>
+							<li>Move a line up or down, or start a new part from it, from the keyboard.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="grooves" hidden>
+						<p class="lead">Edit the backing beside the words: a chord grid’s bars are cells you tap to change.</p>
+						<ul class="points">
+							<li>Pick each part’s groove from the chip on its head.</li>
+							<li>Give the song grooves of its own, with swing and a starting point.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="sync" hidden>
+						<p class="lead">Connect Dropbox or Google Drive, and a saved song reaches your other devices through a folder you own.</p>
+						<ul class="points">
+							<li>Campfire has no server: your files go straight to your own storage.</li>
+						</ul>
+					</div>
 				</article>
 	
 				<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
@@ -595,14 +621,17 @@
 	<span data-word="pitch-higher">Higher reference pitch</span>
 	<span data-word="style-previous">Previous style</span>
 	<span data-word="style-next">Next style</span>
+	<span data-word="times-fewer">Play fewer times</span>
+	<span data-word="times-more">Play more times</span>
+	<span data-word="sync-try">Save, and the phone follows</span>
 	<span data-word="metronome-start">Start the metronome</span>
 	<span data-word="metronome-stop">Stop the metronome</span>
 </template>
 <script src="assets/tour-data.js?v=e8719da3"></script>
-<script src="assets/tour-words.js?v=38ee81e2"></script>
+<script src="assets/tour-words.js?v=8ce4cb5f"></script>
 <script src="assets/tour-staves.js?v=1270ba09"></script>
 <script src="assets/tour-ui.js?v=8a72228b"></script>
-<script src="assets/tour.js?v=9f55d343"></script>
+<script src="assets/tour.js?v=17597db8"></script>
 <script src="assets/home.js?v=a5589312"></script>
 </body>
 </html>

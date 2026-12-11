@@ -166,7 +166,7 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=cc442e90">
-	<link rel="stylesheet" href="../assets/tour.css?v=0b77cfc8">
+	<link rel="stylesheet" href="../assets/tour.css?v=ec0b6353">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -348,15 +348,41 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor">
+				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
 					<h2>העורך החזותי</h2>
-					<p class="lead">תקנו שיר במקום שבו הוא מופיע בעמוד: גררו אקורד אל האות שהוא שייך לה, והקלידו את המילים סביבו.</p>
-					<ul class="points">
-						<li>הקישו מעל אות כדי להוסיף אקורד, או הקישו על אקורד כדי לשנות אותו.</li>
-						<li>שינוי שם, חזרה, סידור מחדש ושכפול של קטעים.</li>
-						<li>טקסט ה־ChordPro נמצא במרחק הקשה אחת, וכל עריכה אפשר לבטל.</li>
-						<li>חברו את Dropbox או את Google Drive, ושיר שנשמר מגיע למכשירים האחרים שלכם דרך תיקייה ששייכת לכם. ל־Campfire אין שרת.</li>
-					</ul>
+					<div class="tabs" role="tablist" data-tabs="editor">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">אקורדים</button>
+						<button type="button" role="tab" data-tab="parts" aria-selected="false">קטעים</button>
+						<button type="button" role="tab" data-tab="grooves" aria-selected="false">סגנונות</button>
+						<button type="button" role="tab" data-tab="sync" aria-selected="false">סנכרון</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">תקנו שיר במקום שבו הוא מופיע בעמוד: גררו אקורד אל האות שהוא שייך לה, והקלידו את המילים סביבו.</p>
+						<ul class="points">
+							<li>הקישו מעל אות כדי להוסיף אקורד, או הקישו על אקורד כדי לשנות אותו.</li>
+							<li>טקסט ה־ChordPro נמצא במרחק הקשה אחת, וכל עריכה אפשר לבטל.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="parts" hidden>
+						<p class="lead">לכל קטע יש ידית: גררו אותה כדי לסדר את השיר מחדש.</p>
+						<ul class="points">
+							<li>שנו שם, חזרו על קטעים ושכפלו אותם, או מזגו קטע עם הקטע שמעליו.</li>
+							<li>הזיזו שורה למעלה או למטה, או התחילו ממנה קטע חדש, מהמקלדת.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="grooves" hidden>
+						<p class="lead">ערכו את הליווי לצד המילים: התיבות של טבלת אקורדים הן משבצות שמשנים בהקשה.</p>
+						<ul class="points">
+							<li>בחרו את הסגנון של כל קטע מהתווית שבראשו.</li>
+							<li>תנו לשיר סגנונות משלו, עם סווינג ונקודת התחלה.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="sync" hidden>
+						<p class="lead">חברו את Dropbox או את Google Drive, ושיר שנשמר מגיע למכשירים האחרים שלכם דרך תיקייה ששייכת לכם.</p>
+						<ul class="points">
+							<li>ל־Campfire אין שרת: הקבצים שלכם עוברים ישר לאחסון שלכם.</li>
+						</ul>
+					</div>
 				</article>
 	
 				<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
@@ -595,14 +621,17 @@
 	<span data-word="pitch-higher">הגבהת גובה הייחוס</span>
 	<span data-word="style-previous">הסגנון הקודם</span>
 	<span data-word="style-next">הסגנון הבא</span>
+	<span data-word="times-fewer">לנגן פחות פעמים</span>
+	<span data-word="times-more">לנגן יותר פעמים</span>
+	<span data-word="sync-try">שומרים, והטלפון מתעדכן</span>
 	<span data-word="metronome-start">הפעלת המטרונום</span>
 	<span data-word="metronome-stop">עצירת המטרונום</span>
 </template>
 <script src="../assets/tour-data.js?v=e8719da3"></script>
-<script src="../assets/he/tour-words.js?v=653d0428"></script>
+<script src="../assets/he/tour-words.js?v=4a958e00"></script>
 <script src="../assets/tour-staves.js?v=1270ba09"></script>
 <script src="../assets/tour-ui.js?v=8a72228b"></script>
-<script src="../assets/tour.js?v=9f55d343"></script>
+<script src="../assets/tour.js?v=17597db8"></script>
 <script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

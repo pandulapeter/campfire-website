@@ -112,9 +112,10 @@ CAMPFIRE.ui = {
 		"few": "%1$s centy",
 		"other": "%1$s centov"
 	},
-	"backing_groove_automatic": "Automatický",
 	"backing_no_backing": "Bez sprievodu",
 	"groove_starting_point": "Východiskový bod",
+	"backing_groove_automatic": "Automatický",
+	"backing_section_times": "Koľkokrát zaznie",
 	"backing_swing": "Swing %1$s",
 	"groove_songs_plays_in": "Štýl piesne · znie v častiach: %1$s"
 };
