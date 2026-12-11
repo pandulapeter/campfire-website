@@ -19,22 +19,18 @@ html, body { overflow-x: clip; }
 @property --chord { syntax: "<color>"; inherits: true; initial-value: #A04F03; }
 @property --band { syntax: "<color>"; inherits: true; initial-value: #E9E1FC; }
 :root { transition: --background 0.8s, --on-background 0.8s, --muted 0.8s, --primary 0.8s, --on-primary 0.8s, --primary-container 0.8s, --on-primary-container 0.8s, --container-low 0.8s, --container 0.8s, --container-high 0.8s, --outline-variant 0.8s, --chord 0.8s, --band 0.8s; }
-/* The header and the coffee box keep Campfire's own colors throughout, as a quick scroll would otherwise show them
+/* The hero and the coffee box keep Campfire's own colors throughout, as a quick scroll would otherwise show them
    catching up with the chapters' accents. */
-.site-header, .coffee {
+.hero, .coffee {
 	--background: #FAF8FE; --on-background: #2B2733; --muted: #625C6E; --primary: #5A49CA; --on-primary: #FFFFFF;
 	--primary-container: #E7DEFE; --on-primary-container: #573190; --container-low: #F5F2FB; --container: #EFEDF5;
-	--container-high: #E9E7F0; --outline: #7A7488; --outline-variant: #C9C3D9;
+	--container-high: #E9E7F0; --outline: #7A7488; --outline-variant: #C9C3D9; --band: color-mix(in srgb, #E7DEFE 60%, #FAF8FE);
 }
-/* So does the page's own background, which shows above the header when a quick scroll up bounces past the top, and
-   which the browser's bar takes its color from: the body carries the chapters' colors instead. */
-html { background: #FAF8FE; }
 @media (prefers-color-scheme: dark) {
-	html { background: #15121C; }
-	.site-header, .coffee {
+	.hero, .coffee {
 		--background: #15121C; --on-background: #D6D2DE; --muted: #A8A2B6; --primary: #D0BCFF; --on-primary: #3D2068;
 		--primary-container: #573190; --on-primary-container: #E7DEFE; --container-low: #1D1A25; --container: #211E29;
-		--container-high: #2C2834; --outline: #938EA2; --outline-variant: #494456;
+		--container-high: #2C2834; --outline: #938EA2; --outline-variant: #494456; --band: color-mix(in srgb, #573190 30%, #15121C);
 	}
 }
 
@@ -578,41 +574,48 @@ html { background: #FAF8FE; }
 @keyframes syncbar { to { translate: 300% 0; } }
 .ae-ctl { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 12); padding: calc(var(--u) * 4) calc(var(--u) * 16) calc(var(--u) * 8); }
 .ae .ae-step b { min-width: calc(var(--u) * 28); }
-.ae-seg { flex: 1; max-width: calc(var(--u) * 400); display: flex; height: calc(var(--u) * 40); border-radius: calc(var(--u) * 20); box-shadow: inset 0 0 0 1px var(--outline); overflow: hidden; font: 500 calc(var(--u) * 14)/1 var(--sans); }
-.ae-seg span { flex: 1; display: flex; align-items: center; justify-content: center; }
+.ae-seg { flex: none; display: flex; height: calc(var(--u) * 40); border-radius: calc(var(--u) * 20); box-shadow: inset 0 0 0 1px var(--outline); overflow: hidden; font: 500 calc(var(--u) * 14)/1 var(--sans); }
+.ae-seg span { display: flex; align-items: center; padding: 0 calc(var(--u) * 14); }
 .ae-seg span + span { box-shadow: inset 1px 0 0 var(--outline); }
 .ae-seg span.on { background: var(--secondary-container); color: var(--on-secondary-container); }
 /* The song in one column; beside it, in a wide window, the panel of its backing. */
 .ae-main { flex: 1; min-height: 0; display: flex; }
+.ae-col { position: relative; flex: 1; min-width: 0; display: flex; }
 .ae-body { flex: 1; min-width: 0; max-width: calc(var(--u) * 640); overflow: hidden; padding: 0 calc(var(--u) * 16); font: 400 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); letter-spacing: 0.031em; }
-.ae-side { flex: none; width: calc(var(--u) * 300); margin-inline-start: auto; padding: calc(var(--u) * 4) calc(var(--u) * 8) 0 calc(var(--u) * 18); border-radius: calc(var(--u) * 16) 0 0 0; background: var(--container-low); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); }
+.ae-fab { position: absolute; right: calc(var(--u) * 16); bottom: calc(var(--u) * 16); }
+.ae-side { flex: 1; min-width: 0; padding: calc(var(--u) * 4) calc(var(--u) * 16) 0 calc(var(--u) * 18); border-radius: calc(var(--u) * 16) 0 0 0; background: var(--container-low); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); }
 .ae-phone { display: none; }
 .device[data-shape="phone"] .ae-side { display: none; }
 .device[data-shape="phone"] .ae-phone { display: block; }
 .device[data-shape="phone"] .ae-bar .ae-wide { display: none; }
-.ae-transport { display: flex; justify-content: flex-end; align-items: center; gap: calc(var(--u) * 10); }
-.ae-transport .gb-pill { gap: calc(var(--u) * 16); height: calc(var(--u) * 48); padding: 0 calc(var(--u) * 16); border-radius: calc(var(--u) * 24); }
 .ae-label { margin: calc(var(--u) * 16) 0 calc(var(--u) * 8); font: 500 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); color: var(--primary); }
 .ae-chips { display: flex; flex-wrap: wrap; gap: calc(var(--u) * 8); }
-.ae-chip { display: inline-flex; align-items: center; gap: calc(var(--u) * 8); height: calc(var(--u) * 40); padding: 0 calc(var(--u) * 14); border-radius: calc(var(--u) * 20); background: var(--container-high); font: 500 calc(var(--u) * 14)/1 var(--sans); white-space: nowrap; }
+.ae-chip { display: inline-flex; align-items: center; gap: calc(var(--u) * 8); height: calc(var(--u) * 32); padding: 0 calc(var(--u) * 12); border-radius: calc(var(--u) * 16); box-shadow: inset 0 0 0 1px var(--outline); font: 500 calc(var(--u) * 14)/1 var(--sans); white-space: nowrap; }
+.ae-chip[hidden] { display: none; }
+.ae-chip.on { background: var(--secondary-container); box-shadow: none; color: var(--on-secondary-container); }
 .ae-chip .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
-.ae-chip .dim { color: var(--muted); }
-.ae-new { display: inline-grid; place-items: center; width: calc(var(--u) * 48); height: calc(var(--u) * 32); margin-top: calc(var(--u) * 8); border-radius: calc(var(--u) * 6); box-shadow: inset 0 0 0 1px var(--outline); }
-.ae-chips .ae-new { margin: 0; height: calc(var(--u) * 40); border-radius: calc(var(--u) * 8); }
-.ae-new .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
-.ae-plays { margin: calc(var(--u) * 10) 0 0; font: 400 calc(var(--u) * 12)/calc(var(--u) * 16) var(--sans); letter-spacing: 0.03em; color: var(--muted); }
+.ae-chip.ae-new { justify-content: center; width: calc(var(--u) * 48); padding: 0; }
+.ae-btn { display: inline-flex; align-items: center; gap: calc(var(--u) * 10); height: calc(var(--u) * 40); margin-top: calc(var(--u) * 12); padding: 0 calc(var(--u) * 16); border-radius: calc(var(--u) * 8); box-shadow: inset 0 0 0 1px var(--outline); font: 500 calc(var(--u) * 14)/1 var(--sans); white-space: nowrap; }
+.ae-btn.tonal { border-radius: calc(var(--u) * 20); background: var(--container-high); box-shadow: none; }
+.ae-btn .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
+.ae-text { margin: calc(var(--u) * 12) 0 0; font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); }
+#ed-auto[hidden] { display: none; }
+.ae-plays { margin: calc(var(--u) * 12) 0 0; font: 400 calc(var(--u) * 12)/calc(var(--u) * 16) var(--sans); letter-spacing: 0.03em; color: var(--muted); }
+.ae-plays u { color: var(--primary); }
+.ae-suggest { display: flex; justify-content: space-between; align-items: center; gap: calc(var(--u) * 12); min-height: calc(var(--u) * 48); padding: 0 calc(var(--u) * 10); font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); }
+.ae-suggest b { font-weight: 500; color: var(--primary); white-space: nowrap; }
 .ae-part { margin-bottom: calc(var(--u) * 12); }
 .ae-head { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 4) calc(var(--u) * 12); min-height: calc(var(--u) * 48); padding-top: calc(var(--u) * 8); color: var(--muted); }
 .ae-head .ic { width: calc(var(--u) * 20); height: calc(var(--u) * 20); }
 .ae-pill { padding: calc(var(--u) * 6) calc(var(--u) * 12); border-radius: calc(var(--u) * 16); background: var(--container-high); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgb(0 0 0 / 0.18); color: var(--on-background); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); white-space: nowrap; unicode-bidi: plaintext; }
 .ae-pill span { white-space: pre; }
-.ae-runs { display: inline-flex; align-items: center; gap: calc(var(--u) * 10); margin-inline-start: calc(var(--u) * 12); }
+.ae-runs { display: inline-flex; align-items: center; gap: calc(var(--u) * 10); }
 .device[data-shape="phone"] .ae-runs { flex-basis: 100%; margin-inline-start: calc(var(--u) * 32); }
-.ae-play { display: grid; place-items: center; width: calc(var(--u) * 40); height: calc(var(--u) * 28); border-radius: calc(var(--u) * 14); background: var(--secondary-container); color: var(--on-secondary-container); }
+.ae-play { display: grid; place-items: center; width: calc(var(--u) * 32); height: calc(var(--u) * 32); border-radius: 50%; background: var(--primary-container); color: var(--on-primary-container); }
 .ae-play .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
-.ae-style { display: inline-flex; align-items: center; gap: calc(var(--u) * 6); height: calc(var(--u) * 28); padding: 0 calc(var(--u) * 10); border-radius: calc(var(--u) * 14); box-shadow: inset 0 0 0 1px var(--outline); color: var(--on-background); font: 500 calc(var(--u) * 14)/1 var(--sans); }
+.ae-style { display: inline-flex; align-items: center; gap: calc(var(--u) * 6); height: calc(var(--u) * 32); padding: 0 calc(var(--u) * 12); border-radius: calc(var(--u) * 16); box-shadow: inset 0 0 0 1px var(--outline); color: var(--on-background); font: 500 calc(var(--u) * 14)/1 var(--sans); }
 .ae-style .ic { width: calc(var(--u) * 16); height: calc(var(--u) * 16); }
-.ae-note { margin: 0 0 calc(var(--u) * 8) calc(var(--u) * 44); font: 400 calc(var(--u) * 12)/calc(var(--u) * 16) var(--sans); letter-spacing: 0.03em; color: var(--muted); }
+.ae-note { margin: 0 0 calc(var(--u) * 4) calc(var(--u) * 44); font: 400 calc(var(--u) * 12)/calc(var(--u) * 16) var(--sans); letter-spacing: 0.03em; color: var(--muted); }
 .ae-grid { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 6); margin-top: calc(var(--u) * 8); direction: ltr; }
 .ae-grid > span { display: flex; align-items: center; gap: calc(var(--u) * 10); height: calc(var(--u) * 48); padding: 0 calc(var(--u) * 14); border-radius: calc(var(--u) * 6); background: var(--container-high); font: 500 calc(var(--u) * 15)/1 var(--sans); }
 .ae-grid b { font-weight: 500; color: var(--on-background); }
