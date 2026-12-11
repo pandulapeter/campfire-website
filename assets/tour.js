@@ -1018,8 +1018,11 @@ function qrSVG(text) {
 		// The ring keeps to what the screen shows of its target.
 		t = { left: Math.max(t.left, dv.left), top: Math.max(t.top, dv.top), right: Math.min(t.right, dv.right), bottom: Math.min(t.bottom, dv.bottom) };
 		t.width = Math.max(0, t.right - t.left); t.height = Math.max(0, t.bottom - t.top);
-		put(ring, "left", t.left - c.left - pad); put(ring, "top", t.top - c.top - pad);
-		put(ring, "width", t.width + 2 * pad); put(ring, "height", t.height + 2 * pad);
+		// On a narrow window the ring is drawn inside the screen's frame, never across it.
+		var r = { left: t.left - pad, top: t.top - pad, right: t.right + pad, bottom: t.bottom + pad };
+		if (narrowQuery.matches) r = { left: Math.max(r.left, dv.left), top: Math.max(r.top, dv.top), right: Math.min(r.right, dv.right), bottom: Math.min(r.bottom, dv.bottom) };
+		put(ring, "left", r.left - c.left); put(ring, "top", r.top - c.top);
+		put(ring, "width", Math.max(0, r.right - r.left)); put(ring, "height", Math.max(0, r.bottom - r.top));
 		// A target scrolled out of the screen, as a short phone cuts off the bottom of a sheet, has no ring.
 		var inside = t.width > 0 && t.height > 0;
 		ring.classList.toggle("out", !inside);
