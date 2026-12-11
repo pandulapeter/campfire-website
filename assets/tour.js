@@ -877,7 +877,7 @@ function qrSVG(text) {
 		if (key === "read" && t.closest("#sv-cols")) { var n = pageCount(); page = (page + 1) % n; showPage(); }
 		if (key === "tools") {
 			var ch = t.closest("b.c");
-			if (ch) { if (songChords.indexOf(ch.dataset.c) !== -1 && selectedChord !== ch.dataset.c) { selectedChord = ch.dataset.c; selectedShape = 0; } renderShapes(); selectTab("tools", "chords"); }
+			if (ch) { if (songChords.indexOf(ch.dataset.c) !== -1 && selectedChord !== ch.dataset.c) { selectedChord = ch.dataset.c; selectedShape = 0; } renderShapes(); walkTo(byKey.tools, "chords"); }
 			var card = t.closest(".cs-shape");
 			if (card) { selectedShape = +card.dataset.i; renderShapes(); }
 		}
@@ -1201,7 +1201,8 @@ function qrSVG(text) {
 				lib.classList.remove("im-open"); rows.forEach(function (r) { addRow(r); });
 			});
 		}
-		at(T, srcDur[key], function () { runSource(srcOrder[(srcOrder.indexOf(key) + 1) % srcOrder.length]); });
+		// Where the scroll picks the source, its import plays again; elsewhere the next source follows.
+		at(T, srcDur[key], function () { runSource(walking(byKey.import) ? key : srcOrder[(srcOrder.indexOf(key) + 1) % srcOrder.length]); });
 	}
 	function importStart(key) { importRunning = true; if (reduced.matches) { clearImport(); setTabUI("import", key || srcOrder[0], false); return; } runSource(key || srcOrder[0]); }
 	function importStop() { importRunning = false; clearImport(); setTabUI("import", srcOrder[0], false); }
@@ -1257,10 +1258,45 @@ function qrSVG(text) {
 	// Where a chapter shows all of its parts at once, a click anywhere on one puts it on the device.
 	byKey.share.addEventListener("click", function (e) {
 		var panel = e.target.closest(".panel");
-		if (panel && !narrowQuery.matches && byKey.share.dataset.tab !== panel.dataset.panel) selectTab("share", panel.dataset.panel);
+		if (panel && !narrowQuery.matches && byKey.share.dataset.tab !== panel.dataset.panel) walkTo(byKey.share, panel.dataset.panel);
 	});
 	d.querySelectorAll(".tabs").forEach(function (bar) {
-		bar.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) selectTab(bar.dataset.tabs, b.dataset.tab); });
+		bar.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) walkTo(byKey[bar.dataset.tabs], b.dataset.tab); });
+	});
+
+	// ---------- A wide window walks through a chapter's tabs as the page is scrolled ----------
+	// A chapter with tabs is longer by a stretch of scrolling for each tab after its first. Its text stays where it is
+	// meanwhile, the tab on show follows the scroll, and a line under it fills as the next one comes closer (and stays full on the last), so a visitor
+	// who only scrolls still sees every tab. A click on a tab scrolls to that tab's stretch. Narrow windows keep plain tabs.
+	var walked = chapters.filter(function (ch) { return ch.querySelector(".tabs"); }), walkHold = 0;
+	function walking(ch) { return !narrowQuery.matches && walked.indexOf(ch) !== -1; }
+	function tabNames(ch) { return [].map.call(ch.querySelectorAll(".tabs button"), function (b) { return b.dataset.tab; }); }
+	function stretch() { return innerHeight * 0.5; }
+	function stickTop(ch) { return parseFloat(getComputedStyle(ch.querySelector(".stick")).top) || 0; }
+	// Where the scroll stands in a chapter, in tabs: 0 at its first tab, 1.5 halfway from its second to its third.
+	function walkAt(ch) { return clamp((stickTop(ch) - ch.getBoundingClientRect().top) / stretch() + 0.25, 0, tabNames(ch).length - 0.001); }
+	function walk() {
+		if (!current || !walking(current) || walkHold) return;
+		var at = walkAt(current), names = tabNames(current), i = Math.floor(at);
+		current.style.setProperty("--walk", i < names.length - 1 ? (at - i).toFixed(3) : 1);
+		if (names[i] !== current.dataset.tab) selectTab(current.dataset.key, names[i]);
+	}
+	function walkTo(ch, tab) {
+		var i = tabNames(ch).indexOf(tab);
+		if (!walking(ch) || i < 0) { selectTab(ch.dataset.key, tab); return; }
+		var y = scrollY + ch.getBoundingClientRect().top - stickTop(ch) + (i - 0.25 + 0.05) * stretch();
+		ch.style.setProperty("--walk", 0.05);
+		if (ch === current) selectTab(ch.dataset.key, tab); else setTabUI(ch.dataset.key, tab, false);
+		// The tabs on the way are not shown while the page scrolls there.
+		clearTimeout(walkHold); walkHold = setTimeout(function () { walkHold = 0; walk(); }, 1000);
+		scrollTo({ top: Math.max(0, y), behavior: reduced.matches ? "auto" : "smooth" });
+	}
+	addEventListener("scroll", function () { if (walkHold) { clearTimeout(walkHold); walkHold = setTimeout(function () { walkHold = 0; walk(); }, 150); } }, { passive: true });
+	walked.forEach(function (ch) {
+		var stick = d.createElement("div"); stick.className = "stick";
+		while (ch.firstChild) stick.appendChild(ch.firstChild);
+		ch.appendChild(stick); ch.classList.add("walked");
+		ch.style.setProperty("--n", tabNames(ch).length);
 	});
 	var shapePicked = false;
 	function syncShapePills() {
@@ -1421,7 +1457,7 @@ function qrSVG(text) {
 		if (importLive && !importRunning) importStart(byKey.import.dataset.tab);
 		if (!importLive && importRunning) importStop();
 		var tied = morphT >= 0.98;
-		if (active !== current) { leave(current); current = active; seat(); render(); }
+		if (active !== current) { leave(current); current = active; seat(); render(); walk(); }
 		else if (tied !== tiedWas) refreshLoupe(true);
 		tiedWas = tied;
 	}
@@ -1474,7 +1510,7 @@ function qrSVG(text) {
 		followLoupe(750);
 	}
 	var queued = false;
-	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; scrolled(); placeLoupe(); placeCard(); }); } }, { passive: true });
+	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; scrolled(); walk(); placeLoupe(); placeCard(); }); } }, { passive: true });
 	addEventListener("resize", function () { morphEnd = null; fitTabs(); fit(); fillDocks(); pick(); showPage(); followLoupe(700); });
 	narrowQuery.addEventListener("change", function () { syncShapePills(); seat(); render(); fillDocks(); pick(); });
 	setBpm(songTempo);
@@ -1504,7 +1540,7 @@ function qrSVG(text) {
 			var top = target.getBoundingClientRect().top + scrollY;
 			scrollTo(0, narrowQuery.matches ? top - 73 - 16 : top - 73 - innerHeight * 0.12);
 			pick();
-			if (q.get("tab")) selectTab(target.dataset.key, q.get("tab"));
+			if (q.get("tab")) walkTo(target, q.get("tab"));
 		}
 	}
 }());

@@ -236,16 +236,16 @@ html, body { overflow-x: clip; }
 .dock { display: none; }
 @media (max-width: 860px) {
 	.tour { display: block; }
-	.chapter > .dock { order: 1; position: relative; display: flex; align-items: center; justify-content: center; height: var(--dock, 440px); margin: 4px 0 14px; }
+	:is(.chapter, .stick) > .dock { order: 1; position: relative; display: flex; align-items: center; justify-content: center; height: var(--dock, 440px); margin: 4px 0 14px; }
 	.dock > .device { flex: none; pointer-events: none; content-visibility: auto; }
 	.dock .device, .dock .device * { transition: none !important; animation: none !important; }
 	.device-col { position: absolute; inset: 0; top: 0; z-index: 2; height: auto; padding: 0; margin: 0; gap: 0; background: none; }
-	.chapter > h2 { order: 0; }
-	.chapter > .tabs { order: 2; margin-bottom: 12px; }
+	:is(.chapter, .stick) > h2 { order: 0; }
+	:is(.chapter, .stick) > .tabs { order: 2; margin-bottom: 12px; }
 	/* Slightly tighter buttons, so the four tools fit one row on a phone. */
 	.tour-copy .tabs button { padding: 0 11px; }
-	.chapter > .loupe { order: 3; }
-	.chapter > * { order: 4; }
+	:is(.chapter, .stick) > .loupe { order: 3; }
+	:is(.chapter, .stick) > * { order: 4; }
 	.device { box-shadow: 0 0 0 1px var(--outline-variant) !important; background: var(--outline-variant); }
 	.device .base, .device[data-shape="phone"] .screen::after { display: none; }
 	/* A phone-shaped screen here is a window on the app at nearly its real size, so it has no status bar or home
@@ -280,7 +280,20 @@ html, body { overflow-x: clip; }
 @media (hover: hover) and (pointer: fine) { .tabs button[aria-selected="false"]:hover { background: color-mix(in srgb, var(--on-background) 8%, transparent); } }
 .tabs.auto button[aria-selected="true"]::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 2px; border-radius: 1px; background: currentColor; opacity: 0.5; transform-origin: left; animation: run var(--dur, 6s) linear forwards; }
 @keyframes run { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-.panel[hidden] { display: none; }
+
+/* A chapter with tabs, in a wide window: its text stays put while the page scrolls through a stretch for each tab, and
+   the line under the tab on show fills as the next one comes closer (tour.js), and stays full on the last. */
+.stick { display: contents; }
+@media (min-width: 861px) {
+	.chapter.walked { min-height: calc(100vh + (var(--n) - 1) * 50vh); }
+	.chapter.walked:last-child { min-height: calc(88vh - var(--header) + (var(--n) - 1) * 50vh); }
+	.stick { display: flex; flex-direction: column; position: sticky; top: calc(var(--header) + 6vh); }
+	.chapter.walked .tabs button[aria-selected="true"]::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 2px; border-radius: 1px; background: currentColor; opacity: 0.5; transform-origin: left; animation: none; transform: scaleX(var(--walk, 0)); }
+	[dir="rtl"] .chapter.walked .tabs button[aria-selected="true"]::after { transform-origin: right; }
+	/* The parts listed one under another fill their own edge instead. */
+	.chapter.walked[data-key="share"] .panel:not([hidden]) { border-color: color-mix(in srgb, var(--primary) 30%, transparent); }
+	.chapter.walked[data-key="share"] .panel:not([hidden])::before { content: ""; position: absolute; inset-inline-start: -2px; top: 0; width: 2px; height: calc(var(--walk, 0) * 100%); background: var(--primary); }
+}.panel[hidden] { display: none; }
 .panel .lead { margin-top: 0; }
 /* The last chapter has room for all of its tabs' text at once, since it is as tall as the device beside it: each part
    under its own name, the one on the device in full and the others dimmed and cut to a sentence, picked with a click. Narrow windows keep the tabs. */
