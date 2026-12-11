@@ -26,7 +26,11 @@ html, body { overflow-x: clip; }
 	--primary-container: #E7DEFE; --on-primary-container: #573190; --container-low: #F5F2FB; --container: #EFEDF5;
 	--container-high: #E9E7F0; --outline: #7A7488; --outline-variant: #C9C3D9;
 }
+/* So does the page's own background, which shows above the header when a quick scroll up bounces past the top, and
+   which the browser's bar takes its color from: the body carries the chapters' colors instead. */
+html { background: #FAF8FE; }
 @media (prefers-color-scheme: dark) {
+	html { background: #15121C; }
 	.site-header, .coffee {
 		--background: #15121C; --on-background: #D6D2DE; --muted: #A8A2B6; --primary: #D0BCFF; --on-primary: #3D2068;
 		--primary-container: #573190; --on-primary-container: #E7DEFE; --container-low: #1D1A25; --container: #211E29;
