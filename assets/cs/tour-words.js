@@ -26,7 +26,8 @@ CAMPFIRE.ui = {
 	"share_create": "Vytvořit odkaz",
 	"share_copy": "Kopírovat odkaz",
 	"backing_add_track": "Přidat stopu",
-	"backing_groove": "Styl",
+	"backing_style": "Styl doprovodu",
+	"backing_styles": "Styly",
 	"backing_chart": "Akordy",
 	"backing_pad": "Plocha",
 	"backing_keys": "Klávesy",
@@ -113,11 +114,11 @@ CAMPFIRE.ui = {
 		"other": "%1$s centů"
 	},
 	"backing_no_backing": "Bez doprovodu",
-	"groove_starting_point": "Výchozí bod",
-	"backing_groove_automatic": "Automatický",
+	"style_starting_point": "Výchozí bod",
+	"backing_style_automatic": "Automatický",
 	"backing_section_times": "Kolikrát zazní",
 	"backing_swing": "Swing %1$s",
-	"groove_songs_plays_in": "Styl písně · zní v částech: %1$s"
+	"style_songs_plays_in": "Styl doprovodu písně · zní v částech: %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "dur",

@@ -166,7 +166,7 @@
 	<link rel="preload" href="assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="assets/site.css?v=cc442e90">
-	<link rel="stylesheet" href="assets/tour.css?v=a9975496">
+	<link rel="stylesheet" href="assets/tour.css?v=79b0155a">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -353,7 +353,7 @@
 					<div class="tabs" role="tablist" data-tabs="editor">
 						<button type="button" role="tab" data-tab="chords" aria-selected="true">Chords</button>
 						<button type="button" role="tab" data-tab="parts" aria-selected="false">Parts</button>
-						<button type="button" role="tab" data-tab="grooves" aria-selected="false">Grooves</button>
+						<button type="button" role="tab" data-tab="styles" aria-selected="false">Styles</button>
 						<button type="button" role="tab" data-tab="sync" aria-selected="false">Sync</button>
 					</div>
 					<div class="panel" data-panel="chords">
@@ -370,11 +370,11 @@
 							<li>Move a line up or down, or start a new part from it, from the keyboard.</li>
 						</ul>
 					</div>
-					<div class="panel" data-panel="grooves" hidden>
+					<div class="panel" data-panel="styles" hidden>
 						<p class="lead">Edit the backing beside the words: a chord grid’s bars are cells you tap to change.</p>
 						<ul class="points">
-							<li>Pick each part’s groove from the chip on its head.</li>
-							<li>Give the song grooves of its own, with swing and a starting point.</li>
+							<li>Pick each part’s backing style from the chip on its head.</li>
+							<li>Give the song backing styles of its own, with swing and a starting point.</li>
 						</ul>
 					</div>
 					<div class="panel" data-panel="sync" hidden>
@@ -427,7 +427,7 @@
 					<h2>Backing tracks</h2>
 					<div class="tabs" role="tablist" data-tabs="backing">
 						<button type="button" role="tab" data-tab="song" aria-selected="true">From the song</button>
-						<button type="button" role="tab" data-tab="groove" aria-selected="false">The Backing screen</button>
+						<button type="button" role="tab" data-tab="style" aria-selected="false">The Backing screen</button>
 					</div>
 					<div class="panel" data-panel="song">
 						<p class="lead">Any song with chords can play along with a backing band synthesized on your device: drums, bass, guitar, keys, and more follow its chords section by section, written as a grid, bar by bar.</p>
@@ -438,12 +438,12 @@
 							<li>The mixer remembers each instrument’s level per device, so you can leave out your own part.</li>
 						</ul>
 					</div>
-					<div class="panel" data-panel="groove" hidden>
-						<p class="lead">Write a groove of your own for a song and change it while it loops. Every change is heard from the next beat.</p>
+					<div class="panel" data-panel="style" hidden>
+						<p class="lead">Write a backing style of your own for a song and change it while it loops. Every change is heard from the next beat.</p>
 						<ul class="points">
 							<li>A step grid with a row per track, each with its instrument, mute, solo, and volume.</li>
 							<li>Under it, the chords as a chart of named sections, with repeat signs.</li>
-							<li>Save a groove of your own, or start a new song from it.</li>
+							<li>Save a backing style of your own, or start a new song from it.</li>
 						</ul>
 					</div>
 				</article>
@@ -629,10 +629,10 @@
 	<span data-word="metronome-stop">Stop the metronome</span>
 </template>
 <script src="assets/tour-data.js?v=c0422164"></script>
-<script src="assets/tour-words.js?v=8ce4cb5f"></script>
+<script src="assets/tour-words.js?v=5961c7ae"></script>
 <script src="assets/tour-staves.js?v=1270ba09"></script>
 <script src="assets/tour-ui.js?v=8a72228b"></script>
-<script src="assets/tour.js?v=8c98b36d"></script>
+<script src="assets/tour.js?v=bba4e065"></script>
 <script src="assets/home.js?v=a5589312"></script>
 </body>
 </html>

@@ -166,7 +166,7 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=cc442e90">
-	<link rel="stylesheet" href="../assets/tour.css?v=a9975496">
+	<link rel="stylesheet" href="../assets/tour.css?v=79b0155a">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -353,7 +353,7 @@
 					<div class="tabs" role="tablist" data-tabs="editor">
 						<button type="button" role="tab" data-tab="chords" aria-selected="true">Συγχορδίες</button>
 						<button type="button" role="tab" data-tab="parts" aria-selected="false">Ενότητες</button>
-						<button type="button" role="tab" data-tab="grooves" aria-selected="false">Στιλ</button>
+						<button type="button" role="tab" data-tab="styles" aria-selected="false">Στιλ</button>
 						<button type="button" role="tab" data-tab="sync" aria-selected="false">Συγχρονισμός</button>
 					</div>
 					<div class="panel" data-panel="chords">
@@ -370,11 +370,11 @@
 							<li>Μετακίνησε μια γραμμή πάνω ή κάτω, ή ξεκίνα από αυτήν μια νέα ενότητα, από το πληκτρολόγιο.</li>
 						</ul>
 					</div>
-					<div class="panel" data-panel="grooves" hidden>
+					<div class="panel" data-panel="styles" hidden>
 						<p class="lead">Επεξεργάσου τη συνοδεία δίπλα στους στίχους: τα μέτρα ενός πλέγματος συγχορδιών είναι κελιά που αλλάζεις με ένα πάτημα.</p>
 						<ul class="points">
-							<li>Διάλεξε το στιλ κάθε ενότητας από την ετικέτα στην κεφαλίδα της.</li>
-							<li>Δώσε στο τραγούδι δικά του στιλ, με swing και σημείο εκκίνησης.</li>
+							<li>Διάλεξε το στιλ συνοδείας κάθε ενότητας από την ετικέτα στην κεφαλίδα της.</li>
+							<li>Δώσε στο τραγούδι δικά του στιλ συνοδείας, με swing και σημείο εκκίνησης.</li>
 						</ul>
 					</div>
 					<div class="panel" data-panel="sync" hidden>
@@ -427,7 +427,7 @@
 					<h2>Συνοδευτικά κομμάτια</h2>
 					<div class="tabs" role="tablist" data-tabs="backing">
 						<button type="button" role="tab" data-tab="song" aria-selected="true">Από το τραγούδι</button>
-						<button type="button" role="tab" data-tab="groove" aria-selected="false">Η οθόνη «Συνοδεία»</button>
+						<button type="button" role="tab" data-tab="style" aria-selected="false">Η οθόνη «Συνοδεία»</button>
 					</div>
 					<div class="panel" data-panel="song">
 						<p class="lead">Κάθε τραγούδι με συγχορδίες μπορεί να παίξει μαζί με μια μπάντα συνοδείας που συντίθεται στη συσκευή σου: ντραμς, μπάσο, κιθάρα, πλήκτρα και άλλα ακολουθούν τις συγχορδίες του μέρος προς μέρος, γραμμένες σε πλέγμα, μέτρο προς μέτρο.</p>
@@ -438,12 +438,12 @@
 							<li>Ο μίκτης θυμάται τη στάθμη κάθε οργάνου ανά συσκευή, ώστε να μπορείς να αφήσεις έξω το δικό σου μέρος.</li>
 						</ul>
 					</div>
-					<div class="panel" data-panel="groove" hidden>
-						<p class="lead">Γράψε ένα δικό σου στιλ για ένα τραγούδι και άλλαξέ το όσο παίζει σε επανάληψη. Κάθε αλλαγή ακούγεται από τον επόμενο χτύπο.</p>
+					<div class="panel" data-panel="style" hidden>
+						<p class="lead">Γράψε ένα δικό σου στιλ συνοδείας για ένα τραγούδι και άλλαξέ το όσο παίζει σε επανάληψη. Κάθε αλλαγή ακούγεται από τον επόμενο χτύπο.</p>
 						<ul class="points">
 							<li>Ένα πλέγμα βημάτων με μία γραμμή ανά κανάλι, το καθένα με το όργανο, τη σίγαση, το σόλο και την έντασή του.</li>
 							<li>Από κάτω, οι συγχορδίες σε ενότητες με όνομα, με σημεία επανάληψης.</li>
-							<li>Αποθήκευσε ένα δικό σου στιλ ή ξεκίνα ένα νέο τραγούδι από αυτό.</li>
+							<li>Αποθήκευσε ένα δικό σου στιλ συνοδείας ή ξεκίνα ένα νέο τραγούδι από αυτό.</li>
 						</ul>
 					</div>
 				</article>
@@ -629,10 +629,10 @@
 	<span data-word="metronome-stop">Διακοπή μετρονόμου</span>
 </template>
 <script src="../assets/tour-data.js?v=c0422164"></script>
-<script src="../assets/el/tour-words.js?v=99460f64"></script>
+<script src="../assets/el/tour-words.js?v=e5014e40"></script>
 <script src="../assets/tour-staves.js?v=1270ba09"></script>
 <script src="../assets/tour-ui.js?v=8a72228b"></script>
-<script src="../assets/tour.js?v=8c98b36d"></script>
+<script src="../assets/tour.js?v=bba4e065"></script>
 <script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

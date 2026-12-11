@@ -166,7 +166,7 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=cc442e90">
-	<link rel="stylesheet" href="../assets/tour.css?v=a9975496">
+	<link rel="stylesheet" href="../assets/tour.css?v=79b0155a">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -353,7 +353,7 @@
 					<div class="tabs" role="tablist" data-tabs="editor">
 						<button type="button" role="tab" data-tab="chords" aria-selected="true">Akordy</button>
 						<button type="button" role="tab" data-tab="parts" aria-selected="false">Části</button>
-						<button type="button" role="tab" data-tab="grooves" aria-selected="false">Styly</button>
+						<button type="button" role="tab" data-tab="styles" aria-selected="false">Styly</button>
 						<button type="button" role="tab" data-tab="sync" aria-selected="false">Synchronizace</button>
 					</div>
 					<div class="panel" data-panel="chords">
@@ -370,11 +370,11 @@
 							<li>Z klávesnice posuneš řádek nahoru nebo dolů, nebo od něj začneš novou část.</li>
 						</ul>
 					</div>
-					<div class="panel" data-panel="grooves" hidden>
+					<div class="panel" data-panel="styles" hidden>
 						<p class="lead">Doprovod upravíš hned vedle textu: takty akordové mřížky jsou políčka, která změníš klepnutím.</p>
 						<ul class="points">
-							<li>Styl každé části vybereš ze štítku v jejím záhlaví.</li>
-							<li>Dej písni vlastní styly, se swingem a výchozím bodem.</li>
+							<li>Styl doprovodu každé části vybereš ze štítku v jejím záhlaví.</li>
+							<li>Dej písni vlastní styly doprovodu, se swingem a výchozím bodem.</li>
 						</ul>
 					</div>
 					<div class="panel" data-panel="sync" hidden>
@@ -427,7 +427,7 @@
 					<h2>Doprovodné stopy</h2>
 					<div class="tabs" role="tablist" data-tabs="backing">
 						<button type="button" role="tab" data-tab="song" aria-selected="true">Z písně</button>
-						<button type="button" role="tab" data-tab="groove" aria-selected="false">Obrazovka Doprovod</button>
+						<button type="button" role="tab" data-tab="style" aria-selected="false">Obrazovka Doprovod</button>
 					</div>
 					<div class="panel" data-panel="song">
 						<p class="lead">Každá píseň s akordy může hrát spolu s doprovodnou kapelou syntetizovanou ve tvém zařízení: bicí, basa, kytara, klávesy a další nástroje sledují její akordy část po části, zapsané v mřížce, takt po taktu.</p>
@@ -438,12 +438,12 @@
 							<li>Mixážní pult si pro každé zařízení pamatuje hlasitost každého nástroje, takže můžeš vynechat svůj vlastní part.</li>
 						</ul>
 					</div>
-					<div class="panel" data-panel="groove" hidden>
-						<p class="lead">Napiš pro píseň vlastní styl a měň ho, zatímco hraje ve smyčce. Každou změnu uslyšíš od další doby.</p>
+					<div class="panel" data-panel="style" hidden>
+						<p class="lead">Napiš pro píseň vlastní styl doprovodu a měň ho, zatímco hraje ve smyčce. Každou změnu uslyšíš od další doby.</p>
 						<ul class="points">
 							<li>Mřížka kroků s řádkem pro každou stopu, každá s vlastním nástrojem, ztlumením, sólem a hlasitostí.</li>
 							<li>Pod ní akordy rozepsané do pojmenovaných částí, s repeticemi.</li>
-							<li>Ulož si vlastní styl nebo z něj začni novou píseň.</li>
+							<li>Ulož si vlastní styl doprovodu nebo z něj začni novou píseň.</li>
 						</ul>
 					</div>
 				</article>
@@ -629,10 +629,10 @@
 	<span data-word="metronome-stop">Zastavit metronom</span>
 </template>
 <script src="../assets/tour-data.js?v=c0422164"></script>
-<script src="../assets/cs/tour-words.js?v=cc25b6d7"></script>
+<script src="../assets/cs/tour-words.js?v=585ea7ac"></script>
 <script src="../assets/tour-staves.js?v=1270ba09"></script>
 <script src="../assets/tour-ui.js?v=8a72228b"></script>
-<script src="../assets/tour.js?v=8c98b36d"></script>
+<script src="../assets/tour.js?v=bba4e065"></script>
 <script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

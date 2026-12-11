@@ -202,26 +202,26 @@
 		<pre translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
-{x_campfire_groove: Driving rock}
+{x_campfire_style: Driving rock}
 
-{x_campfire_start_of_groove: label="Driving rock" time="4/4"}
+{x_campfire_start_of_style: label="Driving rock" time="4/4"}
 {x_campfire_track: kick:          x . . . x . x .}
 {x_campfire_track: snare:         . . X . . . X .}
 {x_campfire_track: bass:          R . . R 5 . R .}
 {x_campfire_track: rhythm guitar: . . X . . . X . | . . X . X - X .}
 {x_campfire_track: pad:           ~}
 {x_campfire_fill: snare:          . . X . x x X X}
-{x_campfire_end_of_groove}
+{x_campfire_end_of_style}
 
 {start_of_grid: Chorus}
-{x_campfire_groove: funk}
+{x_campfire_style: funk}
 {x_campfire_hidden}
 |: G . . . | C . . . :|
 {end_of_grid}
 
 {start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
-{x_campfire_groove: folk}
+{x_campfire_style: folk}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
 
@@ -232,8 +232,8 @@
 				<tr><th>Директива</th><th>Що вона робить</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Називає стиль, який грає пісня або одна частина.</td></tr>
-				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Відкривають і закривають стиль: його назва, розмір і свінг.</td></tr>
+				<tr><td translate="no"><a href="#style"><code>x_campfire_style</code></a></td><td>Називає стиль, який грає пісня або одна частина.</td></tr>
+				<tr><td translate="no"><a href="#start-of-style"><code>x_campfire_start_of_style</code></a><br><code>x_campfire_end_of_style</code></td><td>Відкривають і закривають стиль: його назва, розмір і свінг.</td></tr>
 				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Патерн одного інструмента в стилі.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Що доріжка грає в останньому такті частини.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Прибирає сітку зі сторінки, щоб вона звучала лише під текстом.</td></tr>
@@ -241,25 +241,25 @@
 			</tbody>
 		</table>
 		</div>
-		<p>Назви директив і атрибутів читаються в будь-якому регістрі, і, як дозволяє ChordPro, значення директиви може йти після її назви через пробіл замість двокрапки: <code>{x_campfire_groove folk}</code>. Campfire записує їх малими літерами й із двокрапкою.</p>
+		<p>Назви директив і атрибутів читаються в будь-якому регістрі, і, як дозволяє ChordPro, значення директиви може йти після її назви через пробіл замість двокрапки: <code>{x_campfire_style folk}</code>. Campfire записує їх малими літерами й із двокрапкою.</p>
 		<p>Самі такти – це стандартна сітка ChordPro між <code>{start_of_grid}</code> і <code>{end_of_grid}</code>, описана в <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">довіднику сіток ChordPro</a>. Темп і розмір – це <code>{tempo}</code> і <code>{time}</code> пісні: 120 і 4/4, якщо їх у ній немає.</p>
 
-		<h2 id="groove">Як назвати стиль, який має грати</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
-		<p>Назва – це назва стилю, записаного в тому самому файлі, або ідентифікатор <a href="#built-in-grooves">вбудованого стилю</a>, як-от <code>boom-chuck</code>. У рядках файлу стиль називається «groove». Від того, де стоїть рядок, залежить, що саме грає цей стиль:</p>
+		<h2 id="style">Як назвати стиль, який має грати</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
+		<p>Назва – це назва стилю, записаного в тому самому файлі, або ідентифікатор <a href="#built-in-styles">вбудованого стилю</a>, як-от <code>boom-chuck</code>. Від того, де стоїть рядок, залежить, що саме грає цей стиль:</p>
 		<ul>
 			<li>У заголовку або між частинами він називає стиль пісні.</li>
 			<li>Усередині сітки або всередині куплета чи приспіву він називає стиль цієї частини.</li>
 			<li>Після <a href="#over">рядка over</a>, що стоїть на початку частини, він називає стиль цієї частини, на будь-якій відстані, доки частина не відкриється. Так стиль отримує й абзац, що не має власного блоку.</li>
 		</ul>
-		<p>Сітка без рядка стилю грає стиль пісні, а куплет чи приспів без нього – стиль своєї сітки. <code>{x_campfire_groove: none}</code> не називає жодного стилю: такти частини минають у тиші.</p>
+		<p>Сітка без рядка стилю грає стиль пісні, а куплет чи приспів без нього – стиль своєї сітки. <code>{x_campfire_style: none}</code> не називає жодного стилю: такти частини минають у тиші.</p>
 		<h3 id="resolving">Який стиль грає</h3>
 		<p>Частина грає перший із цих стилів, що може грати: власний, стиль сітки, на яку вона грається, і стиль пісні. Назва знаходить однойменний стиль самого файлу, а якщо такого немає, то вбудований стиль із цим ідентифікатором. Назва, що не знаходить жодного з них, стиль, написаний для іншого розміру, ніж у частини, або стиль, чий <code>requires</code> називає можливість, якої програма не знає, пропускається на користь наступного. Де не лишається жодного, грає автоматичний стиль цього розміру.</p>
 
-		<h2 id="start-of-groove">Стиль</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
+		<h2 id="start-of-style">Стиль</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
-{x_campfire_end_of_groove}</code></pre>
+{x_campfire_end_of_style}</code></pre>
 		<p>Кожен рядок доріжки та збивки між початковим і кінцевим рядками належить до стилю. Так само й кожен інший рядок <code>x_campfire_</code> там, окрім рядків стилю, over і hidden: він належить пізнішій версії, зберігається як записано й переміщується, копіюється чи видаляється разом зі стилем. Будь-який інший рядок між ними належить пісні. Незакритий стиль закінчується на наступному початковому рядку, на наступному <code>{new_song}</code> або в кінці файлу.</p>
 		<p>Пісня може містити скільки завгодно стилів. Campfire записує їх угорі, після відомостей про пісню, а у файлі з кількома піснями (<code>{new_song}</code>) – на початку пісні, що їх грає, щоб після поділу файлу кожна пісня зберегла свої стилі.</p>
 		<div class="table">
@@ -369,7 +369,7 @@
 			<li>Акорди над текстом самі нічого не грають: вони підсвічуються, коли чути акорди сітки.</li>
 		</ul>
 
-		<h2 id="built-in-grooves">Вбудовані стилі</h2>
+		<h2 id="built-in-styles">Вбудовані стилі</h2>
 		<p>Рядок стилю називає вбудований стиль за його ідентифікатором, який завжди грає той самий стиль.</p>
 		<div class="table">
 		<table>
@@ -403,7 +403,7 @@
 		</div>
 
 		<h2 id="files">Файли стилів</h2>
-		<p>Стиль, збережений у бібліотеці, – це текстовий файл із розширенням <em>.groove</em>, який містить один стиль, від його початкового рядка до кінцевого, разом із будь-якими рядками, які в нього записує пізніша версія.</p>
+		<p>Стиль, збережений у бібліотеці, – це текстовий файл із розширенням <em>.style</em>, який містить один стиль, від його початкового рядка до кінцевого, разом із будь-якими рядками, які в нього записує пізніша версія.</p>
 
 		<h2 id="later-versions">Для інших програм</h2>
 		<p>Формат не має номера версії. Натомість програма, що записує ці файли, дотримується таких правил:</p>

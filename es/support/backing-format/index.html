@@ -202,26 +202,26 @@
 		<pre translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
-{x_campfire_groove: Driving rock}
+{x_campfire_style: Driving rock}
 
-{x_campfire_start_of_groove: label="Driving rock" time="4/4"}
+{x_campfire_start_of_style: label="Driving rock" time="4/4"}
 {x_campfire_track: kick:          x . . . x . x .}
 {x_campfire_track: snare:         . . X . . . X .}
 {x_campfire_track: bass:          R . . R 5 . R .}
 {x_campfire_track: rhythm guitar: . . X . . . X . | . . X . X - X .}
 {x_campfire_track: pad:           ~}
 {x_campfire_fill: snare:          . . X . x x X X}
-{x_campfire_end_of_groove}
+{x_campfire_end_of_style}
 
 {start_of_grid: Chorus}
-{x_campfire_groove: funk}
+{x_campfire_style: funk}
 {x_campfire_hidden}
 |: G . . . | C . . . :|
 {end_of_grid}
 
 {start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
-{x_campfire_groove: folk}
+{x_campfire_style: folk}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
 
@@ -232,8 +232,8 @@
 				<tr><th>Directiva</th><th>Qué hace</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Indica el estilo que toca la canción, o una sección.</td></tr>
-				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Abren y cierran un estilo: su nombre, su indicación de compás y su swing.</td></tr>
+				<tr><td translate="no"><a href="#style"><code>x_campfire_style</code></a></td><td>Indica el estilo que toca la canción, o una sección.</td></tr>
+				<tr><td translate="no"><a href="#start-of-style"><code>x_campfire_start_of_style</code></a><br><code>x_campfire_end_of_style</code></td><td>Abren y cierran un estilo: su nombre, su indicación de compás y su swing.</td></tr>
 				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>El patrón de un instrumento en un estilo.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Lo que toca una pista en el último compás de una sección.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Mantiene una cuadrícula fuera de la página, para que suene solo bajo la letra.</td></tr>
@@ -241,25 +241,25 @@
 			</tbody>
 		</table>
 		</div>
-		<p>Los nombres de directivas y atributos se leen sin distinguir mayúsculas de minúsculas y, como permite ChordPro, el valor de una directiva puede seguir a su nombre tras un espacio en lugar de dos puntos: <code>{x_campfire_groove folk}</code>. Campfire los escribe en minúsculas, con los dos puntos.</p>
+		<p>Los nombres de directivas y atributos se leen sin distinguir mayúsculas de minúsculas y, como permite ChordPro, el valor de una directiva puede seguir a su nombre tras un espacio en lugar de dos puntos: <code>{x_campfire_style folk}</code>. Campfire los escribe en minúsculas, con los dos puntos.</p>
 		<p>Los compases en sí son una cuadrícula estándar de ChordPro, entre <code>{start_of_grid}</code> y <code>{end_of_grid}</code>, descrita en la <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">referencia de cuadrículas de ChordPro</a>. El tempo y la indicación de compás son el <code>{tempo}</code> y el <code>{time}</code> de la canción: 120 y 4/4 cuando no los tiene.</p>
 
-		<h2 id="groove">Indicar qué estilo suena</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
-		<p>El nombre es el de un estilo escrito en el mismo archivo, o el id de un <a href="#built-in-grooves">estilo incluido</a>, como <code>boom-chuck</code>. En las líneas del archivo, el estilo se llama «groove». El lugar donde está la línea decide qué lo toca:</p>
+		<h2 id="style">Indicar qué estilo suena</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
+		<p>El nombre es el de un estilo escrito en el mismo archivo, o el id de un <a href="#built-in-styles">estilo incluido</a>, como <code>boom-chuck</code>. El lugar donde está la línea decide qué lo toca:</p>
 		<ul>
 			<li>En el encabezado, o entre secciones, indica el estilo de la canción.</li>
 			<li>Dentro de una cuadrícula, o dentro de una estrofa o un estribillo, indica el estilo de esa sección.</li>
 			<li>Después de la <a href="#over">línea over</a> que encabeza una sección, indica el estilo de esa sección, a cualquier distancia, hasta que la sección se abre. Así es como un párrafo sin bloque propio recibe uno.</li>
 		</ul>
-		<p>Una cuadrícula sin línea de estilo suena con el estilo de la canción, y una estrofa o un estribillo sin ella suena con el de su cuadrícula. <code>{x_campfire_groove: none}</code> no indica ningún estilo: los compases de la sección pasan en silencio.</p>
+		<p>Una cuadrícula sin línea de estilo suena con el estilo de la canción, y una estrofa o un estribillo sin ella suena con el de su cuadrícula. <code>{x_campfire_style: none}</code> no indica ningún estilo: los compases de la sección pasan en silencio.</p>
 		<h3 id="resolving">Qué estilo suena</h3>
 		<p>Una sección suena con el primero de estos estilos que pueda sonar: el suyo, el de la cuadrícula sobre la que se toca y el de la canción. Un nombre encuentra el estilo del propio archivo con ese nombre o, si no, el estilo incluido con ese id. Un nombre que no encuentra ninguno de los dos, un estilo escrito para una indicación de compás distinta de la de la sección o uno cuyo <code>requires</code> exige una función que el programa no conoce se salta en favor del siguiente. Cuando no queda ninguno, suena el estilo automático de la indicación de compás.</p>
 
-		<h2 id="start-of-groove">Un estilo</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
+		<h2 id="start-of-style">Un estilo</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
-{x_campfire_end_of_groove}</code></pre>
+{x_campfire_end_of_style}</code></pre>
 		<p>Cada línea de pista y de fill entre la línea de inicio y la línea de fin pertenece al estilo. También cualquier otra línea <code>x_campfire_</code> que haya ahí, salvo una línea de estilo, over o hidden: la de una versión posterior, que se conserva tal como está escrita y viaja con el estilo dondequiera que se mueva, se copie o se elimine. Cualquier otra línea entre ellas es de la canción. Un estilo que queda abierto termina en la siguiente línea de inicio, en el siguiente <code>{new_song}</code> o al final del archivo.</p>
 		<p>Una canción puede contener cualquier número de estilos. Campfire los escribe al principio, después de los datos de la canción, y en un archivo con varias canciones (<code>{new_song}</code>) al principio de la canción que los toca, para que al dividir el archivo cada canción conserve sus estilos.</p>
 		<div class="table">
@@ -369,7 +369,7 @@
 			<li>Los acordes que hay sobre la letra no hacen sonar nada por sí mismos: se iluminan a medida que se oyen los acordes de la cuadrícula.</li>
 		</ul>
 
-		<h2 id="built-in-grooves">Estilos incluidos</h2>
+		<h2 id="built-in-styles">Estilos incluidos</h2>
 		<p>Una línea de estilo indica un estilo incluido por su id, que siempre toca el mismo estilo.</p>
 		<div class="table">
 		<table>
@@ -403,7 +403,7 @@
 		</div>
 
 		<h2 id="files">Archivos de estilos</h2>
-		<p>Un estilo guardado en la biblioteca es un archivo de texto que termina en <em>.groove</em> y contiene un solo estilo, desde su línea de inicio hasta su línea de fin, con cualquier línea que una versión posterior escriba dentro.</p>
+		<p>Un estilo guardado en la biblioteca es un archivo de texto que termina en <em>.style</em> y contiene un solo estilo, desde su línea de inicio hasta su línea de fin, con cualquier línea que una versión posterior escriba dentro.</p>
 
 		<h2 id="later-versions">Para otros programas</h2>
 		<p>El formato no tiene número de versión. En su lugar, un programa que escribe estos archivos sigue estas reglas:</p>

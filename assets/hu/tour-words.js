@@ -26,7 +26,8 @@ CAMPFIRE.ui = {
 	"share_create": "Link létrehozása",
 	"share_copy": "Link másolása",
 	"backing_add_track": "Sáv hozzáadása",
-	"backing_groove": "Stílus",
+	"backing_style": "Kíséretstílus",
+	"backing_styles": "Stílusok",
 	"backing_chart": "Akkordok",
 	"backing_pad": "Szintipad",
 	"backing_keys": "Billentyűk",
@@ -111,11 +112,11 @@ CAMPFIRE.ui = {
 		"other": "%1$s cent"
 	},
 	"backing_no_backing": "Nincs kíséret",
-	"groove_starting_point": "Kiindulópont",
-	"backing_groove_automatic": "Automatikus",
+	"style_starting_point": "Kiindulópont",
+	"backing_style_automatic": "Automatikus",
 	"backing_section_times": "Ennyiszer szól",
 	"backing_swing": "Swing %1$s",
-	"groove_songs_plays_in": "A dal stílusa · ezekben szól: %1$s"
+	"style_songs_plays_in": "A dal kíséretstílusa · ezekben szól: %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "dúr",

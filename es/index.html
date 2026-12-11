@@ -166,7 +166,7 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=cc442e90">
-	<link rel="stylesheet" href="../assets/tour.css?v=a9975496">
+	<link rel="stylesheet" href="../assets/tour.css?v=79b0155a">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -353,7 +353,7 @@
 					<div class="tabs" role="tablist" data-tabs="editor">
 						<button type="button" role="tab" data-tab="chords" aria-selected="true">Acordes</button>
 						<button type="button" role="tab" data-tab="parts" aria-selected="false">Secciones</button>
-						<button type="button" role="tab" data-tab="grooves" aria-selected="false">Estilos</button>
+						<button type="button" role="tab" data-tab="styles" aria-selected="false">Estilos</button>
 						<button type="button" role="tab" data-tab="sync" aria-selected="false">Sincronización</button>
 					</div>
 					<div class="panel" data-panel="chords">
@@ -370,11 +370,11 @@
 							<li>Mueve una línea arriba o abajo, o empieza en ella una nueva sección, desde el teclado.</li>
 						</ul>
 					</div>
-					<div class="panel" data-panel="grooves" hidden>
+					<div class="panel" data-panel="styles" hidden>
 						<p class="lead">Edita la base junto a la letra: los compases de una cuadrícula de acordes son casillas que cambias con un toque.</p>
 						<ul class="points">
-							<li>Elige el estilo de cada sección desde la etiqueta de su cabecera.</li>
-							<li>Dale a la canción estilos propios, con swing y un punto de partida.</li>
+							<li>Elige el estilo de acompañamiento de cada sección desde la etiqueta de su cabecera.</li>
+							<li>Dale a la canción estilos de acompañamiento propios, con swing y un punto de partida.</li>
 						</ul>
 					</div>
 					<div class="panel" data-panel="sync" hidden>
@@ -427,7 +427,7 @@
 					<h2>Pistas de acompañamiento</h2>
 					<div class="tabs" role="tablist" data-tabs="backing">
 						<button type="button" role="tab" data-tab="song" aria-selected="true">De la canción</button>
-						<button type="button" role="tab" data-tab="groove" aria-selected="false">La pantalla Bases</button>
+						<button type="button" role="tab" data-tab="style" aria-selected="false">La pantalla Bases</button>
 					</div>
 					<div class="panel" data-panel="song">
 						<p class="lead">Cualquier canción con acordes puede sonar con una banda de acompañamiento sintetizada en tu dispositivo: batería, bajo, guitarra, teclados y más siguen sus acordes sección a sección, escritos en una cuadrícula, compás a compás.</p>
@@ -438,12 +438,12 @@
 							<li>El mezclador recuerda el nivel de cada instrumento en cada dispositivo, así que puedes dejar fuera tu propia parte.</li>
 						</ul>
 					</div>
-					<div class="panel" data-panel="groove" hidden>
-						<p class="lead">Escribe un estilo propio para una canción y cámbialo mientras suena en bucle. Cada cambio se oye desde el siguiente pulso.</p>
+					<div class="panel" data-panel="style" hidden>
+						<p class="lead">Escribe un estilo de acompañamiento propio para una canción y cámbialo mientras suena en bucle. Cada cambio se oye desde el siguiente pulso.</p>
 						<ul class="points">
 							<li>Una cuadrícula de pasos con una fila por pista, cada una con su instrumento, silencio, solo y volumen.</li>
 							<li>Debajo, los acordes en una tabla de secciones con nombre, con signos de repetición.</li>
-							<li>Guarda un estilo propio, o empieza una canción nueva a partir de él.</li>
+							<li>Guarda un estilo de acompañamiento propio, o empieza una canción nueva a partir de él.</li>
 						</ul>
 					</div>
 				</article>
@@ -629,10 +629,10 @@
 	<span data-word="metronome-stop">Detener el metrónomo</span>
 </template>
 <script src="../assets/tour-data.js?v=c0422164"></script>
-<script src="../assets/es/tour-words.js?v=c72931fb"></script>
+<script src="../assets/es/tour-words.js?v=d6d65373"></script>
 <script src="../assets/tour-staves.js?v=1270ba09"></script>
 <script src="../assets/tour-ui.js?v=8a72228b"></script>
-<script src="../assets/tour.js?v=8c98b36d"></script>
+<script src="../assets/tour.js?v=bba4e065"></script>
 <script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

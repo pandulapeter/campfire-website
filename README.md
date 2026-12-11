@@ -13,7 +13,7 @@ Plain HTML and CSS served by GitHub Pages straight from the root of `main`, with
 ```
 index.html            the home page: the hero, then a tour in which a device beside the text shows the app as each chapter describes it, then the rest of the features and the downloads
 support/index.html    support: the list of guides, frequently asked questions, and how to get in touch
-support/backing-tracks/index.html  the guide to backing tracks and grooves
+support/backing-tracks/index.html  the guide to backing tracks and backing styles
 support/backing-format/index.html  the reference of the backing format, the app's x_campfire_ directives, written from documentation/BACKING_FORMAT.md in the app's repository
 support/song-format/index.html     what a song file holds, with links to the ChordPro and ABC references
 privacy/index.html    the privacy policy
@@ -23,7 +23,7 @@ i18n/                 the translations of the English pages' texts, one file per
 assets/tour.css       the tour's styles, on top of site.css
 assets/tour.js        the tour: the device, its chapters and tabs, and the controls that drive it. The screens in the device are HTML stand-ins of the app, not the app
 assets/tour-ui.js     the app's icons, chord diagrams, and tablature as the stand-ins draw them
-assets/tour-data.js   what the stand-ins show of the app (colors, songs, grooves, chord shapes, scales, icons), written by tour-extract.py from the app's repository: only the icons the tour's scripts name and the colors its chapters are in
+assets/tour-data.js   what the stand-ins show of the app (colors, songs, backing styles, chord shapes, scales, icons), written by tour-extract.py from the app's repository: only the icons the tour's scripts name and the colors its chapters are in
 assets/tour-words.js  the app's own words in the stand-ins, written by tour-extract.py from the app's strings, those of the other languages in assets/<language>/tour-words.js, see Languages
 assets/tour-staves.js the staves of the tour's song at every transposition, written by tour-engrave.js, see The tour's sheet music
 assets/sound/         the tour's backing loops (AAC) and the metronome's accented and plain click (WAV), written by tour-sound.sh
@@ -175,20 +175,20 @@ HEAD (never its own checkout), with the app's repository next to this one or nam
 ./tour-sound.sh ../Campfire
 ```
 
-`tour-sound/TourBackingExport.kt` runs in `presentation/music`: the song, with its own groove (Arpeggio Pad, from the owner's library, kept in
+`tour-sound/TourBackingExport.kt` runs in `presentation/music`: the song, with its own style (Arpeggio Pad, from the owner's library, kept in
 `tour-sound/arpeggio-pad.cho` and listed first, so the tour plays it unless another is picked) and then each 3/4 built-in
-groove (Waltz and Waltz ballad) as its own, is played through `SongBackingPlayback`, as the song page's play button does, at the 12 transpositions
+style (Waltz and Waltz ballad) as its own, is played through `SongBackingPlayback`, as the song page's play button does, at the 12 transpositions
 from −5 to +6, and the backing it arranges is written out as text. `tour-sound/TourSoundRender.kt` runs in
 `libs/metronome/implementation`, whose engine is internal to that module: it plays each through `MetronomeEngine` into a
 `FakeAudioOutput`, as the engine's tests do, and keeps the second pass of the loop with a second either side of it,
 and renders the click's accented and plain beats at 30 BPM. The loops are encoded as AAC with `afconvert` (macOS), about
 200 KB each; the clicks stay WAV, a fifth of a second each. The renders are the same every time.
 
-`tour.js` fetches only what is pressed: the loop of the groove and transposition on screen, played from its padding's end
+`tour.js` fetches only what is pressed: the loop of the style and transposition on screen, played from its padding's end
 and looped over exactly its 16 bars, the verse's chords, so it repeats seamlessly whatever delay the decoder adds; a transposition outside
 the 12 uses the one an octave away. The playhead starts once the loop has arrived. The click is scheduled on the audio
 clock at the metronome's tempo, its first beat accented. Edits to the Groovebox's steps are drawn but not heard. Run
-`tour-sound.sh` again after the app changes how its backing or click sounds, or the tour's song or grooves.
+`tour-sound.sh` again after the app changes how its backing or click sounds, or the tour's song or styles.
 
 ## Shared links
 

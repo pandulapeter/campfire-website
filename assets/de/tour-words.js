@@ -26,7 +26,8 @@ CAMPFIRE.ui = {
 	"share_create": "Link erstellen",
 	"share_copy": "Link kopieren",
 	"backing_add_track": "Spur hinzufügen",
-	"backing_groove": "Stil",
+	"backing_style": "Begleitstil",
+	"backing_styles": "Stile",
 	"backing_chart": "Akkorde",
 	"backing_pad": "Flächenklang",
 	"backing_keys": "Tasten",
@@ -111,11 +112,11 @@ CAMPFIRE.ui = {
 		"other": "%1$s Cent"
 	},
 	"backing_no_backing": "Keine Begleitung",
-	"groove_starting_point": "Ausgangspunkt",
-	"backing_groove_automatic": "Automatisch",
+	"style_starting_point": "Ausgangspunkt",
+	"backing_style_automatic": "Automatisch",
 	"backing_section_times": "Wie oft gespielt",
 	"backing_swing": "Swing %1$s",
-	"groove_songs_plays_in": "Stil des Lieds · spielt in %1$s"
+	"style_songs_plays_in": "Begleitstil des Lieds · spielt in %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "Dur",

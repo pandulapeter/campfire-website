@@ -26,7 +26,8 @@ CAMPFIRE.ui = {
 	"share_create": "Створити посилання",
 	"share_copy": "Копіювати посилання",
 	"backing_add_track": "Додати доріжку",
-	"backing_groove": "Стиль",
+	"backing_style": "Стиль супроводу",
+	"backing_styles": "Стилі",
 	"backing_chart": "Акорди",
 	"backing_pad": "Пед",
 	"backing_keys": "Клавішні",
@@ -113,11 +114,11 @@ CAMPFIRE.ui = {
 		"other": "%1$s центів"
 	},
 	"backing_no_backing": "Без акомпанементу",
-	"groove_starting_point": "Початкова точка",
-	"backing_groove_automatic": "Автоматичний",
+	"style_starting_point": "Початкова точка",
+	"backing_style_automatic": "Автоматичний",
 	"backing_section_times": "Скільки разів звучить",
 	"backing_swing": "Свінг %1$s",
-	"groove_songs_plays_in": "Стиль пісні · звучить у частинах: %1$s"
+	"style_songs_plays_in": "Стиль супроводу пісні · звучить у частинах: %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "мажор",

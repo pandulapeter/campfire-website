@@ -65,8 +65,8 @@ wanted = [
 	"import_preview_import", "songs_paste_from_clipboard", "song_details_dock_key_short", "song_details_capo",
 	"song_details_tempo", "song_details_text_size", "backing_view_text", "backing_view_visual", "song_editor_preview",
 	"song_editor_undo", "done", "share_or_export", "print_format", "print_format_link", "print_format_pdf", "share_create",
-	"share_copy", "backing_count_in", "backing_add_track", "backing_track_mute", "backing_track_solo", "backing_groove",
-	"backing_groove", "backing_chart", "backing_drums", "backing_pad", "backing_keys", "backing_save_as_song",
+	"share_copy", "backing_count_in", "backing_add_track", "backing_track_mute", "backing_track_solo", "backing_style",
+	"backing_styles", "backing_chart", "backing_drums", "backing_pad", "backing_keys", "backing_save_as_song",
 	"scales_chords", "scales_relative_minor", "scales_also_called", "backing_kick", "backing_snare", "backing_tracks",
 	"backing_steps_quarters", "backing_steps_eighths", "backing_pattern_length", "backing_hold", "instrument_guitar",
 	"instrument_bass", "instrument_ukulele", "instrument_tuning_standard", "metronome_sound_hi_hat", "backing_organ",
@@ -83,7 +83,7 @@ wanted = [
 	"print_format_chordpro_description", "print_format_pdf_description", "share_not_shared_song", "share_creating",
 	"share_shared_on", "share_save_qr_code", "share_stop", "share_link_copied",
 	# The Backing screen
-	"backing_groove_titled", "backing_steps_triplets", "backing_steps_sixteenths", "song_editor_insert_tempo",
+	"backing_steps_triplets", "backing_steps_sixteenths", "song_editor_insert_tempo",
 	"backing_section_untitled", "backing_section_passes", "backing_section_pass", "backing_add_section",
 	# Setlists and imports
 	"songs_create_song", "import_progress_reading_page", "import_review_from", "import_loading_title", "import_progress_reading", "import_progress_title", "import_progress_importing", "import_progress_count", "import_progress_wait", "import_preview_title", "cancel",
@@ -190,13 +190,13 @@ setlist = {"title": setlist["title"], "description": setlist.get("description", 
            "songs": [by_file[entry["file"]][:5] + [by_file[entry["file"]][8], directives((library / "songs" / entry["file"]).read_text()).get("duration", "")] for entry in setlist["songs"]]}
 
 
-# ---------- Backing styles: Amazing Grace's own groove, then the built-in ones in the order the app offers them ----------
-# The song's groove, Arpeggio Pad, is the one in the owner's library, kept in tour-sound/ as tour-sound.sh renders it too.
+# ---------- Backing styles: Amazing Grace's own style, then the built-in ones in the order the app offers them ----------
+# The song's style, Arpeggio Pad, is the one in the owner's library, kept in tour-sound/ as tour-sound.sh renders it too.
 # It comes first, so the tour plays it unless another is picked.
 def style(style_id, text):
-	# A groove's head line, as the app writes it now and as it wrote it before grooves became blocks.
-	head = re.search(r'\{x_campfire_(?:start_of_groove|groove|style): (?:label|name)="(.*?)" time="(.*?)"(?: swing="(.*?)")?[^}]*\}', text)
-	assert head, "No groove in " + style_id + ".cho"
+	# A style's head line.
+	head = re.search(r'\{x_campfire_start_of_style: label="(.*?)" time="(.*?)"(?: swing="(.*?)")?[^}]*\}', text)
+	assert head, "No style in " + style_id + ".cho"
 	tracks = [[header.strip(), steps.strip()] for header, steps in re.findall(r"\{x_campfire_track:\s*([^:]+):\s*(.*?)\}", text)]
 	return {"id": style_id, "name": head[1], "time": head[2], "swing": head[3], "tracks": tracks}
 

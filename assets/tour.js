@@ -358,7 +358,7 @@ function qrSVG(text) {
 		return '<div class="ae-ctl"><span class="cs-step ae-step">' + APP.icon("subtract") + '<b' + (id ? ' id="' + id + '"' : '') + '>' + key + '</b>' + APP.icon("add") + '</span>' +
 			'<span class="ae-seg"><span>' + UI.backing_view_text + '</span><span class="on">' + UI.backing_view_visual + '</span><span>' + UI.song_editor_preview + '</span></span></div>';
 	}
-	// The song's backing: its metronome, menu, and play button, then its grooves. Beside the song in a wide window, above it on a phone.
+	// The song's backing: its metronome, menu, and play button, then its styles. Beside the song in a wide window, above it on a phone.
 	function edTransport() {
 		return '<div class="ae-transport"><span class="gb-pill"><span class="click">' + APP.icon("metronome_body") + APP.icon("metronome_pendulum") + '</span>' + APP.icon("more") + '</span><span class="cs-play fab" style="--s:56">' + APP.icon("play") + '</span></div>';
 	}
@@ -367,27 +367,27 @@ function qrSVG(text) {
 		var h = '<div class="ed ae">' + edBar("close", meta.title, meta.artist, songCover) +
 			'<div class="ae-sync" id="ed-sync"><i></i></div>' + edControls("", "ed-key") +
 			'<div class="ae-main"><div class="ae-body">' +
-			'<div class="ae-phone">' + edTransport() + '<p class="ae-label">' + UI.backing_groove + '</p><div class="ae-chips"><span class="ae-chip">' + APP.icon("backing") + '</span><span class="ae-new">' + APP.icon("add") + '</span></div></div>' +
+			'<div class="ae-phone">' + edTransport() + '<p class="ae-label">' + UI.backing_styles + '</p><div class="ae-chips"><span class="ae-chip">' + APP.icon("backing") + '</span><span class="ae-new">' + APP.icon("add") + '</span></div></div>' +
 			'<p class="ae-label">' + UI.backing_chart + '</p>' +
 			'<div class="ae-part"><div class="ae-head">' + APP.icon("drag") + '<span class="ae-pill ae-intro">' + esc(intro) + '<span id="ed-times"></span></span>' + APP.icon("edit") +
-			'<span class="ae-runs"><span class="ae-play">' + APP.icon("play") + '</span><span class="ae-groove">' + APP.icon("backing") + '<span id="ed-groove"></span></span></span></div>' +
+			'<span class="ae-runs"><span class="ae-play">' + APP.icon("play") + '</span><span class="ae-style">' + APP.icon("backing") + '<span id="ed-style"></span></span></span></div>' +
 			'<div class="ae-grid">' + gridBars.map(function (beats, i) {
 				var last = i === gridBars.length - 1;
 				return '<span' + (gridRepeat > 1 && !i ? ' class="rs"' : gridRepeat > 1 && last ? ' class="re"' : '') + '>' + beats.map(function (b) { return b === "." ? '<i>·</i>' : '<b class="c" data-c="' + b + '">' + b + '</b>'; }).join("") + '</span>';
 			}).join("") + APP.icon("add") + '</div></div>';
 		verses.forEach(function (v, i) { h += partHTML(UI.song_editor_section_verse + " " + (i + 1), v, i === 0, UI.backing_no_backing); });
-		h += '</div><aside class="ae-side">' + edTransport() + '<p class="ae-label" id="ed-groove-side"></p>' +
-			'<div class="ae-chips"><span class="ae-chip">' + APP.icon("backing") + UI.groove_starting_point + '</span><span class="ae-chip">' + APP.icon("subtract", "dim") + ui("backing_swing", "0%") + APP.icon("add", "dim") + '</span></div>' +
-			'<span class="ae-new">' + APP.icon("add") + '</span><p class="ae-plays">' + ui("groove_songs_plays_in", esc(intro)) + '</p></aside></div></div>';
+		h += '</div><aside class="ae-side">' + edTransport() + '<p class="ae-label" id="ed-style-side"></p>' +
+			'<div class="ae-chips"><span class="ae-chip">' + APP.icon("backing") + UI.style_starting_point + '</span><span class="ae-chip">' + APP.icon("subtract", "dim") + ui("backing_swing", "0%") + APP.icon("add", "dim") + '</span></div>' +
+			'<span class="ae-new">' + APP.icon("add") + '</span><p class="ae-plays">' + ui("style_songs_plays_in", esc(intro)) + '</p></aside></div></div>';
 		return h;
 	}
-	// What the Parts and Grooves tabs change: how many times the intro is played, and the groove it plays, automatic or
-	// one of the built-in grooves in the song's time.
-	var edRepeat = gridRepeat, edGroove = 0;
-	function edGrooves() { return [UI.backing_groove_automatic].concat(styles.map(function (st) { return st.name; })); }
+	// What the Parts and Styles tabs change: how many times the intro is played, and the style it plays, automatic or
+	// one of the built-in styles in the song's time.
+	var edRepeat = gridRepeat, edStyle = 0;
+	function edStyles() { return [UI.backing_style_automatic].concat(styles.map(function (st) { return st.name; })); }
 	function renderEdParts() {
 		$("ed-times").textContent = edRepeat > 1 ? " " + ui("backing_section_passes", edRepeat) : "";
-		$("ed-groove").textContent = $("ed-groove-side").textContent = edGrooves()[edGroove];
+		$("ed-style").textContent = $("ed-style-side").textContent = edStyles()[edStyle];
 	}
 	function renderEdLine() {
 		$("ed-line1").innerHTML = edLineHTML(edLine);
@@ -534,12 +534,12 @@ function qrSVG(text) {
 		});
 		return h + '</div><nav class="ls-bottom">' + bottomItems.map(function (n) { return '<span' + (n[0] === "setlists" ? ' class="on"' : '') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav></div>';
 	}
-	// ---------- The Backing screen (BackingWorkbench.kt): the pinned row, then Groove, Tempo, and Chart in one page ----------
-	// The app's built-in grooves written in the song's meter, Waltz first as the app offers them.
+	// ---------- The Backing screen (BackingWorkbench.kt): the pinned row, then Backing style, Tempo, and Chart in one page ----------
+	// The app's built-in styles written in the song's meter, Waltz first as the app offers them.
 	var styles = CAMPFIRE.styles.filter(function (s) { return s.time === songTime; }), styleNo = 0;
 	var instrumentNames = { kick: UI.backing_kick, snare: UI.backing_snare, hat: UI.metronome_sound_hi_hat, bass: UI.instrument_bass, guitar: UI.instrument_guitar, ukulele: UI.instrument_ukulele, pad: UI.backing_pad, keys: UI.backing_keys, organ: UI.backing_organ };
 	var strummed = ["guitar", "ukulele", "mandolin", "banjo"], melodic = ["bass", "keys", "pad", "organ"];
-	// A groove as one grid: as many bars as its longest track, each as many steps as its finest bar. A track's bar of fewer
+	// A style as one grid: as many bars as its longest track, each as many steps as its finest bar. A track's bar of fewer
 	// steps puts each on the column it starts at, a held chord holding on; a shorter track repeats, as the app loops it.
 	function styleGrid(style) {
 		var parsed = style.tracks.map(function (tr) { return { name: tr[0], bars: tr[1].split("|").map(function (b) { return b.trim().split(/\s+/); }) }; });
@@ -556,27 +556,27 @@ function qrSVG(text) {
 		});
 		return { tracks: parsed, bars: bars, res: res, steps: bars * res };
 	}
-	var groove = styleGrid(styles[0]);
+	var pattern = styleGrid(styles[0]);
 	// A step as StepCell draws it: the file's own mark, a sounding step in the primary container, a rest or a hold in a
 	// surface a tone lighter where a beat starts.
 	function cellOf(tok, s, row) {
 		var rest = tok === "." || tok === "-";
-		var cls = "gb-cell" + (s % (groove.res / beatsPerBar) === 0 ? " beat" : "") + (rest ? "" : " on") + (tok === "X" ? " acc" : "");
+		var cls = "gb-cell" + (s % (pattern.res / beatsPerBar) === 0 ? " beat" : "") + (rest ? "" : " on") + (tok === "X" ? " acc" : "");
 		return '<span class="' + cls + '" data-step="' + s + '" data-row="' + row + '" data-live="backing"><b>' + (tok === "." ? "·" : tok) + '</b></span>';
 	}
 	function stepsHTML() {
 		var h = "";
-		groove.tracks.forEach(function (tr, row) {
+		pattern.tracks.forEach(function (tr, row) {
 			h += '<div class="gb-row"><span class="gb-head">' + esc(instrumentNames[tr.name.split(/\s+/).pop()] || tr.name) + '</span>';
-			tr.steps.forEach(function (tok, s) { h += (s && s % groove.res === 0 ? '<i class="gb-barline"></i>' : "") + cellOf(tok, s, row); });
+			tr.steps.forEach(function (tok, s) { h += (s && s % pattern.res === 0 ? '<i class="gb-barline"></i>' : "") + cellOf(tok, s, row); });
 			h += '</div>';
 		});
 		return h;
 	}
-	function stepsName() { var per = groove.res / beatsPerBar; return per === 1 ? UI.backing_steps_quarters : per === 2 ? UI.backing_steps_eighths : per === 3 ? UI.backing_steps_triplets : UI.backing_steps_sixteenths; }
-	function barsName() { return plural("backing_pattern_bars", groove.bars); }
+	function stepsName() { var per = pattern.res / beatsPerBar; return per === 1 ? UI.backing_steps_quarters : per === 2 ? UI.backing_steps_eighths : per === 3 ? UI.backing_steps_triplets : UI.backing_steps_sixteenths; }
+	function barsName() { return plural("backing_pattern_bars", pattern.bars); }
 	function stepper(value, tap) { return '<span class="cs-step">' + APP.icon("subtract") + '<b>' + value + '</b>' + APP.icon("add") + (tap ? '<i></i>' + APP.icon("tap_tempo") : "") + '</span>'; }
-	function grooveHTML() {
+	function styleHTML() {
 		var nav = function (cls, items, on) { return '<nav class="' + cls + '">' + items.map(function (n) { return '<span' + (n[0] === on ? ' class="on"' : '') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>'; };
 		var sign = '<rect x="1.75" y="14.4" width="2.5" height="19.2" rx="1.25"/><circle cx="7.5" cy="20.2" r="1.5"/><circle cx="7.5" cy="27.8" r="1.5"/>';
 		var h = '<div class="gb ls" id="gb">' + nav("ls-rail", navItems, "backing") + nav("ls-bottom", bottomItems, "tools") + '<div class="gb-main">' +
@@ -597,16 +597,16 @@ function qrSVG(text) {
 		});
 		return h + APP.icon("add") + '</div><span class="gb-tonal gb-add">' + APP.icon("add") + UI.backing_add_section + '</span></div></div></div>';
 	}
-	function renderGroove() {
+	function renderStyle() {
 		$("gb-steps-wrap").innerHTML = stepsHTML();
-		$("gb-title").textContent = UI.backing_groove + " · " + styles[styleNo].name; $("gb-style").textContent = styles[styleNo].name;
+		$("gb-title").textContent = UI.backing_style + " · " + styles[styleNo].name; $("gb-style").textContent = styles[styleNo].name;
 		$("gb-res").textContent = stepsName(); $("gb-bars").textContent = barsName();
 		stepCells = screen.querySelectorAll(".gb-cell");
 	}
 	// The app opens a list of what a step can be; here a tap goes through that list: a strummed or struck step through a
 	// rest, a hit, and an accent, a note through the chord's root, third, fifth, and octave.
 	function cycleStep(cell) {
-		var tr = groove.tracks[+cell.dataset.row], s = +cell.dataset.step, tok = tr.steps[s];
+		var tr = pattern.tracks[+cell.dataset.row], s = +cell.dataset.step, tok = tr.steps[s];
 		var list = melodic.indexOf(tr.name.split(/\s+/).pop()) !== -1 ? [".", "R", "3", "5", "8"] : [".", "x", "X"];
 		var next = list[(list.indexOf(tok) + 1) % list.length];
 		tr.steps[s] = next;
@@ -614,13 +614,13 @@ function qrSVG(text) {
 		stepCells = screen.querySelectorAll(".gb-cell");
 	}
 	function setStyle(n) {
-		styleNo = (n + styles.length) % styles.length; groove = styleGrid(styles[styleNo]);
-		renderGroove();
+		styleNo = (n + styles.length) % styles.length; pattern = styleGrid(styles[styleNo]);
+		renderStyle();
 		if (playing) { setPlaying(false); setPlaying(true); }
 		refreshLoupe(true);
 	}
 
-	var layers = { lib: libHTML(), editor: editorHTML(), song: songHTML(), setlist: setlistHTML(), pdf: $("tour-export").innerHTML, groove: grooveHTML() };
+	var layers = { lib: libHTML(), editor: editorHTML(), song: songHTML(), setlist: setlistHTML(), pdf: $("tour-export").innerHTML, style: styleHTML() };
 	Object.keys(layers).forEach(function (key) {
 		var el = d.createElement("div");
 		el.className = "layer"; el.dataset.screen = key; el.innerHTML = layers[key];
@@ -637,7 +637,7 @@ function qrSVG(text) {
 	screen.insertBefore(heroShot, chip);
 	var sv = $("sv"), lib = $("lib"), cols = $("sv-cols"), srcWeb = $("src-web");
 	libReset(); renderEdLine();
-	var stepCells = []; renderGroove();
+	var stepCells = []; renderStyle();
 	$("gb-pass").textContent = gridRepeat > 1 ? UI.backing_section_passes.replace("%1$d", gridRepeat) : "";
 
 	// ---------- Transposition, scales, and everything that follows the key ----------
@@ -806,7 +806,7 @@ function qrSVG(text) {
 	}
 
 	// ---------- Sound: the app's own, rendered from its engine (tour-sound.sh) ----------
-	// The band is a recording of what the app plays for the song's intro, in each groove and transposition: a loop with a
+	// The band is a recording of what the app plays for the song's intro, in each style and transposition: a loop with a
 	// second of itself on either side, so that it repeats seamlessly whatever the decoder adds at its start. The metronome
 	// is the app's click, its accented and plain beats, scheduled on the audio clock. Nothing is fetched or heard until
 	// the visitor presses a play button, which is also what lets a browser start the audio.
@@ -863,12 +863,12 @@ function qrSVG(text) {
 	var playing = false, tickNo = 0, timer = null;
 	var gridCells = screen.querySelectorAll(".sv-bar-cell, .gb-bar");
 	function tick() {
-		var bar = Math.floor(tickNo / groove.res) % gridBars.length, step = tickNo % groove.steps;
+		var bar = Math.floor(tickNo / pattern.res) % gridBars.length, step = tickNo % pattern.steps;
 		gridCells.forEach(function (c) { c.classList.toggle("now", +c.dataset.bar === bar); });
 		stepCells.forEach(function (c) { c.classList.toggle("now", +c.dataset.step === step); });
 		// The bar fills as its beats are heard, and the section's head counts its passes.
-		var done = Math.floor(tickNo / groove.res), pass = Math.floor(done / gridBars.length) % gridRepeat;
-		$("gb").style.setProperty("--p", ((tickNo % groove.res + 1) / groove.res * 100) + "%");
+		var done = Math.floor(tickNo / pattern.res), pass = Math.floor(done / gridBars.length) % gridRepeat;
+		$("gb").style.setProperty("--p", ((tickNo % pattern.res + 1) / pattern.res * 100) + "%");
 		$("gb-sec").style.setProperty("--p", ((done % gridBars.length + 1) / gridBars.length * 100) + "%");
 		$("gb-pass").textContent = UI.backing_section_pass.replace("%1$d", pass + 1).replace("%2$d", gridRepeat);
 		tickNo++;
@@ -880,7 +880,7 @@ function qrSVG(text) {
 		screen.querySelectorAll(".gb-play, .sv-gridplay").forEach(function (p) { p.innerHTML = APP.icon(on ? "stop" : "play"); });
 		sv.classList.toggle("ticking", on || (sheet === "metronome" && metroOn));
 		// The playhead starts with the band, once its recording has arrived.
-		if (on) startBand(function () { if (!playing) return; clearInterval(timer); tick(); timer = setInterval(tick, 60000 / songTempo / (groove.res / beatsPerBar)); });
+		if (on) startBand(function () { if (!playing) return; clearInterval(timer); tick(); timer = setInterval(tick, 60000 / songTempo / (pattern.res / beatsPerBar)); });
 		else { stopBand(); tickNo = 0; gridCells.forEach(function (c) { c.classList.remove("now"); }); stepCells.forEach(function (c) { c.classList.remove("now"); }); }
 		refreshLoupe();
 	}
@@ -926,7 +926,7 @@ function qrSVG(text) {
 		// then marks the same control inside the sheet. The scales sheet covers the bar of scales on every screen.
 		var covered = narrowQuery.matches;
 		if (key === "editor" && tab === "parts") return { key: "parts", target: screen.querySelector(".ed .ae-intro"), html: '<p class="loupe-label">' + UI.backing_section_times + '</p><div class="loupe-row">' + lbtn("rep-", "−") + '<span class="lval">' + esc(UI.song_editor_section_intro) + '<small>' + ui("backing_section_passes", edRepeat) + '</small></span>' + lbtn("rep+", "+") + '</div>' };
-		if (key === "editor" && tab === "grooves") return { key: "grooves", target: screen.querySelector(".ed .ae-groove"), wide: true, html: '<p class="loupe-label">' + UI.backing_groove + ' · ' + esc(UI.song_editor_section_intro) + '</p><div class="lchips">' + edGrooves().map(function (name, i) { return '<button type="button" data-act="groove" data-i="' + i + '" aria-pressed="' + (i === edGroove) + '">' + esc(name) + '</button>'; }).join("") + '</div>' };
+		if (key === "editor" && tab === "styles") return { key: "styles", target: screen.querySelector(".ed .ae-style"), wide: true, html: '<p class="loupe-label">' + UI.backing_style + ' · ' + esc(UI.song_editor_section_intro) + '</p><div class="lchips">' + edStyles().map(function (name, i) { return '<button type="button" data-act="style" data-i="' + i + '" aria-pressed="' + (i === edStyle) + '">' + esc(name) + '</button>'; }).join("") + '</div>' };
 		if (key === "editor" && tab === "sync") return { key: "sync", target: $("ed-save"), html: '<p class="loupe-label">' + word("sync-try") + '</p><div class="loupe-row">' + lbtn("sync", UI.save, "primary") + '</div>' };
 		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">' + word("drag") + '</p><div class="ld-line" id="ld-line"></div><div class="ld-foot"><button type="button" class="lbtn primary" id="ld-save">' + UI.save + '</button></div>', bind: bindEditor };
 		if (key === "read") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">' + UI.song_details_text_size + '</p><div class="loupe-row">' + lbtn("size-", "A−") + '<span class="lval" id="lv">' + Math.round(textSizes[sizeIndex] * 100) + '%<small>' + textCols() + '</small></span>' + lbtn("size+", "A+") + '</div>' };
@@ -935,7 +935,7 @@ function qrSVG(text) {
 		if (key === "tools" && tab === "scales") return { key: "scales", target: sv.querySelector(".sheet.scales .cs-t"), wide: true, html: '<p class="loupe-label">' + word("scales-fit") + '</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
 		if (key === "tools" && tab === "metronome") return { key: "metro", target: sv.querySelector(covered ? ".sheet.metronome .cs-step" : ".sv-dock"), html: '<p class="loupe-label">' + UI.metronome + '</p><div class="loupe-row">' + lbtn("bpm-", "−") + '<span class="lval">♩ ' + bpm + '<small>' + songTime + ' · BPM</small></span>' + lbtn("bpm+", "+") + '</div><div class="loupe-row" style="margin-top:12px"><span class="lbeats"><i></i><i></i><i></i></span>' + lbtn("metro", metroOn ? "■" : "▶", "primary", word(metroOn ? "metronome-stop" : "metronome-start")) + '</div>', after: function (el) { el.classList.toggle("ticking-l", metroOn); } };
 		if (key === "tools" && tab === "tuner") return { key: "tuner", target: covered ? sv.querySelector(".tn-ref .cs-step") : $("ap-tuner"), html: '<p class="loupe-label">' + word("reference-pitch") + '</p><div class="loupe-row">' + lbtn("hz-", "−") + '<span class="lval">A4 = <b>' + refHz + '</b> Hz<small dir="ltr">415–466 Hz</small></span>' + lbtn("hz+", "+") + '</div>' };
-		if (key === "backing") return { key: "backing", target: screen.querySelector(tab === "groove" ? ".gb-play" : ".sv-gridplay"), html: '<p class="loupe-label">' + UI.backing + '</p><div class="loupe-row">' + lbtn("play", playing ? "■ " + word("stop") : "▶ " + word("play"), "primary") + '<span class="lval">' + esc(styles[styleNo].name) + '<small>' + songTime + ' · ' + ui("song_details_tempo", songTempo) + '</small></span></div><div class="loupe-row" style="margin-top:12px">' + lbtn("style-", "‹") + '<span class="lval"><small>' + word("style-count", { style: UI.backing_groove, n: styleNo + 1, total: styles.length, time: songTime }) + '</small></span>' + lbtn("style+", "›") + '</div>' };
+		if (key === "backing") return { key: "backing", target: screen.querySelector(tab === "style" ? ".gb-play" : ".sv-gridplay"), html: '<p class="loupe-label">' + UI.backing + '</p><div class="loupe-row">' + lbtn("play", playing ? "■ " + word("stop") : "▶ " + word("play"), "primary") + '<span class="lval">' + esc(styles[styleNo].name) + '<small>' + songTime + ' · ' + ui("song_details_tempo", songTempo) + '</small></span></div><div class="loupe-row" style="margin-top:12px">' + lbtn("style-", "‹") + '<span class="lval"><small>' + word("style-count", { style: UI.backing_style, n: styleNo + 1, total: styles.length, time: songTime }) + '</small></span>' + lbtn("style+", "›") + '</div>' };
 		// The code is there from the start, so that the copy keeps its place; the ring finds it once the device shows its own.
 		return null;
 	}
@@ -961,7 +961,7 @@ function qrSVG(text) {
 		if (a === "hz-" || a === "hz+") { refHz = clamp(refHz + (a === "hz+" ? 1 : -1), 415, 466); $("tuner-ref").textContent = ui("tuner_reference_pitch_value", refHz); }
 		if (a === "play") setPlaying(!playing);
 		if (a === "rep-" || a === "rep+") { edRepeat = clamp(edRepeat + (a === "rep+" ? 1 : -1), 1, 8); renderEdParts(); }
-		if (a === "groove") { edGroove = +b.dataset.i; renderEdParts(); }
+		if (a === "style") { edStyle = +b.dataset.i; renderEdParts(); }
 		// Saving sends the line to the phone; one left as it was is put right first, so that the phone has a change to show.
 		if (a === "sync") { if (lineSource(edLine) === edSaved) { edFix.at = edHome; renderEdLine(); } saveEdit(); }
 		if (a === "style-" || a === "style+") setStyle(styleNo + (a === "style+" ? 1 : -1));
@@ -1552,7 +1552,7 @@ function qrSVG(text) {
 		var key = ch.dataset.key, tab = ch.dataset.tab;
 		// A narrow window shows the app's phone layout, but for the chapter about columns and the printed page.
 		var narrow = narrowQuery.matches;
-		if (key === "backing") return tab === "groove" ? ["groove", "phone"] : ["song", narrow ? "phone" : "tablet"];
+		if (key === "backing") return tab === "style" ? ["style", "phone"] : ["song", narrow ? "phone" : "tablet"];
 		if (key === "share") return tab === "link" ? ["song", "phone"] : tab === "pdf" ? ["pdf", "tablet"] : ["setlist", "phone"];
 		if (key === "read") return ["song", ch.dataset.shape];
 		return [ch.dataset.screen, narrow ? "phone" : ch.dataset.shape];
@@ -1567,7 +1567,7 @@ function qrSVG(text) {
 		fit();
 		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
 		setSheet(key === "tools" ? current.dataset.tab : null);
-		// A phone's editor is scrolled past the song's grooves, to its chart and the line the loupe magnifies.
+		// A phone's editor is scrolled past the song's styles, to its chart and the line the loupe magnifies.
 		var edBody = screen.querySelector(".ed .ae-body");
 		edBody.scrollTop = sc[1] === "phone" ? screen.querySelector(".ed .ae-phone").offsetHeight : 0;
 		sv.style.setProperty("--ts", key === "read" ? textSizes[sizeIndex] : 1);

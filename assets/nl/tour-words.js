@@ -26,7 +26,8 @@ CAMPFIRE.ui = {
 	"share_create": "Link maken",
 	"share_copy": "Link kopiëren",
 	"backing_add_track": "Spoor toevoegen",
-	"backing_groove": "Stijl",
+	"backing_style": "Begeleidingsstijl",
+	"backing_styles": "Stijlen",
 	"backing_chart": "Akkoorden",
 	"backing_pad": "Klanktapijt",
 	"backing_keys": "Toetsen",
@@ -111,11 +112,11 @@ CAMPFIRE.ui = {
 		"other": "%1$s cent"
 	},
 	"backing_no_backing": "Geen begeleiding",
-	"groove_starting_point": "Startpunt",
-	"backing_groove_automatic": "Automatisch",
+	"style_starting_point": "Startpunt",
+	"backing_style_automatic": "Automatisch",
 	"backing_section_times": "Aantal keer gespeeld",
 	"backing_swing": "Swing %1$s",
-	"groove_songs_plays_in": "Stijl van het liedje · speelt in %1$s"
+	"style_songs_plays_in": "Begeleidingsstijl van het liedje · speelt in %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "majeur",

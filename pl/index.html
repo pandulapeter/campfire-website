@@ -166,7 +166,7 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=cc442e90">
-	<link rel="stylesheet" href="../assets/tour.css?v=a9975496">
+	<link rel="stylesheet" href="../assets/tour.css?v=79b0155a">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -353,7 +353,7 @@
 					<div class="tabs" role="tablist" data-tabs="editor">
 						<button type="button" role="tab" data-tab="chords" aria-selected="true">Akordy</button>
 						<button type="button" role="tab" data-tab="parts" aria-selected="false">Sekcje</button>
-						<button type="button" role="tab" data-tab="grooves" aria-selected="false">Style</button>
+						<button type="button" role="tab" data-tab="styles" aria-selected="false">Style</button>
 						<button type="button" role="tab" data-tab="sync" aria-selected="false">Synchronizacja</button>
 					</div>
 					<div class="panel" data-panel="chords">
@@ -370,11 +370,11 @@
 							<li>Przesuń wiersz w górę lub w dół albo zacznij od niego nową sekcję, z klawiatury.</li>
 						</ul>
 					</div>
-					<div class="panel" data-panel="grooves" hidden>
+					<div class="panel" data-panel="styles" hidden>
 						<p class="lead">Edytuj podkład obok tekstu: takty siatki akordów to pola, które zmieniasz stuknięciem.</p>
 						<ul class="points">
-							<li>Wybierz styl każdej sekcji z etykiety w jej nagłówku.</li>
-							<li>Daj piosence własne style, ze swingiem i punktem wyjścia.</li>
+							<li>Wybierz styl akompaniamentu każdej sekcji z etykiety w jej nagłówku.</li>
+							<li>Daj piosence własne style akompaniamentu, ze swingiem i punktem wyjścia.</li>
 						</ul>
 					</div>
 					<div class="panel" data-panel="sync" hidden>
@@ -427,7 +427,7 @@
 					<h2>Podkłady</h2>
 					<div class="tabs" role="tablist" data-tabs="backing">
 						<button type="button" role="tab" data-tab="song" aria-selected="true">Z piosenki</button>
-						<button type="button" role="tab" data-tab="groove" aria-selected="false">Ekran Podkład</button>
+						<button type="button" role="tab" data-tab="style" aria-selected="false">Ekran Podkład</button>
 					</div>
 					<div class="panel" data-panel="song">
 						<p class="lead">Każda piosenka z akordami może grać razem z zespołem syntetyzowanym na twoim urządzeniu: perkusja, bas, gitara, klawisze i inne instrumenty podążają za jej akordami sekcja po sekcji, zapisanymi w siatce, takt po takcie.</p>
@@ -438,12 +438,12 @@
 							<li>Mikser zapamiętuje poziom każdego instrumentu osobno dla każdego urządzenia, więc możesz pominąć własną partię.</li>
 						</ul>
 					</div>
-					<div class="panel" data-panel="groove" hidden>
-						<p class="lead">Napisz własny styl do piosenki i zmieniaj go, gdy gra w pętli. Każdą zmianę słychać od następnej miary.</p>
+					<div class="panel" data-panel="style" hidden>
+						<p class="lead">Napisz własny styl akompaniamentu do piosenki i zmieniaj go, gdy gra w pętli. Każdą zmianę słychać od następnej miary.</p>
 						<ul class="points">
 							<li>Siatka kroków z wierszem dla każdej ścieżki, każda z własnym instrumentem, wyciszeniem, solo i głośnością.</li>
 							<li>Pod nią akordy rozpisane na nazwane sekcje, ze znakami repetycji.</li>
-							<li>Zapisz własny styl albo zacznij od niego nową piosenkę.</li>
+							<li>Zapisz własny styl akompaniamentu albo zacznij od niego nową piosenkę.</li>
 						</ul>
 					</div>
 				</article>
@@ -629,10 +629,10 @@
 	<span data-word="metronome-stop">Zatrzymaj metronom</span>
 </template>
 <script src="../assets/tour-data.js?v=c0422164"></script>
-<script src="../assets/pl/tour-words.js?v=24ac3e1c"></script>
+<script src="../assets/pl/tour-words.js?v=367e2959"></script>
 <script src="../assets/tour-staves.js?v=1270ba09"></script>
 <script src="../assets/tour-ui.js?v=8a72228b"></script>
-<script src="../assets/tour.js?v=8c98b36d"></script>
+<script src="../assets/tour.js?v=bba4e065"></script>
 <script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

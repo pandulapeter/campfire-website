@@ -202,26 +202,26 @@
 		<pre translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
-{x_campfire_groove: Driving rock}
+{x_campfire_style: Driving rock}
 
-{x_campfire_start_of_groove: label="Driving rock" time="4/4"}
+{x_campfire_start_of_style: label="Driving rock" time="4/4"}
 {x_campfire_track: kick:          x . . . x . x .}
 {x_campfire_track: snare:         . . X . . . X .}
 {x_campfire_track: bass:          R . . R 5 . R .}
 {x_campfire_track: rhythm guitar: . . X . . . X . | . . X . X - X .}
 {x_campfire_track: pad:           ~}
 {x_campfire_fill: snare:          . . X . x x X X}
-{x_campfire_end_of_groove}
+{x_campfire_end_of_style}
 
 {start_of_grid: Chorus}
-{x_campfire_groove: funk}
+{x_campfire_style: funk}
 {x_campfire_hidden}
 |: G . . . | C . . . :|
 {end_of_grid}
 
 {start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
-{x_campfire_groove: folk}
+{x_campfire_style: folk}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
 
@@ -232,8 +232,8 @@
 				<tr><th>Direktíva</th><th>Čo robí</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>Určuje štýl, ktorý hrá pieseň alebo jedna časť.</td></tr>
-				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>Otvárajú a zatvárajú štýl: jeho názov, taktové označenie a swing.</td></tr>
+				<tr><td translate="no"><a href="#style"><code>x_campfire_style</code></a></td><td>Určuje štýl, ktorý hrá pieseň alebo jedna časť.</td></tr>
+				<tr><td translate="no"><a href="#start-of-style"><code>x_campfire_start_of_style</code></a><br><code>x_campfire_end_of_style</code></td><td>Otvárajú a zatvárajú štýl: jeho názov, taktové označenie a swing.</td></tr>
 				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Vzor jedného nástroja v štýle.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Čo stopa hrá v poslednom takte časti.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Nechá mriežku mimo strany, aby hrala len pod textom.</td></tr>
@@ -241,25 +241,25 @@
 			</tbody>
 		</table>
 		</div>
-		<p>Názvy direktív a atribútov sa čítajú bez ohľadu na veľkosť písmen a, ako ChordPro dovoľuje, hodnota direktívy môže nasledovať za jej názvom po medzere namiesto dvojbodky: <code>{x_campfire_groove folk}</code>. Campfire ich zapisuje malými písmenami a s dvojbodkou.</p>
+		<p>Názvy direktív a atribútov sa čítajú bez ohľadu na veľkosť písmen a, ako ChordPro dovoľuje, hodnota direktívy môže nasledovať za jej názvom po medzere namiesto dvojbodky: <code>{x_campfire_style folk}</code>. Campfire ich zapisuje malými písmenami a s dvojbodkou.</p>
 		<p>Samotné takty sú štandardná mriežka ChordPro medzi <code>{start_of_grid}</code> a <code>{end_of_grid}</code>, opísaná v <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">prehľade mriežok ChordPro</a>. Tempo a taktové označenie sú <code>{tempo}</code> a <code>{time}</code> piesne: 120 a 4/4, ak ich nemá.</p>
 
-		<h2 id="groove">Určenie štýlu, ktorý má hrať</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
-		<p>Názov patrí štýlu zapísanému v tom istom súbore alebo je to id <a href="#built-in-grooves">vstavaného štýlu</a>, napríklad <code>boom-chuck</code>. V riadkoch súboru sa štýl volá „groove“. O tom, čo ho hrá, rozhoduje miesto, kde riadok stojí:</p>
+		<h2 id="style">Určenie štýlu, ktorý má hrať</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
+		<p>Názov patrí štýlu zapísanému v tom istom súbore alebo je to id <a href="#built-in-styles">vstavaného štýlu</a>, napríklad <code>boom-chuck</code>. O tom, čo ho hrá, rozhoduje miesto, kde riadok stojí:</p>
 		<ul>
 			<li>V hlavičke alebo medzi časťami určuje štýl piesne.</li>
 			<li>Vnútri mriežky alebo vnútri slohy či refrénu určuje štýl tejto časti.</li>
 			<li>Za <a href="#over">riadkom over</a>, ktorý stojí na čele časti, určuje štýl tejto časti, v ľubovoľnej vzdialenosti, kým sa časť neotvorí. Tak dostane štýl aj odsek, ktorý nemá vlastný blok.</li>
 		</ul>
-		<p>Mriežka bez riadka so štýlom hrá štýl piesne a sloha alebo refrén bez neho hrá štýl svojej mriežky. <code>{x_campfire_groove: none}</code> neurčuje žiadny štýl: takty časti prejdú v tichu.</p>
+		<p>Mriežka bez riadka so štýlom hrá štýl piesne a sloha alebo refrén bez neho hrá štýl svojej mriežky. <code>{x_campfire_style: none}</code> neurčuje žiadny štýl: takty časti prejdú v tichu.</p>
 		<h3 id="resolving">Ktorý štýl hrá</h3>
 		<p>Časť hrá prvý z týchto štýlov, ktorý hrať môže: svoj vlastný, štýl mriežky, na ktorú sa hrá, a štýl piesne. Názov nájde rovnomenný štýl zo súboru, inak vstavaný štýl s týmto id. Názov, ktorý nenájde ani jeden, štýl napísaný pre iné taktové označenie, než má časť, alebo štýl, ktorého <code>requires</code> uvádza funkciu, ktorú program nepozná, sa preskočí a príde na rad ďalší. Kde už žiadny nezostáva, hrá automatický štýl daného taktového označenia.</p>
 
-		<h2 id="start-of-groove">Štýl</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
+		<h2 id="start-of-style">Štýl</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
-{x_campfire_end_of_groove}</code></pre>
+{x_campfire_end_of_style}</code></pre>
 		<p>Každý riadok stopy a prechodu medzi začiatočným a koncovým riadkom patrí k štýlu. Rovnako aj každý ďalší riadok <code>x_campfire_</code> v tomto úseku, okrem riadkov so štýlom, over a hidden: patrí neskoršej verzii, zachová sa tak, ako je zapísaný, a presúva, kopíruje aj odstraňuje sa spolu so štýlom. Akýkoľvek iný riadok medzi nimi patrí piesni. Neuzavretý štýl končí pri ďalšom začiatočnom riadku, pri ďalšom <code>{new_song}</code> alebo na konci súboru.</p>
 		<p>Pieseň môže obsahovať ľubovoľný počet štýlov. Campfire ich zapisuje na začiatok, za údaje o piesni, a v súbore s viacerými piesňami (<code>{new_song}</code>) na začiatok piesne, ktorá ich hrá, aby si pri rozdelení súboru každá pieseň ponechala svoje štýly.</p>
 		<div class="table">
@@ -369,7 +369,7 @@
 			<li>Akordy nad textom samy nič nehrajú: rozsvecujú sa, keď zaznejú akordy mriežky.</li>
 		</ul>
 
-		<h2 id="built-in-grooves">Vstavané štýly</h2>
+		<h2 id="built-in-styles">Vstavané štýly</h2>
 		<p>Riadok so štýlom určuje vstavaný štýl jeho id, ktoré vždy hrá ten istý štýl.</p>
 		<div class="table">
 		<table>
@@ -403,7 +403,7 @@
 		</div>
 
 		<h2 id="files">Súbory štýlov</h2>
-		<p>Štýl uložený do knižnice je textový súbor s príponou <em>.groove</em>, ktorý obsahuje jeden štýl, od začiatočného po koncový riadok, vrátane všetkých riadkov, ktoré doň zapíše neskoršia verzia.</p>
+		<p>Štýl uložený do knižnice je textový súbor s príponou <em>.style</em>, ktorý obsahuje jeden štýl, od začiatočného po koncový riadok, vrátane všetkých riadkov, ktoré doň zapíše neskoršia verzia.</p>
 
 		<h2 id="later-versions">Pre iné programy</h2>
 		<p>Formát nemá číslo verzie. Program, ktorý tieto súbory zapisuje, sa namiesto toho riadi týmito pravidlami:</p>

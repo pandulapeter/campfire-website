@@ -202,26 +202,26 @@
 		<pre translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
-{x_campfire_groove: Driving rock}
+{x_campfire_style: Driving rock}
 
-{x_campfire_start_of_groove: label="Driving rock" time="4/4"}
+{x_campfire_start_of_style: label="Driving rock" time="4/4"}
 {x_campfire_track: kick:          x . . . x . x .}
 {x_campfire_track: snare:         . . X . . . X .}
 {x_campfire_track: bass:          R . . R 5 . R .}
 {x_campfire_track: rhythm guitar: . . X . . . X . | . . X . X - X .}
 {x_campfire_track: pad:           ~}
 {x_campfire_fill: snare:          . . X . x x X X}
-{x_campfire_end_of_groove}
+{x_campfire_end_of_style}
 
 {start_of_grid: Chorus}
-{x_campfire_groove: funk}
+{x_campfire_style: funk}
 {x_campfire_hidden}
 |: G . . . | C . . . :|
 {end_of_grid}
 
 {start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
-{x_campfire_groove: folk}
+{x_campfire_style: folk}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
 
@@ -232,8 +232,8 @@
 				<tr><th>הנחיה</th><th>מה היא עושה</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><a href="#groove"><code>x_campfire_groove</code></a></td><td>מציינת את הסגנון שהשיר, או קטע אחד, מתנגן בו.</td></tr>
-				<tr><td translate="no"><a href="#start-of-groove"><code>x_campfire_start_of_groove</code></a><br><code>x_campfire_end_of_groove</code></td><td>פותחות וסוגרות סגנון: השם, המשקל והסווינג שלו.</td></tr>
+				<tr><td translate="no"><a href="#style"><code>x_campfire_style</code></a></td><td>מציינת את הסגנון שהשיר, או קטע אחד, מתנגן בו.</td></tr>
+				<tr><td translate="no"><a href="#start-of-style"><code>x_campfire_start_of_style</code></a><br><code>x_campfire_end_of_style</code></td><td>פותחות וסוגרות סגנון: השם, המשקל והסווינג שלו.</td></tr>
 				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>התבנית של כלי אחד בסגנון.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>מה שערוץ מנגן בתיבה האחרונה של קטע.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>משאירה טבלה מחוץ לעמוד, כדי שתתנגן רק מתחת למילים.</td></tr>
@@ -241,25 +241,25 @@
 			</tbody>
 		</table>
 		</div>
-		<p>שמות של הנחיות ומאפיינים נקראים בלי הבדל בין אותיות גדולות לקטנות, וכפי ש־ChordPro מתיר, הערך של הנחיה יכול לבוא אחרי השם שלה אחרי רווח במקום נקודתיים: <code>{x_campfire_groove folk}</code>. Campfire כותב אותם באותיות קטנות, עם נקודתיים.</p>
+		<p>שמות של הנחיות ומאפיינים נקראים בלי הבדל בין אותיות גדולות לקטנות, וכפי ש־ChordPro מתיר, הערך של הנחיה יכול לבוא אחרי השם שלה אחרי רווח במקום נקודתיים: <code>{x_campfire_style folk}</code>. Campfire כותב אותם באותיות קטנות, עם נקודתיים.</p>
 		<p>התיבות עצמן הן טבלת ChordPro רגילה, בין <code>{start_of_grid}</code> ל־<code>{end_of_grid}</code>, שמתוארת ב<a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">מדריך הטבלאות של ChordPro</a>. הטמפו והמשקל הם <code>{tempo}</code> ו־<code>{time}</code> של השיר: 120 ו־4/4 כשאין לו כאלה.</p>
 
-		<h2 id="groove">ציון הסגנון שמתנגן</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_groove: &lt;name&gt;}</code></pre>
-		<p>השם הוא של סגנון שכתוב באותו קובץ, או המזהה של <a href="#built-in-grooves">סגנון מובנה</a>, כמו <code>boom-chuck</code>. בשורות הקובץ הסגנון נקרא “groove”. המקום של השורה קובע מה מתנגן בו:</p>
+		<h2 id="style">ציון הסגנון שמתנגן</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
+		<p>השם הוא של סגנון שכתוב באותו קובץ, או המזהה של <a href="#built-in-styles">סגנון מובנה</a>, כמו <code>boom-chuck</code>. המקום של השורה קובע מה מתנגן בו:</p>
 		<ul>
 			<li>בראש הקובץ, או בין קטעים, היא מציינת את הסגנון של השיר.</li>
 			<li>בתוך טבלה, או בתוך בית או פזמון, היא מציינת את הסגנון של הקטע הזה.</li>
 			<li>אחרי <a href="#over">שורת over</a> שעומדת בראש קטע, היא מציינת את הסגנון של הקטע הזה, בכל מרחק, עד שהקטע נפתח. כך פסקה שאין לה בלוק משלה מקבלת סגנון.</li>
 		</ul>
-		<p>טבלה בלי שורת סגנון מתנגנת בסגנון של השיר, ובית או פזמון בלי שורה כזו מתנגנים בסגנון של הטבלה שלהם. <code>{x_campfire_groove: none}</code> לא מציין שום סגנון: התיבות של הקטע עוברות בשקט.</p>
+		<p>טבלה בלי שורת סגנון מתנגנת בסגנון של השיר, ובית או פזמון בלי שורה כזו מתנגנים בסגנון של הטבלה שלהם. <code>{x_campfire_style: none}</code> לא מציין שום סגנון: התיבות של הקטע עוברות בשקט.</p>
 		<h3 id="resolving">איזה סגנון מתנגן</h3>
 		<p>קטע מתנגן בסגנון הראשון מבין אלה שיכול להתנגן: הסגנון שלו, הסגנון של הטבלה שהוא מנוגן עליה והסגנון של השיר. שם מוצא את הסגנון של הקובץ עצמו שנושא את השם הזה, ואם אין כזה, את הסגנון המובנה עם המזהה הזה. שם שלא מוצא אף אחד מהם, סגנון שנכתב למשקל אחר משל הקטע, או סגנון שה־<code>requires</code> שלו מציין תכונה שהתוכנה לא מכירה, מדולגים לטובת הבא. כשלא נשאר אף אחד, מתנגן הסגנון האוטומטי של המשקל.</p>
 
-		<h2 id="start-of-groove">סגנון</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_groove: label="Driving rock" time="4/4" swing="0.6"}
+		<h2 id="start-of-style">סגנון</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
-{x_campfire_end_of_groove}</code></pre>
+{x_campfire_end_of_style}</code></pre>
 		<p>כל שורת ערוץ ומילוי בין שורת הפתיחה לשורת הסיום שייכת לסגנון. כך גם כל שורת <code>x_campfire_</code> אחרת שם, חוץ משורת סגנון, over או hidden: זו שורה של גרסה מאוחרת יותר, שנשמרת כפי שנכתבה ועוברת, מועתקת או נמחקת יחד עם הסגנון. כל שורה אחרת ביניהן שייכת לשיר. סגנון שנשאר פתוח מסתיים בשורת הפתיחה הבאה, ב־<code>{new_song}</code> הבא או בסוף הקובץ.</p>
 		<p>שיר יכול להכיל כמה סגנונות שרוצים. Campfire כותב אותם בראש הקובץ, אחרי פרטי השיר, ובקובץ של כמה שירים (<code>{new_song}</code>) בראש השיר שמנגן אותם, כך שפיצול הקובץ משאיר לכל שיר את הסגנונות שלו.</p>
 		<div class="table">
@@ -369,7 +369,7 @@
 			<li>האקורדים שמעל המילים לא מנגנים כלום בעצמם: הם מוארים כשהאקורדים של הטבלה נשמעים.</li>
 		</ul>
 
-		<h2 id="built-in-grooves">סגנונות מובנים</h2>
+		<h2 id="built-in-styles">סגנונות מובנים</h2>
 		<p>שורת סגנון מציינת סגנון מובנה לפי המזהה שלו, שתמיד מנגן את אותו סגנון.</p>
 		<div class="table">
 		<table>
@@ -403,7 +403,7 @@
 		</div>
 
 		<h2 id="files">קובצי סגנון</h2>
-		<p>סגנון שנשמר בספרייה הוא קובץ טקסט עם הסיומת <em>.groove</em>, שמכיל סגנון אחד, משורת הפתיחה שלו ועד שורת הסיום שלו, עם כל שורה שגרסה מאוחרת יותר כותבת בתוכו.</p>
+		<p>סגנון שנשמר בספרייה הוא קובץ טקסט עם הסיומת <em>.style</em>, שמכיל סגנון אחד, משורת הפתיחה שלו ועד שורת הסיום שלו, עם כל שורה שגרסה מאוחרת יותר כותבת בתוכו.</p>
 
 		<h2 id="later-versions">לתוכנות אחרות</h2>
 		<p>לפורמט אין מספר גרסה. במקום זה, תוכנה שכותבת את הקבצים האלה פועלת לפי הכללים האלה:</p>

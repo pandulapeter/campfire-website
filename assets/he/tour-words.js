@@ -26,7 +26,8 @@ CAMPFIRE.ui = {
 	"share_create": "יצירת קישור",
 	"share_copy": "העתקת הקישור",
 	"backing_add_track": "הוספת ערוץ",
-	"backing_groove": "סגנון",
+	"backing_style": "סגנון ליווי",
+	"backing_styles": "סגנונות",
 	"backing_chart": "אקורדים",
 	"backing_pad": "פד",
 	"backing_keys": "קלידים",
@@ -112,11 +113,11 @@ CAMPFIRE.ui = {
 		"other": "%1$s סנטים"
 	},
 	"backing_no_backing": "ללא ליווי",
-	"groove_starting_point": "נקודת התחלה",
-	"backing_groove_automatic": "אוטומטי",
+	"style_starting_point": "נקודת התחלה",
+	"backing_style_automatic": "אוטומטי",
 	"backing_section_times": "מספר הפעמים שמתנגן",
 	"backing_swing": "סווינג %1$s",
-	"groove_songs_plays_in": "סגנון השיר · נשמע בחלקים: %1$s"
+	"style_songs_plays_in": "סגנון הליווי של השיר · נשמע בחלקים: %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "מז׳ור",

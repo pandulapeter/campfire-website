@@ -14,7 +14,7 @@ import java.io.File
 import kotlin.test.Test
 
 /**
- * Not a test: writes the backing the app arranges for the website's tour (Amazing Grace's intro grid in its own groove and each 3/4 built-in one,
+ * Not a test: writes the backing the app arranges for the website's tour (Amazing Grace's intro grid in its own style and each 3/4 built-in one,
  * at every transposition the tour offers) as text, for TourSoundRender in libs/metronome to synthesize.
  */
 class TourBackingExport {
@@ -24,12 +24,12 @@ class TourBackingExport {
         val root = File(System.getProperty("campfire.presentationResources")).parentFile.parentFile.parentFile
         val song = File(root, "tools/screenshots/library/library/songs/john_newton-amazing_grace.cho").readText()
         val out = File("build/tour-sound").apply { mkdirs() }
-        // The song's own groove, which tour-sound.sh puts in build/tour-grooves, then each 3/4 built-in one.
+        // The song's own style, which tour-sound.sh puts in build/tour-styles, then each 3/4 built-in one.
         listOf("arpeggio-pad", "waltz", "waltz-ballad").forEach { id ->
-            val own = File("build/tour-grooves/$id.cho")
-            val groove = if (own.exists()) own.readText() else File(System.getProperty("campfire.presentationResources"), "commonMain/composeResources/files/backing/$id.cho").readText()
-            val label = Regex("label=\"([^\"]*)\"").find(groove)!!.groupValues[1]
-            val text = song.replaceFirst("\n\n", "\n{x_campfire_groove: $label}\n\n") + "\n" + groove
+            val own = File("build/tour-styles/$id.cho")
+            val style = if (own.exists()) own.readText() else File(System.getProperty("campfire.presentationResources"), "commonMain/composeResources/files/backing/$id.cho").readText()
+            val label = Regex("label=\"([^\"]*)\"").find(style)!!.groupValues[1]
+            val text = song.replaceFirst("\n\n", "\n{x_campfire_style: $label}\n\n") + "\n" + style
             (-5..6).forEach { transposition ->
                 val metronome = RecordingMetronome()
                 val player = BackingPlayer(
@@ -42,7 +42,7 @@ class TourBackingExport {
                     beatLevelsOf = { it.defaultBeatLevels() },
                     arrangingDispatcher = UnconfinedTestDispatcher(testScheduler),
                     arrange = ::backingLoopOf,
-                    onNothingToPlay = { error("Nothing to play in the $id groove") },
+                    onNothingToPlay = { error("Nothing to play in the $id style") },
                 )
                 val playback = SongPlayback(
                     transposition = transposition,

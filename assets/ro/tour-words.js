@@ -26,7 +26,8 @@ CAMPFIRE.ui = {
 	"share_create": "Creează link",
 	"share_copy": "Copiază linkul",
 	"backing_add_track": "Adaugă o pistă",
-	"backing_groove": "Stil",
+	"backing_style": "Stil de acompaniament",
+	"backing_styles": "Stiluri",
 	"backing_chart": "Acorduri",
 	"backing_pad": "Covor sonor",
 	"backing_keys": "Clape",
@@ -113,11 +114,11 @@ CAMPFIRE.ui = {
 		"other": "%1$s de cenți"
 	},
 	"backing_no_backing": "Fără acompaniament",
-	"groove_starting_point": "Punct de pornire",
-	"backing_groove_automatic": "Automat",
+	"style_starting_point": "Punct de pornire",
+	"backing_style_automatic": "Automat",
 	"backing_section_times": "De câte ori se cântă",
 	"backing_swing": "Swing %1$s",
-	"groove_songs_plays_in": "Stilul cântecului · se aude în %1$s"
+	"style_songs_plays_in": "Stilul de acompaniament al cântecului · se aude în %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "major",

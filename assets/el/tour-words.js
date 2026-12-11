@@ -26,7 +26,8 @@ CAMPFIRE.ui = {
 	"share_create": "Δημιουργία συνδέσμου",
 	"share_copy": "Αντιγραφή συνδέσμου",
 	"backing_add_track": "Προσθήκη καναλιού",
-	"backing_groove": "Στιλ",
+	"backing_style": "Στιλ συνοδείας",
+	"backing_styles": "Στιλ",
 	"backing_chart": "Συγχορδίες",
 	"backing_pad": "Ηχητικό χαλί",
 	"backing_keys": "Πλήκτρα",
@@ -111,11 +112,11 @@ CAMPFIRE.ui = {
 		"other": "%1$s σεντ"
 	},
 	"backing_no_backing": "Χωρίς συνοδεία",
-	"groove_starting_point": "Σημείο εκκίνησης",
-	"backing_groove_automatic": "Αυτόματος",
+	"style_starting_point": "Σημείο εκκίνησης",
+	"backing_style_automatic": "Αυτόματος",
 	"backing_section_times": "Φορές που παίζεται",
 	"backing_swing": "Swing %1$s",
-	"groove_songs_plays_in": "Στιλ του τραγουδιού · παίζει σε: %1$s"
+	"style_songs_plays_in": "Στιλ συνοδείας του τραγουδιού · παίζει σε: %1$s"
 };
 CAMPFIRE.scaleNames = {
 	"major": "ματζόρε",
