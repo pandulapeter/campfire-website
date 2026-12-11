@@ -175,8 +175,9 @@ HEAD (never its own checkout), with the app's repository next to this one or nam
 ./tour-sound.sh ../Campfire
 ```
 
-`tour-sound/TourBackingExport.kt` runs in `presentation/music`: the song, with each 3/4 built-in groove (Waltz and Waltz
-ballad) as its own, is played through `SongBackingPlayback`, as the song page's play button does, at the 12 transpositions
+`tour-sound/TourBackingExport.kt` runs in `presentation/music`: the song, with its own groove (Arpeggio Pad, from the owner's library, kept in
+`tour-sound/arpeggio-pad.cho` and listed first, so the tour plays it unless another is picked) and then each 3/4 built-in
+groove (Waltz and Waltz ballad) as its own, is played through `SongBackingPlayback`, as the song page's play button does, at the 12 transpositions
 from −5 to +6, and the backing it arranges is written out as text. `tour-sound/TourSoundRender.kt` runs in
 `libs/metronome/implementation`, whose engine is internal to that module: it plays each through `MetronomeEngine` into a
 `FakeAudioOutput`, as the engine's tests do, and keeps the second pass of the loop with a second either side of it,
@@ -184,7 +185,7 @@ and renders the click's accented and plain beats at 30 BPM. The loops are encode
 200 KB each; the clicks stay WAV, a fifth of a second each. The renders are the same every time.
 
 `tour.js` fetches only what is pressed: the loop of the groove and transposition on screen, played from its padding's end
-and looped over exactly its 8 bars, so it repeats seamlessly whatever delay the decoder adds; a transposition outside
+and looped over exactly its 16 bars, the verse's chords, so it repeats seamlessly whatever delay the decoder adds; a transposition outside
 the 12 uses the one an octave away. The playhead starts once the loop has arrived. The click is scheduled on the audio
 clock at the metronome's tempo, its first beat accented. Edits to the Groovebox's steps are drawn but not heard. Run
 `tour-sound.sh` again after the app changes how its backing or click sounds, or the tour's song or grooves.

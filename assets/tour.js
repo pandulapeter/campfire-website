@@ -111,7 +111,8 @@ function qrSVG(text) {
 	var amazing = parseSong(CAMPFIRE.songs.amazingGrace), meta = amazing.meta;
 	function sections(kind) { return amazing.sections.filter(function (s) { return s.kind === kind; }); }
 	var verses = sections("verse").map(function (s) { return s.lines.filter(function (l) { return l.trim(); }); });
-	// The grid's bars as written, |: G . . | G7 . . | C . G | Em D . :| x2: each bar its beats, a dot holding the chord before.
+	// The grid's bars as written, the verse's four lines of four (| G . . | G7 . . | C . . | G . . | …), or a repeated
+	// run such as |: G . . | D . . :| x2: each bar its beats, a dot holding the chord before.
 	var gridLine = sections("grid")[0].lines.join(" ");
 	var gridRepeat = +((/x(\d+)\s*$/.exec(gridLine) || [0, 1])[1]);
 	var gridBars = gridLine.replace(/x\d+\s*$/, "").replace(/[:|]+/g, "|").split("|").map(function (b) { return b.trim(); }).filter(Boolean).map(function (b) { return b.split(/\s+/); });

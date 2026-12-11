@@ -98,16 +98,6 @@ def directives(text):
 
 
 amazing = (library / "songs/john_newton-amazing_grace.cho").read_text()
-# The library's copy holds the first two verses. The hymn's other four (Newton's third to fifth, 1779, and the verse
-# sung last since 1829, all public domain) are added in the same chords, so the song fills a screen as a long one does.
-assert amazing.rstrip().endswith("{end_of_verse}")
-more_verses = [
-	["Through [G]many [G7]dangers, [C]toils, and [G]snares", "I have already [D]come;", "'Tis [G]grace hath [G7]brought me [C]safe thus [G]far,", "And [Em]grace will [D]lead me [G]home."],
-	["The [G]Lord has [G7]promised [C]good to [G]me,", "His word my hope se[D]cures;", "He [G]will my [G7]shield and [C]portion [G]be", "As [Em]long as [D]life en[G]dures."],
-	["Yea, [G]when this [G7]flesh and [C]heart shall [G]fail,", "And mortal life shall [D]cease,", "I [G]shall pos[G7]sess, with[C]in the [G]veil,", "A [Em]life of [D]joy and [G]peace."],
-	["When [G]we've been [G7]there ten [C]thousand [G]years,", "Bright shining as the [D]sun,", "We've [G]no less [G7]days to [C]sing God's [G]praise", "Than [Em]when we'd [D]first be[G]gun."],
-]
-amazing = amazing.rstrip() + "".join("\n\n{start_of_verse}\n" + "\n".join(verse) + "\n{end_of_verse}" for verse in more_verses) + "\n"
 home_on_the_range = (resources / "files/demo/traditional_american-home_on_the_range_my_western_home.cho").read_text()
 rising_sun = (resources / "files/demo/traditional_american-house_of_the_rising_sun.cho").read_text()
 
@@ -200,16 +190,20 @@ setlist = {"title": setlist["title"], "description": setlist.get("description", 
            "songs": [by_file[entry["file"]][:5] + [by_file[entry["file"]][8], directives((library / "songs" / entry["file"]).read_text()).get("duration", "")] for entry in setlist["songs"]]}
 
 
-# ---------- Backing styles, in the order the app offers them ----------
-order = re.findall(r'^\s+"([\w-]+)",$', (app / "presentation/music/src/commonMain/kotlin/com/pandulapeter/campfire/presentation/ui/backing/BuiltInBackingStyles.kt").read_text(), re.M)
-styles = []
-for style_id in order:
-	text = (resources / "files/backing" / (style_id + ".cho")).read_text()
+# ---------- Backing styles: Amazing Grace's own groove, then the built-in ones in the order the app offers them ----------
+# The song's groove, Arpeggio Pad, is the one in the owner's library, kept in tour-sound/ as tour-sound.sh renders it too.
+# It comes first, so the tour plays it unless another is picked.
+def style(style_id, text):
 	# A groove's head line, as the app writes it now and as it wrote it before grooves became blocks.
 	head = re.search(r'\{x_campfire_(?:start_of_groove|groove|style): (?:label|name)="(.*?)" time="(.*?)"(?: swing="(.*?)")?[^}]*\}', text)
 	assert head, "No groove in " + style_id + ".cho"
 	tracks = [[header.strip(), steps.strip()] for header, steps in re.findall(r"\{x_campfire_track:\s*([^:]+):\s*(.*?)\}", text)]
-	styles.append({"id": style_id, "name": head[1], "time": head[2], "swing": head[3], "tracks": tracks})
+	return {"id": style_id, "name": head[1], "time": head[2], "swing": head[3], "tracks": tracks}
+
+
+order = re.findall(r'^\s+"([\w-]+)",$', (app / "presentation/music/src/commonMain/kotlin/com/pandulapeter/campfire/presentation/ui/backing/BuiltInBackingStyles.kt").read_text(), re.M)
+styles = [style("arpeggio-pad", (here / "tour-sound/arpeggio-pad.cho").read_text())]
+styles += [style(style_id, (resources / "files/backing" / (style_id + ".cho")).read_text()) for style_id in order]
 
 
 # ---------- Guitar chord shapes: every shape of every chord the tour could need ----------
