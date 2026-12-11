@@ -298,6 +298,8 @@ html, body { overflow-x: clip; }
 @media (min-width: 861px) {
 	.chapter.walked { min-height: calc(100vh + (var(--n) - 1) * 50vh); }
 	.chapter.walked:last-child { min-height: calc(88vh - var(--header) + (var(--n) - 1) * 50vh); }
+	/* The next chapter pushes the text up with a gap between the two, which the stuck text does not enter. */
+	.chapter.walked:not(:last-child) { padding-bottom: 160px; }
 	/* Where it stops is worked out from its height (tour.js). */
 	.chapter.walked > .stick { display: flex; flex-direction: column; position: sticky; }
 	.stick.measured { display: flex; flex-direction: column; }
