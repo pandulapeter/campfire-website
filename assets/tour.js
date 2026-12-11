@@ -942,7 +942,7 @@ function qrSVG(text) {
 		if (key === "editor" && tab === "parts") return { key: "parts", target: screen.querySelector(".ed .ae-intro"), html: '<p class="loupe-label">' + UI.backing_section_times + '</p><div class="loupe-row">' + lbtn("rep-", "−") + '<span class="lval">' + esc(UI.song_editor_section_intro) + '<small>' + ui("backing_section_passes", edRepeat) + '</small></span>' + lbtn("rep+", "+") + '</div>' };
 		if (key === "editor" && tab === "styles") return { key: "styles", target: screen.querySelector(".ed .ae-style"), wide: true, html: '<p class="loupe-label">' + UI.backing_style + ' · ' + esc(UI.song_editor_section_intro) + '</p><div class="lchips">' + edStyles().map(function (name, i) { return '<button type="button" data-act="style" data-i="' + i + '" aria-pressed="' + (i === edStyle) + '">' + esc(name) + '</button>'; }).join("") + '</div>' };
 		if (key === "editor" && tab === "sync") return { key: "sync", target: $("ed-save"), html: '<p class="loupe-label">' + word("sync-try") + '</p><div class="loupe-row">' + lbtn("sync", UI.save, "primary") + '</div>' };
-		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">' + word("drag") + '</p><div class="ld-line" id="ld-line"></div><div class="ld-foot"><button type="button" class="lbtn primary" id="ld-save">' + UI.save + '</button></div>', bind: bindEditor };
+		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">' + word("drag") + '</p><div class="ld-line" id="ld-line"></div>', bind: bindEditor };
 		if (key === "read") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">' + UI.song_details_text_size + '</p><div class="loupe-row">' + lbtn("size-", "A−") + '<span class="lval" id="lv">' + Math.round(textSizes[sizeIndex] * 100) + '%<small>' + textCols() + '</small></span>' + lbtn("size+", "A+") + '</div>' };
 		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">' + word("transpose") + '</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">' + ui("song_details_dock_key_short", '<b>' + keyName(spell(keyIndex())) + '</b>') + '<small>' + (offset ? word("written-in", { key: keyName(meta.key) }) : word("as-written")) + '</small></span>' + lbtn("key+", "+") + '</div>' +
 			'<p class="loupe-label" style="margin-top:14px">' + word("chords-as") + '</p><div class="lchips three">' + notations.map(function (n) { return '<button type="button" data-act="notation" data-n="' + n[0] + '" aria-pressed="' + (n[0] === chordNotation) + '">' + n[1] + '</button>'; }).join("") + '</div>' };
@@ -1041,12 +1041,9 @@ function qrSVG(text) {
 	function followLoupe(ms) { var end = performance.now() + ms; (function f() { placeLoupe(); placeCard(); if (performance.now() < end) requestAnimationFrame(f); }()); }
 
 	// The editor's line in the loupe, drawn larger. As in the app, a chord at rest is plain text; dragging it hides it where it
-	// was and carries a chip under the pointer, and on release it jumps to the nearest letter. Save sends the line to the phone.
+	// was and carries a chip under the pointer, and on release it jumps to the nearest letter.
 	function bindEditor() {
 		var line = $("ld-line"), floating = null;
-		function hint() {
-			$("ld-save").disabled = lineSource(edLine) === edSaved;
-		}
 		function place() {
 			line.innerHTML = edLine.text.split("").map(function (ch, i) { return '<span class="ch" data-i="' + i + '">' + esc(ch) + '</span>'; }).join("") + '<span class="ch end"></span>';
 			var chars = [].slice.call(line.querySelectorAll(".ch"));
@@ -1058,7 +1055,7 @@ function qrSVG(text) {
 				line.appendChild(el);
 				drag(el, c, chars);
 			});
-			hint(); renderEdLine(); requestAnimationFrame(placeLoupe);
+			renderEdLine(); requestAnimationFrame(placeLoupe);
 		}
 		function nearest(x, chars) {
 			var best = 0, bd = 1e9;
@@ -1083,7 +1080,6 @@ function qrSVG(text) {
 				el.addEventListener("pointermove", move); el.addEventListener("pointerup", up); el.addEventListener("pointercancel", up);
 			});
 		}
-		$("ld-save").addEventListener("click", function () { saveEdit(); hint(); });
 		requestAnimationFrame(place);
 	}
 
