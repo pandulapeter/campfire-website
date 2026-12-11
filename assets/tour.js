@@ -273,7 +273,7 @@ function qrSVG(text) {
 	// ---------- The things songs come in from ----------
 	function webHTML() {
 		var song = "[Verse 1]\n" + verses[0].map(function (l) { return overLyrics(esc(l), true); }).join("\n");
-		return '<div class="web" id="src-web"><div class="br-top browser-only"><span class="dots"><i></i><i></i><i></i></span><div class="url"><span>chords-and-tabs.example/t/john-newton/amazing-grace</span><b class="copied-tag">' + word("copied") + '</b></div></div>' +
+		return '<div class="web" id="src-web"><div class="br-top browser-only"><span class="dots"><i></i><i></i><i></i></span><div class="url"><span>chords-and-tabs.example/t/john-newton/amazing-grace</span></div></div>' +
 			'<div class="wp"><div class="wp-head junk" style="--rot:-2deg"><span class="wp-logo">chords-and-tabs.example</span><span class="n"></span><span class="n"></span><span class="s"></span></div>' +
 			'<div class="ad leader junk" style="--rot:3deg">Ad · 970 × 90</div>' +
 			'<div class="wp-main"><div><div class="crumbs junk">Home › Tabs › J › ' + esc(meta.artist) + '</div><h1 class="wp-title">AMAZING GRACE Chords (ver 3)</h1>' +
@@ -286,8 +286,8 @@ function qrSVG(text) {
 	}
 	var sources = {
 		web: { label: word("source-web"), song: [meta.title, meta.artist, meta.key], edit: { title: meta.title, artist: meta.artist, key: meta.key, parts: songParts(amazing) }, html: function () { return '<div class="src-win">' + webHTML() + '</div>'; } },
-		clip: { label: word("source-clip"), song: ["Scarborough Fair", "Traditional", "Am"], edit: { title: "Scarborough Fair", artist: "Traditional", key: "Am", parts: [[UI.song_editor_section_verse + " 1", ["[Am]Are you going to [G]Scarborough [Am]Fair?", "[C]Parsley, [Am]sage, rose[D]mary, and [Am]thyme;", "Re[Am]member me to [C]one who lives [G]there,", "She [Am]once was a [G]true love of [Am]mine."]]] }, html: function () {
-			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>' + word("notes") + '</span></div><b class="src-copied">' + word("copied") + '</b><pre class="src-text" id="clip-text">Scarborough Fair\n\nAm             G        Am\nAre you going to Scarborough Fair?\nC        Am   D     Am\nParsley, sage, rosemary, and thyme;\nAm          C         G\nRemember me to one who lives there,\n Am      G        Am\nShe once was a true love of mine.</pre></div>'; } },
+		clip: { label: word("source-clip"), song: ["Scarborough Fair", "Traditional", "Am"], edit: { title: "Scarborough Fair", artist: "Traditional", key: "Am", parts: [[UI.song_editor_section_verse + " 1", ["[Am]Are you going to [G]Scarborough [Am]Fair?", "[C]Parsley, [Am]sage, rose[D]mary and [Am]thyme", "Re[Am]member me to [C]one who lives [G]there", "He [Am]once was a [G]true love of [Am]mine"]], [UI.song_editor_section_verse + " 2", ["[Am]Tell him to make me a [G]cambric [Am]shirt", "[C]Parsley, [Am]sage, rose[D]mary and [Am]thyme", "With[Am]out no seams nor [C]needle [G]work", "Then [Am]he'll be a [G]true love of [Am]mine"]], [UI.song_editor_section_verse + " 3", ["[Am]Have him wash it in [G]yonder dry [Am]well", "[C]Parsley, [Am]sage, rose[D]mary and [Am]thyme", "Where [Am]ne'er a drop of [C]water e'er [G]fell", "And then [Am]he'll be a [G]true love of [Am]mine"]], [UI.song_editor_section_verse + " 4", ["[Am]Tell him to find me an [G]acre of [Am]land", "[C]Parsley, [Am]sage, rose[D]mary and [Am]thyme", "Be[Am]tween salt water [C]and the sea [G]strands", "Then [Am]he'll be a [G]true love of [Am]mine"]], [UI.song_editor_section_verse + " 5", ["[Am]Tell him to reap it with a [G]sickle of [Am]leather", "[C]Parsley, [Am]sage, rose[D]mary and [Am]thyme", "And [Am]gather it all in a [C]bunch of [G]heather", "Then [Am]he'll be a [G]true love of [Am]mine"]], [UI.song_editor_section_verse + " 6", ["[Am]Are you going to [G]Scarborough [Am]Fair?", "[C]Parsley, [Am]sage, rose[D]mary and [Am]thyme", "Re[Am]member me to [C]one who lives [G]there", "He [Am]once was a [G]true love of [Am]mine"]]] }, html: function () {
+			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>' + word("notes") + '</span></div><pre class="src-text" id="clip-text">Scarborough Fair\n\nAm             G        Am\nAre you going to Scarborough Fair?\nC        Am   D    Am\nParsley, sage, rosemary and thyme\nAm          C         G\nRemember me to one who lives there\n Am      G        Am\nHe once was a true love of mine</pre></div>'; } },
 		doc: { label: word("source-doc"), file: "house-of-the-rising-sun.pdf", song: [risingSun.meta.title, risingSun.meta.artist, risingSun.meta.key], edit: { title: risingSun.meta.title, artist: risingSun.meta.artist, key: risingSun.meta.key, tempo: risingSun.meta.tempo, time: risingSun.meta.time, parts: songParts(risingSun) }, html: function () {
 			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>house-of-the-rising-sun.pdf</span></div><div class="src-pdf"><h6>' + esc(risingSun.meta.title) + '</h6><small>' + esc(risingSun.meta.artist) + ' · ' + risingSun.meta.time + '</small>' + firstVerse(risingSun).map(function (l) { return "<p>" + overLyrics(esc(l), true) + "</p>"; }).join("") + '</div></div>'; } },
 		cho: { label: word("source-cho"), song: [homeOnTheRange.meta.title, homeOnTheRange.meta.artist, homeOnTheRange.meta.key], edit: { title: homeOnTheRange.meta.title, artist: homeOnTheRange.meta.artist, key: homeOnTheRange.meta.key, tempo: homeOnTheRange.meta.tempo, time: homeOnTheRange.meta.time, parts: songParts(homeOnTheRange) }, html: function () {
@@ -304,6 +304,9 @@ function qrSVG(text) {
 		c.innerHTML = '<p class="src-label">' + sources[key].label + '</p>' + sources[key].html();
 		col.appendChild(c); cards[key] = c;
 	});
+	// What was copied, said by a toast over the page, the device, and the window alike, as a system says it.
+	var toast = d.createElement("div"); toast.className = "toast"; toast.setAttribute("aria-hidden", "true"); col.appendChild(toast);
+	function showToast(text) { toast.innerHTML = APP.icon("duplicate") + '<span>' + text + '</span>'; toast.classList.add("on"); }
 	var cursor = d.createElement("div"); cursor.className = "cursor"; cursor.setAttribute("aria-hidden", "true"); cursor.innerHTML = cursorIcon; col.appendChild(cursor);
 
 	// ---------- The visual editor (feature-song-editor's Visual pane) ----------
@@ -344,11 +347,11 @@ function qrSVG(text) {
 		return h + '<span class="ae-add">' + APP.icon("add") + UI.visual_add_line + '</span></div>';
 	}
 	// The editor's app bar and the row under it: the key's stepper and the three panes, Visual picked.
-	function edBar(lead, title, artist, cover, ids) {
+	function edBar(lead, title, artist, cover) {
 		return '<div class="ae-bar"><span class="ap-ib">' + APP.icon(lead) + '</span><span class="ap-cover" style="background-image:url(' + cover + ')"></span>' +
 			'<span class="ap-title"><b>' + esc(title) + APP.icon("expand", "chev") + '</b><span>' + esc(artist) + '</span></span>' +
-			'<span class="ap-ib off"' + (ids ? ' id="ed-undo"' : '') + ' title="' + UI.song_editor_undo + '">' + APP.icon("undo") + '</span><span class="ap-ib off" title="' + UI.song_editor_redo + '">' + APP.icon("redo") + '</span>' +
-			'<span class="ap-ib' + (ids ? ' off" id="ed-save"' : '" id="im-save"') + ' title="' + UI.save + '">' + APP.icon("save") + '</span>' +
+			'<span class="ap-ib off" id="ed-undo" title="' + UI.song_editor_undo + '">' + APP.icon("undo") + '</span><span class="ap-ib off" title="' + UI.song_editor_redo + '">' + APP.icon("redo") + '</span>' +
+			'<span class="ap-ib off" id="ed-save" title="' + UI.save + '">' + APP.icon("save") + '</span>' +
 			'<span class="ap-ib ae-wide">' + APP.icon("search") + '</span><span class="ap-ib ae-wide">' + APP.icon("find_replace") + '</span><span class="ap-ib">' + APP.icon("more") + '</span></div>';
 	}
 	function edControls(key, id) {
@@ -361,7 +364,7 @@ function qrSVG(text) {
 	}
 	function editorHTML() {
 		var intro = UI.song_editor_section_intro;
-		var h = '<div class="ed ae">' + edBar("close", meta.title, meta.artist, songCover, true) +
+		var h = '<div class="ed ae">' + edBar("close", meta.title, meta.artist, songCover) +
 			'<div class="ae-sync" id="ed-sync"><i></i></div>' + edControls("", "ed-key") +
 			'<div class="ae-main"><div class="ae-body">' +
 			'<div class="ae-phone">' + edTransport() + '<p class="ae-label">' + UI.backing_groove + '</p><div class="ae-chips"><span class="ae-chip">' + APP.icon("backing") + '</span><span class="ae-new">' + APP.icon("add") + '</span></div></div>' +
@@ -1112,9 +1115,8 @@ function qrSVG(text) {
 	// ---------- Chapter 1: songs coming in from everywhere, one source after another ----------
 	var srcOrder = ["doc", "web", "clip", "cho", "backup"], srcDur = { web: 10800, clip: 8700, doc: 8600, cho: 7500, backup: 9200 };
 	var importTimers = [], importRunning = false, activeCard = null, cardState = "";
-	// What the app shows of an import (feature-import-report, the song editor, and the song's preview). The Import screen
-	// while it reads or writes; a pasted song open in the editor, unsaved, with what was made of it; a file's song as a
-	// preview with its Import card.
+	// What the app shows of an import (feature-import-report and the song's preview): the Import screen while it reads or
+	// writes, then the song as a preview with its Import card.
 	function imBar(lead, title, sub, big, actions) {
 		return '<div class="ap-bar"><span class="ap-ib">' + APP.icon(lead) + '</span>' + (big ? '<span class="xs-title"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>' :
 			'<span class="ap-cover" style="background-image:url(' + coverOf(title) + ')"></span><span class="ap-title"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>') + (actions || "") + '</div>';
@@ -1123,10 +1125,6 @@ function qrSVG(text) {
 	function imProgress(title, from, phase, count) {
 		imShow(imBar("clear", title, ui("import_review_from", from), true) + '<div class="im-prog"><b id="im-phase" style="font-weight:400">' + phase + '</b><i id="im-barx"' + (count ? "" : ' class="any"') + '></i>' +
 			(count ? '<small id="im-count"></small><span id="im-file"></span>' : "") + '<small>' + UI.import_progress_wait + '</small></div>');
-	}
-	function imEdit(song) {
-		imShow(edBar("close", song.title, song.artist, coverOf(song.title), false) + edControls(keyName(song.key)) +
-			'<div class="ae-main"><div class="ae-body">' + song.parts.map(function (p) { return partHTML(p[0], p[1], false); }).join("") + '</div></div>');
 	}
 	// A file's song opens as the song screen does, in preview: its sections paged in columns, the dock beside them with the
 	// diagrams of its chords and its tempo, and the Import card where the pages end (ImportPreviewBar.kt).
@@ -1137,7 +1135,8 @@ function qrSVG(text) {
 			var m = /^([A-G][#b]?)([^/]*)/.exec(c), pc = m && (pitch(m[1]) + 12) % 12, shape = m && shapesOf(pc, m[2])[0];
 			return shape ? '<span class="ap-dcell"><b>' + esc(c) + '</b>' + APP.diagramSVG(shape, pc) + '</span>' : "";
 		}).join("");
-		var dots = ""; for (var i = 0; i < +song.time.split("/")[0]; i++) dots += "<i></i>";
+		// A song whose text names no tempo has the metronome's default, 120 in 4/4 (MetronomePattern.DEFAULT_BPM).
+		var dots = "", tempo = song.tempo || 120; for (var i = 0; i < +(song.time || "4/4").split("/")[0]; i++) dots += "<i></i>";
 		imShow(imBar("back", song.title, song.artist, false, '<span class="ap-key">' + keyChip(keyName(song.key)) + '</span><span class="ap-ib">' + APP.icon("more") + '</span>') +
 			'<div class="ap-main"><div class="ap-left"><div class="sv-body"><div class="sv-cols" id="im-cols">' +
 			song.parts.map(function (p) { return '<div class="sv-sec">' + sectionHead(p[0], true) + p[1].map(lyricLine).join("") + '</div>'; }).join("") +
@@ -1145,7 +1144,7 @@ function qrSVG(text) {
 			'<div class="im-card" id="im-card"><b>' + UI.import_preview_title + '</b><span class="im-btn" id="im-import">' + APP.icon("import") + UI.import_preview_import + '</span></div></div>' +
 			'<aside class="ap-panel"><div class="ap-inst"><span><b>' + UI.instrument_guitar + '</b><i></i><b class="s">' + UI.instrument_tuning_standard + '</b></span><span class="ap-round primary">' + APP.icon("tuner") + '</span></div>' +
 			'<div class="ap-diagrams">' + diagrams + '</div>' +
-			'<div class="ap-tempo"><span class="ap-tl"><b>' + ui("song_details_tempo", song.tempo) + '</b><span class="dots">' + dots + '</span></span><span class="ap-round primary pl">' + APP.icon("play") + '</span></div></aside></div>');
+			'<div class="ap-tempo"><span class="ap-tl"><b>' + ui("song_details_tempo", tempo) + '</b><span class="dots">' + dots + '</span></span><span class="ap-round primary pl">' + APP.icon("play") + '</span></div></aside></div>');
 		// The page count, once the columns are laid out.
 		setTimeout(function () {
 			var c = $("im-cols"); if (!c) return;
@@ -1157,6 +1156,7 @@ function qrSVG(text) {
 	function clearImport() {
 		importTimers.forEach(clearTimeout); importTimers = [];
 		Object.keys(cards).forEach(function (k) { cards[k].className = "src"; });
+		toast.classList.remove("on");
 		cursor.classList.remove("on");
 		lib.classList.remove("menu-open", "im-open"); $("lib-fab").classList.remove("press"); $("nm-paste").classList.remove("press");
 		srcWeb.className = "web instant"; void srcWeb.offsetWidth; srcWeb.classList.remove("instant");
@@ -1186,7 +1186,7 @@ function qrSVG(text) {
 		at(T, 50, function () { card.classList.add("on"); });
 		// What is on the clipboard goes in through the + button's menu.
 		var paste = function (t, then) {
-			at(T, t, function () { $("lib-fab").classList.add("press"); });
+			at(T, t, function () { $("lib-fab").classList.add("press"); card.classList.add("under"); });
 			at(T, t + 250, function () { $("lib-fab").classList.remove("press"); lib.classList.add("menu-open"); });
 			at(T, t + 1050, function () { $("nm-paste").classList.add("press"); });
 			at(T, t + 1350, function () { $("nm-paste").classList.remove("press"); lib.classList.remove("menu-open"); then(); });
@@ -1208,18 +1208,18 @@ function qrSVG(text) {
 			at(T, 500, function () { srcWeb.classList.add("pop1"); });
 			at(T, 900, function () { srcWeb.classList.add("pop2"); });
 			at(T, 1300, function () { srcWeb.classList.add("pop3"); });
-			at(T, 2200, function () { srcWeb.classList.add("copied"); });
-			at(T, 3000, function () { srcWeb.classList.remove("copied"); });
+			at(T, 2200, function () { srcWeb.classList.add("copied"); showToast(word("copied") + ' <b>chords-and-tabs.example/t/john-newton/amazing-grace</b>'); });
+			at(T, 3400, function () { srcWeb.classList.remove("copied"); toast.classList.remove("on"); });
 			paste(3000, function () { imProgress(UI.import_progress_reading_page, host, UI.import_progress_reading); srcWeb.classList.add("clean"); });
 			at(T, 5300, function () { cardTo("fly"); });
-			at(T, 5900, function () { imEdit(s.edit); });
-			keep(8600, "im-save");
+			at(T, 5900, function () { imPreview(s.edit); });
+			keep(8600, "im-import", true);
 		} else if (key === "clip") {
 			at(T, 900, function () { $("clip-text").innerHTML = "<mark>" + esc($("clip-text").textContent) + "</mark>"; });
-			at(T, 1700, function () { card.classList.add("copied"); });
-			at(T, 2500, function () { card.classList.remove("copied"); });
-			paste(2500, function () { cardTo("fly"); $("clip-text").textContent = $("clip-text").textContent; imEdit(s.edit); });
-			keep(6500, "im-save");
+			at(T, 1700, function () { showToast(word("copied")); });
+			at(T, 2900, function () { toast.classList.remove("on"); });
+			paste(2500, function () { cardTo("fly"); $("clip-text").textContent = $("clip-text").textContent; imPreview(s.edit); });
+			keep(6500, "im-import", true);
 		} else if (key === "doc") {
 			drop(function () { imProgress(UI.import_loading_title, s.file, UI.import_progress_reading); });
 			at(T, 3600, function () { imPreview(s.edit); });
