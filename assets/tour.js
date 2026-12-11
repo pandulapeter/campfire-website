@@ -288,9 +288,9 @@ function qrSVG(text) {
 		web: { label: word("source-web"), song: [meta.title, meta.artist, meta.key], edit: { title: meta.title, artist: meta.artist, key: meta.key, parts: songParts(amazing) }, html: function () { return '<div class="src-win">' + webHTML() + '</div>'; } },
 		clip: { label: word("source-clip"), song: ["Scarborough Fair", "Traditional", "Am"], edit: { title: "Scarborough Fair", artist: "Traditional", key: "Am", parts: [[UI.song_editor_section_verse + " 1", ["[Am]Are you going to [G]Scarborough [Am]Fair?", "[C]Parsley, [Am]sage, rose[D]mary, and [Am]thyme;", "Re[Am]member me to [C]one who lives [G]there,", "She [Am]once was a [G]true love of [Am]mine."]]] }, html: function () {
 			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>' + word("notes") + '</span></div><b class="src-copied">' + word("copied") + '</b><pre class="src-text" id="clip-text">Scarborough Fair\n\nAm             G        Am\nAre you going to Scarborough Fair?\nC        Am   D     Am\nParsley, sage, rosemary, and thyme;\nAm          C         G\nRemember me to one who lives there,\n Am      G        Am\nShe once was a true love of mine.</pre></div>'; } },
-		doc: { label: word("source-doc"), file: "house-of-the-rising-sun.pdf", song: [risingSun.meta.title, risingSun.meta.artist, risingSun.meta.key], edit: { title: risingSun.meta.title, artist: risingSun.meta.artist, key: risingSun.meta.key, parts: songParts(risingSun) }, html: function () {
+		doc: { label: word("source-doc"), file: "house-of-the-rising-sun.pdf", song: [risingSun.meta.title, risingSun.meta.artist, risingSun.meta.key], edit: { title: risingSun.meta.title, artist: risingSun.meta.artist, key: risingSun.meta.key, tempo: risingSun.meta.tempo, time: risingSun.meta.time, parts: songParts(risingSun) }, html: function () {
 			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>house-of-the-rising-sun.pdf</span></div><div class="src-pdf"><h6>' + esc(risingSun.meta.title) + '</h6><small>' + esc(risingSun.meta.artist) + ' · ' + risingSun.meta.time + '</small>' + firstVerse(risingSun).map(function (l) { return "<p>" + overLyrics(esc(l), true) + "</p>"; }).join("") + '</div></div>'; } },
-		cho: { label: word("source-cho"), song: [homeOnTheRange.meta.title, homeOnTheRange.meta.artist, homeOnTheRange.meta.key], edit: { title: homeOnTheRange.meta.title, artist: homeOnTheRange.meta.artist, key: homeOnTheRange.meta.key, parts: songParts(homeOnTheRange) }, html: function () {
+		cho: { label: word("source-cho"), song: [homeOnTheRange.meta.title, homeOnTheRange.meta.artist, homeOnTheRange.meta.key], edit: { title: homeOnTheRange.meta.title, artist: homeOnTheRange.meta.artist, key: homeOnTheRange.meta.key, tempo: homeOnTheRange.meta.tempo, time: homeOnTheRange.meta.time, parts: songParts(homeOnTheRange) }, html: function () {
 			var m = homeOnTheRange.meta, head = ["title", "artist", "key", "capo", "time"].map(function (k) { return "{" + k + ": " + m[k] + "}"; }).join("\n");
 			var verse = firstVerse(homeOnTheRange).map(function (l) { return esc(l).replace(/\[([^\]]+)\]/g, '[<span class="ch">$1</span>]'); }).join("\n");
 			return '<div class="src-win"><div class="src-bar"><i></i><i></i><i></i><span>home-on-the-range.cho</span></div><pre class="src-text"><span class="cp">' + esc(head) + '\n\n{start_of_verse: Verse 1}</span>\n' + verse + '\n<span class="cp">{end_of_verse}</span></pre></div>'; } },
@@ -1128,10 +1128,30 @@ function qrSVG(text) {
 		imShow(edBar("close", song.title, song.artist, coverOf(song.title), false) + edControls(keyName(song.key)) +
 			'<div class="ae-main"><div class="ae-body">' + song.parts.map(function (p) { return partHTML(p[0], p[1], false); }).join("") + '</div></div>');
 	}
+	// A file's song opens as the song screen does, in preview: its sections paged in columns, the dock beside them with the
+	// diagrams of its chords and its tempo, and the Import card where the pages end (ImportPreviewBar.kt).
 	function imPreview(song) {
+		var chords = [];
+		song.parts.forEach(function (p) { p[1].join(" ").replace(/\[([^\]]+)\]/g, function (_, c) { if (chords.indexOf(c) === -1) chords.push(c); }); });
+		var diagrams = chords.map(function (c) {
+			var m = /^([A-G][#b]?)([^/]*)/.exec(c), pc = m && (pitch(m[1]) + 12) % 12, shape = m && shapesOf(pc, m[2])[0];
+			return shape ? '<span class="ap-dcell"><b>' + esc(c) + '</b>' + APP.diagramSVG(shape, pc) + '</span>' : "";
+		}).join("");
+		var dots = ""; for (var i = 0; i < +song.time.split("/")[0]; i++) dots += "<i></i>";
 		imShow(imBar("back", song.title, song.artist, false, '<span class="ap-key">' + keyChip(keyName(song.key)) + '</span><span class="ap-ib">' + APP.icon("more") + '</span>') +
-			'<div class="im-body">' + song.parts.map(function (p) { return '<div class="im-sec">' + sectionHead(p[0]) + p[1].map(lyricLine).join("") + '</div>'; }).join("") + '</div>' +
-			'<div class="im-card" id="im-card"><b>' + UI.import_preview_title + '</b><span class="im-btn" id="im-import">' + APP.icon("import") + UI.import_preview_import + '</span></div>');
+			'<div class="ap-main"><div class="ap-left"><div class="sv-body"><div class="sv-cols" id="im-cols">' +
+			song.parts.map(function (p) { return '<div class="sv-sec">' + sectionHead(p[0], true) + p[1].map(lyricLine).join("") + '</div>'; }).join("") +
+			'</div><span class="sv-page" id="im-page"></span></div>' +
+			'<div class="im-card" id="im-card"><b>' + UI.import_preview_title + '</b><span class="im-btn" id="im-import">' + APP.icon("import") + UI.import_preview_import + '</span></div></div>' +
+			'<aside class="ap-panel"><div class="ap-inst"><span><b>' + UI.instrument_guitar + '</b><i></i><b class="s">' + UI.instrument_tuning_standard + '</b></span><span class="ap-round primary">' + APP.icon("tuner") + '</span></div>' +
+			'<div class="ap-diagrams">' + diagrams + '</div>' +
+			'<div class="ap-tempo"><span class="ap-tl"><b>' + ui("song_details_tempo", song.tempo) + '</b><span class="dots">' + dots + '</span></span><span class="ap-round primary pl">' + APP.icon("play") + '</span></div></aside></div>');
+		// The page count, once the columns are laid out.
+		setTimeout(function () {
+			var c = $("im-cols"); if (!c) return;
+			var g = parseFloat(getComputedStyle(c).columnGap) || 0, n = Math.max(1, Math.ceil((c.scrollWidth + g) / (c.clientWidth + g) - 0.01));
+			$("im-page").textContent = n > 1 ? "1 / " + n : "";
+		}, 60);
 	}
 	function at(list, ms, fn) { list.push(setTimeout(fn, ms)); }
 	function clearImport() {

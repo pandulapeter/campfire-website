@@ -634,7 +634,7 @@ html, body { overflow-x: clip; }
 .lib.menu-open .nm { opacity: 1; transform: none; }
 .ls-fab { transition: transform 0.15s; }
 .ls-fab.press { transform: scale(0.9); }
-.im { position: absolute; z-index: 8; inset: 0; display: flex; flex-direction: column; background: var(--background); color: var(--on-background); font-family: var(--sans); transform: translateX(100%); transition: transform 0.4s cubic-bezier(.2,0,0,1); }
+.im { --ts: 1; position: absolute; z-index: 8; inset: 0; display: flex; flex-direction: column; background: var(--background); color: var(--on-background); font-family: var(--sans); transform: translateX(100%); transition: transform 0.4s cubic-bezier(.2,0,0,1); }
 [dir="rtl"] .im { transform: translateX(-100%); }
 .lib.im-open .im { transform: none; }
 .im .ap-ib.off { opacity: 0.38; }
@@ -645,10 +645,10 @@ html, body { overflow-x: clip; }
 @keyframes imrun { from { translate: -100% 0; } to { translate: 250% 0; } }
 .im-prog small { font: 400 calc(var(--u) * 12)/calc(var(--u) * 16) var(--sans); color: var(--muted); }
 .im-prog span { font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.im-body { flex: 1; min-height: 0; overflow: hidden; padding: calc(var(--u) * 5) calc(var(--u) * 20); font: 400 calc(var(--u) * 16)/1.5 var(--sans); letter-spacing: 0.031em; columns: calc(var(--u) * 420); column-gap: calc(var(--u) * 24); }
-.device[data-shape="phone"] .im-body { columns: auto; }
-.im-sec { break-inside: avoid; margin-bottom: calc(var(--u) * 12); }
 .im-card { position: absolute; left: calc(var(--u) * 8); right: calc(var(--u) * 8); bottom: calc(var(--u) * 8); max-width: calc(var(--u) * 720); margin: 0 auto; display: flex; align-items: center; gap: calc(var(--u) * 12); padding: calc(var(--u) * 12) calc(var(--u) * 16); border-radius: calc(var(--u) * 16); background: var(--secondary-container); color: var(--on-secondary-container); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); transition: transform 0.3s, opacity 0.3s; }
+/* In a preview the card sits where the pages end, under the song and beside the dock. */
+.im .sv-cols { clip-path: inset(-100vh 0 -100vh -100vw); }
+.im .ap-left .im-card { position: static; flex: none; width: calc(100% - var(--u) * 16); margin: 0 auto calc(var(--u) * 8); box-sizing: border-box; }
 .im-card.gone { transform: translateY(120%); opacity: 0; }
 .im-card b { flex: 1; font-weight: 500; }
 .im-btn { flex: none; display: inline-flex; align-items: center; gap: calc(var(--u) * 8); height: calc(var(--u) * 40); padding: 0 calc(var(--u) * 24) 0 calc(var(--u) * 16); border-radius: calc(var(--u) * 20); background: var(--primary); color: var(--on-primary); transition: transform 0.15s; }
