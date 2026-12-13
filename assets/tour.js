@@ -1560,7 +1560,8 @@ function qrSVG(text) {
 		return own;
 	}
 	function ownMode() { return ownQuery.matches; }
-	function narrowShape() { return ownWindow().w >= 600 ? "tablet" : "phone"; }
+	// A screen wider than it is tall is never drawn with a phone's bar: its navigation is a rail, whatever its width.
+	function narrowShape() { var o = ownWindow(); return o.w >= 600 || o.w > o.h ? "tablet" : "phone"; }
 	// The room the screen is fitted into: the text column's width, and half the window's height, less the header while
 	// that stays at the top; no taller than the visitor's screen is there, so that no room is left empty above its text.
 	function dockHeight() {
@@ -1586,14 +1587,14 @@ function qrSVG(text) {
 		screenEl.style.setProperty("--logical", isOwn ? ownWindow().w : "");
 		var shape = screenEl.parentNode.dataset.shape, w = isOwn ? own.w : shapes[shape].dp, h = isOwn ? own.h : w / shapes[shape].a;
 		screenEl.dataset.dock = w >= 840 ? "panel" : h < 480 ? "one" : "rows";
-		// The navigation (NavigationChromeKind.kt): a bar under 600 dp, a rail of icons over their names, the wide rail
+		// The navigation (NavigationChromeKind.kt): a bar under 600 dp on an upright screen, a rail of icons over their names on any wider one, the wide rail
 		// where three columns of songs still fit beside it; a short window groups the tools. The Songs screen's columns
 		// (columnCountForWidth, 360 dp at the least, beside the rail and the fast scroller), which the setlists' grid shares.
-		screenEl.dataset.nav = w < 600 ? "bar" : w < 1332 ? "rail" : "xrail";
+		screenEl.dataset.nav = w < 600 && w <= h ? "bar" : w < 1332 ? "rail" : "xrail";
 		screenEl.dataset.short = h < 516 ? "1" : "";
 		// The song's bar (SongDetailsAppBarLayout.kt): under 408 dp the star goes into the menu, under 372 dp the cover goes.
 		screenEl.dataset.bar = w < 372 ? "tiny" : w < 408 ? "small" : "";
-		var rail = w < 600 ? 0 : w < 1332 ? 96 + 8 : 220 + 8, room = w - rail - 24, fitting = Math.max(1, Math.floor(room / 360));
+		var rail = w < 600 && w <= h ? 0 : w < 1332 ? 96 + 8 : 220 + 8, room = w - rail - 24, fitting = Math.max(1, Math.floor(room / 360));
 		screenEl.style.setProperty("--cols", Math.max(Math.min(fitting, 4), Math.min(Math.ceil(room / 540), fitting)));
 	}
 	function fit() {
