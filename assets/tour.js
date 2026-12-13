@@ -89,6 +89,9 @@ function qrSVG(text) {
 	var byKey = {}; chapters.forEach(function (c) { byKey[c.dataset.key] = c; });
 	// A narrow window, or a short one, as a phone held sideways is, shows the tour one chapter under another.
 	var narrowQuery = matchMedia("(max-width: 860px), (max-height: 500px)"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
+	// Which app the screen is. On a large screen worked with a mouse, the devices each chapter shows it on; anywhere else,
+	// a phone, a foldable, a tablet, or a small window, the visitor's own screen, as the app lays itself out there.
+	var ownQuery = matchMedia("(max-width: 1199px), (pointer: coarse)"), coarse = matchMedia("(pointer: coarse)");
 	function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
 	function $(id) { return d.getElementById(id); }
 	function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
@@ -998,9 +1001,9 @@ function qrSVG(text) {
 	}
 	function loupeSpec(ch) {
 		var key = ch.dataset.key, tab = ch.dataset.tab;
-		// On a narrow window the song is in its phone layout, where a tool's sheet covers the dock it opens from: the ring
+		// Where the song's dock is under it rather than beside it, a tool's sheet covers the dock it opens from: the ring
 		// then marks the same control inside the sheet. The scales sheet covers the bar of scales on every screen.
-		var covered = narrowQuery.matches;
+		var covered = screen.dataset.dock !== "panel";
 		if (key === "editor" && tab === "parts") return { key: "parts", target: screen.querySelector(".ed .ae-intro"), html: '<p class="loupe-label">' + UI.backing_section_times + '</p><div class="loupe-row">' + lbtn("rep-", "−") + '<span class="lval">' + esc(UI.song_editor_section_intro) + '<small>' + ui("backing_section_passes", edRepeat) + '</small></span>' + lbtn("rep+", "+") + '</div>' };
 		if (key === "editor" && tab === "styles") return { key: "styles", target: screen.querySelector(".ed .ae-style"), wide: true, html: '<p class="loupe-label">' + UI.backing_style + ' · ' + esc(UI.song_editor_section_intro) + '</p><div class="lchips">' + edStyles().map(function (name, i) { return '<button type="button" data-act="style" data-i="' + i + '" aria-pressed="' + (i === edStyle) + '">' + esc(name) + '</button>'; }).join("") + '</div>' };
 		if (key === "editor" && tab === "sync") return { key: "sync", target: $("ed-save"), html: '<p class="loupe-label">' + word("sync-try") + '</p><div class="loupe-row">' + lbtn("sync", UI.save, "primary") + '</div>' };
@@ -1496,7 +1499,7 @@ function qrSVG(text) {
 	});
 	// The chapter about columns has a tab for each screen. A narrow window opens it on the visitor's own kind of device, until one is picked.
 	var shapePicked = false;
-	function syncShapePills() { if (!shapePicked) setTabUI("read", narrowQuery.matches ? narrowShape() : "laptop", false); }
+	function syncShapePills() { if (!shapePicked) setTabUI("read", ownMode() ? narrowShape() : "laptop", false); }
 	byKey.read.querySelector(".tabs").addEventListener("click", function () { shapePicked = true; });
 
 	// ---------- The site's colors: Campfire's own at the top and the bottom, an accent of its own for each chapter ----------
@@ -1535,24 +1538,38 @@ function qrSVG(text) {
 	// The header's height, while it stays at the top of the window: a short window scrolls it away with the page.
 	var header = d.querySelector(".site-header");
 	function headerH() { return header && getComputedStyle(header).position !== "static" ? header.offsetHeight : 0; }
-	// On a narrow window the screen is the visitor's own: their window, a CSS pixel standing for one of the app's dp, as
-	// the app lays itself out in it, scaled down whole to the room there is, as a screenshot of it would be. Upright on a
-	// phone that is the app's phone layout, held sideways or on a small tablet its wider one. It is measured again only
-	// when the width changes, so the address bar of a phone's browser, coming and going as the page scrolls, never
-	// moves the page.
-	var own = { w: 0, h: 0 }, dockH = 0;
+	// The visitor's own screen (ownQuery): their window, a CSS pixel standing for one of the app's dp, as the app lays
+	// itself out in it, scaled down whole to the room there is, as a screenshot of it would be. Upright on a phone that is
+	// the app's phone layout, held sideways, unfolded, or on a tablet its wider ones. It is measured again only when the
+	// width changes, so the address bar of a phone's browser, coming and going as the page scrolls, never moves the page.
+	var own = { w: 0, h: 0, at: 0 }, dockH = 0;
 	function ownWindow() {
-		if (own.w !== innerWidth) { own = { w: innerWidth, h: innerHeight }; dockH = 0; }
+		if (own.at !== innerWidth) {
+			own = { w: innerWidth, h: innerHeight, at: innerWidth }; dockH = 0;
+			// On a touch screen the app has the whole screen, not the browser's share of it: the screen's size, turned as
+			// the window is, where the browser has all of its width (and not half of it, beside another app).
+			var sw = window.screen.width, sh = window.screen.height;
+			if (coarse.matches && sw && sh) {
+				var a = Math.min(sw, sh), b = Math.max(sw, sh), land = innerWidth > innerHeight;
+				if (Math.abs((land ? b : a) - innerWidth) <= 2) { own.w = land ? b : a; own.h = land ? a : b; }
+			}
+			// Where the screen stands in a column above its text, an upright one is shown held sideways: as wide as the
+			// column, it leaves the room under it to the words about it, and the app has a layout of its own for it.
+			if (narrowQuery.matches && own.h > own.w) own = { w: own.h, h: own.w, at: own.at };
+		}
 		return own;
 	}
+	function ownMode() { return ownQuery.matches; }
 	function narrowShape() { return ownWindow().w >= 600 ? "tablet" : "phone"; }
-	// The room the screen is fitted into: the text column's width, and most of the window's height upright, all of
-	// it held sideways, less the header while that stays at the top.
+	// The room the screen is fitted into: the text column's width, and half the window's height, less the header while
+	// that stays at the top; no taller than the visitor's screen is there, so that no room is left empty above its text.
 	function dockHeight() {
-		if (dockH && own.w === innerWidth) return dockH;
+		if (dockH && own.at === innerWidth) return dockH;
 		ownWindow();
 		var room = Math.max(200, innerHeight - headerH() - 24);
-		dockH = Math.round(narrowShape() === "phone" ? Math.min(clamp(innerHeight * 0.68, 300, 680), room) : room);
+		// Half the window's height at the most, so that the chapter's heading, the screen, its tabs, and the start of its
+		// text are seen together, the app scaled down whole to it.
+		dockH = Math.round(Math.min(room, Math.max(180, innerHeight * 0.5), dockWidth() * own.h / own.w));
 		return dockH;
 	}
 	// A screen's size in the room: the visitor's window ([own]), or a device of the chapter about columns, each drawn
@@ -1571,27 +1588,31 @@ function qrSVG(text) {
 		screenEl.dataset.dock = w >= 840 ? "panel" : h < 480 ? "one" : "rows";
 		// The navigation (NavigationChromeKind.kt): a bar under 600 dp, a rail of icons over their names, the wide rail
 		// where three columns of songs still fit beside it; a short window groups the tools. The Songs screen's columns
-		// (columnCountForWidth), which the setlists' grid shares.
+		// (columnCountForWidth, 360 dp at the least, beside the rail and the fast scroller), which the setlists' grid shares.
 		screenEl.dataset.nav = w < 600 ? "bar" : w < 1332 ? "rail" : "xrail";
 		screenEl.dataset.short = h < 516 ? "1" : "";
 		// The song's bar (SongDetailsAppBarLayout.kt): under 408 dp the star goes into the menu, under 372 dp the cover goes.
 		screenEl.dataset.bar = w < 372 ? "tiny" : w < 408 ? "small" : "";
-		screenEl.style.setProperty("--cols", w < 848 ? 1 : w < 1208 ? 2 : w < 1568 ? 3 : 4);
+		var rail = w < 600 ? 0 : w < 1332 ? 96 + 8 : 220 + 8, room = w - rail - 24, fitting = Math.max(1, Math.floor(room / 360));
+		screenEl.style.setProperty("--cols", Math.max(Math.min(fitting, 4), Math.min(Math.ceil(room / 540), fitting)));
 	}
 	function fit() {
-		var name = device.dataset.shape, shape = shapes[name], narrow = narrowQuery.matches, W, H, pad = narrow ? 0 : shape.pad;
-		var isOwn = narrow && device.dataset.own === "1";
+		// The visitor's own screen, and every screen on a narrow window, is drawn bare: a screen with a hairline round it,
+		// no bezel, no status bar.
+		var name = device.dataset.shape, shape = shapes[name], narrow = narrowQuery.matches, isOwn = device.dataset.own === "1", bare = narrow || isOwn;
+		var W, H, pad = bare ? 0 : shape.pad, a = isOwn ? ownWindow().w / own.h : shape.a;
+		device.dataset.bare = bare ? "1" : "";
 		logicalOf(screen, isOwn);
 		if (narrow) { var sz = narrowSize(name, isOwn); W = sz[0]; H = sz[1]; tour.style.setProperty("--dock", dockHeight() + "px"); }
-		else { W = col.clientWidth - 16; if (name === "laptop") W = W / 1.1; H = innerHeight - 73 - 104; }
+		else { W = col.clientWidth - 16; if (name === "laptop" && !isOwn) W = W / 1.1; H = innerHeight - 73 - 104; }
 		var w = W - 2 * pad, h = H - 2 * pad;
-		if (!narrow) { if (w / h > shape.a) w = h * shape.a; else h = w / shape.a; }
-		if (!narrow && w > shape.max[0]) { w = shape.max[0]; h = w / shape.a; }
-		if (!narrow && h > shape.max[1]) { h = shape.max[1]; w = h * shape.a; }
-		var bottom = name === "laptop" && !narrow ? pad * 1.6 : pad;
+		if (!narrow) { if (w / h > a) w = h * a; else h = w / a; }
+		if (!narrow && !isOwn && w > shape.max[0]) { w = shape.max[0]; h = w / shape.a; }
+		if (!narrow && !isOwn && h > shape.max[1]) { h = shape.max[1]; w = h * shape.a; }
+		var bottom = name === "laptop" && !bare ? pad * 1.6 : pad;
 		device.style.setProperty("--pad", pad + "px");
-		device.style.setProperty("--r", narrow ? "14px" : name === "laptop" ? shape.r + "px " + shape.r + "px 0 0" : shape.r + "px");
-		device.style.setProperty("--sr", (narrow ? 13 : shape.sr) + "px");
+		device.style.setProperty("--r", bare ? "14px" : name === "laptop" ? shape.r + "px " + shape.r + "px 0 0" : shape.r + "px");
+		device.style.setProperty("--sr", (bare ? 13 : shape.sr) + "px");
 		device.style.width = Math.round(w + 2 * pad) + "px";
 		device.style.height = Math.round(h + pad + bottom) + "px";
 		// A chapter's place for the screen keeps its height whatever it holds, so the tabs under it never move.
@@ -1617,7 +1638,7 @@ function qrSVG(text) {
 			copy.querySelectorAll(".layer").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
 			copy.querySelectorAll(".sheet.on, .scrim.on, .menu-open, .share-open, .im-open").forEach(function (el) { el.classList.remove("on", "menu-open", "share-open", "im-open"); });
 			var sz = narrowSize(sc[1], sc[2]), w = sz[0], h = sz[1];
-			copy.dataset.own = sc[2] ? "1" : "";
+			copy.dataset.own = sc[2] ? "1" : ""; copy.dataset.bare = "1";
 			logicalOf(copy.querySelector(".screen"), sc[2]);
 			copy.style.width = Math.round(w) + "px"; copy.style.height = Math.round(h) + "px"; copy.style.transform = "";
 		}
@@ -1696,7 +1717,7 @@ function qrSVG(text) {
 		if (!importLive && importRunning) importStop();
 		var tied = morphT >= 0.98;
 		if (active !== current) { leave(current); current = active; seat(); render(); walk(); }
-		else if (tied !== tiedWas) refreshLoupe(true);
+		else if (tied !== tiedWas) { if (ownMode() && !narrowQuery.matches) render(); else refreshLoupe(true); }
 		tiedWas = tied;
 	}
 	// While the page scrolls, the device follows on every frame, which is cheap. A change of chapter is not: it redraws the
@@ -1711,7 +1732,7 @@ function qrSVG(text) {
 		// Back at the hero nothing waits: the device has to be the hero's tablet by the time it lands there.
 		if (now !== pickedAs && morphT < 0.98) { pick(); return; }
 		if (now !== headedFor) { headedFor = now; clearTimeout(pickTimer); pickTimer = now === pickedAs ? 0 : setTimeout(pick, 90); }
-		if ((morphT >= 0.98) !== tiedWas) { tiedWas = morphT >= 0.98; refreshLoupe(true); }
+		if ((morphT >= 0.98) !== tiedWas) { tiedWas = morphT >= 0.98; if (ownMode() && !narrowQuery.matches) render(); else refreshLoupe(true); }
 	}
 	function leave(ch) {
 		if (!ch) return;
@@ -1721,9 +1742,9 @@ function qrSVG(text) {
 	}
 	function screenFor(ch) {
 		var key = ch.dataset.key, tab = ch.dataset.tab;
-		// A narrow window shows the app as it is laid out on the visitor's own screen, but for the chapter about columns and
-		// the printed page.
-		var mine = narrowQuery.matches ? narrowShape() : null;
+		// The visitor's own screen, where it is the one shown (ownQuery), but for the chapter about columns and the printed
+		// page. Beside the text it is so once the tour has begun: before that the device is the hero's tablet, leaving it.
+		var mine = ownMode() && (narrowQuery.matches || morphT >= 0.98) ? narrowShape() : null;
 		if (key === "backing") return tab === "style" ? ["style", mine || "phone", !!mine] : ["song", mine || "tablet", !!mine];
 		if (key === "share") return tab === "pdf" ? ["pdf", "tablet"] : tab === "link" ? ["song", mine || "phone", !!mine] : ["setlist", mine || "tablet", !!mine];
 		if (key === "read") return ["song", ch.dataset.shape];
@@ -1756,15 +1777,17 @@ function qrSVG(text) {
 	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; scrolled(); walk(); placeLoupe(); placeCard(); }); } }, { passive: true });
 	// A narrow window that only changes its height, as a phone's browser does while its address bar comes and goes, keeps
 	// everything where it is. Turning the phone can change its kind of screen, and with it every chapter's.
-	var sizedFor = innerWidth, kindWas = narrowQuery.matches && narrowShape();
+	var sizedFor = innerWidth, kindWas = ownMode() && narrowShape();
 	addEventListener("resize", function () {
 		if (narrowQuery.matches && innerWidth === sizedFor) return;
 		sizedFor = innerWidth; morphEnd = null;
-		var kind = narrowQuery.matches && narrowShape();
+		var kind = ownMode() && narrowShape();
 		if (kind !== kindWas) { kindWas = kind; syncShapePills(); fitTabs(); fitWalks(); render(); fillDocks(); pick(); return; }
 		fitTabs(); fitWalks(); fit(); fillDocks(); pick(); showPage(); followLoupe(700);
 	});
-	narrowQuery.addEventListener("change", function () { kindWas = narrowQuery.matches && narrowShape(); syncShapePills(); fitWalks(); seat(); render(); fillDocks(); pick(); });
+	function arranged() { kindWas = ownMode() && narrowShape(); syncShapePills(); fitWalks(); seat(); render(); fillDocks(); pick(); }
+	narrowQuery.addEventListener("change", arranged);
+	ownQuery.addEventListener("change", arranged);
 	setBpm(songTempo);
 	setTabUI("import", "web", false);
 	syncShapePills();
