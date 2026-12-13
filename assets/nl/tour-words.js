@@ -115,11 +115,25 @@ CAMPFIRE.ui = {
 	"backing_add": "Begeleiding toevoegen",
 	"backing_no_backing": "Geen begeleiding",
 	"backing_songs_style_automatic": "Begeleidingsstijl van het liedje · Automatisch",
-	"backing_sung_suggestion_action": "Zijn maten gebruiken",
+	"backing_sung_suggestion_action": "Speel ze over %1$s",
 	"style_play": "Deze stijl afspelen",
-	"backing_songs_style_automatic_note": "Er is geen begeleidingsstijl ingesteld voor het hele liedje, dus delen zonder eigen stijl spelen een eenvoudige begeleiding. Kies een begeleidingsstijl voor het liedje of begin een nieuwe.",
+	"backing_songs_style_automatic_note": "Er is geen begeleidingsstijl ingesteld voor het hele liedje, dus delen zonder eigen stijl spelen de automatische.",
 	"backing_new_style": "Nieuwe stijl",
 	"backing_style_automatic": "Automatisch",
+	"print_section_page": "Pagina",
+	"print_a4": "A4",
+	"print_letter": "Letter",
+	"print_portrait": "Staand",
+	"print_landscape": "Liggend",
+	"print_margins": "Marges",
+	"print_page_numbers": "Paginanummers",
+	"print_song_sheet": "Nummerblad",
+	"print_columns": "Kolommen",
+	"print_title": "Titel",
+	"print_metadata": "Artiest",
+	"print_key": "Toonsoort, transpositie en capo",
+	"print_tempo": "Tempo en maatsoort",
+	"print_page": "Pagina %1$d van %2$d",
 	"setlists_move_up": "Omhoog",
 	"setlists_move_down": "Omlaag",
 	"setlists_remove_song": "Uit setlist verwijderen",
@@ -129,7 +143,9 @@ CAMPFIRE.ui = {
 		"other": "%1$d delen hebben de akkoorden van %2$s"
 	},
 	"style_plays_in": "Speelt in %1$s",
-	"style_songs_plays_in": "Begeleidingsstijl van het liedje · speelt in %1$s"
+	"style_songs_plays_in": "Begeleidingsstijl van het liedje · speelt in %1$s",
+	"print_font_size": "%1$d pt",
+	"print_margin": "%1$d mm"
 };
 CAMPFIRE.scaleNames = {
 	"major": "majeur",

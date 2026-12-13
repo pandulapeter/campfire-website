@@ -115,11 +115,25 @@ CAMPFIRE.ui = {
 	"backing_add": "Añadir base",
 	"backing_no_backing": "Sin base",
 	"backing_songs_style_automatic": "Estilo de acompañamiento de la canción · Automático",
-	"backing_sung_suggestion_action": "Usar sus compases",
+	"backing_sung_suggestion_action": "Tocarlas sobre %1$s",
 	"style_play": "Reproducir este estilo",
-	"backing_songs_style_automatic_note": "No hay ningún estilo de acompañamiento para toda la canción, así que las partes sin uno propio tocan un acompañamiento sencillo. Elige un estilo de acompañamiento para la canción o empieza uno nuevo.",
+	"backing_songs_style_automatic_note": "No hay ningún estilo de acompañamiento para toda la canción, así que las partes sin uno propio tocan el automático.",
 	"backing_new_style": "Estilo nuevo",
 	"backing_style_automatic": "Automático",
+	"print_section_page": "Página",
+	"print_a4": "A4",
+	"print_letter": "Carta",
+	"print_portrait": "Vertical",
+	"print_landscape": "Horizontal",
+	"print_margins": "Márgenes",
+	"print_page_numbers": "Números de página",
+	"print_song_sheet": "Hoja de la canción",
+	"print_columns": "Columnas",
+	"print_title": "Título",
+	"print_metadata": "Artista",
+	"print_key": "Tonalidad, transposición y capo",
+	"print_tempo": "Tempo y compás",
+	"print_page": "Página %1$d de %2$d",
 	"setlists_move_up": "Subir",
 	"setlists_move_down": "Bajar",
 	"setlists_remove_song": "Quitar del repertorio",
@@ -129,7 +143,9 @@ CAMPFIRE.ui = {
 		"other": "%1$d partes tienen los acordes de %2$s"
 	},
 	"style_plays_in": "Suena en %1$s",
-	"style_songs_plays_in": "Estilo de acompañamiento de la canción · suena en %1$s"
+	"style_songs_plays_in": "Estilo de acompañamiento de la canción · suena en %1$s",
+	"print_font_size": "%1$d pt",
+	"print_margin": "%1$d mm"
 };
 CAMPFIRE.scaleNames = {
 	"major": "mayor",

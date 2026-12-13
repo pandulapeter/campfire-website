@@ -117,11 +117,25 @@ CAMPFIRE.ui = {
 	"backing_add": "Přidat doprovod",
 	"backing_no_backing": "Bez doprovodu",
 	"backing_songs_style_automatic": "Styl doprovodu písně · Automatický",
-	"backing_sung_suggestion_action": "Použít její takty",
+	"backing_sung_suggestion_action": "Zahrát je na %1$s",
 	"style_play": "Přehrát tento styl",
-	"backing_songs_style_automatic_note": "Pro celou píseň není nastaven žádný styl doprovodu, takže části bez vlastního stylu hrají jednoduchý doprovod. Vyber styl doprovodu pro píseň, nebo začni nový.",
+	"backing_songs_style_automatic_note": "Pro celou píseň není nastaven žádný styl doprovodu, takže části bez vlastního stylu hrají automatický.",
 	"backing_new_style": "Nový styl",
 	"backing_style_automatic": "Automatický",
+	"print_section_page": "Stránka",
+	"print_a4": "A4",
+	"print_letter": "Letter",
+	"print_portrait": "Na výšku",
+	"print_landscape": "Na šířku",
+	"print_margins": "Okraje",
+	"print_page_numbers": "Čísla stránek",
+	"print_song_sheet": "Text písně",
+	"print_columns": "Sloupce",
+	"print_title": "Název",
+	"print_metadata": "Interpret",
+	"print_key": "Tónina, transpozice a kapodastr",
+	"print_tempo": "Tempo a takt",
+	"print_page": "Stránka %1$d z %2$d",
 	"setlists_move_up": "Posunout nahoru",
 	"setlists_move_down": "Posunout dolů",
 	"setlists_remove_song": "Odebrat ze setlistu",
@@ -132,7 +146,9 @@ CAMPFIRE.ui = {
 		"other": "%1$d částí má akordy mřížky %2$s"
 	},
 	"style_plays_in": "Zní v částech: %1$s",
-	"style_songs_plays_in": "Styl doprovodu písně · zní v částech: %1$s"
+	"style_songs_plays_in": "Styl doprovodu písně · zní v částech: %1$s",
+	"print_font_size": "%1$d pt",
+	"print_margin": "%1$d mm"
 };
 CAMPFIRE.scaleNames = {
 	"major": "dur",

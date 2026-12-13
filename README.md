@@ -37,7 +37,7 @@ s/index.html          the landing page of a shared song or setlist link, see Sha
 assets/site.css       the one stylesheet every page shares
 assets/home.js        the placeholder of a hero screenshot that is missing, and the versions of the download section
 assets/fonts/         Inter, JetBrains Mono, and Noto Sans Hebrew, the fonts the app itself uses, as WOFF2 cut down to Latin, Cyrillic, Greek, and Hebrew, and abc2svg's music font, with their licenses
-assets/screenshots/   the screenshots of the hero's three devices, of the tour's PDF export, and of the Backing screen for the help pages, in a light and a dark version, those of the other languages in a folder per language
+assets/screenshots/   the screenshots of the hero's three devices and of the Backing screen for the help pages, in a light and a dark version, and the page of the tour's PDF export, those of the other languages in a folder per language
 assets/icon.svg       the app icon, for the header and the browser tab
 assets/peter.webp     the photo of the author in the donation card, cropped square to 480 × 480
 assets/icon-192.png   the Play Store icon (`app/android/appIcon.png` in the app's repository), for home screens
@@ -102,7 +102,8 @@ section.
 The home page draws the device frames around its screenshots in CSS, so the screenshots are taken without frames. They
 are rendered by the app's own screenshot tool (`tools/screenshots` in its repository, the set in `Website.kt`), which
 its `website-screenshots` skill copies here: `laptop-setlists`, `tablet-song`, and `phone-songs` for the hero, and
-`tablet-export` for the tour's Print to PDF tab, the one screen of the tour that is a screenshot. `tablet-backing`, the app's
+`page-export` for the tour's Print to PDF tab: the first page of the PDF alone (800 pixels wide, with no theme in its
+name, being white in both), which the tour's own Share song screen shows in its preview. `tablet-backing`, the app's
 Backing screen, is for the guide to backing tracks under `support/`, which also shows `tablet-song`, as the song files
 page does. Each is saved as WebP
 and named `<device>-<screen>-<theme>.webp`: the device is `laptop` (1200 × 753), `tablet` (1200 × 900, an iPad held
@@ -112,7 +113,7 @@ The screenshots of the other languages are in `assets/screenshots/<language>/` u
 there is shown in English, which is how a screenshot with nothing translated in it is kept: once. `og-image.jpg`
 (1200 × 630) is the preview image for links shared on social media.
 
-Every other screen of the tour is HTML that `tour.js` lays out as the app does, from what `tour-extract.py` copies out
+Every screen of the tour is HTML that `tour.js` lays out as the app does, from what `tour-extract.py` copies out
 of the app's repository, so it is transposed, resized, and played in the page. Only a window 1200 pixels wide and up, worked with a mouse, shows
 the app on drawn devices. Anywhere else (phones, foldables, tablets, and small windows) the screen is the app as it
 would look on the visitor's own screen, a CSS pixel for each of the app's dp, with its navigation, columns, and dock

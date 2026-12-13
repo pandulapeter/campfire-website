@@ -115,11 +115,25 @@ CAMPFIRE.ui = {
 	"backing_add": "Begleitung hinzufügen",
 	"backing_no_backing": "Keine Begleitung",
 	"backing_songs_style_automatic": "Begleitstil des Lieds · Automatisch",
-	"backing_sung_suggestion_action": "Seine Takte verwenden",
+	"backing_sung_suggestion_action": "Über %1$s spielen",
 	"style_play": "Diesen Stil abspielen",
-	"backing_songs_style_automatic_note": "Für das ganze Lied ist kein Begleitstil festgelegt, daher spielen Teile ohne eigenen Stil eine einfache Begleitung. Wähle einen Begleitstil für das Lied oder beginne einen neuen.",
+	"backing_songs_style_automatic_note": "Für das ganze Lied ist kein Begleitstil festgelegt, daher spielen Teile ohne eigenen Stil den automatischen.",
 	"backing_new_style": "Neuer Stil",
 	"backing_style_automatic": "Automatisch",
+	"print_section_page": "Seite",
+	"print_a4": "A4",
+	"print_letter": "Letter",
+	"print_portrait": "Hochformat",
+	"print_landscape": "Querformat",
+	"print_margins": "Ränder",
+	"print_page_numbers": "Seitenzahlen",
+	"print_song_sheet": "Songblatt",
+	"print_columns": "Spalten",
+	"print_title": "Titel",
+	"print_metadata": "Interpret",
+	"print_key": "Tonart, Transposition und Capo",
+	"print_tempo": "Tempo und Taktart",
+	"print_page": "Seite %1$d von %2$d",
 	"setlists_move_up": "Nach oben",
 	"setlists_move_down": "Nach unten",
 	"setlists_remove_song": "Aus Setlist entfernen",
@@ -129,7 +143,9 @@ CAMPFIRE.ui = {
 		"other": "%1$d Teile haben die Akkorde von %2$s"
 	},
 	"style_plays_in": "Spielt in %1$s",
-	"style_songs_plays_in": "Begleitstil des Lieds · spielt in %1$s"
+	"style_songs_plays_in": "Begleitstil des Lieds · spielt in %1$s",
+	"print_font_size": "%1$d pt",
+	"print_margin": "%1$d mm"
 };
 CAMPFIRE.scaleNames = {
 	"major": "Dur",

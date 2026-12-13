@@ -166,7 +166,7 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=fd1bd9ea">
-	<link rel="stylesheet" href="../assets/tour.css?v=f3cd6612">
+	<link rel="stylesheet" href="../assets/tour.css?v=b26405c6">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -580,8 +580,8 @@
 		</div>
 	</footer>
 </div>
-<!-- The one screen of the tour that is a screenshot, the PDF export, kept here so that each language's page names its own. It is fetched once its chapter is being read, not with the page. -->
-<template id="tour-export"><picture><source srcset="../assets/screenshots/es/tablet-export-dark.webp?v=408c56e5" media="(prefers-color-scheme: dark)"><img src="../assets/screenshots/es/tablet-export-light.webp?v=6b1523f7" alt="" loading="lazy"></picture></template>
+<!-- The one picture in the tour's screens, the page of the PDF export, kept here so that each language's page names its own. It is fetched once its chapter is being read, not with the page. -->
+<template id="tour-export"><img src="../assets/screenshots/es/page-export.webp?v=596aca6c" width="800" height="1137" alt="" loading="lazy"></template>
 <!-- The words the tour puts around its device, kept here so that localize.py translates them with the page. tour.js reads them by name and fills in what stands in braces. -->
 <template id="tour-words">
 	<span data-word="source-web">Una web de acordes</span>
@@ -628,11 +628,11 @@
 	<span data-word="metronome-start">Iniciar el metrónomo</span>
 	<span data-word="metronome-stop">Detener el metrónomo</span>
 </template>
-<script src="../assets/tour-data.js?v=2cc906b4"></script>
-<script src="../assets/es/tour-words.js?v=9d3f6093"></script>
+<script src="../assets/tour-data.js?v=f02270c0"></script>
+<script src="../assets/es/tour-words.js?v=838442fd"></script>
 <script src="../assets/tour-staves.js?v=070d3919"></script>
 <script src="../assets/tour-ui.js?v=277d6efb"></script>
-<script src="../assets/tour.js?v=2c63a3e7"></script>
+<script src="../assets/tour.js?v=bb1508f2"></script>
 <script src="../assets/home.js?v=a5589312"></script>
 </body>
 </html>

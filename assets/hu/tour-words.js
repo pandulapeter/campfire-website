@@ -115,11 +115,25 @@ CAMPFIRE.ui = {
 	"backing_add": "Kíséret hozzáadása",
 	"backing_no_backing": "Nincs kíséret",
 	"backing_songs_style_automatic": "A dal kíséretstílusa · Automatikus",
-	"backing_sung_suggestion_action": "Ütemeinek használata",
+	"backing_sung_suggestion_action": "Kísérjék őket %1$s ütemei",
 	"style_play": "E stílus lejátszása",
-	"backing_songs_style_automatic_note": "Az egész dalhoz nincs kíséretstílus beállítva, így a saját stílus nélküli részei egyszerű kíséretet játszanak. Válassz kíséretstílust a dalhoz, vagy kezdj egy újat.",
+	"backing_songs_style_automatic_note": "Az egész dalhoz nincs kíséretstílus beállítva, ezért a saját stílus nélküli részek az automatikusat játsszák.",
 	"backing_new_style": "Új stílus",
 	"backing_style_automatic": "Automatikus",
+	"print_section_page": "Oldal",
+	"print_a4": "A4",
+	"print_letter": "Letter",
+	"print_portrait": "Álló tájolás",
+	"print_landscape": "Fekvő tájolás",
+	"print_margins": "Margók",
+	"print_page_numbers": "Oldalszámok",
+	"print_song_sheet": "Dal",
+	"print_columns": "Oszlopok",
+	"print_title": "Cím",
+	"print_metadata": "Előadó",
+	"print_key": "Hangnem, transzponálás és capo",
+	"print_tempo": "Tempó és ütemmutató",
+	"print_page": "%1$d. oldal / %2$d",
 	"setlists_move_up": "Mozgatás feljebb",
 	"setlists_move_down": "Mozgatás lejjebb",
 	"setlists_remove_song": "Eltávolítás a listáról",
@@ -129,7 +143,9 @@ CAMPFIRE.ui = {
 		"other": "%1$d rész %2$s akkordjaira épül"
 	},
 	"style_plays_in": "Ezekben szól: %1$s",
-	"style_songs_plays_in": "A dal kíséretstílusa · ezekben szól: %1$s"
+	"style_songs_plays_in": "A dal kíséretstílusa · ezekben szól: %1$s",
+	"print_font_size": "%1$d pt",
+	"print_margin": "%1$d mm"
 };
 CAMPFIRE.scaleNames = {
 	"major": "dúr",

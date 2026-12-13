@@ -117,11 +117,25 @@ CAMPFIRE.ui = {
 	"backing_add": "Adaugă acompaniament",
 	"backing_no_backing": "Fără acompaniament",
 	"backing_songs_style_automatic": "Stilul de acompaniament al cântecului · Automat",
-	"backing_sung_suggestion_action": "Folosește-i măsurile",
+	"backing_sung_suggestion_action": "Cântă-le peste %1$s",
 	"style_play": "Redă acest stil",
-	"backing_songs_style_automatic_note": "Nu este setat niciun stil de acompaniament pentru tot cântecul, așa că părțile fără un stil propriu cântă un acompaniament simplu. Alege un stil de acompaniament pentru cântec sau începe unul nou.",
+	"backing_songs_style_automatic_note": "Nu este setat niciun stil de acompaniament pentru tot cântecul, așa că părțile fără un stil propriu cântă stilul automat.",
 	"backing_new_style": "Stil nou",
 	"backing_style_automatic": "Automat",
+	"print_section_page": "Pagină",
+	"print_a4": "A4",
+	"print_letter": "Letter",
+	"print_portrait": "Portret",
+	"print_landscape": "Peisaj",
+	"print_margins": "Margini",
+	"print_page_numbers": "Numere de pagină",
+	"print_song_sheet": "Cântec",
+	"print_columns": "Coloane",
+	"print_title": "Titlu",
+	"print_metadata": "Artist",
+	"print_key": "Tonalitate, transpunere și capodastru",
+	"print_tempo": "Tempo și măsură",
+	"print_page": "Pagina %1$d din %2$d",
 	"setlists_move_up": "Mută în sus",
 	"setlists_move_down": "Mută în jos",
 	"setlists_remove_song": "Elimină din listă",
@@ -132,7 +146,9 @@ CAMPFIRE.ui = {
 		"other": "%1$d de părți au acordurile din %2$s"
 	},
 	"style_plays_in": "Se aude în %1$s",
-	"style_songs_plays_in": "Stilul de acompaniament al cântecului · se aude în %1$s"
+	"style_songs_plays_in": "Stilul de acompaniament al cântecului · se aude în %1$s",
+	"print_font_size": "%1$d pt",
+	"print_margin": "%1$d mm"
 };
 CAMPFIRE.scaleNames = {
 	"major": "major",

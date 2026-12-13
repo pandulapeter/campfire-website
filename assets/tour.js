@@ -551,13 +551,17 @@ function qrSVG(text) {
 			item("export", UI.share_or_export, "xm-share") + item("delete", UI.songs_delete_song) +
 			'<span class="xm-foot">' + UI.song_details_text_size + '<span class="cs-step">' + APP.icon("subtract") + '<b>100%</b>' + APP.icon("add") + '</span></span></div>';
 	}
+	function shareCard(title, text, on) { return '<div class="xs-card' + (on ? " on" : "") + '"><span><b>' + title + '</b><small>' + text + '</small></span><i>' + (on ? APP.icon("check") : "") + '</i></div>'; }
+	function shareBar() {
+		return '<div class="ap-bar xs-bar"><span class="ap-ib">' + APP.icon("clear") + '</span>' +
+			'<span class="xs-title"><b>' + UI.songs_share_song + '</b><span>' + esc(UI.songs_artist_and_title.replace("%1$s", meta.artist).replace("%2$s", meta.title)) + '</span></span>' +
+			'<span class="ap-ib xs-send">' + APP.icon("share") + '</span></div>';
+	}
 	function shareHTML() {
-		var card = function (title, text, on) { return '<div class="xs-card' + (on ? " on" : "") + '"><span><b>' + title + '</b><small>' + text + '</small></span><i>' + (on ? APP.icon("check") : "") + '</i></div>'; };
+		var card = shareCard;
 		var row = function (ic, label) { return '<div class="xs-row">' + APP.icon(ic) + label + '</div>'; };
 		var day = new Date().toLocaleDateString(language, { day: "numeric", month: "long" });
-		return '<div class="xs" id="xs" data-state="idle"><div class="ap-bar xs-bar"><span class="ap-ib">' + APP.icon("clear") + '</span>' +
-			'<span class="xs-title"><b>' + UI.songs_share_song + '</b><span>' + esc(UI.songs_artist_and_title.replace("%1$s", meta.artist).replace("%2$s", meta.title)) + '</span></span>' +
-			'<span class="ap-ib xs-send">' + APP.icon("share") + '</span></div>' +
+		return '<div class="xs" id="xs" data-state="idle">' + shareBar() +
 			'<div class="xs-list" id="xs-list"><p class="xs-sec">' + UI.print_format + '</p><div class="xs-cards">' +
 			card(UI.print_format_link, UI.print_format_link_description, true) + card(UI.print_format_chordpro, UI.print_format_chordpro_description) + card(UI.print_format_pdf, UI.print_format_pdf_description) + '</div>' +
 			'<p class="xs-msg">' + esc(UI.share_not_shared_song) + '</p>' +
@@ -565,6 +569,24 @@ function qrSVG(text) {
 			'<div class="xs-shared"><div class="xs-qr" id="qr-small">' + qrSVG(SHARE_LINK) + '</div><p class="xs-url">' + esc(SHARE_LINK) + '</p><p class="xs-on">' + ui("share_shared_on", day) + '</p>' +
 			'<div class="xs-rows">' + row("save", UI.share_save_qr_code) + row("delete", UI.share_stop) + '</div></div></div>' +
 			'<span class="xs-fab" id="xs-fab"><span class="mk">' + APP.icon("link") + UI.share_create + '</span><span class="cp">' + APP.icon("duplicate") + UI.share_copy + '</span></span></div>';
+	}
+
+	// The same screen with PDF chosen (PdfOptions.kt, PrintPanes.kt, PageButtons.kt), as it opens on a tablet for a song
+	// with every option ticked: the page's and the song sheet's options in their column, and beside them the preview's
+	// first page under its page buttons, which is the one picture in it, of the page the app prints (page-export.webp).
+	function pdfHTML() {
+		var sec = function (label) { return '<p class="xs-sec">' + label + '</p>'; };
+		var seg = function (on, off) { return '<div class="xp-seg"><span class="on">' + APP.icon("check") + on + '</span><span>' + off + '</span></div>'; };
+		var step = function (label, less, value, more) { return '<div class="xp-row">' + label + '<span class="cs-step">' + APP.icon(less) + '<b>' + value + '</b>' + APP.icon(more) + '</span></div>'; };
+		var check = function (label) { return '<div class="xp-check"><i>' + APP.icon("check") + '</i>' + label + '</div>'; };
+		return '<div class="xs xp">' + shareBar() + '<div class="xp-body"><div class="xp-opts">' + sec(UI.print_format) + '<div class="xs-cards">' +
+			shareCard(UI.print_format_link, UI.print_format_link_description) + shareCard(UI.print_format_chordpro, UI.print_format_chordpro_description) + shareCard(UI.print_format_pdf, UI.print_format_pdf_description, true) + '</div>' +
+			sec(UI.print_section_page) + seg(UI.print_a4, UI.print_letter) + seg(UI.print_portrait, UI.print_landscape) +
+			step(UI.song_details_text_size, "text_decrease", ui("print_font_size", 12), "text_increase") + step(UI.print_margins, "subtract", ui("print_margin", 15), "add") + check(UI.print_page_numbers) +
+			sec(UI.print_song_sheet) + step(UI.print_columns, "subtract", 2, "add") + [UI.print_title, UI.print_metadata, UI.print_key, UI.print_tempo].map(check).join("") + '</div>' +
+			'<div class="xp-view"><span class="xp-pages">' + APP.icon("previous", "off") + '<b>' + UI.print_page.replace("%1$d", 1).replace("%2$d", 2) + '</b>' + APP.icon("next") + '</span>' +
+			'<span class="xp-page">' + $("tour-export").innerHTML + '</span></div></div>' +
+			'<span class="xs-fab"><span>' + APP.icon("save") + UI.save + '</span></span></div>';
 	}
 
 	// The Setlists screen with one setlist's songs (SetlistList.kt, SetlistSummary.kt, SetlistSongRow.kt), as the store
@@ -682,7 +704,7 @@ function qrSVG(text) {
 		refreshLoupe(true);
 	}
 
-	var layers = { lib: libHTML(), editor: editorHTML(), song: songHTML(), setlist: setlistHTML(), pdf: $("tour-export").innerHTML, style: styleHTML() };
+	var layers = { lib: libHTML(), editor: editorHTML(), song: songHTML(), setlist: setlistHTML(), pdf: pdfHTML(), style: styleHTML() };
 	Object.keys(layers).forEach(function (key) {
 		var el = d.createElement("div");
 		el.className = "layer"; el.dataset.screen = key; el.innerHTML = layers[key];

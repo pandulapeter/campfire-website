@@ -116,11 +116,25 @@ CAMPFIRE.ui = {
 	"backing_add": "Ajouter un accompagnement",
 	"backing_no_backing": "Sans accompagnement",
 	"backing_songs_style_automatic": "Style d’accompagnement de la chanson · Automatique",
-	"backing_sung_suggestion_action": "Utiliser ses mesures",
+	"backing_sung_suggestion_action": "Les jouer sur %1$s",
 	"style_play": "Jouer ce style",
-	"backing_songs_style_automatic_note": "Aucun style d’accompagnement n’est défini pour toute la chanson, donc les parties sans style à elles jouent un accompagnement simple. Choisis un style d’accompagnement pour la chanson, ou commences-en un nouveau.",
+	"backing_songs_style_automatic_note": "Aucun style d’accompagnement n’est défini pour toute la chanson, donc les parties sans style à elles jouent le style automatique.",
 	"backing_new_style": "Nouveau style",
 	"backing_style_automatic": "Automatique",
+	"print_section_page": "Page",
+	"print_a4": "A4",
+	"print_letter": "Lettre US",
+	"print_portrait": "Portrait",
+	"print_landscape": "Paysage",
+	"print_margins": "Marges",
+	"print_page_numbers": "Numéros de page",
+	"print_song_sheet": "Fiche de la chanson",
+	"print_columns": "Colonnes",
+	"print_title": "Titre",
+	"print_metadata": "Artiste",
+	"print_key": "Tonalité, transposition et capo",
+	"print_tempo": "Tempo et mesure",
+	"print_page": "Page %1$d sur %2$d",
 	"setlists_move_up": "Monter",
 	"setlists_move_down": "Descendre",
 	"setlists_remove_song": "Retirer de la setlist",
@@ -130,7 +144,9 @@ CAMPFIRE.ui = {
 		"other": "%1$d parties ont les accords de %2$s"
 	},
 	"style_plays_in": "Joué dans %1$s",
-	"style_songs_plays_in": "Style d’accompagnement de la chanson · joué dans %1$s"
+	"style_songs_plays_in": "Style d’accompagnement de la chanson · joué dans %1$s",
+	"print_font_size": "%1$d pt",
+	"print_margin": "%1$d mm"
 };
 CAMPFIRE.scaleNames = {
 	"major": "majeur",

@@ -116,11 +116,25 @@ CAMPFIRE.ui = {
 	"backing_add": "הוספת ליווי",
 	"backing_no_backing": "ללא ליווי",
 	"backing_songs_style_automatic": "סגנון הליווי של השיר · אוטומטי",
-	"backing_sung_suggestion_action": "להשתמש בתיבות שלו",
+	"backing_sung_suggestion_action": "לנגן אותם על %1$s",
 	"style_play": "לנגן את הסגנון הזה",
-	"backing_songs_style_automatic_note": "לא הוגדר סגנון ליווי לשיר כולו, ולכן חלקים ללא סגנון משלהם מנגנים ליווי פשוט. בחר סגנון ליווי לשיר, או התחל סגנון חדש.",
+	"backing_songs_style_automatic_note": "לא הוגדר סגנון ליווי לשיר כולו, ולכן חלקים ללא סגנון משלהם מנגנים את הסגנון האוטומטי.",
 	"backing_new_style": "סגנון חדש",
 	"backing_style_automatic": "אוטומטי",
+	"print_section_page": "עמוד",
+	"print_a4": "A4",
+	"print_letter": "Letter",
+	"print_portrait": "לאורך",
+	"print_landscape": "לרוחב",
+	"print_margins": "שוליים",
+	"print_page_numbers": "מספרי עמודים",
+	"print_song_sheet": "דף שיר",
+	"print_columns": "עמודות",
+	"print_title": "שם",
+	"print_metadata": "אמן",
+	"print_key": "טונליות, טרנספוזיציה וקאפו",
+	"print_tempo": "טמפו ומשקל",
+	"print_page": "עמוד %1$d מתוך %2$d",
 	"setlists_move_up": "העברה למעלה",
 	"setlists_move_down": "העברה למטה",
 	"setlists_remove_song": "הסרה מהסט־ליסט",
@@ -131,7 +145,9 @@ CAMPFIRE.ui = {
 		"other": "ל־%1$d חלקים יש את האקורדים של %2$s"
 	},
 	"style_plays_in": "נשמע בחלקים: %1$s",
-	"style_songs_plays_in": "סגנון הליווי של השיר · נשמע בחלקים: %1$s"
+	"style_songs_plays_in": "סגנון הליווי של השיר · נשמע בחלקים: %1$s",
+	"print_font_size": "%1$d נק׳",
+	"print_margin": "%1$d מ״מ"
 };
 CAMPFIRE.scaleNames = {
 	"major": "מז׳ור",

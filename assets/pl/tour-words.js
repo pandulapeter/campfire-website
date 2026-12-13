@@ -117,11 +117,25 @@ CAMPFIRE.ui = {
 	"backing_add": "Dodaj podkład",
 	"backing_no_backing": "Bez podkładu",
 	"backing_songs_style_automatic": "Styl akompaniamentu piosenki · Automatyczny",
-	"backing_sung_suggestion_action": "Użyj jej taktów",
+	"backing_sung_suggestion_action": "Zagraj je na %1$s",
 	"style_play": "Odtwórz ten styl",
-	"backing_songs_style_automatic_note": "Dla całej piosenki nie ustawiono stylu akompaniamentu, więc części bez własnego stylu grają prosty akompaniament. Wybierz styl akompaniamentu dla piosenki albo zacznij nowy.",
+	"backing_songs_style_automatic_note": "Dla całej piosenki nie ustawiono stylu akompaniamentu, więc części bez własnego stylu grają automatyczny.",
 	"backing_new_style": "Nowy styl",
 	"backing_style_automatic": "Automatyczny",
+	"print_section_page": "Strona",
+	"print_a4": "A4",
+	"print_letter": "Letter",
+	"print_portrait": "Pionowo",
+	"print_landscape": "Poziomo",
+	"print_margins": "Marginesy",
+	"print_page_numbers": "Numery stron",
+	"print_song_sheet": "Tekst piosenki",
+	"print_columns": "Kolumny",
+	"print_title": "Tytuł",
+	"print_metadata": "Wykonawca",
+	"print_key": "Tonacja, transpozycja i kapodaster",
+	"print_tempo": "Tempo i metrum",
+	"print_page": "Strona %1$d z %2$d",
 	"setlists_move_up": "Przenieś wyżej",
 	"setlists_move_down": "Przenieś niżej",
 	"setlists_remove_song": "Usuń z setlisty",
@@ -132,7 +146,9 @@ CAMPFIRE.ui = {
 		"other": "%1$d części ma akordy %2$s"
 	},
 	"style_plays_in": "Grany w częściach: %1$s",
-	"style_songs_plays_in": "Styl akompaniamentu piosenki · grany w częściach: %1$s"
+	"style_songs_plays_in": "Styl akompaniamentu piosenki · grany w częściach: %1$s",
+	"print_font_size": "%1$d pt",
+	"print_margin": "%1$d mm"
 };
 CAMPFIRE.scaleNames = {
 	"major": "dur",

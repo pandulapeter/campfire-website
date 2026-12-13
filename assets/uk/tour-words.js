@@ -117,11 +117,25 @@ CAMPFIRE.ui = {
 	"backing_add": "Додати акомпанемент",
 	"backing_no_backing": "Без акомпанементу",
 	"backing_songs_style_automatic": "Стиль супроводу пісні · Автоматичний",
-	"backing_sung_suggestion_action": "Використати її такти",
+	"backing_sung_suggestion_action": "Зіграти їх на %1$s",
 	"style_play": "Відтворити цей стиль",
-	"backing_songs_style_automatic_note": "Для всієї пісні не задано стилю супроводу, тож частини без власного стилю грають простий акомпанемент. Вибери стиль супроводу для пісні або почни новий.",
+	"backing_songs_style_automatic_note": "Для всієї пісні не задано стилю супроводу, тож частини без власного стилю грають автоматичний.",
 	"backing_new_style": "Новий стиль",
 	"backing_style_automatic": "Автоматичний",
+	"print_section_page": "Сторінка",
+	"print_a4": "A4",
+	"print_letter": "Letter",
+	"print_portrait": "Книжкова",
+	"print_landscape": "Альбомна",
+	"print_margins": "Поля",
+	"print_page_numbers": "Номери сторінок",
+	"print_song_sheet": "Текст пісні",
+	"print_columns": "Колонки",
+	"print_title": "Назва",
+	"print_metadata": "Виконавець",
+	"print_key": "Тональність, транспонування й каподастр",
+	"print_tempo": "Темп і розмір",
+	"print_page": "Сторінка %1$d з %2$d",
 	"setlists_move_up": "Перемістити вгору",
 	"setlists_move_down": "Перемістити вниз",
 	"setlists_remove_song": "Вилучити із сетлиста",
@@ -132,7 +146,9 @@ CAMPFIRE.ui = {
 		"other": "%1$d частин мають акорди %2$s"
 	},
 	"style_plays_in": "Звучить у частинах: %1$s",
-	"style_songs_plays_in": "Стиль супроводу пісні · звучить у частинах: %1$s"
+	"style_songs_plays_in": "Стиль супроводу пісні · звучить у частинах: %1$s",
+	"print_font_size": "%1$d пт",
+	"print_margin": "%1$d мм"
 };
 CAMPFIRE.scaleNames = {
 	"major": "мажор",

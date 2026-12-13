@@ -115,11 +115,25 @@ CAMPFIRE.ui = {
 	"backing_add": "Προσθήκη συνοδείας",
 	"backing_no_backing": "Χωρίς συνοδεία",
 	"backing_songs_style_automatic": "Στιλ συνοδείας του τραγουδιού · Αυτόματος",
-	"backing_sung_suggestion_action": "Χρήση των μέτρων του",
+	"backing_sung_suggestion_action": "Παίξε τα πάνω σε %1$s",
 	"style_play": "Αναπαραγωγή αυτού του στιλ",
-	"backing_songs_style_automatic_note": "Δεν έχει οριστεί στιλ συνοδείας για όλο το τραγούδι, οπότε τα μέρη χωρίς δικό τους στιλ παίζουν απλή συνοδεία. Διάλεξε ένα στιλ συνοδείας για το τραγούδι ή ξεκίνα ένα καινούργιο.",
+	"backing_songs_style_automatic_note": "Δεν έχει οριστεί στιλ συνοδείας για όλο το τραγούδι, οπότε τα μέρη χωρίς δικό τους στιλ παίζουν το αυτόματο.",
 	"backing_new_style": "Νέο στιλ",
 	"backing_style_automatic": "Αυτόματος",
+	"print_section_page": "Σελίδα",
+	"print_a4": "A4",
+	"print_letter": "Letter",
+	"print_portrait": "Κατακόρυφα",
+	"print_landscape": "Οριζόντια",
+	"print_margins": "Περιθώρια",
+	"print_page_numbers": "Αριθμοί σελίδων",
+	"print_song_sheet": "Φύλλο τραγουδιού",
+	"print_columns": "Στήλες",
+	"print_title": "Τίτλος",
+	"print_metadata": "Καλλιτέχνης",
+	"print_key": "Τόνος, αλλαγή τόνου και καπό",
+	"print_tempo": "Τέμπο και ένδειξη μέτρου",
+	"print_page": "Σελίδα %1$d από %2$d",
 	"setlists_move_up": "Μετακίνηση επάνω",
 	"setlists_move_down": "Μετακίνηση κάτω",
 	"setlists_remove_song": "Αφαίρεση από τη setlist",
@@ -129,7 +143,9 @@ CAMPFIRE.ui = {
 		"other": "%1$d μέρη έχουν τις συγχορδίες του %2$s"
 	},
 	"style_plays_in": "Παίζει σε: %1$s",
-	"style_songs_plays_in": "Στιλ συνοδείας του τραγουδιού · παίζει σε: %1$s"
+	"style_songs_plays_in": "Στιλ συνοδείας του τραγουδιού · παίζει σε: %1$s",
+	"print_font_size": "%1$d pt",
+	"print_margin": "%1$d mm"
 };
 CAMPFIRE.scaleNames = {
 	"major": "ματζόρε",

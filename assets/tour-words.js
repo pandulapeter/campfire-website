@@ -115,11 +115,25 @@ CAMPFIRE.ui = {
 	"backing_add": "Add backing",
 	"backing_no_backing": "No backing",
 	"backing_songs_style_automatic": "Song’s backing style · Automatic",
-	"backing_sung_suggestion_action": "Use its bars",
+	"backing_sung_suggestion_action": "Play them over %1$s",
 	"style_play": "Play this style",
-	"backing_songs_style_automatic_note": "No backing style is set for the whole song, so parts without one of their own play a simple accompaniment. Choose a backing style for the song, or start a new one.",
+	"backing_songs_style_automatic_note": "No backing style is set for the whole song, so parts without one of their own play the automatic one.",
 	"backing_new_style": "New style",
 	"backing_style_automatic": "Automatic",
+	"print_section_page": "Page",
+	"print_a4": "A4",
+	"print_letter": "Letter",
+	"print_portrait": "Portrait",
+	"print_landscape": "Landscape",
+	"print_margins": "Margins",
+	"print_page_numbers": "Page numbers",
+	"print_song_sheet": "Song sheet",
+	"print_columns": "Columns",
+	"print_title": "Title",
+	"print_metadata": "Artist",
+	"print_key": "Key, transposition, and capo",
+	"print_tempo": "Tempo and time signature",
+	"print_page": "Page %1$d of %2$d",
 	"setlists_move_up": "Move up",
 	"setlists_move_down": "Move down",
 	"setlists_remove_song": "Remove from setlist",
@@ -129,7 +143,9 @@ CAMPFIRE.ui = {
 		"other": "%1$d parts have %2$s’s chords"
 	},
 	"style_plays_in": "Plays in %1$s",
-	"style_songs_plays_in": "Song’s backing style · plays in %1$s"
+	"style_songs_plays_in": "Song’s backing style · plays in %1$s",
+	"print_font_size": "%1$d pt",
+	"print_margin": "%1$d mm"
 };
 CAMPFIRE.scaleNames = {
 	"major": "major",

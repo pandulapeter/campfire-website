@@ -115,11 +115,25 @@ CAMPFIRE.ui = {
 	"backing_add": "Aggiungi base",
 	"backing_no_backing": "Nessuna base",
 	"backing_songs_style_automatic": "Stile di accompagnamento della canzone · Automatico",
-	"backing_sung_suggestion_action": "Usa le sue battute",
+	"backing_sung_suggestion_action": "Suonale su %1$s",
 	"style_play": "Riproduci questo stile",
-	"backing_songs_style_automatic_note": "Nessuno stile di accompagnamento è impostato per tutta la canzone, quindi le parti senza uno stile proprio suonano un accompagnamento semplice. Scegli uno stile di accompagnamento per la canzone o iniziane uno nuovo.",
+	"backing_songs_style_automatic_note": "Nessuno stile di accompagnamento è impostato per tutta la canzone, quindi le parti senza uno stile proprio suonano quello automatico.",
 	"backing_new_style": "Nuovo stile",
 	"backing_style_automatic": "Automatico",
+	"print_section_page": "Pagina",
+	"print_a4": "A4",
+	"print_letter": "Lettera US",
+	"print_portrait": "Verticale",
+	"print_landscape": "Orizzontale",
+	"print_margins": "Margini",
+	"print_page_numbers": "Numeri di pagina",
+	"print_song_sheet": "Foglio della canzone",
+	"print_columns": "Colonne",
+	"print_title": "Titolo",
+	"print_metadata": "Artista",
+	"print_key": "Tonalità, trasposizione e capotasto",
+	"print_tempo": "Tempo e metro",
+	"print_page": "Pagina %1$d di %2$d",
 	"setlists_move_up": "Sposta su",
 	"setlists_move_down": "Sposta giù",
 	"setlists_remove_song": "Rimuovi dalla scaletta",
@@ -129,7 +143,9 @@ CAMPFIRE.ui = {
 		"other": "%1$d parti hanno gli accordi di %2$s"
 	},
 	"style_plays_in": "Suona in %1$s",
-	"style_songs_plays_in": "Stile di accompagnamento della canzone · suona in %1$s"
+	"style_songs_plays_in": "Stile di accompagnamento della canzone · suona in %1$s",
+	"print_font_size": "%1$d pt",
+	"print_margin": "%1$d mm"
 };
 CAMPFIRE.scaleNames = {
 	"major": "maggiore",

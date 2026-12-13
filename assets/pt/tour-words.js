@@ -115,11 +115,25 @@ CAMPFIRE.ui = {
 	"backing_add": "Adicionar base",
 	"backing_no_backing": "Sem base",
 	"backing_songs_style_automatic": "Estilo de acompanhamento da música · Automático",
-	"backing_sung_suggestion_action": "Usar os compassos dela",
+	"backing_sung_suggestion_action": "Tocá-las sobre %1$s",
 	"style_play": "Tocar este estilo",
-	"backing_songs_style_automatic_note": "Nenhum estilo de acompanhamento está definido para a música inteira, então as partes sem um estilo próprio tocam um acompanhamento simples. Escolha um estilo de acompanhamento para a música ou comece um novo.",
+	"backing_songs_style_automatic_note": "Nenhum estilo de acompanhamento está definido para a música inteira, então as partes sem um estilo próprio tocam o automático.",
 	"backing_new_style": "Novo estilo",
 	"backing_style_automatic": "Automático",
+	"print_section_page": "Página",
+	"print_a4": "A4",
+	"print_letter": "Carta",
+	"print_portrait": "Retrato",
+	"print_landscape": "Paisagem",
+	"print_margins": "Margens",
+	"print_page_numbers": "Números de página",
+	"print_song_sheet": "Cifra",
+	"print_columns": "Colunas",
+	"print_title": "Título",
+	"print_metadata": "Artista",
+	"print_key": "Tom, transposição e capotraste",
+	"print_tempo": "Andamento e fórmula de compasso",
+	"print_page": "Página %1$d de %2$d",
 	"setlists_move_up": "Mover para cima",
 	"setlists_move_down": "Mover para baixo",
 	"setlists_remove_song": "Remover do repertório",
@@ -129,7 +143,9 @@ CAMPFIRE.ui = {
 		"other": "%1$d partes têm os acordes de %2$s"
 	},
 	"style_plays_in": "Toca em %1$s",
-	"style_songs_plays_in": "Estilo de acompanhamento da música · toca em %1$s"
+	"style_songs_plays_in": "Estilo de acompanhamento da música · toca em %1$s",
+	"print_font_size": "%1$d pt",
+	"print_margin": "%1$d mm"
 };
 CAMPFIRE.scaleNames = {
 	"major": "maior",
