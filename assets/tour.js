@@ -87,7 +87,8 @@ function qrSVG(text) {
 	var chip = d.getElementById("chip"), tour = d.getElementById("tour"), after = d.getElementById("after"), heroFrame = d.getElementById("hero-frame");
 	var chapters = [].slice.call(d.querySelectorAll(".chapter"));
 	var byKey = {}; chapters.forEach(function (c) { byKey[c.dataset.key] = c; });
-	var narrowQuery = matchMedia("(max-width: 860px)"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
+	// A narrow window, or a short one, as a phone held sideways is, shows the tour one chapter under another.
+	var narrowQuery = matchMedia("(max-width: 860px), (max-height: 500px)"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
 	function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
 	function $(id) { return d.getElementById(id); }
 	function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
@@ -1120,7 +1121,7 @@ function qrSVG(text) {
 		if (!on) return;
 		if (!syncCard.firstChild) syncCard.innerHTML = phoneHTML();
 		var c = col.getBoundingClientRect(), dv = screen.getBoundingClientRect(), narrow = narrowQuery.matches;
-		var w = narrow ? c.width * 0.4 : clamp(dv.width * 0.24, 130, 190);
+		var w = narrow ? Math.min(c.width * 0.4, dv.height * 0.4) : clamp(dv.width * 0.24, 130, 190);
 		putVar(syncCard, "--w", w);
 		put(syncCard, "left", narrow ? c.width - w - 8 : Math.min(dv.right - c.left - w * 0.5, c.width - w + 16));
 		put(syncCard, "top", narrow ? dv.top - c.top + 8 : dv.top - c.top + dv.height * 0.42);
@@ -1180,7 +1181,7 @@ function qrSVG(text) {
 		placeSync();
 		if (!activeCard) return;
 		var c = col.getBoundingClientRect(), dv = screen.getBoundingClientRect(), narrow = narrowQuery.matches;
-		var w = narrow ? c.width * 0.5 : clamp(dv.width * 0.42, 220, 330);
+		var w = narrow ? Math.min(c.width * 0.5, dv.height * 0.6) : clamp(dv.width * 0.42, 220, 330);
 		putVar(activeCard, "--w", w);
 		var h = activeCard.offsetHeight, x, y;
 		if (cardState === "fly") { x = dv.left - c.left + dv.width * 0.35 - w / 2; y = dv.top - c.top + dv.height * 0.12; }
@@ -1383,9 +1384,9 @@ function qrSVG(text) {
 		ch.appendChild(stick);
 		ch.style.setProperty("--n", tabNames(ch).length);
 	});
-	// The chapter about columns has a tab for each screen. A narrow window opens it on the tablet, until one is picked.
+	// The chapter about columns has a tab for each screen. A narrow window opens it on the visitor's own, until one is picked.
 	var shapePicked = false;
-	function syncShapePills() { if (!shapePicked) setTabUI("read", narrowQuery.matches ? "tablet" : "laptop", false); }
+	function syncShapePills() { if (!shapePicked) setTabUI("read", narrowQuery.matches ? narrowShape() : "laptop", false); }
 	byKey.read.querySelector(".tabs").addEventListener("click", function () { shapePicked = true; });
 
 	// ---------- The site's colors: Campfire's own at the top and the bottom, an accent of its own for each chapter ----------
@@ -1420,15 +1421,37 @@ function qrSVG(text) {
 			if (far + 4 < box.width - 1) bar.style.width = Math.ceil(far + 4) + "px";
 		});
 	}
+	// The header's height, while it stays at the top of the window: a short window scrolls it away with the page.
+	var header = d.querySelector(".site-header");
+	function headerH() { return header && getComputedStyle(header).position !== "static" ? header.offsetHeight : 0; }
+	// On a narrow window the screen is the visitor's own: the app's phone layout on a phone held upright, its wide layout
+	// (the dock beside the song, the rail, two columns) on one held sideways or on a small tablet, as the app picks its
+	// layout by the window's width. The text gets small rather than the layout wrong.
+	function narrowShape() { return dockWidth() >= 560 ? "tablet" : "phone"; }
+	// The screen fills the width and takes most of the window's height. It is worked out again only when the width
+	// changes, so the address bar of a phone's browser, coming and going as the page scrolls, never moves the page.
+	var dockH = 0, dockFor = -1;
+	function dockHeight() {
+		if (dockH && dockFor === innerWidth) return dockH;
+		dockFor = innerWidth;
+		var room = Math.max(200, innerHeight - headerH() - 24);
+		dockH = Math.round(narrowShape() === "phone" ? Math.min(clamp(innerHeight * 0.6, 300, 600), room) : Math.min(dockWidth() * 0.75, room));
+		return dockH;
+	}
+	// The screen of the visitor's own kind is cut off at the dock's height. Any other, the laptop and tablet of the
+	// chapter about columns or the printed page, is drawn whole, a miniature of that device.
+	function narrowSize(name) {
+		var shape = shapes[name], w = dockWidth(), h = dockHeight();
+		if (name !== narrowShape()) { if (w / h > shape.a) w = h * shape.a; else h = w / shape.a; }
+		else if (name === "phone") w = Math.min(w, phoneWidth);
+		return [w, h];
+	}
 	function fit() {
 		var name = device.dataset.shape, shape = shapes[name], narrow = narrowQuery.matches, W, H, pad = narrow ? 0 : shape.pad;
-		if (narrow) { W = dockWidth(); H = Math.min(clamp(innerHeight * 0.45, 260, 520), Math.max(160, innerHeight - 73 - 24)); tour.style.setProperty("--dock", Math.round(H) + "px"); }
+		if (narrow) { var sz = narrowSize(name); W = sz[0]; H = sz[1]; tour.style.setProperty("--dock", dockHeight() + "px"); }
 		else { W = col.clientWidth - 16; if (name === "laptop") W = W / 1.1; H = innerHeight - 73 - 104; }
 		var w = W - 2 * pad, h = H - 2 * pad;
-		// On a narrow window a phone is not drawn whole: its screen fills the width and is cut off at the height there is.
-		if (!(narrow && name === "phone")) { if (w / h > shape.a) w = h * shape.a; else h = w / shape.a; }
-		// Nor is it drawn larger than the app is on a phone, however wide the window.
-		else w = Math.min(w, phoneWidth);
+		if (!narrow) { if (w / h > shape.a) w = h * shape.a; else h = w / shape.a; }
 		if (!narrow && w > shape.max[0]) { w = shape.max[0]; h = w / shape.a; }
 		if (!narrow && h > shape.max[1]) { h = shape.max[1]; w = h * shape.a; }
 		var bottom = name === "laptop" && !narrow ? pad * 1.6 : pad;
@@ -1437,8 +1460,8 @@ function qrSVG(text) {
 		device.style.setProperty("--sr", (narrow ? 13 : shape.sr) + "px");
 		device.style.width = Math.round(w + 2 * pad) + "px";
 		device.style.height = Math.round(h + pad + bottom) + "px";
-		// A chapter's place for the screen is as tall as the screen it holds.
-		if (narrow && current) docks[current.dataset.key].style.height = device.style.height;
+		// A chapter's place for the screen keeps its height whatever it holds, so the tabs under it never move.
+		if (narrow && current) docks[current.dataset.key].style.height = dockHeight() + "px";
 	}
 
 	// ---------- Narrow windows: the screen sits in the chapter being read ----------
@@ -1459,8 +1482,7 @@ function qrSVG(text) {
 			copy.dataset.shape = sc[1];
 			copy.querySelectorAll(".layer").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
 			copy.querySelectorAll(".sheet.on, .scrim.on, .menu-open, .share-open, .im-open").forEach(function (el) { el.classList.remove("on", "menu-open", "share-open", "im-open"); });
-			var shape = shapes[sc[1]], w = dockWidth(), h = parseFloat(tour.style.getPropertyValue("--dock")) || 440;
-			if (sc[1] !== "phone") { if (w / h > shape.a) w = h * shape.a; else h = w / shape.a; } else w = Math.min(w, phoneWidth);
+			var sz = narrowSize(sc[1]), w = sz[0], h = sz[1];
 			copy.style.width = Math.round(w) + "px"; copy.style.height = Math.round(h) + "px"; copy.style.transform = "";
 		}
 		copy.querySelectorAll(".layer:not(.on), .hero-shot").forEach(function (l) { l.remove(); });
@@ -1474,7 +1496,7 @@ function qrSVG(text) {
 			var dock = docks[ch.dataset.key];
 			if (col.parentNode === dock) return;
 			var old = dock.querySelector(":scope > .device"); if (old) old.remove();
-			if (narrowQuery.matches) { var copy = still(ch); dock.style.height = copy.style.height; dock.appendChild(copy); }
+			if (narrowQuery.matches) { var copy = still(ch); dock.style.height = dockHeight() + "px"; dock.appendChild(copy); }
 		});
 	}
 	function seat() {
@@ -1563,12 +1585,13 @@ function qrSVG(text) {
 	}
 	function screenFor(ch) {
 		var key = ch.dataset.key, tab = ch.dataset.tab;
-		// A narrow window shows the app's phone layout, but for the chapter about columns and the printed page.
-		var narrow = narrowQuery.matches;
-		if (key === "backing") return tab === "style" ? ["style", "phone"] : ["song", narrow ? "phone" : "tablet"];
-		if (key === "share") return tab === "link" ? ["song", "phone"] : tab === "pdf" ? ["pdf", "tablet"] : ["setlist", "phone"];
+		// A narrow window shows the app as it is laid out on the visitor's own screen, but for the chapter about columns and
+		// the printed page.
+		var own = narrowQuery.matches ? narrowShape() : null;
+		if (key === "backing") return tab === "style" ? ["style", own || "phone"] : ["song", own || "tablet"];
+		if (key === "share") return tab === "pdf" ? ["pdf", "tablet"] : [tab === "link" ? "song" : "setlist", own || "phone"];
 		if (key === "read") return ["song", ch.dataset.shape];
-		return [ch.dataset.screen, narrow ? "phone" : ch.dataset.shape];
+		return [ch.dataset.screen, own || ch.dataset.shape];
 	}
 	function render() {
 		if (!current) return;
@@ -1593,8 +1616,17 @@ function qrSVG(text) {
 	}
 	var queued = false;
 	addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(function () { queued = false; scrolled(); walk(); placeLoupe(); placeCard(); }); } }, { passive: true });
-	addEventListener("resize", function () { morphEnd = null; fitTabs(); fitWalks(); fit(); fillDocks(); pick(); showPage(); followLoupe(700); });
-	narrowQuery.addEventListener("change", function () { syncShapePills(); fitWalks(); seat(); render(); fillDocks(); pick(); });
+	// A narrow window that only changes its height, as a phone's browser does while its address bar comes and goes, keeps
+	// everything where it is. Turning the phone can change its kind of screen, and with it every chapter's.
+	var sizedFor = innerWidth, kindWas = narrowQuery.matches && narrowShape();
+	addEventListener("resize", function () {
+		if (narrowQuery.matches && innerWidth === sizedFor) return;
+		sizedFor = innerWidth; morphEnd = null;
+		var kind = narrowQuery.matches && narrowShape();
+		if (kind !== kindWas) { kindWas = kind; syncShapePills(); fitTabs(); fitWalks(); render(); fillDocks(); pick(); return; }
+		fitTabs(); fitWalks(); fit(); fillDocks(); pick(); showPage(); followLoupe(700);
+	});
+	narrowQuery.addEventListener("change", function () { kindWas = narrowQuery.matches && narrowShape(); syncShapePills(); fitWalks(); seat(); render(); fillDocks(); pick(); });
 	setBpm(songTempo);
 	setTabUI("import", "web", false);
 	syncShapePills();
@@ -1620,7 +1652,7 @@ function qrSVG(text) {
 		var target = chapters[+q.get("ch") - 1];
 		if (target) {
 			var top = target.getBoundingClientRect().top + scrollY;
-			scrollTo(0, narrowQuery.matches ? top - 73 - 16 : top - 73 - innerHeight * 0.12);
+			scrollTo(0, narrowQuery.matches ? top - headerH() - 16 : top - 73 - innerHeight * 0.12);
 			pick();
 			if (q.get("tab")) walkTo(target, q.get("tab"));
 		}

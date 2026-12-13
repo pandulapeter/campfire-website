@@ -104,6 +104,8 @@ code, kbd { font-family: var(--mono); font-size: 0.9em; }
    rather than with the empty space that separates it from the previous section. */
 html { scroll-padding-top: 73px; }
 .site-header { position: sticky; top: 0; z-index: 100; background: var(--background); border-bottom: 1px solid color-mix(in srgb, var(--outline-variant) 50%, transparent); }
+/* A short window, as a phone held sideways, needs its height for the page, so the header scrolls away with it. */
+@media (max-height: 500px) { .site-header { position: static; } html { scroll-padding-top: 0; } }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 72px; }
 .brand { display: inline-flex; flex-shrink: 0; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; }
 .brand img { width: 32px; height: 32px; }

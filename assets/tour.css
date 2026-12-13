@@ -46,14 +46,14 @@ html, body { overflow-x: clip; }
 .stage .phone { transform: translate(calc(var(--away, 0) * 250%), calc(var(--away, 0) * -23%)); }
 [dir="rtl"] .stage .phone { transform: translate(calc(var(--away, 0) * -250%), calc(var(--away, 0) * -23%)); }
 .stage .laptop { transform: translateY(calc(var(--away, 0) * -20%)); will-change: transform; }
-@media (max-width: 860px) { .stage .phone, .stage .laptop { transform: none; } }
+@media (max-width: 860px), (max-height: 500px) { .stage .phone, .stage .laptop { transform: none; } }
 /* The hero's own tablet stands in until the tour's device is ready to take its place. */
-@media (min-width: 861px) { html:not(.booting) .stage .tablet { visibility: hidden; } }
+@media (min-width: 861px) and (min-height: 501px) { html:not(.booting) .stage .tablet { visibility: hidden; } }
 
 /* The tour: chapters on the left, the device pinned on the right. */
 .tour { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1100px); gap: 56px; }
 /* The copy keeps the page's left edge; the device's column runs on to the window's right edge. */
-@media (min-width: 861px) { .tour { margin-inline-end: min(0px, calc((min(1080px, 100vw) - 100vw) / 2 + 8px)); } }
+@media (min-width: 861px) and (min-height: 501px) { .tour { margin-inline-end: min(0px, calc((min(1080px, 100vw) - 100vw) / 2 + 8px)); } }
 .tour-copy { grid-column: 1; grid-row: 1; padding: 8vh 0 0; }
 /* What the app is, in four points, at the head of the copy, where the device arriving from the hero never crosses it. */
 .tour-copy .highlights { grid-template-columns: 1fr 1fr; gap: 28px 24px; padding: 0; margin: 0 0 14vh; }
@@ -65,14 +65,14 @@ html, body { overflow-x: clip; }
 /* What follows the tour starts close under it: the last chapter already leaves room below its text. */
 .after > section:first-child { padding-top: 32px; }
 /* The few things the tour does not show, in one row. */
-@media (min-width: 861px) { .after .features { grid-template-columns: repeat(4, 1fr); gap: 32px; } }
+@media (min-width: 861px) and (min-height: 501px) { .after .features { grid-template-columns: repeat(4, 1fr); gap: 32px; } }
 .after .features p { font-size: 15px; }
 .after #features h2 { margin-bottom: 28px; }
 /* The last chapter is only as tall as the device needs to stay whole while it is read. */
 .chapter:last-child { min-height: calc(88vh - var(--header)); }
 /* On a wide window the heading of what follows moves up beside the device, into room the last chapter keeps free
    under its text. */
-@media (min-width: 861px) {
+@media (min-width: 861px) and (min-height: 501px) {
 	.chapter:last-child { box-sizing: border-box; padding-bottom: 104px; }
 	.after { margin-top: -104px; }
 	/* Clear of the last chapter's text, which stays in place over the stretches of its tabs. */
@@ -83,7 +83,7 @@ html, body { overflow-x: clip; }
 .chapter .lead { font-size: 18px; }
 .chapter .points { font-size: 16px; }
 /* A short window has less room for a chapter's text to stay whole beside the device (tour.js), so it is set tighter. */
-@media (min-width: 861px) and (max-height: 940px) {
+@media (min-width: 861px) and (min-height: 501px) and (max-height: 940px) {
 	.chapter h2 { margin-bottom: 10px; }
 	.chapter .lead { font-size: 16px; margin-bottom: 14px; }
 	.chapter .points { font-size: 15px; }
@@ -240,7 +240,7 @@ html, body { overflow-x: clip; }
 .sl-card > .ic { margin: 0 calc(var(--u) * 16) 0 calc(var(--u) * 12); color: var(--muted); }
 .sl .ls-bottom { display: flex; }
 .device[data-shape="phone"] .sl.ls { flex-direction: column; }
-@media (max-width: 860px) { .sl-main { padding-top: 0; } }
+@media (max-width: 860px), (max-height: 500px) { .sl-main { padding-top: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
 	:root { transition: none; }
@@ -251,7 +251,7 @@ html, body { overflow-x: clip; }
 /* Narrow: each chapter is its heading, the screen, then its tabs, then the control it offers, then its text. The
    one live screen sits in the chapter being read; the others hold a still copy of it (tour.js). */
 .dock { display: none; }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 500px) {
 	.tour { display: block; }
 	:is(.chapter, .stick) > .dock { order: 1; position: relative; display: flex; align-items: center; justify-content: center; height: var(--dock, 440px); margin: 4px 0 14px; }
 	.dock > .device { flex: none; pointer-events: none; content-visibility: auto; }
@@ -269,11 +269,10 @@ html, body { overflow-x: clip; }
 	:is(.device-col, .dock) .device .screen::after { content: ""; position: absolute; z-index: 40; inset: 0; width: auto; height: auto; transform: none; opacity: 1; border-radius: inherit; background: none; box-shadow: inset 0 0 0 1px var(--outline-variant); pointer-events: none; }
 	/* The ring and the control it opens stay inside their boxes too. */
 	.tour .ring { box-shadow: inset 0 0 0 2px var(--primary); }
-	/* A phone-shaped screen here is a window on the app at nearly its real size, so it has no status bar or home
-	   indicator: a small inset keeps its bars off the frame instead. A screen is its shape's width in dp, the app's unit, only while that leaves a dp at least
-	   three quarters of a pixel: a smaller one is fewer dp wide instead, as a smaller device would be, and its text stays
-	   readable while the app's layout reflows to fit. It keeps at least 420 dp of height, so a short screen has room for a song.
-	   The still copies in the other chapters are laid out the same way. */
+	/* The screen here is the visitor's own (tour.js): a phone held upright gets the app's phone layout, 440 dp wide, and
+	   one held sideways or a small tablet its wide layout, 1000 dp wide, both scaled down to the width there is, small
+	   text and all, as the layout is what the screen is there to show. It has no status bar or home indicator: a small
+	   inset keeps its bars off the frame instead. The still copies in the other chapters are laid out the same way. */
 	:is(.device-col, .dock) .device[data-shape="phone"] :is(.sv-bar, .ap-bar, .ae-bar) { margin-top: calc(var(--u) * 8); }
 	:is(.device-col, .dock) .device[data-shape="phone"] .lib-main { padding-top: calc(var(--u) * 20); }
 	:is(.device-col, .dock) .device[data-shape="phone"] .ls .lib-main { padding-top: 0; }
@@ -288,8 +287,6 @@ html, body { overflow-x: clip; }
 	:is(.device-col, .dock) .device[data-shape="phone"] .ap-panel { padding-bottom: calc(var(--u) * 8); }
 	:is(.device-col, .dock) .device[data-shape="phone"] .sheet.cs { padding-bottom: 0; }
 	.device[data-shape="tablet"] .screen { --logical: 1000; }
-	.device[data-shape="laptop"] .screen { --logical: 1400; }
-	.device .screen { --u: max(calc(100cqw / var(--logical)), min(0.75px, calc(100cqh / 420))); }
 	.tour-copy { padding: 8px 0 24px; }
 	.tour-copy .highlights { margin: 32px 0 64px; }
 	.chapter { min-height: 0; display: flex; margin: 0 0 64px; }
@@ -312,7 +309,7 @@ html, body { overflow-x: clip; }
 /* A chapter with tabs, in a wide window where it fits: its text stays put while the page scrolls through a stretch for each tab, and
    the line under the tab on show fills as the next one comes closer (tour.js), and stays full on the last. */
 .stick { display: contents; }
-@media (min-width: 861px) {
+@media (min-width: 861px) and (min-height: 501px) {
 	.chapter.walked { min-height: calc(100vh + (var(--n) - 1) * 50vh); }
 	.chapter.walked:last-child { min-height: calc(88vh - var(--header) + (var(--n) - 1) * 50vh); }
 	/* The next chapter pushes the text up with a gap between the two, which the stuck text does not enter. */
@@ -331,7 +328,7 @@ html, body { overflow-x: clip; }
    under its own name, the one on the device in full and the others dimmed and cut to a sentence, picked with a click. Narrow windows keep the tabs. */
 .pick { display: none; margin: 0 0 6px; font-size: 18px; letter-spacing: -0.01em; }
 .pick button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; text-align: start; }
-@media (min-width: 861px) {
+@media (min-width: 861px) and (min-height: 501px) {
 	.chapter[data-key="share"] .tabs { display: none; }
 	.chapter[data-key="share"] .pick { display: block; }
 	.chapter[data-key="share"] .panel, .chapter[data-key="share"] .panel[hidden] { display: block !important; position: relative; margin: 0 0 8px -18px; padding: 12px 0 2px 18px; border-inline-start: 2px solid var(--primary); transition: opacity 0.3s, border-color 0.3s; }
@@ -424,7 +421,7 @@ html, body { overflow-x: clip; }
 .ld-line { position: relative; display: flex; flex-wrap: wrap; padding: 34px 4px 6px; font-size: 18px; white-space: pre; user-select: none; -webkit-user-select: none; touch-action: none; }
 @keyframes nudge { 0%, 100% { translate: 0 0; } 50% { translate: 0 -3px; } }
 
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 500px) {
 	.src { --w: 46%; }
 	.loupe { align-self: stretch; margin: 4px 0 28px; padding: 12px 14px 14px; border-radius: 18px; box-shadow: inset 0 0 0 2px var(--primary); }
 	.lbtn { min-width: 44px; height: 44px; font-size: 18px; }
@@ -686,7 +683,7 @@ html, body { overflow-x: clip; }
 .im .im-btn .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
 .im-btn.press { transform: scale(0.93); }
 .device[data-shape="phone"] .im-card { bottom: calc(var(--u) * 34); }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 500px) {
 	.device[data-shape="phone"] .im-card { bottom: calc(var(--u) * 8); }
 }
 
@@ -749,7 +746,7 @@ html, body { overflow-x: clip; }
 .gb-bar svg.s { left: 0; } .gb-bar svg.e { right: 0; transform: scaleX(-1); }
 .gb-lane > .ic { margin: 0 calc(var(--u) * 12); color: var(--muted); }
 .gb > .gb-main .gb-add { margin: calc(var(--u) * 16) calc(var(--u) * 16) 0; }
-@media (max-width: 860px) { .device[data-shape="phone"] .gb-main { padding-top: 0; } }
+@media (max-width: 860px), (max-height: 500px) { .device[data-shape="phone"] .gb-main { padding-top: 0; } }
 
 /* ---------- The song's menu and the Share song screen (feature-export) ---------- */
 .ap-bar { position: relative; z-index: 2; }
@@ -808,7 +805,7 @@ html, body { overflow-x: clip; }
 .xs[data-state="shared"] .xs-fab .cp { display: flex; }
 .device[data-shape="phone"] .xs-fab { bottom: calc(var(--u) * 40); }
 .device[data-shape="phone"] .xs-list { padding-bottom: calc(var(--u) * 112); }
-@media (max-width: 860px) { .device[data-shape="phone"] .xs-fab { bottom: calc(var(--u) * 16); } }
+@media (max-width: 860px), (max-height: 500px) { .device[data-shape="phone"] .xs-fab { bottom: calc(var(--u) * 16); } }
 
 /* ---------- The toolbox's sheets (CampfireBottomSheet and the four sheets in it) ---------- */
 .screen .sheet.cs { width: min(calc(var(--u) * 640), 100%); max-height: 86%; padding: 0; border-radius: calc(var(--u) * 28) calc(var(--u) * 28) 0 0; background: var(--background); font-family: var(--sans); }
