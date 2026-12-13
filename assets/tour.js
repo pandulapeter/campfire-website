@@ -118,6 +118,8 @@ function qrSVG(text) {
 	// The grid's bars as written, the verse's four lines of four (| G . . | G7 . . | C . . | G . . | …), or a repeated
 	// run such as |: G . . | D . . :| x2: each bar its beats, a dot holding the chord before.
 	var gridLine = sections("grid")[0].lines.join(" ");
+	// How many bars the grid's first line was written with: the song's screen draws a row for each line.
+	var gridPerRow = sections("grid")[0].lines.filter(function (l) { return l.trim(); })[0].replace(/x\d+\s*$/, "").split(/[:|]+/).filter(function (b) { return b.trim(); }).length;
 	var gridRepeat = +((/x(\d+)\s*$/.exec(gridLine) || [0, 1])[1]);
 	var gridBars = gridLine.replace(/x\d+\s*$/, "").replace(/[:|]+/g, "|").split("|").map(function (b) { return b.trim(); }).filter(Boolean).map(function (b) { return b.split(/\s+/); });
 	var songChords = [];
@@ -395,7 +397,7 @@ function qrSVG(text) {
 			'<span class="ae-runs"><span class="ae-play">' + APP.icon("play") + '</span><span class="ae-style">' + APP.icon("backing") + '<span id="ed-style"></span></span></span></div>' +
 			'<div class="ae-grid">' + gridBars.map(function (beats, i) {
 				var last = i === gridBars.length - 1;
-				return '<span' + (gridRepeat > 1 && !i ? ' class="rs"' : gridRepeat > 1 && last ? ' class="re"' : '') + '>' + beats.map(function (b) { return b === "." ? '<i>·</i>' : '<b class="c" data-c="' + b + '">' + b + '</b>'; }).join("") + '</span>';
+				return '<span' + (gridRepeat > 1 && !i ? ' class="rs"' : gridRepeat > 1 && last ? ' class="re"' : '') + '>' + beats.map(function (b) { return b === "." ? '<i>·</i>' : '<b class="c" data-c="' + b + '">' + b + '</b>'; }).join("") + '</span>' + (!last && (i + 1) % gridPerRow === 0 ? '<u></u>' : '');
 			}).join("") + APP.icon("add") + '</div></div>';
 		verses.forEach(function (v, i) { h += partHTML(UI.song_editor_section_verse + " " + (i + 1), v, i === 0); });
 		// The one floating play button, at the song column's bottom end; beside it in a wide window, the song's styles.
@@ -442,7 +444,7 @@ function qrSVG(text) {
 		h += '<div class="sheet cs scales">' + sheetHead("", "", '<span class="ap-ib">' + APP.icon("scale_degrees") + '</span>', "cs-scale") +
 			'<div class="cs-body flush"><div id="fretboard"></div><div class="cs-formula"><span class="sp"></span><span class="f" id="cs-formula"></span>' + playButton(48) + '</div>' +
 			'<div id="cs-rel"></div><div id="cs-rows"></div></div></div>';
-		h += '<div class="sheet cs metronome">' + sheetHead(UI.song_details_dock_tempo, esc(meta.title), "") + '<div class="cs-body tempo">' +
+		h += '<div class="sheet cs metronome">' + sheetHead(UI.song_details_dock_tempo, esc(meta.artist + " - " + meta.title), "") + '<div class="cs-body tempo">' +
 			'<span class="cs-step">' + APP.icon("subtract") + '<b id="mt-bpm">' + songTempo + '</b>' + APP.icon("add") + '<i></i>' + APP.icon("tap_tempo") + '</span>' +
 			'<div class="cs-beatrow"><span class="mt-beats tp-beats"><i class="acc"></i><i></i><i></i></span><span class="cs-play fab" id="mt-play" style="--s:56">' + APP.icon("play") + '</span></div>' +
 			'<p class="cs-note">' + UI.song_details_overrides_kept_app + '</p></div></div>';
@@ -520,7 +522,7 @@ function qrSVG(text) {
 			seen[sec.kind] = (seen[sec.kind] || 0) + 1;
 			var n = counts[sec.kind] > 1 ? " " + seen[sec.kind] : "";
 			if (sec.kind === "grid") {
-				h += '<div class="sv-sec">' + sectionHead(UI.song_editor_section_intro, "first") + APP.gridHTML(gridBars, gridRepeat) + '</div>';
+				h += '<div class="sv-sec">' + sectionHead(UI.song_editor_section_intro, "first") + APP.gridHTML(gridBars, gridRepeat, gridPerRow) + '</div>';
 			} else if (sec.kind === "abc") {
 				h += '<div class="sv-sec">' + sectionHead(UI.song_details_section_abc) + '<div class="staff sv-staff" id="sv-staff" translate="no"></div></div>';
 			} else if (sec.kind === "tab") {
@@ -639,7 +641,7 @@ function qrSVG(text) {
 			// Above the bar, the tools behind its Tools item, Backing chosen and named (ToolsButtonGroup.kt).
 			'<div class="gb-tools">' + ["metronome_body", "tuner", "backing", "chords", "scales"].map(function (t) { return '<span' + (t === "backing" ? ' class="on"' : '') + '>' + APP.icon(t) + (t === "backing" ? UI.backing : '') + '</span>'; }).join("") + '</div>' +
 			'<div class="gb-main">' +
-			'<div class="gb-top"><span class="gb-seg"><span class="on">' + APP.icon("backing") + UI.backing_view_visual + '</span><span>' + APP.icon("attachment_document") + UI.backing_view_text + '</span></span>' +
+			'<div class="gb-top"><span class="gb-seg"><span class="on">' + UI.backing_view_visual + '</span><span>' + UI.backing_view_text + '</span></span>' +
 			'<span class="gb-pill">' + APP.icon("undo", "off") + APP.icon("redo", "off") + '<span class="click">' + APP.icon("metronome_body") + APP.icon("metronome_pendulum") + '</span>' + APP.icon("more") + '</span>' +
 			'<span class="gb-play">' + APP.icon("play") + '</span></div><div class="gb-page">' +
 			'<p class="gb-title" id="gb-title"></p><div class="gb-set"><span class="gb-chip" id="gb-style" data-live="backing"></span><span class="gb-chip">' + songTime + '</span></div>' +
@@ -652,7 +654,8 @@ function qrSVG(text) {
 		gridBars.forEach(function (beats, i) {
 			h += '<div class="gb-bar" data-bar="' + i + '">' + (i === 0 && gridRepeat > 1 ? '<svg class="s" viewBox="0 0 10 48">' + sign + '</svg>' : "") +
 				beats.map(function (b) { return b === "." ? '<span>·</span>' : '<span class="c" data-c="' + b + '">' + b + '</span>'; }).join("") +
-				(i === gridBars.length - 1 && gridRepeat > 1 ? '<svg class="e" viewBox="0 0 10 48">' + sign + '</svg>' : "") + '</div>';
+				(i === gridBars.length - 1 && gridRepeat > 1 ? '<svg class="e" viewBox="0 0 10 48">' + sign + '</svg>' : "") + '</div>' +
+				(i < gridBars.length - 1 && (i + 1) % gridPerRow === 0 ? '<u></u>' : '');
 		});
 		return h + APP.icon("add") + '</div><span class="gb-tonal gb-add">' + APP.icon("add") + UI.backing_add_section + '</span></div></div></div>';
 	}
@@ -786,7 +789,7 @@ function qrSVG(text) {
 			if (dg === -1) continue;
 			var cx = f ? fx(f) - fg / 2 : nut / 2, cy = (s + 0.5) * rg, root = dg === 0, size = Math.min(r * 1.05, 1.8 * r / (deg[dg].length * 0.62));
 			h += f ? '<circle class="nd' + (root ? " root" : "") + '" cx="' + cx + '" cy="' + cy + '" r="' + r + '"/>' : '<circle class="nr' + (root ? " root" : "") + '" cx="' + cx + '" cy="' + cy + '" r="' + (r - thin / 2) + '" stroke-width="' + thin * 1.5 + '"/>';
-			h += '<text class="nl' + (f ? "" : " ring") + (root ? " root" : "") + '" x="' + cx + '" y="' + cy + '" font-size="' + size + '">' + deg[dg] + '</text>';
+			h += '<text class="nl' + (f ? "" : " at-nut") + (root ? " root" : "") + '" x="' + cx + '" y="' + cy + '" font-size="' + size + '">' + deg[dg] + '</text>';
 		}
 		[3, 5, 7, 9, 12].forEach(function (f) { h += '<text class="fno" x="' + (fx(f) - fg / 2) + '" y="' + (H - band / 2) + '" font-size="' + fg * 0.44 + '">' + f + '</text>'; });
 		return h + '</svg>';
@@ -870,9 +873,38 @@ function qrSVG(text) {
 	var page = 0, textSizes = [1, 1.25, 1.6, 2], sizeIndex = 0;
 	function gapOf() { return parseFloat(getComputedStyle(cols).columnGap) || 0; }
 	function pageCount() { var g = gapOf(); return Math.max(1, Math.round((cols.scrollWidth + g) / (cols.clientWidth + g))); }
+	// The page's columns as the app sets them (SongGridSearch.kt): as many as fit at 384 dp each, none wider than 560 dp,
+	// both scaled by the text size, and the block of them centered in the room.
+	var clip = cols.parentNode;
+	function framePage() {
+		clip.style.width = clip.style.marginInlineStart = "";
+		var u = screen.clientWidth / (parseFloat(getComputedStyle(screen).getPropertyValue("--logical")) || 1), ts = parseFloat(sv.style.getPropertyValue("--ts")) || 1;
+		if (!u || !clip.clientWidth) return;
+		var W = clip.clientWidth / u - 12, n = Math.max(1, Math.floor((W + 16) / (384 * ts + 16)));
+		var block = n * Math.min((W - 16 * (n - 1)) / n, 560 * ts) + 16 * (n - 1), side = (W - block) / 2;
+		if (side < 1) return;
+		clip.style.width = "calc(var(--u) * " + block.toFixed(1) + ")";
+		clip.style.marginInlineStart = "calc(var(--u) * " + (side - 12).toFixed(1) + ")";
+	}
+	// A page with room to spare stands as one block, 45% of the room above it (SectionGrid.kt), since exact centering reads low.
+	function pageDrop() {
+		var box = cols.getBoundingClientRect(), from = (cols.clientWidth + gapOf()) * page, to = from + cols.clientWidth, bottom = 0;
+		[].forEach.call(cols.querySelectorAll(".sv-sec"), function (sec) {
+			[].forEach.call(sec.getClientRects(), function (r) { var x = (r.left + r.right) / 2 - box.left; if (x >= from && x <= to && r.height) bottom = Math.max(bottom, r.bottom - box.top); });
+		});
+		var spare = cols.clientHeight - bottom;
+		return bottom && spare > 12 ? Math.round(spare * 0.45) : 0;
+	}
 	function showPage() {
+		framePage();
+		// A song read whole on one page keeps its sections whole, its columns evened out; one that is stepped through
+		// is set like a magazine, its columns filled and its sections running on.
+		cols.classList.remove("even"); cols.classList.add("whole");
+		if (pageCount() > 1) cols.classList.remove("whole");
+		else { cols.classList.add("even"); if (pageCount() > 1 || cols.scrollHeight > cols.clientHeight + 1) cols.classList.remove("even"); }
 		var n = pageCount(); page = Math.min(page, n - 1);
-		cols.style.transform = page ? "translateX(" + (-(cols.clientWidth + gapOf()) * page) + "px)" : "";
+		var drop = pageDrop();
+		cols.style.transform = page || drop ? "translate(" + (-(cols.clientWidth + gapOf()) * page) + "px," + drop + "px)" : "";
 		$("sv-page").innerHTML = stepperHTML(n, page);
 	}
 
@@ -1560,8 +1592,8 @@ function qrSVG(text) {
 		return own;
 	}
 	function ownMode() { return ownQuery.matches; }
-	// A screen wider than it is tall is never drawn with a phone's bar: its navigation is a rail, whatever its width.
-	function narrowShape() { var o = ownWindow(); return o.w >= 600 || o.w > o.h ? "tablet" : "phone"; }
+	// The app's navigation goes by the window's width alone: a bar under 600 dp, however the screen is held, a rail from there.
+	function narrowShape() { return ownWindow().w >= 600 ? "tablet" : "phone"; }
 	// The room the screen is fitted into: the text column's width, and half the window's height, less the header while
 	// that stays at the top; no taller than the visitor's screen is there, so that no room is left empty above its text.
 	function dockHeight() {
@@ -1587,14 +1619,20 @@ function qrSVG(text) {
 		screenEl.style.setProperty("--logical", isOwn ? ownWindow().w : "");
 		var shape = screenEl.parentNode.dataset.shape, w = isOwn ? own.w : shapes[shape].dp, h = isOwn ? own.h : w / shapes[shape].a;
 		screenEl.dataset.dock = w >= 840 ? "panel" : h < 480 ? "one" : "rows";
-		// The navigation (NavigationChromeKind.kt): a bar under 600 dp on an upright screen, a rail of icons over their names on any wider one, the wide rail
-		// where three columns of songs still fit beside it; a short window groups the tools. The Songs screen's columns
+		// The navigation (NavigationChromeKind.kt): a bar under 600 dp, a rail of icons over their names on any wider
+		// window, the wide rail where three columns of songs still fit beside it. The bar, and a rail too short for all
+		// eight items (under 488 dp), keep the tools behind one Tools item. The Songs screen's columns
 		// (columnCountForWidth, 360 dp at the least, beside the rail and the fast scroller), which the setlists' grid shares.
-		screenEl.dataset.nav = w < 600 && w <= h ? "bar" : w < 1332 ? "rail" : "xrail";
-		screenEl.dataset.short = h < 516 ? "1" : "";
+		screenEl.dataset.nav = w < 600 ? "bar" : w < 1332 ? "rail" : "xrail";
+		screenEl.dataset.short = h < 488 ? "1" : "";
+		// A window under 480 dp tall (SHORT_WINDOW_HEIGHT) has compact sheets and two lines of a setlist's description.
+		screenEl.dataset.low = h < 480 ? "1" : "";
+		// The share screen (ExportScreenDecisions.kt) by the room under its 64 dp bar: its options in a column 330 dp wide
+		// beside the preview from 760 by 480 dp, 260 dp wide from 520 dp, and over the preview in anything narrower.
+		screenEl.dataset.share = w >= 760 && h - 64 >= 480 ? "wide" : w >= 520 ? "mid" : "";
 		// The song's bar (SongDetailsAppBarLayout.kt): under 408 dp the star goes into the menu, under 372 dp the cover goes.
 		screenEl.dataset.bar = w < 372 ? "tiny" : w < 408 ? "small" : "";
-		var rail = w < 600 && w <= h ? 0 : w < 1332 ? 96 + 8 : 220 + 8, room = w - rail - 24, fitting = Math.max(1, Math.floor(room / 360));
+		var rail = w < 600 ? 0 : w < 1332 ? 96 + 8 : 220 + 8, room = w - rail - 24, fitting = Math.max(1, Math.floor(room / 360));
 		screenEl.style.setProperty("--cols", Math.max(Math.min(fitting, 4), Math.min(Math.ceil(room / 540), fitting)));
 	}
 	function fit() {

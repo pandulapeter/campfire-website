@@ -208,8 +208,8 @@ html, body { overflow-x: clip; }
 .sv-clip { height: 100%; overflow: hidden; margin-inline-start: calc(var(--u) * -12); padding-inline-start: calc(var(--u) * 12); }
 .sv-page { position: absolute; inset-inline-end: calc(var(--u) * 8); top: calc(var(--u) * 4); bottom: calc(var(--u) * 8); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
 .sv-page:empty { display: none; }
-.sv-page .st { display: grid; place-items: center; width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: calc(var(--u) * 8); background: var(--container-highest); color: var(--on-background); }
-.sv-page .st.dn { background: var(--primary); color: var(--on-primary); }
+.sv-page .st { display: grid; place-items: center; width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: calc(var(--u) * 8); background: var(--container-highest); color: var(--on-background); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgba(0, 0, 0, 0.3); }
+.sv-page .st.dn { background: var(--primary-container); color: var(--on-primary-container); }
 .sv-page .st.off { opacity: 0.38; }
 .sv-page .st .ic { width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
 .sv-page .st.up .ic { transform: rotate(90deg); }
@@ -223,7 +223,7 @@ html, body { overflow-x: clip; }
 .device[data-shape="phone"] .sv-dock { bottom: calc(var(--u) * 30); }
 .sv-dock .dots { display: flex; gap: calc(var(--u) * 5); }
 .sv-dock .dots i { width: calc(var(--u) * 12); height: calc(var(--u) * 6); border-radius: calc(var(--u) * 3); background: var(--outline-variant); }
-.sv-dock .pl { width: calc(var(--u) * 28); height: calc(var(--u) * 28); border-radius: 50%; background: var(--primary); color: var(--on-primary); display: grid; place-items: center; font-size: calc(var(--u) * 11); }
+.sv-dock .pl { width: calc(var(--u) * 28); height: calc(var(--u) * 28); border-radius: 50%; display: grid; place-items: center; font-size: calc(var(--u) * 11); }
 .sv.ticking .sv-dock .dots i, .sv.ticking .mt-beats i { animation: tick 2.25s infinite; }
 .sv.ticking .sv-dock .dots i:nth-child(1), .sv.ticking .mt-beats i:nth-child(1) { --lit: var(--chord); }
 .sv.ticking .sv-dock .dots i:nth-child(2), .sv.ticking .mt-beats i:nth-child(2) { animation-delay: 0.75s; }
@@ -250,7 +250,7 @@ html, body { overflow-x: clip; }
 .sl-sum { display: flex; align-items: center; gap: calc(var(--u) * 12); padding: 0 calc(var(--u) * 16); font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); letter-spacing: 0.016em; color: var(--muted); }
 .sl-sum span { display: inline-flex; align-items: center; gap: calc(var(--u) * 4); }
 .sl .sl-sum .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
-.sl-desc { margin: calc(var(--u) * 8) calc(var(--u) * 16) calc(var(--u) * 18); font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); letter-spacing: 0.016em; color: var(--muted); }
+.sl-desc { max-width: calc(var(--u) * 720); margin: calc(var(--u) * 8) calc(var(--u) * 16) calc(var(--u) * 18); font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); letter-spacing: 0.016em; color: var(--muted); }
 .sl-card { display: flex; align-items: center; min-height: calc(var(--u) * 72); box-sizing: border-box; margin: calc(var(--u) * 4) calc(var(--u) * 8); padding: calc(var(--u) * 8) 0 calc(var(--u) * 8) calc(var(--u) * 8); border-radius: calc(var(--u) * 12); background: var(--container-low); }
 .sl-no { flex: none; min-width: 2ch; margin-inline-end: calc(var(--u) * 12); text-align: center; font: 700 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); font-variant-numeric: tabular-nums; color: var(--primary); }
 .sl-card .ls-cover { width: calc(var(--u) * 58); height: calc(var(--u) * 58); }
@@ -315,7 +315,7 @@ html, body { overflow-x: clip; }
 .device[data-bare="1"][data-shape="phone"] :is(.sv-bar, .ap-bar, .ae-bar) { margin-top: calc(var(--u) * 8); }
 .device[data-bare="1"][data-shape="phone"] .lib-main { padding-top: calc(var(--u) * 20); }
 .device[data-bare="1"][data-shape="phone"] .ls .lib-main { padding-top: 0; }
-.device[data-bare="1"][data-shape="phone"] .ls-list { padding-top: calc(var(--u) * 64); }
+.device[data-bare="1"][data-shape="phone"] .ls-list { padding-top: calc(var(--u) * 12); }
 .device[data-bare="1"][data-shape="phone"] .ls-bar { top: calc(var(--u) * 8); }
 .device[data-bare="1"][data-shape="phone"] .gb-main { padding-top: calc(var(--u) * 8); }
 .device[data-bare="1"][data-shape="phone"] .screen[data-dock="rows"] .ap-panel { padding-bottom: calc(var(--u) * 8); }
@@ -490,6 +490,10 @@ html, body { overflow-x: clip; }
 /* A section runs on into the next column between its lines and systems, as the app's do, never from its head. */
 .ap-song .sv-sec { break-inside: auto; margin: 0 0 calc(var(--u) * 16 * var(--ts)); }
 .ap-song .sv-sec > :not(.sv-staff, .sv-tab), .ap-song .sv-staff > svg, .ap-song .sv-tab > * { break-inside: avoid; }
+#sv-cols.even { column-fill: balance; }
+#sv-cols.whole .sv-sec { break-inside: avoid; }
+/* A section's name is never left at the foot of a column without its first line. */
+.ap-song .sv-sec > div:first-of-type { break-before: avoid; }
 .ap-song .ap-pill { break-after: avoid; }
 .ap-pill { display: inline-flex; align-items: center; gap: calc(var(--u) * 4 * var(--ts)); margin: calc(var(--u) * 2) 0 calc(var(--u) * 4 * var(--ts)) calc(var(--u) * -12); padding: calc(var(--u) * 6 * var(--ts)) calc(var(--u) * 12 * var(--ts)); border-radius: calc(var(--u) * 16 * var(--ts)); background: var(--container-high); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgb(0 0 0 / 0.18); color: var(--primary); font: 500 calc(var(--u) * 14 * var(--ts))/calc(var(--u) * 20 * var(--ts)) var(--sans); letter-spacing: 0.007em; }
 .ap-pill .ic { width: calc(var(--u) * 20 * var(--ts)); height: calc(var(--u) * 20 * var(--ts)); }
@@ -501,12 +505,12 @@ html, body { overflow-x: clip; }
 .ap-seg b.an { color: var(--muted); font-weight: 400; }
 .im .ap-key { box-shadow: none; padding-inline: 0; }
 /* The grid's bars */
-.ap-grid { display: flex; flex-wrap: wrap; align-items: center; gap: 0.32em; margin-top: 0.15em; }
-.ap-gbar { position: relative; display: flex; align-items: stretch; height: 2.15em; border-radius: 0.27em; box-shadow: inset 0 0 0 1px var(--outline-variant); background: var(--container-low); color: var(--chord); font-weight: 700; transition: background-color 0.15s; }
+.ap-grid { display: flex; align-items: center; margin-top: 0.15em; padding-inline-start: 0.5em; }
+.ap-grows { display: inline-grid; grid-template-columns: repeat(var(--gc, 4), 1fr); gap: 0.3em; }
+.ap-gbar { position: relative; display: flex; align-items: stretch; min-width: 2.9em; height: 2.3em; box-sizing: border-box; border-radius: 0.27em; box-shadow: inset 0 0 0 1px var(--outline-variant); background: var(--container-low); color: var(--chord); font-weight: 700; transition: background-color 0.15s; }
 .ap-gbar.now { background: var(--primary-container); }
-.ap-gseg { display: flex; align-items: center; padding: 0 0.36em; box-sizing: border-box; }
+.ap-gseg { display: flex; align-items: center; padding: 0 0.55em; box-sizing: border-box; }
 .ap-gseg + .ap-gseg { box-shadow: inset 1px 0 0 var(--container-highest); }
-.ap-gseg .hold { flex: 1; height: 0.09em; margin-inline-start: 0.3em; background: color-mix(in srgb, var(--chord) 35%, transparent); }
 .ap-gbar .rpt { flex: none; width: 0.3em; height: 100%; fill: var(--outline); margin-inline-start: 0.08em; }
 .ap-gbar .rpt.end { margin: 0 0.08em 0 0; }
 .ap-gx { margin-inline-start: 0.28em; color: var(--muted); }
@@ -523,10 +527,10 @@ html, body { overflow-x: clip; }
 /* The scales under the song */
 .ap-scalebar { flex: none; display: flex; align-items: center; gap: calc(var(--u) * 8); padding: calc(var(--u) * 8); border-radius: calc(var(--u) * 16) calc(var(--u) * 16) 0 0; background: var(--container); overflow: hidden; white-space: nowrap; }
 .ap-scalebar span { display: inline-flex; align-items: center; height: calc(var(--u) * 32); padding: 0 calc(var(--u) * 16); border-radius: calc(var(--u) * 8); box-shadow: inset 0 0 0 1px var(--outline-variant); font: 500 calc(var(--u) * 14)/1 var(--sans); color: var(--on-background); }
-.ap-scalebar span.on { background: var(--secondary-container); box-shadow: none; }
+.sv[data-sheet="scales"] .ap-scalebar span.on { background: var(--secondary-container); box-shadow: none; }
 .ap-scalebar em { font: 500 calc(var(--u) * 14)/1 var(--sans); font-style: normal; color: var(--muted); }
 /* The dock's side panel */
-.ap-panel { flex: none; display: flex; flex-direction: column; gap: calc(var(--u) * 8); width: calc(var(--u) * 176); box-sizing: border-box; padding: calc(var(--u) * 8); border-radius: calc(var(--u) * 16) 0 0 0; background: var(--container); color: var(--on-background); }
+.ap-panel { flex: none; display: flex; flex-direction: column; gap: calc(var(--u) * 8); width: calc(var(--u) * 160); box-sizing: border-box; padding: calc(var(--u) * 8); border-radius: calc(var(--u) * 16) 0 0 0; background: var(--container); color: var(--on-background); }
 .ap-inst { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--u) * 6) calc(var(--u) * 6) calc(var(--u) * 6) calc(var(--u) * 10); border-radius: calc(var(--u) * 16); box-shadow: inset 0 0 0 1px var(--outline-variant); }
 .ap-inst > span:first-child { display: flex; flex-direction: column; align-items: center; flex: 1; }
 .ap-inst b { font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); }
@@ -535,7 +539,8 @@ html, body { overflow-x: clip; }
 .ap-round { display: grid; place-items: center; width: calc(var(--u) * 44); height: calc(var(--u) * 44); flex: none; border-radius: 50%; background: var(--secondary-container); color: var(--on-secondary-container); }
 /* Tonal at rest, primary while its tool is on: the tuner's sheet open, the click or the backing sounding. */
 .sv[data-sheet="tuner"] #ap-tuner, .sv.ticking .ap-tempo .ap-round { background: var(--primary); color: var(--on-primary); }
-.ap-diagrams { display: grid; grid-template-columns: repeat(2, calc(var(--u) * 64)); gap: calc(var(--u) * 8); justify-content: center; align-content: start; }
+/* The diagrams scroll between the instrument and the tempo, which stay where they are (DockLayout.kt). */
+.ap-diagrams { flex: 1; min-height: 0; overflow: hidden; display: grid; grid-template-columns: repeat(2, calc(var(--u) * 64)); gap: calc(var(--u) * 8); justify-content: center; align-content: start; }
 .ap-dcell { display: flex; flex-direction: column; align-items: center; }
 .ap-dcell b { font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--chord); }
 .ap-dcell .dg { width: calc(var(--u) * 56); height: calc(var(--u) * 70); }
@@ -545,7 +550,8 @@ html, body { overflow-x: clip; }
 .dg .open { fill: none; stroke: var(--on-background); }
 .dg .open.root { stroke: var(--chord); }
 .dg path.mute { stroke: var(--muted); }
-.dg .base { fill: var(--muted); font-family: var(--sans); text-anchor: end; }
+/* The base fret's number; named as the laptop's base is, whose rules must not reach it. */
+.screen .dg .base { display: inline; position: static; opacity: 1; transform: none; transition: none; fill: var(--muted); font-family: var(--sans); text-anchor: end; }
 .ap-tempo { position: static; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: calc(var(--u) * 8); padding: calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 8) calc(var(--u) * 12); border-radius: calc(var(--u) * 16); box-shadow: inset 0 0 0 1px var(--outline-variant); background: none; }
 .ap-tl { display: flex; flex-direction: column; gap: calc(var(--u) * 6); }
 .ap-tl b { font: 500 calc(var(--u) * 16)/calc(var(--u) * 24) var(--sans); white-space: nowrap; }
@@ -569,7 +575,7 @@ html, body { overflow-x: clip; }
 .device[data-shape="phone"] .screen[data-dock="rows"] .ap-panel { padding-bottom: calc(var(--u) * 30); }
 .screen[data-dock="rows"] .ap-inst { flex: none; height: calc(var(--u) * 64); box-sizing: border-box; gap: calc(var(--u) * 8); padding: 0 calc(var(--u) * 12) 0 calc(var(--u) * 8); }
 .screen[data-dock="rows"] .ap-inst .ap-round { order: -1; }
-.screen[data-dock="rows"] .ap-diagrams { display: flex; flex: 1; min-width: 0; gap: calc(var(--u) * 8); overflow: hidden; }
+.screen[data-dock="rows"] .ap-diagrams { display: flex; flex: 1; min-width: 0; gap: calc(var(--u) * 8); justify-content: flex-start; overflow: hidden; }
 .screen[data-dock="rows"] .ap-dcell .dg { width: calc(var(--u) * 34); height: calc(var(--u) * 42); }
 .screen[data-dock="rows"] .ap-tempo { flex: none; margin: 0; height: calc(var(--u) * 64); box-sizing: border-box; }
 /* A window under 600 dp wide, an upright phone's, has the smaller instrument card and tempo chip: text a size down, a
@@ -582,7 +588,8 @@ html, body { overflow-x: clip; }
 .device[data-shape="phone"] .screen[data-dock="rows"] .ap-tl b { font-size: calc(var(--u) * 14); }
 .device[data-shape="phone"] .screen[data-dock="rows"] .ap-tempo .dots { width: calc(var(--u) * 36); }
 .device[data-shape="phone"] .screen[data-dock="rows"] .ap-tempo .dots i { height: calc(var(--u) * 8); }
-.screen[data-dock="rows"] .ap-tl small { display: none; }
+/* Under 600 dp the tempo is the number alone (DockLayout.kt, compact controls). */
+.device[data-shape="phone"] .screen[data-dock="rows"] .ap-tl small { display: none; }
 /* One row in a window under 480 dp tall, as on a phone held sideways, and in an import preview, whose card stands over
    it: the instrument card on one line, the chords as chips with the scales after them, and the tempo chip at its end. */
 :is(.screen[data-dock="one"], .screen:not([data-dock="panel"]) .im) .ap-scalebar { display: none; }
@@ -611,9 +618,10 @@ html, body { overflow-x: clip; }
 /* The tools grouped behind one item in a short window, apart otherwise. */
 .ls-rail .grp, .screen[data-short="1"] .ls-rail .tl { display: none; }
 .screen[data-short="1"] .ls-rail .grp { display: flex; }
-/* The rail of icons over their names, under 1332 dp (NavigationRail, at least 96 dp wide). */
-.screen[data-nav="rail"] .ls-rail { width: calc(var(--u) * 96); align-items: stretch; gap: calc(var(--u) * 12); padding: calc(var(--u) * 44) 0 calc(var(--u) * 16); }
-.screen[data-nav="rail"] .ls-rail span { flex-direction: column; gap: calc(var(--u) * 4); height: auto; font: 500 calc(var(--u) * 12)/calc(var(--u) * 16) var(--sans); text-align: center; }
+/* The rail of icons over their names, under 1332 dp (NavigationRail, at least 96 dp wide): its items 60 dp apart from
+   the top, closing up to 52 dp where the window is too short for that. */
+.screen[data-nav="rail"] .ls-rail { width: calc(var(--u) * 96); align-items: stretch; gap: 0; padding: calc(var(--u) * 4) 0 calc(var(--u) * 84); }
+.screen[data-nav="rail"] .ls-rail span { flex: 0 1 calc(var(--u) * 60); min-height: 0; justify-content: center; flex-direction: column; gap: calc(var(--u) * 4); height: auto; font: 500 calc(var(--u) * 12)/calc(var(--u) * 16) var(--sans); text-align: center; }
 .screen[data-nav="rail"] .ls-rail span.on { background: none; color: var(--on-background); }
 .screen[data-nav="rail"] .ls-rail i { width: calc(var(--u) * 56); height: calc(var(--u) * 32); padding: 0; border-radius: calc(var(--u) * 16); }
 .screen[data-nav="rail"] .ls-rail span.on i { background: var(--secondary-container); color: var(--on-secondary-container); }
@@ -628,8 +636,10 @@ html, body { overflow-x: clip; }
 .ls-bottom span.on i { background: var(--secondary-container); color: var(--on-secondary-container); }
 .ls .lib-main { padding: 0; min-height: 0; }
 .device[data-shape="phone"] .ls .lib-main { padding-top: calc(var(--u) * 50); }
-.ls-list { position: absolute; inset: 0; overflow: hidden; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); align-content: start; padding: calc(var(--u) * 56) calc(var(--u) * 28) calc(var(--u) * 8) calc(var(--u) * 4); }
-.device[data-shape="phone"] .ls-list { grid-template-columns: 1fr; padding: calc(var(--u) * 106) calc(var(--u) * 4) 0; }
+.ls-list { position: absolute; inset: 0; overflow: hidden; display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); align-content: start; padding: calc(var(--u) * 4) calc(var(--u) * 28) calc(var(--u) * 8) calc(var(--u) * 4); }
+.device[data-shape="phone"] .ls-list { grid-template-columns: 1fr; padding: calc(var(--u) * 54) calc(var(--u) * 4) 0; }
+/* The first artist's name stands in the row of the search and New buttons (SearchableTopAppBar.kt), clear of them. */
+.ls-head:first-child { padding-inline-end: calc(var(--u) * 200); overflow: hidden; white-space: nowrap; }
 .ls-head { grid-column: 1 / -1; display: flex; align-items: center; height: calc(var(--u) * 48); padding-inline-start: calc(var(--u) * 12); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--chord); }
 .ls-card { min-width: 0; margin: calc(var(--u) * 4); padding: calc(var(--u) * 8) 0 calc(var(--u) * 8) calc(var(--u) * 8); border-radius: calc(var(--u) * 12); background: var(--container-low); color: var(--on-background); transition: background-color 1s; }
 .ls-card.new { background: var(--primary-container); transition: none; }
@@ -714,8 +724,10 @@ html, body { overflow-x: clip; }
 .ae-style { display: inline-flex; align-items: center; gap: calc(var(--u) * 6); height: calc(var(--u) * 32); padding: 0 calc(var(--u) * 12); border-radius: calc(var(--u) * 16); box-shadow: inset 0 0 0 1px var(--outline); color: var(--on-background); font: 500 calc(var(--u) * 14)/1 var(--sans); }
 .ae-style .ic { width: calc(var(--u) * 16); height: calc(var(--u) * 16); }
 .ae-note { margin: 0 0 calc(var(--u) * 4) calc(var(--u) * 44); font: 400 calc(var(--u) * 12)/calc(var(--u) * 16) var(--sans); letter-spacing: 0.03em; color: var(--muted); }
-.ae-grid { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 6); margin-top: calc(var(--u) * 8); direction: ltr; }
-.ae-grid > span { display: flex; align-items: center; gap: calc(var(--u) * 10); height: calc(var(--u) * 48); padding: 0 calc(var(--u) * 14); border-radius: calc(var(--u) * 6); background: var(--container-high); font: 500 calc(var(--u) * 15)/1 var(--sans); }
+/* Each line the grid was written in is a row of its own, its bars wrapping where they do not fit (LaneBar.kt). */
+.ae-grid > u { flex-basis: 100%; height: 0; margin-top: calc(var(--u) * -4); }
+.ae-grid { display: flex; flex-wrap: wrap; align-items: center; gap: calc(var(--u) * 4); margin-top: calc(var(--u) * 8); direction: ltr; }
+.ae-grid > span { display: flex; align-items: center; gap: calc(var(--u) * 10); min-width: calc(var(--u) * 72); box-sizing: border-box; height: calc(var(--u) * 48); padding: 0 calc(var(--u) * 14); border-radius: calc(var(--u) * 8); background: var(--container-high); font: 500 calc(var(--u) * 15)/1 var(--sans); }
 .ae-grid b { font-weight: 500; color: var(--on-background); }
 .ae-grid i { font-style: normal; color: var(--muted); }
 .ae-grid .rs { padding-inline-start: calc(var(--u) * 4); border-inline-start: calc(var(--u) * 3) solid var(--on-background); }
@@ -778,8 +790,11 @@ html, body { overflow-x: clip; }
 .gb { position: absolute; inset: 0; display: flex; background: var(--background); color: var(--on-background); font-family: var(--sans); }
 .gb-main { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding-inline-start: calc(var(--u) * 8); }
 .device[data-shape="phone"] .gb-main { padding-inline-start: 0; padding-top: calc(var(--u) * 50); }
-/* The tools' connected buttons above a phone's bar: the chosen one round and named, the others squared off where they meet. */
+/* The tools' connected buttons (ToolsButtonGroup.kt) wherever the tools are behind one Tools item: above a phone's bar,
+   and beside a rail too short to list them, at most 728 dp wide. The chosen one round and named, the others squared
+   off where they meet. */
 .gb-tools { display: none; }
+.device:not([data-shape="phone"]) .screen[data-short="1"] .gb-tools { position: absolute; z-index: 2; bottom: 0; inset-inline-start: calc(var(--u) * 104); display: flex; gap: calc(var(--u) * 2); width: min(calc(var(--u) * 728), calc(100% - var(--u) * 104)); height: calc(var(--u) * 56); box-sizing: border-box; padding: calc(var(--u) * 8) calc(var(--u) * 16); background: linear-gradient(transparent, var(--background) 40%); }
 .device[data-shape="phone"] .gb-tools { flex: none; display: flex; gap: calc(var(--u) * 2); height: calc(var(--u) * 56); box-sizing: border-box; padding: calc(var(--u) * 8) calc(var(--u) * 16); background: var(--background); }
 .gb-tools span { flex: 1; display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 8); min-width: 0; border-radius: calc(var(--u) * 8); background: var(--container); color: var(--on-background); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); white-space: nowrap; }
 .gb-tools span:first-child { border-start-start-radius: calc(var(--u) * 20); border-end-start-radius: calc(var(--u) * 20); }
@@ -839,6 +854,7 @@ html, body { overflow-x: clip; }
 .gb-bar span { position: relative; flex: 1; min-width: calc(var(--u) * 16); padding: 0 calc(var(--u) * 2); text-align: center; }
 .gb-bar svg { position: absolute; top: 0; height: 100%; width: calc(var(--u) * 10); fill: var(--muted); }
 .gb-bar svg.s { left: 0; } .gb-bar svg.e { right: 0; transform: scaleX(-1); }
+.gb-lane > u { flex-basis: 100%; height: 0; margin-top: calc(var(--u) * -4); }
 .gb-lane > .ic { margin: 0 calc(var(--u) * 12); color: var(--muted); }
 .gb > .gb-main .gb-add { margin: calc(var(--u) * 16) calc(var(--u) * 16) 0; }
 
@@ -900,12 +916,22 @@ html, body { overflow-x: clip; }
 .xs-fab .cp, .xs[data-state="shared"] .xs-fab .mk { display: none; }
 .xs[data-state="shared"] .xs-fab .cp { display: flex; }
 .device[data-shape="phone"] .xs-fab { bottom: calc(var(--u) * 40); }
+/* The options beside the preview where there is room (PrintPanes.kt), the preview centered in what is left; the button
+   filled in a window that is not short. */
+.screen:is([data-share="wide"], [data-share="mid"]) .xs-list { display: grid; grid-template-columns: calc(var(--u) * 260) minmax(0, 1fr); grid-template-rows: auto auto 1fr; padding-bottom: 0; }
+.screen[data-share="wide"] .xs-list { grid-template-columns: calc(var(--u) * 330) minmax(0, 1fr); }
+.screen:is([data-share="wide"], [data-share="mid"]) :is(.xs-msg, .xs-making, .xs-shared) { grid-column: 2; grid-row: 1 / -1; align-self: center; justify-self: center; }
+.screen:is([data-share="wide"], [data-share="mid"]) .xs-msg { max-width: calc(var(--u) * 480); padding: calc(var(--u) * 16) calc(var(--u) * 24); text-align: center; }
+.screen:is([data-share="wide"], [data-share="mid"]) .xs-shared { padding: calc(var(--u) * 16) 0; }
+.screen[data-low="1"]:is([data-share="wide"], [data-share="mid"]) .xs-shared { align-self: start; padding-inline-end: calc(var(--u) * 88); }
+.screen:is([data-share="wide"], [data-share="mid"]):not([data-low="1"]) .xs-fab { background: var(--primary); color: var(--on-primary); }
 .device[data-shape="phone"] .xs-list { padding-bottom: calc(var(--u) * 112); }
 
 /* ---------- The toolbox's sheets (CampfireBottomSheet and the four sheets in it) ---------- */
-.screen .sheet.cs { width: min(calc(var(--u) * 640), 100%); max-height: 86%; padding: 0; border-radius: calc(var(--u) * 28) calc(var(--u) * 28) 0 0; background: var(--background); font-family: var(--sans); }
+.screen .sheet.cs { width: min(calc(var(--u) * 640), 100%); max-height: calc(100% - var(--u) * 8); padding: 0; border-radius: calc(var(--u) * 28) calc(var(--u) * 28) 0 0; background: var(--background); font-family: var(--sans); }
 @media (prefers-color-scheme: dark) { .screen .sheet.cs { background: var(--container-low); } }
 .device[data-shape="phone"] .sheet.cs { padding-bottom: calc(var(--u) * 30); }
+.device[data-shape="phone"]:not([data-bare="1"]) .sheet.cs { max-height: calc(100% - var(--u) * 54); }
 .cs .ic { width: calc(var(--u) * 24); height: calc(var(--u) * 24); fill: currentColor; flex: none; }
 .cs-head { display: flex; align-items: center; gap: 0; padding: calc(var(--u) * 12) calc(var(--u) * 4) 0 calc(var(--u) * 4); min-height: calc(var(--u) * 48); }
 .cs-t { flex: 1; min-width: 0; display: flex; flex-direction: column; }
@@ -934,8 +960,9 @@ html, body { overflow-x: clip; }
 .cs .fretboard .nr { fill: var(--background); stroke: var(--on-background); }
 .cs .fretboard .nr.root { stroke: var(--chord); }
 .cs .fretboard .nl { fill: var(--background); font-family: var(--sans); font-weight: 700; text-anchor: middle; dominant-baseline: central; }
-.cs .fretboard .nl.ring { fill: var(--on-background); }
-.cs .fretboard .nl.ring.root { fill: var(--chord); }
+/* An open string's degree, in its ring at the nut. */
+.cs .fretboard .nl.at-nut { fill: var(--on-background); }
+.cs .fretboard .nl.at-nut.root { fill: var(--chord); }
 .cs .fretboard .fno { fill: var(--muted); font-family: var(--sans); font-weight: 500; text-anchor: middle; dominant-baseline: central; }
 .cs-formula { display: flex; align-items: center; padding: calc(var(--u) * 16) calc(var(--u) * 16) 0; }
 .cs-formula .sp { width: calc(var(--u) * 48); flex: none; }
@@ -999,6 +1026,15 @@ html, body { overflow-x: clip; }
 .tn-seg span.ok::before { content: "✓"; font-size: calc(var(--u) * 13); }
 .tn-ref { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 8); padding-top: calc(var(--u) * 16); }
 .tn-ref .cs-play { margin: 0; }
+/* A window under 480 dp tall has the note beside its meter (TunerDisplay.kt, compact). */
+.screen[data-low="1"] .cs-body.tuner { padding-inline: calc(var(--u) * 16); display: grid; grid-template-columns: calc(var(--u) * 128) minmax(0, 1fr); column-gap: calc(var(--u) * 16); align-items: center; }
+.screen[data-low="1"] .tn-note { grid-row: 1 / span 3; margin: 0; font-size: calc(var(--u) * 45); }
+.screen[data-low="1"] .tn-note small { margin-bottom: calc(var(--u) * 4); font-size: calc(var(--u) * 16); }
+.screen[data-low="1"] .tn-meter { margin: 0; }
+.screen[data-low="1"] .tn-svg { height: calc(var(--u) * 40); }
+.screen[data-low="1"] .tn-freq { margin-inline: 0; }
+.screen[data-low="1"] :is(.tn-strings, .tn-ref) { grid-column: 1 / -1; }
+.screen[data-low="1"] .tn-strings { padding-inline: 0; }
 
 /* A song is laid out in its own language's direction, as in the app: on a page written from the right the app around
    the song is mirrored, and the song, in English, still reads from the left. A section's name is the app's word, so it
@@ -1010,4 +1046,6 @@ html, body { overflow-x: clip; }
 .cs-formula .f, .tn-note, .tn-meter, .tn-freq, .tn-seg { direction: ltr; }
 [dir="rtl"] #cs-scale-s { direction: ltr; text-align: right; }
 /* A setlist's notes are its owner's words, read in their own direction where the app has them. */
+/* A window under 480 dp tall keeps two lines of a setlist's description (SetlistSummary.kt). */
+.screen[data-low="1"] .sl-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 [dir="rtl"] .sl-desc { unicode-bidi: plaintext; text-align: right; }

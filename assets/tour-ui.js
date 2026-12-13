@@ -65,21 +65,20 @@ var APP = (function () {
 		return s + '<path class="str" stroke-width="' + strokeW.toFixed(2) + '" d="' + lines2 + bars + '"/>' + texts + "</svg>";
 	}
 
-	// ---------- A bar of the grid: one rounded box, its chords in segments as many beats wide as they last, a held beat a
-	// faint line, and the repeat's heavy edge and dots. ----------
-	var EM = 14.5;
-	function gridHTML(bars, repeat, label) {
-		var h = '<div class="ap-grid">';
+	// ---------- The grid as the song's screen draws it: a row for each line it was written in, every bar a rounded
+	// cell as wide as the widest, holding its chords' names, and the repeat's heavy edge and dots. ----------
+	function gridHTML(bars, repeat, perRow) {
+		var h = '<div class="ap-grid"><div class="ap-grows" style="--gc:' + (perRow || bars.length) + '">';
 		bars.forEach(function (beats, i) {
 			var segs = [];
-			beats.forEach(function (b) { if (b === "." && segs.length) segs[segs.length - 1].n++; else segs.push({ c: b, n: 1 }); });
-			var cls = "ap-gbar sv-bar-cell" + (i === 0 && repeat ? " rep-start" : "") + (i === bars.length - 1 && repeat ? " rep-end" : "");
+			beats.forEach(function (b) { if (b !== "." || !segs.length) segs.push({ c: b }); });
+			var cls = "ap-gbar sv-bar-cell" + (i === 0 && repeat > 1 ? " rep-start" : "") + (i === bars.length - 1 && repeat > 1 ? " rep-end" : "");
 			var edge = function (end) { return '<svg class="rpt' + (end ? " end" : "") + '" viewBox="0 0 10 34" preserveAspectRatio="none"><rect x="' + (end ? 6.6 : 1) + '" y="2.2" width="2.4" height="29.6"/><circle cx="' + (end ? 3.4 : 6.6) + '" cy="11.3" r="1.6"/><circle cx="' + (end ? 3.4 : 6.6) + '" cy="22.7" r="1.6"/></svg>'; };
-			h += '<div class="' + cls + '" data-bar="' + i + '">' + (i === 0 && repeat ? edge(false) : "") + segs.map(function (sg) {
-				return '<span class="ap-gseg" style="min-width:' + dp((sg.n * EM).toFixed(1)) + '"><b class="c" data-c="' + esc(sg.c) + '">' + esc(sg.c) + "</b>" + (sg.n > 1 ? '<i class="hold"></i>' : "") + "</span>";
-			}).join("") + (i === bars.length - 1 && repeat ? edge(true) : "") + "</div>";
+			h += '<div class="' + cls + '" data-bar="' + i + '">' + (i === 0 && repeat > 1 ? edge(false) : "") + segs.map(function (sg) {
+				return '<span class="ap-gseg"><b class="c" data-c="' + esc(sg.c) + '">' + esc(sg.c) + "</b></span>";
+			}).join("") + (i === bars.length - 1 && repeat > 1 ? edge(true) : "") + "</div>";
 		});
-		return h + (repeat > 1 ? '<span class="ap-gx">x' + repeat + "</span>" : "") + "</div>";
+		return h + "</div>" + (repeat > 1 ? '<span class="ap-gx">x' + repeat + "</span>" : "") + "</div>";
 	}
 
 	// ---------- The chord diagram, as the dock draws it: no fingers, the roots in the second accent. ----------
