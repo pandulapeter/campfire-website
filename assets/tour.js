@@ -457,6 +457,20 @@ function qrSVG(text) {
 	function meterX(c) { return 1.5 + 477 * (c / 50 + 1) / 2; }
 
 	// ---------- The song view, with its sheets ----------
+	// The dock's tempo: its number, and the unit around it, which a phone's smaller tempo chip leaves out.
+	function tempoHTML(bpm) {
+		var t = ui("song_details_tempo", "{n}").split("{n}");
+		return '<small class="u">' + esc(t[0]) + '</small>' + bpm + '<small class="u">' + esc(t[1] || "") + '</small>';
+	}
+	// The song's step buttons and its pages between them (SongPagerControls.kt): up, a dot a page, and down, at the
+	// song's end edge.
+	function stepperHTML(n, at) {
+		if (n < 2) return "";
+		var dots = ""; for (var i = 0; i < n; i++) dots += i === at ? '<i class="on"></i>' : "<i></i>";
+		return '<b class="st up' + (at === 0 ? " off" : "") + '">' + APP.icon("back") + '</b><span class="st-dots">' + dots + '</span><b class="st dn' + (at === n - 1 ? " off" : "") + '">' + APP.icon("back") + '</b>';
+	}
+	// A chord as a chip, as the dock's one row shows the song's chords.
+	function chordChip(name) { return '<span class="ap-cchip">' + name + '</span>'; }
 	function beatDots() { var h = ""; for (var i = 0; i < beatsPerBar; i++) h += "<i></i>"; return h; }
 	// The song details screen, laid out as the app lays it out (feature-song-details, song-view): the app bar, the song in
 	// columns, the scales under it, and the dock's side panel (or, on a phone, its rows under the song).
@@ -477,7 +491,7 @@ function qrSVG(text) {
 			'<span class="ap-title"><b>' + esc(meta.title) + APP.icon("expand", "chev") + '</b><span>' + esc(meta.artist) + '</span></span>' +
 			'<span class="ap-key sv-key">' + keyChip(songKey, "k") + '</span>' +
 			'<span class="ap-ib ap-star">' + APP.icon("setlists_outline") + '</span><span class="ap-ib sv-size" id="sv-more">' + APP.icon("more") + '</span>' + menuHTML() + '</div>' +
-			'<div class="ap-main"><div class="ap-left"><div class="sv-body"><div class="sv-cols" id="sv-cols" data-live="read">';
+			'<div class="ap-main"><div class="ap-left"><div class="sv-body"><div class="sv-clip"><div class="sv-cols" id="sv-cols" data-live="read">';
 		var counts = {}, seen = {};
 		amazing.sections.forEach(function (sec) { counts[sec.kind] = (counts[sec.kind] || 0) + 1; });
 		// The song's sections in the file's order. Verses are numbered, as the screenshots' preference has them.
@@ -496,10 +510,10 @@ function qrSVG(text) {
 				h += '</div>';
 			}
 		});
-		h += '</div><span class="sv-page" id="sv-page"></span></div><div class="ap-scalebar" id="sv-scales"></div></div>';
+		h += '</div></div><span class="sv-page" id="sv-page"></span></div><div class="ap-scalebar" id="sv-scales"></div></div>';
 		h += '<aside class="ap-panel"><div class="ap-inst"><span><b>' + UI.instrument_guitar + '</b><i></i><b class="s">' + UI.instrument_tuning_standard + '</b></span><span class="ap-round" id="ap-tuner">' + APP.icon("tuner") + '</span></div>' +
-			'<div class="ap-diagrams" id="ap-diagrams"></div>' +
-			'<div class="ap-tempo sv-dock"><span class="ap-tl"><b id="dock-bpm">' + ui("song_details_tempo", songTempo) + '</b><span class="dots">' + beatDots() + '</span></span><span class="ap-round primary pl">' + APP.icon("play") + '</span></div></aside></div>';
+			'<div class="ap-diagrams" id="ap-diagrams"></div><div class="ap-chips"><span id="ap-cchips"></span><span id="ap-schips"></span></div>' +
+			'<div class="ap-tempo sv-dock"><span class="ap-tl"><b id="dock-bpm">' + tempoHTML(songTempo) + '</b><span class="dots">' + beatDots() + '</span></span><span class="ap-round primary pl">' + APP.icon("metronome_body") + '</span></div></aside></div>';
 		h += '<div class="scrim"></div>';
 		h += sheetsHTML();
 		h += shareHTML();
@@ -672,6 +686,7 @@ function qrSVG(text) {
 			var m = /^([A-G])(.*)$/.exec(c), pc = (idx[m[1]] + offset + 24) % 12;
 			return '<span class="ap-dcell"><b class="c" data-c="' + c + '">' + tr(c) + '</b>' + APP.diagramSVG(shapesOf(pc, m[2])[0], pc) + '</span>';
 		}).join("");
+		$("ap-cchips").innerHTML = songChords.map(function (c) { return chordChip(tr(c)); }).join("");
 	}
 	// Chord tones and names: the qualities the song and a seven-note scale need, as the app's table names them.
 	var qualities = { "": [0, 4, 7], m: [0, 3, 7], "7": [0, 4, 7, 10], maj7: [0, 4, 7, 11], m7: [0, 3, 7, 10], dim: [0, 3, 6], m7b5: [0, 3, 6, 10] };
@@ -696,7 +711,7 @@ function qrSVG(text) {
 	var modes = { dorian: [2, 2], phrygian: [3, 4], lydian: [4, 5], mixolydian: [5, 7], natural_minor: [6, 9], locrian: [7, 11] };
 	function renderScale() {
 		var defs = scaleDefs(), sc = defs[scaleKind], notes = sc.steps.map(function (s) { return spell(sc.root + s); });
-		$("sv-scales").innerHTML = defs.map(function (x, i) { return (suggested[i][2] ? '<em>' + esc(ui("song_details_scales_over", tr(suggested[i][2]))) + '</em>' : '') + '<span' + (i === scaleKind ? ' class="on"' : '') + '>' + x.name + '</span>'; }).join("");
+		$("sv-scales").innerHTML = $("ap-schips").innerHTML = defs.map(function (x, i) { return (suggested[i][2] ? '<em>' + esc(ui("song_details_scales_over", tr(suggested[i][2]))) + '</em>' : '') + '<span' + (i === scaleKind ? ' class="on"' : '') + '>' + x.name + '</span>'; }).join("");
 		$("cs-scale-t").textContent = sc.name;
 		$("cs-scale-s").textContent = notes.join(" ");
 		var deg = sc.degrees.map(function (g) { return g.replace("b", "♭").replace("#", "♯"); });
@@ -771,7 +786,7 @@ function qrSVG(text) {
 	}
 	function setBpm(v) {
 		bpm = clamp(v, 40, 220);
-		$("dock-bpm").textContent = ui("song_details_tempo", bpm); $("mt-bpm").textContent = bpm; $("mt-bpm").classList.toggle("changed", bpm !== songTempo);
+		$("dock-bpm").innerHTML = tempoHTML(bpm); $("mt-bpm").textContent = bpm; $("mt-bpm").classList.toggle("changed", bpm !== songTempo);
 		var bar = (3 * 60 / bpm) + "s";
 		sv.style.setProperty("--bar", bar); col.style.setProperty("--bar", bar);
 		if (metroOn) setMetro(true);
@@ -817,7 +832,7 @@ function qrSVG(text) {
 	function showPage() {
 		var n = pageCount(); page = Math.min(page, n - 1);
 		cols.style.transform = page ? "translateX(" + (-(cols.clientWidth + gapOf()) * page) + "px)" : "";
-		$("sv-page").textContent = n > 1 ? (page + 1) + " / " + n : "";
+		$("sv-page").innerHTML = stepperHTML(n, page);
 	}
 
 	// ---------- Sound: the app's own, rendered from its engine (tour-sound.sh) ----------
@@ -1146,25 +1161,24 @@ function qrSVG(text) {
 	function imPreview(song) {
 		var chords = [];
 		song.parts.forEach(function (p) { p[1].join(" ").replace(/\[([^\]]+)\]/g, function (_, c) { if (chords.indexOf(c) === -1) chords.push(c); }); });
+		var chips = chords.map(function (c) { return chordChip(esc(c)); }).join("");
 		var diagrams = chords.map(function (c) {
 			var m = /^([A-G][#b]?)([^/]*)/.exec(c), pc = m && (pitch(m[1]) + 12) % 12, shape = m && shapesOf(pc, m[2])[0];
 			return shape ? '<span class="ap-dcell"><b>' + esc(c) + '</b>' + APP.diagramSVG(shape, pc) + '</span>' : "";
 		}).join("");
-		// A song whose text names no tempo has the metronome's default, 120 in 4/4 (MetronomePattern.DEFAULT_BPM).
-		var dots = "", tempo = song.tempo || 120; for (var i = 0; i < +(song.time || "4/4").split("/")[0]; i++) dots += "<i></i>";
 		imShow(imBar("back", song.title, song.artist, false, '<span class="ap-key">' + keyChip(keyName(song.key)) + '</span><span class="ap-ib">' + APP.icon("more") + '</span>') +
-			'<div class="ap-main"><div class="ap-left"><div class="sv-body"><div class="sv-cols" id="im-cols">' +
+			'<div class="ap-main"><div class="ap-left"><div class="sv-body"><div class="sv-clip"><div class="sv-cols" id="im-cols">' +
 			song.parts.map(function (p) { return '<div class="sv-sec">' + sectionHead(p[0], true) + p[1].map(lyricLine).join("") + '</div>'; }).join("") +
-			'</div><span class="sv-page" id="im-page"></span></div>' +
+			'</div></div><span class="sv-page" id="im-page"></span></div>' +
 			'<div class="im-card" id="im-card"><b>' + UI.import_preview_title + '</b><span class="im-btn" id="im-import">' + APP.icon("import") + UI.import_preview_import + '</span></div></div>' +
-			'<aside class="ap-panel"><div class="ap-inst"><span><b>' + UI.instrument_guitar + '</b><i></i><b class="s">' + UI.instrument_tuning_standard + '</b></span><span class="ap-round primary">' + APP.icon("tuner") + '</span></div>' +
-			'<div class="ap-diagrams">' + diagrams + '</div>' +
-			'<div class="ap-tempo"><span class="ap-tl"><b>' + ui("song_details_tempo", tempo) + '</b><span class="dots">' + dots + '</span></span><span class="ap-round primary pl">' + APP.icon("play") + '</span></div></aside></div>');
+			// An import preview's dock has neither the tuner nor the tempo chip (DockLayout.kt): its instrument, and its chords.
+			'<aside class="ap-panel"><div class="ap-inst"><span><b>' + UI.instrument_guitar + '</b><i></i><b class="s">' + UI.instrument_tuning_standard + '</b></span></div>' +
+			'<div class="ap-diagrams">' + diagrams + '</div><div class="ap-chips"><span>' + chips + '</span></div></aside></div>');
 		// The page count, once the columns are laid out.
 		setTimeout(function () {
 			var c = $("im-cols"); if (!c) return;
 			var g = parseFloat(getComputedStyle(c).columnGap) || 0, n = Math.max(1, Math.ceil((c.scrollWidth + g) / (c.clientWidth + g) - 0.01));
-			$("im-page").textContent = n > 1 ? "1 / " + n : "";
+			$("im-page").innerHTML = stepperHTML(n, 0);
 		}, 60);
 	}
 	function at(list, ms, fn) { list.push(setTimeout(fn, ms)); }
@@ -1384,7 +1398,7 @@ function qrSVG(text) {
 		ch.appendChild(stick);
 		ch.style.setProperty("--n", tabNames(ch).length);
 	});
-	// The chapter about columns has a tab for each screen. A narrow window opens it on the visitor's own, until one is picked.
+	// The chapter about columns has a tab for each screen. A narrow window opens it on the visitor's own kind of device, until one is picked.
 	var shapePicked = false;
 	function syncShapePills() { if (!shapePicked) setTabUI("read", narrowQuery.matches ? narrowShape() : "laptop", false); }
 	byKey.read.querySelector(".tabs").addEventListener("click", function () { shapePicked = true; });
@@ -1408,7 +1422,8 @@ function qrSVG(text) {
 	}
 
 	// ---------- Sizing the device to its shape ----------
-	var shapes = { phone: { a: 450 / 978, pad: 12, r: 52, sr: 40, max: [340, 740] }, tablet: { a: 4 / 3, pad: 18, r: 30, sr: 12, max: [960, 720] }, laptop: { a: 1200 / 753, pad: 12, r: 18, sr: 6, max: [1040, 653] } };
+	// dp: how wide the app is on it, as --logical in tour.css.
+	var shapes = { phone: { a: 450 / 978, dp: 440, pad: 12, r: 52, sr: 40, max: [340, 740] }, tablet: { a: 4 / 3, dp: 1376, pad: 18, r: 30, sr: 12, max: [960, 720] }, laptop: { a: 1200 / 753, dp: 1470, pad: 12, r: 18, sr: 6, max: [1040, 653] } };
 	var phoneWidth = 440;
 	// A segmented control is as wide as its buttons. One that breaks into rows would otherwise keep the full width, so
 	// it is narrowed to its longest row.
@@ -1424,31 +1439,46 @@ function qrSVG(text) {
 	// The header's height, while it stays at the top of the window: a short window scrolls it away with the page.
 	var header = d.querySelector(".site-header");
 	function headerH() { return header && getComputedStyle(header).position !== "static" ? header.offsetHeight : 0; }
-	// On a narrow window the screen is the visitor's own: the app's phone layout on a phone held upright, its wide layout
-	// (the dock beside the song, the rail, two columns) on one held sideways or on a small tablet, as the app picks its
-	// layout by the window's width. The text gets small rather than the layout wrong.
-	function narrowShape() { return dockWidth() >= 560 ? "tablet" : "phone"; }
-	// The screen fills the width and takes most of the window's height. It is worked out again only when the width
-	// changes, so the address bar of a phone's browser, coming and going as the page scrolls, never moves the page.
-	var dockH = 0, dockFor = -1;
+	// On a narrow window the screen is the visitor's own: their window, a CSS pixel standing for one of the app's dp, as
+	// the app lays itself out in it, scaled down whole to the room there is, as a screenshot of it would be. Upright on a
+	// phone that is the app's phone layout, held sideways or on a small tablet its wider one. It is measured again only
+	// when the width changes, so the address bar of a phone's browser, coming and going as the page scrolls, never
+	// moves the page.
+	var own = { w: 0, h: 0 }, dockH = 0;
+	function ownWindow() {
+		if (own.w !== innerWidth) { own = { w: innerWidth, h: innerHeight }; dockH = 0; }
+		return own;
+	}
+	function narrowShape() { return ownWindow().w >= 600 ? "tablet" : "phone"; }
+	// The room the screen is fitted into: the text column's width, and most of the window's height upright, all of
+	// it held sideways, less the header while that stays at the top.
 	function dockHeight() {
-		if (dockH && dockFor === innerWidth) return dockH;
-		dockFor = innerWidth;
+		if (dockH && own.w === innerWidth) return dockH;
+		ownWindow();
 		var room = Math.max(200, innerHeight - headerH() - 24);
-		dockH = Math.round(narrowShape() === "phone" ? Math.min(clamp(innerHeight * 0.6, 300, 600), room) : Math.min(dockWidth() * 0.75, room));
+		dockH = Math.round(narrowShape() === "phone" ? Math.min(clamp(innerHeight * 0.68, 300, 680), room) : room);
 		return dockH;
 	}
-	// The screen of the visitor's own kind is cut off at the dock's height. Any other, the laptop and tablet of the
-	// chapter about columns or the printed page, is drawn whole, a miniature of that device.
-	function narrowSize(name) {
-		var shape = shapes[name], w = dockWidth(), h = dockHeight();
-		if (name !== narrowShape()) { if (w / h > shape.a) w = h * shape.a; else h = w / shape.a; }
-		else if (name === "phone") w = Math.min(w, phoneWidth);
+	// A screen's size in the room: the visitor's window ([own]), or a device of the chapter about columns, each drawn
+	// whole at its own proportions.
+	function narrowSize(name, isOwn) {
+		var a = isOwn ? ownWindow().w / own.h : shapes[name].a, w = dockWidth(), h = dockHeight();
+		if (w / h > a) w = h * a; else h = w / a;
 		return [w, h];
+	}
+	// The app's width in dp, and how its song screen's dock is laid out there (DockLayout.kt): a side panel in a window
+	// 840 dp wide, else rows under the song, one row of chord chips in a window under 480 dp tall, as in an import
+	// preview, which has one row in every window but a wide one.
+	function logicalOf(screenEl, isOwn) {
+		screenEl.style.setProperty("--logical", isOwn ? ownWindow().w : "");
+		var shape = screenEl.parentNode.dataset.shape, w = isOwn ? own.w : shapes[shape].dp, h = isOwn ? own.h : w / shapes[shape].a;
+		screenEl.dataset.dock = w >= 840 ? "panel" : h < 480 ? "one" : "rows";
 	}
 	function fit() {
 		var name = device.dataset.shape, shape = shapes[name], narrow = narrowQuery.matches, W, H, pad = narrow ? 0 : shape.pad;
-		if (narrow) { var sz = narrowSize(name); W = sz[0]; H = sz[1]; tour.style.setProperty("--dock", dockHeight() + "px"); }
+		var isOwn = narrow && device.dataset.own === "1";
+		logicalOf(screen, isOwn);
+		if (narrow) { var sz = narrowSize(name, isOwn); W = sz[0]; H = sz[1]; tour.style.setProperty("--dock", dockHeight() + "px"); }
 		else { W = col.clientWidth - 16; if (name === "laptop") W = W / 1.1; H = innerHeight - 73 - 104; }
 		var w = W - 2 * pad, h = H - 2 * pad;
 		if (!narrow) { if (w / h > shape.a) w = h * shape.a; else h = w / shape.a; }
@@ -1482,7 +1512,9 @@ function qrSVG(text) {
 			copy.dataset.shape = sc[1];
 			copy.querySelectorAll(".layer").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
 			copy.querySelectorAll(".sheet.on, .scrim.on, .menu-open, .share-open, .im-open").forEach(function (el) { el.classList.remove("on", "menu-open", "share-open", "im-open"); });
-			var sz = narrowSize(sc[1]), w = sz[0], h = sz[1];
+			var sz = narrowSize(sc[1], sc[2]), w = sz[0], h = sz[1];
+			copy.dataset.own = sc[2] ? "1" : "";
+			logicalOf(copy.querySelector(".screen"), sc[2]);
 			copy.style.width = Math.round(w) + "px"; copy.style.height = Math.round(h) + "px"; copy.style.transform = "";
 		}
 		copy.querySelectorAll(".layer:not(.on), .hero-shot").forEach(function (l) { l.remove(); });
@@ -1587,11 +1619,11 @@ function qrSVG(text) {
 		var key = ch.dataset.key, tab = ch.dataset.tab;
 		// A narrow window shows the app as it is laid out on the visitor's own screen, but for the chapter about columns and
 		// the printed page.
-		var own = narrowQuery.matches ? narrowShape() : null;
-		if (key === "backing") return tab === "style" ? ["style", own || "phone"] : ["song", own || "tablet"];
-		if (key === "share") return tab === "pdf" ? ["pdf", "tablet"] : [tab === "link" ? "song" : "setlist", own || "phone"];
+		var mine = narrowQuery.matches ? narrowShape() : null;
+		if (key === "backing") return tab === "style" ? ["style", mine || "phone", !!mine] : ["song", mine || "tablet", !!mine];
+		if (key === "share") return tab === "pdf" ? ["pdf", "tablet"] : [tab === "link" ? "song" : "setlist", mine || "phone", !!mine];
 		if (key === "read") return ["song", ch.dataset.shape];
-		return [ch.dataset.screen, own || ch.dataset.shape];
+		return [ch.dataset.screen, mine || ch.dataset.shape, !!mine];
 	}
 	function render() {
 		if (!current) return;
@@ -1600,6 +1632,7 @@ function qrSVG(text) {
 		screen.dataset.ch = key;
 		if (key === "share") screen.querySelectorAll('img[loading="lazy"]:not([src*="/covers/"])').forEach(function (img) { img.loading = "eager"; });
 		if (device.dataset.shape !== sc[1]) { device.dataset.shape = sc[1]; page = 0; }
+		device.dataset.own = sc[2] ? "1" : "";
 		fit();
 		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
 		setSheet(key === "tools" ? current.dataset.tab : null);

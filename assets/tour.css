@@ -197,8 +197,24 @@ html, body { overflow-x: clip; }
 .sv-secplay { display: inline-grid; place-items: center; width: calc(var(--u) * 28 * var(--ts)); height: calc(var(--u) * 28 * var(--ts)); margin: calc(var(--u) * 4 * var(--ts)) 0 0 calc(var(--u) * 6); border-radius: 50%; background: var(--secondary-container); color: var(--on-secondary-container); vertical-align: top; }
 .sv-secplay .ic { width: calc(var(--u) * 18 * var(--ts)); height: calc(var(--u) * 18 * var(--ts)); }
 .screen.playing .sv-gridplay { background: var(--primary); color: var(--on-primary); }
-.sv-page { position: absolute; right: calc(var(--u) * 16); bottom: calc(var(--u) * 18); font: 700 calc(var(--u) * 12) var(--mono); color: var(--muted); }
-.device[data-shape="phone"] .sv-page { bottom: calc(var(--u) * 36); left: calc(var(--u) * 16); right: auto; }
+/* The step buttons at the song's end edge, the pages as dots between them: up, a tonal square, and down, a primary
+   one, each dimmed where there is no page that way. */
+.ap-song .sv-body { position: relative; padding-inline-end: calc(var(--u) * 56); }
+/* The pages beside it are cut off at the song's edge, short of the buttons, with room for the section pills, which
+   stand out of the column. */
+.sv-clip { height: 100%; overflow: hidden; margin-inline-start: calc(var(--u) * -12); padding-inline-start: calc(var(--u) * 12); }
+.sv-page { position: absolute; inset-inline-end: calc(var(--u) * 8); top: calc(var(--u) * 4); bottom: calc(var(--u) * 8); display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+.sv-page:empty { display: none; }
+.sv-page .st { display: grid; place-items: center; width: calc(var(--u) * 40); height: calc(var(--u) * 40); border-radius: calc(var(--u) * 8); background: var(--container-highest); color: var(--on-background); }
+.sv-page .st.dn { background: var(--primary); color: var(--on-primary); }
+.sv-page .st.off { opacity: 0.38; }
+.sv-page .st .ic { width: calc(var(--u) * 22); height: calc(var(--u) * 22); }
+.sv-page .st.up .ic { transform: rotate(90deg); }
+.sv-page .st.dn .ic { transform: rotate(-90deg); }
+.st-dots { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 8); min-height: 0; margin: calc(var(--u) * 8) 0; overflow: hidden; }
+.st-dots i { flex: none; }
+.st-dots i { width: calc(var(--u) * 6); height: calc(var(--u) * 6); border-radius: 50%; background: var(--outline); opacity: 0.6; }
+.st-dots i.on { background: var(--primary); opacity: 1; }
 /* The dock: the metronome's chip, as in the screenshots' bottom corner */
 .sv-dock { position: absolute; z-index: 2; right: calc(var(--u) * 14); bottom: calc(var(--u) * 14); display: flex; align-items: center; gap: calc(var(--u) * 10); padding: calc(var(--u) * 8) calc(var(--u) * 10) calc(var(--u) * 8) calc(var(--u) * 14); border-radius: calc(var(--u) * 16); background: var(--container-high); font-size: calc(var(--u) * 14); font-weight: 700; }
 .device[data-shape="phone"] .sv-dock { bottom: calc(var(--u) * 30); }
@@ -269,24 +285,17 @@ html, body { overflow-x: clip; }
 	:is(.device-col, .dock) .device .screen::after { content: ""; position: absolute; z-index: 40; inset: 0; width: auto; height: auto; transform: none; opacity: 1; border-radius: inherit; background: none; box-shadow: inset 0 0 0 1px var(--outline-variant); pointer-events: none; }
 	/* The ring and the control it opens stay inside their boxes too. */
 	.tour .ring { box-shadow: inset 0 0 0 2px var(--primary); }
-	/* The screen here is the visitor's own (tour.js): a phone held upright gets the app's phone layout, 440 dp wide, and
-	   one held sideways or a small tablet its wide layout, 1000 dp wide, both scaled down to the width there is, small
-	   text and all, as the layout is what the screen is there to show. It has no status bar or home indicator: a small
-	   inset keeps its bars off the frame instead. The still copies in the other chapters are laid out the same way. */
+	/* The screen here is the visitor's own window (tour.js), a CSS pixel for each of the app's dp, laid out as the app
+	   lays itself out there and scaled down whole, as a screenshot would be. It has no status bar or home indicator: a
+	   small inset keeps its bars off the frame instead. The still copies in the other chapters are laid out the same way. */
 	:is(.device-col, .dock) .device[data-shape="phone"] :is(.sv-bar, .ap-bar, .ae-bar) { margin-top: calc(var(--u) * 8); }
 	:is(.device-col, .dock) .device[data-shape="phone"] .lib-main { padding-top: calc(var(--u) * 20); }
 	:is(.device-col, .dock) .device[data-shape="phone"] .ls .lib-main { padding-top: 0; }
 	:is(.device-col, .dock) .device[data-shape="phone"] .ls-list { padding-top: calc(var(--u) * 64); }
 	:is(.device-col, .dock) .device[data-shape="phone"] .ls-bar { top: calc(var(--u) * 8); }
 	:is(.device-col, .dock) .device[data-shape="phone"] .gb-main { padding-top: calc(var(--u) * 8); }
-	/* The bottom navigation bar takes room the screen needs for what each chapter shows, so a small screen goes without it. */
-	:is(.device-col, .dock) .device[data-shape="phone"] .ls-bottom { display: none; }
-	/* So does the app bar, in the tabs that point at nothing in it: those of the editor and the tools but Sync and Chords,
-	   which point at Save and the key, and the backing's first, which points at the play button over the song. */
-	:is(.chapter[data-key="editor"]:not([data-tab="sync"]), .chapter[data-key="tools"]:not([data-tab="chords"]), .chapter[data-key="backing"][data-tab="song"]) > .dock .device[data-shape="phone"] :is(.ae-bar, .sv > .ap-bar) { display: none; }
-	:is(.device-col, .dock) .device[data-shape="phone"] .ap-panel { padding-bottom: calc(var(--u) * 8); }
+	:is(.device-col, .dock) .device[data-shape="phone"] .screen[data-dock="rows"] .ap-panel { padding-bottom: calc(var(--u) * 8); }
 	:is(.device-col, .dock) .device[data-shape="phone"] .sheet.cs { padding-bottom: 0; }
-	.device[data-shape="tablet"] .screen { --logical: 1000; }
 	.tour-copy { padding: 8px 0 24px; }
 	.tour-copy .highlights { margin: 32px 0 64px; }
 	.chapter { min-height: 0; display: flex; margin: 0 0 64px; }
@@ -513,15 +522,54 @@ html, body { overflow-x: clip; }
 .ap-tempo .dots { display: flex; gap: calc(var(--u) * 2); width: calc(var(--u) * 48); }
 .ap-tempo .dots i { flex: 1; width: auto; height: calc(var(--u) * 12); border-radius: calc(var(--u) * 2); background: color-mix(in srgb, var(--chord) 30%, transparent); }
 .ap-tempo .dots i:first-child { background: color-mix(in srgb, var(--chord) 50%, transparent); }
-/* On a phone the dock is two rows under the song: the scales, then the instrument, the diagrams, and the tempo. */
-.device[data-shape="phone"] .ap-main { flex-direction: column; }
-.device[data-shape="phone"] .ap-song .sv-body { padding-inline: calc(var(--u) * 20) calc(var(--u) * 8); }
-.device[data-shape="phone"] .ap-scalebar { border-radius: calc(var(--u) * 16) calc(var(--u) * 16) 0 0; }
-.device[data-shape="phone"] .ap-panel { width: auto; flex-direction: row; align-items: center; border-radius: 0; padding: 0 calc(var(--u) * 8) calc(var(--u) * 30); }
-.device[data-shape="phone"] .ap-inst { flex-direction: column; gap: calc(var(--u) * 6); padding: calc(var(--u) * 6); }
-.device[data-shape="phone"] .ap-inst > span:first-child { display: none; }
-.device[data-shape="phone"] .ap-diagrams { display: flex; flex: 1; min-width: 0; overflow: hidden; }
-.device[data-shape="phone"] .ap-tempo { margin: 0; flex-direction: column; padding: calc(var(--u) * 8); }
+.ap-chips { display: none; }
+.ap-chips > span { display: contents; }
+.ap-cchip { flex: none; display: inline-flex; align-items: center; height: calc(var(--u) * 32); padding: 0 calc(var(--u) * 12); border-radius: calc(var(--u) * 8); box-shadow: inset 0 0 0 1px var(--outline-variant); font: 500 calc(var(--u) * 14)/1 var(--sans); color: var(--chord); }
+.ap-chips > span > span:not(.ap-cchip) { flex: none; display: inline-flex; align-items: center; height: calc(var(--u) * 32); padding: 0 calc(var(--u) * 16); border-radius: calc(var(--u) * 8); box-shadow: inset 0 0 0 1px var(--outline-variant); font: 500 calc(var(--u) * 14)/1 var(--sans); }
+.ap-chips em { flex: none; align-self: center; font: 500 calc(var(--u) * 14)/1 var(--sans); font-style: normal; color: var(--muted); }
+.ap-tl small { font: inherit; }
+/* How the app lays its dock out in the window it is in (DockLayout.kt, tour.js sets data-dock): a side panel in a
+   window 840 dp wide, the default here; else rows under the song, which take what room they need and leave the rest to
+   it. Two rows in a window at least 480 dp tall: the scales, then the instrument card with the tuner at its start, the
+   chords as small diagrams, and the tempo chip. */
+.screen[data-dock="rows"] .ap-main, .screen[data-dock="one"] .ap-main, .screen:not([data-dock="panel"]) .im .ap-main { flex-direction: column; }
+.screen:not([data-dock="panel"]) .ap-song .sv-body { padding-inline: calc(var(--u) * 20) calc(var(--u) * 56); }
+.screen[data-dock="rows"] .ap-panel { width: auto; flex-direction: row; align-items: center; border-radius: 0; padding: 0 calc(var(--u) * 8) calc(var(--u) * 8); }
+/* Over a phone's home indicator, which a narrow window's screen goes without (its own rule further down). */
+.device[data-shape="phone"] .screen[data-dock="rows"] .ap-panel { padding-bottom: calc(var(--u) * 30); }
+.screen[data-dock="rows"] .ap-inst { flex: none; height: calc(var(--u) * 64); box-sizing: border-box; gap: calc(var(--u) * 8); padding: 0 calc(var(--u) * 12) 0 calc(var(--u) * 8); }
+.screen[data-dock="rows"] .ap-inst .ap-round { order: -1; }
+.screen[data-dock="rows"] .ap-diagrams { display: flex; flex: 1; min-width: 0; gap: calc(var(--u) * 8); overflow: hidden; }
+.screen[data-dock="rows"] .ap-dcell .dg { width: calc(var(--u) * 34); height: calc(var(--u) * 42); }
+.screen[data-dock="rows"] .ap-tempo { flex: none; margin: 0; height: calc(var(--u) * 64); box-sizing: border-box; }
+/* A window under 600 dp wide, an upright phone's, has the smaller instrument card and tempo chip: text a size down, a
+   32 dp round button, and the tempo's number without its unit. */
+.screen[data-dock="rows"] .ap-round { width: calc(var(--u) * 32); height: calc(var(--u) * 32); }
+.screen[data-dock="rows"] .ap-round .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
+.screen[data-dock="rows"] .ap-inst b { font-size: calc(var(--u) * 12); }
+.screen[data-dock="rows"] .ap-inst b.s { font-size: calc(var(--u) * 11); }
+.screen[data-dock="rows"] .ap-tempo { padding: 0 calc(var(--u) * 8) 0 calc(var(--u) * 10); }
+.screen[data-dock="rows"] .ap-tl b { font-size: calc(var(--u) * 14); }
+.screen[data-dock="rows"] .ap-tempo .dots { width: calc(var(--u) * 36); }
+.screen[data-dock="rows"] .ap-tempo .dots i { height: calc(var(--u) * 8); }
+.screen[data-dock="rows"] .ap-tl small { display: none; }
+/* One row in a window under 480 dp tall, as on a phone held sideways, and in an import preview, whose card stands over
+   it: the instrument card on one line, the chords as chips with the scales after them, and the tempo chip at its end. */
+:is(.screen[data-dock="one"], .screen:not([data-dock="panel"]) .im) .ap-scalebar { display: none; }
+:is(.screen[data-dock="one"], .screen:not([data-dock="panel"]) .im) .ap-panel { width: auto; flex-direction: row; align-items: center; gap: calc(var(--u) * 8); border-radius: calc(var(--u) * 16) calc(var(--u) * 16) 0 0; padding: calc(var(--u) * 8); }
+:is(.screen[data-dock="one"], .screen:not([data-dock="panel"]) .im) .ap-diagrams { display: none; }
+:is(.screen[data-dock="one"], .screen:not([data-dock="panel"]) .im) .ap-chips { display: flex; flex: 1; min-width: 0; gap: calc(var(--u) * 8); overflow: hidden; white-space: nowrap; }
+:is(.screen[data-dock="one"], .screen:not([data-dock="panel"]) .im) .ap-inst { flex: none; height: calc(var(--u) * 32); box-sizing: border-box; gap: calc(var(--u) * 8); padding: 0 calc(var(--u) * 12); border-radius: calc(var(--u) * 16); }
+:is(.screen[data-dock="one"], .screen:not([data-dock="panel"]) .im) .ap-inst > span:first-child { flex-direction: row; }
+:is(.screen[data-dock="one"], .screen:not([data-dock="panel"]) .im) .ap-inst i { align-self: center; width: 1px; height: calc(var(--u) * 16); margin: 0 calc(var(--u) * 8); }
+:is(.screen[data-dock="one"], .screen:not([data-dock="panel"]) .im) .ap-inst b.s { font-size: calc(var(--u) * 14); }
+.screen[data-dock="one"] .ap-inst .ap-round { order: -1; width: auto; height: auto; background: none; color: var(--on-background); }
+.screen[data-dock="one"] .ap-inst .ap-round .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
+.screen[data-dock="one"] .ap-tempo { flex: none; margin: 0; height: calc(var(--u) * 32); box-sizing: border-box; gap: calc(var(--u) * 8); padding: 0 calc(var(--u) * 10) 0 calc(var(--u) * 12); }
+.screen[data-dock="one"] .ap-tl b { font-size: calc(var(--u) * 14); }
+.screen[data-dock="one"] :is(.ap-tl small, .ap-tempo .dots) { display: none; }
+.screen[data-dock="one"] .ap-tempo .ap-round { width: auto; height: auto; padding-inline-start: calc(var(--u) * 8); border-radius: 0; box-shadow: inset 1px 0 0 var(--outline-variant); background: none; color: var(--on-background); }
+.screen[data-dock="one"] .ap-tempo .ap-round .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
 
 /* ---------- The Songs screen as the app lays it out ---------- */
 .ls { font-family: var(--sans); }

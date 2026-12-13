@@ -114,8 +114,10 @@ there is shown in English, which is how a screenshot with nothing translated in 
 
 Every other screen of the tour is HTML that `tour.js` lays out as the app does, from what `tour-extract.py` copies out
 of the app's repository, so it is transposed, resized, and played in the page. On a window narrower than 861 pixels or shorter than 501, a phone held either way, each chapter shows the screen
-under its heading as the app lays it out on that screen: its phone layout when held upright, its wide layout (the dock
-beside the song, the rail, two columns) when held sideways or on a small tablet, scaled down to fit, small text and all. The backing and the metronome are heard
+under its heading as the app would look in the visitor's own window, a CSS pixel for each of the app's dp, scaled down
+whole to fit, small text and all; the chapter about columns draws a laptop, a tablet, and a phone instead. The song
+screen's dock follows the app's rules for that window (`DockLayout.kt`): a side panel 840 dp wide and up, else rows
+under the song, one row of chord chips under 480 dp tall and in an import preview. The backing and the metronome are heard
 only once a play button is pressed, and stop when their chapter or tab is left; what they play is the app's own sound, see
 The tour's sound. Run `tour-extract.py` and then
 `tour-engrave.js` after the app changes what the tour shows. The extractor stops if the tour's scripts name a string
