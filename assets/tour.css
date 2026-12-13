@@ -19,6 +19,9 @@ html, body { overflow-x: clip; }
 @property --chord { syntax: "<color>"; inherits: true; initial-value: #A04F03; }
 @property --band { syntax: "<color>"; inherits: true; initial-value: #E9E1FC; }
 :root { transition: --background 0.8s, --on-background 0.8s, --muted 0.8s, --primary 0.8s, --on-primary 0.8s, --primary-container 0.8s, --on-primary-container 0.8s, --container-low 0.8s, --container 0.8s, --container-high 0.8s, --outline-variant 0.8s, --chord 0.8s, --band 0.8s; }
+/* A button's colors glide with the root's. A color transition of its own would restart on every frame of that glide,
+   from the property's initial value, so the header button's dark text in dark mode kept flashing toward white. */
+.button { transition-property: opacity, border-color, box-shadow, filter, transform; }
 /* The hero and the coffee box keep Campfire's own colors throughout, as a quick scroll would otherwise show them
    catching up with the chapters' accents. */
 .hero, .coffee {
