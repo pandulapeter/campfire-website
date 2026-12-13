@@ -1824,6 +1824,47 @@ function qrSVG(text) {
 		if (kind !== kindWas) { kindWas = kind; syncShapePills(); fitTabs(); fitWalks(); render(); fillDocks(); pick(); return; }
 		fitTabs(); fitWalks(); fit(); fillDocks(); pick(); showPage(); followLoupe(700);
 	});
+	// ---------- Sections are checkpoints ----------
+	// The page is the hero, the tour's opening points, its chapters, and the sections after it. Turning a phone, folding or
+	// unfolding a screen, or resizing a window lays all of them out again at other heights, so the visitor is taken back
+	// to the start of the one they were reading, where it opens: a chapter as a link to it opens it, beside the device.
+	// The one being read is noted as the page scrolls, and not while the window changes, since the page moves under the
+	// visitor then; nor by the jump back, so a short section after it never takes its place.
+	var checkpoints = [null, tour].concat(chapters, [].slice.call(after.querySelectorAll(":scope > section")));
+	function checkpointTop(at) {
+		if (!at) return 0;
+		var top = at.getBoundingClientRect().top + scrollY;
+		if (chapters.indexOf(at) !== -1) return narrowQuery.matches ? top - headerH() - 16 : top - 73 - innerHeight * 0.12;
+		return top - headerH();
+	}
+	var reading = null, restoring = 0, restoredY = -1, sizedAs = [innerWidth, innerHeight];
+	function note() {
+		if (restoring || (restoredY >= 0 && Math.abs(scrollY - restoredY) < 2)) return;
+		restoredY = -1;
+		// The one whose start has passed the line at which a chapter is taken to be read.
+		var y = line();
+		reading = null;
+		checkpoints.forEach(function (at) { if (at && at.getBoundingClientRect().top <= y) reading = at; });
+	}
+	function restore() {
+		restoring = 0;
+		var y = Math.max(0, Math.round(checkpointTop(reading)));
+		restoredY = Math.min(y, d.documentElement.scrollHeight - innerHeight);
+		scrollTo({ top: y, behavior: "instant" });
+		pick();
+	}
+	addEventListener("scroll", function () { requestAnimationFrame(note); }, { passive: true });
+	// Only a change of width, or of height on a window that is resized rather than a phone's browser showing or hiding
+	// its address bar, is a new layout.
+	addEventListener("resize", function () {
+		var w = innerWidth, h = innerHeight;
+		if (w === sizedAs[0] && (coarse.matches || h === sizedAs[1])) return;
+		sizedAs = [w, h];
+		hold(250);
+	});
+	function hold(ms) { clearTimeout(restoring); restoring = setTimeout(restore, ms); }
+	// Some browsers tell of a turn before the window is resized, and move the page first.
+	if (window.screen.orientation) window.screen.orientation.addEventListener("change", function () { hold(500); });
 	function arranged() { kindWas = ownMode() && narrowShape(); syncShapePills(); fitWalks(); seat(); render(); fillDocks(); pick(); }
 	narrowQuery.addEventListener("change", arranged);
 	ownQuery.addEventListener("change", arranged);
@@ -1839,7 +1880,7 @@ function qrSVG(text) {
 		var fonts = d.fonts ? d.fonts.ready : Promise.resolve();
 		Promise.all([ready, fonts]).then(function () {
 			fitTabs(); fitWalks(); morphEnd = null; fit(); pick(); fillDocks();
-			requestAnimationFrame(function () { requestAnimationFrame(function () { fit(); pick(); d.documentElement.classList.remove("booting"); }); });
+			requestAnimationFrame(function () { requestAnimationFrame(function () { fit(); pick(); note(); d.documentElement.classList.remove("booting"); }); });
 		});
 	});
 	// The hero's tablet moves when anything above or beside it is laid out again; the device follows it.

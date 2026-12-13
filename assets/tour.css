@@ -71,8 +71,9 @@ html, body { overflow-x: clip; }
 @media (min-width: 861px) and (min-height: 501px) { .after .features { grid-template-columns: repeat(4, 1fr); gap: 32px; } }
 .after .features p { font-size: 15px; }
 .after #features h2 { margin-bottom: 28px; }
-/* The last chapter is only as tall as the device needs to stay whole while it is read. */
-.chapter:last-child { min-height: calc(88vh - var(--header)); }
+/* The last chapter is as tall as the window under the header, so the device stays in the middle of it until the
+   chapter's heading has reached the top. */
+.chapter:last-child { min-height: calc(100vh - var(--header)); }
 /* On a wide window the heading of what follows moves up beside the device, into room the last chapter keeps free
    under its text. */
 @media (min-width: 861px) and (min-height: 501px) {
@@ -108,6 +109,9 @@ html, body { overflow-x: clip; }
 /* The device. Sizes are set by the script; the frame animates between them. What is drawn in it stays in it, under
    whatever the tour lays over it (a source window, the ring), however high it is stacked inside. */
 @property --logical { syntax: "<number>"; inherits: true; initial-value: 400; }
+/* The device is kept in the middle of the room under the header: a laptop with its base, which hangs below its frame. */
+.device-slot { transition: margin 0.6s cubic-bezier(.4,0,.2,1); }
+.device-slot:has(> .device[data-shape="laptop"]:not([data-bare="1"])) { margin-bottom: 14px; }
 .device { position: relative; isolation: isolate; transform-origin: 0 0; --pad: 12px; --r: 48px; --sr: 36px; width: 300px; height: 600px; padding: var(--pad); border-radius: var(--r); background: #ECEBEF; box-shadow: 0 0 0 1px #D3D1D8, inset 0 1px 0 rgb(255 255 255 / 0.6), 0 4px 8px -2px rgb(29 26 35 / 0.2), 0 40px 64px -28px rgb(29 26 35 / 0.28); transition: width 0.6s cubic-bezier(.4,0,.2,1), height 0.6s cubic-bezier(.4,0,.2,1), padding 0.6s, border-radius 0.6s; }
 @media (prefers-color-scheme: dark) { .device { background: #1D1B20; box-shadow: 0 0 0 1px #3A3740, inset 0 1px 0 rgb(255 255 255 / 0.1), 0 4px 8px -2px rgb(0 0 0 / 0.45), 0 40px 64px -28px rgb(0 0 0 / 0.6); } }
 .device[data-shape="laptop"] { padding-bottom: calc(var(--pad) * 1.6); }
@@ -273,7 +277,7 @@ html, body { overflow-x: clip; }
 
 @media (prefers-reduced-motion: reduce) {
 	:root { transition: none; }
-	.device, .device .screen, .device .base, .layer, .chapter, .junk, .late, .web .browser-only, .screen .sheet, .scrim, .sv-cols { transition: none !important; }
+	.device-slot, .device, .device .screen, .device .base, .layer, .chapter, .junk, .late, .web .browser-only, .screen .sheet, .scrim, .sv-cols { transition: none !important; }
 	.sv.ticking .sv-dock .dots i, .sv.ticking .mt-beats i { animation: none; }
 }
 
@@ -337,7 +341,7 @@ html, body { overflow-x: clip; }
 .stick { display: contents; }
 @media (min-width: 861px) and (min-height: 501px) {
 	.chapter.walked { min-height: calc(100vh + (var(--n) - 1) * 50vh); }
-	.chapter.walked:last-child { min-height: calc(88vh - var(--header) + (var(--n) - 1) * 50vh); }
+	.chapter.walked:last-child { min-height: calc(100vh - var(--header) + (var(--n) - 1) * 50vh); }
 	/* The next chapter pushes the text up with a gap between the two, which the stuck text does not enter. */
 	.chapter.walked:not(:last-child) { padding-bottom: 160px; }
 	/* Where it stops is worked out from its height (tour.js). */
