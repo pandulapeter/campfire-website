@@ -246,9 +246,18 @@ function qrSVG(text) {
 	}
 	var bottomItems = [["songs", UI.songs], ["setlists", UI.setlists], ["tools", UI.tools], ["settings", UI.settings]];
 	var navItems = [["songs", UI.songs], ["setlists", UI.setlists], ["metronome_body", UI.metronome], ["tuner", UI.tuner], ["backing", UI.backing], ["chords", UI.chords], ["scales", UI.scales], ["settings", UI.settings]];
+	// The rail (NavigationChromeKind.kt): every screen on it, Songs to Settings, or, where a short window has no room for
+	// them all, the tools behind one Tools item, as the bar has them. The style sheet shows one set or the other.
+	function railHTML(on) {
+		var tools = ["metronome_body", "tuner", "backing", "chords", "scales"];
+		return '<nav class="ls-rail">' + navItems.slice(0, -1).concat([["tools", UI.tools]], navItems.slice(-1)).map(function (n) {
+			var cls = (n[0] === "tools" ? "grp" : tools.indexOf(n[0]) !== -1 ? "tl" : "") + (n[0] === on || (n[0] === "tools" && tools.indexOf(on) !== -1) ? " on" : "");
+			return '<span' + (cls.trim() ? ' class="' + cls.trim() + '"' : '') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>';
+		}).join("") + '</nav>';
+	}
 	var libCount = 0;
 	function libHTML() {
-		return '<div class="lib ls" id="lib"><nav class="ls-rail">' + navItems.map(function (n, i) { return '<span' + (i ? '' : ' class="on"') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>' +
+		return '<div class="lib ls" id="lib">' + railHTML("songs") +
 			'<nav class="ls-bottom">' + bottomItems.map(function (n, i) { return '<span' + (i ? '' : ' class="on"') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>' +
 			'<div class="lib-main"><div class="ls-list" id="lib-list"></div><small id="lib-count" hidden></small>' +
 			'<div class="ls-bar"><span class="ls-tools">' + APP.icon("search") + APP.icon("sort") + '<span class="ls-filter">' + APP.icon("filter") + '<i></i></span></span><span class="ls-fab" id="lib-fab">' + APP.icon("add") + '</span>' +
@@ -483,17 +492,22 @@ function qrSVG(text) {
 		return '<span class="ap-pill">' + (name ? '<span>' + esc(name) + '</span>' : '') + APP.icon("expand", "up") + '</span>' +
 			(play ? '<span class="sv-secplay' + (play === "first" ? ' sv-gridplay' : '') + '">' + APP.icon("play") + '</span>' : '');
 	}
-	function lyricLine(line) {
+	// A line of chords over lyrics. A bracket starting with * is an annotation, written over the words but no chord; the
+	// chords of a song that is only previewed are not the tour's song, so nothing transposes them.
+	function lyricLine(line, still) {
 		var h = '<div class="ap-line">', parts = line.split("[");
 		if (parts[0]) h += '<span class="ap-seg"><b></b><span>' + esc(parts[0]) + '</span></span>';
-		parts.slice(1).forEach(function (p) { var q = p.split("]"); h += '<span class="ap-seg"><b class="c" data-c="' + esc(q[0]) + '" data-live="tools">' + esc(q[0]) + '</b><span>' + (esc(q[1] || "") || "&nbsp;") + '</span></span>'; });
+		parts.slice(1).forEach(function (p) {
+			var q = p.split("]"), head = q[0].charAt(0) === "*" ? '<b class="an">' + esc(q[0].slice(1)) + '</b>' : still === true ? '<b>' + esc(q[0]) + '</b>' : '<b class="c" data-c="' + esc(q[0]) + '" data-live="tools">' + esc(q[0]) + '</b>';
+			h += '<span class="ap-seg">' + head + '<span>' + (esc(q[1] || "") || "&nbsp;") + '</span></span>';
+		});
 		return h + '</div>';
 	}
 	function songHTML() {
 		var h = '<div class="sv ap-song" id="sv"><div class="ap-bar">' +
 			'<span class="ap-ib">' + APP.icon("back") + '</span><span class="ap-cover" style="background-image:url(' + songCover + ')"></span>' +
 			'<span class="ap-title"><b>' + esc(meta.title) + APP.icon("expand", "chev") + '</b><span>' + esc(meta.artist) + '</span></span>' +
-			'<span class="ap-key sv-key">' + keyChip(songKey, "k") + '</span>' +
+			'<span class="ap-key sv-key">' + keyChip(songKey, "k") + '<small class="kt" dir="ltr"></small></span>' +
 			'<span class="ap-ib ap-star">' + APP.icon("setlists_outline") + '</span><span class="ap-ib sv-size" id="sv-more">' + APP.icon("more") + '</span>' + menuHTML() + '</div>' +
 			'<div class="ap-main"><div class="ap-left"><div class="sv-body"><div class="sv-clip"><div class="sv-cols" id="sv-cols" data-live="read">';
 		var counts = {}, seen = {};
@@ -509,7 +523,7 @@ function qrSVG(text) {
 			} else if (sec.kind === "tab") {
 				h += '<div class="sv-sec">' + sectionHead(sec.label || UI.song_details_section_tab) + '<div class="sv-tab" data-tab="' + esc(sec.lines.join("\n")) + '"></div></div>';
 			} else if (sec.kind === "verse") {
-				h += '<div class="sv-sec">' + sectionHead((sec.label || UI.song_editor_section_verse) + n, true);
+				h += '<div class="sv-sec">' + sectionHead((sec.label || UI.song_editor_section_verse) + n, false);
 				sec.lines.filter(function (l) { return l.trim(); }).forEach(function (line) { h += lyricLine(line); });
 				h += '</div>';
 			}
@@ -528,7 +542,7 @@ function qrSVG(text) {
 	// choice cards with Link chosen, then what the link is, its making, and the code with the link under it.
 	function menuHTML() {
 		var item = function (ic, label, id) { return '<span class="xm-item"' + (id ? ' id="' + id + '"' : '') + '>' + APP.icon(ic) + label + '</span>'; };
-		return '<div class="xm" id="xm">' + item("tune", UI.settings_preferences) + item("info", UI.song_details_song_info) + item("edit", UI.songs_edit_song) +
+		return '<div class="xm" id="xm">' + item("setlists_outline", UI.songs_choose_setlists, "xm-star") + item("tune", UI.settings_preferences) + item("info", UI.song_details_song_info) + item("edit", UI.songs_edit_song) +
 			item("export", UI.share_or_export, "xm-share") + item("delete", UI.songs_delete_song) +
 			'<span class="xm-foot">' + UI.song_details_text_size + '<span class="cs-step">' + APP.icon("subtract") + '<b>100%</b>' + APP.icon("add") + '</span></span></div>';
 	}
@@ -558,7 +572,7 @@ function qrSVG(text) {
 		setlist.songs.forEach(function (r) { var m = /^(\d+):(\d\d)$/.exec(r[6] || ""); if (m) secs += +m[1] * 60 + +m[2]; else open = true; });
 		var time = Math.floor(secs / 60) + ":" + ("0" + secs % 60).slice(-2);
 		var item = function (ic, label, id) { return '<span class="xm-item"' + (id ? ' id="' + id + '"' : '') + '>' + APP.icon(ic) + label + '</span>'; };
-		var h = '<div class="sl ls" id="sl"><nav class="ls-rail">' + navItems.map(function (n) { return '<span' + (n[0] === "setlists" ? ' class="on"' : '') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>' +
+		var h = '<div class="sl ls" id="sl">' + railHTML("setlists") +
 			'<div class="xm sl-menu" id="sl-menu">' + item("move_up", UI.setlists_move_up, "sl-up") + item("move_down", UI.setlists_move_down, "sl-down") + item("setlists_remove", UI.setlists_remove_song) +
 			item("setlists", UI.songs_choose_setlists) + item("edit", UI.songs_edit_song) + item("export", UI.share_or_export) + '</div>' +
 			'<div class="sl-main"><div class="sl-bar"><b>' + esc(setlist.title) + '</b>' + APP.icon("songs") + APP.icon("more") +
@@ -618,7 +632,10 @@ function qrSVG(text) {
 	function styleHTML() {
 		var nav = function (cls, items, on) { return '<nav class="' + cls + '">' + items.map(function (n) { return '<span' + (n[0] === on ? ' class="on"' : '') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>'; };
 		var sign = '<rect x="1.75" y="14.4" width="2.5" height="19.2" rx="1.25"/><circle cx="7.5" cy="20.2" r="1.5"/><circle cx="7.5" cy="27.8" r="1.5"/>';
-		var h = '<div class="gb ls" id="gb">' + nav("ls-rail", navItems, "backing") + nav("ls-bottom", bottomItems, "tools") + '<div class="gb-main">' +
+		var h = '<div class="gb ls" id="gb">' + railHTML("backing") + nav("ls-bottom", bottomItems, "tools") +
+			// Above the bar, the tools behind its Tools item, Backing chosen and named (ToolsButtonGroup.kt).
+			'<div class="gb-tools">' + ["metronome_body", "tuner", "backing", "chords", "scales"].map(function (t) { return '<span' + (t === "backing" ? ' class="on"' : '') + '>' + APP.icon(t) + (t === "backing" ? UI.backing : '') + '</span>'; }).join("") + '</div>' +
+			'<div class="gb-main">' +
 			'<div class="gb-top"><span class="gb-seg"><span class="on">' + APP.icon("backing") + UI.backing_view_visual + '</span><span>' + APP.icon("attachment_document") + UI.backing_view_text + '</span></span>' +
 			'<span class="gb-pill">' + APP.icon("undo", "off") + APP.icon("redo", "off") + '<span class="click">' + APP.icon("metronome_body") + APP.icon("metronome_pendulum") + '</span>' + APP.icon("more") + '</span>' +
 			'<span class="gb-play">' + APP.icon("play") + '</span></div><div class="gb-page">' +
@@ -694,7 +711,8 @@ function qrSVG(text) {
 	function renderPanel() {
 		$("ap-diagrams").innerHTML = songChords.map(function (c) {
 			var m = /^([A-G])(.*)$/.exec(c), pc = (idx[m[1]] + offset + 24) % 12;
-			return '<span class="ap-dcell"><b class="c" data-c="' + c + '">' + tr(c) + '</b>' + APP.diagramSVG(shapesOf(pc, m[2])[0], pc) + '</span>';
+			var all = shapesOf(pc, m[2]);
+			return '<span class="ap-dcell"><b class="c" data-c="' + c + '">' + tr(c) + '</b>' + APP.diagramSVG(all[picked[pc + m[2]] || 0] || all[0], pc) + '</span>';
 		}).join("");
 		$("ap-cchips").innerHTML = songChords.map(function (c) { return chordChip(tr(c)); }).join("");
 	}
@@ -702,12 +720,14 @@ function qrSVG(text) {
 	var qualities = { "": [0, 4, 7], m: [0, 3, 7], "7": [0, 4, 7, 10], maj7: [0, 4, 7, 11], m7: [0, 3, 7, 10], dim: [0, 3, 6], m7b5: [0, 3, 6, 10] };
 	function shapesOf(pc, q) { return CAMPFIRE.guitarAll[ascii[pc] + q] || CAMPFIRE.guitarAll[asciiSharp[pc] + q] || CAMPFIRE.guitarAll[asciiFlat[pc] + q] || []; }
 	function qName(q) { return q.replace("b5", "♭5"); }
-	var selectedShape = 0;
+	// The shape picked for each chord, by its note and quality, which the dock then draws, as the app keeps it.
+	var selectedShape = 0, picked = {};
 	// The chord sheet (ChordShapeSheet.kt): every shape in the app's table, the one the song draws selected, then the
 	// scales that hold the chord. For a major chord the first four are in the order the app's B major sheet shows.
 	function renderShapes() {
 		renderPanel();
 		var m = /^([A-G])(.*)$/.exec(selectedChord), pc = (idx[m[1]] + offset + 24) % 12, q = m[2], tones = qualities[q] || qualities[""];
+		selectedShape = picked[pc + q] || 0;
 		$("cs-chord-t").textContent = ui("song_details_chord_shape_choose", tr(selectedChord));
 		$("cs-chord-s").textContent = tones.map(function (i) { return nameOf(pc + i); }).join(" ");
 		$("cs-shapes").innerHTML = shapesOf(pc, q).map(function (sh, i) { return '<span class="cs-shape' + (i === selectedShape ? " on" : "") + '" data-i="' + i + '">' + APP.chordSVG(sh, pc, 112, 140, true) + '</span>'; }).join("");
@@ -798,6 +818,8 @@ function qrSVG(text) {
 		renderNotation();
 		screen.querySelectorAll(".c").forEach(function (c) { c.textContent = tr(c.dataset.c); });
 		screen.querySelectorAll(".k").forEach(function (k) { k.textContent = nameOf(keyIndex()); });
+		// The song's chip names the semitones it is moved by after its key, as the app's does (KeyChip.kt).
+		screen.querySelectorAll(".kt").forEach(function (k) { k.textContent = offset ? "(" + (offset > 0 ? "+" : "") + offset + ")" : ""; });
 		renderShapes(); renderScale(); renderEdLine();
 	}
 	function setBpm(v) {
@@ -924,6 +946,8 @@ function qrSVG(text) {
 		screen.classList.toggle("playing", on); $("gb").classList.toggle("playing", on); $("gb").style.setProperty("--beat", (60 / songTempo) + "s");
 		if (!on) $("gb-pass").textContent = gridRepeat > 1 ? UI.backing_section_passes.replace("%1$d", gridRepeat) : "";
 		screen.querySelectorAll(".gb-play, .sv-gridplay").forEach(function (p) { p.innerHTML = APP.icon(on ? "stop" : "play"); });
+		// The dock's tempo chip ends in the stop mark while the song's backing sounds.
+		screen.querySelectorAll(".ap-tempo .pl").forEach(function (p) { p.innerHTML = APP.icon(on ? "stop" : "metronome_body"); });
 		sv.classList.toggle("ticking", on || (sheet === "metronome" && metroOn));
 		// The playhead starts with the band, once its recording has arrived.
 		if (on) startBand(function () { if (!playing) return; clearInterval(timer); tick(); timer = setInterval(tick, 60000 / songTempo / (pattern.res / beatsPerBar)); });
@@ -934,12 +958,18 @@ function qrSVG(text) {
 	// ---------- Taps inside the device: only what the chapter shows ----------
 	screen.addEventListener("click", function (e) {
 		var t = e.target, key = current && current.dataset.key;
-		if (key === "read" && t.closest("#sv-cols")) { var n = pageCount(); page = (page + 1) % n; showPage(); }
+		// A tap on the song's top half steps back a page, on its bottom half forward, as the step buttons do; the last page
+		// goes on to the first, so that the tour can be stepped through again.
+		if (key === "read") {
+			var n = pageCount(), cl = t.closest(".sv-clip"), by = t.closest(".st.up") ? -1 : t.closest(".st.dn") ? 1 : 0;
+			if (!by && cl) { var r = cl.getBoundingClientRect(); by = e.clientY < r.top + r.height / 2 ? -1 : 1; }
+			if (by) { page = by > 0 ? (page + 1) % n : Math.max(0, page - 1); showPage(); }
+		}
 		if (key === "tools") {
 			var ch = t.closest("b.c");
-			if (ch) { if (songChords.indexOf(ch.dataset.c) !== -1 && selectedChord !== ch.dataset.c) { selectedChord = ch.dataset.c; selectedShape = 0; } renderShapes(); walkTo(byKey.tools, "chords"); }
+			if (ch) { if (songChords.indexOf(ch.dataset.c) !== -1) selectedChord = ch.dataset.c; renderShapes(); walkTo(byKey.tools, "chords"); }
 			var card = t.closest(".cs-shape");
-			if (card) { selectedShape = +card.dataset.i; renderShapes(); }
+			if (card) { var cm = /^([A-G])(.*)$/.exec(selectedChord); picked[(idx[cm[1]] + offset + 24) % 12 + cm[2]] = +card.dataset.i; renderShapes(); }
 		}
 		if (key === "tools" && t.closest("#mt-play")) { setMetro(!metroOn); refreshLoupe(); }
 		if (key === "backing") {
@@ -1166,7 +1196,7 @@ function qrSVG(text) {
 	// writes, then the song as a preview with its Import card.
 	function imBar(lead, title, sub, big, actions) {
 		return '<div class="ap-bar"><span class="ap-ib">' + APP.icon(lead) + '</span>' + (big ? '<span class="xs-title"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>' :
-			'<span class="ap-cover" style="background-image:url(' + coverOf(title) + ')"></span><span class="ap-title"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>') + (actions || "") + '</div>';
+			'<span class="ap-title"><b>' + esc(title) + '</b><span>' + esc(sub) + '</span></span>') + (actions || "") + '</div>';
 	}
 	function imShow(html) { $("im").innerHTML = html; lib.classList.add("im-open"); }
 	function imProgress(title, from, phase, count) {
@@ -1177,15 +1207,16 @@ function qrSVG(text) {
 	// diagrams of its chords and its tempo, and the Import card where the pages end (ImportPreviewBar.kt).
 	function imPreview(song) {
 		var chords = [];
-		song.parts.forEach(function (p) { p[1].join(" ").replace(/\[([^\]]+)\]/g, function (_, c) { if (chords.indexOf(c) === -1) chords.push(c); }); });
+		song.parts.forEach(function (p) { p[1].join(" ").replace(/\[([^\]*][^\]]*)\]/g, function (_, c) { if (chords.indexOf(c) === -1) chords.push(c); }); });
 		var chips = chords.map(function (c) { return chordChip(esc(c)); }).join("");
 		var diagrams = chords.map(function (c) {
 			var m = /^([A-G][#b]?)([^/]*)/.exec(c), pc = m && (pitch(m[1]) + 12) % 12, shape = m && shapesOf(pc, m[2])[0];
 			return shape ? '<span class="ap-dcell"><b>' + esc(c) + '</b>' + APP.diagramSVG(shape, pc) + '</span>' : "";
 		}).join("");
+		// A preview has no cover, and its key is no chip to press, only its words (SongDetailsScreen.kt).
 		imShow(imBar("back", song.title, song.artist, false, '<span class="ap-key">' + keyChip(keyName(song.key)) + '</span><span class="ap-ib">' + APP.icon("more") + '</span>') +
 			'<div class="ap-main"><div class="ap-left"><div class="sv-body"><div class="sv-clip"><div class="sv-cols" id="im-cols">' +
-			song.parts.map(function (p) { return '<div class="sv-sec">' + sectionHead(p[0], true) + p[1].map(lyricLine).join("") + '</div>'; }).join("") +
+			song.parts.map(function (p) { return '<div class="sv-sec">' + sectionHead(p[0], false) + p[1].map(function (l) { return lyricLine(l, true); }).join("") + '</div>'; }).join("") +
 			'</div></div><span class="sv-page" id="im-page"></span></div>' +
 			'<div class="im-card" id="im-card"><b>' + UI.import_preview_title + '</b><span class="im-btn" id="im-import">' + APP.icon("import") + UI.import_preview_import + '</span></div></div>' +
 			// An import preview's dock has neither the tuner nor the tempo chip (DockLayout.kt): its instrument, and its chords.
@@ -1538,6 +1569,14 @@ function qrSVG(text) {
 		screenEl.style.setProperty("--logical", isOwn ? ownWindow().w : "");
 		var shape = screenEl.parentNode.dataset.shape, w = isOwn ? own.w : shapes[shape].dp, h = isOwn ? own.h : w / shapes[shape].a;
 		screenEl.dataset.dock = w >= 840 ? "panel" : h < 480 ? "one" : "rows";
+		// The navigation (NavigationChromeKind.kt): a bar under 600 dp, a rail of icons over their names, the wide rail
+		// where three columns of songs still fit beside it; a short window groups the tools. The Songs screen's columns
+		// (columnCountForWidth), which the setlists' grid shares.
+		screenEl.dataset.nav = w < 600 ? "bar" : w < 1332 ? "rail" : "xrail";
+		screenEl.dataset.short = h < 516 ? "1" : "";
+		// The song's bar (SongDetailsAppBarLayout.kt): under 408 dp the star goes into the menu, under 372 dp the cover goes.
+		screenEl.dataset.bar = w < 372 ? "tiny" : w < 408 ? "small" : "";
+		screenEl.style.setProperty("--cols", w < 848 ? 1 : w < 1208 ? 2 : w < 1568 ? 3 : 4);
 	}
 	function fit() {
 		var name = device.dataset.shape, shape = shapes[name], narrow = narrowQuery.matches, W, H, pad = narrow ? 0 : shape.pad;
