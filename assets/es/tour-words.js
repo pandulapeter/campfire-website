@@ -67,6 +67,7 @@ CAMPFIRE.ui = {
 	"tuner_in_tune": "Afinado",
 	"tuner_reference_pitch_value": "%1$d Hz",
 	"close": "Cerrar",
+	"songs_choose_setlists": "Elegir repertorios",
 	"settings_preferences": "Preferencias",
 	"song_details_song_info": "Sobre la canción",
 	"songs_edit_song": "Editar el archivo",
@@ -101,6 +102,7 @@ CAMPFIRE.ui = {
 	"setlists_total_duration": "%1$s de duración",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "Mañana",
+	"setlists_choose_songs": "Elegir canciones",
 	"tools": "Herramientas",
 	"backing_pattern_bars": {
 		"one": "%1$s compás",
@@ -118,6 +120,9 @@ CAMPFIRE.ui = {
 	"backing_songs_style_automatic_note": "No hay ningún estilo de acompañamiento para toda la canción, así que las partes sin uno propio tocan un acompañamiento sencillo. Elige un estilo de acompañamiento para la canción o empieza uno nuevo.",
 	"backing_new_style": "Estilo nuevo",
 	"backing_style_automatic": "Automático",
+	"setlists_move_up": "Subir",
+	"setlists_move_down": "Bajar",
+	"setlists_remove_song": "Quitar del repertorio",
 	"backing_section_times": "Veces que suena",
 	"backing_sung_suggestion": {
 		"one": "%1$d parte tiene los acordes de %2$s",

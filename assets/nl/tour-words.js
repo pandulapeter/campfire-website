@@ -67,6 +67,7 @@ CAMPFIRE.ui = {
 	"tuner_in_tune": "Zuiver",
 	"tuner_reference_pitch_value": "%1$d Hz",
 	"close": "Sluiten",
+	"songs_choose_setlists": "Setlists kiezen",
 	"settings_preferences": "Voorkeuren",
 	"song_details_song_info": "Over het nummer",
 	"songs_edit_song": "Nummerbestand bewerken",
@@ -101,6 +102,7 @@ CAMPFIRE.ui = {
 	"setlists_total_duration": "%1$s speelduur",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "Morgen",
+	"setlists_choose_songs": "Nummers kiezen",
 	"tools": "Tools",
 	"backing_pattern_bars": {
 		"one": "%1$s maat",
@@ -118,6 +120,9 @@ CAMPFIRE.ui = {
 	"backing_songs_style_automatic_note": "Er is geen begeleidingsstijl ingesteld voor het hele liedje, dus delen zonder eigen stijl spelen een eenvoudige begeleiding. Kies een begeleidingsstijl voor het liedje of begin een nieuwe.",
 	"backing_new_style": "Nieuwe stijl",
 	"backing_style_automatic": "Automatisch",
+	"setlists_move_up": "Omhoog",
+	"setlists_move_down": "Omlaag",
+	"setlists_remove_song": "Uit setlist verwijderen",
 	"backing_section_times": "Aantal keer gespeeld",
 	"backing_sung_suggestion": {
 		"one": "%1$d deel heeft de akkoorden van %2$s",

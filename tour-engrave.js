@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Engraves the sheet music of the tour's Amazing Grace as the app does, with the abc2svg of the app's repository
 // and the header lines the app puts in front of a tune (AbcRendererImpl.kt), once for every transposition the tour
-// offers, into assets/tour-staves.js. abc2svg runs only in the app, so the page swaps between these. It ends by listing
+// offers and at every text size of its chapter on columns, into assets/tour-staves.js. abc2svg runs only in the app,
+// so the page swaps between these. As in the app (NotationPlacement), a larger text size engraves the staff for a
+// column that many times fewer units wide, its measures broken into more systems, and draws it that much larger. It ends by listing
 // the music symbols the staves use, which assets/fonts/abc2svg_music.woff2 has to hold (see the README). Run it after
 // tour-extract.py: node tour-engrave.js [../Campfire]
 const fs = require("fs");
@@ -10,12 +12,15 @@ const vm = require("vm");
 
 const here = __dirname;
 const resources = path.join(path.resolve(process.argv[2] || path.join(here, "../Campfire")), "libs/abc/implementation/src/jvmSharedMain/resources");
-const width = 460;
+const fullWidth = 460;
+// The text sizes of tour.js's textSizes, the first engraved at every transposition, the others keyed "transposition@size".
+const sizes = [1, 1.25, 1.6, 2];
 const data = fs.readFileSync(path.join(here, "assets/tour-data.js"), "utf8");
 const song = JSON.parse(data.slice(data.indexOf("{"), data.lastIndexOf(";"))).songs.amazingGrace;
 const tune = song.match(/\{start_of_abc\}\n([\s\S]*?)\n\{end_of_abc\}/)[1];
 
-function render(transposition) {
+function render(transposition, size) {
+	var width = Math.round(fullWidth / size);
 	var context = { hostLoadModule: function (name) { return /^[a-z0-9]+-1\.js$/.test(name) ? fs.readFileSync(path.join(resources, "abc2svg", name), "utf8") : null; } };
 	vm.createContext(context);
 	vm.runInContext(fs.readFileSync(path.join(resources, "campfire-abc-host.js"), "utf8"), context);
@@ -42,10 +47,10 @@ function render(transposition) {
 }
 
 var staves = {};
-for (var t = -11; t <= 11; t++) staves[t] = render(t);
-fs.writeFileSync(path.join(here, "assets/tour-staves.js"), "// Written by tour-engrave.js: Amazing Grace's staves, by how many semitones the tour transposes it.\nvar CAMPFIRE_STAVES = " + JSON.stringify(staves) + ";\n");
+for (var t = -11; t <= 11; t++) sizes.forEach(function (size) { staves[size === 1 ? t : t + "@" + size] = render(t, size); });
+fs.writeFileSync(path.join(here, "assets/tour-staves.js"), "// Written by tour-engrave.js: Amazing Grace's staves, by how many semitones the tour transposes it and at what text size.\nvar CAMPFIRE_STAVES = " + JSON.stringify(staves) + ";\n");
 var symbols = {};
 Object.keys(staves).forEach(function (key) {
 	staves[key].replace(/<text(?! class)[^>]*>([^<]*)</g, function (_, text) { text.replace(/&#x(\w+);/g, function (_, code) { symbols["U+" + code.toUpperCase()] = true; }); });
 });
-console.log("Engraved assets/tour-staves.js, " + Object.keys(staves).length + " transpositions, " + fs.statSync(path.join(here, "assets/tour-staves.js")).size + " bytes, with the music symbols " + Object.keys(symbols).sort().join(","));
+console.log("Engraved assets/tour-staves.js, " + Object.keys(staves).length + " engravings, " + fs.statSync(path.join(here, "assets/tour-staves.js")).size + " bytes, with the music symbols " + Object.keys(symbols).sort().join(","));

@@ -25,7 +25,7 @@ assets/tour.js        the tour: the device, its chapters and tabs, and the contr
 assets/tour-ui.js     the app's icons, chord diagrams, and tablature as the stand-ins draw them
 assets/tour-data.js   what the stand-ins show of the app (colors, songs, backing styles, chord shapes, scales, icons), written by tour-extract.py from the app's repository: only the icons the tour's scripts name and the colors its chapters are in
 assets/tour-words.js  the app's own words in the stand-ins, written by tour-extract.py from the app's strings, those of the other languages in assets/<language>/tour-words.js, see Languages
-assets/tour-staves.js the staves of the tour's song at every transposition, written by tour-engrave.js, see The tour's sheet music
+assets/tour-staves.js the staves of the tour's song at every transposition and text size, written by tour-engrave.js, see The tour's sheet music
 assets/sound/         the tour's backing loops (AAC) and the metronome's accented and plain click (WAV), written by tour-sound.sh
 assets/covers/        the covers of the songs in the tour's library, copied by tour-extract.py at the size they are drawn at, which removes the ones no list shows any more
 tour-extract.py       copies the tour's data and words out of the app's repository: python3 tour-extract.py [../Campfire], then node tour-engrave.js
@@ -151,7 +151,8 @@ any of them: `/latest/versions.json` is the only file under `latest/` it may req
 ## The tour's sheet music
 
 The tour's song, Amazing Grace, has its tune as sheet music in ABC notation. abc2svg runs only in the app, so
-`tour-engrave.js` engraves the staves once for every transposition the tour offers, with the abc2svg of the app's
+`tour-engrave.js` engraves the staves once for every transposition the tour offers and every text size of its chapter
+on columns (each a column as many times fewer units wide, as the app engraves them for a larger text), with the abc2svg of the app's
 repository and the header lines the app puts in front of a tune (`AbcRendererImpl.kt`), into `assets/tour-staves.js`.
 `tour.js` swaps between them and names their chord symbols in the notation chosen. Run it after `tour-extract.py`, with
 the app's repository next to this one or named:

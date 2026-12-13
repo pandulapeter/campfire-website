@@ -152,14 +152,18 @@ function qrSVG(text) {
 	var latinNames = { C: "Do", D: "Re", E: "Mi", F: "Fa", G: "Sol", A: "La", B: "Si" };
 	var degreeNames = ["1", "♭2", "2", "♭3", "3", "4", "♯4", "5", "♭6", "6", "♭7", "7"], numeralNames = ["I", "♭II", "II", "♭III", "III", "IV", "♯IV", "V", "♭VI", "VI", "♭VII", "VII"];
 	var swaraNames = ["Sa", "re", "Re", "ga", "Ga", "Ma", "Ma♯", "Pa", "dha", "Dha", "ni", "Ni"];
+	// A note on its own, spelled with ♯ and ♭, as the notation names it (ChordProNotation.shownName): the numberings count
+	// chords in a song, so a note, a scale, and a chord with no song around it keep their letters there.
+	function named(n) { return chordNotation === "german" ? (n === "B" ? "H" : n === "B♭" ? "B" : n) : chordNotation === "latin" ? latinNames[n.charAt(0)] + n.slice(1) : n; }
+	function nameOf(i) { return named(spell(i)); }
 	function pitch(name) { return idx[name.charAt(0)] + (name.charAt(1) === "#" ? 1 : name.charAt(1) === "b" ? -1 : 0); }
 	function tr(chord) {
-		var m = /^([A-G][#b]?)(.*?)(?:\/([A-G][#b]?))?$/.exec(chord), root = m[1], rest = m[2], bass = m[3], home = pitch(songKey);
+		var m = /^([A-G][#b]?)(.*?)(?:\/([A-G][#b]?))?$/.exec(chord);
+		// What is no chord, as an annotation in a chord's brackets, is shown as written.
+		if (!m) return chord;
+		var root = m[1], rest = m[2], bass = m[3], home = pitch(songKey);
 		function step(name) { return (pitch(name) - home + 24) % 12; }
-		function note(name) {
-			var n = spell(pitch(name) + offset);
-			return chordNotation === "german" ? (n === "B" ? "H" : n === "B♭" ? "B" : n) : chordNotation === "latin" ? latinNames[n.charAt(0)] + n.slice(1) : n;
-		}
+		function note(name) { return named(spell(pitch(name) + offset)); }
 		if (chordNotation === "sargam") return swaraNames[step(root)] + rest + (bass ? "/" + swaraNames[step(bass)] : "");
 		if (chordNotation === "nashville" || chordNotation === "roman") {
 			var after = bass ? "/" + degreeNames[step(bass)] : "", quality = (rest.match(/^(?:min|mi|m(?!aj)|-|dim|°|ø|aug|\+)/) || [""])[0];
@@ -406,7 +410,7 @@ function qrSVG(text) {
 	}
 	function renderEdLine() {
 		$("ed-line1").innerHTML = edLineHTML(edLine);
-		$("ed-key").textContent = keyName(spell(keyIndex()));
+		$("ed-key").textContent = nameOf(keyIndex());
 		$("ed-undo").classList.toggle("off", lineSource(edLine) === edStart);
 		// Save is there to press under the Sync tab, whose loupe saves even an unchanged song, so it is never off there.
 		$("ed-save").classList.toggle("off", lineSource(edLine) === edSaved && d.querySelector('.chapter[data-key="editor"]').dataset.tab !== "sync");
@@ -545,23 +549,29 @@ function qrSVG(text) {
 	}
 
 	// The Setlists screen with one setlist's songs (SetlistList.kt, SetlistSummary.kt, SetlistSongRow.kt), as the store
-	// screenshot of it: the set's name pinned in the bar, when it is and how long it runs, its note, and its songs in order.
+	// screenshot of it: the set's name pinned in the bar, when it is and how long it runs, its note, and its songs in order,
+	// a column of them under a navigation bar on a phone, a grid of them beside the rail on a wider screen. A row's menu
+	// is the one the app gives a song in a setlist (SetlistEntryActions.kt), opened and used to move a song by a place.
 	var setlist = CAMPFIRE.setlist;
 	function setlistHTML() {
 		var secs = 0, open = false;
 		setlist.songs.forEach(function (r) { var m = /^(\d+):(\d\d)$/.exec(r[6] || ""); if (m) secs += +m[1] * 60 + +m[2]; else open = true; });
 		var time = Math.floor(secs / 60) + ":" + ("0" + secs % 60).slice(-2);
-		var h = '<div class="sl ls" id="sl"><div class="sl-main"><div class="sl-bar"><b>' + esc(setlist.title) + '</b>' + APP.icon("songs") + APP.icon("more") +
+		var item = function (ic, label, id) { return '<span class="xm-item"' + (id ? ' id="' + id + '"' : '') + '>' + APP.icon(ic) + label + '</span>'; };
+		var h = '<div class="sl ls" id="sl"><nav class="ls-rail">' + navItems.map(function (n) { return '<span' + (n[0] === "setlists" ? ' class="on"' : '') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>' +
+			'<div class="xm sl-menu" id="sl-menu">' + item("move_up", UI.setlists_move_up, "sl-up") + item("move_down", UI.setlists_move_down, "sl-down") + item("setlists_remove", UI.setlists_remove_song) +
+			item("setlists", UI.songs_choose_setlists) + item("edit", UI.songs_edit_song) + item("export", UI.share_or_export) + '</div>' +
+			'<div class="sl-main"><div class="sl-bar"><b>' + esc(setlist.title) + '</b>' + APP.icon("songs") + APP.icon("more") +
 			'<span class="ls-tools">' + APP.icon("search") + APP.icon("sort") + '</span><span class="ls-fab">' + APP.icon("add") + '</span></div>' +
 			'<div class="sl-sum"><span>' + APP.icon("calendar") + UI.setlists_countdown_tomorrow + '</span><span>' + APP.icon("clock") + ui("setlists_total_duration", open ? ui("setlists_total_duration_minimum", time) : time) + '</span></div>' +
-			'<p class="sl-desc">' + esc(setlist.description) + '</p>';
+			'<p class="sl-desc">' + esc(setlist.description) + '</p><div class="sl-cards" id="sl-cards">';
 		setlist.songs.forEach(function (r, i) {
-			h += '<div class="sl-card"><span class="sl-no">' + (i + 1) + '</span><span class="ls-cover">' + (r[5] ? '<img src="' + ASSETS + 'covers/' + r[5] + '" alt="" loading="lazy">' : APP.icon("album")) + '</span>' +
+			h += '<div class="sl-card" data-i="' + i + '"><span class="sl-no">' + (i + 1) + '</span><span class="ls-cover">' + (r[5] ? '<img src="' + ASSETS + 'covers/' + r[5] + '" alt="" loading="lazy">' : APP.icon("album")) + '</span>' +
 				'<span class="ls-text"><b>' + esc(r[0]) + '</b><span class="a">' + esc(r[1]) + '</span><span class="ls-det">' + (r[2] ? '<em>' + keyName(r[2]) + '</em>' : '') +
 				(r[3] ? '<span>' + APP.icon("metronome_body", "mt") + ui("song_details_tempo", r[3]) + (r[4] && r[4] !== "4/4" ? " " + r[4] : "") + '</span>' : '') +
 				(r[6] ? '<span>' + APP.icon("clock", "mt") + r[6] + '</span>' : '') + '</span></span>' + APP.icon("more") + '</div>';
 		});
-		return h + '</div><nav class="ls-bottom">' + bottomItems.map(function (n) { return '<span' + (n[0] === "setlists" ? ' class="on"' : '') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav></div>';
+		return h + '</div><div class="sl-choose">' + APP.icon("add") + UI.setlists_choose_songs + '</div></div><nav class="ls-bottom">' + bottomItems.map(function (n) { return '<span' + (n[0] === "setlists" ? ' class="on"' : '') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav></div>';
 	}
 	// ---------- The Backing screen (BackingWorkbench.kt): the pinned row, then Backing style, Tempo, and Chart in one page ----------
 	// The app's built-in styles written in the song's meter, Waltz first as the app offers them.
@@ -678,7 +688,7 @@ function qrSVG(text) {
 	var suggested = [["major", 0], ["major_pentatonic", 0], ["major_hexatonic", 0], ["mixolydian", 0, "G7"]];
 	function scaleDefs() {
 		var root = keyIndex();
-		return suggested.map(function (x) { var s = scaleById[x[0]]; return { id: s.id, name: spell(root + x[1]) + " " + scaleName(s.id), root: (root + x[1]) % 12, steps: s.semitones, degrees: s.degrees, aliases: s.aliases }; });
+		return suggested.map(function (x) { var s = scaleById[x[0]]; return { id: s.id, name: nameOf(root + x[1]) + " " + scaleName(s.id), root: (root + x[1]) % 12, steps: s.semitones, degrees: s.degrees, aliases: s.aliases }; });
 	}
 	// The dock's diagrams: the song's chords at this transposition, each its first shape in the app's guitar table.
 	function renderPanel() {
@@ -699,18 +709,18 @@ function qrSVG(text) {
 		renderPanel();
 		var m = /^([A-G])(.*)$/.exec(selectedChord), pc = (idx[m[1]] + offset + 24) % 12, q = m[2], tones = qualities[q] || qualities[""];
 		$("cs-chord-t").textContent = ui("song_details_chord_shape_choose", tr(selectedChord));
-		$("cs-chord-s").textContent = tones.map(function (i) { return spell(pc + i); }).join(" ");
+		$("cs-chord-s").textContent = tones.map(function (i) { return nameOf(pc + i); }).join(" ");
 		$("cs-shapes").innerHTML = shapesOf(pc, q).map(function (sh, i) { return '<span class="cs-shape' + (i === selectedShape ? " on" : "") + '" data-i="' + i + '">' + APP.chordSVG(sh, pc, 112, 140, true) + '</span>'; }).join("");
 		var first = q === "" ? ["major", "major_pentatonic", "mixolydian", "major_blues"] : [];
 		var fits = CAMPFIRE.scales.filter(function (s) { return tones.every(function (i) { return s.semitones.indexOf(i) !== -1; }); }).map(function (s) { return s.id; });
 		var order = first.filter(function (id) { return fits.indexOf(id) !== -1; }).concat(fits.filter(function (id) { return first.indexOf(id) === -1; }));
-		$("cs-chips").innerHTML = order.map(function (id) { return '<span>' + spell(pc) + " " + scaleName(id) + '</span>'; }).join("");
+		$("cs-chips").innerHTML = order.map(function (id) { return '<span>' + nameOf(pc) + " " + scaleName(id) + '</span>'; }).join("");
 	}
 	// The scale sheet (ScaleSheet.kt): the neck with every note of the scale to the 12th fret, labelled with degrees, the
 	// formula, how it relates to others, and the chords on each step for a seven-note scale.
 	var modes = { dorian: [2, 2], phrygian: [3, 4], lydian: [4, 5], mixolydian: [5, 7], natural_minor: [6, 9], locrian: [7, 11] };
 	function renderScale() {
-		var defs = scaleDefs(), sc = defs[scaleKind], notes = sc.steps.map(function (s) { return spell(sc.root + s); });
+		var defs = scaleDefs(), sc = defs[scaleKind], notes = sc.steps.map(function (s) { return nameOf(sc.root + s); });
 		$("sv-scales").innerHTML = $("ap-schips").innerHTML = defs.map(function (x, i) { return (suggested[i][2] ? '<em>' + esc(ui("song_details_scales_over", tr(suggested[i][2]))) + '</em>' : '') + '<span' + (i === scaleKind ? ' class="on"' : '') + '>' + x.name + '</span>'; }).join("");
 		$("cs-scale-t").textContent = sc.name;
 		$("cs-scale-s").textContent = notes.join(" ");
@@ -718,8 +728,8 @@ function qrSVG(text) {
 		var gaps = sc.steps.map(function (s, i) { var n = (i + 1 < sc.steps.length ? sc.steps[i + 1] : 12) - s; return n === 1 ? "H" : n === 2 ? "W" : n === 3 ? "W+H" : n + ""; });
 		$("cs-formula").innerHTML = '<b>' + deg.join("  ") + '</b><small>' + gaps.join(" ") + '</small>';
 		var rel = [];
-		if (modes[sc.id]) rel.push(ui("scales_mode_of", modes[sc.id][0]).replace("%2$s", spell(sc.root - modes[sc.id][1]) + " " + scaleName("major")));
-		if (sc.id === "major") rel.push(ui("scales_relative_minor", spell(sc.root + 9) + " " + scaleName("natural_minor")));
+		if (modes[sc.id]) rel.push(ui("scales_mode_of", modes[sc.id][0]).replace("%2$s", nameOf(sc.root - modes[sc.id][1]) + " " + scaleName("major")));
+		if (sc.id === "major") rel.push(ui("scales_relative_minor", nameOf(sc.root + 9) + " " + scaleName("natural_minor")));
 		if (sc.aliases.length) rel.push(ui("scales_also_called", sc.aliases.join(", ")));
 		$("cs-rel").innerHTML = rel.map(function (r) { return '<p class="cs-rel">' + esc(r) + '</p>'; }).join("");
 		var rows = "";
@@ -732,7 +742,7 @@ function qrSVG(text) {
 				if (t3 !== null) tri.push([pc, t3]);
 				if (t7 !== null) sev.push([pc, t7]);
 			});
-			var cell = function (c) { return '<span class="cs-cell"><b>' + spell(c[0]) + qName(c[1]) + '</b>' + APP.chordSVG(shapesOf(c[0], c[1])[0], c[0], 64, 80, false) + '</span>'; };
+			var cell = function (c) { return '<span class="cs-cell"><b>' + nameOf(c[0]) + qName(c[1]) + '</b>' + APP.chordSVG(shapesOf(c[0], c[1])[0], c[0], 64, 80, false) + '</span>'; };
 			rows = '<p class="cs-sec">' + UI.scales_chords + '</p><div class="cs-row">' + tri.map(cell).join("") + '</div>' +
 				'<p class="cs-sec">' + UI.scales_sevenths + '</p><div class="cs-row">' + sev.map(cell).join("") + '</div>';
 		}
@@ -760,10 +770,16 @@ function qrSVG(text) {
 	}
 	// The staves abc2svg engraved at this transposition, their chord symbols named as the lyrics' are; the tab's frets
 	// moved on the neck, an octave up where one would fall below the nut, its tuning left alone.
+	var staffChords = null;
 	function renderNotation() {
 		var staff = $("sv-staff");
-		if (staff && typeof CAMPFIRE_STAVES !== "undefined") staff.innerHTML = CAMPFIRE_STAVES[offset];
-		if (staff) staff.querySelectorAll(".gch").forEach(function (g) { g.textContent = g.textContent.replace(/#/g, "♯").replace(/([A-G])b/g, "$1♭"); });
+		if (staff && typeof CAMPFIRE_STAVES !== "undefined") staff.innerHTML = CAMPFIRE_STAVES[sizeIndex ? offset + "@" + textSizes[sizeIndex] : offset];
+		// Each symbol is named as the lyrics' chords are, from the one it is drawn for as written, which is in the same
+		// place in the untransposed staves (NotationChordNames.kt).
+		if (staff && typeof CAMPFIRE_STAVES !== "undefined") {
+			if (!staffChords) { var tmp = d.createElement("div"); tmp.innerHTML = CAMPFIRE_STAVES[0]; staffChords = [].map.call(tmp.querySelectorAll(".gch"), function (g) { return g.textContent.trim(); }); }
+			staff.querySelectorAll(".gch").forEach(function (g, i) { var c = staffChords[i]; g.textContent = c && /^[A-G][#b]?/.test(c) ? tr(c) : g.textContent.replace(/#/g, "♯").replace(/([A-G])b/g, "$1♭"); });
+		}
 		// The tab engraved as the app engraves it, its frets moved on the neck (an octave up where one would fall below the
 		// nut), its tuning left alone, and its chords named as the song's are.
 		screen.querySelectorAll(".sv-tab").forEach(function (box) {
@@ -781,7 +797,7 @@ function qrSVG(text) {
 	function retranspose() {
 		renderNotation();
 		screen.querySelectorAll(".c").forEach(function (c) { c.textContent = tr(c.dataset.c); });
-		screen.querySelectorAll(".k").forEach(function (k) { k.textContent = keyName(spell(keyIndex())); });
+		screen.querySelectorAll(".k").forEach(function (k) { k.textContent = nameOf(keyIndex()); });
 		renderShapes(); renderScale(); renderEdLine();
 	}
 	function setBpm(v) {
@@ -960,7 +976,7 @@ function qrSVG(text) {
 		if (key === "editor" && tab === "sync") return { key: "sync", target: $("ed-save"), html: '<p class="loupe-label">' + word("sync-try") + '</p><div class="loupe-row">' + lbtn("sync", UI.save, "primary") + '</div>' };
 		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">' + word("drag") + '</p><div class="ld-line" id="ld-line"></div>', bind: bindEditor };
 		if (key === "read") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">' + UI.song_details_text_size + '</p><div class="loupe-row">' + lbtn("size-", "A−") + '<span class="lval" id="lv">' + Math.round(textSizes[sizeIndex] * 100) + '%<small>' + textCols() + '</small></span>' + lbtn("size+", "A+") + '</div>' };
-		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">' + word("transpose") + '</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">' + ui("song_details_dock_key_short", '<b>' + keyName(spell(keyIndex())) + '</b>') + '<small>' + (offset ? word("written-in", { key: keyName(meta.key) }) : word("as-written")) + '</small></span>' + lbtn("key+", "+") + '</div>' +
+		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(".sv-key"), html: '<p class="loupe-label">' + word("transpose") + '</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">' + ui("song_details_dock_key_short", '<b>' + nameOf(keyIndex()) + '</b>') + '<small>' + (offset ? word("written-in", { key: keyName(meta.key) }) : word("as-written")) + '</small></span>' + lbtn("key+", "+") + '</div>' +
 			'<p class="loupe-label" style="margin-top:14px">' + word("chords-as") + '</p><div class="lchips three">' + notations.map(function (n) { return '<button type="button" data-act="notation" data-n="' + n[0] + '" aria-pressed="' + (n[0] === chordNotation) + '">' + n[1] + '</button>'; }).join("") + '</div>' };
 		if (key === "tools" && tab === "scales") return { key: "scales", target: sv.querySelector(".sheet.scales .cs-t"), wide: true, html: '<p class="loupe-label">' + word("scales-fit") + '</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
 		if (key === "tools" && tab === "metronome") return { key: "metro", target: sv.querySelector(covered ? ".sheet.metronome .cs-step" : ".sv-dock"), html: '<p class="loupe-label">' + UI.metronome + '</p><div class="loupe-row">' + lbtn("bpm-", "−") + '<span class="lval">♩ ' + bpm + '<small>' + songTime + ' · BPM</small></span>' + lbtn("bpm+", "+") + '</div><div class="loupe-row" style="margin-top:12px"><span class="lbeats"><i></i><i></i><i></i></span>' + lbtn("metro", metroOn ? "■" : "▶", "primary", word(metroOn ? "metronome-stop" : "metronome-start")) + '</div>', after: function (el) { el.classList.toggle("ticking-l", metroOn); } };
@@ -1000,6 +1016,7 @@ function qrSVG(text) {
 	function applySize() {
 		var ts = textSizes[sizeIndex];
 		sv.style.setProperty("--ts", ts);
+		renderNotation();
 		requestAnimationFrame(function () { showPage(); placeLoupe(); });
 	}
 	// A chapter's loupe, drawn again. The editor's keeps its line while a chord is being dragged unless forced.
@@ -1277,7 +1294,55 @@ function qrSVG(text) {
 	// ---------- Sharing a song as a link, with a real QR code ----------
 	var shareTimers = [], shareStage = 0;
 	function shareStep(n) { $("share-steps").querySelectorAll("li").forEach(function (li, i) { li.classList.toggle("on", i === n); li.classList.toggle("done", i < n); }); }
+	// ---------- Moving a song in the setlist by its menu: up a place, and later back down ----------
+	var slTimers = [], SL_AT = 2;
+	function slCards() { return [].slice.call($("sl-cards").children); }
+	// The song in the setlist's fourth place goes up to the third, and the next time down again.
+	function slSwap(animate) {
+		var list = $("sl-cards"), cs = slCards(), a = cs[SL_AT], b = cs[SL_AT + 1], k = list.getBoundingClientRect().width / list.offsetWidth || 1;
+		var was = [a.getBoundingClientRect(), b.getBoundingClientRect()];
+		list.insertBefore(b, a);
+		slCards().forEach(function (c, i) { c.querySelector(".sl-no").textContent = i + 1; });
+		if (!animate) return;
+		[a, b].forEach(function (el, n) {
+			var now = el.getBoundingClientRect();
+			el.style.transition = "none"; el.style.transform = "translate(" + (was[n].left - now.left) / k + "px," + (was[n].top - now.top) / k + "px)";
+			void el.offsetWidth;
+			el.style.transition = ""; el.style.transform = "";
+		});
+	}
+	function slStop() {
+		slTimers.forEach(clearTimeout); slTimers = [];
+		$("sl").classList.remove("menu-open");
+		$("sl").querySelectorAll(".press").forEach(function (el) { el.classList.remove("press"); });
+		if (slCards()[SL_AT].dataset.i !== String(SL_AT)) slSwap(false);
+	}
+	function slPlay() {
+		slStop();
+		if (reduced.matches) return;
+		(function round() {
+			slTimers = [];
+			var down = slCards()[SL_AT].dataset.i !== String(SL_AT), card = slCards()[down ? SL_AT : SL_AT + 1], more = card.querySelector(".sl-card > .ic"), sl = $("sl"), menu = $("sl-menu");
+			var choice = $(down ? "sl-down" : "sl-up");
+			at(slTimers, 1600, function () { more.classList.add("press"); });
+			at(slTimers, 1850, function () {
+				more.classList.remove("press");
+				// The menu drops from the button, its end edge on the button's, as far in as the screen's end.
+				var s = sl.getBoundingClientRect(), m = more.getBoundingClientRect(), k = s.width / sl.offsetWidth || 1;
+				// Where there is no room under it, it opens upwards, as the app's menus do.
+				var below = (m.bottom - s.top) / k, room = sl.offsetHeight - below;
+				menu.style.top = (room >= menu.offsetHeight + 8 ? below : Math.max(8, (m.top - s.top) / k - menu.offsetHeight)) + "px";
+				menu.style.transformOrigin = (room >= menu.offsetHeight + 8 ? "top " : "bottom ") + (rtl ? "left" : "right");
+				menu.style.insetInlineEnd = Math.max(0, rtl ? m.left - s.left : s.right - m.right) / k + "px";
+				sl.classList.add("menu-open");
+			});
+			at(slTimers, 2900, function () { choice.classList.add("press"); });
+			at(slTimers, 3200, function () { choice.classList.remove("press"); sl.classList.remove("menu-open"); slSwap(true); });
+			at(slTimers, 5600, round);
+		})();
+	}
 	function shareReset() {
+		slStop();
 		shareTimers.forEach(clearTimeout); shareTimers = []; shareStage = 0;
 		$("sv-more").classList.remove("press"); $("xm-share").classList.remove("press"); $("xs-fab").classList.remove("press");
 		sv.classList.remove("menu-open", "share-open"); $("xs").dataset.state = "idle"; $("xs-list").scrollTop = 0;
@@ -1321,7 +1386,7 @@ function qrSVG(text) {
 	function selectTab(chKey, tab) {
 		setTabUI(chKey, tab, chKey === "import" && importRunning);
 		if (chKey === "import" && importRunning) runSource(tab);
-		if (chKey === "share") { shareReset(); if (tab === "link") sharePlay(); }
+		if (chKey === "share") { shareReset(); if (tab === "link") sharePlay(); if (tab === "setlist") slPlay(); }
 		render();
 	}
 	// Where a chapter shows all of its parts at once, a click anywhere on one puts it on the device.
@@ -1621,7 +1686,7 @@ function qrSVG(text) {
 		// the printed page.
 		var mine = narrowQuery.matches ? narrowShape() : null;
 		if (key === "backing") return tab === "style" ? ["style", mine || "phone", !!mine] : ["song", mine || "tablet", !!mine];
-		if (key === "share") return tab === "pdf" ? ["pdf", "tablet"] : [tab === "link" ? "song" : "setlist", mine || "phone", !!mine];
+		if (key === "share") return tab === "pdf" ? ["pdf", "tablet"] : tab === "link" ? ["song", mine || "phone", !!mine] : ["setlist", mine || "tablet", !!mine];
 		if (key === "read") return ["song", ch.dataset.shape];
 		return [ch.dataset.screen, mine || ch.dataset.shape, !!mine];
 	}
@@ -1634,6 +1699,7 @@ function qrSVG(text) {
 		if (device.dataset.shape !== sc[1]) { device.dataset.shape = sc[1]; page = 0; }
 		device.dataset.own = sc[2] ? "1" : "";
 		fit();
+		if (key === "share" && current.dataset.tab === "setlist" && !slTimers.length) slPlay();
 		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
 		setSheet(key === "tools" ? current.dataset.tab : null);
 		// A phone's editor is scrolled past the song's styles to what the loupe magnifies: the intro's head under the Parts and

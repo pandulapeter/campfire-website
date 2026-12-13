@@ -67,6 +67,7 @@ CAMPFIRE.ui = {
 	"tuner_in_tune": "מכוון",
 	"tuner_reference_pitch_value": "⁦%1$d Hz⁩",
 	"close": "סגירה",
+	"songs_choose_setlists": "בחירת סט־ליסטים",
 	"settings_preferences": "העדפות",
 	"song_details_song_info": "על השיר",
 	"songs_edit_song": "עריכת קובץ השיר",
@@ -101,6 +102,7 @@ CAMPFIRE.ui = {
 	"setlists_total_duration": "משך ההופעה: %1$s",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "מחר",
+	"setlists_choose_songs": "בחירת שירים",
 	"tools": "כלים",
 	"backing_pattern_bars": {
 		"one": "תיבה אחת",
@@ -119,6 +121,9 @@ CAMPFIRE.ui = {
 	"backing_songs_style_automatic_note": "לא הוגדר סגנון ליווי לשיר כולו, ולכן חלקים ללא סגנון משלהם מנגנים ליווי פשוט. בחר סגנון ליווי לשיר, או התחל סגנון חדש.",
 	"backing_new_style": "סגנון חדש",
 	"backing_style_automatic": "אוטומטי",
+	"setlists_move_up": "העברה למעלה",
+	"setlists_move_down": "העברה למטה",
+	"setlists_remove_song": "הסרה מהסט־ליסט",
 	"backing_section_times": "מספר הפעמים שמתנגן",
 	"backing_sung_suggestion": {
 		"one": "לחלק %1$d יש את האקורדים של %2$s",

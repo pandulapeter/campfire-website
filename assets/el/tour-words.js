@@ -67,6 +67,7 @@ CAMPFIRE.ui = {
 	"tuner_in_tune": "Κουρδισμένο",
 	"tuner_reference_pitch_value": "%1$d Hz",
 	"close": "Κλείσιμο",
+	"songs_choose_setlists": "Επιλογή setlist",
 	"settings_preferences": "Προτιμήσεις",
 	"song_details_song_info": "Σχετικά με το τραγούδι",
 	"songs_edit_song": "Επεξεργασία αρχείου",
@@ -101,6 +102,7 @@ CAMPFIRE.ui = {
 	"setlists_total_duration": "Διάρκεια: %1$s",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "Αύριο",
+	"setlists_choose_songs": "Επιλογή τραγουδιών",
 	"tools": "Εργαλεία",
 	"backing_pattern_bars": {
 		"one": "%1$s μέτρο",
@@ -118,6 +120,9 @@ CAMPFIRE.ui = {
 	"backing_songs_style_automatic_note": "Δεν έχει οριστεί στιλ συνοδείας για όλο το τραγούδι, οπότε τα μέρη χωρίς δικό τους στιλ παίζουν απλή συνοδεία. Διάλεξε ένα στιλ συνοδείας για το τραγούδι ή ξεκίνα ένα καινούργιο.",
 	"backing_new_style": "Νέο στιλ",
 	"backing_style_automatic": "Αυτόματος",
+	"setlists_move_up": "Μετακίνηση επάνω",
+	"setlists_move_down": "Μετακίνηση κάτω",
+	"setlists_remove_song": "Αφαίρεση από τη setlist",
 	"backing_section_times": "Φορές που παίζεται",
 	"backing_sung_suggestion": {
 		"one": "%1$d μέρος έχει τις συγχορδίες του %2$s",

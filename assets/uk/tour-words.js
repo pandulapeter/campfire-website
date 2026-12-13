@@ -67,6 +67,7 @@ CAMPFIRE.ui = {
 	"tuner_in_tune": "Налаштовано",
 	"tuner_reference_pitch_value": "%1$d Гц",
 	"close": "Закрити",
+	"songs_choose_setlists": "Вибрати сетлисти",
 	"settings_preferences": "Налаштування",
 	"song_details_song_info": "Про пісню",
 	"songs_edit_song": "Редагувати файл пісні",
@@ -101,6 +102,7 @@ CAMPFIRE.ui = {
 	"setlists_total_duration": "Тривалість: %1$s",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "Завтра",
+	"setlists_choose_songs": "Вибрати пісні",
 	"tools": "Засоби",
 	"backing_pattern_bars": {
 		"one": "%1$s такт",
@@ -120,6 +122,9 @@ CAMPFIRE.ui = {
 	"backing_songs_style_automatic_note": "Для всієї пісні не задано стилю супроводу, тож частини без власного стилю грають простий акомпанемент. Вибери стиль супроводу для пісні або почни новий.",
 	"backing_new_style": "Новий стиль",
 	"backing_style_automatic": "Автоматичний",
+	"setlists_move_up": "Перемістити вгору",
+	"setlists_move_down": "Перемістити вниз",
+	"setlists_remove_song": "Вилучити із сетлиста",
 	"backing_section_times": "Скільки разів звучить",
 	"backing_sung_suggestion": {
 		"one": "%1$d частина має акорди %2$s",

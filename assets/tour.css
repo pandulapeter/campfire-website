@@ -102,9 +102,10 @@ html, body { overflow-x: clip; }
 
 /* Pills, as the site's slide switchers */
 
-/* The device. Sizes are set by the script; the frame animates between them. */
+/* The device. Sizes are set by the script; the frame animates between them. What is drawn in it stays in it, under
+   whatever the tour lays over it (a source window, the ring), however high it is stacked inside. */
 @property --logical { syntax: "<number>"; inherits: true; initial-value: 400; }
-.device { position: relative; transform-origin: 0 0; --pad: 12px; --r: 48px; --sr: 36px; width: 300px; height: 600px; padding: var(--pad); border-radius: var(--r); background: #ECEBEF; box-shadow: 0 0 0 1px #D3D1D8, inset 0 1px 0 rgb(255 255 255 / 0.6), 0 4px 8px -2px rgb(29 26 35 / 0.2), 0 40px 64px -28px rgb(29 26 35 / 0.28); transition: width 0.6s cubic-bezier(.4,0,.2,1), height 0.6s cubic-bezier(.4,0,.2,1), padding 0.6s, border-radius 0.6s; }
+.device { position: relative; isolation: isolate; transform-origin: 0 0; --pad: 12px; --r: 48px; --sr: 36px; width: 300px; height: 600px; padding: var(--pad); border-radius: var(--r); background: #ECEBEF; box-shadow: 0 0 0 1px #D3D1D8, inset 0 1px 0 rgb(255 255 255 / 0.6), 0 4px 8px -2px rgb(29 26 35 / 0.2), 0 40px 64px -28px rgb(29 26 35 / 0.28); transition: width 0.6s cubic-bezier(.4,0,.2,1), height 0.6s cubic-bezier(.4,0,.2,1), padding 0.6s, border-radius 0.6s; }
 @media (prefers-color-scheme: dark) { .device { background: #1D1B20; box-shadow: 0 0 0 1px #3A3740, inset 0 1px 0 rgb(255 255 255 / 0.1), 0 4px 8px -2px rgb(0 0 0 / 0.45), 0 40px 64px -28px rgb(0 0 0 / 0.6); } }
 .device[data-shape="laptop"] { padding-bottom: calc(var(--pad) * 1.6); }
 .device .base { position: absolute; left: 50%; top: 100%; width: 110%; height: 14px; transform: translateX(-50%) scaleX(0.6); opacity: 0; border-radius: 0 0 18px 18px / 0 0 12px 12px; background: linear-gradient(#F4F3F6, #E4E3E8 45%, #CFCDD4); box-shadow: 0 0 0 1px #D3D1D8, 0 24px 40px -20px rgb(29 26 35 / 0.3); transition: opacity 0.4s, transform 0.6s; }
@@ -190,7 +191,6 @@ html, body { overflow-x: clip; }
 .sv-cols { height: 100%; column-width: calc(var(--u) * 290 * var(--ts)); column-gap: calc(var(--u) * 28); column-fill: auto; font-size: calc(var(--u) * 16 * var(--ts)); line-height: 1.3; transition: transform 0.45s cubic-bezier(.2,0,0,1); }
 .sv-sec { break-inside: avoid; margin-bottom: calc(var(--u) * 14 * var(--ts)); }
 .sv-staff { max-width: none; margin: calc(var(--u) * 4) 0; color: var(--on-background); }
-.sv-staff svg { font-size: calc(var(--u) * 24 * var(--ts)); }
 .sv-tab { margin: calc(var(--u) * 4) 0 0; font: calc(var(--u) * 11 * var(--ts))/1.35 var(--mono); color: var(--on-background); white-space: pre; overflow: hidden; }
 .sv-bar-cell { padding: calc(var(--u) * 6 * var(--ts)) 0; border-radius: calc(var(--u) * 7); box-shadow: inset 0 0 0 1px var(--outline-variant); text-align: center; font-weight: 700; color: var(--chord); transition: background-color 0.15s; }
 .sv-bar-cell.now { background: var(--primary-container); box-shadow: none; color: var(--on-primary-container); }
@@ -238,7 +238,7 @@ html, body { overflow-x: clip; }
 .mt-beats i { flex: 1; height: calc(var(--u) * 46); border-radius: calc(var(--u) * 10); background: var(--outline-variant); }
 
 /* ---------- The Setlists screen on a phone (feature-setlists): the pinned header, the summary, and the song cards ---------- */
-.sl { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--background); color: var(--on-background); }
+.sl { position: absolute; inset: 0; display: flex; background: var(--background); color: var(--on-background); }
 .sl-main { flex: 1; min-height: 0; overflow: hidden; padding-top: calc(var(--u) * 50); }
 .sl-bar { display: flex; align-items: center; height: calc(var(--u) * 56); padding: 0 calc(var(--u) * 8) 0 calc(var(--u) * 16); color: var(--muted); }
 .sl-bar b { flex: 1; min-width: 0; font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); color: var(--chord); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -254,8 +254,19 @@ html, body { overflow-x: clip; }
 .sl-card .ls-text span.a { font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); letter-spacing: 0.016em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sl-card .ls-det { gap: calc(var(--u) * 6); }
 .sl-card > .ic { margin: 0 calc(var(--u) * 16) 0 calc(var(--u) * 12); color: var(--muted); }
-.sl .ls-bottom { display: flex; }
 .device[data-shape="phone"] .sl.ls { flex-direction: column; }
+/* Beside the rail the songs are a grid, as many columns as fit, as the songs screen's are. */
+.device:not([data-shape="phone"]) .sl-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--u) * 300), 1fr)); padding: 0 calc(var(--u) * 8); }
+.device:not([data-shape="phone"]) .sl-card { margin: calc(var(--u) * 4); }
+.sl-card { position: relative; transition: transform 0.45s cubic-bezier(.2,0,0,1); }
+.sl-card > .ic { box-sizing: content-box; padding: calc(var(--u) * 8); margin-inline: calc(var(--u) * 4) calc(var(--u) * 8); border-radius: 50%; transition: background-color 0.2s; }
+.sl-card > .ic.press { background: color-mix(in srgb, var(--on-background) 12%, transparent); }
+/* The row under a setlist's songs that adds more (SetlistList.kt, ActionListItem). */
+.sl-choose { display: flex; align-items: center; gap: calc(var(--u) * 16); height: calc(var(--u) * 56); padding: 0 calc(var(--u) * 24); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); }
+.sl-choose .ic { color: var(--muted); }
+/* A row's menu, dropped from its button by the script. */
+.sl .sl-menu { top: 0; z-index: 6; }
+.sl.menu-open .sl-menu { opacity: 1; transform: none; }
 @media (max-width: 860px), (max-height: 500px) { .sl-main { padding-top: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
@@ -465,7 +476,10 @@ html, body { overflow-x: clip; }
 .ap-left { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .ap-song .sv-body { flex: 1; min-height: 0; overflow: hidden; padding: calc(var(--u) * 5) calc(var(--u) * 8) 0 calc(var(--u) * 20); }
 .ap-song .sv-cols { height: 100%; column-width: calc(var(--u) * 384 * var(--ts)); column-gap: calc(var(--u) * 16); column-fill: auto; font-size: calc(var(--u) * 16 * var(--ts)); line-height: 1.5; letter-spacing: 0.031em; color: var(--on-background); }
-.ap-song .sv-sec { break-inside: avoid; margin: 0 0 calc(var(--u) * 16 * var(--ts)); }
+/* A section runs on into the next column between its lines and systems, as the app's do, never from its head. */
+.ap-song .sv-sec { break-inside: auto; margin: 0 0 calc(var(--u) * 16 * var(--ts)); }
+.ap-song .sv-sec > :not(.sv-staff, .sv-tab), .ap-song .sv-staff > svg, .ap-song .sv-tab > * { break-inside: avoid; }
+.ap-song .ap-pill { break-after: avoid; }
 .ap-pill { display: inline-flex; align-items: center; gap: calc(var(--u) * 4 * var(--ts)); margin: calc(var(--u) * 2) 0 calc(var(--u) * 4 * var(--ts)) calc(var(--u) * -12); padding: calc(var(--u) * 6 * var(--ts)) calc(var(--u) * 12 * var(--ts)); border-radius: calc(var(--u) * 16 * var(--ts)); background: var(--container-high); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgb(0 0 0 / 0.18); color: var(--primary); font: 500 calc(var(--u) * 14 * var(--ts))/calc(var(--u) * 20 * var(--ts)) var(--sans); letter-spacing: 0.007em; }
 .ap-pill .ic { width: calc(var(--u) * 20 * var(--ts)); height: calc(var(--u) * 20 * var(--ts)); }
 .ap-pill .ic.up { transform: rotate(180deg); }
@@ -484,7 +498,9 @@ html, body { overflow-x: clip; }
 .ap-gbar .rpt.end { margin: 0 0.08em 0 0; }
 .ap-gx { margin-inline-start: 0.28em; color: var(--muted); }
 /* Sheet music and tabs */
-.ap-song .sv-staff { max-width: calc(var(--u) * 460 * var(--ts)); margin: 0; color: var(--on-background); }
+/* The staff is engraved for each text size (tour-engrave.js), its units that many times larger: as wide as the page's
+   column at every size, its notes, chords, and words larger, and its measures broken into more systems. */
+.ap-song .sv-staff { max-width: calc(var(--u) * 460); margin: 0; color: var(--on-background); }
 .ap-song .sv-tab { margin: 0; font: inherit; white-space: normal; overflow: visible; }
 .ap-song .tab { display: block; max-width: 100%; height: auto; margin-bottom: calc(var(--u) * 10 * var(--ts)); overflow: visible; }
 .screen .tab .str { fill: none; stroke: var(--muted); stroke-linecap: square; }

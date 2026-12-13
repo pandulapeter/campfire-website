@@ -67,6 +67,7 @@ CAMPFIRE.ui = {
 	"tuner_in_tune": "Naladené",
 	"tuner_reference_pitch_value": "%1$d Hz",
 	"close": "Zavrieť",
+	"songs_choose_setlists": "Vybrať setlisty",
 	"settings_preferences": "Predvoľby",
 	"song_details_song_info": "O piesni",
 	"songs_edit_song": "Upraviť súbor piesne",
@@ -101,6 +102,7 @@ CAMPFIRE.ui = {
 	"setlists_total_duration": "Dĺžka: %1$s",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "Zajtra",
+	"setlists_choose_songs": "Vybrať piesne",
 	"tools": "Nástroje",
 	"backing_pattern_bars": {
 		"one": "%1$s takt",
@@ -120,6 +122,9 @@ CAMPFIRE.ui = {
 	"backing_songs_style_automatic_note": "Pre celú pieseň nie je nastavený žiadny štýl sprievodu, takže časti bez vlastného štýlu hrajú jednoduchý sprievod. Vyber štýl sprievodu pre pieseň alebo začni nový.",
 	"backing_new_style": "Nový štýl",
 	"backing_style_automatic": "Automatický",
+	"setlists_move_up": "Posunúť nahor",
+	"setlists_move_down": "Posunúť nadol",
+	"setlists_remove_song": "Odobrať zo setlistu",
 	"backing_section_times": "Koľkokrát zaznie",
 	"backing_sung_suggestion": {
 		"one": "%1$d časť má akordy mriežky %2$s",

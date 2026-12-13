@@ -67,6 +67,7 @@ CAMPFIRE.ui = {
 	"tuner_in_tune": "Acordat",
 	"tuner_reference_pitch_value": "%1$d Hz",
 	"close": "Închide",
+	"songs_choose_setlists": "Alege listele",
 	"settings_preferences": "Preferințe",
 	"song_details_song_info": "Despre cântec",
 	"songs_edit_song": "Editează fișierul",
@@ -101,6 +102,7 @@ CAMPFIRE.ui = {
 	"setlists_total_duration": "Durată totală: %1$s",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "Mâine",
+	"setlists_choose_songs": "Alege cântecele",
 	"tools": "Unelte",
 	"backing_pattern_bars": {
 		"one": "%1$s măsură",
@@ -120,6 +122,9 @@ CAMPFIRE.ui = {
 	"backing_songs_style_automatic_note": "Nu este setat niciun stil de acompaniament pentru tot cântecul, așa că părțile fără un stil propriu cântă un acompaniament simplu. Alege un stil de acompaniament pentru cântec sau începe unul nou.",
 	"backing_new_style": "Stil nou",
 	"backing_style_automatic": "Automat",
+	"setlists_move_up": "Mută în sus",
+	"setlists_move_down": "Mută în jos",
+	"setlists_remove_song": "Elimină din listă",
 	"backing_section_times": "De câte ori se cântă",
 	"backing_sung_suggestion": {
 		"one": "%1$d parte are acordurile din %2$s",

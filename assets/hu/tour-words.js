@@ -67,6 +67,7 @@ CAMPFIRE.ui = {
 	"tuner_in_tune": "Tiszta",
 	"tuner_reference_pitch_value": "%1$d Hz",
 	"close": "Bezárás",
+	"songs_choose_setlists": "Listák kiválasztása",
 	"settings_preferences": "Preferenciák",
 	"song_details_song_info": "A dalról",
 	"songs_edit_song": "Dalfájl szerkesztése",
@@ -101,6 +102,7 @@ CAMPFIRE.ui = {
 	"setlists_total_duration": "%1$s játékidő",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "Holnap",
+	"setlists_choose_songs": "Dalok kiválasztása",
 	"tools": "Eszközök",
 	"backing_pattern_bars": {
 		"one": "%1$s ütem",
@@ -118,6 +120,9 @@ CAMPFIRE.ui = {
 	"backing_songs_style_automatic_note": "Az egész dalhoz nincs kíséretstílus beállítva, így a saját stílus nélküli részei egyszerű kíséretet játszanak. Válassz kíséretstílust a dalhoz, vagy kezdj egy újat.",
 	"backing_new_style": "Új stílus",
 	"backing_style_automatic": "Automatikus",
+	"setlists_move_up": "Mozgatás feljebb",
+	"setlists_move_down": "Mozgatás lejjebb",
+	"setlists_remove_song": "Eltávolítás a listáról",
 	"backing_section_times": "Ennyiszer szól",
 	"backing_sung_suggestion": {
 		"one": "%1$d rész %2$s akkordjaira épül",

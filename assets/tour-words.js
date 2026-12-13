@@ -67,6 +67,7 @@ CAMPFIRE.ui = {
 	"tuner_in_tune": "In tune",
 	"tuner_reference_pitch_value": "%1$d Hz",
 	"close": "Close",
+	"songs_choose_setlists": "Choose setlists",
 	"settings_preferences": "Preferences",
 	"song_details_song_info": "About the song",
 	"songs_edit_song": "Edit song file",
@@ -101,6 +102,7 @@ CAMPFIRE.ui = {
 	"setlists_total_duration": "%1$s running time",
 	"setlists_total_duration_minimum": "%1$s+",
 	"setlists_countdown_tomorrow": "Tomorrow",
+	"setlists_choose_songs": "Choose songs",
 	"tools": "Tools",
 	"backing_pattern_bars": {
 		"one": "%1$s bar",
@@ -118,6 +120,9 @@ CAMPFIRE.ui = {
 	"backing_songs_style_automatic_note": "No backing style is set for the whole song, so parts without one of their own play a simple accompaniment. Choose a backing style for the song, or start a new one.",
 	"backing_new_style": "New style",
 	"backing_style_automatic": "Automatic",
+	"setlists_move_up": "Move up",
+	"setlists_move_down": "Move down",
+	"setlists_remove_song": "Remove from setlist",
 	"backing_section_times": "Times played",
 	"backing_sung_suggestion": {
 		"one": "%1$d part has %2$s’s chords",
