@@ -358,16 +358,32 @@ function qrSVG(text) {
 		});
 		return h + esc(m.text.slice(last));
 	}
-	// A part as the Visual pane heads it: its handle, its name in a pill, its pencil, and Add backing, an outlined chip that
-	// takes a line of its own on a phone; under the head, that nothing backs it yet.
+	// A part as the Visual pane heads it: its handle, its name in a pill, and its pencil, then what plays it: its play
+	// button and its backing style, or, under a verse's head, the chip that gives it a backing.
+	function partHead(name, runs, below) {
+		return '<div class="ae-head' + (below ? " below" : "") + '">' + APP.icon("drag") + name + APP.icon("edit") + '<span class="ae-runs">' + runs + '</span></div>';
+	}
+	function partRuns(style) { return '<span class="ae-play">' + APP.icon("play") + '</span><span class="ae-style">' + APP.icon("backing") + style + '</span>'; }
 	function partHTML(title, lines, first) {
-		var h = '<div class="ae-part"><div class="ae-head">' + APP.icon("drag") + '<span class="ae-pill">' + esc(title) + '</span>' + APP.icon("edit") +
-			'<span class="ae-runs"><span class="ae-style">' + APP.icon("add") + UI.backing_add + '</span></span></div>' +
-			'<p class="ae-note">' + UI.backing_no_backing + '</p>';
-		lines.forEach(function (line, i) { h += '<div class="ae-line"' + (first && !i ? ' id="ed-line1"' : '') + '>' + (first && !i ? "" : edLineHTML(lineModel(line))) + '</div>'; });
+		var h = '<div class="ae-part">' + partHead('<span class="ae-pill">' + esc(title) + '</span>', '<span class="ae-style">' + APP.icon("add") + UI.backing_add + '</span>', true);
+		lines.forEach(function (line, i) { h += '<div class="ae-line"' + (first && !i ? ' id="ed-line1"' : '') + '>' + (first && !i ? "" : edLineHTML(lineModel(line))) + '</div>' + (first && !i ? lineActions() : ""); });
 		return h + '<span class="ae-add">' + APP.icon("add") + UI.visual_add_line + '</span></div>';
 	}
-	// The editor's app bar and the row under it: the key's stepper and its two panes, Visual picked.
+	// The line typed into has its actions right under it, on one row (TypedLineActions.kt).
+	function lineActions() {
+		return '<div class="ae-acts"><span class="ae-act">' + APP.icon("chords") + '<span>' + UI.song_editor_insert_chord + '</span></span><span class="ae-act">' + APP.icon("add") + '<span>' + UI.visual_add + '</span></span>' +
+			'<span class="ae-act round">' + APP.icon("move_up") + '</span><span class="ae-act round">' + APP.icon("move_down") + '</span><span class="ae-act round">' + APP.icon("more") + '</span></div>';
+	}
+	// Chord and Add keep their names where the row has room for both, else their icons alone.
+	function fitActs() {
+		var row = screen.querySelector(".ae-acts");
+		row.classList.remove("tight");
+		row.classList.toggle("tight", row.scrollWidth > row.clientWidth + 1);
+	}
+	// Between two parts, a plus on a line adds a section or anything else there (AddBetweenParts.kt).
+	function partGap() { return '<div class="ae-gap">' + APP.icon("add") + '</div>'; }
+	// The editor's app bar and the rows under it: the key's stepper and the two panes, Visual picked, then the song's own
+	// tempo, time signature, and capo.
 	function edBar(lead, title, artist, cover) {
 		return '<div class="ae-bar"><span class="ap-ib">' + APP.icon(lead) + '</span><span class="ap-cover" style="background-image:url(' + cover + ')"></span>' +
 			'<span class="ap-title"><b>' + esc(title) + APP.icon("expand", "chev") + '</b><span>' + esc(artist) + '</span></span>' +
@@ -377,7 +393,8 @@ function qrSVG(text) {
 	}
 	function edControls(key, id) {
 		return '<div class="ae-ctl"><span class="cs-step ae-step">' + APP.icon("subtract") + '<b' + (id ? ' id="' + id + '"' : '') + '>' + key + '</b>' + APP.icon("add") + '</span>' +
-			'<span class="ae-seg"><span class="on">' + UI.backing_view_visual + '</span><span>' + UI.backing_view_text + '</span></span></div>';
+			'<span class="ae-seg"><span class="on">' + UI.backing_view_visual + '</span><span>' + UI.backing_view_text + '</span></span></div>' +
+			'<div class="ae-ctl ae-song"><span><bdi>' + tempoHTML(songTempo) + '</bdi></span><span dir="ltr">' + songTime + '</span><span>' + UI.song_editor_insert_capo + '</span></div>';
 	}
 	// The song's styles as the phone heads the chart with them: the song's own, automatic here, and a + for a new one.
 	function edStyleChips(picked) {
@@ -392,14 +409,16 @@ function qrSVG(text) {
 			'<div class="ae-main"><div class="ae-col"><div class="ae-body">' +
 			'<div class="ae-phone"><p class="ae-label">' + UI.backing_styles + '</p>' + edStyleChips(false) + '</div>' +
 			'<p class="ae-label">' + UI.backing_chart + '</p>' +
-			'<div class="ae-suggest"><span>' + plural("backing_sung_suggestion", verses.length).replace(/%2\$s/, esc(intro)) + '</span><b>' + UI.backing_sung_suggestion_action + '</b></div>' +
-			'<div class="ae-part"><div class="ae-head">' + APP.icon("drag") + '<span class="ae-pill ae-intro">' + esc(intro) + '<span id="ed-times"></span></span>' + APP.icon("edit") +
-			'<span class="ae-runs"><span class="ae-play">' + APP.icon("play") + '</span><span class="ae-style">' + APP.icon("backing") + '<span id="ed-style"></span></span></span></div>' +
+			'<div class="ae-suggest"><span>' + plural("backing_sung_suggestion", verses.length).replace(/%2\$s/, esc(intro)) + '</span><b>' + ui("backing_sung_suggestion_action", esc(intro)) + '</b></div>' + partGap() +
+			'<div class="ae-part">' + partHead('<span class="ae-pill ae-intro">' + esc(intro) + '<span id="ed-times"></span></span>', partRuns('<span id="ed-style"></span>')) +
 			'<div class="ae-grid">' + gridBars.map(function (beats, i) {
 				var last = i === gridBars.length - 1;
 				return '<span' + (gridRepeat > 1 && !i ? ' class="rs"' : gridRepeat > 1 && last ? ' class="re"' : '') + '>' + beats.map(function (b) { return b === "." ? '<i>·</i>' : '<b class="c" data-c="' + b + '">' + b + '</b>'; }).join("") + '</span>' + (!last && (i + 1) % gridPerRow === 0 ? '<u></u>' : '');
 			}).join("") + APP.icon("add") + '</div></div>';
-		verses.forEach(function (v, i) { h += partHTML(UI.song_editor_section_verse + " " + (i + 1), v, i === 0); });
+		// The tune and the picking pattern are drawn as the song shows them.
+		sections("abc").forEach(function () { h += partGap() + '<div class="ae-part">' + partHead('<span class="ae-pill">' + UI.song_editor_section_abc + '</span>', partRuns(UI.backing_style_automatic)) + '<div class="staff sv-staff" id="ed-staff" translate="no"></div></div>'; });
+		sections("tab").forEach(function (sec) { h += partGap() + '<div class="ae-part">' + partHead('<span class="ae-pill">' + esc(sec.label || UI.song_editor_section_tab) + '</span>', partRuns(UI.backing_style_automatic)) + '<div class="sv-tab" data-tab="' + esc(sec.lines.join("\n")) + '"></div></div>'; });
+		verses.forEach(function (v, i) { h += partGap() + partHTML(UI.song_editor_section_verse + " " + (i + 1), v, i === 0); });
 		// The one floating play button, at the song column's bottom end; beside it in a wide window, the song's styles.
 		h += '</div><span class="cs-play fab ae-fab" style="--s:56">' + APP.icon("play") + '</span></div>' +
 			'<aside class="ae-side"><p class="ae-label">' + UI.backing_styles + '</p>' + edStyleChips(true) +
@@ -820,13 +839,16 @@ function qrSVG(text) {
 	// moved on the neck, an octave up where one would fall below the nut, its tuning left alone.
 	var staffChords = null;
 	function renderNotation() {
-		var staff = $("sv-staff");
-		if (staff && typeof CAMPFIRE_STAVES !== "undefined") staff.innerHTML = CAMPFIRE_STAVES[sizeIndex ? offset + "@" + textSizes[sizeIndex] : offset];
 		// Each symbol is named as the lyrics' chords are, from the one it is drawn for as written, which is in the same
-		// place in the untransposed staves (NotationChordNames.kt).
-		if (staff && typeof CAMPFIRE_STAVES !== "undefined") {
+		// place in the untransposed staves (NotationChordNames.kt). The editor's song keeps its own text size.
+		if (typeof CAMPFIRE_STAVES !== "undefined") {
 			if (!staffChords) { var tmp = d.createElement("div"); tmp.innerHTML = CAMPFIRE_STAVES[0]; staffChords = [].map.call(tmp.querySelectorAll(".gch"), function (g) { return g.textContent.trim(); }); }
-			staff.querySelectorAll(".gch").forEach(function (g, i) { var c = staffChords[i]; g.textContent = c && /^[A-G][#b]?/.test(c) ? tr(c) : g.textContent.replace(/#/g, "♯").replace(/([A-G])b/g, "$1♭"); });
+			[["sv-staff", sizeIndex], ["ed-staff", 0]].forEach(function (place) {
+				var staff = $(place[0]);
+				if (!staff) return;
+				staff.innerHTML = CAMPFIRE_STAVES[place[1] ? offset + "@" + textSizes[place[1]] : offset];
+				staff.querySelectorAll(".gch").forEach(function (g, i) { var c = staffChords[i]; g.textContent = c && /^[A-G][#b]?/.test(c) ? tr(c) : g.textContent.replace(/#/g, "♯").replace(/([A-G])b/g, "$1♭"); });
+			});
 		}
 		// The tab engraved as the app engraves it, its frets moved on the neck (an octave up where one would fall below the
 		// nut), its tuning left alone, and its chords named as the song's are.
@@ -1827,11 +1849,12 @@ function qrSVG(text) {
 		if (key === "share" && current.dataset.tab === "setlist" && !slTimers.length) slPlay();
 		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
 		setSheet(key === "tools" ? current.dataset.tab : null);
-		// A phone's editor is scrolled past the song's styles to what the loupe magnifies: the intro's head under the Parts and
-		// Styles tabs, the first verse's line under the others.
+		// The editor is scrolled to what the loupe magnifies: the first verse under the Chords and Sync tabs, its first line
+		// typed into under Chords, and, on a phone, past the song's styles to the intro under the others.
 		var edBody = screen.querySelector(".ed .ae-body"), edTab = byKey.editor.dataset.tab;
 		var edTop = edTab === "parts" || edTab === "styles" ? edBody.querySelectorAll(".ae-label")[1] : $("ed-line1").closest(".ae-part");
-		edBody.scrollTop = sc[1] === "phone" ? edTop.offsetTop - edBody.offsetTop : 0;
+		edBody.classList.toggle("typing", edTab === "chords"); fitActs();
+		edBody.scrollTop = sc[1] === "phone" || edTop.className === "ae-part" ? edTop.offsetTop - edBody.offsetTop : 0;
 		sv.style.setProperty("--ts", key === "read" ? textSizes[sizeIndex] : 1);
 		if (key !== "read") page = 0;
 		requestAnimationFrame(showPage);
@@ -1848,7 +1871,7 @@ function qrSVG(text) {
 		sizedFor = innerWidth; morphEnd = null;
 		var kind = ownMode() && narrowShape();
 		if (kind !== kindWas) { kindWas = kind; syncShapePills(); fitTabs(); fitWalks(); render(); fillDocks(); pick(); return; }
-		fitTabs(); fitWalks(); fit(); fillDocks(); pick(); showPage(); followLoupe(700);
+		fitTabs(); fitWalks(); fit(); fitActs(); fillDocks(); pick(); showPage(); followLoupe(700);
 	});
 	// ---------- Sections are checkpoints ----------
 	// The page is the hero, the tour's opening points, its chapters, and the sections after it. Turning a phone, folding or
