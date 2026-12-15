@@ -17,7 +17,7 @@ support/backing-tracks/index.html  the guide to backing tracks and backing style
 support/backing-format/index.html  the reference of the backing format, the app's x_campfire_ directives, written from documentation/BACKING_FORMAT.md in the app's repository
 support/song-format/index.html     what a song file holds, with links to the ChordPro and ABC references
 privacy/index.html    the privacy policy
-cs/ de/ el/ es/ fr/ he/ hu/ it/ nl/ pl/ pt/ ro/ sk/ uk/  the pages above in each of the other languages, written by localize.py, see Languages
+cs/ de/ el/ es/ fa/ fr/ he/ hu/ it/ nl/ pl/ pt/ ro/ sk/ uk/  the pages above in each of the other languages, written by localize.py, see Languages
 i18n/                 the translations of the English pages' texts, one file per language
 404.html              the page GitHub Pages serves for an address that does not exist
 assets/tour.css       the tour's styles, on top of site.css
@@ -150,7 +150,7 @@ version at all, never a stale or guessed one.
 Each button is a link marked `data-platform` (`android`, `ios`, `web`, `windows`, `macos`, or `linux`) holding
 `<small class="version"><span>Version</span> <bdi dir="ltr" translate="no"></bdi></small>`. The label is translated as a
 text of its own and the number is never part of a translation, so a new version needs no new translation, and the number
-reads from the left on the Hebrew page too. `home.js` fetches `/latest/versions.json` once as the page loads, asking past
+reads from the left on the Hebrew and Persian pages too. `home.js` fetches `/latest/versions.json` once as the page loads, asking past
 the browser's cache (GitHub Pages and Cloudflare still keep it for about 10 minutes), fills in each button's number, and
 fades its line in. A channel the file does not name, or a file that does not arrive, leaves that line hidden. The line
 keeps its room while hidden, so the buttons never change size; without JavaScript no version shows.
@@ -233,8 +233,8 @@ own CDN and keeps it for a day or more.
 
 ## Languages
 
-The site is in English, German, Spanish, French, Hebrew, Hungarian, Italian, Romanian, Portuguese, Polish, Czech, Slovak, Ukrainian, Dutch, and Greek, the languages of the app. The English
-pages are at the root and are the only ones edited by hand; `localize.py` writes the others into `cs/`, `de/`, `el/`, `es/`, `fr/`,
+The site is in English, German, Spanish, Persian, French, Hebrew, Hungarian, Italian, Romanian, Portuguese, Polish, Czech, Slovak, Ukrainian, Dutch, and Greek, the languages of the app. The English
+pages are at the root and are the only ones edited by hand; `localize.py` writes the others into `cs/`, `de/`, `el/`, `es/`, `fa/`, `fr/`,
 `he/`, `hu/`, `it/`, `nl/`, `pl/`, `pt/`, `ro/`, `sk/`, and `uk/` from them. Every text of an English page, as its HTML has it (a link or an emphasis inside a
 sentence included), is looked up in `i18n/<language>.json` and replaced by its translation, which keeps the same tags in
 whatever order the language needs. Elements marked `translate="no"` (the brand) are left as they are. Links between the pages stay within the language, and a file in `assets/` is swapped for the one of the same
@@ -250,7 +250,7 @@ words by name and fills in what stands in braces (`Written in {key}`). No text a
 The songs are in English on every page.
 
 A text with no translation stops the script, and with it the commit, listing what is missing, so a page never goes out
-half translated: change an English text and its fourteen translations together. `python3 localize.py --check hu` checks one
+half translated: change an English text and its fifteen translations together. `python3 localize.py --check hu` checks one
 language without writing anything, and a translation no page uses any more is reported. The UI names the pages mention
 (*Settings → Features*) are the app's own, from its `strings.xml` in each language.
 
@@ -263,13 +263,13 @@ in the picker, which is remembered in the browser. A page in another language ne
 it always opens in the language it names. The 404 page and the landing page of shared links choose their language in
 the browser the same way.
 
-Hebrew is written from the right. `localize.py` marks the pages of every language in its `RIGHT_TO_LEFT` with
+Hebrew and Persian are written from the right. `localize.py` marks the pages of every language in its `RIGHT_TO_LEFT` with
 `dir="rtl"`, and the 404 page and the landing page of shared links set it in the browser. The stylesheet lays the pages
 out in logical properties (`inset-inline-start`, `margin-inline-end`, …), so such a page is the mirror image of the
 others; the few things that differ beyond that are marked `[dir="rtl"]` in it: the arrows that point the way the page
 reads, and file names and folders in a sentence, which keep their own direction. The tour's songs are in English, so
 its sheets read from the left on every page, as the app lays out a song in its own language's direction. An English word next to another across a sentence break (*Péter. Campfire*) is read as one
-run from the left, so a Hebrew sentence never starts with one right after another ends with one.
+run from the left, so a sentence in either never starts with one right after another ends with one.
 
 To add a language, add it to `LANGUAGES` in `localize.py` (and to `RIGHT_TO_LEFT` if it is written from the right), to the list in the head script of every English page `localize.py` translates (its `PAGES`), to
 `languages` in `.githooks/pre-commit`, and to the texts of `404.html` and `s/index.html`; then start its file from

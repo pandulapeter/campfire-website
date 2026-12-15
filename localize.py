@@ -36,6 +36,7 @@ LANGUAGES = {
 	"de": ("Deutsch", "Sprache", "de_DE"),
 	"el": ("Ελληνικά", "Γλώσσα", "el_GR"),
 	"es": ("Español", "Idioma", "es_ES"),
+	"fa": ("فارسی", "زبان", "fa_IR"),
 	"fr": ("Français", "Langue", "fr_FR"),
 	"he": ("עברית", "שפה", "he_IL"),
 	"hu": ("Magyar", "Nyelv", "hu_HU"),
@@ -48,7 +49,7 @@ LANGUAGES = {
 	"uk": ("Українська", "Мова", "uk_UA"),
 }
 # The languages written from the right, whose pages are marked dir="rtl": the stylesheet mirrors the layout from that.
-RIGHT_TO_LEFT = {"he"}
+RIGHT_TO_LEFT = {"fa", "he"}
 # The pages that are translated, by their address.
 PAGES = {
 	"/": "index.html",

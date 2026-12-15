@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker, and the menu that stands for it and the header's links on a narrow screen, are each a
+		// <details>, closed by a click anywhere else, by one of their links, or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		// The header, the hero's devices, and the tour's device, its docks, and its loupes stay in sight or change with what
+		// is shown, so the place is never taken from them.
+		(function (d, l) {
+			var languages = ["cs", "de", "el", "en", "es", "fa", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			var still = ".site-header, .stage, .device-col, .dock, .loupe";
+			function anchors() { return [].filter.call(d.querySelectorAll(blocks), function (element) { return !element.closest(still); }); }
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = anchors();
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll(".site-header details[open]").forEach(function (open) { if (!open.contains(event.target) || event.target.closest("a")) open.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll(".site-header details[open]").forEach(function (open) { open.open = false; open.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = anchors()[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>سیاست حریم خصوصی – Campfire</title>
+	<meta name="description" content="اینکه Campfire با داده‌های شما چه می‌کند: بدون حساب، بدون سرور، و بدون تبلیغات یا ردیابی.">
+	<link rel="canonical" href="https://campfire-songbook.com/fa/privacy/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/privacy/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/privacy/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/privacy/">
+	<link rel="alternate" hreflang="el" href="https://campfire-songbook.com/el/privacy/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/privacy/">
+	<link rel="alternate" hreflang="fa" href="https://campfire-songbook.com/fa/privacy/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/privacy/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/privacy/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/privacy/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/privacy/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/privacy/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/privacy/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/privacy/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/privacy/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/privacy/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/privacy/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/privacy/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="fa_IR">
+	<meta property="og:url" content="https://campfire-songbook.com/fa/privacy/">
+	<meta property="og:title" content="سیاست حریم خصوصی – Campfire">
+	<meta property="og:description" content="اینکه Campfire با داده‌های شما چه می‌کند: بدون حساب، بدون سرور، و بدون تبلیغات یا ردیابی.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=49d128d5">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire روی لپ‌تاپ و گوشی">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="stylesheet" href="../../assets/site.css?v=14677ccb">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "دریافت از Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "دریافت از App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "دانلود برای Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "دانلود برای macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "دانلود برای Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../"><img src="../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="اصلی">
+			<a class="optional" href="../#download">دانلود</a>
+			<a class="optional" href="../support/">پشتیبانی</a>
+			<a class="optional" href="./" aria-current="page">حریم خصوصی</a>
+			<details class="languages" translate="no">
+				<summary aria-label="زبان: فارسی"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>FA</span></summary>
+				<ul>
+					<li><a href="../../privacy/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../cs/privacy/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../de/privacy/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../el/privacy/" hreflang="el" lang="el">Ελληνικά</a></li>
+					<li><a href="../../es/privacy/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="./" hreflang="fa" lang="fa" aria-current="true">فارسی</a></li>
+					<li><a href="../../fr/privacy/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../he/privacy/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../hu/privacy/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../it/privacy/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../../nl/privacy/" hreflang="nl" lang="nl">Nederlands</a></li>
+					<li><a href="../../pl/privacy/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../pt/privacy/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../ro/privacy/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../sk/privacy/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="../../uk/privacy/" hreflang="uk" lang="uk">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../app/" target="_blank" rel="noopener">باز کردن نسخهٔ وب</a>
+			<a class="button small for-mobile" href="../#download" data-native>دانلود برنامه</a>
+			<details class="menu">
+				<summary aria-label="منو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+				<div>
+					<a href="../#download">دانلود</a>
+					<a href="../support/">پشتیبانی</a>
+					<a href="./" aria-current="page">حریم خصوصی</a>
+					<ul class="language-links" translate="no" aria-label="زبان">
+						<li><a href="../../privacy/" hreflang="en" lang="en">English</a></li>
+						<li><a href="../../cs/privacy/" hreflang="cs" lang="cs">Čeština</a></li>
+						<li><a href="../../de/privacy/" hreflang="de" lang="de">Deutsch</a></li>
+						<li><a href="../../el/privacy/" hreflang="el" lang="el">Ελληνικά</a></li>
+						<li><a href="../../es/privacy/" hreflang="es" lang="es">Español</a></li>
+						<li><a href="./" hreflang="fa" lang="fa" aria-current="true">فارسی</a></li>
+						<li><a href="../../fr/privacy/" hreflang="fr" lang="fr">Français</a></li>
+						<li><a href="../../he/privacy/" hreflang="he" lang="he">עברית</a></li>
+						<li><a href="../../hu/privacy/" hreflang="hu" lang="hu">Magyar</a></li>
+						<li><a href="../../it/privacy/" hreflang="it" lang="it">Italiano</a></li>
+						<li><a href="../../nl/privacy/" hreflang="nl" lang="nl">Nederlands</a></li>
+						<li><a href="../../pl/privacy/" hreflang="pl" lang="pl">Polski</a></li>
+						<li><a href="../../pt/privacy/" hreflang="pt" lang="pt">Português</a></li>
+						<li><a href="../../ro/privacy/" hreflang="ro" lang="ro">Română</a></li>
+						<li><a href="../../sk/privacy/" hreflang="sk" lang="sk">Slovenčina</a></li>
+						<li><a href="../../uk/privacy/" hreflang="uk" lang="uk">Українська</a></li>
+					</ul>
+				</div>
+			</details>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<h1>سیاست حریم خصوصی</h1>
+		<p>با دانلود و استفاده از Campfire، این شرایط به‌طور خودکار شامل شما می‌شود؛ بنابراین لازم است آن‌ها را با دقت بخوانید.</p>
+		<p>این برنامه را Péter Pandula به‌رایگان در اختیار شما می‌گذارد و برای استفاده به همان شکلی که هست ارائه می‌شود.</p>
+		<p class="updated"><em>آخرین به‌روزرسانی: 10 دسامبر 2026.</em></p>
+		<h2>کلیات</h2>
+		<p>این صفحه برای آن است که اگر کسی تصمیم به استفاده از خدمات من گرفت، او را از سیاست‌های من دربارهٔ گردآوری، استفاده و افشای اطلاعات شخصی آگاه کند.</p>
+		<p>برنامهٔ Campfire برای دیدن و ویرایش متن و آکورد آهنگ‌هاست و آفلاین کار می‌کند. آهنگ‌ها و فهرست‌های اجرای شما فایل‌های متنی معمولی <a href="https://www.chordpro.org" target="_blank" rel="noopener">ChordPro</a> هستند که در فضای ذخیره‌سازی خود برنامه روی دستگاه شما نگه‌داری می‌شوند، و در نسخهٔ وب، در فضای ذخیره‌سازی خصوصی مرورگرتان برای این سایت. هیچ حساب Campfire وجود ندارد و هیچ سروری از آنِ من در هیچ جای کار نیست: من هرگز آهنگ‌ها یا تنظیمات شما را دریافت نمی‌کنم. تنها مواردی که Campfire به اینترنت وصل می‌شود این‌هاست: برای همگام‌سازی ابری و پیوندهایی که هم‌رسانی می‌کند، برای باز کردن پیوند اشتراکی، برای تصویر جلد، برای جستجوی جزئیات آهنگ، برای دانلود تصویری که آهنگ با نشانی‌اش از آن نام می‌برد، برای خواندن صفحه‌ای که نشانی‌اش را به برنامه می‌دهید، برای بررسی اینکه نسخهٔ جدیدتری منتشر شده است یا نه، و در نسخهٔ وب، برای فونت نویسه‌هایی که برنامه در خود ندارد؛ همهٔ این‌ها در ادامه شرح داده شده‌اند. تیونر از میکروفون شما استفاده می‌کند، اما آنچه می‌شنود هرگز از دستگاه شما خارج نمی‌شود؛ این هم در ادامه شرح داده شده است. همچنین Campfire گزارشی از کارهایی که کرده روی دستگاه شما نگه می‌دارد، که فقط در صورتی به دست من می‌رسد که خودتان آن را برایم بفرستید، چنان‌که در <a href="#log">گزارش برنامه</a> شرح داده شده است.</p>
+		<p>در Campfire هیچ تبلیغ و هیچ نوع ردیابی وجود ندارد. تنها آمار استفاده‌ای که خود Campfire تولید می‌کند، شمارش <a href="#update-check">بررسی روزانهٔ به‌روزرسانی</a> آن است، که من آن را فقط به‌صورت مجموع می‌بینم. فروشگاه‌ها و خدمات دیگری که برنامه به آن‌ها متکی است آمار خودشان را نگه می‌دارند، که در ادامه شرح داده شده است.</p>
+		<h2>گردآوری و استفاده از اطلاعات</h2>
+		<p>جز مجموع‌های <a href="#update-check">بررسی به‌روزرسانی</a>، که در ادامه شرح داده شده است، هیچ گردآوری داده‌ای در Campfire تعبیه نشده است و من هیچ اطلاعات شخصی‌ای گردآوری نمی‌کنم. برخی از خدماتی که برنامه به آن‌ها متکی است آمار خودشان را نگه می‌دارند، که من نمی‌توانم آن را خاموش کنم. فروشگاه‌های Google Play و App Store و Microsoft Store به من نشان می‌دهند که چند نفر، در کدام کشورها و روی چه نوع دستگاه‌هایی برنامه را نصب می‌کنند و، اگر دستگاه شما برای هم‌رسانی آن‌ها تنظیم شده باشد، آمار استفاده و گزارش‌های خرابی را هم نشان می‌دهند. سرویس GitHub دانلودهای فایل‌هایش را می‌شمارد، Dropbox حساب‌های متصل به Campfire را، و Google درخواست‌هایی را که Campfire به Google Drive می‌فرستد. موتورهای جستجو به من نشان می‌دهند که Campfire چند بار در نتایج و تبلیغات آن‌ها دیده و کلیک می‌شود. من از این اعداد استفاده می‌کنم تا تخمین بزنم چند نفر، در کدام کشورها و با کدام نسخه‌ها از Campfire استفاده می‌کنند. هیچ‌یک از این‌ها به من نمی‌گوید شما چه کسی هستید.</p>
+		<h2>همگام‌سازی ابری</h2>
+		<p>برنامهٔ Campfire می‌تواند کتابخانهٔ شما را روی چند دستگاه خودتان یکسان نگه دارد، با ذخیرهٔ آن در فضای ابری‌ای که متعلق به خود شماست. <strong>این قابلیت تا وقتی آن را روشن نکنید خاموش است.</strong> تا زمانی که حسابی را در تنظیمات برنامه متصل نکنید، همگام‌سازی هیچ درخواست شبکه‌ای نمی‌فرستد، و اگر هرگز حسابی را متصل نکنید، هیچ‌چیز از این بخش شامل شما نمی‌شود.</p>
+		<p>سرویس را شما انتخاب می‌کنید: <a href="#dropbox">Dropbox</a> یا <a href="#google-drive">Google Drive</a>. یکی از این دو را متصل می‌کنید، و هرگز هر دو را با هم. هر کدام را که انتخاب کنید:</p>
+		<ul>
+			<li><strong>فایل‌های شما به فضای خودتان می‌روند، نه به دست من.</strong> آهنگ‌ها و فهرست‌های اجرا مستقیماً میان دستگاه شما و سرویسی که متصل کرده‌اید، به پوشه‌ای مخصوص Campfire منتقل می‌شوند. من هیچ سروری ندارم و هیچ نسخه‌ای از کتابخانهٔ شما هرگز به دست من نمی‌رسد.</li>
+			<li><strong>برنامهٔ Campfire فقط آنچه را از آنِ خودش است می‌بیند.</strong> برنامه محدودترین دسترسی‌ای را درخواست می‌کند که سرویس ارائه می‌دهد، چنان‌که در ادامه برای هر سرویس شرح داده شده است. باقی فضای شما برای برنامه نادیدنی است.</li>
+			<li><strong>فقط کتابخانهٔ شما، و شیوهٔ نواختن آن، همگام‌سازی می‌شود.</strong> یعنی فایل‌های آهنگ و فایل‌های فهرست اجرای شما، تصویرهای درون آهنگ‌ها و فایل‌های پیوست آن‌ها و، در فایلی به نام <em>preferences.json</em> کنار آن‌ها در همان پوشه، تغییر گام، کاپو، تمپو، سرعت پیمایش و تأکیدهای مترونوم که برای آهنگ‌ها تنظیم کرده‌اید، شکل آکوردهایی که برای هر ساز و کوک انتخاب کرده‌اید، و رنگ برچسب‌هایتان. تنظیمات دیگر برنامه، مانند پوسته، زبان و اندازهٔ متنی که انتخاب کرده‌اید، هرگز با همگام‌سازی بارگذاری نمی‌شوند و روی همان دستگاهی می‌مانند که آن‌ها را در آن تنظیم کرده‌اید (پشتیبان‌گیری خود دستگاه شما همچنان می‌تواند آن‌ها را به دستگاهی جدید ببرد؛ <em>نسخهٔ پشتیبان دستگاه</em> را در ادامه ببینید).</li>
+			<li><strong>آنچه Campfire دربارهٔ حساب شما می‌خواند.</strong> پس از اتصال، برنامه نام نمایشی و نشانی ایمیل حساب را از سرویس می‌پرسد، صرفاً برای اینکه صفحهٔ تنظیمات بتواند به شما نشان دهد کتابخانه‌تان به کدام حساب می‌رود، و شناسهٔ حساب در آن سرویس را نگه می‌دارد تا پس از تغییر نام یا نشانی ایمیل هم حساب را بشناسد. این‌ها روی دستگاه شما نگه‌داری می‌شوند و هرگز به جای دیگری فرستاده نمی‌شوند.</li>
+			<li><strong>ورود به حساب چگونه کار می‌کند.</strong> شما در صفحهٔ رضایت خود سرویس وارد حساب می‌شوید و هرگز این کار را در Campfire انجام نمی‌دهید: گذرواژهٔ شما هرگز در Campfire وارد نمی‌شود و هرگز از آن نمی‌گذرد. اتصال، همراه با توکن‌هایی که به برنامه اجازهٔ دسترسی می‌دهند، فقط در فضای ذخیره‌سازی خصوصی برنامه روی دستگاه شما نگه‌داری می‌شود (در Android رمزگذاری‌شده با کلیدی که در اختیار سیستم است، و در iOS و iPadOS در Keychain سیستم)، و توکن‌ها هرگز به جایی جز سرویسی که آن‌ها را صادر کرده فرستاده نمی‌شوند.</li>
+			<li><strong>قطع اتصال.</strong> با انتخاب «قطع اتصال» در تنظیمات، اتصال از دستگاه شما حذف می‌شود. فایل‌های شما، هم روی دستگاه و هم در فضای ابری‌تان، دست‌نخورده می‌مانند، و پیوندهای اشتراکی شما هم همین‌طور، که همچنان کار می‌کنند: اگر می‌خواهید از میان بروند، ابتدا هم‌رسانی آن‌ها را متوقف کنید. اگر به‌جای آن «انتقال به سرویس دیگر» را انتخاب کنید، برنامه ابتدا یادداشت کوتاهی در پوشهٔ قدیمی می‌گذارد که زمان انتقال را می‌گوید، تا دستگاه‌های دیگرتان که هنوز آنجا همگام‌سازی می‌شوند به شما بگویند که آن‌ها را هم منتقل کنید. شیوهٔ حذف کامل دسترسی Campfire در هر سرویس متفاوت است و در ادامه آمده است.</li>
+		</ul>
+		<h3 id="dropbox">Dropbox</h3>
+		<ul>
+			<li><strong>فقط پوشهٔ خودش.</strong> برنامه مجوز «app folder» را از Dropbox درخواست می‌کند، که دسترسی آن را به یک پوشه به نام <em>Apps/Campfire Sync</em> محدود می‌کند که برای آن ساخته می‌شود. باقی Dropbox شما برای برنامه نادیدنی است.</li>
+			<li><strong>برنامه به کجا متصل می‌شود.</strong> مجوزدهی با روند استاندارد OAuth 2.0 همراه با PKCE انجام می‌شود، در صفحهٔ رضایت خود Dropbox به نشانی <em>www.dropbox.com</em> که در مرورگر شما باز می‌شود. فایل‌های شما و نام و نشانی ایمیل حسابتان از طریق <em>api.dropboxapi.com</em> و <em>content.dropboxapi.com</em> متعلق به Dropbox رد و بدل می‌شوند، و تا زمانی که Campfire باز است، در <em>notify.dropboxapi.com</em> منتظر تغییرهایی می‌ماند که روی دستگاه‌های دیگرتان انجام می‌دهید، تا بی‌درنگ برسند.</li>
+			<li><strong>حذف دسترسی.</strong> گزینهٔ «قطع اتصال» از Dropbox هم می‌خواهد که توکن را باطل کند. همچنین هر زمان که بخواهید می‌توانید دسترسی Campfire را از صفحهٔ برنامه‌های متصل در حساب Dropbox خود حذف کنید.</li>
+		</ul>
+		<p>هر آنچه در Dropbox شما ذخیره شود تابع <a href="https://www.dropbox.com/privacy" target="_blank" rel="noopener">سیاست حریم خصوصی خود Dropbox</a> و شرایط آن است، که میان شما و Dropbox است.</p>
+		<h3 id="google-drive">Google Drive</h3>
+		<ul>
+			<li><strong>فقط فایل‌هایی که خودش ساخته است.</strong> برنامه فقط مجوز <em>drive.file</em> را از Google درخواست می‌کند، که دسترسی آن را به فایل‌ها و پوشه‌هایی محدود می‌کند که خود Campfire ساخته است، در پوشه‌ای به نام <em>Campfire Sync</em> در My Drive شما. باقی Google Drive شما، از جمله هر فایلی که خودتان در پوشهٔ <em>Campfire Sync</em> بگذارید، برای برنامه نادیدنی است.</li>
+			<li><strong>برنامه به کجا متصل می‌شود.</strong> مجوزدهی با روند استاندارد OAuth 2.0 انجام می‌شود، در صفحهٔ رضایت خود Google به نشانی <em>accounts.google.com</em>، و برنامه دسترسی خود را در <em>oauth2.googleapis.com</em> تمدید می‌کند. در Android، به‌جای آن، صفحهٔ ورود خود خدمات Google Play این دسترسی را می‌دهد و برنامه هر توکن را از خدمات Google Play می‌گیرد. فایل‌های شما و نام و نشانی ایمیل حسابتان از طریق <em>www.googleapis.com</em> متعلق به Google رد و بدل می‌شوند، و تا زمانی که Campfire باز است، حدود هر 30 ثانیه یک بار در آنجا جویای تغییرهایی می‌شود که روی دستگاه‌های دیگرتان انجام داده‌اید.</li>
+			<li><strong>نسخه‌های قبلی آهنگ‌های شما.</strong> وقتی آهنگی را تغییر می‌دهید، Campfire نسخهٔ جدید را به‌صورت فایلی جدید ذخیره می‌کند و فایلی را که جایگزین شده به سطل زبالهٔ Google Drive شما می‌برد، که Google آن را پس از 30 روز خالی می‌کند. تا آن زمان می‌توانید نسخهٔ قبلی را از سطل زباله بازیابی کنید.</li>
+			<li><strong>لغو دسترسی.</strong> گزینهٔ «قطع اتصال» دسترسی Campfire را لغو نمی‌کند، چون در آن صورت Google این دسترسی را هم‌زمان در همهٔ دستگاه‌های شما پایان می‌داد. برای پایان دادن به آن در همه‌جا، Campfire Sync را از <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">اتصال‌های شخص ثالث حساب Google خود</a> حذف کنید.</li>
+			<li><strong>داده‌های دریافتی از Google چگونه استفاده می‌شوند.</strong> برنامهٔ Campfire آنچه را از Google Drive شما می‌خواند تنها برای همگام‌سازی کتابخانه و پیوندهای اشتراکی شما میان دستگاه‌های خودتان به کار می‌برد. این داده‌ها هرگز برای تبلیغات استفاده نمی‌شوند، هرگز فروخته نمی‌شوند، هرگز کسی آن‌ها را نمی‌خواند و هرگز برای آموزش مدل‌های هوش مصنوعی به کار نمی‌روند. استفادهٔ Campfire از اطلاعات دریافتی از APIهای Google و انتقال آن‌ها به هر برنامهٔ دیگر، از <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">سیاست داده‌های کاربران در سرویس‌های API شرکت Google</a>، از جمله الزامات «استفادهٔ محدود» (Limited Use)، پیروی می‌کند.</li>
+		</ul>
+		<p>هر آنچه در Google Drive شما ذخیره می‌شود تابع <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سیاست حریم خصوصی خود Google</a> و شرایط استفادهٔ آن است که میان شما و Google برقرار است.</p>
+		<h2 id="links">پیوند آهنگ‌ها و فهرست‌های اجرا</h2>
+		<p>آهنگ یا فهرست اجرا را می‌توان به‌صورت پیوندی هم‌رسانی کرد که هر کسی بتواند بازش کند. ساختن پیوند به همگام‌سازی ابری، که بالاتر شرح داده شد، نیاز دارد و پیوند در همان سرویسی ساخته می‌شود که به آن وصل شده‌اید؛ برای باز کردن پیوند هیچ حسابی لازم نیست.</p>
+		<ul>
+			<li><strong>هم‌رسانی، یک نسخهٔ عمومی در فضای ابری خودتان می‌گذارد.</strong> وقتی پیوندی می‌سازید، Campfire آهنگ، یا فهرست اجرا را با آهنگ‌هایش، همراه با تصویرهای آن‌ها و، تا سقف حجمی معین، فایل‌های پیوستشان، به‌صورت یک فایل zip در پوشهٔ <em>shared</em> درون پوشهٔ <em>Campfire Sync</em> خود ذخیره می‌کند. هر کسی که پیوند را داشته باشد می‌تواند آن فایل را دانلود کند و هیچ چیز دیگری از فضای ابری شما به اشتراک گذاشته نمی‌شود. تا زمانی که همگام‌سازی وصل است، Campfire با هر تغییر شما در آهنگ یا فهرست اجرا، این فایل را به‌روز نگه می‌دارد، تا وقتی که به هم‌رسانی آن پایان دهید. فهرست آنچه هم‌رسانی می‌کنید، با عنوان، نام فایل، پیوند و روز هم‌رسانی هر مورد، در فایلی به نام <em>shared-links.json</em> در همان پوشه نگه‌داری می‌شود تا همهٔ دستگاه‌های متصل به آن، همین فهرست را نشان دهند.</li>
+			<li><strong>هر سرویس پیوند را چگونه می‌سازد.</strong> در Dropbox، برنامه از این سرویس یک پیوند عمومی به فایل می‌خواهد و به همین دلیل، اجازهٔ ساختن و فهرست کردن پیوندهای اشتراکی را نیز درخواست می‌کند، که تنها پوشهٔ خود برنامه را در بر می‌گیرد. در Google Drive، برنامه فقط همان یک فایل را برای هر کسی که پیوندش را داشته باشد قابل مشاهده می‌کند.</li>
+			<li><strong>پایان دادن.</strong> گزینهٔ <em>توقف هم‌رسانی</em>، در صفحهٔ <em>اشتراک‌گذاری</em> یا در <em>تنظیمات ← کتابخانه ← پیوندهای اشتراکی</em>، فایل را از فضای ابری شما حذف می‌کند؛ حذف آهنگ یا فهرست اجرا در Campfire نیز همین کار را می‌کند. از آن پس پیوند برای هیچ‌کس کار نمی‌کند. نسخه‌هایی که دیگران پیش‌تر وارد کرده‌اند از آنِ خودشان است و Campfire به آن‌ها دسترسی ندارد.</li>
+			<li><strong>باز کردن پیوند، آن فایل را از سرویسی که در آن است دانلود می‌کند.</strong> برنامه فایل را مستقیم دانلود می‌کند، از Dropbox به نشانی <em>dl.dropboxusercontent.com</em> یا از Google Drive از طریق <em>www.googleapis.com</em>، محتوایش را به شما نشان می‌دهد و تا وقتی آن را وارد نکنید چیزی نمی‌نویسد. سرویس Dropbox یا Google یک دانلود معمولی از نشانی اینترنتی دستگاه شما می‌بیند و هیچ چیزی برای من فرستاده نمی‌شود.</li>
+			<li><strong>صفحهٔ پیوند چیزی نمی‌فرستد.</strong> هر پیوند به صفحه‌ای در همین وب‌سایت می‌رسد که پیوند را در مرورگر شما می‌خواند. بخشی از پیوند که فایل را مشخص می‌کند پس از <em>#</em> می‌آید و مرورگرها این بخش را هرگز به سرور نمی‌فرستند؛ بنابراین نه این وب‌سایت آن را می‌بیند و نه پیش‌نمایش پیوند در پیام‌رسان‌ها. خود صفحه چیزی دریافت نمی‌کند؛ دکمه‌هایش Campfire، فروشگاه آن، نسخهٔ وب یا دانلود فایل را باز می‌کنند.</li>
+			<li><strong>نصب از راه پیوند.</strong> در Android، وقتی Campfire با دکمهٔ این صفحه از Google Play نصب شود، Google Play پیوند را در نخستین اجرا به برنامه می‌دهد. در iOS و iPadOS، دکمهٔ <em>دریافت Campfire</em> در این صفحه پیوند را کپی می‌کند؛ برنامه در نخستین اجرا بررسی می‌کند که آیا در کلیپ‌بورد نشانی وبی هست یا نه، بی‌آنکه آن را بخواند، و تنها در صورتی آن را می‌خواند که <em>باز کردنش</em> را لمس کنید. هر چیزی که پیوند Campfire نباشد نادیده گرفته می‌شود.</li>
+		</ul>
+		<h2>میکروفون و تیونر</h2>
+		<p>برنامهٔ Campfire تیونری دارد که از راه میکروفون به ساز شما گوش می‌دهد. <strong>هیچ‌یک از صداهایی که می‌شنود ضبط یا نگه‌داری نمی‌شود و به هیچ‌جا فرستاده نمی‌شود.</strong></p>
+		<ul>
+			<li><strong>فقط وقتی شما بخواهید.</strong> برنامه هرگز هنگام اجرا اجازهٔ میکروفون نمی‌خواهد. این اجازه را وقتی می‌خواهد که تیونر را با لمس باز کنید (زبانهٔ تیونر، یا دکمه یا گزینهٔ منوی تیونر در یک آهنگ)، یا وقتی که <em>استفاده از میکروفون</em> را در تیونری لمس کنید که بدون لمس شما نمایش داده شده است، مانند تیونری که برنامه در همان‌جا که رهایش کرده بودید دوباره باز می‌کند. سیستم‌های Android، iOS، iPadOS، macOS و مرورگر شما ابتدا از شما اجازه می‌گیرند و هر زمان بخواهید می‌توانید آن را در تنظیمات خودشان پس بگیرید. در کامپیوتر، که برنامه نمی‌تواند بفهمد اجازه داده شده است یا نه، به یاد می‌سپارد که یک بار آن دکمه را زده‌اید و از آن پس هر بار که تیونر نمایش داده شود میکروفون را باز می‌کند.</li>
+			<li><strong>فقط تا وقتی تیونر روی صفحه است.</strong> میکروفون تنها زمانی باز است که زبانهٔ تیونر، یا تیونرِ روی یک آهنگ، نمایش داده می‌شود و برنامه در پیش‌زمینه است. همین که از تیونر خارج شوید، به برنامهٔ دیگری بروید یا صفحه را قفل کنید، میکروفون بسته می‌شود؛ پس نشانگر ضبط دستگاه شما درست همان مدتی روشن است که تیونر گوش می‌دهد.</li>
+			<li><strong>تحلیل در دستگاه شما، و سپس دور ریختن.</strong> صدا همان لحظه که می‌رسد در دستگاه شما پردازش می‌شود، تنها برای یافتن زیر و بمی نتی که نواخته می‌شود، و سپس دور ریخته می‌شود. هیچ صدایی، و هیچ چیزی که از آن به دست آمده باشد، ذخیره یا همگام‌سازی نمی‌شود، در نسخهٔ پشتیبان قرار نمی‌گیرد و برای من یا هیچ‌کس دیگری فرستاده نمی‌شود.</li>
+			<li><strong>خاموش کردن.</strong> کلید «تیونر» در تنظیمات برنامه، تیونر را حذف می‌کند و همراه با آن، هر راهی را که برنامه می‌توانست از آن اجازهٔ میکروفون بخواهد.</li>
+		</ul>
+		<h2>تصویر جلد</h2>
+		<p>هر آهنگ می‌تواند تصویر جلد آلبومی را برای نمایش در کنار خود مشخص کند، به‌صورت نشانی وبِ یک تصویر که در فایل خود آهنگ نوشته شده است. این نشانی را شما یا کسی که آهنگ را نوشته انتخاب کرده است و Campfire در اینکه به کدام وب‌سایت اشاره می‌کند نقشی ندارد.</p>
+		<ul>
+			<li><strong>نمایش تصویر جلد.</strong> نخستین باری که آهنگی با تصویر جلد نمایش داده می‌شود، برنامه تصویر را از آن نشانی دانلود می‌کند و نسخه‌ای از آن را در دستگاه شما نگه می‌دارد تا دوباره دانلود نشود. وب‌سایتی که تصویر را ارائه می‌کند، یک درخواست معمولی از نشانی اینترنتی دستگاه شما می‌بیند، همان‌طور که از یک مرورگر می‌دید. نسخه‌هایی را که دیگر هیچ آهنگی به آن‌ها اشاره نمی‌کند، برنامه حذف می‌کند؛ این نسخه‌ها هرگز همگام‌سازی نمی‌شوند و در نسخهٔ پشتیبان دستگاه شما نیز قرار نمی‌گیرند. هر زمان بخواهید می‌توانید با لمس <em>حافظهٔ موقت تصویرهای جلد</em> در بخش <em>کتابخانه</em> در تنظیمات برنامه، همهٔ آن‌ها را حذف کنید. در Android، iOS و iPadOS، وقتی یکی از ابزارک‌های Campfire را در صفحهٔ اصلی بگذارید، برنامه تصویر جلد آهنگ‌هایی را که ابزارک می‌تواند نشان دهد نیز دانلود می‌کند تا بتواند تصویر کوچک آن‌ها را نمایش دهد؛ اگر ابزارکی نگذاشته باشید، هیچ تصویری برای آن دانلود نمی‌شود.</li>
+			<li><strong>جستجوی تصویر جلد.</strong> تنها وقتی جستجوی تصویر جلد را برای آهنگی باز کنید، هنرمند، آلبوم و عنوانی که در خانه‌های جستجوی آن است به <a href="https://musicbrainz.org/doc/About/Privacy_Policy" target="_blank" rel="noopener">MusicBrainz</a> و به <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">iTunes Search API</a> متعلق به Apple فرستاده می‌شود و تصویرهای کوچک آلبوم‌هایی که پیدا می‌کنند از <a href="https://coverartarchive.org" target="_blank" rel="noopener">Cover Art Archive</a> و از Apple دانلود می‌شود. هیچ چیز دیگری دربارهٔ شما یا کتابخانه‌تان فرستاده نمی‌شود و در هیچ‌کدام حسابی در کار نیست. این درخواست‌ها تابع سیاست‌های حریم خصوصی خود آن سرویس‌ها هستند.</li>
+			<li><strong>نوشتن نشانی.</strong> اگر نشانی تصویری را خودتان وارد کنید، تصویر از آن نشانی دانلود می‌شود تا پیش‌نمایشی از آن به شما نشان داده شود.</li>
+			<li><strong>خاموش کردن.</strong> کلید «تصویر جلد» در تنظیمات برنامه همهٔ این‌ها را خاموش می‌کند: هیچ تصویر جلدی دانلود یا نمایش داده نمی‌شود و جستجو هم ارائه نمی‌شود.</li>
+		</ul>
+		<h2>تصویرها از پیوند</h2>
+		<p>آهنگ می‌تواند تصویر داشته باشد، مثلاً عکسی از نت آن. برنامهٔ Campfire هر تصویر را به‌صورت فایلی در کتابخانهٔ شما نگه می‌دارد و هرگز تصویری را مستقیم از وب نشان نمی‌دهد؛ بنابراین تصویری که آهنگ با نشانی وب به آن اشاره می‌کند، یک بار دانلود می‌شود و مانند تصویری که از دستگاه خود اضافه می‌کنید نگه‌داری می‌شود.</p>
+		<ul>
+			<li><strong>تصویر چه زمانی دانلود می‌شود.</strong> وقتی در ویرایشگر تصویری را با <em>از پیوند</em> اضافه می‌کنید، وقتی <em>دانلود</em> را روی تصویری لمس می‌کنید که آهنگ به آن اشاره می‌کند ولی در کتابخانهٔ شما نیست، و وقتی آهنگ‌هایی را وارد می‌کنید که با نشانی به تصویرها اشاره می‌کنند، همان هنگام که برنامه محتوای آنچه را وارد می‌شود به شما نشان می‌دهد. همگام‌سازی هرگز تصویری را از نشانی‌اش دانلود نمی‌کند.</li>
+			<li><strong>فقط نشانی‌های عمومی.</strong> دانلود تنها از نشانی‌های عمومی <em>https</em> انجام می‌شود و هرگز از نشانی‌ای در شبکهٔ محلی شما. وب‌سایتی که تصویر را ارائه می‌کند، یک درخواست معمولی از نشانی اینترنتی دستگاه شما می‌بیند، همان‌طور که از یک مرورگر می‌دید، و هیچ چیزی برای من فرستاده نمی‌شود.</li>
+			<li><strong>خاموش کردن.</strong> کلید «تصویرها از پیوند» در تنظیمات برنامه، دانلود تصویرها هنگام وارد کردن را متوقف می‌کند. گزینه‌های <em>از پیوند</em> و <em>دانلود</em> همچنان کار می‌کنند، چون آن‌ها را خودتان لمس می‌کنید.</li>
+		</ul>
+		<h2>جستجوی جزئیات آهنگ</h2>
+		<p>هنگام ویرایش جزئیات آهنگ، Campfire می‌تواند هنرمند، آلبوم، سال و ترانه‌سرایان و آهنگسازان آن را به‌صورت آنلاین پیدا کند.</p>
+		<ul>
+			<li><strong>فقط وقتی شما بخواهید.</strong> تا وقتی <em>یافتن جزئیات آهنگ به‌صورت آنلاین</em> را برای آهنگی باز نکنید چیزی فرستاده نمی‌شود. آنگاه عنوان، هنرمند و آلبومی که در خانه‌های جستجوی آن است به <a href="https://musicbrainz.org/doc/About/Privacy_Policy" target="_blank" rel="noopener">MusicBrainz</a> و به <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener">iTunes Search API</a> متعلق به Apple فرستاده می‌شود و از MusicBrainz ترانه‌سرایان و آهنگسازان ضبطی که پیدا کرده است نیز پرسیده می‌شود. هیچ چیز دیگری دربارهٔ شما یا کتابخانه‌تان فرستاده نمی‌شود و در هیچ‌کدام حسابی در کار نیست. این درخواست‌ها تابع سیاست‌های حریم خصوصی خود آن سرویس‌ها هستند.</li>
+			<li><strong>چیزی نگه‌داری نمی‌شود و تا ذخیره نکنید چیزی نوشته نمی‌شود.</strong> آنچه جستجو پیدا می‌کند تنها فرم را پر می‌کند. فایل آهنگ فقط وقتی تغییر می‌کند که «ذخیره» را لمس کنید و نتیجه‌ها نگه‌داری نمی‌شوند.</li>
+			<li><strong>خاموش کردن.</strong> کلید «جزئیات آنلاین آهنگ» در تنظیمات برنامه، این جستجو را حذف می‌کند.</li>
+		</ul>
+		<h2>چسباندن و هم‌رسانی آهنگ‌ها</h2>
+		<ul>
+			<li><strong>کلیپ‌بورد فقط وقتی خوانده می‌شود که چیزی را بچسبانید.</strong> برنامهٔ Campfire آن را وقتی می‌خواند که <em>چسباندن از کلیپ‌بورد</em> را لمس کنید یا Ctrl+V (در Mac کلیدهای ⌘V) را بزنید، یا در iOS و iPadOS در نخستین اجرا پس از نصب از راه پیوند، <em>باز کردنش</em> را لمس کنید (<a href="#links">پیوند آهنگ‌ها و فهرست‌های اجرا</a> را ببینید)، و هرگز خودسرانه این کار را نمی‌کند. در iOS و iPadOS، و در برخی مرورگرها، سیستم ابتدا از شما می‌پرسد.</li>
+			<li><strong>آهنگ‌هایی که هم‌رسانی یا رها می‌کنید در دستگاه شما می‌مانند.</strong> متن و فایل‌هایی که در Android، iOS یا iPadOS از برنامه‌ای دیگر با Campfire هم‌رسانی می‌کنید، یا روی آن می‌کشید و رها می‌کنید، در دستگاه شما خوانده و تبدیل می‌شوند. جدا کردن آهنگ از دل یک صفحه یا سند، و کنار گذاشتن منوها، تبلیغ‌ها، نظرها یا سرصفحه و پاصفحهٔ یک صفحهٔ چاپی نیز در دستگاه شما انجام می‌شود، با مدل کوچکی که درون برنامه است. در iOS و iPadOS، آنچه هم‌رسانی می‌کنید در پوشه‌ای مشترک میان برنامه و افزونهٔ هم‌رسانی آن منتظر می‌ماند تا Campfire آن را بردارد، و سپس حذف می‌شود.</li>
+			<li><strong>خواندن صفحه از روی نشانی آن.</strong> وقتی آنچه هم‌رسانی می‌کنید یا می‌چسبانید تنها نشانی یک صفحه باشد، Campfire آن صفحه را یک بار، در دستگاه شما و در نمای وب خود سیستم، بیرون از دید، می‌خواند. وب‌سایت یک بازدید معمولی از نشانی اینترنتی دستگاه شما می‌بیند، همان‌طور که از یک مرورگر می‌دید. تنها نشانی‌های عمومی <em>https</em> خوانده می‌شوند و نشانی‌های شبکهٔ محلی شما هرگز خوانده نمی‌شوند؛ برنامه هم پس از مدتی کوتاه دست از تلاش برمی‌دارد. تنها متن صفحه، برای وارد کردن، نگه داشته می‌شود: هیچ چیزی از صفحه نمایش داده یا ذخیره نمی‌شود و هیچ چیزی برای من فرستاده نمی‌شود. نسخهٔ وب هرگز صفحه‌ای را نمی‌خواند. کلید «صفحه‌ها از پیوند» در تنظیمات برنامه این قابلیت را خاموش می‌کند و پس از آن، نشانی هم‌رسانی‌شده یا چسبانده‌شده هرگز باز نمی‌شود.</li>
+			<li><strong>تا ذخیره نکنید چیزی ذخیره نمی‌شود.</strong> آهنگی که چسبانده یا هم‌رسانی شده در ویرایشگر باز می‌شود و تنها وقتی به فایلی در کتابخانهٔ شما تبدیل می‌شود که «ذخیره» را لمس کنید. تا آن زمان، ویرایشگر متن ذخیره‌نشده را فقط در دستگاه شما نگه می‌دارد تا اگر برنامه بسته شد از دست نرود.</li>
+		</ul>
+		<h2 id="update-check">بررسی به‌روزرسانی</h2>
+		<p>برنامه‌های Android، iOS، iPadOS، macOS، Windows و Linux بررسی می‌کنند که آیا نسخهٔ تازه‌تری از Campfire منتشر شده است یا نه، تا از آن باخبر شوید. نسخهٔ وب، که خودش را به‌روز می‌کند، در همان آمار کلی شمرده می‌شود.</p>
+		<ul>
+			<li><strong>برنامه‌ها چه می‌فرستند.</strong> برنامه حداکثر یک بار در روز از این وب‌سایت می‌پرسد که آیا نسخهٔ تازه‌تری منتشر شده است یا نه، با درخواست فایل کوچکی که نشانی‌اش سکو (Android، iOS، macOS، Windows یا Linux) و نسخهٔ برنامه را در خود دارد. هیچ چیز دیگری فرستاده نمی‌شود: نه شناسه‌ای، و نه چیزی دربارهٔ شما، دستگاهتان، تنظیماتتان یا کتابخانه‌تان. این درخواست، مانند هر درخواست وبی، نشانی اینترنتی دستگاه شما را همراه دارد، که GitHub Pages و Cloudflare آن را همان‌گونه که در بخش <a href="#website">این وب‌سایت</a> آمده است پردازش می‌کنند و Cloudflare کشور را از روی آن تشخیص می‌دهد.</li>
+			<li><strong>نسخهٔ وب.</strong> نسخهٔ وب هر بار که اجرا می‌شود از این وب‌سایت می‌پرسد کدام نسخه جاری است تا بتواند خودش را به‌روز کند، همان‌طور که همیشه کرده است. نخستین بررسی هر روز به نشانی دیگری در همین سایت می‌رود تا نسخهٔ وب نیز در آمار کلی روزانه شمرده شود. هیچ چیز دیگری فرستاده نمی‌شود، حتی چیزی دربارهٔ نسخه، چون نسخهٔ وب همیشه تازه‌ترین نسخه را اجرا می‌کند.</li>
+			<li><strong>من چه می‌بینم.</strong> فقط آمار کلی: اینکه هر روز چند درخواست از این دست می‌رسد، به تفکیک کشور، سکو و نسخه، که تقریباً به من می‌گوید هر روز چند دستگاه از Campfire استفاده می‌کنند. هیچ چیزی در این آمار هویت کسی را مشخص نمی‌کند.</li>
+			<li><strong>وقتی نسخهٔ تازه‌تری منتشر شده باشد.</strong> برنامه به شما خبر می‌دهد و پیشنهاد می‌کند صفحه‌اش را در فروشگاه باز کند، یا در Linux صفحهٔ انتشار آن را در GitHub. اگر Campfire در Android از Google Play نصب شده باشد، به‌روزرسانی درون‌برنامه‌ای خود Google Play آن را پیشنهاد می‌کند، مانند گذشته.</li>
+			<li><strong>خاموش کردن.</strong> کلید «بررسی به‌روزرسانی» در <em>تنظیمات ← قابلیت‌ها</em> روشن است تا وقتی که خاموشش کنید. تا وقتی خاموش است، برنامه چنین درخواستی نمی‌فرستد. نسخه‌های آزمایشی توسعهٔ برنامه هرگز این درخواست را نمی‌فرستند. این کلید شامل نسخهٔ وب نمی‌شود: این بررسی همان راهی است که نسخهٔ وب خودش را با آن به‌روز می‌کند.</li>
+		</ul>
+		<h2 id="log">گزارش برنامه</h2>
+		<p>برنامهٔ Campfire گزارشی از کارهای اخیر خود نگه می‌دارد تا اگر مشکلی پیش آمد، بتوانید آن را برای من بفرستید و من علتش را پیدا کنم. این گزارش ابزار تحلیل رفتار کاربران نیست: در دستگاه شما می‌ماند، هیچ چیزی آن را خودبه‌خود به جایی نمی‌فرستد و تنها در صورتی به دست من می‌رسد که خودتان تصمیم بگیرید آن را بفرستید.</p>
+		<ul>
+			<li><strong>چه چیزی در آن است.</strong> اینکه برنامه چه زمانی اجرا شده، نسخه‌اش چیست و روی چه نوع دستگاهی کار می‌کند؛ اینکه کدام صفحه‌ها و پنجره‌های گفت‌وگو را باز کرده‌اید، فقط بر حسب نوع (مثلاً «جزئیات آهنگ»، به‌هیچ‌وجه نه خود آهنگ)؛ اینکه چه کرده‌اید، در چند کلمه، مانند ذخیرهٔ آهنگ، افزودن آهنگ به فهرست اجرا، تغییر یک تنظیم (نام آن، نه مقداری که برایش گذاشته‌اید)، باز کردن جستجو (به‌هیچ‌وجه نه آنچه نوشته‌اید)، به کار انداختن مترونوم یا تیونر، وارد کردن، خروجی گرفتن، هم‌رسانی، و نتیجهٔ هر همگام‌سازی، به‌صورت تعداد؛ و پیام‌هایی که برنامه دربارهٔ کارهای خود و دربارهٔ خطاها می‌نویسد و ممکن است نام فایل آهنگ‌ها و فهرست‌های اجرای شما در آن‌ها باشد. هر خط زمان نوشته شدنش را دارد. متن آهنگ‌های شما، تنظیمات شما، حسابی که با آن همگام‌سازی می‌کنید یا آنچه تیونر می‌شنود هرگز در این گزارش نیست.</li>
+			<li><strong>کجا نگه‌داری می‌شود.</strong> فقط در دستگاه شما، در فضای ذخیره‌سازی خود برنامه، و هرگز همگام‌سازی نمی‌شود. حجم آن به حدود نیم مگابایت محدود است و با نوشته شدن خط‌های تازه، خط‌های قدیمی‌تر کنار گذاشته می‌شوند.</li>
+			<li><strong>فرستادن آن با شماست.</strong> در تنظیمات، ردیف گزارش در زبانهٔ <em>درباره</em> ابتدا نشان می‌دهد که چه چیزی در گزارش است و سپس، اگر ادامه دهید، آن را به ایمیل تازه‌ای خطاب به من پیوست می‌کند؛ در Android، و در iOS و iPadOS اگر برنامهٔ Mail حسابی داشته باشد. می‌توانید ایمیل و گزارش را پیش از فرستادن بخوانید، یا اصلاً آن را نفرستید. در جاهای دیگر، Campfire پیشنهاد می‌کند فایل را هم‌رسانی یا ذخیره کند و خودتان آن را می‌فرستید. در کامپیوتر، نام کاربری شما در مسیر پوشه‌هایی که در گزارش آمده است، پیش از خارج شدن گزارش از برنامه با چیز دیگری جایگزین می‌شود.</li>
+			<li><strong>پس از توقف ناگهانی.</strong> در Android، iOS، iPadOS و کامپیوتر، اگر برنامه به‌دلیل خطایی متوقف شده باشد، دفعهٔ بعد که بازش می‌کنید، یک بار می‌پرسد که آیا مایلید گزارش را برای من بفرستید. با انتخاب <em>الان نه</em> چیزی فرستاده نمی‌شود.</li>
+			<li><strong>اگر آن را برای من بفرستید،</strong> تنها برای یافتن و رفع مشکلی که به آن برخورده‌اید از آن استفاده می‌کنم.</li>
+		</ul>
+		<h2>نسخهٔ پشتیبان دستگاه</h2>
+		<p>گوشی‌ها و تبلت‌های Android و دستگاه‌های iPhone و iPad می‌توانند از داده‌های برنامه‌های خود نسخهٔ پشتیبان بگیرند و آن را به دستگاه تازه‌ای منتقل کنند. اگر این امکان را روشن کرده باشید، کتابخانهٔ Campfire و تنظیمات برنامهٔ شما نیز بخشی از آن است: در Android در نسخهٔ پشتیبان Google شما یا در انتقال مستقیم به گوشی تازه، و در iOS و iPadOS در نسخهٔ پشتیبان iCloud شما یا در انتقال از دستگاه قبلی. این نسخه را سیستم‌عامل، مطابق تنظیمات پشتیبان‌گیری دستگاه شما، می‌سازد و نسخهٔ پشتیبان در حساب Google یا Apple خودتان و تابع سیاست حریم خصوصی همان شرکت ذخیره می‌شود. برنامهٔ Campfire برای آن هیچ درخواستی نمی‌فرستد و من هرگز آن را دریافت نمی‌کنم و نمی‌بینم. می‌توانید آن را در تنظیمات دستگاه خود خاموش کنید. تصویرهای جلد، گزارش برنامه، متن و تصویرهای ذخیره‌نشده در ویرایشگر و آنچه از افزونهٔ هم‌رسانی iOS هنوز برداشته نشده است، در نسخهٔ پشتیبان قرار نمی‌گیرند. فایل‌های پیوست آهنگ‌ها، و در Android تصویرهای درون آن‌ها نیز، در آن نیستند، چون ممکن است از حجمی که Android برای نسخهٔ پشتیبان هر برنامه مجاز می‌داند بیشتر شوند؛ همگام‌سازی یا خروجی کتابخانه آن‌ها را به دستگاه تازه می‌برد.</p>
+		<p>اگر از همگام‌سازی ابری استفاده می‌کنید، اتصال به فضای ابری و سابقهٔ آخرین همگام‌سازی در هیچ دستگاهی در نسخهٔ پشتیبان قرار نمی‌گیرد؛ بنابراین گوشی یا تبلتِ بازیابی‌شده یا تازه، بدون اتصال شروع به کار می‌کند و شما دوباره آن را وصل می‌کنید.</p>
+		<p>در کامپیوتر، کتابخانه و گزارش برنامه در پوشهٔ Campfire در میان داده‌های برنامه‌های حساب کاربری شما نگه‌داری می‌شوند و هر نسخهٔ پشتیبانی که از کامپیوتر بگیرید، مثلاً با Time Machine یا File History، ممکن است آن‌ها را در بر بگیرد. در وب، کتابخانه و گزارش در فضایی هستند که مرورگر شما برای این سایت نگه می‌دارد. آن‌ها بخشی از هیچ نسخهٔ پشتیبانی نیستند و پاک کردن داده‌های سایت حذفشان می‌کند.</p>
+		<h2 id="data-deletion">حذف داده‌های شما</h2>
+		<p>من هیچ نسخه‌ای از آنچه در Campfire نگه می‌دارید ندارم؛ پس نه چیزی هست که من حذف کنم و نه درخواستی که لازم باشد بفرستید: هر نسخه در جایی است که اختیارش با شماست و هر زمان بخواهید می‌توانید خودتان آن را حذف کنید.</p>
+		<ul>
+			<li><strong>کل کتابخانه، از درون برنامه:</strong> تنظیمات را باز کنید، به زبانهٔ <em>کتابخانه</em> بروید، در بخش <em>روی این دستگاه</em> ردیفی را که تعداد آهنگ‌ها و فهرست‌های اجرای شما را نشان می‌دهد لمس کنید، <em>DELETE</em> را بنویسید و تأیید کنید. همهٔ آهنگ‌ها و فهرست‌های اجرا از دستگاه حذف می‌شوند. <strong>اگر همگام‌سازی وصل باشد، این کار آن‌ها را از پوشهٔ <em>Campfire Sync</em> در فضای ابری شما و از هر دستگاه دیگری که با آن همگام می‌شود نیز حذف می‌کند</strong>؛ پنجرهٔ گفت‌وگو پیش از تأیید شما این را می‌گوید. برای حذف آن‌ها تنها از این دستگاه، ابتدا «قطع اتصال» را انتخاب کنید. نسخه‌های تصویر جلد از همان صفحه، با <em>حافظهٔ موقت تصویرهای جلد</em>، حذف می‌شوند. حذف کتابخانه به هم‌رسانی همهٔ آهنگ‌ها و فهرست‌های اجرا نیز پایان می‌دهد و در نتیجه همهٔ پیوندهای شما از کار می‌افتند.</li>
+			<li><strong>پیوندهای اشتراکی شما، از درون برنامه:</strong> گزینهٔ <em>توقف هم‌رسانی همه‌چیز</em>، در <em>تنظیمات ← کتابخانه ← پیوندهای اشتراکی</em>، همهٔ نسخه‌های اشتراکی را از فضای ابری شما حذف می‌کند و همهٔ پیوندها از کار می‌افتند. کتابخانهٔ شما همان‌طور که هست می‌ماند.</li>
+			<li><strong>همه چیز در دستگاه شما:</strong> برنامه را از دستگاه پاک کنید؛ این کار کتابخانه، تنظیمات، تصویرهای جلد، گزارش برنامه و اتصال همگام‌سازی را نیز از آن حذف می‌کند. در وب، پاک کردن داده‌های سایت در مرورگر همین کار را می‌کند.</li>
+			<li><strong>در فضای ابری شما، اگر از همگام‌سازی استفاده کرده‌اید:</strong> حذف کتابخانه در حالی که اتصال برقرار است، به شکلی که بالاتر آمد، آهنگ‌ها و فهرست‌های اجرای شما را از پوشهٔ <em>Campfire Sync</em> حذف می‌کند و تنها فایل <em>preferences.json</em> را، با شکل آکوردها و رنگ برچسب‌هایی که انتخاب کرده‌اید، و اگر زمانی چیزی هم‌رسانی کرده باشید، فهرست <em>shared-links.json</em> را، که دیگر خالی است، باقی می‌گذارد. در Google Drive، آنچه Campfire حذف می‌کند به سطل زباله می‌رود و Google آن را پس از 30 روز خالی می‌کند. برای حذف همه چیز، در تنظیمات برنامه «قطع اتصال» را انتخاب کنید و سپس پوشهٔ <em>Campfire Sync</em> را حذف کنید: در Dropbox این پوشه در <em>Apps</em> است و در Google Drive در My Drive شما. همچنین می‌توانید دسترسی Campfire را از صفحهٔ برنامه‌های متصل حساب Dropbox خود، یا از <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">اتصال‌های شخص ثالث حساب Google خود</a> حذف کنید.</li>
+			<li><strong>در نسخهٔ پشتیبان دستگاه شما:</strong> نسخهٔ پشتیبان را حذف کنید، یا پشتیبان‌گیری از این برنامه را در تنظیمات دستگاه یا در حساب Google یا iCloud خود خاموش کنید.</li>
+		</ul>
+		<p>اگر چیزی روشن نیست، <a href="mailto:pandulapeter@gmail.com?Subject=Campfire" target="_top">با من تماس بگیرید</a> تا کمکتان کنم.</p>
+		<h2 id="website">این وب‌سایت</h2>
+		<p>این وب‌سایت هیچ کوکی‌ای ذخیره نمی‌کند و در آن نه تبلیغی هست، نه اسکریپت تحلیل آماری و نه ردیابی.</p>
+		<ul>
+			<li><strong>زبان شما.</strong> وقتی زبانی را از منوی بالای صفحه انتخاب می‌کنید، مرورگر شما آن را به یاد می‌سپارد و سایت دفعهٔ بعد به همان زبان باز می‌شود. این انتخاب در فضایی که مرورگر شما برای این سایت نگه می‌دارد ذخیره می‌شود، هرگز به جایی فرستاده نمی‌شود و با پاک کردن داده‌های سایت فراموش می‌شود. تا وقتی زبانی را انتخاب نکرده‌اید، سایت از زبان مرورگر شما پیروی می‌کند.</li>
+			<li><strong>میزبانی.</strong> این وب‌سایت، و نسخهٔ وب برنامه نیز، روی GitHub Pages میزبانی می‌شود و از طریق Cloudflare به شما می‌رسد. این سرویس‌ها، مانند هر سرور وبی، وقتی مرورگرتان صفحه‌ای را بارگذاری می‌کند نشانی اینترنتی دستگاه شما را می‌بینند. سرویس GitHub آن را برای اهداف امنیتی، مطابق <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">بیانیهٔ عمومی حریم خصوصی GitHub</a>، ثبت می‌کند و Cloudflare آن را مطابق <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">سیاست حریم خصوصی</a> خود پردازش می‌کند.</li>
+			<li><strong>فونت‌ها در نسخهٔ وب.</strong> وقتی متنی در نسخهٔ وب نویسه‌هایی داشته باشد که در فونت‌های خود برنامه نیست، مانند ایموجی یا حروف چینی، ژاپنی، کره‌ای یا تایلندی، مرورگر شما فونتی برای آن‌ها از Google Fonts دانلود می‌کند. شرکت Google نشانی اینترنتی دستگاه شما و اینکه کدام بخش از فونت درخواست شده است را می‌بیند، اما هرگز خود متن را نمی‌بیند، و آن‌ها را مطابق <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سیاست حریم خصوصی</a> خود پردازش می‌کند. برنامه‌های نصب‌شده هرگز این کار را نمی‌کنند.</li>
+			<li><strong>آمار.</strong> سرویس Cloudflare آماری از درخواست‌های اخیر نگه می‌دارد که من می‌توانم ببینم: اینکه چه زمانی، از کدام کشور و نشانی اینترنتی، با چه نوع مرورگر و دستگاهی و برای کدام نشانی از وب‌سایت فرستاده شده‌اند. در نسخهٔ وب، آن نشانی ممکن است نام یک آهنگ یا فهرست اجرا را در خود داشته باشد. این آمار همراه Cloudflare است و نمی‌توان آن را جداگانه خاموش کرد. من از این آمار تنها برای این استفاده می‌کنم که ببینم وب‌سایت و نسخهٔ وب چند وقت یک بار و از کجا باز می‌شوند، و هرگز آن را برای شناسایی یا دنبال کردن کسی به کار نمی‌برم.</li>
+		</ul>
+		<h2>حریم خصوصی کودکان</h2>
+		<p>این سرویس‌ها برای افراد زیر 13 سال در نظر گرفته نشده‌اند. من آگاهانه اطلاعاتی را که هویت کودکان زیر 13 سال را مشخص کند گردآوری نمی‌کنم. اگر پدر، مادر یا سرپرست هستید و می‌دانید که فرزندتان اطلاعات شخصی در اختیار من گذاشته است، لطفاً با من تماس بگیرید تا بتوانم اقدامات لازم را انجام دهم.</p>
+		<h2>تغییرات این سیاست حریم خصوصی</h2>
+		<p>ممکن است سیاست حریم خصوصی خود را هر از گاهی به‌روز کنم. از این رو توصیه می‌شود این صفحه را برای اطلاع از تغییرات، به‌طور دوره‌ای مرور کنید. هر تغییری را با انتشار سیاست حریم خصوصی تازه در همین صفحه به اطلاع شما می‌رسانم. این تغییرات بلافاصله پس از انتشار در اینجا اجرایی می‌شوند. همهٔ نسخه‌های پیشین، همراه با اینکه چه چیزی و چه زمانی تغییر کرده است، در <a href="https://github.com/pandulapeter/campfire-website/commits/main/privacy/index.html" target="_blank" rel="noopener">تاریخچهٔ این صفحه در GitHub</a> در دسترس است.</p>
+		<h2>تماس با من</h2>
+		<p>اگر دربارهٔ سیاست حریم خصوصی من پرسش یا پیشنهادی دارید، لطفاً بدون تردید <a href="mailto:pandulapeter@gmail.com?Subject=Campfire" target="_top">با من تماس بگیرید</a>.</p>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<nav aria-label="پانویس">
+				<a href="../support/">پشتیبانی</a>
+				<a href="./" aria-current="page">حریم خصوصی</a>
+				<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>کد منبع</a>
+			</nav>
+			<ul class="language-links" translate="no" aria-label="زبان">
+				<li><a href="../../privacy/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../cs/privacy/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../de/privacy/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../el/privacy/" hreflang="el" lang="el">Ελληνικά</a></li>
+				<li><a href="../../es/privacy/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="./" hreflang="fa" lang="fa" aria-current="true">فارسی</a></li>
+				<li><a href="../../fr/privacy/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../he/privacy/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../hu/privacy/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../it/privacy/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../../nl/privacy/" hreflang="nl" lang="nl">Nederlands</a></li>
+				<li><a href="../../pl/privacy/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../pt/privacy/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../ro/privacy/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../sk/privacy/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="../../uk/privacy/" hreflang="uk" lang="uk">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>

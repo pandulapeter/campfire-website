@@ -21,7 +21,7 @@
 	<meta name="apple-itunes-app" content="app-id=6815160850">
 	<link rel="icon" href="../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
 	<link rel="apple-touch-icon" href="../assets/icon-192.png?v=0f2be8ac">
-	<link rel="stylesheet" href="../assets/site.css?v=8bb19e2d">
+	<link rel="stylesheet" href="../assets/site.css?v=14677ccb">
 	<style>
 		/* The landing page of a shared link: a column in the middle of the page with the two ways to open it as cards, the
 		   first of them filled, the app's store under them, the file after a line, and what Campfire is at the bottom. */
@@ -183,7 +183,7 @@
 			try { picked = localStorage.getItem("language"); } catch (e) {}
 			// Older browsers still name Hebrew by its retired code, iw.
 			var codes = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }));
-			return codes.filter(function (code) { return /^(cs|de|el|en|es|fr|he|hu|it|nl|pl|pt|ro|sk|uk)$/.test(code); })[0] || "en";
+			return codes.filter(function (code) { return /^(cs|de|el|en|es|fa|fr|he|hu|it|nl|pl|pt|ro|sk|uk)$/.test(code); })[0] || "en";
 		}());
 		var texts = {
 			cs: {
@@ -325,6 +325,34 @@
 				aboutLink: "Visitar campfire-songbook.com",
 				platform: { android: "Campfire para Android", ios: "Campfire para iOS", ipados: "Campfire para iPadOS", windows: "Campfire para Windows", macos: "Campfire para macOS", linux: "Campfire para Linux", "": "Si la tienes instalada en este dispositivo" },
 				store: { android: "Disponible en Google Play", ios: "Descárgalo en el App Store", windows: "Descárgalo en Microsoft Store", macos: "Descárgalo en el Mac App Store", linux: "Descárgalo de GitHub", "": "Elige tu plataforma" }
+			},
+			fa: {
+				song: "آهنگ اشتراکی",
+				setlist: "فهرست اجرای اشتراکی",
+				untitled: "هم‌رسانی‌شده از Campfire",
+				untitledSong: "آهنگ بدون عنوان",
+				untitledSetlist: "فهرست اجرای بدون عنوان",
+				ledeSong: "آن را در Campfire باز کنید تا به آهنگ‌هایتان اضافه شود.",
+				ledeSetlist: "آن را در Campfire باز کنید تا فهرست اجرا و آهنگ‌هایش به کتابخانه‌تان اضافه شوند.",
+				newer: "این پیوند با نسخهٔ تازه‌تری از Campfire ساخته شده است. نسخهٔ وب همیشه به‌روز است، ولی برنامهٔ نصب‌شده برای باز کردن آن باید به‌روزرسانی شود.",
+				incomplete: "این پیوند ناقص است.",
+				askAgain: "از فرستنده بخواهید آن را دوباره بفرستد.",
+				openApp: "باز کردن در برنامه",
+				getApp: "دریافت برنامه",
+				openWeb: "باز کردن در نسخهٔ وب",
+				openWebPlain: "باز کردن نسخهٔ وب",
+				web: "در همین مرورگر کار می‌کند، بدون نصب",
+				notInstalled: "نصب نیست؟",
+				outdated: "به‌روزرسانی لازم است؟",
+				afterInstall: "پس از نصب، پیوند در Campfire باز می‌شود.",
+				copied: "پیوند را کپی کردیم تا پس از نصب در Campfire باز شود.",
+				download: "دانلود فایل",
+				downloadHint: "پس از باز کردن برنامه، می‌توانید آن را دستی هم وارد کنید.",
+				inAppBrowser: "اگر دکمه‌ها کار نمی‌کنند، این صفحه را در مرورگر خودتان باز کنید.",
+				about: "Campfire آهنگ‌نامه‌ای رایگان برای متن آهنگ و آکورد است، روی هر سیستمی و در مرورگر.",
+				aboutLink: "رفتن به campfire-songbook.com",
+				platform: { android: "Campfire برای Android", ios: "Campfire برای iOS", ipados: "Campfire برای iPadOS", windows: "Campfire برای Windows", macos: "Campfire برای macOS", linux: "Campfire برای Linux", "": "اگر روی این دستگاه نصب باشد" },
+				store: { android: "دریافت از Google Play", ios: "دانلود از App Store", windows: "دانلود از Microsoft Store", macos: "دانلود از Mac App Store", linux: "دانلود از GitHub", "": "سیستم خود را انتخاب کنید" }
 			},
 			fr: {
 				song: "Chanson partagée",
@@ -631,8 +659,8 @@
 		var link = sharedLink.link;
 		var actions = d.getElementById("actions");
 		d.documentElement.lang = language;
-		// Hebrew is laid out from the right, while the title, the sharer's own text, takes the direction of its language.
-		if (language === "he") d.documentElement.dir = "rtl";
+		// Hebrew and Persian are laid out from the right, while the title, the sharer's own text, takes the direction of its language.
+		if (language === "he" || language === "fa") d.documentElement.dir = "rtl";
 		d.getElementById("about-link").href = home;
 		d.getElementById("about").textContent = text.about;
 		d.getElementById("about-link").textContent = text.aboutLink;

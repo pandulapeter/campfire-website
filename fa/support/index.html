@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker, and the menu that stands for it and the header's links on a narrow screen, are each a
+		// <details>, closed by a click anywhere else, by one of their links, or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		// The header, the hero's devices, and the tour's device, its docks, and its loupes stay in sight or change with what
+		// is shown, so the place is never taken from them.
+		(function (d, l) {
+			var languages = ["cs", "de", "el", "en", "es", "fa", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			var still = ".site-header, .stage, .device-col, .dock, .loupe";
+			function anchors() { return [].filter.call(d.querySelectorAll(blocks), function (element) { return !element.closest(still); }); }
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = anchors();
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll(".site-header details[open]").forEach(function (open) { if (!open.contains(event.target) || event.target.closest("a")) open.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll(".site-header details[open]").forEach(function (open) { open.open = false; open.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = anchors()[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>پشتیبانی – Campfire</title>
+	<meta name="description" content="پاسخ پرسش‌های رایج دربارهٔ Campfire، و راه تماس با من.">
+	<link rel="canonical" href="https://campfire-songbook.com/fa/support/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/">
+	<link rel="alternate" hreflang="el" href="https://campfire-songbook.com/el/support/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/">
+	<link rel="alternate" hreflang="fa" href="https://campfire-songbook.com/fa/support/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/support/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/support/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/support/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/support/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/support/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/support/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/support/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/support/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/support/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="fa_IR">
+	<meta property="og:url" content="https://campfire-songbook.com/fa/support/">
+	<meta property="og:title" content="پشتیبانی – Campfire">
+	<meta property="og:description" content="پاسخ پرسش‌های رایج دربارهٔ Campfire، و راه تماس با من.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=49d128d5">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire روی لپ‌تاپ و گوشی">
+	<meta name="twitter:card" content="summary_large_image">
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		"mainEntity": [
+			{
+				"@type": "Question",
+				"name": "آیا Campfire رایگان است؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "بله. نه تبلیغ دارد، نه اشتراک، نه خرید درون‌برنامه‌ای و نه محدودیت تعداد آهنگ، و لازم نیست حسابی بسازید. این برنامه با مجوز عمومی موزیلا 2.0 متن‌باز است، کد منبع آن در GitHub قرار دارد و حمایت‌های مالی آن را سر پا نگه می‌دارند."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Campfire روی چه سکوهایی کار می‌کند؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Android، iOS، iPadOS، Windows، macOS و Linux، و نیز هر مرورگر امروزی، بدون نصب. قابلیت‌های تازه اول به نسخهٔ مرورگر می‌رسند و ممکن است چند روز طول بکشد تا بقیه هم به آن برسند. پیوند همهٔ نسخه‌ها در بخش دانلود هست."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "از کجا بفهمم نسخهٔ تازه‌ای آمده است؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "خود Campfire خبرتان می‌کند. برنامه حداکثر روزی یک بار بررسی می‌کند که نسخهٔ تازه‌تری آمده است یا نه، و پیشنهاد می‌دهد صفحهٔ آن را در فروشگاه باز کند، یا در Linux صفحهٔ انتشارش را در GitHub. همان‌طور که در سیاست حریم خصوصی آمده، این بررسی فقط سکو و نسخهٔ برنامه را می‌فرستد و با بررسی به‌روزرسانی در تنظیمات ← قابلیت‌ها خاموش می‌شود. نسخهٔ وب هر بار که باز شود، خودش به‌روز می‌شود."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "آیا Campfire آفلاین کار می‌کند؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "بله. آهنگ‌ها و فهرست‌های اجرایتان روی دستگاه خودتان ذخیره می‌شوند، پس هر چه روی صحنه به کار می‌برید بدون اینترنت کار می‌کند، از جمله مترونوم، تیونر و ترک‌های همراهی. نسخهٔ وب هم اگر یک بار آنلاین باز شده باشد، آفلاین باز می‌شود. فقط همگام‌سازی، پیوندهای اشتراکی و جستجوی آنلاین به اتصال نیاز دارند."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "چطور پرسش‌های راه‌اندازی را دوباره ببینم؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "در تنظیمات ← درباره، زیر راهنما، گزینهٔ راه‌اندازی دوبارهٔ Campfire را انتخاب کنید تا ظاهر برنامه، ساز، نام‌گذاری آکوردها و قابلیت‌ها را مرحله به مرحله برگزینید."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "می‌توانم بخش‌هایی از برنامه را که به کارم نمی‌آیند پنهان کنم؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "بله. در تنظیمات ← قابلیت‌ها می‌توانید هر بخش برنامه را روشن یا خاموش کنید، از فهرست‌های اجرا و پیوست‌ها تا مترونوم، تیونر، ترک‌های همراهی و زبانه‌های آکوردها و گام‌ها. خاموش کردن فقط پنهان می‌کند: هیچ چیز حذف نمی‌شود."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "چطور آهنگ اضافه کنم؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "چهار راه دارید: چسباندن: متن و آکورد آهنگ را از هر سایتی کپی کنید و در فهرست آهنگ‌ها، از منوی تازه، گزینهٔ چسباندن از کلیپ‌بورد را انتخاب کنید، یا همان‌جا Ctrl+V (در مک ‎⌘V) را بزنید. برنامه منوها، تبلیغ‌ها و نظرهای صفحه را کنار می‌گذارد و آهنگ را در ویرایشگر باز می‌کند. هم‌رسانی: در Android، iOS و iPadOS، یک صفحه، متن آن یا یک فایل را از برنامه‌ای دیگر با Campfire هم‌رسانی کنید. وارد کردن: در زبانهٔ کتابخانه در تنظیمات، وارد کردن آهنگ‌ها، سندها یا فایل‌های zip… را انتخاب کنید، یا فایل‌ها را روی برنامه بکشید. برنامه فایل‌های ChordPro، متن ساده، PDF، Word ‎.docx و ABC، فایل‌های zip شامل آن‌ها، و نسخه‌های پشتیبان برنامه‌های آهنگ‌نامهٔ دیگر را می‌خواند. پیش از آنکه چیزی اضافه شود، می‌بینید چه چیزی در راه است. نوشتن: آهنگ را در ویرایشگر خود برنامه بسازید."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "می‌توانم کتابخانه‌ام را از یک برنامهٔ آهنگ‌نامهٔ دیگر بیاورم؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "بله. Campfire نسخه‌های پشتیبان و فایل‌های آهنگ برنامه‌های آهنگ‌نامهٔ دیگر را وارد می‌کند، مانند نسخه‌های پشتیبان ‎.sbpbackup، ست‌های ‎.sbp، فایل‌های ‎.onsong و خروجی‌های JSON. برای آوردن یک‌جای فایل‌های زیاد، آن‌ها را در یک فایل zip بگذارید. هر ست به یک فهرست اجرا تبدیل می‌شود."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "می‌توانم برگهٔ آکورد PDF یا Word وارد کنم؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "بله. فایل ‎.pdf یا ‎.docx را مثل هر فایل دیگری وارد کنید. برنامه آکوردها را بالای شعر می‌نشاند و بخش‌ها و عنوان را تشخیص می‌دهد، همه روی دستگاه خودتان. نتیجه را در ویرایشگر بررسی کنید، به‌ویژه وقتی چیدمان اصلی نامعمول است. صفحه‌های اسکن‌شده، فایل‌های PDF محافظت‌شده و فایل‌های قدیمی ‎.doc خوانده نمی‌شوند: از یک PDF با متن قابل انتخاب استفاده کنید، یا فایل Word را با قالب ‎.docx ذخیره کنید."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "آهنگ‌های نمونه را حذف کرده‌ام و می‌خواهم برگردند.",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "در زبانهٔ کتابخانه در تنظیمات، افزودن کتابخانهٔ نمونه را انتخاب کنید."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "چطور چند آهنگ را یک‌جا تغییر دهم؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "منوی یکی از آن‌ها را باز کنید و انتخاب چندتایی را بزنید. بقیه را تیک بزنید یا از انتخاب همه استفاده کنید؛ سپس به آن‌ها برچسب بزنید، آن‌ها را به فهرست‌های اجرا اضافه کنید، زبانشان را تعیین کنید یا همه را با هم هم‌رسانی کنید. آهنگ‌ها هیچ‌وقت گروهی حذف نمی‌شوند."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "چطور آلبوم، سال یا ترانه‌سرایان و آهنگسازان آهنگ را وارد کنم؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "در منوی آهنگ، ویرایش جزئیات آهنگ و سپس یافتن جزئیات آهنگ به‌صورت آنلاین را انتخاب کنید. Campfire در MusicBrainz و iTunes جستجو می‌کند و پر کردن جزئیات ضبطی را که برگزیده‌اید در فرم می‌نویسد. تا ذخیره نکنید، چیزی تغییر نمی‌کند."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "چطور یک فهرست اجرا را برای گروهم بفرستم؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "در منوی فهرست اجرا، اشتراک‌گذاری فهرست اجرا، سپس پیوند و بعد ساختن پیوند را انتخاب کنید و پیوند را بفرستید یا کد QR آن را نشان دهید. هر کسی می‌تواند بازش کند، چه Campfire را نصب کرده باشد چه نه. یک آهنگ تنها هم به همین شکل هم‌رسانی می‌شود. پیوند نسخه‌ای است که در Dropbox یا Google Drive خودتان نگه‌داری می‌شود، پس بار اول از شما خواسته می‌شود آن را وصل کنید. هم‌گروهی‌هایتان با باز کردن دوبارهٔ همان پیوند، آخرین تغییرات شما را می‌گیرند. تنظیمات ← کتابخانه ← پیوندهای اشتراکی پیوندهایتان را فهرست می‌کند و توقف هم‌رسانی به یک پیوند خاتمه می‌دهد."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "آیا Campfire با پدال ورق‌زن کار می‌کند؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "بله. هم پدال‌هایی که کلیدهای جهت‌نما را می‌فرستند کار می‌کنند و هم آن‌هایی که Page Up و Page Down می‌فرستند. بالا و پایین در آهنگ پیش و پس می‌روند، و در فهرست اجرا، چپ و راست به آهنگ قبلی و بعدی. کلیدهای Ctrl+/‎ (در مک ‎⌘/‎) همهٔ میان‌برهای صفحه‌کلید را فهرست می‌کنند."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "نمودار آکورد برای چه سازهایی هست؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "گیتار، یوکللی، ماندولین، بانجو و کیبورد، با کوک استاندارد و کوک‌های دیگری که برنامه دارد، مانند دراپ D یا اوپن G. ساز و کوکتان را در زبانهٔ آکوردها انتخاب کنید: این انتخاب برای کل برنامه است و تیونر هم از آن استفاده می‌کند. برای نواختن یک آکورد به گونه‌ای دیگر، آن را لمس کنید و شکل دیگری برگزینید."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "چرا تبلچر با آنچه وارد کرده‌ام فرق دارد؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "تبلچرها به ساز و کوک شما منتقل می‌شوند و خطی زیر تبلچر می‌گوید چه تغییری کرده است. اگر کیبورد یا ویولن را انتخاب کرده باشید، تبلچرها پنهان می‌شوند. فایل آهنگ هرگز تغییر نمی‌کند."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "چطور برای یک آهنگ ترک همراهی پخش کنم؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "آکوردهای آهنگ باید میزان به میزان در یک جدول نوشته شده باشند: در ویرایشگر، جدول از آکوردها این جدول را از آکوردهای بالای شعر می‌سازد. سپس در صفحهٔ آهنگ، دکمهٔ پخش کنار جدول را لمس کنید. راهنمای ترک‌های همراهی همه را مرحله به مرحله توضیح می‌دهد."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "می‌شود سازی که خودم می‌نوازم در همراهی نباشد؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "بله. زبانهٔ همراهی در تنظیمات، برای درامز، باس، سازهای زهی زخمه‌ای، پد و کیبورد هر کدام یک کلید روشن و خاموش و یک تنظیم بلندی صدا دارد."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "آیا ترک‌های همراهی فایل آهنگ‌هایم را تغییر می‌دهند؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "همراهی به‌صورت خط‌هایی در فایل آهنگ نوشته می‌شود که برنامه‌های دیگر ChordPro نادیده می‌گیرند، پس آهنگ همه‌جا مثل قبل باز می‌شود. شرح این خط‌ها در مرجع قالب همراهی آمده است."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "چطور از تیونر استفاده کنم؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "تیونر را باز کنید و ساز و کوک آن را انتخاب کنید. سیم‌ها را یکی‌یکی بنوازید: نت هر سیم نشان داده می‌شود، همراه با اینکه چند سنت بم‌تر یا زیرتر است، و هر سیمی که کوک شود تیک می‌خورد. اگر می‌خواهید نت یک سیم را بشنوید، آن را لمس کنید. زیر و بمی مرجع را می‌توان از 415 تا 466 هرتز تنظیم کرد."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "تیونر صدایم را نمی‌شنود.",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Campfire برای استفاده از میکروفون به اجازهٔ شما نیاز دارد: در تیونر باز کردن تنظیمات یا پرسیدن دوباره را لمس کنید، یا در تنظیمات سایت در مرورگرتان به میکروفون اجازه دهید. اگر تماسی یا برنامهٔ دیگری از میکروفون استفاده می‌کند، اول آن را ببندید. در کامپیوتر، بررسی کنید که در تنظیمات صدای سیستم ورودی درست انتخاب شده باشد. در Windows، قابلیت «بهبودهای صدا» ممکن است نت کشیده را نویز بپندارد و حذف کند: در تیونر باز کردن تنظیمات صدا را لمس کنید و آن را برای میکروفونتان خاموش کنید."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "آیا تیونر صدایم را ضبط می‌کند؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "نه. صدا همان لحظه که می‌رسد روی دستگاه خودتان تحلیل و سپس دور ریخته می‌شود. میکروفون فقط وقتی روشن است که تیونر روی صفحه باشد. اگر هیچ‌وقت از آن استفاده نمی‌کنید، تیونر را در تنظیمات ← قابلیت‌ها خاموش کنید تا Campfire هرگز سراغ میکروفون نرود."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "آهنگ‌هایم کجا ذخیره می‌شوند؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "روی دستگاه خودتان، در فضای ذخیره‌سازی خود برنامه. Campfire نه حساب کاربری دارد و نه سرور: آهنگ‌هایتان هرگز از دستگاه بیرون نمی‌روند، مگر اینکه آن‌ها را هم‌رسانی کنید، از آن‌ها خروجی بگیرید یا همگام‌سازی را روشن کنید."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "چطور از کتابخانه‌ام نسخهٔ پشتیبان بگیرم یا آن را به دستگاه دیگری ببرم؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "دو راه دارید: خروجی گرفتن: در تنظیمات، خروجی کتابخانه به‌صورت zip را انتخاب کنید و آن فایل را در دستگاه دیگر وارد کنید یا به‌عنوان نسخهٔ پشتیبان نگه دارید. همگام‌سازی: در تنظیمات، Dropbox یا Google Drive خودتان را وصل کنید تا Campfire کتابخانه را روی همهٔ دستگاه‌های متصل به آن یکسان نگه دارد."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "همگام‌سازی چطور کار می‌کند و Campfire چه چیزی را در فضای ابری من می‌بیند؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Campfire سروری از خود ندارد: فایل‌ها مستقیم میان دستگاه‌های شما و Dropbox یا Google Drive خودتان جابه‌جا می‌شوند. برنامه در آنجا فقط چیزهای خودش را می‌بیند: در Dropbox پوشهٔ خودش، Apps/Campfire Sync، و در Google Drive فقط فایل‌هایی که خودش ساخته است. قطع اتصال در تنظیمات، همگام‌سازی را متوقف می‌کند، بی‌آنکه چیزی حذف شود. جزئیات در سیاست حریم خصوصی آمده است."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Dropbox یا Google Drive: چه فرقی دارند؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "هر دو همان کتابخانه را نگه می‌دارند و با هر دو می‌شود پیوند اشتراکی ساخت. با Google Drive: آهنگ‌هایتان را فقط در Campfire اضافه و ویرایش کنید. برنامه فایلی را که خودتان در پوشهٔ Campfire Sync بگذارید هرگز نمی‌بیند. هر نسخه‌ای از یک آهنگ که با تغییری جایگزین شود، 30 روز در سطل زبالهٔ Google Drive شما می‌ماند. تغییری که در دستگاه دیگری داده‌اید، ظرف حدود 30 ثانیه می‌رسد. با Dropbox بی‌درنگ می‌رسد. قطع اتصال حساب را فقط روی همان دستگاه فراموش می‌کند. برای پایان دادن به اتصال در همه‌جا، Campfire Sync را از اتصال‌های شخص ثالث حساب Google خود حذف کنید. دستگاه Android به خدمات Google Play نیاز دارد."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "می‌توانم به سرویس دیگر بروم؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "بله. در تنظیمات، قطع اتصال و سپس انتقال به سرویس دیگر را انتخاب کنید و آن یکی را وصل کنید. دستگاه‌های دیگرتان از این جابه‌جایی باخبر می‌شوند تا بتوانید روی هر کدام همین کار را بکنید. چیزی از سرویس قبلی حذف نمی‌شود."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "همگام‌سازی می‌پرسد که فایل‌ها حذف شوند یا نه. چه کنم؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Campfire پیش از اجرای همگام‌سازی‌ای که تعداد زیادی از فایل‌هایتان را یک‌جا حذف می‌کند، از شما می‌پرسد، چون این وضعیت معمولاً یعنی پوشه‌ای به‌اشتباه جابه‌جا یا خالی شده است. اگر نمی‌خواستید حذفشان کنید، گزینه‌ای را انتخاب کنید که نگهشان می‌دارد تا دوباره کپی شوند."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "چطور داده‌هایم را حذف کنم؟",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "زبانهٔ کتابخانه را در تنظیمات باز کنید و زیر روی این دستگاه، ردیفی را که تعداد آهنگ‌ها و فهرست‌های اجرایتان را نشان می‌دهد لمس کنید؛ سپس DELETE را بنویسید و تأیید کنید. اگر همگام‌سازی وصل باشد، این کار آن‌ها را از فضای ابری و دستگاه‌های دیگرتان هم حذف می‌کند، پس برای پاک کردن فقط همین دستگاه، اول قطع اتصال را انتخاب کنید. با حذف برنامه، همه چیز از دستگاه پاک می‌شود. اگر از همگام‌سازی استفاده کرده‌اید، پوشهٔ Campfire Sync را هم از Dropbox یا Google Drive خود حذف کنید. من هیچ نسخه‌ای از داده‌های شما ندارم، پس چیزی نیست که من حذف کنم."
+				}
+			}
+		]
+	}
+	</script>
+	<link rel="icon" href="../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="stylesheet" href="../../assets/site.css?v=14677ccb">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "دریافت از Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "دریافت از App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "دانلود برای Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "دانلود برای macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "دانلود برای Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../"><img src="../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="اصلی">
+			<a class="optional" href="../#download">دانلود</a>
+			<a class="optional" href="./" aria-current="page">پشتیبانی</a>
+			<a class="optional" href="../privacy/">حریم خصوصی</a>
+			<details class="languages" translate="no">
+				<summary aria-label="زبان: فارسی"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>FA</span></summary>
+				<ul>
+					<li><a href="../../support/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../cs/support/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../de/support/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../el/support/" hreflang="el" lang="el">Ελληνικά</a></li>
+					<li><a href="../../es/support/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="./" hreflang="fa" lang="fa" aria-current="true">فارسی</a></li>
+					<li><a href="../../fr/support/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../he/support/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../hu/support/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../it/support/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../../nl/support/" hreflang="nl" lang="nl">Nederlands</a></li>
+					<li><a href="../../pl/support/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../pt/support/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../ro/support/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../sk/support/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="../../uk/support/" hreflang="uk" lang="uk">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../app/" target="_blank" rel="noopener">باز کردن نسخهٔ وب</a>
+			<a class="button small for-mobile" href="../#download" data-native>دانلود برنامه</a>
+			<details class="menu">
+				<summary aria-label="منو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+				<div>
+					<a href="../#download">دانلود</a>
+					<a href="./" aria-current="page">پشتیبانی</a>
+					<a href="../privacy/">حریم خصوصی</a>
+					<ul class="language-links" translate="no" aria-label="زبان">
+						<li><a href="../../support/" hreflang="en" lang="en">English</a></li>
+						<li><a href="../../cs/support/" hreflang="cs" lang="cs">Čeština</a></li>
+						<li><a href="../../de/support/" hreflang="de" lang="de">Deutsch</a></li>
+						<li><a href="../../el/support/" hreflang="el" lang="el">Ελληνικά</a></li>
+						<li><a href="../../es/support/" hreflang="es" lang="es">Español</a></li>
+						<li><a href="./" hreflang="fa" lang="fa" aria-current="true">فارسی</a></li>
+						<li><a href="../../fr/support/" hreflang="fr" lang="fr">Français</a></li>
+						<li><a href="../../he/support/" hreflang="he" lang="he">עברית</a></li>
+						<li><a href="../../hu/support/" hreflang="hu" lang="hu">Magyar</a></li>
+						<li><a href="../../it/support/" hreflang="it" lang="it">Italiano</a></li>
+						<li><a href="../../nl/support/" hreflang="nl" lang="nl">Nederlands</a></li>
+						<li><a href="../../pl/support/" hreflang="pl" lang="pl">Polski</a></li>
+						<li><a href="../../pt/support/" hreflang="pt" lang="pt">Português</a></li>
+						<li><a href="../../ro/support/" hreflang="ro" lang="ro">Română</a></li>
+						<li><a href="../../sk/support/" hreflang="sk" lang="sk">Slovenčina</a></li>
+						<li><a href="../../uk/support/" hreflang="uk" lang="uk">Українська</a></li>
+					</ul>
+				</div>
+			</details>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<h1>پشتیبانی</h1>
+		<p>راهنماهای Campfire، پاسخ رایج‌ترین پرسش‌ها و راهی برای تماس با من اگر پرسش شما میانشان نیست.</p>
+		<nav class="guides" aria-label="راهنماها">
+			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>ترک‌های همراهی</strong> آهنگ را با گروه همراه بنوازید و سبک‌های همراهی خودتان را بنویسید.</span></a>
+			<a href="song-format/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg><span><strong>فایل‌های آهنگ</strong> آنچه در یک فایل آهنگ هست: ChordPro و نت‌نویسی ABC.</span></a>
+			<a href="backing-format/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4c-2 0-3 1-3 3v2c0 1.5-.7 3-2 3 1.3 0 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5.7 3 2 3-1.3 0-2 1.5-2 3v2c0 2-1 3-3 3"/></svg><span><strong>قالب همراهی</strong> مرجع خط‌هایی که همراهی با آن‌ها نوشته می‌شود.</span></a>
+			<a href="#faq"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.5a2.8 2.8 0 1 1 4.2 2.4c-.9.5-1.5 1.1-1.5 2.1"/><circle cx="12" cy="17.2" r=".6"/></svg><span><strong>پرسش و پاسخ</strong> رایج‌ترین پرسش‌ها، بر اساس موضوع.</span></a>
+		</nav>
+		<div class="contact">
+		<h2>تماس با من</h2>
+		<p>اگر پرسشی دارید، به مشکلی برخورده‌اید یا ایده‌ای برای برنامه دارید، <a href="mailto:pandulapeter@gmail.com?Subject=Campfire%20support" target="_top">به pandulapeter@gmail.com ایمیل بزنید</a>. لطفاً نام دستگاه و نسخهٔ Campfire خود را هم بنویسید (نسخه در زبانهٔ «درباره» در تنظیمات برنامه آمده است). همهٔ پیام‌ها را می‌خوانم و معمولاً ظرف چند روز پاسخ می‌دهم.</p>
+		<p>اگر حساب GitHub دارید، می‌توانید <a href="https://github.com/pandulapeter/campfire/issues" target="_blank" rel="noopener">مشکل را در GitHub هم گزارش کنید</a>؛ کد منبع برنامه نیز همان‌جاست.</p>
+		</div>
+		<h2 id="faq">پرسش‌های رایج</h2>
+		<h3 class="topic">شروع کار</h3>
+		<details>
+			<summary><h4>آیا Campfire رایگان است؟</h4></summary>
+			<p>بله. نه تبلیغ دارد، نه اشتراک، نه خرید درون‌برنامه‌ای و نه محدودیت تعداد آهنگ، و لازم نیست حسابی بسازید. این برنامه با <a href="https://mozilla.org/MPL/2.0/" target="_blank" rel="noopener">مجوز عمومی موزیلا 2.0</a> متن‌باز است، <a href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener">کد منبع آن در GitHub</a> قرار دارد و حمایت‌های مالی آن را سر پا نگه می‌دارند.</p>
+		</details>
+		<details>
+			<summary><h4>Campfire روی چه سکوهایی کار می‌کند؟</h4></summary>
+			<p>Android، iOS، iPadOS، Windows، macOS و Linux، و نیز هر مرورگر امروزی، بدون نصب. قابلیت‌های تازه اول به نسخهٔ مرورگر می‌رسند و ممکن است چند روز طول بکشد تا بقیه هم به آن برسند. پیوند همهٔ نسخه‌ها در <a href="../#download">بخش دانلود</a> هست.</p>
+		</details>
+		<details>
+			<summary><h4>از کجا بفهمم نسخهٔ تازه‌ای آمده است؟</h4></summary>
+			<p>خود Campfire خبرتان می‌کند. برنامه حداکثر روزی یک بار بررسی می‌کند که نسخهٔ تازه‌تری آمده است یا نه، و پیشنهاد می‌دهد صفحهٔ آن را در فروشگاه باز کند، یا در Linux صفحهٔ انتشارش را در GitHub. همان‌طور که در <a href="../privacy/#update-check">سیاست حریم خصوصی</a> آمده، این بررسی فقط سکو و نسخهٔ برنامه را می‌فرستد و با <em>بررسی به‌روزرسانی</em> در <em>تنظیمات ← قابلیت‌ها</em> خاموش می‌شود. نسخهٔ وب هر بار که باز شود، خودش به‌روز می‌شود.</p>
+		</details>
+		<details>
+			<summary><h4>آیا Campfire آفلاین کار می‌کند؟</h4></summary>
+			<p>بله. آهنگ‌ها و فهرست‌های اجرایتان روی دستگاه خودتان ذخیره می‌شوند، پس هر چه روی صحنه به کار می‌برید بدون اینترنت کار می‌کند، از جمله مترونوم، تیونر و ترک‌های همراهی. نسخهٔ وب هم اگر یک بار آنلاین باز شده باشد، آفلاین باز می‌شود. فقط همگام‌سازی، پیوندهای اشتراکی و جستجوی آنلاین به اتصال نیاز دارند.</p>
+		</details>
+		<details>
+			<summary><h4>چطور پرسش‌های راه‌اندازی را دوباره ببینم؟</h4></summary>
+			<p>در <em>تنظیمات ← درباره</em>، زیر <em>راهنما</em>، گزینهٔ <em>راه‌اندازی دوبارهٔ Campfire</em> را انتخاب کنید تا ظاهر برنامه، ساز، نام‌گذاری آکوردها و قابلیت‌ها را مرحله به مرحله برگزینید.</p>
+		</details>
+		<details>
+			<summary><h4>می‌توانم بخش‌هایی از برنامه را که به کارم نمی‌آیند پنهان کنم؟</h4></summary>
+			<p>بله. در <em>تنظیمات ← قابلیت‌ها</em> می‌توانید هر بخش برنامه را روشن یا خاموش کنید، از فهرست‌های اجرا و پیوست‌ها تا مترونوم، تیونر، ترک‌های همراهی و زبانه‌های <em>آکوردها</em> و <em>گام‌ها</em>. خاموش کردن فقط پنهان می‌کند: هیچ چیز حذف نمی‌شود.</p>
+		</details>
+		<h3 class="topic">افزودن آهنگ</h3>
+		<details>
+			<summary><h4>چطور آهنگ اضافه کنم؟</h4></summary>
+			<p>چهار راه دارید:</p>
+			<ul>
+				<li><strong>چسباندن:</strong> متن و آکورد آهنگ را از هر سایتی کپی کنید و در فهرست آهنگ‌ها، از منوی <em>تازه</em>، گزینهٔ <em>چسباندن از کلیپ‌بورد</em> را انتخاب کنید، یا همان‌جا Ctrl+V (در مک ‎⌘V) را بزنید. برنامه منوها، تبلیغ‌ها و نظرهای صفحه را کنار می‌گذارد و آهنگ را در ویرایشگر باز می‌کند.</li>
+				<li><strong>هم‌رسانی:</strong> در Android، iOS و iPadOS، یک صفحه، متن آن یا یک فایل را از برنامه‌ای دیگر با Campfire هم‌رسانی کنید.</li>
+				<li><strong>وارد کردن:</strong> در زبانهٔ <em>کتابخانه</em> در تنظیمات، <em>وارد کردن آهنگ‌ها، سندها یا فایل‌های zip…</em> را انتخاب کنید، یا فایل‌ها را روی برنامه بکشید. برنامه فایل‌های <a href="song-format/">ChordPro</a>، متن ساده، PDF، Word <em>‎.docx</em> و ABC، فایل‌های zip شامل آن‌ها، و نسخه‌های پشتیبان برنامه‌های آهنگ‌نامهٔ دیگر را می‌خواند. پیش از آنکه چیزی اضافه شود، می‌بینید چه چیزی در راه است.</li>
+				<li><strong>نوشتن:</strong> آهنگ را در ویرایشگر خود برنامه بسازید.</li>
+			</ul>
+		</details>
+		<details>
+			<summary><h4>می‌توانم کتابخانه‌ام را از یک برنامهٔ آهنگ‌نامهٔ دیگر بیاورم؟</h4></summary>
+			<p>بله. Campfire نسخه‌های پشتیبان و فایل‌های آهنگ برنامه‌های آهنگ‌نامهٔ دیگر را وارد می‌کند، مانند نسخه‌های پشتیبان <em>‎.sbpbackup</em>، ست‌های <em>‎.sbp</em>، فایل‌های <em>‎.onsong</em> و خروجی‌های JSON. برای آوردن یک‌جای فایل‌های زیاد، آن‌ها را در یک فایل zip بگذارید. هر ست به یک فهرست اجرا تبدیل می‌شود.</p>
+		</details>
+		<details>
+			<summary><h4>می‌توانم برگهٔ آکورد PDF یا Word وارد کنم؟</h4></summary>
+			<p>بله. فایل <em>‎.pdf</em> یا <em>‎.docx</em> را مثل هر فایل دیگری وارد کنید. برنامه آکوردها را بالای شعر می‌نشاند و بخش‌ها و عنوان را تشخیص می‌دهد، همه روی دستگاه خودتان. نتیجه را در ویرایشگر بررسی کنید، به‌ویژه وقتی چیدمان اصلی نامعمول است. صفحه‌های اسکن‌شده، فایل‌های PDF محافظت‌شده و فایل‌های قدیمی <em>‎.doc</em> خوانده نمی‌شوند: از یک PDF با متن قابل انتخاب استفاده کنید، یا فایل Word را با قالب <em>‎.docx</em> ذخیره کنید.</p>
+		</details>
+		<details>
+			<summary><h4>آهنگ‌های نمونه را حذف کرده‌ام و می‌خواهم برگردند.</h4></summary>
+			<p>در زبانهٔ <em>کتابخانه</em> در تنظیمات، <em>افزودن کتابخانهٔ نمونه</em> را انتخاب کنید.</p>
+		</details>
+		<h3 class="topic">مدیریت آهنگ‌ها و فهرست‌های اجرا</h3>
+		<details>
+			<summary><h4>چطور چند آهنگ را یک‌جا تغییر دهم؟</h4></summary>
+			<p>منوی یکی از آن‌ها را باز کنید و <em>انتخاب چندتایی</em> را بزنید. بقیه را تیک بزنید یا از <em>انتخاب همه</em> استفاده کنید؛ سپس به آن‌ها برچسب بزنید، آن‌ها را به فهرست‌های اجرا اضافه کنید، زبانشان را تعیین کنید یا همه را با هم هم‌رسانی کنید. آهنگ‌ها هیچ‌وقت گروهی حذف نمی‌شوند.</p>
+		</details>
+		<details>
+			<summary><h4>چطور آلبوم، سال یا ترانه‌سرایان و آهنگسازان آهنگ را وارد کنم؟</h4></summary>
+			<p>در منوی آهنگ، <em>ویرایش جزئیات آهنگ</em> و سپس <em>یافتن جزئیات آهنگ به‌صورت آنلاین</em> را انتخاب کنید. Campfire در MusicBrainz و iTunes جستجو می‌کند و <em>پر کردن</em> جزئیات ضبطی را که برگزیده‌اید در فرم می‌نویسد. تا ذخیره نکنید، چیزی تغییر نمی‌کند.</p>
+		</details>
+		<details>
+			<summary><h4>چطور یک فهرست اجرا را برای گروهم بفرستم؟</h4></summary>
+			<p>در منوی فهرست اجرا، <em>اشتراک‌گذاری فهرست اجرا</em>، سپس <em>پیوند</em> و بعد <em>ساختن پیوند</em> را انتخاب کنید و پیوند را بفرستید یا کد QR آن را نشان دهید. هر کسی می‌تواند بازش کند، چه Campfire را نصب کرده باشد چه نه. یک آهنگ تنها هم به همین شکل هم‌رسانی می‌شود.</p>
+			<p>پیوند نسخه‌ای است که در Dropbox یا Google Drive خودتان نگه‌داری می‌شود، پس بار اول از شما خواسته می‌شود آن را وصل کنید. هم‌گروهی‌هایتان با باز کردن دوبارهٔ همان پیوند، آخرین تغییرات شما را می‌گیرند. <em>تنظیمات ← کتابخانه ← پیوندهای اشتراکی</em> پیوندهایتان را فهرست می‌کند و <em>توقف هم‌رسانی</em> به یک پیوند خاتمه می‌دهد.</p>
+		</details>
+		<h3 class="topic">نواختن</h3>
+		<details>
+			<summary><h4>آیا Campfire با پدال ورق‌زن کار می‌کند؟</h4></summary>
+			<p>بله. هم پدال‌هایی که کلیدهای جهت‌نما را می‌فرستند کار می‌کنند و هم آن‌هایی که Page Up و Page Down می‌فرستند. بالا و پایین در آهنگ پیش و پس می‌روند، و در فهرست اجرا، چپ و راست به آهنگ قبلی و بعدی. کلیدهای Ctrl+/‎ (در مک ‎⌘/‎) همهٔ میان‌برهای صفحه‌کلید را فهرست می‌کنند.</p>
+		</details>
+		<details>
+			<summary><h4>نمودار آکورد برای چه سازهایی هست؟</h4></summary>
+			<p>گیتار، یوکللی، ماندولین، بانجو و کیبورد، با کوک استاندارد و کوک‌های دیگری که برنامه دارد، مانند دراپ D یا اوپن G. ساز و کوکتان را در زبانهٔ <em>آکوردها</em> انتخاب کنید: این انتخاب برای کل برنامه است و تیونر هم از آن استفاده می‌کند. برای نواختن یک آکورد به گونه‌ای دیگر، آن را لمس کنید و شکل دیگری برگزینید.</p>
+		</details>
+		<details>
+			<summary><h4>چرا تبلچر با آنچه وارد کرده‌ام فرق دارد؟</h4></summary>
+			<p>تبلچرها به ساز و کوک شما منتقل می‌شوند و خطی زیر تبلچر می‌گوید چه تغییری کرده است. اگر کیبورد یا ویولن را انتخاب کرده باشید، تبلچرها پنهان می‌شوند. فایل آهنگ هرگز تغییر نمی‌کند.</p>
+		</details>
+		<h3 class="topic">ترک‌های همراهی</h3>
+		<details>
+			<summary><h4>چطور برای یک آهنگ ترک همراهی پخش کنم؟</h4></summary>
+			<p>آکوردهای آهنگ باید میزان به میزان در یک جدول نوشته شده باشند: در ویرایشگر، <em>جدول از آکوردها</em> این جدول را از آکوردهای بالای شعر می‌سازد. سپس در صفحهٔ آهنگ، دکمهٔ پخش کنار جدول را لمس کنید. <a href="backing-tracks/">راهنمای ترک‌های همراهی</a> همه را مرحله به مرحله توضیح می‌دهد.</p>
+		</details>
+		<details>
+			<summary><h4>می‌شود سازی که خودم می‌نوازم در همراهی نباشد؟</h4></summary>
+			<p>بله. زبانهٔ <em>همراهی</em> در تنظیمات، برای درامز، باس، سازهای زهی زخمه‌ای، پد و کیبورد هر کدام یک کلید روشن و خاموش و یک تنظیم بلندی صدا دارد.</p>
+		</details>
+		<details>
+			<summary><h4>آیا ترک‌های همراهی فایل آهنگ‌هایم را تغییر می‌دهند؟</h4></summary>
+			<p>همراهی به‌صورت خط‌هایی در فایل آهنگ نوشته می‌شود که برنامه‌های دیگر ChordPro نادیده می‌گیرند، پس آهنگ همه‌جا مثل قبل باز می‌شود. شرح این خط‌ها در <a href="backing-format/">مرجع قالب همراهی</a> آمده است.</p>
+		</details>
+		<h3 class="topic">تیونر</h3>
+		<details>
+			<summary><h4>چطور از تیونر استفاده کنم؟</h4></summary>
+			<p><em>تیونر</em> را باز کنید و ساز و کوک آن را انتخاب کنید. سیم‌ها را یکی‌یکی بنوازید: نت هر سیم نشان داده می‌شود، همراه با اینکه چند سنت بم‌تر یا زیرتر است، و هر سیمی که کوک شود تیک می‌خورد. اگر می‌خواهید نت یک سیم را بشنوید، آن را لمس کنید. زیر و بمی مرجع را می‌توان از 415 تا 466 هرتز تنظیم کرد.</p>
+		</details>
+		<details>
+			<summary><h4>تیونر صدایم را نمی‌شنود.</h4></summary>
+			<p>Campfire برای استفاده از میکروفون به اجازهٔ شما نیاز دارد: در تیونر <em>باز کردن تنظیمات</em> یا <em>پرسیدن دوباره</em> را لمس کنید، یا در تنظیمات سایت در مرورگرتان به میکروفون اجازه دهید. اگر تماسی یا برنامهٔ دیگری از میکروفون استفاده می‌کند، اول آن را ببندید. در کامپیوتر، بررسی کنید که در تنظیمات صدای سیستم ورودی درست انتخاب شده باشد. در Windows، قابلیت «بهبودهای صدا» ممکن است نت کشیده را نویز بپندارد و حذف کند: در تیونر <em>باز کردن تنظیمات صدا</em> را لمس کنید و آن را برای میکروفونتان خاموش کنید.</p>
+		</details>
+		<details>
+			<summary><h4>آیا تیونر صدایم را ضبط می‌کند؟</h4></summary>
+			<p>نه. صدا همان لحظه که می‌رسد روی دستگاه خودتان تحلیل و سپس دور ریخته می‌شود. میکروفون فقط وقتی روشن است که تیونر روی صفحه باشد. اگر هیچ‌وقت از آن استفاده نمی‌کنید، <em>تیونر</em> را در <em>تنظیمات ← قابلیت‌ها</em> خاموش کنید تا Campfire هرگز سراغ میکروفون نرود.</p>
+		</details>
+		<h3 class="topic">ذخیره‌سازی، همگام‌سازی و پشتیبان‌گیری</h3>
+		<details>
+			<summary><h4>آهنگ‌هایم کجا ذخیره می‌شوند؟</h4></summary>
+			<p>روی دستگاه خودتان، در فضای ذخیره‌سازی خود برنامه. Campfire نه حساب کاربری دارد و نه سرور: آهنگ‌هایتان هرگز از دستگاه بیرون نمی‌روند، مگر اینکه آن‌ها را هم‌رسانی کنید، از آن‌ها خروجی بگیرید یا همگام‌سازی را روشن کنید.</p>
+		</details>
+		<details>
+			<summary><h4>چطور از کتابخانه‌ام نسخهٔ پشتیبان بگیرم یا آن را به دستگاه دیگری ببرم؟</h4></summary>
+			<p>دو راه دارید:</p>
+			<ul>
+				<li><strong>خروجی گرفتن:</strong> در تنظیمات، <em>خروجی کتابخانه به‌صورت zip</em> را انتخاب کنید و آن فایل را در دستگاه دیگر وارد کنید یا به‌عنوان نسخهٔ پشتیبان نگه دارید.</li>
+				<li><strong>همگام‌سازی:</strong> در تنظیمات، Dropbox یا Google Drive خودتان را وصل کنید تا Campfire کتابخانه را روی همهٔ دستگاه‌های متصل به آن یکسان نگه دارد.</li>
+			</ul>
+		</details>
+		<details>
+			<summary><h4>همگام‌سازی چطور کار می‌کند و Campfire چه چیزی را در فضای ابری من می‌بیند؟</h4></summary>
+			<p>Campfire سروری از خود ندارد: فایل‌ها مستقیم میان دستگاه‌های شما و Dropbox یا Google Drive خودتان جابه‌جا می‌شوند. برنامه در آنجا فقط چیزهای خودش را می‌بیند: در Dropbox پوشهٔ خودش، <em>Apps/Campfire Sync</em>، و در Google Drive فقط فایل‌هایی که خودش ساخته است. <em>قطع اتصال</em> در تنظیمات، همگام‌سازی را متوقف می‌کند، بی‌آنکه چیزی حذف شود. جزئیات در <a href="../privacy/">سیاست حریم خصوصی</a> آمده است.</p>
+		</details>
+		<details>
+			<summary><h4>Dropbox یا Google Drive: چه فرقی دارند؟</h4></summary>
+			<p>هر دو همان کتابخانه را نگه می‌دارند و با هر دو می‌شود پیوند اشتراکی ساخت. با Google Drive:</p>
+			<ul>
+				<li>آهنگ‌هایتان را فقط در Campfire اضافه و ویرایش کنید. برنامه فایلی را که خودتان در پوشهٔ <em>Campfire Sync</em> بگذارید هرگز نمی‌بیند.</li>
+				<li>هر نسخه‌ای از یک آهنگ که با تغییری جایگزین شود، 30 روز در سطل زبالهٔ Google Drive شما می‌ماند.</li>
+				<li>تغییری که در دستگاه دیگری داده‌اید، ظرف حدود 30 ثانیه می‌رسد. با Dropbox بی‌درنگ می‌رسد.</li>
+				<li><em>قطع اتصال</em> حساب را فقط روی همان دستگاه فراموش می‌کند. برای پایان دادن به اتصال در همه‌جا، Campfire Sync را از <a href="https://myaccount.google.com/connections" target="_blank" rel="noopener">اتصال‌های شخص ثالث حساب Google خود</a> حذف کنید.</li>
+				<li>دستگاه Android به خدمات Google Play نیاز دارد.</li>
+			</ul>
+		</details>
+		<details>
+			<summary><h4>می‌توانم به سرویس دیگر بروم؟</h4></summary>
+			<p>بله. در تنظیمات، <em>قطع اتصال</em> و سپس <em>انتقال به سرویس دیگر</em> را انتخاب کنید و آن یکی را وصل کنید. دستگاه‌های دیگرتان از این جابه‌جایی باخبر می‌شوند تا بتوانید روی هر کدام همین کار را بکنید. چیزی از سرویس قبلی حذف نمی‌شود.</p>
+		</details>
+		<details>
+			<summary><h4>همگام‌سازی می‌پرسد که فایل‌ها حذف شوند یا نه. چه کنم؟</h4></summary>
+			<p>Campfire پیش از اجرای همگام‌سازی‌ای که تعداد زیادی از فایل‌هایتان را یک‌جا حذف می‌کند، از شما می‌پرسد، چون این وضعیت معمولاً یعنی پوشه‌ای به‌اشتباه جابه‌جا یا خالی شده است. اگر نمی‌خواستید حذفشان کنید، گزینه‌ای را انتخاب کنید که نگهشان می‌دارد تا دوباره کپی شوند.</p>
+		</details>
+		<details>
+			<summary><h4>چطور داده‌هایم را حذف کنم؟</h4></summary>
+			<p>زبانهٔ <em>کتابخانه</em> را در تنظیمات باز کنید و زیر <em>روی این دستگاه</em>، ردیفی را که تعداد آهنگ‌ها و فهرست‌های اجرایتان را نشان می‌دهد لمس کنید؛ سپس <em>DELETE</em> را بنویسید و تأیید کنید. اگر همگام‌سازی وصل باشد، این کار آن‌ها را از فضای ابری و دستگاه‌های دیگرتان هم حذف می‌کند، پس برای پاک کردن فقط همین دستگاه، اول <em>قطع اتصال</em> را انتخاب کنید.</p>
+			<p>با حذف برنامه، همه چیز از دستگاه پاک می‌شود. اگر از همگام‌سازی استفاده کرده‌اید، پوشهٔ <em>Campfire Sync</em> را هم از Dropbox یا Google Drive خود حذف کنید. من هیچ نسخه‌ای از داده‌های شما ندارم، پس چیزی نیست که من حذف کنم.</p>
+		</details>
+		<h2>حریم خصوصی</h2>
+		<p>Campfire نه تبلیغ دارد و نه ردیابی، <a href="../privacy/#update-check">بررسی به‌روزرسانی</a> روزانه‌اش چیزی دربارهٔ شما نمی‌فرستد و فقط در آمار کلی شمرده می‌شود، و آنچه تیونر می‌شنود هرگز از دستگاهتان بیرون نمی‌رود. برای اطلاعات بیشتر، <a href="../privacy/">سیاست حریم خصوصی</a> را بخوانید.</p>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<nav aria-label="پانویس">
+				<a href="./" aria-current="page">پشتیبانی</a>
+				<a href="../privacy/">حریم خصوصی</a>
+				<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>کد منبع</a>
+			</nav>
+			<ul class="language-links" translate="no" aria-label="زبان">
+				<li><a href="../../support/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../cs/support/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../de/support/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../el/support/" hreflang="el" lang="el">Ελληνικά</a></li>
+				<li><a href="../../es/support/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="./" hreflang="fa" lang="fa" aria-current="true">فارسی</a></li>
+				<li><a href="../../fr/support/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../he/support/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../hu/support/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../it/support/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../../nl/support/" hreflang="nl" lang="nl">Nederlands</a></li>
+				<li><a href="../../pl/support/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../pt/support/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../ro/support/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../sk/support/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="../../uk/support/" hreflang="uk" lang="uk">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>

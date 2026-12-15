@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker, and the menu that stands for it and the header's links on a narrow screen, are each a
+		// <details>, closed by a click anywhere else, by one of their links, or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		// The header, the hero's devices, and the tour's device, its docks, and its loupes stay in sight or change with what
+		// is shown, so the place is never taken from them.
+		(function (d, l) {
+			var languages = ["cs", "de", "el", "en", "es", "fa", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			var still = ".site-header, .stage, .device-col, .dock, .loupe";
+			function anchors() { return [].filter.call(d.querySelectorAll(blocks), function (element) { return !element.closest(still); }); }
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = anchors();
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll(".site-header details[open]").forEach(function (open) { if (!open.contains(event.target) || event.target.closest("a")) open.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll(".site-header details[open]").forEach(function (open) { open.open = false; open.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = anchors()[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>قالب همراهی – Campfire</title>
+	<meta name="description" content="مرجع دستورهای ChordPro که Campfire ترک همراهی آهنگ را با آن‌ها می‌نویسد: سبک‌ها، ترک‌ها، قدم‌ها، فیل‌ها و بخش‌هایی که روی یک جدول نواخته می‌شوند.">
+	<link rel="canonical" href="https://campfire-songbook.com/fa/support/backing-format/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/backing-format/">
+	<link rel="alternate" hreflang="el" href="https://campfire-songbook.com/el/support/backing-format/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/backing-format/">
+	<link rel="alternate" hreflang="fa" href="https://campfire-songbook.com/fa/support/backing-format/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/support/backing-format/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/support/backing-format/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/support/backing-format/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/support/backing-format/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/support/backing-format/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/support/backing-format/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/backing-format/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/support/backing-format/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/support/backing-format/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/support/backing-format/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/backing-format/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="fa_IR">
+	<meta property="og:url" content="https://campfire-songbook.com/fa/support/backing-format/">
+	<meta property="og:title" content="قالب همراهی – Campfire">
+	<meta property="og:description" content="مرجع دستورهای ChordPro که Campfire ترک همراهی آهنگ را با آن‌ها می‌نویسد: سبک‌ها، ترک‌ها، قدم‌ها، فیل‌ها و بخش‌هایی که روی یک جدول نواخته می‌شوند.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=49d128d5">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire روی لپ‌تاپ و گوشی">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="stylesheet" href="../../../assets/site.css?v=14677ccb">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "دریافت از Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "دریافت از App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "دانلود برای Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "دانلود برای macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "دانلود برای Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../../"><img src="../../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="اصلی">
+			<a class="optional" href="../../#download">دانلود</a>
+			<a class="optional" href="../" aria-current="page">پشتیبانی</a>
+			<a class="optional" href="../../privacy/">حریم خصوصی</a>
+			<details class="languages" translate="no">
+				<summary aria-label="زبان: فارسی"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>FA</span></summary>
+				<ul>
+					<li><a href="../../../support/backing-format/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../../cs/support/backing-format/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../../de/support/backing-format/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../../el/support/backing-format/" hreflang="el" lang="el">Ελληνικά</a></li>
+					<li><a href="../../../es/support/backing-format/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="./" hreflang="fa" lang="fa" aria-current="true">فارسی</a></li>
+					<li><a href="../../../fr/support/backing-format/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../../he/support/backing-format/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../../hu/support/backing-format/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../../it/support/backing-format/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../../../nl/support/backing-format/" hreflang="nl" lang="nl">Nederlands</a></li>
+					<li><a href="../../../pl/support/backing-format/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../../pt/support/backing-format/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../../ro/support/backing-format/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../../sk/support/backing-format/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="../../../uk/support/backing-format/" hreflang="uk" lang="uk">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../../app/" target="_blank" rel="noopener">باز کردن نسخهٔ وب</a>
+			<a class="button small for-mobile" href="../../#download" data-native>دانلود برنامه</a>
+			<details class="menu">
+				<summary aria-label="منو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+				<div>
+					<a href="../../#download">دانلود</a>
+					<a href="../" aria-current="page">پشتیبانی</a>
+					<a href="../../privacy/">حریم خصوصی</a>
+					<ul class="language-links" translate="no" aria-label="زبان">
+						<li><a href="../../../support/backing-format/" hreflang="en" lang="en">English</a></li>
+						<li><a href="../../../cs/support/backing-format/" hreflang="cs" lang="cs">Čeština</a></li>
+						<li><a href="../../../de/support/backing-format/" hreflang="de" lang="de">Deutsch</a></li>
+						<li><a href="../../../el/support/backing-format/" hreflang="el" lang="el">Ελληνικά</a></li>
+						<li><a href="../../../es/support/backing-format/" hreflang="es" lang="es">Español</a></li>
+						<li><a href="./" hreflang="fa" lang="fa" aria-current="true">فارسی</a></li>
+						<li><a href="../../../fr/support/backing-format/" hreflang="fr" lang="fr">Français</a></li>
+						<li><a href="../../../he/support/backing-format/" hreflang="he" lang="he">עברית</a></li>
+						<li><a href="../../../hu/support/backing-format/" hreflang="hu" lang="hu">Magyar</a></li>
+						<li><a href="../../../it/support/backing-format/" hreflang="it" lang="it">Italiano</a></li>
+						<li><a href="../../../nl/support/backing-format/" hreflang="nl" lang="nl">Nederlands</a></li>
+						<li><a href="../../../pl/support/backing-format/" hreflang="pl" lang="pl">Polski</a></li>
+						<li><a href="../../../pt/support/backing-format/" hreflang="pt" lang="pt">Português</a></li>
+						<li><a href="../../../ro/support/backing-format/" hreflang="ro" lang="ro">Română</a></li>
+						<li><a href="../../../sk/support/backing-format/" hreflang="sk" lang="sk">Slovenčina</a></li>
+						<li><a href="../../../uk/support/backing-format/" hreflang="uk" lang="uk">Українська</a></li>
+					</ul>
+				</div>
+			</details>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<p class="crumb"><a href="../">پشتیبانی</a></p>
+		<h1>قالب همراهی</h1>
+		<p>برنامهٔ Campfire ترک همراهی هر آهنگ را در فایل ChordPro خود آن آهنگ می‌نویسد، با دستورهایی که با <code>x_campfire_</code> آغاز می‌شوند. همهٔ برنامه‌های دیگر ChordPro این دستورها را نادیده می‌گیرند. این صفحه تک‌تک آن‌ها را شرح می‌دهد، برای وقتی که می‌خواهید همراهی را با دست در نمای <em>متنی</em> ویرایشگر بنویسید یا آن را در برنامهٔ دیگری بخوانید. خود برنامه همهٔ این‌ها را برایتان می‌نویسد: <a href="../backing-tracks/">راهنمای ترک‌های همراهی</a> را ببینید.</p>
+		<pre translate="no" dir="ltr"><code>{title: Example}
+{tempo: 96}
+{time: 4/4}
+{x_campfire_style: Driving rock}
+
+{x_campfire_start_of_style: label="Driving rock" time="4/4"}
+{x_campfire_track: kick:          x . . . x . x .}
+{x_campfire_track: snare:         . . X . . . X .}
+{x_campfire_track: bass:          R . . R 5 . R .}
+{x_campfire_track: rhythm guitar: . . X . . . X . | . . X . X - X .}
+{x_campfire_track: pad:           ~}
+{x_campfire_fill: snare:          . . X . x x X X}
+{x_campfire_end_of_style}
+
+{start_of_grid: Intro}
+| G . . . | C . . . | G . . . | D . . . |
+{end_of_grid}
+
+{start_of_grid: Verse}
+{x_campfire_style: funk}
+{x_campfire_hidden}
+| G . . . | C . . . | G . . . | D . . . |
+{end_of_grid}
+
+{start_of_verse}
+[G]Words of the [C]verse, [G]sung over its [D]grid
+{end_of_verse}
+
+{start_of_chorus}
+{x_campfire_over: label="Verse" times="2"}
+{x_campfire_style: folk}
+[G]Words of the [C]chorus, [G]sung over it [D]twice
+{end_of_chorus}</code></pre>
+
+		<h2 id="directives">دستورها</h2>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>دستور</th><th>کاری که می‌کند</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><a href="#style"><code>x_campfire_style</code></a></td><td>سبکی را نام می‌برد که آهنگ یا یک بخش آن با آن نواخته می‌شود.</td></tr>
+				<tr><td translate="no"><a href="#start-of-style"><code>x_campfire_start_of_style</code></a><br><code>x_campfire_end_of_style</code></td><td>سبک را باز و بسته می‌کند: نام، میزان‌نما و سوئینگ آن.</td></tr>
+				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>الگوی یک ساز در سبک.</td></tr>
+				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>آنچه یک ترک در میزان آخر بخش می‌نوازد.</td></tr>
+				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>جدول را از صفحه پنهان می‌کند تا فقط زیر شعر نواخته شود.</td></tr>
+				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>جدولی را نام می‌برد که بند یا ترجیع‌بند روی آن نواخته می‌شود.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>بزرگی و کوچکی حروف در نام دستورها و ویژگی‌ها فرقی نمی‌کند، و همان‌طور که ChordPro اجازه می‌دهد، مقدار دستور می‌تواند به‌جای دونقطه با یک فاصله پس از نام آن بیاید: <code>{x_campfire_style folk}</code>. خود برنامه آن‌ها را با حروف کوچک و با دونقطه می‌نویسد.</p>
+		<p>خود میزان‌ها یک جدول استاندارد ChordPro هستند، میان <code>{start_of_grid}</code> و <code>{end_of_grid}</code>، که در <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">مرجع جدول‌های ChordPro</a> شرح داده شده است. تمپو و میزان‌نما همان <code>{tempo}</code> و <code>{time}</code> آهنگ است، و اگر آهنگ آن‌ها را نداشته باشد، 120 و 4/4.</p>
+
+		<h2 id="style">نام بردن از سبک</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
+		<p>این نام یا نام سبکی است که در همین فایل نوشته شده، یا شناسهٔ یک <a href="#built-in-styles">سبک داخلی</a>، مانند <code>boom-chuck</code>. جای خط تعیین می‌کند که چه چیزی با آن سبک نواخته شود:</p>
+		<ul>
+			<li>در سرآیند فایل یا میان بخش‌ها، سبک آهنگ را مشخص می‌کند.</li>
+			<li>درون یک جدول، یا درون یک بند یا ترجیع‌بند، سبک همان بخش را مشخص می‌کند.</li>
+			<li>پس از <a href="#over">خط over</a> که بالای یک بخش می‌آید، با هر فاصله‌ای تا آغاز آن بخش، سبک همان بخش را مشخص می‌کند. پاراگرافی که بلوک خودش را ندارد، از همین راه صاحب سبک می‌شود.</li>
+		</ul>
+		<p>جدولی که خط سبک ندارد با سبک آهنگ نواخته می‌شود، و بند یا ترجیع‌بندی که خط سبک ندارد با سبک جدولش. <code>{x_campfire_style: none}</code> هیچ سبکی را نام نمی‌برد: میزان‌های آن بخش در سکوت می‌گذرند.</p>
+		<h3 id="resolving">کدام سبک نواخته می‌شود</h3>
+		<p>هر بخش با نخستین سبکی از این میان که قابل نواختن باشد نواخته می‌شود: سبک خودش، سبک جدولی که روی آن نواخته می‌شود، و سبک آهنگ. هر نام ابتدا در میان سبک‌های خود فایل جستجو می‌شود و اگر آنجا نبود، در میان شناسه‌های سبک‌های داخلی. اگر نام در هیچ‌کدام پیدا نشود، سبک برای میزان‌نمایی جز میزان‌نمای بخش نوشته شده باشد، یا <code>requires</code> آن قابلیتی را بخواهد که برنامه نمی‌شناسد، از آن می‌گذرد و به سراغ بعدی می‌رود. اگر هیچ‌یک نماند، سبک خودکار آن میزان‌نما نواخته می‌شود.</p>
+
+		<h2 id="start-of-style">سبک</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
+…
+{x_campfire_end_of_style}</code></pre>
+		<p>همهٔ خط‌های ترک و فیل میان خط آغاز و خط پایان از آنِ سبک‌اند. هر خط <code>x_campfire_</code> دیگری هم که آنجا باشد همین‌طور است، جز خط‌های سبک، over و hidden: چنین خطی از نسخه‌ای جدیدتر است، همان‌گونه که نوشته شده نگه داشته می‌شود و هر جا سبک جابه‌جا، کپی یا حذف شود، همراه آن می‌رود. هر خط دیگری میان این دو، از آنِ آهنگ است. سبکی که بسته نشده باشد، با خط آغاز بعدی، با <code>{new_song}</code> بعدی یا با پایان فایل تمام می‌شود.</p>
+		<p>هر آهنگ می‌تواند هر تعداد سبک داشته باشد. برنامه آن‌ها را در بالا و پس از جزئیات آهنگ می‌نویسد، و در فایلی که چند آهنگ دارد (<code>{new_song}</code>)، در بالای آهنگی که با آن‌ها نواخته می‌شود، تا با تقسیم فایل، سبک‌های هر آهنگ کنار خودش بماند.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>ویژگی</th><th>مقدار</th><th>پیش‌فرض</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>label</code></td><td>نام سبک، که خط سبک آن را با همین نام می‌خواند.</td><td>ندارد</td></tr>
+				<tr><td translate="no"><code>time</code></td><td>میزان‌نمایی که ترک‌ها برای آن نوشته شده‌اند، مانند <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>اینکه ضدضرب‌ها چقدر دیرتر نواخته شوند (<a href="#swing">سوئینگ</a> را ببینید): عددی اعشاری از 0، یعنی صاف، تا 1، یعنی حس کامل سه‌تایی.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>قابلیت‌هایی که برنامه باید بشناسد تا بتواند سبک را بنوازد، جداشده با ویرگول. نسخهٔ 6.0.0 از Campfire هیچ قابلیتی تعریف نمی‌کند.</td><td>ندارد</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h3 id="step">قدم سبک</h3>
+		<p>قدم سبک ریزترین خانه‌ای است که ترک‌های آن با آن رسم می‌شوند: سیاه، چنگ، سه‌تایی یا دولاچنگ، هر کدام که میزان‌های بیشترِ ترک‌ها به آن تقسیم شوند، و اگر چند تا برابر باشند، درشت‌ترینشان. فقط ترک‌هایی به حساب می‌آیند که Campfire سازشان را می‌نوازد و همهٔ قدم‌هایشان خواناست.</p>
+		<h3 id="swing">سوئینگ</h3>
+		<p>سوئینگ ضدضرب‌ها را دیرتر می‌آورد. با شمارش از آغاز میزان، از هر دو تقسیم، اولی به اندازهٔ <code>swing</code> ضرب در یک‌سوم یک تقسیم بلندتر می‌شود و دومی به همان اندازه کوتاه‌تر، و همهٔ صداهای درون آن‌ها به همان نسبت جابه‌جا می‌شوند. با <code>swing="1"</code> ضدضرب درست جایی می‌افتد که نت آخر سه‌تایی می‌افتد، و سرضرب هرگز جابه‌جا نمی‌شود.</p>
+		<p>تقسیمی که سوئینگ می‌گیرد همان قدم سبک است، که تا وقتی هیچ ضربه‌ای از ترک‌های خود سبک روی ضدضرب آن نیفتد دوبرابر می‌شود، و هرگز از نیم ضرب بلندتر نیست: دولاچنگ‌هایی که همهٔ نت‌هایشان روی چنگ‌هاست، در چنگ‌ها سوئینگ می‌گیرند. فیل‌ها هرگز در تعیین آن نقشی ندارند، اما همراه آن سوئینگ می‌گیرند. جایی که هر ضرب سه قدم دارد، هیچ‌چیز سوئینگ نمی‌گیرد.</p>
+
+		<h2 id="track">ترک‌ها</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
+{x_campfire_track: &lt;name&gt; &lt;instrument&gt;: &lt;steps&gt;}</code></pre>
+		<p>هر ترک یک سرآیند دارد که با دونقطه تمام می‌شود، و پس از آن قدم‌هایش می‌آید. آخرین کلمهٔ سرآیند ساز است و کلمه‌های پیش از آن نام ترک: <code>rhythm guitar:</code> یا <code>lead guitar:</code>.</p>
+		<h3 id="instruments">سازها</h3>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>نوع</th><th>سازها</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>درامز</td><td translate="no"><code>kick</code> <code>snare</code> <code>hat</code> <code>openhat</code> <code>rim</code> <code>clap</code> <code>lowtom</code> <code>midtom</code> <code>hightom</code> <code>crash</code> <code>ride</code> <code>shaker</code> <code>tambourine</code> <code>cowbell</code></td></tr>
+				<tr><td>باس</td><td translate="no"><code>bass</code></td></tr>
+				<tr><td>سازهای زهی زخمه‌ای</td><td translate="no"><code>guitar</code> <code>ukulele</code> <code>mandolin</code> <code>banjo</code></td></tr>
+				<tr><td>پد</td><td translate="no"><code>pad</code></td></tr>
+				<tr><td>کیبورد</td><td translate="no"><code>keys</code> <code>organ</code> <code>vibraphone</code> <code>marimba</code></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>ترکی که Campfire سازش را نمی‌شناسد بی‌صدا می‌ماند و همان‌گونه که نوشته شده نگه داشته می‌شود.</p>
+		<h3 id="steps">قدم‌ها</h3>
+		<p>قدم‌ها با فاصله از هم جدا می‌شوند، و در الگویی که بیش از یک میزان دارد، میان میزان‌ها یک <code>|</code> می‌آید. تعداد قدم‌های میزان، تقسیم آن را تعیین می‌کند: هشت قدم در 4/4 یعنی چنگ، و دوازده قدم یعنی سه‌تایی.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>قدم</th><th>آنچه می‌نوازد</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>.</code></td><td>سکوت.</td></tr>
+				<tr><td translate="no"><code>x</code></td><td>ضربه: ضربهٔ درام، یا کل آکورد با یک ضربه.</td></tr>
+				<tr><td translate="no"><code>X</code></td><td>ضربهٔ تأکیددار.</td></tr>
+				<tr><td translate="no"><code>R</code></td><td>بم‌ترین نت آکورد: ریشهٔ آن، یا نت باس در آکورد اسلش.</td></tr>
+				<tr><td translate="no"><code>2</code> <code>3</code> <code>4</code> <code>5</code> <code>6</code> <code>7</code></td><td>نت دوم، سوم، چهارم، پنجم، ششم یا هفتم آکورد (<a href="#notes">هر قدم کدام نت را می‌نوازد</a> را ببینید).</td></tr>
+				<tr><td translate="no"><code>8</code></td><td>ریشه، یک اکتاو بالاتر.</td></tr>
+				<tr><td translate="no"><code>-</code></td><td>صدای قبلی در این قدم هم ادامه دارد، حتی از روی خط میزان، اگر میزان با آن آغاز شود (<a href="#holds">کشش از روی خط میزان</a> را ببینید). پس از سکوت، خودش هم سکوت است.</td></tr>
+				<tr><td translate="no"><code>~</code></td><td>کل آکورد، کشیده تا قدم بعدی که صدا دارد یا تا پایان میزان، و اگر میزان بعدی با <code>-</code> آغاز شود، در طول آن هم.</td></tr>
+				<tr><td translate="no"><code>u</code></td><td>زخمهٔ بالا: کل آکورد از پایین به بالا و ملایم‌تر.</td></tr>
+				<tr><td translate="no"><code>m</code></td><td>زخمهٔ خفه: یک «چاک» کوتاه و ملایم.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>قدمی که Campfire نتواند بخواند سکوت به حساب می‌آید و همان‌گونه که نوشته شده نگه داشته می‌شود.</p>
+		<h3 id="notes">هر قدم کدام نت را می‌نوازد</h3>
+		<p>همهٔ قدم‌ها جز <code>R</code> از ریشهٔ خود آکورد رو به بالا و در محدودهٔ اکتاو بالای آن شمرده می‌شوند، پس <code>R 2 3 4 5 6 7 8</code> بالارونده است. هر قدم نتی از خود آکورد را می‌نوازد که در آن درجه است: نهم همان دوم آن است، یازدهم همان چهارم و سیزدهم همان ششم. اگر آکورد چنین نتی نداشته باشد:</p>
+		<ul>
+			<li>قدم‌های <code>3</code> و <code>5</code> همان نتی را می‌نوازند که <code>R</code> می‌نوازد، و <code>7</code> ریشه را یک اکتاو بالاتر می‌نوازد.</li>
+			<li>قدم‌های <code>2</code>، <code>4</code> و <code>6</code> نتی را می‌نوازند که با کیفیت آکورد از همه محتمل‌تر است، و هرگز ریشه را نمی‌نوازند: روی C نت‌های D و F و A، روی Am نت‌های B و D و F، روی G7 نت‌های A و C و E، و روی Bdim نت‌های C و E و G.</li>
+		</ul>
+		<p>قدم‌ها هرگز به گام آهنگ کاری ندارند، پس هر سبک روی یک آکورد در همهٔ آهنگ‌ها همان نت‌ها را می‌نوازد. باس با رسیدن به هر آکورد تازه اول ریشهٔ آن را می‌نوازد، هر چه در قدمش نوشته شده باشد.</p>
+		<h3 id="holds">کشش از روی خط میزان</h3>
+		<p>میزانی که با <code>-</code> آغاز شود، صدایی را ادامه می‌دهد که در میزان درست پیش از آن، در همان ترک، تا پایان میزان رسیده است، انگار خط میزانی در کار نیست: روی همان آکورد، صدا ادامه پیدا می‌کند و روی آکوردی دیگر، سر میزان دوباره نواخته می‌شود. منظور از میزان پیشین همان است که درست پیش از آن شنیده شده، حتی وقتی تکرار به اول برمی‌گردد. در آغاز پخش، پس از میزانی که با سکوت تمام می‌شود، و در گذر از یک فیل یا تغییر سبک، میزان‌نما یا تمپو، چیزی ادامه پیدا نمی‌کند و <code>-</code>های آغاز میزان سکوت‌اند. ضربهٔ درام به اندازهٔ صدای خودش طول می‌کشد.</p>
+		<p>صدایی که با <code>-</code> یا <code>~</code> کشیده می‌شود، با رسیدن به هر تغییر آکورد تمام می‌شود و آکورد تازه به همان شیوهٔ آکورد قبلی نواخته می‌شود.</p>
+
+		<h2 id="fill">فیل‌ها</h2>
+		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
+		<p>فیل (fill) مانند ترک نوشته می‌شود، با سرآیند همان ترکی که به‌جایش می‌آید. در میزان آخر بخش، به‌جای الگوی آن ترک نواخته می‌شود.</p>
+
+		<h2 id="hidden">جدول‌های پنهان</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_grid: Verse}
+{x_campfire_hidden}
+| G . . . | C . . . | G . . . | D . . . |
+{end_of_grid}</code></pre>
+		<p>جدولی که این خط را دارد در جای خودش نه نمایش داده می‌شود و نه نواخته؛ فقط جایی نواخته می‌شود که بخشی روی آن اجرا شود. بند یا ترجیع‌بندی که جدولی را نام نبرد، روی جدول پنهانی نواخته می‌شود که عنوان همان بخش را دارد: <code>{start_of_verse}</code> جدول پنهانی با عنوان <code>Verse</code> را پیدا می‌کند.</p>
+		<p>برنامه این خط را بدون مقدار می‌نویسد. با هر مقداری هم جدول پنهان می‌شود، حتی با <code>false</code>: برای نمایش جدول، خود خط را بردارید.</p>
+
+		<h2 id="over">نواختن روی جدول</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_verse}
+{x_campfire_over: label="Chorus" times="2"}
+[G]Words of the [C]verse
+{end_of_verse}</code></pre>
+		<p>این خط درون بند یا ترجیع‌بند، جدولی را نام می‌برد که بخش روی آن نواخته می‌شود: همراهی در جای آن بخش، میزان‌های آن جدول را می‌نوازد. خط سبکی که بی‌درنگ پس از آن بیاید، سبک خود بخش را مشخص می‌کند.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>ویژگی</th><th>مقدار</th><th>پیش‌فرض</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>label</code></td><td>عنوان جدول، یا اگر جدول عنوانی ندارد، عنوان بخشی که جدول در آن است، وگرنه نوع آن بخش (<code>intro</code>). شکل کوتاه آن <code>{x_campfire_over: Intro}</code> است.</td><td>ندارد</td></tr>
+				<tr><td translate="no"><code>times</code></td><td>اینکه جدول زیر بخش چند بار نواخته شود، از 1 تا 16: عدد کوچک‌تر 1 خوانده می‌شود و عدد بزرگ‌تر 16.</td><td>به تعدادی که آکوردهای بخش لازم دارند</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<ul>
+			<li>با <code>{x_campfire_over: none}</code> بخش همراهی ندارد.</li>
+			<li>آکوردهای بالای شعر خودشان چیزی نمی‌نوازند: هم‌زمان با شنیده شدن آکوردهای جدول روشن می‌شوند.</li>
+		</ul>
+
+		<h2 id="built-in-styles">سبک‌های داخلی</h2>
+		<p>خط سبک، سبک داخلی را با شناسه‌اش نام می‌برد، و هر شناسه همیشه همان سبک را می‌نوازد.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>شناسه</th><th>نام در برنامه</th><th>میزان‌نما</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>boom-chuck</code></td><td translate="no">Boom-chuck</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>bluegrass</code></td><td translate="no">Bluegrass</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>waltz</code></td><td translate="no">Waltz</td><td translate="no">3/4</td></tr>
+				<tr><td translate="no"><code>strum</code></td><td translate="no">Strum</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>folk</code></td><td translate="no">Folk</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>island</code></td><td translate="no">Island</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>pop</code></td><td translate="no">Pop</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>rock</code></td><td translate="no">Rock</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>soul</code></td><td translate="no">Soul</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>ballad</code></td><td translate="no">Ballad</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>keys-ballad</code></td><td translate="no">Keys ballad</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>waltz-ballad</code></td><td translate="no">Waltz ballad</td><td translate="no">3/4</td></tr>
+				<tr><td translate="no"><code>ballad-six-eight</code></td><td translate="no">6/8 ballad</td><td translate="no">6/8</td></tr>
+				<tr><td translate="no"><code>soul-six-eight</code></td><td translate="no">6/8 soul</td><td translate="no">6/8</td></tr>
+				<tr><td translate="no"><code>worship-pad</code></td><td translate="no">Worship pad</td><td translate="no">4/4</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h2 id="files">فایل‌های سبک</h2>
+		<p>سبکی که در کتابخانه ذخیره شود، یک فایل متنی با پسوند <em>.style</em> است که یک سبک را در خود دارد، از خط آغاز تا خط پایان آن، با هر خطی که نسخه‌ای جدیدتر درون آن بنویسد.</p>
+
+		<h2 id="later-versions">برای برنامه‌های دیگر</h2>
+		<p>این قالب شمارهٔ نسخه ندارد. برنامه‌ای که چنین فایل‌هایی می‌نویسد، به‌جای آن از این قاعده‌ها پیروی می‌کند:</p>
+		<ul>
+			<li>آنچه را نمی‌توانید بخوانید نگه دارید. ویژگی، قدم، ساز یا دستوری که نمی‌شناسید همان‌گونه که بوده بازنوشته می‌شود، و دستوری که درون یک سبک است همراه آن سبک جابه‌جا می‌شود.</li>
+			<li>سبکی که <code>requires</code> آن قابلیتی ناشناخته را نام ببرد، همان‌گونه که نوشته شده نگه داشته می‌شود و نواخته نمی‌شود: از نام آن می‌گذرند، مانند نامی که چیزی پیدا نمی‌کند.</li>
+			<li>هرگز نام جدول، بخش یا سبکی را <code>none</code> نگذارید، که به معنی نبودن جدول و سبک است.</li>
+		</ul>
+		<p>ویژگی‌های پس از <code>;</code> در پایان ترک، تغییردهنده‌های پس از قدم مانند <code>x@60</code>، و گروه‌های درون پرانتز برای آینده کنار گذاشته شده‌اند: نسخهٔ 6.0.0 از Campfire آن‌ها را نگه می‌دارد، اما هنوز نمی‌نوازد.</p>
+		<p>مشخصات کامل، با همهٔ حالت‌های خاص، در <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">فایل BACKING_FORMAT.md در مخزن برنامه</a> آمده است.</p>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<nav aria-label="پانویس">
+				<a href="../">پشتیبانی</a>
+				<a href="../../privacy/">حریم خصوصی</a>
+				<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>کد منبع</a>
+			</nav>
+			<ul class="language-links" translate="no" aria-label="زبان">
+				<li><a href="../../../support/backing-format/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../../cs/support/backing-format/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../../de/support/backing-format/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../../el/support/backing-format/" hreflang="el" lang="el">Ελληνικά</a></li>
+				<li><a href="../../../es/support/backing-format/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="./" hreflang="fa" lang="fa" aria-current="true">فارسی</a></li>
+				<li><a href="../../../fr/support/backing-format/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../../he/support/backing-format/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../../hu/support/backing-format/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../../it/support/backing-format/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../../../nl/support/backing-format/" hreflang="nl" lang="nl">Nederlands</a></li>
+				<li><a href="../../../pl/support/backing-format/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../../pt/support/backing-format/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../../ro/support/backing-format/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../../sk/support/backing-format/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="../../../uk/support/backing-format/" hreflang="uk" lang="uk">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>

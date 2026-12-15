@@ -24,7 +24,7 @@
 	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
 	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
 	<link rel="icon" href="/assets/icon.svg?v=8ba29e56" type="image/svg+xml">
-	<link rel="stylesheet" href="/assets/site.css?v=8bb19e2d">
+	<link rel="stylesheet" href="/assets/site.css?v=14677ccb">
 </head>
 <body>
 <header class="site-header">
@@ -40,13 +40,14 @@
 </div>
 <script>
 	// In the language picked in the site's picker, or else the first of the browser's languages the site has, with a
-	// link to the home page in that language, from the right in Hebrew. English is the page as it is.
+	// link to the home page in that language, from the right in Hebrew and Persian. English is the page as it is.
 	(function (d) {
 		var texts = {
 			cs: { title: "Stránka nenalezena – Campfire", heading: "Na této adrese nic není.", text: "Stránka se možná přesunula, nebo je v odkazu překlep. Vše ostatní najdeš na <a href=\"/\">úvodní stránce</a>." },
 			de: { title: "Seite nicht gefunden – Campfire", heading: "Unter dieser Adresse gibt es nichts.", text: "Die Seite wurde vielleicht verschoben, oder der Link enthält einen Tippfehler. Alles andere findest du auf der <a href=\"/\">Startseite</a>." },
 			el: { title: "Η σελίδα δεν βρέθηκε – Campfire", heading: "Δεν υπάρχει τίποτα σε αυτή τη διεύθυνση.", text: "Η σελίδα μπορεί να μετακινήθηκε ή ο σύνδεσμος να έχει κάποιο λάθος. Όλα τα υπόλοιπα είναι στην <a href=\"/\">αρχική σελίδα</a>." },
 			es: { title: "Página no encontrada – Campfire", heading: "No hay nada en esta dirección.", text: "Puede que la página se haya movido o que el enlace tenga una errata. En la <a href=\"/\">página de inicio</a> está todo lo demás." },
+			fa: { title: "صفحه پیدا نشد – Campfire", heading: "در این نشانی چیزی نیست.", text: "شاید صفحه جابه‌جا شده باشد یا پیوند غلط تایپی داشته باشد. هر چیز دیگری را در <a href=\"/\">صفحهٔ اصلی</a> پیدا می‌کنید." },
 			fr: { title: "Page introuvable – Campfire", heading: "Il n’y a rien à cette adresse.", text: "La page a peut-être été déplacée, ou le lien contient une faute de frappe. La <a href=\"/\">page d’accueil</a> mène à tout le reste." },
 			he: { title: "הדף לא נמצא – Campfire", heading: "אין כלום בכתובת הזו.", text: "ייתכן שהדף הועבר, או שיש בקישור שגיאת הקלדה. כל השאר נמצא ב<a href=\"/\">דף הבית</a>." },
 			hu: { title: "Az oldal nem található – Campfire", heading: "Ezen a címen nincs semmi.", text: "Lehet, hogy az oldal máshová került, vagy elírás van a linkben. A <a href=\"/\">kezdőlapon</a> minden más megtalálható." },
@@ -66,7 +67,7 @@
 		var text = texts[language];
 		if (!text) return;
 		d.documentElement.lang = language;
-		if (language === "he") d.documentElement.dir = "rtl";
+		if (language === "he" || language === "fa") d.documentElement.dir = "rtl";
 		d.title = text.title;
 		d.getElementById("heading").textContent = text.heading;
 		d.getElementById("text").innerHTML = text.text.replace('href="/"', 'href="/' + language + '/"');

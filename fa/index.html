@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="fa" dir="rtl" class="booting">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker, and the menu that stands for it and the header's links on a narrow screen, are each a
+		// <details>, closed by a click anywhere else, by one of their links, or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		// The header, the hero's devices, and the tour's device, its docks, and its loupes stay in sight or change with what
+		// is shown, so the place is never taken from them.
+		(function (d, l) {
+			var languages = ["cs", "de", "el", "en", "es", "fa", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			var still = ".site-header, .stage, .device-col, .dock, .loupe";
+			function anchors() { return [].filter.call(d.querySelectorAll(blocks), function (element) { return !element.closest(still); }); }
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = anchors();
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll(".site-header details[open]").forEach(function (open) { if (!open.contains(event.target) || event.target.closest("a")) open.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll(".site-header details[open]").forEach(function (open) { open.open = false; open.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = anchors()[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Campfire: آهنگ‌نامه و آکورد</title>
+	<meta name="description" content="آهنگ‌نامه‌ای رایگان برای متن و آکورد، با فهرست اجرا، نمودار آکورد، مترونوم، تیونر و ترک‌های همراهی. روی گوشی، تبلت و کامپیوتر، بدون نیاز به اینترنت.">
+	<link rel="canonical" href="https://campfire-songbook.com/fa/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/">
+	<link rel="alternate" hreflang="el" href="https://campfire-songbook.com/el/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/">
+	<link rel="alternate" hreflang="fa" href="https://campfire-songbook.com/fa/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="fa_IR">
+	<meta property="og:url" content="https://campfire-songbook.com/fa/">
+	<meta property="og:title" content="Campfire: آهنگ‌نامه و آکورد">
+	<meta property="og:description" content="آهنگ‌نامه‌ای رایگان برای متن‌ها و آکوردهای شما، با نمودار آکورد و گام برای سازتان، فهرست اجرا، مترونومی هماهنگ با تمپوی هر آهنگ، تیونر و گروه همراهی که آکوردهایتان را با شما می‌نوازد. روی گوشی، تبلت و کامپیوتر آفلاین کار می‌کند و اگر بخواهید، از راه فضای ابری خودتان همگام می‌شود: Dropbox یا Google Drive.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=49d128d5">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire روی لپ‌تاپ و گوشی">
+	<meta name="twitter:card" content="summary_large_image">
+	<script type="application/ld+json">
+	{
+		"@context": "https://schema.org",
+		"@graph": [
+			{
+				"@type": "WebSite",
+				"@id": "https://campfire-songbook.com/#website",
+				"url": "https://campfire-songbook.com/",
+				"name": "Campfire",
+				"alternateName": "Campfire Songbook",
+				"publisher": {"@id": "https://campfire-songbook.com/#author"}
+			},
+			{
+				"@type": "Person",
+				"@id": "https://campfire-songbook.com/#author",
+				"name": "Péter Pandula",
+				"url": "https://pandulapeter.com",
+				"sameAs": ["https://github.com/pandulapeter"]
+			},
+			{
+				"@type": "SoftwareApplication",
+				"@id": "https://campfire-songbook.com/#app",
+				"name": "Campfire",
+				"alternateName": "Campfire Songbook",
+				"url": "https://campfire-songbook.com/",
+				"description": "آهنگ‌نامه‌ای رایگان برای متن‌ها و آکوردهای شما، با نمودار آکورد و گام برای سازتان، فهرست اجرا، مترونومی هماهنگ با تمپوی هر آهنگ، تیونر و گروه همراهی که آکوردهایتان را با شما می‌نوازد. روی گوشی، تبلت و کامپیوتر آفلاین کار می‌کند و اگر بخواهید، از راه فضای ابری خودتان همگام می‌شود: Dropbox یا Google Drive.",
+				"applicationCategory": "MusicApplication",
+				"operatingSystem": "Android, iOS, iPadOS, Windows, macOS, Linux, Web",
+				"offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+				"isAccessibleForFree": true,
+				"license": "https://mozilla.org/MPL/2.0/",
+				"image": "https://campfire-songbook.com/assets/og-image.jpg?v=49d128d5",
+				"screenshot": [
+					"https://campfire-songbook.com/assets/screenshots/fa/laptop-setlists-light.webp?v=d71b8632",
+					"https://campfire-songbook.com/assets/screenshots/fa/tablet-song-light.webp?v=635bfaa4",
+					"https://campfire-songbook.com/assets/screenshots/fa/phone-songs-light.webp?v=fa02b6dd"
+				],
+				"featureList": [
+					"متن و آکورد در قالب ChordPro",
+					"نمودار آکورد برای گیتار، یوکللی، ماندولین، بانجو و کیبورد",
+					"گام‌ها",
+					"فهرست‌های اجرا",
+					"مترونوم",
+					"تیونر",
+					"ترک‌های همراهی",
+					"وارد کردن از PDF، Word و متن ساده",
+					"کار آفلاین",
+					"همگام‌سازی از راه فضای ابری خودتان: Dropbox یا Google Drive"
+				],
+				"author": {"@id": "https://campfire-songbook.com/#author"},
+				"sameAs": [
+					"https://play.google.com/store/apps/details?id=com.pandulapeter.campfire",
+					"https://apps.apple.com/app/id6815160850",
+					"https://apps.microsoft.com/detail/9MSR62F288M1",
+					"https://github.com/pandulapeter/campfire"
+				]
+			}
+		]
+	}
+	</script>
+	<link rel="icon" href="../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../assets/icon-192.png?v=0f2be8ac">
+	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=676dbe48" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=0b354d6b" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="../assets/site.css?v=14677ccb">
+	<link rel="stylesheet" href="../assets/tour.css?v=b26405c6">
+	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
+	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
+	<style id="theme-style"></style>
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "دریافت از Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "دریافت از App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "دانلود برای Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "دانلود برای macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "دانلود برای Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="./"><img src="../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="اصلی">
+			<a class="optional" href="#download">دانلود</a>
+			<a class="optional" href="support/">پشتیبانی</a>
+			<a class="optional" href="privacy/">حریم خصوصی</a>
+			<details class="languages" translate="no">
+				<summary aria-label="زبان: فارسی"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>FA</span></summary>
+				<ul>
+					<li><a href="../" hreflang="en" lang="en">English</a></li>
+					<li><a href="../cs/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../el/" hreflang="el" lang="el">Ελληνικά</a></li>
+					<li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="./" hreflang="fa" lang="fa" aria-current="true">فارسی</a></li>
+					<li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../he/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../hu/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+					<li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../ro/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../sk/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="../uk/" hreflang="uk" lang="uk">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../app/" target="_blank" rel="noopener">باز کردن نسخهٔ وب</a>
+			<a class="button small for-mobile" href="#download" data-native>دانلود برنامه</a>
+			<details class="menu">
+				<summary aria-label="منو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+				<div>
+					<a href="#download">دانلود</a>
+					<a href="support/">پشتیبانی</a>
+					<a href="privacy/">حریم خصوصی</a>
+					<ul class="language-links" translate="no" aria-label="زبان">
+						<li><a href="../" hreflang="en" lang="en">English</a></li>
+						<li><a href="../cs/" hreflang="cs" lang="cs">Čeština</a></li>
+						<li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+						<li><a href="../el/" hreflang="el" lang="el">Ελληνικά</a></li>
+						<li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+						<li><a href="./" hreflang="fa" lang="fa" aria-current="true">فارسی</a></li>
+						<li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+						<li><a href="../he/" hreflang="he" lang="he">עברית</a></li>
+						<li><a href="../hu/" hreflang="hu" lang="hu">Magyar</a></li>
+						<li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+						<li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+						<li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+						<li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+						<li><a href="../ro/" hreflang="ro" lang="ro">Română</a></li>
+						<li><a href="../sk/" hreflang="sk" lang="sk">Slovenčina</a></li>
+						<li><a href="../uk/" hreflang="uk" lang="uk">Українська</a></li>
+					</ul>
+				</div>
+			</details>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main id="main">
+		<div class="hero">
+			<p class="cue">فهرست اجرا&nbsp;<span>·</span> مترونوم&nbsp;<span>·</span> تیونر&nbsp;<span>·</span> آکورد&nbsp;<span>·</span> گام&nbsp;<span>·</span> همراهی</p>
+			<div>
+				<h1>آهنگ‌نامه‌ای رایگان برای متن‌ها و آکوردهای شما.</h1>
+				<p class="lede">Campfire کمک می‌کند رپرتوارتان را مرتب کنید و آن را برای تمرین و صحنه آماده نگه می‌دارد، روی هر صفحه‌نمایشی که از رویش می‌نوازید.</p>
+				<div class="actions">
+					<a class="button for-desktop" href="../app/" target="_blank" rel="noopener">باز کردن در مرورگر</a>
+					<a class="button tonal for-desktop" href="#download" data-native data-native-label>دانلود</a>
+					<a class="button for-mobile" href="#download" data-native data-native-label>دریافت برنامه</a>
+					<a class="button tonal for-mobile" href="../app/" target="_blank" rel="noopener">باز کردن در مرورگر</a>
+				</div>
+				<p class="all-platforms"><a href="#download"><span>همهٔ نسخه‌ها</span></a></p>
+			</div>
+			<div class="stage" id="stage">
+				<div class="laptop"><div class="lid"><picture class="screen">
+					<source srcset="../assets/screenshots/fa/laptop-setlists-dark.webp?v=a39febf6" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/fa/laptop-setlists-light.webp?v=d71b8632" width="1200" height="753" fetchpriority="high" alt="فهرست‌های اجرا روی MacBook، هر کدام با آهنگ‌هایش، گام، تمپو و مدت هر آهنگ، و مدت کل اجرا.">
+				</picture></div><div class="base"></div></div>
+				<div class="tablet"><div class="frame" id="hero-frame"><picture class="screen">
+					<source srcset="../assets/screenshots/fa/tablet-song-dark.webp?v=7d4183c2" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/fa/tablet-song-light.webp?v=635bfaa4" width="1200" height="900" alt="یک آهنگ روی iPad، با نمودارهای آکورد و بندهایش در چند ستون.">
+				</picture></div></div>
+				<div class="phone"><div class="frame"><picture class="screen">
+					<source srcset="../assets/screenshots/fa/phone-songs-dark.webp?v=c4189e59" media="(prefers-color-scheme: dark)">
+					<img src="../assets/screenshots/fa/phone-songs-light.webp?v=fa02b6dd" width="450" height="978" alt="فهرست آهنگ‌ها روی iPhone، گروه‌بندی‌شده بر اساس هنرمند، با برچسب‌های هر آهنگ.">
+				</picture></div></div>
+			</div>
+		</div>
+		<div class="tour" id="tour">
+			<div class="device-col" id="device-col">
+				<div class="device-slot" id="device-slot">
+					<div class="device" id="device" data-shape="tablet">
+						<div class="screen" id="screen" aria-hidden="true">
+							<span class="chip" id="chip"></span>
+						</div>
+						<div class="base"></div>
+					</div>
+				</div>
+				<svg class="wire" id="wire" aria-hidden="true"><path id="wire-line"/></svg>
+				<div class="ring" id="ring"></div>
+			</div>
+	
+			<div class="tour-copy">
+				<ul class="highlights">
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="10" rx="1.5"/><path d="M1 18.5h15"/><rect x="18" y="9" width="5" height="10" rx="1.2"/></svg><h2>همهٔ سکوها</h2><p>Android، iOS، iPadOS، Windows، macOS، Linux و مرورگر.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5.5 12a10 10 0 0 1 13 0M9 15.5a5 5 0 0 1 6 0M3 3l18 18"/><circle cx="12" cy="19.5" r="1"/></svg><h2>کار آفلاین</h2><p>آهنگ‌ها روی دستگاه خودتان ذخیره می‌شوند، پس سالنی که آنتن ندارد مشکلی نیست.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c.9 0 1.5-.7 1.5-1.5 0-.9-.8-1.3-.8-2.2 0-.9.8-1.6 1.7-1.6H17a4 4 0 0 0 4-4C21 6.8 17 3 12 3Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg><h2>ظاهر خلوت</h2><p>روی صفحه چیزی جز آهنگ نیست. روشن، تیره یا سپیا، با رنگی که خودتان انتخاب می‌کنید.</p></li>
+					<li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.3 3 8 7 9.5 4-1.5 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/></svg><h2>بدون تبلیغ، بدون حساب کاربری</h2><p>و البته بدون ردیابی، اشتراک، خرید درون‌برنامه‌ای یا محدودیت تعداد آهنگ.</p></li>
+				</ul>
+				<article class="chapter" data-key="import" data-accent="Teal" data-shape="tablet" data-screen="lib" data-tab="doc">
+					<h2>آهنگ‌هایتان را بیاورید</h2>
+					<div class="tabs auto" role="tablist" data-tabs="import">
+						<button type="button" role="tab" data-tab="doc" aria-selected="true">PDF و Word</button>
+						<button type="button" role="tab" data-tab="web" aria-selected="false">صفحه‌های وب</button>
+						<button type="button" role="tab" data-tab="clip" aria-selected="false">متن کپی‌شده</button>
+						<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
+						<button type="button" role="tab" data-tab="backup" aria-selected="false">برنامه‌های دیگر</button>
+					</div>
+					<div class="panel" data-panel="doc"><p class="lead">یک فایل PDF، سند Word یا متن ساده را باز کنید یا روی پنجره بیندازید تا آهنگ از دل آن بیرون کشیده شود.</p></div>
+					<div class="panel" data-panel="web" hidden><p class="lead">نشانی آهنگ را از هر سایت آکوردی بچسبانید، یا صفحه را با Campfire هم‌رسانی کنید. منوها، تبلیغ‌ها و نظرهای صفحه روی دستگاه خودتان کنار گذاشته می‌شوند.</p></div>
+					<div class="panel" data-panel="clip" hidden><p class="lead">متن و آکورد را از هر جا کپی کنید و بچسبانید. آکوردها بالای هجای درست می‌مانند و بخش‌ها نامشان را حفظ می‌کنند.</p></div>
+					<div class="panel" data-panel="cho" hidden><p class="lead">فایل‌های ChordPro همان‌طور که هستند وارد می‌شوند، چون هر آهنگ Campfire خودش یکی از آن‌هاست: یک فایل متنی ساده که شما را به هیچ برنامه‌ای وابسته نمی‌کند.</p></div>
+					<div class="panel" data-panel="backup" hidden><p class="lead">کتابخانه‌ای کامل را همراه با فهرست‌های اجرایش از نسخهٔ پشتیبان یک برنامهٔ آهنگ‌نامهٔ دیگر بیاورید، مثلاً از فایل‌های ‎.sbpbackup و ‎.onsong.</p></div>
+					<ul class="points">
+						<li>چندین فایل یا یک فایل zip کامل را یک‌جا وارد کنید.</li>
+						<li>اول ببینید چه چیزی وارد می‌شود: تکراری‌ها پیدا می‌شوند و تصمیم دربارهٔ نام‌های یکسان با شماست.</li>
+						<li>به همهٔ آهنگ‌های واردشده یک‌جا برچسب بزنید.</li>
+						<li>در پایان، گزارشی هر چه را که ارزش نگاهی دوباره دارد یا جا مانده است فهرست می‌کند.</li>
+					</ul>
+				</article>
+	
+				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="laptop">
+					<h2>ستون‌هایی متناسب با اندازهٔ متن</h2>
+					<div class="tabs" role="tablist" data-tabs="read">
+						<button type="button" role="tab" data-tab="laptop" aria-selected="true">لپ‌تاپ</button>
+						<button type="button" role="tab" data-tab="tablet" aria-selected="false">تبلت</button>
+						<button type="button" role="tab" data-tab="phone" aria-selected="false">گوشی</button>
+					</div>
+					<p class="lead">متن را آن‌قدر بزرگ کنید که از روی پایهٔ نت راحت خوانده شود. آهنگ روی هر صفحه‌نمایشی که باز باشد، در هر چند ستونی که با آن اندازه جا شود چیده می‌شود.</p>
+					<ul class="points">
+						<li>با یک لمس یا با پدال ورق بزنید، یک صفحهٔ کامل یا یک ستون در هر بار.</li>
+						<li>پیمایش خودکار آهنگ را در یک ستون و هماهنگ با مدت آن پیش می‌برد.</li>
+						<li>حالت «فقط متن» آکوردها را برای خواننده‌ها پنهان می‌کند.</li>
+					</ul>
+				</article>
+	
+				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
+					<h2>ویرایشگر دیداری</h2>
+					<div class="tabs" role="tablist" data-tabs="editor">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">آکوردها</button>
+						<button type="button" role="tab" data-tab="parts" aria-selected="false">بخش‌ها</button>
+						<button type="button" role="tab" data-tab="styles" aria-selected="false">سبک‌ها</button>
+						<button type="button" role="tab" data-tab="sync" aria-selected="false">همگام‌سازی</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">آهنگ را همان‌جا که روی صفحه است درست کنید: آکورد را روی حرفی که جای آن است بکشید و شعر را دورش بنویسید.</p>
+						<ul class="points">
+							<li>برای افزودن آکورد، بالای یک حرف و برای تغییر آکورد، خود آن را لمس کنید.</li>
+							<li>متن ChordPro فقط یک لمس فاصله دارد و هر ویرایشی برگشت‌پذیر است.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="parts" hidden>
+						<p class="lead">هر بخش یک دستگیره دارد: آن را بکشید تا ترتیب آهنگ عوض شود.</p>
+						<ul class="points">
+							<li>نام بخش‌ها را عوض کنید، تکرارشان کنید، از آن‌ها رونوشت بگیرید یا بخشی را با بخش بالایی ادغام کنید.</li>
+							<li>با صفحه‌کلید، یک خط را بالا و پایین ببرید یا از آن بخش تازه‌ای شروع کنید.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="styles" hidden>
+						<p class="lead">همراهی را کنار شعر ویرایش کنید: میزان‌های جدول آکورد خانه‌هایی‌اند که با یک لمس تغییر می‌کنند.</p>
+						<ul class="points">
+							<li>سبک همراهی هر بخش را از دکمهٔ کنار نامش انتخاب کنید.</li>
+							<li>برای آهنگ سبک‌های همراهی مخصوص خودش را بسازید، با سوئینگ و یک نقطهٔ شروع.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="sync" hidden>
+						<p class="lead">Dropbox یا Google Drive را وصل کنید تا آهنگی که ذخیره می‌کنید، از راه پوشه‌ای که مال خودتان است به دستگاه‌های دیگرتان برسد.</p>
+						<ul class="points">
+							<li>Campfire سروری ندارد: فایل‌هایتان یک‌راست به فضای ذخیره‌سازی خودتان می‌روند.</li>
+						</ul>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="tools" data-accent="Orange" data-shape="tablet" data-screen="song" data-tab="chords">
+					<h2>جعبه‌ابزار نوازنده</h2>
+					<div class="tabs" role="tablist" data-tabs="tools">
+						<button type="button" role="tab" data-tab="chords" aria-selected="true">آکوردها</button>
+						<button type="button" role="tab" data-tab="scales" aria-selected="false">گام‌ها</button>
+						<button type="button" role="tab" data-tab="metronome" aria-selected="false">مترونوم</button>
+						<button type="button" role="tab" data-tab="tuner" aria-selected="false">تیونر</button>
+					</div>
+					<div class="panel" data-panel="chords">
+						<p class="lead">نمودار هر آکورد، برای ساز شما و کوک آن: گیتار، یوکللی، ماندولین، بانجو یا کیبورد.</p>
+						<ul class="points">
+							<li>گام را تغییر دهید تا آکوردها، نمودارها و نت‌نوشت هم با آن تغییر کنند.</li>
+							<li>هر آکورد چند شکل جایگزین دارد.</li>
+							<li>حروف انگلیسی، شیوهٔ آلمانی یا لاتین، اعداد نشویل، اعداد رومی یا سرگم.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="scales" hidden>
+						<p class="lead">هر آهنگ گام‌های مناسب خودش را پیشنهاد می‌دهد، و جایی را که می‌شود به گام دیگری رفت.</p>
+						<ul class="points">
+							<li>همهٔ گام‌ها و مدها، از هر نتی، روی ساز شما.</li>
+							<li>همراه با آکوردهای هر گام.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="metronome" hidden>
+						<p class="lead">هر آهنگ تمپو، میزان‌نما و ضرب‌های تأکیددارش را نگه می‌دارد، پس مترونوم با یک لمس راه می‌افتد.</p>
+						<ul class="points">
+							<li>در یک فهرست اجرا، تمپو از میزان بعدی به تمپوی آهنگ بعد تغییر می‌کند.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="tuner" hidden>
+						<p class="lead">هر سیمی که کوک شود تیک می‌خورد. صدا روی دستگاه خودتان تحلیل می‌شود و هرگز ضبط نمی‌شود.</p>
+						<ul class="points">
+							<li>گیتار شش، هفت، هشت و دوازده‌سیم، باس، یوکللی، ماندولین، بانجو و ویولن، با کوک‌های گوناگون.</li>
+							<li>زیر و بمی مرجع از 415 تا 466 هرتز.</li>
+						</ul>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="backing" data-accent="Green" data-shape="tablet" data-screen="song" data-tab="song">
+					<h2>ترک‌های همراهی</h2>
+					<div class="tabs" role="tablist" data-tabs="backing">
+						<button type="button" role="tab" data-tab="song" aria-selected="true">از روی آهنگ</button>
+						<button type="button" role="tab" data-tab="style" aria-selected="false">صفحهٔ همراهی</button>
+					</div>
+					<div class="panel" data-panel="song">
+						<p class="lead">هر آهنگی که آکورد دارد می‌تواند گروه همراهی داشته باشد که صدایش روی دستگاه خودتان ساخته می‌شود: درامز، باس، گیتار، کیبورد و سازهای دیگر، آکوردهای آهنگ را بخش به بخش دنبال می‌کنند؛ آکوردهایی که میزان به میزان در یک جدول نوشته شده‌اند.</p>
+						<ul class="points">
+							<li>سبک‌های داخلی، از بوم‌چاک و بلوگرس تا رگی، سوئینگ، بوسانووا و پد نیایشی، در 4/4، 3/4 و 6/8.</li>
+							<li>هر بخش دکمهٔ پخش خودش را دارد، پس گروه از همان بند یا ترجیع‌بندی وارد می‌شود که رویش کار می‌کنید.</li>
+							<li>میزانی که نواخته می‌شود روشن می‌شود.</li>
+							<li>میکسر بلندی صدای هر ساز را روی هر دستگاه به خاطر می‌سپارد، پس می‌توانید بخش ساز خودتان را حذف کنید.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="style" hidden>
+						<p class="lead">برای آهنگ سبک همراهی خودتان را بنویسید و در حال تکرار تغییرش دهید. هر تغییر از ضرب بعدی شنیده می‌شود.</p>
+						<ul class="points">
+							<li>جدول قدم‌ها با یک ردیف برای هر ترک، هر کدام با ساز، دکمهٔ بی‌صدا، دکمهٔ تک‌نوازی و بلندی صدای خودش.</li>
+							<li>زیر آن، آکوردها در چارتی از بخش‌های نام‌دار، با علامت‌های تکرار.</li>
+							<li>سبک همراهی خودتان را ذخیره کنید، یا آهنگ تازه‌ای را از آن شروع کنید.</li>
+						</ul>
+					</div>
+				</article>
+	
+				<article class="chapter" data-key="share" data-accent="Red" data-shape="phone" data-screen="setlist" data-tab="setlist">
+					<h2>فهرست اجرا و اشتراک‌گذاری</h2>
+					<div class="tabs" role="tablist" data-tabs="share">
+						<button type="button" role="tab" data-tab="setlist" aria-selected="true">فهرست‌های اجرا</button>
+						<button type="button" role="tab" data-tab="link" aria-selected="false">اشتراک‌گذاری با پیوند</button>
+						<button type="button" role="tab" data-tab="pdf" aria-selected="false">چاپ به PDF</button>
+					</div>
+					<div class="panel" data-panel="setlist">
+						<h3 class="pick"><button type="button" data-pick="setlist">فهرست‌های اجرا</button></h3>
+						<p class="lead">فهرست اجرا را به ترتیب بنوازید، در حالی که آهنگ بعدی همیشه یک لمس فاصله دارد.</p>
+						<ul class="points">
+							<li>گام، کاپو و تمپوی هر آهنگ، مخصوص همین فهرست اجرا.</li>
+							<li>شمارش معکوس تا اجرا، و مدت کل آن.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="link" hidden>
+						<h3 class="pick"><button type="button" data-pick="link">اشتراک‌گذاری با پیوند</button></h3>
+						<p class="lead">آهنگ یا فهرست اجرا را با پیوند یا کد QR هم‌رسانی کنید؛ نسخه‌اش در Dropbox یا Google Drive خودتان می‌ماند. باز کردنش حساب کاربری نمی‌خواهد.</p>
+						<ol class="steps" id="share-steps">
+							<li>اشتراک‌گذاری آهنگ با پیوند</li>
+							<li>آن را بفرستید، یا کد را نشان دهید</li>
+							<li>اسکن کنید: Amazing Grace در Campfire یا در مرورگر باز می‌شود</li>
+						</ol>
+					</div>
+					<div class="panel" data-panel="pdf" hidden>
+						<h3 class="pick"><button type="button" data-pick="pdf">چاپ به PDF</button></h3>
+						<p class="lead">یک آهنگ یا یک فهرست اجرای کامل را با نمودارهای آکورد و نت‌نوشت به‌صورت PDF چاپ کنید.</p>
+						<ul class="points">
+							<li>A4 یا Letter، عمودی یا افقی، در یک یا چند ستون.</li>
+							<li>فهرست اجرا به همان ترتیب نواختن چاپ می‌شود.</li>
+						</ul>
+					</div>
+				</article>
+			</div>
+		</div>
+
+		<div class="after" id="after">
+		<section id="features" aria-labelledby="features-title">
+			<h2 id="features-title">دیگر چه دارد</h2>
+			<ul class="features">
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
+					<h3>جستجو و برچسب</h3>
+					<p>آهنگ‌ها را با عنوان، هنرمند یا برچسب‌های رنگی خودتان پیدا کنید؛ نزدیک‌ترین نتیجه‌ها اول می‌آیند.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>
+					<h3>پیوست‌ها</h3>
+					<p>کنار هر آهنگ، PDF نت، یک فایل ضبط‌شده یا یک ویدئو نگه دارید. در همگام‌سازی و اشتراک‌گذاری هم همراه آهنگ می‌روند.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+					<h3>حالت فقط خواندنی</h3>
+					<p>ویرایش را روی صحنه قفل می‌کند تا یک لمس ناخواسته آهنگی را تغییر ندهد.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="10" rx="5"/><circle cx="16" cy="12" r="2"/></svg>
+					<h3>آنچه را لازم ندارید پنهان کنید</h3>
+					<p>ابزارهایی را که به کارتان نمی‌آیند خاموش کنید تا از صفحه بروند.</p>
+				</li>
+			</ul>
+		</section>
+
+		<section id="download" aria-labelledby="download-title">
+			<h2 id="download-title">دریافت Campfire</h2>
+			<p class="lead">همان برنامه روی همهٔ سکوها، و در مرورگر بدون نصب هیچ چیز.</p>
+			<div class="platforms">
+				<a data-platform="android" href="https://play.google.com/store/apps/details?id=com.pandulapeter.campfire" target="_blank" rel="noopener">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><defs><clipPath id="google-play"><path d="M4 5.5Q4 2.5 6.6 4l11.3 6.5q2.6 1.5 0 3L6.6 20Q4 21.5 4 18.5Z"/></clipPath></defs><g clip-path="url(#google-play)"><path fill="#4285F4" d="M4 2.5 12.6 12 4 21.5Z"/><path fill="#34A853" d="M4 2.5 14.2 8.4 12.6 12Z"/><path fill="#EA4335" d="M4 21.5 12.6 12l1.6 3.6Z"/><path fill="#FBBC04" d="m14.2 8.4 6.3 3.6-6.3 3.6-1.6-3.6Z"/></g></svg>
+					<span><span><strong>Android</strong>Google Play</span><small class="version"><span>نسخه</span> <bdi dir="ltr" translate="no"></bdi></small></span>
+				</a>
+				<a data-platform="ios" href="https://apps.apple.com/app/id6815160850" target="_blank" rel="noopener">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="app-store" x2="0" y2="1"><stop offset="0" stop-color="#1AC4FC"/><stop offset="1" stop-color="#1D6FF2"/></linearGradient></defs><rect width="24" height="24" rx="5.4" fill="url(#app-store)"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M10.9 6l6.5 11.3M13.1 6l-4.8 8.4m-1.1 2-.7 1.2M6 14.4h7.9m2 0H18"/></svg>
+					<span><span><strong>iOS و iPadOS</strong>App Store</span><small class="version"><span>نسخه</span> <bdi dir="ltr" translate="no"></bdi></small></span>
+				</a>
+				<a data-platform="web" href="../app/" target="_blank" rel="noopener">
+					<img src="../assets/icon.svg?v=8ba29e56" width="40" height="40" alt="">
+					<span><span><strong>مرورگر</strong>بدون نصب</span><small class="version"><span>نسخه</span> <bdi dir="ltr" translate="no"></bdi></small></span>
+				</a>
+				<a data-platform="windows" href="https://apps.microsoft.com/detail/9MSR62F288M1" target="_blank" rel="noopener">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="#8A8886" stroke-width="1.6" d="M8.5 7.5V6a3.5 3.5 0 0 1 7 0v1.5"/><rect x="2.8" y="7" width="18.4" height="15" rx="2.4" fill="#F3F2F1" stroke="#C8C6C4" stroke-width=".8"/><path fill="#F25022" d="M7.6 10.2h4v4h-4z"/><path fill="#7FBA00" d="M12.4 10.2h4v4h-4z"/><path fill="#00A4EF" d="M7.6 15h4v4h-4z"/><path fill="#FFB900" d="M12.4 15h4v4h-4z"/></svg>
+					<span><span><strong>Windows</strong>Microsoft Store</span><small class="version"><span>نسخه</span> <bdi dir="ltr" translate="no"></bdi></small></span>
+				</a>
+				<a data-platform="macos" href="https://apps.apple.com/app/id6815160850" target="_blank" rel="noopener">
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5.4" fill="url(#app-store)"/><path fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" d="M10.9 6l6.5 11.3M13.1 6l-4.8 8.4m-1.1 2-.7 1.2M6 14.4h7.9m2 0H18"/></svg>
+					<span><span><strong>macOS</strong>Mac App Store</span><small class="version"><span>نسخه</span> <bdi dir="ltr" translate="no"></bdi></small></span>
+				</a>
+				<a data-platform="linux" href="https://github.com/pandulapeter/campfire/releases/latest" target="_blank" rel="noopener">
+					<svg class="github" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+					<span><span><strong>Linux</strong>GitHub</span><small class="version"><span>نسخه</span> <bdi dir="ltr" translate="no"></bdi></small></span>
+				</a>
+			</div>
+		</section>
+		</div>
+	</main>
+
+	<footer class="site-footer">
+		<div class="coffee">
+			<a href="https://pandulapeter.com" target="_blank" rel="noopener" aria-label="وب‌سایت Péter Pandula"><img src="../assets/peter.webp?v=70634f3d" width="480" height="480" loading="lazy" alt="Péter روی صحنه، در حال نواختن گیتار الکتریک."></a>
+			<div>
+				<h2>آتش را روشن نگه دارید</h2>
+				<p>سلام، من Péter هستم. Campfire همان برنامه‌ای است که دلم می‌خواست روی پایهٔ نت خودم باشد، و سال‌هاست که با عشق رویش کار می‌کنم. رایگان و <a href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener">متن‌باز</a> است و همین‌طور هم می‌ماند. اگر روی پایهٔ نت شما هم جایی برای خودش باز کرده، یک قهوه کمکم می‌کند ادامه بدهم.</p>
+			</div>
+			<a class="button" href="https://buymeacoffee.com/pandulapeter" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V8Zm13 1h1.5a2.5 2.5 0 0 1 0 5H17M8 2.5v2.5M11 2.5v2.5M14 2.5v2.5"/></svg>یک قهوه مهمانم کنید</a>
+		</div>
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<nav aria-label="پانویس">
+				<a href="support/">پشتیبانی</a>
+				<a href="privacy/">حریم خصوصی</a>
+				<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>کد منبع</a>
+			</nav>
+			<ul class="language-links" translate="no" aria-label="زبان">
+				<li><a href="../" hreflang="en" lang="en">English</a></li>
+				<li><a href="../cs/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../de/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../el/" hreflang="el" lang="el">Ελληνικά</a></li>
+				<li><a href="../es/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="./" hreflang="fa" lang="fa" aria-current="true">فارسی</a></li>
+				<li><a href="../fr/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../he/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../hu/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../it/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../nl/" hreflang="nl" lang="nl">Nederlands</a></li>
+				<li><a href="../pl/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../pt/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../ro/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../sk/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="../uk/" hreflang="uk" lang="uk">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+<!-- The one picture in the tour's screens, the page of the PDF export, kept here so that each language's page names its own. It is fetched once its chapter is being read, not with the page. -->
+<template id="tour-export"><img src="../assets/screenshots/fa/page-export.webp?v=3f7971b8" width="800" height="1137" alt="" loading="lazy"></template>
+<!-- The words the tour puts around its device, kept here so that localize.py translates them with the page. tour.js reads them by name and fills in what stands in braces. -->
+<template id="tour-words">
+	<span data-word="source-web">یک سایت آکورد</span>
+	<span data-word="source-clip">متنی که کپی کرده‌اید</span>
+	<span data-word="source-doc">یک فایل PDF</span>
+	<span data-word="source-cho">یک فایل ChordPro</span>
+	<span data-word="source-backup">نسخهٔ پشتیبان برنامه‌ای دیگر</span>
+	<span data-word="source-phone">گوشی شما، از راه Dropbox</span>
+	<span data-word="backup-file">نسخهٔ پشتیبان SongbookPro · {songs} آهنگ · 1 فهرست اجرا</span>
+	<span data-word="copied-text">متن آهنگ کپی شد</span>
+	<span data-word="copied-url">نشانی سایت کپی شد</span>
+	<span data-word="notes">یادداشت‌ها</span>
+	<span data-word="drag">آکوردها را بکشید</span>
+	<span data-word="transpose">تغییر گام</span>
+	<span data-word="written-in">گام اصلی: {key}</span>
+	<span data-word="as-written">همان‌طور که نوشته شده</span>
+	<span data-word="chords-as">نام‌گذاری آکوردها</span>
+	<span data-word="notation-standard">حروف</span>
+	<span data-word="notation-german">آلمانی</span>
+	<span data-word="notation-latin">لاتین</span>
+	<span data-word="notation-nashville">نشویل</span>
+	<span data-word="notation-roman">رومی</span>
+	<span data-word="notation-sargam">سرگم</span>
+	<span data-word="scales-fit">گام‌های مناسب این آهنگ</span>
+	<span data-word="reference-pitch">زیر و بمی مرجع</span>
+	<span data-word="style-count">{style} · {n} از {total} در {time}</span>
+	<span data-word="play">پخش</span>
+	<span data-word="stop">توقف</span>
+	<span data-word="columns-fit">هر چند ستون که جا شود</span>
+	<span data-word="columns-fewer">ستون‌های کمتر و بزرگ‌تر</span>
+	<span data-word="smaller">متن کوچک‌تر</span>
+	<span data-word="larger">متن بزرگ‌تر</span>
+	<span data-word="transpose-down">تغییر گام به پایین</span>
+	<span data-word="transpose-up">تغییر گام به بالا</span>
+	<span data-word="slower">آهسته‌تر</span>
+	<span data-word="faster">تندتر</span>
+	<span data-word="pitch-lower">پایین آوردن زیر و بمی مرجع</span>
+	<span data-word="pitch-higher">بالا بردن زیر و بمی مرجع</span>
+	<span data-word="style-previous">سبک قبلی</span>
+	<span data-word="style-next">سبک بعدی</span>
+	<span data-word="times-fewer">دفعات پخش کمتر</span>
+	<span data-word="times-more">دفعات پخش بیشتر</span>
+	<span data-word="sync-try">ذخیره کنید، گوشی هم به‌روز می‌شود</span>
+	<span data-word="metronome-start">شروع مترونوم</span>
+	<span data-word="metronome-stop">توقف مترونوم</span>
+</template>
+<script src="../assets/tour-data.js?v=f02270c0"></script>
+<script src="../assets/fa/tour-words.js?v=f0bab93e"></script>
+<script src="../assets/tour-staves.js?v=070d3919"></script>
+<script src="../assets/tour-ui.js?v=277d6efb"></script>
+<script src="../assets/tour.js?v=bb1508f2"></script>
+<script src="../assets/home.js?v=a5589312"></script>
+</body>
+</html>

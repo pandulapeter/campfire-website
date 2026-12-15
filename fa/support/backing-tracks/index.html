@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker, and the menu that stands for it and the header's links on a narrow screen, are each a
+		// <details>, closed by a click anywhere else, by one of their links, or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		// The header, the hero's devices, and the tour's device, its docks, and its loupes stay in sight or change with what
+		// is shown, so the place is never taken from them.
+		(function (d, l) {
+			var languages = ["cs", "de", "el", "en", "es", "fa", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			var still = ".site-header, .stage, .device-col, .dock, .loupe";
+			function anchors() { return [].filter.call(d.querySelectorAll(blocks), function (element) { return !element.closest(still); }); }
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = anchors();
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll(".site-header details[open]").forEach(function (open) { if (!open.contains(event.target) || event.target.closest("a")) open.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll(".site-header details[open]").forEach(function (open) { open.open = false; open.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = anchors()[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>ترک‌های همراهی – Campfire</title>
+	<meta name="description" content="چطور در Campfire آهنگ را با گروه همراه بنوازید: جدول‌های آکورد، سبک‌های همراهی، صفحهٔ همراهی و میکسر.">
+	<link rel="canonical" href="https://campfire-songbook.com/fa/support/backing-tracks/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/backing-tracks/">
+	<link rel="alternate" hreflang="el" href="https://campfire-songbook.com/el/support/backing-tracks/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/backing-tracks/">
+	<link rel="alternate" hreflang="fa" href="https://campfire-songbook.com/fa/support/backing-tracks/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/support/backing-tracks/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/support/backing-tracks/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/support/backing-tracks/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/support/backing-tracks/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/support/backing-tracks/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/support/backing-tracks/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/backing-tracks/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/support/backing-tracks/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/support/backing-tracks/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/support/backing-tracks/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/backing-tracks/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="fa_IR">
+	<meta property="og:url" content="https://campfire-songbook.com/fa/support/backing-tracks/">
+	<meta property="og:title" content="ترک‌های همراهی – Campfire">
+	<meta property="og:description" content="چطور در Campfire آهنگ را با گروه همراه بنوازید: جدول‌های آکورد، سبک‌های همراهی، صفحهٔ همراهی و میکسر.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=49d128d5">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire روی لپ‌تاپ و گوشی">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="stylesheet" href="../../../assets/site.css?v=14677ccb">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "دریافت از Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "دریافت از App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "دانلود برای Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "دانلود برای macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "دانلود برای Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">رفتن به محتوا</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../../"><img src="../../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="اصلی">
+			<a class="optional" href="../../#download">دانلود</a>
+			<a class="optional" href="../" aria-current="page">پشتیبانی</a>
+			<a class="optional" href="../../privacy/">حریم خصوصی</a>
+			<details class="languages" translate="no">
+				<summary aria-label="زبان: فارسی"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>FA</span></summary>
+				<ul>
+					<li><a href="../../../support/backing-tracks/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../../cs/support/backing-tracks/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../../de/support/backing-tracks/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../../el/support/backing-tracks/" hreflang="el" lang="el">Ελληνικά</a></li>
+					<li><a href="../../../es/support/backing-tracks/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="./" hreflang="fa" lang="fa" aria-current="true">فارسی</a></li>
+					<li><a href="../../../fr/support/backing-tracks/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../../he/support/backing-tracks/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../../hu/support/backing-tracks/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../../it/support/backing-tracks/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../../../nl/support/backing-tracks/" hreflang="nl" lang="nl">Nederlands</a></li>
+					<li><a href="../../../pl/support/backing-tracks/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../../pt/support/backing-tracks/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../../ro/support/backing-tracks/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../../sk/support/backing-tracks/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="../../../uk/support/backing-tracks/" hreflang="uk" lang="uk">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../../app/" target="_blank" rel="noopener">باز کردن نسخهٔ وب</a>
+			<a class="button small for-mobile" href="../../#download" data-native>دانلود برنامه</a>
+			<details class="menu">
+				<summary aria-label="منو"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+				<div>
+					<a href="../../#download">دانلود</a>
+					<a href="../" aria-current="page">پشتیبانی</a>
+					<a href="../../privacy/">حریم خصوصی</a>
+					<ul class="language-links" translate="no" aria-label="زبان">
+						<li><a href="../../../support/backing-tracks/" hreflang="en" lang="en">English</a></li>
+						<li><a href="../../../cs/support/backing-tracks/" hreflang="cs" lang="cs">Čeština</a></li>
+						<li><a href="../../../de/support/backing-tracks/" hreflang="de" lang="de">Deutsch</a></li>
+						<li><a href="../../../el/support/backing-tracks/" hreflang="el" lang="el">Ελληνικά</a></li>
+						<li><a href="../../../es/support/backing-tracks/" hreflang="es" lang="es">Español</a></li>
+						<li><a href="./" hreflang="fa" lang="fa" aria-current="true">فارسی</a></li>
+						<li><a href="../../../fr/support/backing-tracks/" hreflang="fr" lang="fr">Français</a></li>
+						<li><a href="../../../he/support/backing-tracks/" hreflang="he" lang="he">עברית</a></li>
+						<li><a href="../../../hu/support/backing-tracks/" hreflang="hu" lang="hu">Magyar</a></li>
+						<li><a href="../../../it/support/backing-tracks/" hreflang="it" lang="it">Italiano</a></li>
+						<li><a href="../../../nl/support/backing-tracks/" hreflang="nl" lang="nl">Nederlands</a></li>
+						<li><a href="../../../pl/support/backing-tracks/" hreflang="pl" lang="pl">Polski</a></li>
+						<li><a href="../../../pt/support/backing-tracks/" hreflang="pt" lang="pt">Português</a></li>
+						<li><a href="../../../ro/support/backing-tracks/" hreflang="ro" lang="ro">Română</a></li>
+						<li><a href="../../../sk/support/backing-tracks/" hreflang="sk" lang="sk">Slovenčina</a></li>
+						<li><a href="../../../uk/support/backing-tracks/" hreflang="uk" lang="uk">Українська</a></li>
+					</ul>
+				</div>
+			</details>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<p class="crumb"><a href="../">پشتیبانی</a></p>
+		<h1>ترک‌های همراهی</h1>
+		<p>Campfire آکوردهای آهنگ را با یک گروه همراه می‌نوازد که صدایش روی دستگاه خودتان ساخته می‌شود: درامز، باس، گیتار، کیبورد و پد. برای این کار باید آکوردها میزان به میزان در یک جدول نوشته شده باشند، و برنامه آن‌ها را با سبک همراهی‌ای که انتخاب می‌کنید می‌نوازد. ترک‌های همراهی از نسخهٔ 6.0.0 به بعد در Campfire هستند.</p>
+		<figure class="shot">
+			<div class="tablet"><div class="frame"><picture class="screen">
+				<source srcset="../../../assets/screenshots/fa/tablet-song-dark.webp?v=7d4183c2" media="(prefers-color-scheme: dark)">
+				<img src="../../../assets/screenshots/fa/tablet-song-light.webp?v=635bfaa4" width="1200" height="900" alt="یک آهنگ روی iPad: مقدمهٔ آن جدولی از آکوردهاست، با دکمهٔ پخش و نام سبک همراهی در کنارش.">
+			</picture></div></div>
+			<figcaption>مقدمه یک جدول است، با دکمهٔ پخش و سبک همراهی‌اش در کنار نامش.</figcaption>
+		</figure>
+
+		<h2 id="grid">جدول آکورد بسازید</h2>
+		<ul>
+			<li><em>جدول از آکوردها</em>، در نمای <em>دیداری</em> ویرایشگر، از آکوردهایی که از قبل بالای شعر هستند جدول می‌سازد.</li>
+			<li><em>افزودن میزان‌ها</em>، در همان نما، جدولی خالی باز می‌کند تا میزان به میزان پرش کنید.</li>
+			<li>در صفحهٔ آهنگ، اگر آهنگ آکورد داشته باشد ولی جدول نداشته باشد، برگه‌ای که با لمس تمپو باز می‌شود پیشنهاد می‌دهد از آکوردها همراهی بسازد و <em>جدول از آکوردها</em> را باز می‌کند.</li>
+			<li>در نمای <em>متنی</em>، جدول این‌طور نوشته می‌شود:</li>
+		</ul>
+		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
+|: G . . . | C . . . | G . . . | D . . . :|
+{end_of_grid}</code></pre>
+		<p>خانه‌های هر میزان آن را به قسمت‌های مساوی تقسیم می‌کنند، <code>.</code> آکورد پیش از خود را ادامه می‌دهد و <code>|:</code> و <code>:|</code> آنچه را میانشان است تکرار می‌کنند. بقیه را در <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">مرجع جدول در ChordPro</a> بخوانید.</p>
+
+		<h2 id="play">پخشش کنید</h2>
+		<p>در صفحهٔ آهنگ، دکمهٔ پخش کنار جدول را لمس کنید. گروه از همان بخش وارد می‌شود و تا پایان آهنگ می‌نوازد، میزانی که نواخته می‌شود روشن می‌شود و صفحه هم همراه آن پیش می‌رود. تا وقتی هیچ میزانی آکورد نداشته باشد، چیزی برای نواختن نیست و برنامه هم همین را می‌گوید.</p>
+
+		<h2 id="style">سبک همراهی را انتخاب کنید</h2>
+		<p>نام کنار دکمهٔ پخش، سبک همراهی آن بخش است. آن را لمس کنید تا سبک‌های همراهی آهنگ را ببینید: یکی را برای بخش انتخاب کنید، یا یکی را با <em>ویرایش سبک</em> باز کنید تا در یک برگه تغییرش دهید؛ اگر همراهی در حال پخش باشد، از خط میزان بعدی با همان سبک ادامه می‌یابد. <em>سبک تازه</em> سبکی را <em>از صفر</em> یا از یک نقطهٔ شروع می‌سازد:</p>
+		<ul>
+			<li><em>داخلی</em>: 21 سبک در 4/4، 3/4 و 6/8، از بوم‌چاک و بلوگرس تا رگی، سوئینگ و بوسانووا.</li>
+			<li><em>مال شما</em>: سبک‌هایی که در صفحهٔ همراهی ذخیره کرده‌اید. منوی هر ردیف، نام سبک را عوض یا آن را حذف می‌کند؛ آهنگ‌هایی که با آن نواخته می‌شوند نسخهٔ خودشان را نگه می‌دارند.</li>
+			<li><em>از آهنگ‌ها</em>: سبک‌های آهنگ‌های دیگر کتابخانهٔ شما.</li>
+		</ul>
+		<p>بخشی که سبک خودش را ندارد با سبک آهنگ نواخته می‌شود، و آهنگی که سبکی ندارد با سبک خودکار میزان‌نمای خودش، که در ویرایشگر <em>خودکار</em> نام دارد.</p>
+
+		<h2 id="sung">بند را روی یک جدول بنوازید</h2>
+		<p>بند یا ترجیع‌بند وقتی همراهی دارد که روی میزان‌های یک جدول نواخته شود: آن میزان‌ها در جای همان بخش نواخته می‌شوند و آکوردهای بالای شعر با شنیده شدنشان روشن می‌شوند. در نمای <em>دیداری</em> ویرایشگر، در برگهٔ هر بخش، زیر <em>نواخته روی</em>، میزان‌ها، تعداد دفعات نواختنشان و سبک بخش را انتخاب می‌کنید، و <em>میزان‌های تازه از آکوردهای این بخش</em> همین میزان‌ها را برایتان می‌سازد.</p>
+		<p>برای اینکه میزان‌های یک جدول پنهان بمانند، گزینهٔ <em>نمایش در آهنگ</em> آن را خاموش کنید. از آن پس فقط زیر بخش‌هایی نواخته می‌شوند که روی آن‌ها اجرا می‌شوند.</p>
+
+		<h2 id="backing-screen">صفحهٔ همراهی</h2>
+		<p>صفحهٔ همراهی برای ساختن سبک همراهی و امتحان کردن آکوردهاست، بی‌آنکه آهنگی در کار باشد. همان‌طور که ویرایش می‌کنید پیوسته تکرار می‌شود و هر تغییر از ضرب بعدی شنیده می‌شود.</p>
+		<figure class="shot">
+			<div class="tablet"><div class="frame"><picture class="screen">
+				<source srcset="../../../assets/screenshots/fa/tablet-backing-dark.webp?v=971fca89" media="(prefers-color-scheme: dark)">
+				<img src="../../../assets/screenshots/fa/tablet-backing-light.webp?v=356ded52" width="1200" height="900" loading="lazy" alt="صفحهٔ همراهی روی iPad: جدول قدم‌ها با یک ردیف برای هر ساز، و چارت آکوردها زیر آن.">
+			</picture></div></div>
+			<figcaption>یک سبک به شکل جدول قدم‌ها، بالای چارت آکوردهایی که می‌نوازد.</figcaption>
+		</figure>
+		<ul>
+			<li>هر ردیف جدول قدم‌ها یک ترک است، با ساز خودش و گزینه‌های <em>بی‌صدا</em>، <em>تک‌نوازی</em> و <em>سطح</em>.</li>
+			<li>مقداری را از نوار بالای جدول انتخاب کنید تا با لمس هر قدم در آن نوشته شود؛ لمس دوم آن را دوباره به سکوت برمی‌گرداند. با لمس طولانی یا کلیک راست می‌توانید هر مقداری را برای یک قدم انتخاب کنید: سکوت، ضربه، ضربهٔ تأکیددار، یکی از نت‌های آکورد (ریشه، دوم تا هفتم، یا اکتاو)، کل آکورد به‌صورت ضربه‌ای یا کشیده، یا کشش.</li>
+			<li>گزینهٔ <em>قدم‌ها</em> در هر ترک، مقدار انتخابی را روی همهٔ قدم‌ها یا روی همهٔ ضرب‌ها می‌گذارد، یا همهٔ قدم‌ها را پاک می‌کند.</li>
+			<li>هر الگو 1 تا 8 میزان دارد و از سیاه، چنگ، سه‌تایی یا دولاچنگ ساخته می‌شود، صاف یا با سوئینگ.</li>
+			<li>چارت فهرستی از بخش‌های نام‌دار است که هر کدام میزان‌ها و سبک خودش را دارد. <em>جایگزینی…</em> چارت یکی از آهنگ‌های کتابخانه‌تان را به‌جای آن می‌گذارد، با بخش‌هایی که علامت می‌زنید؛ آهنگی با میزان‌نمای متفاوت هم در فهرست هست، اما تا میزان‌نما را تغییر ندهید نمی‌توانید آن را بیاورید.</li>
+			<li>نمای <em>متنی</em> همهٔ این‌ها را به شکل ChordPro نشان می‌دهد: سبک روی نواری رنگی، چارت زیر آن، و میان‌برهایی برای آنچه در هر کدام به کار می‌رود.</li>
+			<li><em>ذخیره به‌عنوان سبک تازه…</em> سبک را در کتابخانه‌تان نگه می‌دارد و <em>ذخیره به‌عنوان آهنگ…</em> آهنگی تازه را با آن آغاز می‌کند. در حالت <em>فقط خواندنی</em> این دو گزینه نیستند.</li>
+		</ul>
+
+		<h2 id="mixer">میکسر</h2>
+		<p>زبانهٔ <em>همراهی</em> در تنظیمات برای درامز، باس، سازهای زهی زخمه‌ای، پد و کیبورد هر کدام یک کلید روشن و خاموش و یک تنظیم بلندی صدا دارد، تا بتوانید بخشی را که خودتان می‌نوازید کنار بگذارید. شمارش آغاز هم همان‌جا تنظیم می‌شود. تنظیمات میکسر برای هر دستگاه جداست.</p>
+
+		<h2 id="storage">در فایل آهنگ</h2>
+		<p>همراهی در فایل خود آهنگ ذخیره می‌شود؛ پس همراه آهنگ همگام‌سازی و هم‌رسانی می‌شود و در خروجی آن هم هست، و برنامه‌های دیگر ChordPro آن را نادیده می‌گیرند. <a href="../backing-format/">مرجع قالب همراهی</a> همهٔ خط‌های آن را شرح می‌دهد.</p>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<nav aria-label="پانویس">
+				<a href="../">پشتیبانی</a>
+				<a href="../../privacy/">حریم خصوصی</a>
+				<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>کد منبع</a>
+			</nav>
+			<ul class="language-links" translate="no" aria-label="زبان">
+				<li><a href="../../../support/backing-tracks/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../../cs/support/backing-tracks/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../../de/support/backing-tracks/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../../el/support/backing-tracks/" hreflang="el" lang="el">Ελληνικά</a></li>
+				<li><a href="../../../es/support/backing-tracks/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="./" hreflang="fa" lang="fa" aria-current="true">فارسی</a></li>
+				<li><a href="../../../fr/support/backing-tracks/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../../he/support/backing-tracks/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../../hu/support/backing-tracks/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../../it/support/backing-tracks/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../../../nl/support/backing-tracks/" hreflang="nl" lang="nl">Nederlands</a></li>
+				<li><a href="../../../pl/support/backing-tracks/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../../pt/support/backing-tracks/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../../ro/support/backing-tracks/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../../sk/support/backing-tracks/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="../../../uk/support/backing-tracks/" hreflang="uk" lang="uk">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>
