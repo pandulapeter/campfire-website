@@ -1,10 +1,9 @@
 /* The colors are the app's own (CampfireColorScheme.kt in the app's repository): a lavender paper in the light scheme,
    a violet night in the dark one, purple for the interface and orange for the chords. */
 
-/* The fonts are cut down to the Latin letters, punctuation and arrows, and compressed as WOFF2. Hebrew, which Inter and
-   JetBrains Mono lack, is drawn in Noto Sans Hebrew, as in the app, cut down to the Hebrew letters and points; its
-   unicode-range keeps a page with no Hebrew in it from downloading it. Cyrillic and Greek, which both have, are cut
-   into faces of their own, with a unicode-range of their own for the same reason. */
+/* The fonts are cut down to the Latin letters, punctuation and arrows, and compressed as WOFF2. Cyrillic,
+   Greek, Hebrew, and the Arabic script, which the app's own files hold too, are cut into faces of their own, each with
+   a unicode-range that keeps a page with none of its letters from downloading it. */
 @font-face { font-family: Inter; src: url("fonts/inter_regular.woff2?v=0b354d6b") format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Inter; src: url("fonts/inter_bold.woff2?v=676dbe48") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular.woff2?v=05f8eec0") format("woff2"); font-weight: 400; font-display: swap; }
@@ -17,8 +16,14 @@
 @font-face { font-family: Inter; src: url("fonts/inter_bold_greek.woff2?v=7edc690b") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0370-03FF; }
 @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular_greek.woff2?v=72dd9da0") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0370-03FF; }
 @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold_greek.woff2?v=57909506") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0370-03FF; }
-@font-face { font-family: "Noto Sans Hebrew"; src: url("fonts/noto_sans_hebrew_regular.woff2?v=5bf74a22") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
-@font-face { font-family: "Noto Sans Hebrew"; src: url("fonts/noto_sans_hebrew_bold.woff2?v=43803ef7") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+@font-face { font-family: Inter; src: url("fonts/inter_regular_hebrew.woff2?v=b9ededb2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+@font-face { font-family: Inter; src: url("fonts/inter_bold_hebrew.woff2?v=c1720b7d") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular_hebrew.woff2?v=d8483620") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold_hebrew.woff2?v=bf118e79") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+@font-face { font-family: Inter; src: url("fonts/inter_regular_arabic.woff2?v=7720f97a") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Inter; src: url("fonts/inter_bold_arabic.woff2?v=3d042a51") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular_arabic.woff2?v=c7868c76") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold_arabic.woff2?v=a80efff3") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC; }
 /* abc2svg's music font, cut down to the symbols the tour's staves use, which are drawn with nothing in their place
    until it is there. */
 @font-face { font-family: "abc2svg music"; src: url("fonts/abc2svg_music.woff2?v=88e85d9e") format("woff2"); font-display: block; }
@@ -39,8 +44,8 @@
 	--outline-variant: #C9C3D9;
 	--chord: #A04F03;
 	--band: #E9E1FC;
-	--sans: Inter, "Noto Sans Hebrew", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-	--mono: "JetBrains Mono", "Noto Sans Hebrew", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+	--sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {

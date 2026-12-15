@@ -36,7 +36,7 @@ s/index.html          the landing page of a shared song or setlist link, see Sha
 .well-known/          assetlinks.json and apple-app-site-association, which let the Android and iOS apps open those links
 assets/site.css       the one stylesheet every page shares
 assets/home.js        the placeholder of a hero screenshot that is missing, and the versions of the download section
-assets/fonts/         Inter, JetBrains Mono, and Noto Sans Hebrew, the fonts the app itself uses, as WOFF2 cut down to Latin, Cyrillic, Greek, and Hebrew, and abc2svg's music font, with their licenses
+assets/fonts/         Inter and JetBrains Mono, the app's own files with the Hebrew and Arabic scripts merged into them, as WOFF2 cut down to Latin, Cyrillic, Greek, Hebrew, and Arabic, and abc2svg's music font, with their licenses
 assets/screenshots/   the screenshots of the hero's three devices and of the Backing screen for the help pages, in a light and a dark version, and the page of the tour's PDF export, those of the other languages in a folder per language
 assets/icon.svg       the app icon, for the header and the browser tab
 assets/peter.webp     the photo of the author in the donation card, cropped square to 480 × 480
@@ -64,17 +64,6 @@ pyftsubset inter_regular.ttf --unicodes="U+0000-017F,U+0218-021B,U+2000-206F,U+2
     --layout-features='*' --flavor=woff2 --output-file=inter_regular.woff2
 ```
 
-Hebrew, which neither has, is drawn in Noto Sans Hebrew, as in the app (`ScriptFaces.kt`). The app bundles only its regular
-weight, so both weights are cut from the unhinted static instances of the
-[notofonts release](https://github.com/notofonts/hebrew/releases), to the ranges the app keeps:
-
-```
-pyftsubset NotoSansHebrew-Regular.ttf --unicodes="U+0590-05FF,U+FB1D-FB4F" --layout-features='*' --no-hinting \
-    --flavor=woff2 --output-file=noto_sans_hebrew_regular.woff2
-```
-
-The stylesheet names it after Inter, with the same ranges as its `unicode-range`, so a page with no Hebrew never downloads it.
-
 Cyrillic, which Inter and JetBrains Mono both have, is cut from the same TTF files into faces of its own (`*_cyrillic.woff2`),
 declared under the same family names with the same ranges as their `unicode-range`, so only a page with Cyrillic in it
 (Ukrainian's) downloads them:
@@ -91,6 +80,19 @@ modern language does without:
 pyftsubset inter_regular.ttf --unicodes="U+0370-03FF" --layout-features='*' --flavor=woff2 \
     --output-file=inter_regular_greek.woff2
 ```
+
+Hebrew and the Arabic script, which Persian is written in, come from the same files: the app merges Noto Sans Hebrew's
+and Vazirmatn's letters into its Inter and JetBrains Mono (`tools/fonts/script_faces.py` in its repository). They are cut
+the same way into `*_hebrew.woff2` and `*_arabic.woff2`, the latter with the zero-width joiners Persian spells words with:
+
+```
+pyftsubset inter_regular.ttf --unicodes="U+0590-05FF,U+FB1D-FB4F" --layout-features='*' --flavor=woff2 \
+    --output-file=inter_regular_hebrew.woff2
+pyftsubset inter_regular.ttf --unicodes="U+0600-06FF,U+200C-200D,U+FB50-FDFF,U+FE70-FEFC" --layout-features='*' \
+    --flavor=woff2 --output-file=inter_regular_arabic.woff2
+```
+
+The cuts are made again whenever the app's files change, so that the site is always set in the fonts of the app.
 
 Every visitor is offered two versions first: on Android, iOS, and iPadOS the app from the store, then the web app; on
 Windows, macOS, and Linux the web app, then the app for that system. A short script in the head of `index.html`, `privacy/`,
@@ -303,6 +305,6 @@ git config core.hooksPath .githooks
 
 ## Credits
 
-The store badges are copies of the ones in `documentation/images` in the app's repository. Inter, JetBrains Mono, Noto Sans Hebrew, and abc2svg's
+The store badges are copies of the ones in `documentation/images` in the app's repository. Inter, JetBrains Mono, Noto Sans Hebrew, Vazirmatn, and abc2svg's
 music font are licensed under the SIL Open Font License 1.1, included next to them. The name Campfire and the app icon belong to
 [Péter Pandula](https://pandulapeter.com), as described in the app's repository.
