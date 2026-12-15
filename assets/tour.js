@@ -909,10 +909,11 @@ function qrSVG(text) {
 		clip.style.marginInlineStart = "calc(var(--u) * " + (side - 12).toFixed(1) + ")";
 	}
 	// A page with room to spare stands as one block, 45% of the room above it (SectionGrid.kt), since exact centering reads low.
+	// The rectangles are measured as drawn, scaled down while the laptop is on its way out of the hero, and the room is not.
 	function pageDrop() {
-		var box = cols.getBoundingClientRect(), from = (cols.clientWidth + gapOf()) * page, to = from + cols.clientWidth, bottom = 0;
+		var box = cols.getBoundingClientRect(), k = box.width / cols.offsetWidth || 1, from = (cols.clientWidth + gapOf()) * page, to = from + cols.clientWidth, bottom = 0;
 		[].forEach.call(cols.querySelectorAll(".sv-sec"), function (sec) {
-			[].forEach.call(sec.getClientRects(), function (r) { var x = (r.left + r.right) / 2 - box.left; if (x >= from && x <= to && r.height) bottom = Math.max(bottom, r.bottom - box.top); });
+			[].forEach.call(sec.getClientRects(), function (r) { var x = ((r.left + r.right) / 2 - box.left) / k; if (x >= from && x <= to && r.height) bottom = Math.max(bottom, (r.bottom - box.top) / k); });
 		});
 		var spare = cols.clientHeight - bottom;
 		return bottom && spare > 12 ? Math.round(spare * 0.45) : 0;
@@ -1158,6 +1159,9 @@ function qrSVG(text) {
 	}
 	// The device scales and slides as chapters change: keep the ring and the phone on their targets until it settles.
 	if (window.ResizeObserver) new ResizeObserver(function () { placeLoupe(); placeSync(); }).observe(screen);
+	// The song is laid out for the size its page has, which the device reaches only once it has changed its shape.
+	var pageWatch = null;
+	if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(pageWatch); pageWatch = setTimeout(showPage, 80); }).observe(sv);
 	device.addEventListener("transitionend", function () { placeLoupe(); placeSync(); });
 	screen.addEventListener("transitionend", function () { placeLoupe(); placeSync(); });
 	var wirePath = "", rtl = getComputedStyle(d.documentElement).direction === "rtl";
