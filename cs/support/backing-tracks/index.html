@@ -212,9 +212,10 @@
 
 		<h2 id="grid">Přidej akordovou mřížku</h2>
 		<ul>
-			<li><em>Akordy z písně</em> v panelu <em>Vizuálně</em> v editoru vytvoří mřížku z akordů, které už jsou nad textem.</li>
-			<li><em>Přidat takty</em> ve stejném panelu založí prázdnou mřížku, kterou vyplníš takt po taktu.</li>
-			<li>Na obrazovce písně nabídne panel tempa písni s akordy, ale bez mřížky, doprovod vytvořený z nich: otevře <em>Akordy z písně</em>.</li>
+			<li><em>Přidat doprovod</em> pod názvem sloky nebo refrénu v panelu <em>Vizuálně</em> v editoru vytvoří mřížku z akordů, které už jsou nad textem. Mřížka zůstane v písni skrytá a hrají se na ni i ostatní části se stejnými akordy.</li>
+			<li><em>Přidat doprovod ke každé části</em> to udělá pro celou píseň najednou. Nabízí se tamtéž, dokud má píseň akordy, ale žádnou mřížku.</li>
+			<li>Také na obrazovce písně má panel tempa pro takovou píseň volbu <em>Přidat doprovod</em>: otevře editor s doprovodem přidaným ke všem částem, který stačí zkontrolovat a uložit.</li>
+			<li><em>Takty</em> v nabídce <em>Přidat</em> ve stejném panelu založí prázdnou mřížku, kterou vyplníš takt po taktu.</li>
 			<li>V panelu <em>Text</em> se mřížka zapisuje takto:</li>
 		</ul>
 		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
@@ -223,7 +224,7 @@
 		<p>Buňky taktu ho dělí rovnoměrně, <code>.</code> nechá předchozí akord znít dál a <code>|:</code> a <code>:|</code> opakují to, co je mezi nimi. Zbytek najdeš v <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">přehledu mřížek ChordPro</a>.</p>
 
 		<h2 id="play">Přehraj ji</h2>
-		<p>Na obrazovce písně klepni na tlačítko přehrávání vedle mřížky. Kapela nastoupí od té části a hraje až do konce písně, právě hraný takt se rozsvítí a stránka se posouvá s hudbou. Dokud žádný takt neobsahuje akord, není co hrát, a aplikace to oznámí.</p>
+		<p>Na obrazovce písně klepni na tlačítko přehrávání vedle názvu části. Kapela nastoupí od té části a hraje až do konce písně, právě hraný takt se rozsvítí a stránka se posouvá s hudbou. Dokud žádný takt neobsahuje akord, není co hrát, a aplikace to oznámí.</p>
 
 		<h2 id="style">Vyber styl doprovodu</h2>
 		<p>Název vedle tlačítka přehrávání je styl doprovodu části. Klepnutím na něj zobrazíš styly doprovodu písně: vyber jeden pro tuto část, nebo ho otevři přes <em>Upravit styl</em> a změň ho v panelu, kde doprovod, který už hraje, pokračuje se změnami od další taktové čáry. <em>Nový styl</em> založí styl <em>Od nuly</em> nebo z výchozího bodu:</p>
@@ -235,7 +236,7 @@
 		<p>Část bez vlastního stylu hraje styl písně a píseň bez stylu hraje automatický styl svého taktového označení, v editoru nazvaný <em>Automatický</em>.</p>
 
 		<h2 id="sung">Hraj sloku na mřížku</h2>
-		<p>Sloka nebo refrén dostane doprovod tak, že se hraje na takty mřížky: ty zazní na místě té části a akordy nad textem se rozsvěcují, jak znějí. V panelu <em>Vizuálně</em> v editoru se v nabídce každé části vybírají takty v poli <em>Hraje se na</em>, kolikrát zazní a styl části, a <em>Vlastní takty</em> je vytvoří z akordů části.</p>
+		<p>Sloka nebo refrén dostane doprovod tak, že se hraje na takty mřížky: ty zazní na místě té části a akordy nad textem se rozsvěcují, jak znějí. V panelu <em>Vizuálně</em> v editoru použije <em>Přidat doprovod</em> takty, které obsahují akordy části. Když je z čeho vybírat, vypíše je a za nimi <em>Nové takty z akordů této části</em> a takty s podobnými akordy. Tužka vedle názvu části otevře její nabídku, kde v poli <em>Hraje se na</em> změníš takty a také to, kolikrát zazní. Styl části vybereš ze štítku vedle jejího tlačítka přehrávání.</p>
 		<p>Vypni u mřížky <em>Zobrazit v písni</em>, aby její takty zůstaly skryté. Pak hrají jen pod částmi, které se na ně hrají.</p>
 
 		<h2 id="backing-screen">Obrazovka Doprovod</h2>
@@ -252,9 +253,9 @@
 			<li>Vyber hodnotu na liště nad mřížkou a klepnutím ji zapíšeš do kroku; druhé klepnutí z něj znovu udělá pauzu. Dlouhým stisknutím nebo kliknutím pravým tlačítkem vybereš pro jeden krok libovolnou hodnotu: pauzu, úder, akcent, jeden tón akordu (základní tón, sekundu až septimu nebo oktávu), celý akord zahraný nebo držený, nebo držení.</li>
 			<li><em>Kroky</em> u stopy dají její hodnotu na každý krok nebo na každou dobu, nebo vymažou všechny kroky.</li>
 			<li>Vzor má 1 až 8 taktů čtvrťových not, osmin, triol nebo šestnáctin, rovně nebo se swingem.</li>
-			<li>Akordy jsou seznam pojmenovaných částí s takty, každá má vlastní styl. <em>Z písně…</em> převezme akordy písně z tvé knihovny, a to části, které zaškrtneš; píseň v jiném taktovém označení je v seznamu také, ale převzít ji jde až poté, co ho změníš.</li>
+			<li>Akordy jsou seznam pojmenovaných částí s takty, každá má vlastní styl. <em>Nahradit…</em> převezme běžný akordový postup, například dvanáctitaktové blues, nebo akordy písně z tvé knihovny, a to části, které zaškrtneš; píseň v jiném taktovém označení je v seznamu také, ale převzít ji jde až poté, co ho změníš.</li>
 			<li>Zobrazení <em>Text</em> ukáže celek jako ChordPro: styl na podbarveném pruhu, pod ním akordy a zkratky pro to, co každý z nich používá.</li>
-			<li><em>Uložit jako nový…</em> uloží styl do tvé knihovny a <em>Uložit jako píseň…</em> z něj založí píseň. V režimu <em>Jen pro čtení</em> tyto volby chybí.</li>
+			<li><em>Uložit jako nový styl…</em> uloží styl do tvé knihovny a <em>Uložit jako píseň…</em> z něj založí píseň. V režimu <em>Jen pro čtení</em> tyto volby chybí.</li>
 		</ul>
 
 		<h2 id="mixer">Mixážní pult</h2>

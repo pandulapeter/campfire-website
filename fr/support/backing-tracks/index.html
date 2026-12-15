@@ -212,9 +212,10 @@
 
 		<h2 id="grid">Ajouter une grille d’accords</h2>
 		<ul>
-			<li><em>Grille à partir des accords</em>, dans le volet <em>Visuel</em> de l’éditeur, crée une grille à partir des accords déjà placés au-dessus des paroles.</li>
-			<li><em>Ajouter des mesures</em>, dans le même volet, commence une grille vide à remplir mesure par mesure.</li>
-			<li>Sur l’écran de la chanson, la feuille de la puce du tempo propose à une chanson qui a des accords mais pas de grille un accompagnement tiré de ces accords, qui ouvre <em>Grille à partir des accords</em>.</li>
+			<li><em>Ajouter un accompagnement</em>, sous le nom d’un couplet ou d’un refrain dans le volet <em>Visuel</em> de l’éditeur, crée une grille à partir des accords déjà placés au-dessus de ses paroles. La grille reste masquée dans la chanson, et les autres sections qui ont les mêmes accords sont jouées dessus elles aussi.</li>
+			<li><em>Ajouter un accompagnement à chaque section</em>, proposé au même endroit tant qu’une chanson a des accords mais pas de grille, le fait pour toute la chanson d’un coup.</li>
+			<li>Sur l’écran de la chanson, la feuille de la puce du tempo a aussi <em>Ajouter un accompagnement</em> pour une telle chanson : l’éditeur s’ouvre avec l’accompagnement de chaque section déjà ajouté, à relire et à enregistrer.</li>
+			<li><em>Mesures</em>, dans le menu <em>Ajouter</em> du même volet, commence une grille vide à remplir mesure par mesure.</li>
 			<li>Dans le volet <em>Texte</em>, une grille se saisit comme ceci :</li>
 		</ul>
 		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
@@ -223,7 +224,7 @@
 		<p>Les cases d’une mesure la divisent en parts égales, un <code>.</code> prolonge l’accord qui le précède, et <code>|:</code> et <code>:|</code> répètent ce qui se trouve entre eux. La <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">référence des grilles de ChordPro</a> donne le reste.</p>
 
 		<h2 id="play">Lancer la lecture</h2>
-		<p>Touche le bouton de lecture à côté d’une grille sur l’écran de la chanson. Le groupe démarre à cette section et joue jusqu’à la fin de la chanson, la mesure en cours de lecture s’allume et la page suit. Tant qu’aucune mesure ne contient d’accord, il n’y a rien à jouer, et l’app le dit.</p>
+		<p>Touche le bouton de lecture à côté du nom d’une section sur l’écran de la chanson. Le groupe démarre à cette section et joue jusqu’à la fin de la chanson, la mesure en cours de lecture s’allume et la page suit. Tant qu’aucune mesure ne contient d’accord, il n’y a rien à jouer, et l’app le dit.</p>
 
 		<h2 id="style">Choisir un style d’accompagnement</h2>
 		<p>Le nom à côté du bouton de lecture est le style d’accompagnement de la section. Touche-le pour voir les styles d’accompagnement de la chanson : choisis-en un pour la section, ou ouvre-en un avec <em>Modifier le style</em> pour le changer dans une feuille, où un accompagnement déjà en cours continue dans ce style dès la barre de mesure suivante. <em>Nouveau style</em> en commence un <em>À partir de zéro</em> ou depuis un point de départ :</p>
@@ -235,7 +236,7 @@
 		<p>Une section sans style propre joue celui de la chanson, et une chanson qui n’en a aucun joue le style automatique de sa signature rythmique, nommé <em>Automatique</em> dans l’éditeur.</p>
 
 		<h2 id="sung">Jouer un couplet sur une grille</h2>
-		<p>Un couplet ou un refrain reçoit un accompagnement en étant joué sur les mesures d’une grille : elles sont jouées à l’emplacement de la section, et les accords au-dessus des paroles s’allument à mesure qu’on les entend. Dans le volet <em>Visuel</em> de l’éditeur, la feuille de chaque section choisit les mesures sur lesquelles elle est <em>Jouée sur</em>, combien de fois elles sont jouées et son style, et <em>Mesures à elle</em> les crée à partir des accords de la section.</p>
+		<p>Un couplet ou un refrain reçoit un accompagnement en étant joué sur les mesures d’une grille : elles sont jouées à l’emplacement de la section, et les accords au-dessus des paroles s’allument à mesure qu’on les entend. Dans le volet <em>Visuel</em> de l’éditeur, <em>Ajouter un accompagnement</em> prend les mesures qui contiennent les accords de la section. S’il y a plusieurs possibilités, il les liste, suivies de <em>Nouvelles mesures avec les accords de cette partie</em> et des mesures aux accords proches. Le crayon à côté du nom de la section ouvre sa feuille, où tu changes sous <em>Jouée sur</em> ses mesures et le nombre de fois qu’elles sont jouées, et la puce à côté de son bouton de lecture choisit son style.</p>
 		<p>Désactive <em>Afficher dans la chanson</em> pour une grille afin de masquer ses mesures. Elles ne sont alors jouées que sous les sections jouées dessus.</p>
 
 		<h2 id="backing-screen">L’écran Accompagnement</h2>
@@ -252,9 +253,9 @@
 			<li>Choisis une valeur sur la barre au-dessus de la grille, et un toucher l’écrit dans un pas ; un second toucher en refait un silence. Un appui long ou un clic droit choisit n’importe quelle valeur pour un seul pas : un silence, une frappe, un accent, une note de l’accord (sa fondamentale, de la seconde à la septième, ou l’octave), l’accord entier plaqué ou tenu, ou une tenue.</li>
 			<li><em>Pas</em>, sur une piste, met sa valeur sur chaque pas ou sur chaque temps, ou vide tous les pas.</li>
 			<li>Un motif fait de 1 à 8 mesures de noires, de croches, de triolets ou de doubles croches, droit ou avec du swing.</li>
-			<li>La grille d’accords est une liste de sections nommées, faites de mesures, chacune avec son propre style. <em>D'une chanson…</em> reprend la grille d’accords d’une chanson de ta bibliothèque, avec les sections que tu coches ; une chanson dans une autre signature rythmique est listée, mais ne peut être reprise qu’une fois que tu l’as changée.</li>
+			<li>La grille d’accords est une liste de sections nommées, faites de mesures, chacune avec son propre style. <em>Remplacer…</em> reprend une suite d’accords courante, comme le blues de 12 mesures, ou la grille d’accords d’une chanson de ta bibliothèque, avec les sections que tu coches ; une grille dans une autre signature rythmique est listée, mais ne peut être reprise qu’une fois que tu l’as changée.</li>
 			<li>La vue <em>Texte</em> montre le tout en ChordPro : le style sur une bande teintée, la grille d’accords en dessous, et des raccourcis pour ce que chacun utilise.</li>
-			<li><em>Enregistrer comme nouveau…</em> garde le style dans ta bibliothèque, et <em>Enregistrer comme chanson…</em> en fait le point de départ d’une chanson. <em>Lecture seule</em> les masque.</li>
+			<li><em>Enregistrer comme nouveau style…</em> garde le style dans ta bibliothèque, et <em>Enregistrer comme chanson…</em> en fait le point de départ d’une chanson. <em>Lecture seule</em> les masque.</li>
 		</ul>
 
 		<h2 id="mixer">La table de mixage</h2>

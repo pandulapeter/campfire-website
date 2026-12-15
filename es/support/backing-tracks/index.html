@@ -212,9 +212,10 @@
 
 		<h2 id="grid">Añade una cuadrícula de acordes</h2>
 		<ul>
-			<li><em>Acordes de la canción</em>, en la vista <em>Visual</em> del editor, crea una cuadrícula a partir de los acordes que ya hay sobre la letra.</li>
-			<li><em>Añadir compases</em>, en la misma vista, empieza una cuadrícula vacía para rellenarla compás a compás.</li>
-			<li>En la pantalla de la canción, la hoja del chip del tempo ofrece a una canción con acordes y sin cuadrícula una base hecha con ellos, que abre <em>Acordes de la canción</em>.</li>
+			<li><em>Añadir base</em>, bajo el nombre de una estrofa o un estribillo en la vista <em>Visual</em> del editor, crea una cuadrícula a partir de los acordes que ya hay sobre su letra. La cuadrícula queda oculta en la canción, y las demás secciones con los mismos acordes también se tocan sobre ella.</li>
+			<li><em>Añadir base a cada sección</em>, que aparece ahí mientras una canción tiene acordes y ninguna cuadrícula, lo hace para toda la canción a la vez.</li>
+			<li>En la pantalla de la canción, la hoja del chip del tempo también tiene <em>Añadir base</em> para una canción así: abre el editor con la base de cada sección ya añadida, para que la revises y la guardes.</li>
+			<li><em>Compases</em>, en el menú <em>Añadir</em> de la misma vista, empieza una cuadrícula vacía para rellenarla compás a compás.</li>
 			<li>En la vista <em>Texto</em>, una cuadrícula se escribe así:</li>
 		</ul>
 		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
@@ -223,7 +224,7 @@
 		<p>Las celdas de un compás lo dividen en partes iguales, un <code>.</code> prolonga el acorde anterior, y <code>|:</code> y <code>:|</code> repiten lo que hay entre ellos. La <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">referencia de cuadrículas de ChordPro</a> tiene el resto.</p>
 
 		<h2 id="play">Reprodúcela</h2>
-		<p>Toca el botón de reproducción que hay junto a una cuadrícula en la pantalla de la canción. La banda entra desde esa sección y sigue tocando hasta el final de la canción, el compás que suena se ilumina y la página lo sigue. Mientras ningún compás tenga un acorde, no hay nada que tocar, y la app lo dice.</p>
+		<p>Toca el botón de reproducción que hay junto al nombre de una sección en la pantalla de la canción. La banda entra desde esa sección y sigue tocando hasta el final de la canción, el compás que suena se ilumina y la página lo sigue. Mientras ningún compás tenga un acorde, no hay nada que tocar, y la app lo dice.</p>
 
 		<h2 id="style">Elige un estilo de acompañamiento</h2>
 		<p>El nombre junto al botón de reproducción es el estilo de acompañamiento de la sección. Tócalo para ver los estilos de acompañamiento de la canción: elige uno para la sección, o abre uno con <em>Editar estilo</em> para cambiarlo en una hoja, donde una base que ya está sonando sigue con él desde la siguiente barra de compás. <em>Estilo nuevo</em> empieza uno <em>Desde cero</em> o desde un punto de partida:</p>
@@ -235,7 +236,7 @@
 		<p>Una sección sin estilo propio suena con el de la canción, y una canción sin ninguno suena con el estilo automático de su indicación de compás, llamado <em>Automático</em> en el editor.</p>
 
 		<h2 id="sung">Toca una estrofa sobre una cuadrícula</h2>
-		<p>Una estrofa o un estribillo recibe una base al tocarse sobre los compases de una cuadrícula: suenan en el lugar de la sección, y los acordes que hay sobre la letra se iluminan a medida que se oyen. En la vista <em>Visual</em> del editor, la hoja de cada sección elige en <em>Se toca sobre</em> los compases, cuántas veces suenan y su estilo, y <em>Compases propios</em> los crea a partir de los acordes de la sección.</p>
+		<p>Una estrofa o un estribillo recibe una base al tocarse sobre los compases de una cuadrícula: suenan en el lugar de la sección, y los acordes que hay sobre la letra se iluminan a medida que se oyen. En la vista <em>Visual</em> del editor, <em>Añadir base</em> toma los compases que tienen los acordes de la sección. Si hay varias opciones, las muestra en una lista, seguidas de <em>Compases nuevos con los acordes de esta parte</em> y de los compases con acordes parecidos. El lápiz que hay junto al nombre de la sección abre su hoja, donde cambias en <em>Se toca sobre</em> los compases y cuántas veces suenan, y la etiqueta que hay junto a su botón de reproducción elige su estilo.</p>
 		<p>Desactiva <em>Mostrar en la canción</em> en una cuadrícula para ocultar sus compases. Entonces solo suenan bajo las secciones que se tocan sobre ellos.</p>
 
 		<h2 id="backing-screen">La pantalla Bases</h2>
@@ -252,9 +253,9 @@
 			<li>Elige un valor en la barra que hay sobre la cuadrícula, y un toque lo escribe en un paso; un segundo toque lo vuelve a convertir en silencio. Una pulsación larga o un clic derecho elige cualquier valor para un solo paso: un silencio, un golpe, un acento, una nota del acorde (su fundamental, de la segunda a la séptima, o la octava), el acorde completo tocado de una vez o sostenido, o una prolongación.</li>
 			<li><em>Pasos</em> de una pista pone su valor en cada paso o en cada tiempo, o vacía todos los pasos.</li>
 			<li>Un patrón tiene de 1 a 8 compases de negras, corcheas, tresillos o semicorcheas, rectos o con swing.</li>
-			<li>La tabla de acordes es una lista de secciones de compases con nombre, cada una con su propio estilo. <em>De una canción…</em> toma la tabla de acordes de una canción de tu biblioteca, con las secciones que marques; una canción en otra indicación de compás aparece en la lista, pero solo se puede tomar cuando la cambies.</li>
+			<li>La tabla de acordes es una lista de secciones de compases con nombre, cada una con su propio estilo. <em>Reemplazar…</em> toma una progresión de acordes habitual, como el blues de 12 compases, o la tabla de acordes de una canción de tu biblioteca, con las secciones que marques; si está en otra indicación de compás, aparece en la lista, pero solo se puede tomar cuando la cambies.</li>
 			<li>La vista <em>Texto</em> lo muestra todo como ChordPro: el estilo sobre una banda tintada, la tabla de acordes debajo y atajos para lo que usa cada uno.</li>
-			<li><em>Guardar como nuevo…</em> guarda el estilo en tu biblioteca, y <em>Guardar como canción…</em> empieza una canción a partir de él. <em>Solo lectura</em> los oculta.</li>
+			<li><em>Guardar como estilo nuevo…</em> guarda el estilo en tu biblioteca, y <em>Guardar como canción…</em> empieza una canción a partir de él. <em>Solo lectura</em> los oculta.</li>
 		</ul>
 
 		<h2 id="mixer">El mezclador</h2>
