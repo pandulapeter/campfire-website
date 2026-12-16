@@ -34,6 +34,8 @@ tour-engrave.js       engraves the tour's sheet music with the app's abc2svg, se
 tour-sound.sh         renders the tour's backing and click with the app's own engine into assets/sound/, see The tour's sound
 tour-sound/           the two Kotlin files tour-sound.sh runs inside a worktree of the app's repository
 s/index.html          the landing page of a shared song or setlist link, see Shared links
+shared/               the zips the site offers everyone itself, see Shared links
+christmas/index.html  a readable address that leads to the link of shared/christmas-2026.zip, see Shared links
 .well-known/          assetlinks.json and apple-app-site-association, which let the Android and iOS apps open those links
 assets/site.css       the one stylesheet every page shares
 assets/home.js        the placeholder of a hero screenshot that is missing, and the versions of the download section
@@ -217,7 +219,7 @@ clock at the metronome's tempo, its first beat accented. Edits to the Groovebox'
 
 The app shares a song or setlist as `https://campfire-songbook.com/s/#<payload>`, where the payload names a zip in the
 sharer's Dropbox or Google Drive (`ShareLinks.kt` in the app's repository holds the grammar: version 1 for Dropbox,
-version 2, `2.gdrive.…`, for Google Drive, and any other version or service read as a later version's). The payload sits in the fragment, so it
+version 2, `2.gdrive.…`, for Google Drive and `2.site.…` for a file of this site, and any other version or service read as a later version's). The payload sits in the fragment, so it
 never reaches this site's server or a messenger's link preview, which see only the page's Open Graph text.
 
 `s/index.html` reads the fragment with a hand copy of the app's regex, which must stay in step with `ShareLinks.kt`, and
@@ -231,6 +233,12 @@ copying the link first, for the app's first launch), then come the file's direct
 Drive API and from `https://campfire-songbook.com/*` (the browser's referrer), so a copy of it works nowhere else.
 It never tries to tell whether the app is installed: the store line is there for when nothing happened. Its few styles
 of its own are in the page.
+
+A setlist or song the site offers everyone is a zip in `shared/`, laid out as the app's own shared copy (the songs and the
+setlist's JSON at its root, the pictures under `images/`), and its link is written by hand:
+`/s/#2.site.<song or setlist>.<the zip's name>.<percent-encoded title>`. Apps before 6.1.0 ask for an update when they open
+one. A short address such as `/christmas/` is a page that leads to such a link and has a preview of its own in
+messengers. It stays outside `/s/`, which the installed apps open themselves: they would find no link in it.
 
 With the app installed, Android and iOS open these links themselves, which `.well-known/` allows: `assetlinks.json`
 names the Android package and the SHA-256 of the certificate Play installs it with, and `apple-app-site-association`
