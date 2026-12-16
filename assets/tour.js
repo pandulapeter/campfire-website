@@ -922,7 +922,7 @@ function qrSVG(text) {
 	var clip = cols.parentNode;
 	function framePage() {
 		clip.style.width = clip.style.marginInlineStart = "";
-		var u = screen.clientWidth / (parseFloat(getComputedStyle(screen).getPropertyValue("--logical")) || 1), ts = parseFloat(sv.style.getPropertyValue("--ts")) || 1;
+		var u = sv.clientWidth / (parseFloat(getComputedStyle(screen).getPropertyValue("--logical")) || 1), ts = parseFloat(sv.style.getPropertyValue("--ts")) || 1;
 		if (!u || !clip.clientWidth) return;
 		var W = clip.clientWidth / u - 12, n = Math.max(1, Math.floor((W + 16) / (384 * ts + 16)));
 		var block = n * Math.min((W - 16 * (n - 1)) / n, 560 * ts) + 16 * (n - 1), side = (W - block) / 2;
@@ -1164,6 +1164,8 @@ function qrSVG(text) {
 	}
 	// A place is written only when it has changed, so a frame in which nothing moved leaves the page's layout alone.
 	function put(el, name, value) { value = Math.round(value * 2) / 2 + "px"; if (el.style[name] !== value) el.style[name] = value; }
+	// Where something that floats over the device stands, by a transform, which moves it without laying the page out.
+	function putAt(el, x, y) { var at = Math.round(x * 2) / 2 + "px " + Math.round(y * 2) / 2 + "px"; if (el.dataset.at !== at) { el.dataset.at = at; el.style.translate = at; } }
 	function putVar(el, name, value) { value = Math.round(value * 2) / 2 + "px"; if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value); }
 	function placeLoupe() {
 		if (!loupeTarget) return;
@@ -1174,7 +1176,7 @@ function qrSVG(text) {
 		// On a narrow window the ring is drawn inside the screen's frame, never across it.
 		var r = { left: t.left - pad, top: t.top - pad, right: t.right + pad, bottom: t.bottom + pad };
 		if (narrowQuery.matches) r = { left: Math.max(r.left, dv.left), top: Math.max(r.top, dv.top), right: Math.min(r.right, dv.right), bottom: Math.min(r.bottom, dv.bottom) };
-		put(ring, "left", r.left - c.left); put(ring, "top", r.top - c.top);
+		putAt(ring, r.left - c.left, r.top - c.top);
 		put(ring, "width", Math.max(0, r.right - r.left)); put(ring, "height", Math.max(0, r.bottom - r.top));
 		// A target scrolled out of the screen, as a short phone cuts off the bottom of a sheet, has no ring.
 		var inside = t.width > 0 && t.height > 0;
@@ -1278,8 +1280,7 @@ function qrSVG(text) {
 		var c = col.getBoundingClientRect(), dv = screen.getBoundingClientRect(), narrow = narrowQuery.matches;
 		var w = narrow ? Math.min(c.width * 0.4, dv.height * 0.4) : clamp(dv.width * 0.24, 130, 190);
 		putVar(syncCard, "--w", w);
-		put(syncCard, "left", narrow ? c.width - w - 8 : Math.min(dv.right - c.left - w * 0.5, c.width - w + 16));
-		put(syncCard, "top", narrow ? dv.top - c.top + 8 : dv.top - c.top + dv.height * 0.42);
+		putAt(syncCard, narrow ? c.width - w - 8 : Math.min(dv.right - c.left - w * 0.5, c.width - w + 16), narrow ? dv.top - c.top + 8 : dv.top - c.top + dv.height * 0.42);
 	}
 
 	// ---------- Chapter 1: songs coming in from everywhere, one source after another ----------
@@ -1343,8 +1344,7 @@ function qrSVG(text) {
 		else if (cardState === "drag") { x = dv.left - c.left + dv.width * 0.55 - w / 2; y = dv.top - c.top + dv.height * 0.45 - h / 2; }
 		else if (narrow) { x = 10; y = dv.bottom - c.top - h - 8; }
 		else { x = Math.max(dv.left - c.left - w * 0.38, -16); y = dv.top - c.top + dv.height * 0.28; }
-		put(activeCard, "left", x); put(activeCard, "top", y);
-		put(cursor, "left", x + w * 0.62); put(cursor, "top", y + h * 0.55);
+		putAt(activeCard, x, y); putAt(cursor, x + w * 0.62, y + h * 0.55);
 	}
 	function cardTo(state) { cardState = state; activeCard.classList.toggle("drag", state === "drag"); activeCard.classList.toggle("fly", state === "fly"); placeCard(); }
 	function runSource(key) {
@@ -1699,7 +1699,26 @@ function qrSVG(text) {
 		var rail = w < 600 ? 0 : w < 1332 ? 96 + 8 : 220 + 8, room = w - rail - 24, fitting = Math.max(1, Math.floor(room / 360));
 		screenEl.style.setProperty("--cols", Math.max(Math.min(fitting, 4), Math.min(Math.ceil(room / 540), fitting)));
 	}
-	function fit() {
+	// The frame on its way from one size to the next, and the screen in it, which has its new size at once and is scaled to
+	// fill the frame meanwhile. Both are animations of one length and pace, so the two stay together.
+	var resizing = [];
+	function frameBox() {
+		var f = getComputedStyle(device), s = getComputedStyle(screen);
+		return { frame: { width: f.width, height: f.height, padding: f.padding }, w: parseFloat(s.width), h: parseFloat(s.height) };
+	}
+	function settle() { resizing.forEach(function (a) { a.cancel(); }); resizing = []; screen.classList.remove("resizing"); }
+	function resizeFrom(was) {
+		settle();
+		var now = frameBox();
+		if (!device.animate || !was.w || !now.w || (Math.abs(was.w - now.w) < 1 && Math.abs(was.h - now.h) < 1)) return;
+		screen.style.setProperty("--fw", now.w + "px"); screen.style.setProperty("--fh", now.h + "px"); screen.classList.add("resizing");
+		var how = { duration: 600, easing: "cubic-bezier(.4,0,.2,1)" }, k = Math.max(was.w / now.w, was.h / now.h), frame = device.animate([was.frame, now.frame], how);
+		resizing = [frame];
+		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { resizing.push(l.animate([{ scale: k }, { scale: 1 }], how)); });
+		frame.onfinish = function () { settle(); placeLoupe(); placeSync(); };
+	}
+	// Sizes the device. Given the frame it had ([was]), it goes there from that one.
+	function fit(was) {
 		// The visitor's own screen, and every screen on a narrow window, is drawn bare: a screen with a hairline round it,
 		// no bezel, no status bar.
 		var name = device.dataset.shape, shape = shapes[name], narrow = narrowQuery.matches, isOwn = device.dataset.own === "1", bare = narrow || isOwn;
@@ -1718,6 +1737,7 @@ function qrSVG(text) {
 		device.style.setProperty("--sr", (bare ? 13 : shape.sr) + "px");
 		device.style.width = Math.round(w + 2 * pad) + "px";
 		device.style.height = Math.round(h + pad + bottom) + "px";
+		if (was && !narrow && !reduced.matches && !device.classList.contains("landing") && !d.documentElement.classList.contains("booting")) resizeFrom(was); else settle();
 		// A chapter's place for the screen keeps its height whatever it holds, so the tabs under it never move.
 		if (narrow && current) docks[current.dataset.key].style.height = dockHeight() + "px";
 	}
@@ -1735,7 +1755,7 @@ function qrSVG(text) {
 	function dockWidth() { var any = docks[chapters[0].dataset.key]; return any.clientWidth || tour.clientWidth - 34; }
 	function still(ch) {
 		var sc = ch ? screenFor(ch) : null, copy = device.cloneNode(false), face = screen.cloneNode(false);
-		copy.removeAttribute("id"); copy.setAttribute("aria-hidden", "true");
+		face.classList.remove("resizing"); copy.removeAttribute("id"); copy.setAttribute("aria-hidden", "true");
 		// Only the layer the copy shows is copied, and of the library only the rows it has room for: a browser may fetch
 		// the covers of every row that is copied, even of one taken out again at once.
 		[].forEach.call(device.children, function (el) { copy.appendChild(el === screen ? face : el.cloneNode(true)); });
@@ -1792,6 +1812,7 @@ function qrSVG(text) {
 		// Near the hero the device is the hero's tablet: it takes that shape and its screenshot at once, however fast the
 		// page was scrolled back up.
 		device.classList.toggle("landing", morphT < 0.6);
+		if (morphT < 0.6 && resizing.length) settle();
 		// The hero's phone stands in front of the tablet, so it steps aside as the tablet leaves, and keeps going
 		// for as long as the hero is in sight. The laptop behind them drifts up meanwhile, and the phone with it.
 		away(morphT / 0.65);
@@ -1862,17 +1883,31 @@ function qrSVG(text) {
 		if (key === "read") return ["song", ch.dataset.shape];
 		return [ch.dataset.screen, mine || ch.dataset.shape, !!mine];
 	}
+	function relaid(layer) {
+		layer.style.contentVisibility = "hidden";
+		requestAnimationFrame(function () { requestAnimationFrame(function () {
+			layer.style.contentVisibility = "";
+			layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: "ease-out" });
+		}); });
+	}
 	function render() {
 		if (!current) return;
 		chapters.forEach(function (c) { c.classList.toggle("active", c === current); });
-		var key = current.dataset.key, sc = screenFor(current);
+		var key = current.dataset.key, sc = screenFor(current), was = frameBox(), sized = device.dataset.shape + device.dataset.own;
 		screen.dataset.ch = key;
 		if (key === "share") screen.querySelectorAll('img[loading="lazy"]:not([src*="/covers/"])').forEach(function (img) { img.loading = "eager"; });
 		if (device.dataset.shape !== sc[1]) { device.dataset.shape = sc[1]; page = 0; }
 		device.dataset.own = sc[2] ? "1" : "";
-		fit();
+		// A device on its way to the same shape keeps going.
+		var resized = sized !== device.dataset.shape + device.dataset.own;
+		if (resized) fit(was); else if (!resizing.length) fit();
 		if (key === "share" && current.dataset.tab === "setlist" && !slTimers.length) slPlay();
-		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
+		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) {
+			var on = l.dataset.screen === sc[0];
+			// A screen that stays while the device changes is another layout of it, which fades in as another screen would.
+			if (on && resized && resizing.length && l.classList.contains("on")) relaid(l);
+			l.classList.toggle("on", on);
+		});
 		setSheet(key === "tools" ? current.dataset.tab : null);
 		// The editor is scrolled to what the loupe magnifies: the first verse under the Chords and Sync tabs, its first line
 		// typed into under Chords, and, on a phone, past the song's styles to the intro under the others.

@@ -109,10 +109,15 @@ html, body { overflow-x: clip; }
 /* The device. Sizes are set by the script; the frame animates between them. What is drawn in it stays in it, under
    whatever the tour lays over it (a source window, the ring), however high it is stacked inside. */
 @property --logical { syntax: "<number>"; inherits: true; initial-value: 400; }
-/* The device is kept in the middle of the room under the header: a laptop with its base, which hangs below its frame. */
-.device-slot { transition: margin 0.6s cubic-bezier(.4,0,.2,1); }
-.device-slot:has(> .device[data-shape="laptop"]:not([data-bare="1"])) { margin-bottom: 14px; }
-.device { position: relative; isolation: isolate; transform-origin: 0 0; --pad: 12px; --r: 48px; --sr: 36px; width: 300px; height: 600px; padding: var(--pad); border-radius: var(--r); background: #ECEBEF; box-shadow: 0 0 0 1px #D3D1D8, inset 0 1px 0 rgb(255 255 255 / 0.6), 0 4px 8px -2px rgb(29 26 35 / 0.2), 0 40px 64px -28px rgb(29 26 35 / 0.28); transition: width 0.6s cubic-bezier(.4,0,.2,1), height 0.6s cubic-bezier(.4,0,.2,1), padding 0.6s, border-radius 0.6s; }
+/* The device is kept in the middle of the room under the header: a laptop with its base, which hangs below its frame.
+   It hangs from the middle of its slot by its corner and is moved back by half its size, so that it grows and shrinks
+   around its middle without its place in the page ever changing. The screen in it is laid out once, at its new size,
+   and scaled there with the frame (tour.js): laying it out for every frame on the way would be slow, and would count as
+   the page shifting under the visitor. */
+.device-slot { position: absolute; inset: 0; }
+.device-slot > .device { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
+.device-slot > .device[data-shape="laptop"]:not([data-bare="1"]) { translate: -50% calc(-50% - 7px); }
+.device { position: relative; isolation: isolate; transform-origin: 0 0; --pad: 12px; --r: 48px; --sr: 36px; width: 300px; height: 600px; padding: var(--pad); border-radius: var(--r); background: #ECEBEF; box-shadow: 0 0 0 1px #D3D1D8, inset 0 1px 0 rgb(255 255 255 / 0.6), 0 4px 8px -2px rgb(29 26 35 / 0.2), 0 40px 64px -28px rgb(29 26 35 / 0.28); transition: translate 0.6s cubic-bezier(.4,0,.2,1), border-radius 0.6s; }
 @media (prefers-color-scheme: dark) { .device { background: #1D1B20; box-shadow: 0 0 0 1px #3A3740, inset 0 1px 0 rgb(255 255 255 / 0.1), 0 4px 8px -2px rgb(0 0 0 / 0.45), 0 40px 64px -28px rgb(0 0 0 / 0.6); } }
 .device[data-shape="laptop"] { padding-bottom: calc(var(--pad) * 1.6); }
 .device .base { position: absolute; left: 50%; top: 100%; width: 110%; height: 14px; transform: translateX(-50%) scaleX(0.6); opacity: 0; border-radius: 0 0 18px 18px / 0 0 12px 12px; background: linear-gradient(#F4F3F6, #E4E3E8 45%, #CFCDD4); box-shadow: 0 0 0 1px #D3D1D8, 0 24px 40px -20px rgb(29 26 35 / 0.3); transition: opacity 0.4s, transform 0.6s; }
@@ -120,16 +125,19 @@ html, body { overflow-x: clip; }
 .device[data-shape="laptop"] .base { opacity: 1; transform: translateX(-50%) scaleX(1); }
 .device .base::before { content: ""; position: absolute; top: 0; left: 43%; width: 14%; height: 40%; border-radius: 0 0 8px 8px; background: #D3D1D8; }
 @media (prefers-color-scheme: dark) { .device .base::before { background: #1D1B20; } }
-.device .screen { position: relative; width: 100%; height: 100%; border-radius: var(--sr); overflow: hidden; background: var(--background); transition: border-radius 0.6s, --logical 0.6s cubic-bezier(.4,0,.2,1); container-type: size; --u: calc(100cqw / var(--logical)); cursor: default; user-select: none; -webkit-user-select: none; }
+.device .screen { position: relative; width: 100%; height: 100%; border-radius: var(--sr); overflow: hidden; background: var(--background); transition: border-radius 0.6s; --u: calc(100cqw / var(--logical)); cursor: default; user-select: none; -webkit-user-select: none; }
 .device[data-shape="phone"] .screen { --logical: 440; }
 .device[data-shape="tablet"] .screen { --logical: 1376; }
 .device[data-shape="laptop"] .screen { --logical: 1470; }
 .device[data-shape="phone"] .screen::after { content: ""; position: absolute; z-index: 9; top: 1.6%; left: 50%; width: 28%; height: 3.8%; transform: translateX(-50%); border-radius: 99px; background: #000; transition: opacity 0.3s; }
 .device:not([data-shape="phone"]) .screen::after { opacity: 0; }
-.layer { position: absolute; inset: 0; opacity: 0; transition: opacity 0.45s; pointer-events: none; }
+.layer { position: absolute; inset: 0; container-type: size; transform-origin: 0 0; opacity: 0; transition: opacity 0.45s; pointer-events: none; }
 .layer.on { opacity: 1; pointer-events: auto; }
 /* A screen that is not shown is not laid out, painted, or restyled as the page's colors change. */
 .layer:not(.on):not(.hero-shot) { content-visibility: hidden; }
+.screen.resizing > .layer:not(.hero-shot) { inset: 0 auto auto 0; width: var(--fw); height: var(--fh); }
+[dir="rtl"] .layer { transform-origin: 100% 0; }
+[dir="rtl"] .screen.resizing > .layer:not(.hero-shot) { inset: 0 0 auto auto; }
 .device.landing, .device.landing .screen, .device.landing .base, .device.landing .layer { transition: none !important; }
 .layer > picture, .layer > picture img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top center; }
 .layer.hero-shot { z-index: 7; opacity: 1; transition: transform 0.45s cubic-bezier(.2,0,0,1); pointer-events: none; }
@@ -378,9 +386,9 @@ html, body { overflow-x: clip; }
 .device[data-shape="phone"] .lib-main { padding-top: calc(var(--u) * 54); }
 
 /* The things songs come in from, as small windows beside the device: clearly something else than this page. */
-.src { position: absolute; z-index: 25; width: var(--w, 300px); container-type: inline-size; opacity: 0; transform: translateY(16px) scale(0.96); transition: opacity 0.35s, transform 0.5s cubic-bezier(.2,0,0,1), left 0.7s cubic-bezier(.5,0,.3,1), top 0.7s cubic-bezier(.5,0,.3,1); pointer-events: none; }
+.src { position: absolute; left: 0; top: 0; z-index: 25; width: var(--w, 300px); container-type: inline-size; opacity: 0; transform: translateY(16px) scale(0.96); transition: opacity 0.35s, transform 0.5s cubic-bezier(.2,0,0,1), translate 0.7s cubic-bezier(.5,0,.3,1); pointer-events: none; }
 .src.on { opacity: 1; transform: none; }
-.src.fly { opacity: 0; transform: scale(0.2); transition: opacity 0.5s 0.15s, transform 0.6s cubic-bezier(.5,0,.75,0), left 0.6s cubic-bezier(.5,0,.75,0), top 0.6s cubic-bezier(.5,0,.75,0); }
+.src.fly { opacity: 0; transform: scale(0.2); transition: opacity 0.5s 0.15s, transform 0.6s cubic-bezier(.5,0,.75,0), translate 0.6s cubic-bezier(.5,0,.75,0); }
 .src.drag { transform: scale(0.72) rotate(-3deg); }
 /* Once the app's + button is pressed, the app is in front: the window goes behind the device. */
 .src.on.under { z-index: -1; transform: scale(0.96); }
@@ -409,12 +417,12 @@ html, body { overflow-x: clip; }
 .src-file .doc::after { content: "ZIP"; position: absolute; left: 6px; right: 6px; bottom: 8px; padding: 2px 0; border-radius: 3px; background: #6E5BC9; color: #fff; font: 700 10px var(--sans); text-align: center; }
 .src-file b { display: block; font: 700 14px var(--sans); }
 .src-file span { display: block; font: 12px var(--sans); color: #666; text-wrap: balance; }
-.cursor { position: absolute; z-index: 26; width: 22px; height: 22px; pointer-events: none; opacity: 0; transition: opacity 0.2s, left 0.7s cubic-bezier(.5,0,.3,1), top 0.7s cubic-bezier(.5,0,.3,1); }
+.cursor { position: absolute; left: 0; top: 0; z-index: 26; width: 22px; height: 22px; pointer-events: none; opacity: 0; transition: opacity 0.2s, translate 0.7s cubic-bezier(.5,0,.3,1); }
 .cursor.on { opacity: 1; }
 .cursor svg { width: 100%; height: 100%; filter: drop-shadow(0 1px 2px rgb(0 0 0 / 0.4)); }
 
 /* The loupe: a magnified, working copy of one part of the app's UI, tied to where it sits in the device. */
-.ring { position: absolute; z-index: 24; border-radius: 12px; box-shadow: 0 0 0 3px var(--primary), 0 0 0 9px color-mix(in srgb, var(--primary) 22%, transparent); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
+.ring { position: absolute; left: 0; top: 0; z-index: 24; border-radius: 12px; box-shadow: 0 0 0 3px var(--primary), 0 0 0 9px color-mix(in srgb, var(--primary) 22%, transparent); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
 .ring.on { opacity: 1; }
 .ring.on.out { opacity: 0; }
 .wire { position: absolute; z-index: 24; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; opacity: 0; transition: opacity 0.3s; }
@@ -770,7 +778,7 @@ html, body { overflow-x: clip; }
 .ld-float { position: absolute; top: 2px; z-index: 2; border-radius: 4px; background: var(--secondary-container); color: var(--on-secondary-container); font: 700 20px var(--sans); pointer-events: none; box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.35); }
 /* On a phone the line is as large as fits: its words never run past the loupe's edge, down to a 320 pixel window. */
 @media (max-width: 480px) { .ld-line { font-size: clamp(12px, 3.85vw, 16px); } }
-.sync-card { position: absolute; z-index: 24; width: var(--w, 170px); opacity: 0; transform: translateY(16px); transition: opacity 0.35s, transform 0.5s cubic-bezier(.2,0,0,1); pointer-events: none; }
+.sync-card { position: absolute; left: 0; top: 0; z-index: 24; width: var(--w, 170px); opacity: 0; transform: translateY(16px); transition: opacity 0.35s, transform 0.5s cubic-bezier(.2,0,0,1); pointer-events: none; }
 .sync-card.on { opacity: 1; transform: none; }
 .sync-card.over { z-index: 60; }
 .src .src-label, .sync-card .src-label { display: table; padding: 2px 6px; border-radius: 4px; background: var(--background); }
