@@ -297,7 +297,7 @@ html, body { overflow-x: clip; }
 	:is(.chapter, .stick) > .dock { order: 1; position: relative; display: flex; align-items: center; justify-content: center; height: var(--dock, 440px); margin: 4px 0 14px; }
 	.dock > .device { flex: none; pointer-events: none; content-visibility: auto; }
 	.dock .device, .dock .device * { transition: none !important; animation: none !important; }
-	.device-col { position: absolute; inset: 0; top: 0; z-index: 2; height: auto; padding: 0; margin: 0; gap: 0; background: none; }
+	.device-col { position: absolute; inset: 0; top: 0; z-index: 2; align-self: stretch; height: auto; padding: 0; margin: 0; gap: 0; background: none; }
 	:is(.chapter, .stick) > h2 { order: 0; }
 	:is(.chapter, .stick) > .tabs { order: 2; margin-bottom: 12px; }
 	/* Slightly tighter buttons, so the four tools fit one row on a phone. */
