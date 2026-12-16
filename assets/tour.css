@@ -470,6 +470,8 @@ html, body { overflow-x: clip; }
 	.src { --w: 46%; }
 	/* The screen is small here: what stands over it is too, the label over a source and the toast as a phone's would be. */
 	.src-label { margin-bottom: 3px; font-size: 8px; }
+	.src-win { max-height: var(--tall, none); }
+	.src-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.toast { top: 8px; gap: 6px; max-width: calc(100% - 16px); padding: 5px 10px 5px 8px; border-radius: 8px; font-size: 11px; }
 	.toast .ic { width: 13px; height: 13px; }
 	.loupe { align-self: stretch; margin: 4px 0 28px; padding: 12px 14px 14px; border-radius: 18px; box-shadow: inset 0 0 0 2px var(--primary); }
