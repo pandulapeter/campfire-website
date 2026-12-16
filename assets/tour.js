@@ -1665,9 +1665,10 @@ function qrSVG(text) {
 	// width changes, so the address bar of a phone's browser, coming and going as the page scrolls, never moves the page.
 	var own = { w: 0, h: 0, at: 0 }, dockH = 0;
 	function ownWindow() {
-		var width = winWidth();
-		if (own.at !== width) {
-			own = { w: width, h: innerHeight, at: width }; dockH = 0;
+		// Safari changes the window's width first and only then what narrowQuery says of it, so both are gone by.
+		var width = winWidth(), narrow = narrowQuery.matches;
+		if (own.at !== width || own.narrow !== narrow) {
+			own = { w: width, h: innerHeight, at: width, narrow: narrow }; dockH = 0;
 			// On a touch screen the app has the whole screen, not the browser's share of it: the screen's size, turned as
 			// the window is, where the browser has all of its width (and not half of it, beside another app).
 			var sw = window.screen.width, sh = window.screen.height;
@@ -1677,7 +1678,7 @@ function qrSVG(text) {
 			}
 			// Where the screen stands in a column above its text, an upright one is shown held sideways: as wide as the
 			// column, it leaves the room under it to the words about it, and the app has a layout of its own for it.
-			if (narrowQuery.matches && own.h > own.w) own = { w: own.h, h: own.w, at: own.at };
+			if (narrow && own.h > own.w) own = { w: own.h, h: own.w, at: own.at, narrow: narrow };
 		}
 		return own;
 	}
@@ -1687,7 +1688,7 @@ function qrSVG(text) {
 	// The room the screen is fitted into: the text column's width, and half the window's height, less the header while
 	// that stays at the top; no taller than the visitor's screen is there, so that no room is left empty above its text.
 	function dockHeight() {
-		if (dockH && own.at === winWidth()) return dockH;
+		if (dockH && own.at === winWidth() && own.narrow === narrowQuery.matches) return dockH;
 		ownWindow();
 		var room = Math.max(200, innerHeight - headerH() - 24);
 		// Half the window's height at the most, so that the chapter's heading, the screen, its tabs, and the start of its
