@@ -93,8 +93,11 @@ function qrSVG(text) {
 	// a phone, a foldable, a tablet, or a small window, the visitor's own screen, as the app lays itself out there.
 	var ownQuery = matchMedia("(max-width: 1199px), (pointer: coarse)"), coarse = matchMedia("(pointer: coarse)");
 	// The window's width, read once for each size it has: the browser lays the page out to answer, if anything has changed.
-	var windowWidth = innerWidth, dockW = 0;
-	addEventListener("resize", function () { windowWidth = innerWidth; dockW = 0; });
+	// While the page loads, and while the window changes, it is read every time, since the page may not fit it yet.
+	var windowWidth = 0, dockW = 0, windowSettles = 0;
+	function winWidth() { return windowWidth && !windowSettles ? windowWidth : (windowWidth = innerWidth); }
+	function windowChanges() { dockW = 0; clearTimeout(windowSettles); windowSettles = setTimeout(function () { windowSettles = windowWidth = dockW = 0; winWidth(); dockWidth(); }, 600); }
+	windowChanges(); addEventListener("resize", windowChanges); addEventListener("load", windowChanges);
 	function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
 	function $(id) { return d.getElementById(id); }
 	function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
@@ -1662,14 +1665,15 @@ function qrSVG(text) {
 	// width changes, so the address bar of a phone's browser, coming and going as the page scrolls, never moves the page.
 	var own = { w: 0, h: 0, at: 0 }, dockH = 0;
 	function ownWindow() {
-		if (own.at !== windowWidth) {
-			own = { w: windowWidth, h: innerHeight, at: windowWidth }; dockH = 0;
+		var width = winWidth();
+		if (own.at !== width) {
+			own = { w: width, h: innerHeight, at: width }; dockH = 0;
 			// On a touch screen the app has the whole screen, not the browser's share of it: the screen's size, turned as
 			// the window is, where the browser has all of its width (and not half of it, beside another app).
 			var sw = window.screen.width, sh = window.screen.height;
 			if (coarse.matches && sw && sh) {
-				var a = Math.min(sw, sh), b = Math.max(sw, sh), land = windowWidth > innerHeight;
-				if (Math.abs((land ? b : a) - windowWidth) <= 2) { own.w = land ? b : a; own.h = land ? a : b; }
+				var a = Math.min(sw, sh), b = Math.max(sw, sh), land = width > innerHeight;
+				if (Math.abs((land ? b : a) - width) <= 2) { own.w = land ? b : a; own.h = land ? a : b; }
 			}
 			// Where the screen stands in a column above its text, an upright one is shown held sideways: as wide as the
 			// column, it leaves the room under it to the words about it, and the app has a layout of its own for it.
@@ -1683,7 +1687,7 @@ function qrSVG(text) {
 	// The room the screen is fitted into: the text column's width, and half the window's height, less the header while
 	// that stays at the top; no taller than the visitor's screen is there, so that no room is left empty above its text.
 	function dockHeight() {
-		if (dockH && own.at === windowWidth) return dockH;
+		if (dockH && own.at === winWidth()) return dockH;
 		ownWindow();
 		var room = Math.max(200, innerHeight - headerH() - 24);
 		// Half the window's height at the most, so that the chapter's heading, the screen, its tabs, and the start of its
@@ -1774,7 +1778,7 @@ function qrSVG(text) {
 		var heading = ch.querySelector("h2"); heading.parentNode.insertBefore(dock, heading.nextSibling);
 		docks[ch.dataset.key] = dock;
 	});
-	function dockWidth() { var any = docks[chapters[0].dataset.key]; return dockW || (dockW = any.clientWidth || tour.clientWidth - 34); }
+	function dockWidth() { var any = docks[chapters[0].dataset.key]; return dockW && !windowSettles ? dockW : (dockW = any.clientWidth || tour.clientWidth - 34); }
 	function still(ch) {
 		var sc = ch ? screenFor(ch) : null, copy = device.cloneNode(false), face = screen.cloneNode(false);
 		face.classList.remove("resizing"); copy.removeAttribute("id"); copy.setAttribute("aria-hidden", "true");
@@ -2017,7 +2021,7 @@ function qrSVG(text) {
 		var shot = heroShot.querySelector("img"), ready = shot && shot.decode ? shot.decode().catch(function () {}) : Promise.resolve();
 		var fonts = d.fonts ? d.fonts.ready : Promise.resolve();
 		Promise.all([ready, fonts]).then(function () {
-			dockW = 0; fitTabs(); fitWalks(); morphEnd = null; fit(); fitActs(); showPage(); pick(); fillDocks();
+			fitTabs(); fitWalks(); morphEnd = null; fit(); fitActs(); showPage(); pick(); fillDocks();
 			requestAnimationFrame(function () { requestAnimationFrame(function () { fit(); pick(); note(); d.documentElement.classList.remove("booting"); }); });
 		});
 	});
