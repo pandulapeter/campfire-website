@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Engraves the sheet music of the tour's Amazing Grace as the app does, with the abc2svg of the app's repository
 // and the header lines the app puts in front of a tune (AbcRendererImpl.kt), once for every transposition the tour
-// offers and at every text size of its chapter on columns, into assets/tour-staves.js. abc2svg runs only in the app,
-// so the page swaps between these. As in the app (NotationPlacement), a larger text size engraves the staff for a
-// column that many times fewer units wide, its measures broken into more systems, and draws it that much larger. A system
+// offers and for every width of column the tour sets it in, into assets/tour-staves.js. abc2svg runs only in the app,
+// so the page swaps between these. As in the app (NotationPlacement), the staff is engraved for the width of the column
+// it is in, in units of the text size, so that a wider column has more measures in a system, and a larger text fewer: the
+// page takes the engraving nearest to its column's width and fills the column with it. A system
 // whose measures need more room than that is drawn smaller to fit. The page holds several engravings at once, so none may
 // rely on an id: the stave lines abc2svg defines once and refers to are written out in every system. It ends by listing
 // the music symbols the staves use, which assets/fonts/abc2svg_music.woff2 has to hold (see the README). Run it after
@@ -14,15 +15,14 @@ const vm = require("vm");
 
 const here = __dirname;
 const resources = path.join(path.resolve(process.argv[2] || path.join(here, "../Campfire")), "libs/abc/implementation/src/jvmSharedMain/resources");
-const fullWidth = 460;
-// The text sizes of tour.js's textSizes, the first engraved at every transposition, the others keyed "transposition@size".
-const sizes = [1, 1.25, 1.6, 2];
+// The staffWidths of tour.js, the first keyed by the transposition alone, the others "transposition@width". The app's
+// widest column is 560 units, and its narrowest 384, but for a page narrower than that at its text size.
+const widths = [460, 560, 368, 288, 230];
 const data = fs.readFileSync(path.join(here, "assets/tour-data.js"), "utf8");
 const song = JSON.parse(data.slice(data.indexOf("{"), data.lastIndexOf(";"))).songs.amazingGrace;
 const tune = song.match(/\{start_of_abc\}\n([\s\S]*?)\n\{end_of_abc\}/)[1];
 
-function render(transposition, size) {
-	var width = Math.round(fullWidth / size);
+function render(transposition, width) {
 	var context = { hostLoadModule: function (name) { return /^[a-z0-9]+-1\.js$/.test(name) ? fs.readFileSync(path.join(resources, "abc2svg", name), "utf8") : null; } };
 	vm.createContext(context);
 	vm.runInContext(fs.readFileSync(path.join(resources, "campfire-abc-host.js"), "utf8"), context);
@@ -56,8 +56,8 @@ function render(transposition, size) {
 }
 
 var staves = {};
-for (var t = -11; t <= 11; t++) sizes.forEach(function (size) { staves[size === 1 ? t : t + "@" + size] = render(t, size); });
-fs.writeFileSync(path.join(here, "assets/tour-staves.js"), "// Written by tour-engrave.js: Amazing Grace's staves, by how many semitones the tour transposes it and at what text size.\nvar CAMPFIRE_STAVES = " + JSON.stringify(staves) + ";\n");
+for (var t = -11; t <= 11; t++) widths.forEach(function (width, i) { staves[i ? t + "@" + width : t] = render(t, width); });
+fs.writeFileSync(path.join(here, "assets/tour-staves.js"), "// Written by tour-engrave.js: Amazing Grace's staves, by how many semitones the tour transposes it and for how wide a column.\nvar CAMPFIRE_STAVES = " + JSON.stringify(staves) + ";\n");
 var symbols = {};
 Object.keys(staves).forEach(function (key) {
 	staves[key].replace(/<text(?! class)[^>]*>([^<]*)</g, function (_, text) { text.replace(/&#x(\w+);/g, function (_, code) { symbols["U+" + code.toUpperCase()] = true; }); });

@@ -611,7 +611,7 @@ function qrSVG(text) {
 			'<span class="xs-fab" id="xs-fab"><span class="mk">' + APP.icon("link") + UI.share_create + '</span><span class="cp">' + APP.icon("duplicate") + UI.share_copy + '</span></span></div>';
 	}
 
-	// The same screen with PDF chosen (PdfOptions.kt, PrintPanes.kt, PageButtons.kt), as it opens on a tablet for a song
+	// The same screen with PDF chosen (PdfOptions.kt, PrintPanes.kt, PageButtons.kt), as it opens for a song
 	// with every option ticked: the page's and the song sheet's options in their column, and beside them the preview's
 	// first page under its page buttons, which is the one picture in it, of the page the app prints (page-export.webp).
 	function pdfHTML() {
@@ -859,19 +859,22 @@ function qrSVG(text) {
 	// The staves abc2svg engraved at this transposition, their chord symbols named as the lyrics' are; the tab's frets
 	// moved on the neck, an octave up where one would fall below the nut, its tuning left alone.
 	var staffChords = null, textSizes = [1, 1.25, 1.6, 2], sizeIndex = 0;
-	function renderNotation() {
+	// The widths of column the staves are engraved for (tour-engrave.js), and the one the song's is drawn from.
+	var staffWidths = [460, 560, 368, 288, 230], staffWidth = 460;
+	// The engraving nearest to a column's width, in units of the text size. It fills the column (tour.css).
+	function staffFor(units) {
+		return staffWidths.reduce(function (best, w) { return Math.abs(Math.log(w / units)) < Math.abs(Math.log(best / units)) ? w : best; });
+	}
+	function drawStaff(staff, width) {
+		if (!staff || typeof CAMPFIRE_STAVES === "undefined") return;
 		// Each symbol is named as the lyrics' chords are, from the one it is drawn for as written, which is in the same
-		// place in the untransposed staves (NotationChordNames.kt). The song is at the size chosen only in the chapter on
-		// columns, and the editor's always at its own.
-		if (typeof CAMPFIRE_STAVES !== "undefined") {
-			if (!staffChords) { var tmp = d.createElement("div"); tmp.innerHTML = CAMPFIRE_STAVES[0]; staffChords = [].map.call(tmp.querySelectorAll(".gch"), function (g) { return g.textContent.trim(); }); }
-			[["sv-staff", Math.max(0, textSizes.indexOf(+sv.style.getPropertyValue("--ts")))], ["ed-staff", 0]].forEach(function (place) {
-				var staff = $(place[0]);
-				if (!staff) return;
-				staff.innerHTML = CAMPFIRE_STAVES[place[1] ? offset + "@" + textSizes[place[1]] : offset];
-				staff.querySelectorAll(".gch").forEach(function (g, i) { var c = staffChords[i]; g.textContent = c && /^[A-G][#b]?/.test(c) ? tr(c) : g.textContent.replace(/#/g, "♯").replace(/([A-G])b/g, "$1♭"); });
-			});
-		}
+		// place in the untransposed staves (NotationChordNames.kt).
+		if (!staffChords) { var tmp = d.createElement("div"); tmp.innerHTML = CAMPFIRE_STAVES[0]; staffChords = [].map.call(tmp.querySelectorAll(".gch"), function (g) { return g.textContent.trim(); }); }
+		staff.innerHTML = CAMPFIRE_STAVES[width === staffWidths[0] ? offset : offset + "@" + width];
+		staff.querySelectorAll(".gch").forEach(function (g, i) { var c = staffChords[i]; g.textContent = c && /^[A-G][#b]?/.test(c) ? tr(c) : g.textContent.replace(/#/g, "♯").replace(/([A-G])b/g, "$1♭"); });
+	}
+	function renderNotation() {
+		drawStaff($("sv-staff"), staffWidth); drawStaff($("ed-staff"), staffWidths[0]);
 		// The tab engraved as the app engraves it, its frets moved on the neck (an octave up where one would fall below the
 		// nut), its tuning left alone, and its chords named as the song's are.
 		screen.querySelectorAll(".sv-tab").forEach(function (box) {
@@ -940,17 +943,21 @@ function qrSVG(text) {
 	function gapOf() { return parseFloat(getComputedStyle(cols).columnGap) || 0; }
 	function pageCount() { var g = gapOf(); return Math.max(1, Math.round((cols.scrollWidth + g) / (cols.clientWidth + g))); }
 	// The page's columns as the app sets them (SongGridSearch.kt): as many as fit at 384 dp each, none wider than 560 dp,
-	// both scaled by the text size, and the block of them centered in the room.
+	// both scaled by the text size, and the block of them centered in the room. The staff is engraved for such a column.
 	var clip = cols.parentNode;
+	function frameIn(clip, W, ts) {
+		var n = Math.max(1, Math.floor((W + 16) / (384 * ts + 16))), column = Math.min((W - 16 * (n - 1)) / n, 560 * ts);
+		var block = n * column + 16 * (n - 1), side = (W - block) / 2;
+		clip.style.width = side < 1 ? "" : "calc(var(--u) * " + block.toFixed(1) + ")";
+		clip.style.marginInlineStart = side < 1 ? "" : "calc(var(--u) * " + (side - 12).toFixed(1) + ")";
+		return staffFor(column / ts);
+	}
 	function framePage() {
 		clip.style.width = clip.style.marginInlineStart = "";
 		var u = sv.clientWidth / (parseFloat(getComputedStyle(screen).getPropertyValue("--logical")) || 1), ts = parseFloat(sv.style.getPropertyValue("--ts")) || 1;
 		if (!u || !clip.clientWidth) return;
-		var W = clip.clientWidth / u - 12, n = Math.max(1, Math.floor((W + 16) / (384 * ts + 16)));
-		var block = n * Math.min((W - 16 * (n - 1)) / n, 560 * ts) + 16 * (n - 1), side = (W - block) / 2;
-		if (side < 1) return;
-		clip.style.width = "calc(var(--u) * " + block.toFixed(1) + ")";
-		clip.style.marginInlineStart = "calc(var(--u) * " + (side - 12).toFixed(1) + ")";
+		var width = frameIn(clip, clip.clientWidth / u - 12, ts);
+		if (width !== staffWidth) { staffWidth = width; drawStaff($("sv-staff"), width); }
 	}
 	// A page with room to spare stands as one block, 45% of the room above it (SectionGrid.kt), since exact centering reads low.
 	// The rectangles are measured as drawn, scaled down while the laptop is on its way out of the hero, and the room is not.
@@ -1186,7 +1193,6 @@ function qrSVG(text) {
 	function applySize() {
 		var ts = textSizes[sizeIndex];
 		sv.style.setProperty("--ts", ts);
-		renderNotation();
 		requestAnimationFrame(function () { showPage(); placeLoupe(); });
 	}
 	// A chapter's loupe, drawn again. The editor's keeps its line while a chord is being dragged unless forced.
@@ -1366,13 +1372,17 @@ function qrSVG(text) {
 			// An import preview's dock has neither the tuner nor the tempo chip (DockLayout.kt): its instrument, and its chords.
 			'<aside class="ap-panel"><div class="ap-inst"><span><b>' + UI.instrument_guitar + '</b><i></i><b class="s">' + UI.instrument_tuning_standard + '</b></span></div>' +
 			'<div class="ap-diagrams">' + diagrams + '</div><div class="ap-chips"><span>' + chips + '</span></div></aside></div>');
-		// The page count, once the columns are laid out.
-		setTimeout(function () {
-			var c = $("im-cols"); if (!c) return;
+		// A song that takes more than a page at the usual text size is set smaller, down to the app's smallest size
+		// (UserPreferences.MIN_FONT_SCALE), until it fits: a low window then has more of it, and in two columns.
+		var c = $("im-cols"), n = 1;
+		[1, 0.9, 0.8].some(function (ts) {
+			$("im").style.setProperty("--ts", ts);
 			keepHeads(c);
-			var g = parseFloat(getComputedStyle(c).columnGap) || 0, n = Math.max(1, Math.ceil((c.scrollWidth + g) / (c.clientWidth + g) - 0.01));
-			$("im-page").innerHTML = stepperHTML(n, 0);
-		}, 60);
+			var g = parseFloat(getComputedStyle(c).columnGap) || 0;
+			n = Math.max(1, Math.ceil((c.scrollWidth + g) / (c.clientWidth + g) - 0.01));
+			return n === 1;
+		});
+		$("im-page").innerHTML = stepperHTML(n, 0);
 	}
 	function at(list, ms, fn) { list.push(setTimeout(fn, ms)); }
 	function clearImport() {
@@ -1879,6 +1889,13 @@ function qrSVG(text) {
 			var sz = narrowSize(sc[1], sc[2]), w = sz[0], h = sz[1];
 			copy.dataset.own = sc[2] ? "1" : ""; copy.dataset.bare = "1";
 			logicalOf(copy.querySelector(".screen"), sc[2]);
+			// The song's columns and its staff, for the room this screen has: less the dock where it is at the side, the
+			// page's margins, and its page buttons.
+			if (sc[0] === "song") {
+				var dp = sc[2] ? own.w : shapes[sc[1]].dp, ts = ch.dataset.key === "read" ? textSizes[sizeIndex] : 1;
+				copy.querySelector(".sv").style.setProperty("--ts", ts);
+				drawStaff(copy.querySelector(".sv-staff"), frameIn(copy.querySelector(".sv-clip"), dp - (dp >= 840 ? 200 : 88), ts));
+			}
 			copy.style.width = Math.round(w) + "px"; copy.style.height = Math.round(h) + "px"; copy.style.transform = "";
 		}
 		copy.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
@@ -1984,11 +2001,11 @@ function qrSVG(text) {
 	}
 	function screenFor(ch) {
 		var key = ch.dataset.key, tab = ch.dataset.tab;
-		// The visitor's own screen, where it is the one shown (ownQuery), but for the chapter about columns and the printed
-		// page. Beside the text it is so once the tour has begun: before that the device is the hero's tablet, leaving it.
+		// The visitor's own screen, where it is the one shown (ownQuery), but for the chapter about columns. Beside
+		// the text it is so once the tour has begun: before that the device is the hero's tablet, leaving it.
 		var mine = ownMode() && (narrowQuery.matches || morphT >= 0.98) ? narrowShape() : null;
 		if (key === "backing") return tab === "style" ? ["style", mine || "phone", !!mine] : ["song", mine || "tablet", !!mine];
-		if (key === "share") return tab === "pdf" ? ["pdf", "tablet"] : tab === "link" ? ["song", mine || "phone", !!mine] : ["setlist", mine || "tablet", !!mine];
+		if (key === "share") return tab === "pdf" ? ["pdf", mine || "tablet", !!mine] : tab === "link" ? ["song", mine || "phone", !!mine] : ["setlist", mine || "tablet", !!mine];
 		if (key === "read") return ["song", ch.dataset.shape];
 		return [ch.dataset.screen, mine || ch.dataset.shape, !!mine];
 	}
@@ -2051,7 +2068,7 @@ function qrSVG(text) {
 		}
 		var tsWas = sv.style.getPropertyValue("--ts") || "1";
 		sv.style.setProperty("--ts", key === "read" ? textSizes[sizeIndex] : 1);
-		if (sv.style.getPropertyValue("--ts") !== tsWas) renderNotation();
+		if (sv.style.getPropertyValue("--ts") !== tsWas) framePage();
 		if (key !== "read") page = 0;
 		if (sc[0] === "song") requestAnimationFrame(showPage);
 		refreshLoupe(true);

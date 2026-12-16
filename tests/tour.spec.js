@@ -120,15 +120,19 @@ test.describe("text size", () => {
 	test.use(windows.desktop);
 	test("the size chosen is the columns chapter's alone", async ({ page }) => {
 		await open(page, "/");
-		const width = () => page.evaluate(() => document.querySelector("#sv-staff svg").viewBox.baseVal.width);
+		// How large the sheet music is drawn, 1 being the size of the app's usual text.
+		const scale = () => page.evaluate(() => {
+			const svg = document.querySelector("#sv-staff svg"), dp = document.getElementById("sv").clientWidth / parseFloat(getComputedStyle(document.getElementById("screen")).getPropertyValue("--logical"));
+			return parseFloat(getComputedStyle(svg).width) / dp / svg.viewBox.baseVal.width;
+		});
 		await goTo(page, "read");
 		await expect.poll(() => faults(page, "read")).toEqual([]);
 		for (let size = 1; size < 4; size++) await page.evaluate(() => document.querySelector('[data-key="read"] [data-act="size+"]').click());
-		expect(await width()).toBeLessThan(300);
+		await expect.poll(scale).toBeGreaterThan(1.6);
 		await goTo(page, "tools");
-		await expect.poll(width).toBe(460);
+		await expect.poll(scale).toBeLessThan(1.2);
 		await goTo(page, "read");
-		await expect.poll(width).toBeLessThan(300);
+		await expect.poll(scale).toBeGreaterThan(1.6);
 	});
 	test("a grid too tall for the phone goes on on its next page between two rows", async ({ page }) => {
 		await open(page, "/");
@@ -146,6 +150,39 @@ test.describe("text size", () => {
 				underItsHead: bars[0].getBoundingClientRect().left < head.right,
 			};
 		})).toEqual({ perRow: [2], cut: 0, underItsHead: true });
+	});
+});
+
+test.describe("on a phone", () => {
+	test.use(windows.phone);
+	test("a single wide column is filled by the sheet music", async ({ page }) => {
+		await open(page, "/");
+		await goTo(page, "read");
+		await expect.poll(() => faults(page, "read")).toEqual([]);
+		for (const tab of ["laptop", "tablet"]) {
+			await page.evaluate(tab => document.querySelector(`[data-tabs="read"] [data-tab="${tab}"]`).click(), tab);
+			for (let size = 0; size < 3; size++) await page.evaluate(() => document.querySelector('[data-key="read"] [data-act="size+"]').click());
+			await expect.poll(() => page.evaluate(() => {
+				const width = id => document.getElementById(id).clientWidth;
+				return [width("sv-staff") / width("sv-cols") > 0.98, document.querySelector("#sv-staff svg").viewBox.baseVal.width];
+			}), { message: tab }).toEqual([true, 560]);
+		}
+	});
+	test("every tab about sharing is on the same screen", async ({ page }) => {
+		await open(page, "/");
+		await goTo(page, "share");
+		await expect.poll(() => faults(page, "share")).toEqual([]);
+		const size = () => page.evaluate(() => { const r = document.getElementById("device").getBoundingClientRect(); return [r.width, r.height].map(Math.round).join(" by "); });
+		const first = await size();
+		for (const tab of ["link", "pdf", "setlist"]) {
+			await page.evaluate(tab => document.querySelector(`[data-tabs="share"] [data-tab="${tab}"]`).click(), tab);
+			await expect.poll(size, { message: tab }).toBe(first);
+		}
+	});
+	test("a song being imported is set smaller where the screen is low", async ({ page }) => {
+		await open(page, "/");
+		await goTo(page, "import");
+		await expect.poll(() => page.evaluate(() => { const cols = document.getElementById("im-cols"); return cols && getComputedStyle(cols).getPropertyValue("--ts"); }), { timeout: 15_000 }).toBe("0.8");
 	});
 });
 
