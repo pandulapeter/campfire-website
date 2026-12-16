@@ -1402,7 +1402,13 @@ function qrSVG(text) {
 		// Where the scroll picks the source, its import plays again; elsewhere the next source follows.
 		at(T, srcDur[key], function () { runSource(walking(byKey.import) ? key : srcOrder[(srcOrder.indexOf(key) + 1) % srcOrder.length]); });
 	}
-	function importStart(key) { importRunning = true; if (reduced.matches) { clearImport(); setTabUI("import", key || srcOrder[0], false); return; } runSource(key || srcOrder[0]); }
+	// With motion reduced nothing plays: the source stands beside the library, and only a tab picks another.
+	function importStart(key) {
+		key = key || srcOrder[0]; importRunning = true;
+		if (!reduced.matches) { runSource(key); return; }
+		clearImport(); setTabUI("import", key, false);
+		activeCard = cards[key]; placeCard(); activeCard.classList.add("on");
+	}
 	function importStop() { importRunning = false; clearImport(); setTabUI("import", srcOrder[0], false); }
 
 	// ---------- Sharing a song as a link, with a real QR code ----------
@@ -1499,7 +1505,7 @@ function qrSVG(text) {
 	}
 	function selectTab(chKey, tab) {
 		setTabUI(chKey, tab, chKey === "import" && importRunning);
-		if (chKey === "import" && importRunning) runSource(tab);
+		if (chKey === "import" && importRunning) importStart(tab);
 		if (chKey === "share") { shareReset(); if (tab === "link") sharePlay(); if (tab === "setlist") slPlay(); }
 		render();
 	}
@@ -1927,7 +1933,7 @@ function qrSVG(text) {
 	narrowQuery.addEventListener("change", arranged);
 	ownQuery.addEventListener("change", arranged);
 	setBpm(songTempo);
-	setTabUI("import", "web", false);
+	setTabUI("import", srcOrder[0], false);
 	syncShapePills();
 	chapters.forEach(function (ch) { renderLoupe(ch, true); });
 	fitTabs(); fitWalks(); fit(); pick();
