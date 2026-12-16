@@ -1718,20 +1718,29 @@ function qrSVG(text) {
 	});
 	function dockWidth() { var any = docks[chapters[0].dataset.key]; return any.clientWidth || tour.clientWidth - 34; }
 	function still(ch) {
-		var copy = device.cloneNode(true), sc = ch ? screenFor(ch) : null;
+		var sc = ch ? screenFor(ch) : null, copy = device.cloneNode(false), face = screen.cloneNode(false);
 		copy.removeAttribute("id"); copy.setAttribute("aria-hidden", "true");
+		// Only the layer the copy shows is copied, and of the library only the rows it has room for: a browser may fetch
+		// the covers of every row that is copied, even of one taken out again at once.
+		[].forEach.call(device.children, function (el) { copy.appendChild(el === screen ? face : el.cloneNode(true)); });
+		[].forEach.call(screen.children, function (el) {
+			if (el === heroShot || (el.classList.contains("layer") && !(sc ? el.dataset.screen === sc[0] : el.classList.contains("on")))) return;
+			var list = el.querySelector(".ls-list");
+			if (!list) { face.appendChild(el.cloneNode(true)); return; }
+			var rows = d.createDocumentFragment();
+			while (list.children.length > 24) rows.appendChild(list.children[24]);
+			face.appendChild(el.cloneNode(true));
+			list.appendChild(rows);
+		});
 		if (sc) {
 			copy.dataset.shape = sc[1];
-			copy.querySelectorAll(".layer").forEach(function (l) { l.classList.toggle("on", l.dataset.screen === sc[0]); });
+			copy.querySelectorAll(".layer").forEach(function (l) { l.classList.add("on"); });
 			copy.querySelectorAll(".sheet.on, .scrim.on, .menu-open, .share-open, .im-open").forEach(function (el) { el.classList.remove("on", "menu-open", "share-open", "im-open"); });
 			var sz = narrowSize(sc[1], sc[2]), w = sz[0], h = sz[1];
 			copy.dataset.own = sc[2] ? "1" : ""; copy.dataset.bare = "1";
 			logicalOf(copy.querySelector(".screen"), sc[2]);
 			copy.style.width = Math.round(w) + "px"; copy.style.height = Math.round(h) + "px"; copy.style.transform = "";
 		}
-		copy.querySelectorAll(".layer:not(.on), .hero-shot").forEach(function (l) { l.remove(); });
-		var list = copy.querySelector(".ls-list");
-		if (list) [].slice.call(list.children, 24).forEach(function (el) { el.remove(); });
 		copy.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
 		return copy;
 	}
@@ -1921,8 +1930,8 @@ function qrSVG(text) {
 	setTabUI("import", "web", false);
 	syncShapePills();
 	chapters.forEach(function (ch) { renderLoupe(ch, true); });
-	fitTabs(); fitWalks(); fit(); pick(); fillDocks();
-	// The device stays hidden over the hero's own tablet until the page has settled and its copy of the hero's screenshot
+	fitTabs(); fitWalks(); fit(); pick();
+	// The device, and the chapters' copies of it on a narrow window, which are made then, stay hidden over the hero's own tablet until the page has settled and its copy of the hero's screenshot
 	// is decoded, so that neither a stale position nor the library under the screenshot is ever seen.
 	addEventListener("load", function () {
 		var shot = heroShot.querySelector("img"), ready = shot && shot.decode ? shot.decode().catch(function () {}) : Promise.resolve();
