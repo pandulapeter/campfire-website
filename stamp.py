@@ -4,7 +4,7 @@
 # The stylesheet goes first, as the fonts it links change its own hash. It also writes the questions and answers of the
 # support page, in every language, into that page's FAQPage structured data for search engines, so the two never
 # disagree. It writes the pages of the other languages with localize.py first, handing it both, so that each of them is
-# written once, finished. Run it from anywhere before committing.
+# written once, finished, and the pages of the short addresses in shared.json with share.py. Run it from anywhere before committing.
 import hashlib
 import html
 import json
@@ -15,11 +15,12 @@ import sys
 # Without leaving a __pycache__ folder next to the pages.
 sys.dont_write_bytecode = True
 import localize  # noqa: E402
+import share  # noqa: E402
 
 root = pathlib.Path(__file__).resolve().parent
 pages = [root / "assets/site.css", root / "index.html", root / "support/index.html", root / "privacy/index.html",
          root / "support/backing-tracks/index.html", root / "support/backing-format/index.html", root / "support/song-format/index.html",
-         root / "404.html", root / "s/index.html", root / "christmas/index.html"]
+         root / "404.html", root / "s/index.html"]
 link = re.compile(r'(?P<path>(?:https://campfire-songbook\.com/|/|(?:\.\./)*)?(?:assets/)?[\w./-]+\.(?:css|js|webp|png|jpg|svg|woff2))(?:\?v=\w+)?(?=["\')\s,])')
 
 def stamped(page, text):
@@ -69,5 +70,6 @@ def update(page, describe):
 
 update(pages[0], "Stamped")
 localize.main(finish=finished)
+share.main(finish=stamped)
 for page in pages[1:]:
 	update(page, "Stamped")

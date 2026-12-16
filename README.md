@@ -35,7 +35,8 @@ tour-sound.sh         renders the tour's backing and click with the app's own en
 tour-sound/           the two Kotlin files tour-sound.sh runs inside a worktree of the app's repository
 s/index.html          the landing page of a shared song or setlist link, see Shared links
 shared/               the zips the site offers everyone itself, see Shared links
-christmas/index.html  a readable address that leads to the link of shared/christmas-2026.zip, see Shared links
+shared.json           the short address of each of those zips and the long link it leads to, see Shared links
+share.py              writes the page of every short address in shared.json, such as christmas-2026/index.html
 .well-known/          assetlinks.json and apple-app-site-association, which let the Android and iOS apps open those links
 assets/site.css       the one stylesheet every page shares
 assets/home.js        the placeholder of a hero screenshot that is missing, and the versions of the download section
@@ -234,11 +235,21 @@ Drive API and from `https://campfire-songbook.com/*` (the browser's referrer), s
 It never tries to tell whether the app is installed: the store line is there for when nothing happened. Its few styles
 of its own are in the page.
 
-A setlist or song the site offers everyone is a zip in `shared/`, laid out as the app's own shared copy (the songs and the
-setlist's JSON at its root, the pictures under `images/`), and its link is written by hand:
-`/s/#2.site.<song or setlist>.<the zip's name>.<percent-encoded title>`. Apps before 6.1.0 ask for an update when they open
-one. A short address such as `/christmas/` is a page that leads to such a link and has a preview of its own in
-messengers. It stays outside `/s/`, which the installed apps open themselves: they would find no link in it.
+### Zips the site offers itself
+
+A setlist or song the site offers everyone has one name, used everywhere: lowercase letters, digits, and hyphens, such as
+`christmas-2026`. To add one:
+
+1. Put the zip in `shared/<name>.zip`, laid out as the app's own shared copy: the songs and the setlist's JSON at its
+   root, the pictures under `images/`.
+2. Add `<name>` to `shared.json` with its `link`, `https://campfire-songbook.com/s/#2.site.<song or setlist>.<name>.<percent-encoded title>`,
+   and a `description` for link previews.
+3. Commit. `stamp.py` runs `share.py`, which checks the link and writes the page of the short address,
+   `campfire-songbook.com/<name>/`. Removing an entry removes its page.
+
+Replacing the zip under the same name updates it: the app offers those who imported it before to replace their copy. Apps
+before 6.1.0 ask for an update when they open such a link. The short address stays outside `/s/`, which the installed apps
+open themselves: they would find no link in it, so it opens in the browser and leads to the landing page.
 
 With the app installed, Android and iOS open these links themselves, which `.well-known/` allows: `assetlinks.json`
 names the Android package and the SHA-256 of the certificate Play installs it with, and `apple-app-site-association`

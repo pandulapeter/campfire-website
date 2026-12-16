@@ -5,7 +5,7 @@
 # written by localize.py, so whatever differs in them is staged, unless an English page or a translation they are made
 # from has changes left unstaged, which would put those changes in the other languages before they are in the commit.
 cd "$(git rev-parse --show-toplevel)" || exit 1
-pages="assets/site.css index.html support/index.html support/backing-tracks/index.html support/backing-format/index.html support/song-format/index.html privacy/index.html 404.html s/index.html christmas/index.html sitemap.xml"
+pages="assets/site.css index.html support/index.html support/backing-tracks/index.html support/backing-format/index.html support/song-format/index.html privacy/index.html 404.html s/index.html sitemap.xml"
 languages="cs de el es fa fr he hu it nl pl pt ro sk uk"
 unstaged=$(git diff --name-only -- $pages i18n)
 before=$(for page in $pages; do echo "$page $(git hash-object "$page")"; done)
@@ -18,6 +18,12 @@ done
 for page in $(git status --porcelain --untracked-files=all -- $languages | cut -c4-); do
 	if [ -n "$unstaged" ]; then blocked="$blocked $page"; else git add "$page"; fi
 done
+# The pages of the short addresses, written and removed by share.py alone.
+if ! git diff --quiet -- shared.json; then
+	blocked="$blocked the pages of shared.json"
+else
+	for page in $(git grep -lF --untracked "<!-- Written by share.py from shared.json. -->" -- ":(glob)*/index.html"; git ls-files --deleted -- ":(glob)*/index.html"); do git add "$page"; done
+fi
 if [ -n "$blocked" ]; then
 	echo "stamp.py updated$blocked, but what it is made from has unstaged changes. Stage them and commit again."
 	exit 1
