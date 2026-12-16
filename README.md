@@ -130,7 +130,7 @@ a rail from there, the tools behind one Tools item on the bar and on a rail unde
 group stands at the foot of the Backing screen; the song's page in columns of 384 to 560 dp, centered, a song that
 fits one page keeping its sections whole; sheets up to the window's height, the tuner's compact under 480 dp; and the
 share screen's options beside its preview from 520 dp. A grid is drawn a row for each line it was written in. The backing and the metronome are heard
-only once a play button is pressed, and stop when their chapter or tab is left; what they play is the app's own sound, see
+only once a play button is pressed, and stop when their chapter or tab is left, or the page goes out of sight; what they play is the app's own sound, see
 The tour's sound. Run `tour-extract.py` and then
 `tour-engrave.js` after the app changes what the tour shows. The extractor stops if the tour's scripts name a string
 the app no longer has. `?ch=4&tab=scales` opens the page on a chapter (1 to 6) and one of its tabs, for looking at one.

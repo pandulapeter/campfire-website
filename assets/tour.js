@@ -965,7 +965,8 @@ function qrSVG(text) {
 			if (!AC) return null;
 			audio = new AC();
 		}
-		if (audio.state === "suspended") audio.resume();
+		// Suspended, or, on an iPhone after a call or another app's sound, interrupted.
+		if (audio.state !== "running") audio.resume();
 		return audio;
 	}
 	function loadSound(name) {
@@ -999,8 +1000,11 @@ function qrSVG(text) {
 			nextClick = audio.currentTime + 0.05; clickBeat = 0;
 			clickTimer = setInterval(function () {
 				while (nextClick < audio.currentTime + 0.12) {
-					var source = audio.createBufferSource(); source.buffer = clicks[clickBeat === 0 ? 0 : 1];
-					source.connect(audio.destination); source.start(nextClick);
+					// A beat the page was too busy to schedule is skipped: started late, all of those would sound at once.
+					if (nextClick > audio.currentTime - 0.05) {
+						var source = audio.createBufferSource(); source.buffer = clicks[clickBeat === 0 ? 0 : 1];
+						source.connect(audio.destination); source.start(nextClick);
+					}
 					nextClick += 60 / bpm; clickBeat = (clickBeat + 1) % beatsPerBar;
 				}
 			}, 25);
@@ -1105,6 +1109,12 @@ function qrSVG(text) {
 		$("mt-play").innerHTML = APP.icon(metroOn ? "stop" : "play");
 		setClicking(metroOn);
 	}
+	// A browser slows the timers of a page that is out of sight, so the sound stops rather than falter.
+	d.addEventListener("visibilitychange", function () {
+		if (!d.hidden) return;
+		if (playing) setPlaying(false);
+		if (metroOn) { setMetro(false); refreshLoupe(); }
+	});
 	d.querySelector(".tour-copy").addEventListener("click", function (e) {
 		var b = e.target.closest(".loupe [data-act]"); if (!b || b.closest(".chapter") !== current) return;
 		var a = b.dataset.act;
