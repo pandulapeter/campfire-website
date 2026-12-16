@@ -168,7 +168,7 @@
 				"name": "Kan ik mijn bibliotheek overzetten vanuit een andere songboek-app?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Ja. Campfire importeert de back-ups en nummerbestanden van andere songboek-apps, zoals .sbpbackup-back-ups, .sbp-sets, .onsong-bestanden en JSON-exports. Zet veel bestanden in een zip-archief om ze in één keer over te zetten. Sets worden setlists."
+					"text": "Ja. Campfire importeert de back-ups en nummerbestanden van andere songboek-apps, zoals .sbpbackup-back-ups, .sbp-sets, .onsong-bestanden, OpenSong-nummers, -sets en -back-ups, .cpm-bestanden en JSON-exports. Zet veel bestanden in een zip-archief om ze in één keer over te zetten. Sets worden setlists."
 				}
 			},
 			{
@@ -213,10 +213,50 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Hoe druk ik een nummer of een setlist af?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Kies Nummer delen of Setlist delen in het menu en daarna PDF. Stel het papier, de kolommen, de marges en de inhoud in, zoals tabs of bladmuziek, en bewaar of deel de pdf en druk hem van daaruit af. Elk nummer wordt afgedrukt in de toonsoort, met de capo en in het tempo waarin je het speelt, en een setlist in zijn volgorde."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Werkt Campfire met een bladomslagpedaal?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Ja. Pedalen die de pijltjestoetsen sturen en pedalen die Page Up en Page Down sturen, werken allebei. Omhoog en omlaag gaan door het nummer, en in een setlist gaan links en rechts naar het vorige en het volgende nummer. Ctrl+/ (⌘/ op een Mac) toont alle sneltoetsen."
+					"text": "Ja. Pedalen die de pijltjestoetsen sturen en pedalen die Page Up en Page Down sturen, werken allebei. Omhoog en omlaag gaan door het nummer, en in een setlist gaan links en rechts naar het vorige en het volgende nummer. Met Volgend nummer bevestigen aan, in Instellingen → Nummer, toont een stap voorbij het einde van een nummer eerst het volgende. Ctrl+/ (⌘/ op een Mac) toont alle sneltoetsen."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Kan een nummer vanzelf scrollen?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja. Kies Doorlopend bij Indeling in Instellingen → Nummer en start het scrollen van een nummer met de afspeelknop. Het scrolt in één kolom in zijn eigen tempo, op basis van zijn duur of zijn tempo en maatsoort, en Wachten voor het scrollen houdt het stil terwijl de eerste regels worden gespeeld. De Scrollsnelheid die je instelt, wordt per nummer onthouden. Terwijl er een begeleiding speelt, volgt het nummer in plaats daarvan de begeleiding."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Hoe voorkom ik dat ik op het podium per ongeluk een nummer verander?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Zet Alleen lezen aan in Instellingen → Algemeen. Bewerken, verwijderen, herschikken en transponeren zijn verborgen tot je het weer uitzet."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Verandert transponeren het bestand van een nummer?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Nee. De transpositie, capo en het tempo die je tijdens het spelen instelt, worden bewaard voor je apparaat, of voor de setlist waaruit je het nummer hebt geopend, zodat een set een nummer in een andere toonsoort kan spelen, en synchronisatie brengt ze naar je andere apparaten. Om te veranderen wat in het bestand zelf staat, gebruik je Standaardwaarden van het nummer bewerken of de editor."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Welke toonsoort toont Campfire bij een nummer met capo?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "De toonsoort die de band hoort. Een capo behoudt de grepen die je neemt en verhoogt de toonhoogte: Em-grepen met de capo op de 2e fret klinken in F♯m. Akkoordnamen met capo, in Instellingen → Akkoorden, noemt de akkoorden naar de grepen die je speelt of naar hoe ze klinken. Zet je een capo alleen op om een nummer makkelijker te spelen, zet dan Capo behoudt toonsoort aan: het nummer blijft dan in zijn toonsoort, en in plaats daarvan schuiven de grepen."
 				}
 			},
 			{
@@ -225,6 +265,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Gitaar, ukelele, mandoline, banjo en keyboard, in standaardstemming en in de andere stemmingen die de app biedt, zoals drop D of open G. Kies je instrument en stemming op het tabblad Akkoorden: het is één keuze voor de hele app, en de tuner gebruikt die ook. Wil je een akkoord anders spelen, selecteer het dan en kies een andere greep."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Kan een nummer delen hebben voor maar één instrument?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja. Zet de naam van het instrument achter een directief of een sectie, zoals in {capo-guitar: 5} of {start_of_verse-ukulele}, en alleen wie dat instrument heeft gekozen ziet het, op de pagina van het nummer, in de pdf en in de lijsten. Het bestand houdt elk deel, zodat elke speler van een gedeeld nummer het zijne ziet. In de editor schrijft Voor wie wat je toevoegt voor het instrument dat je kiest."
 				}
 			},
 			{
@@ -309,6 +357,14 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Waar bewaart de web-app mijn nummers?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "In de opslag van je browser voor deze site, alleen op die computer. Als je de sitegegevens wist, zijn ze weg, en een browser met weinig ruimte kan ze ook zelf wissen, tenzij hij heeft toegezegd ze te bewaren; dat zie je in Instellingen → Bibliotheek. Exporteer de bibliotheek of koppel synchronisatie om ergens anders een kopie te hebben. De bibliotheek opent in één browsertabblad tegelijk."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Hoe werkt synchronisatie, en wat kan Campfire in mijn cloudopslag zien?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -337,6 +393,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Campfire vraagt het voordat een synchronisatie wordt uitgevoerd die veel van je bestanden tegelijk zou verwijderen, omdat dat meestal betekent dat een map per ongeluk is verplaatst of leeggemaakt. Wilde je ze niet verwijderen, kies dan de optie die ze bewaart, en ze worden teruggezet."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Wat als een nummer op twee apparaten tegelijk wordt gewijzigd?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Er gaat niets verloren. Als twee apparaten hetzelfde nummer wijzigen voordat ze synchroniseren, bewaart Campfire beide versies, de andere als kopie met (2) achter de naam. Een nummer dat op het ene apparaat is gewijzigd en op het andere verwijderd, komt terug, want een wijziging wint altijd van een verwijdering."
 				}
 			},
 			{
@@ -501,7 +565,7 @@
 		</details>
 		<details>
 			<summary><h4>Kan ik mijn bibliotheek overzetten vanuit een andere songboek-app?</h4></summary>
-			<p>Ja. Campfire importeert de back-ups en nummerbestanden van andere songboek-apps, zoals <em>.sbpbackup</em>-back-ups, <em>.sbp</em>-sets, <em>.onsong</em>-bestanden en JSON-exports. Zet veel bestanden in een zip-archief om ze in één keer over te zetten. Sets worden setlists.</p>
+			<p>Ja. Campfire importeert de back-ups en nummerbestanden van andere songboek-apps, zoals <em>.sbpbackup</em>-back-ups, <em>.sbp</em>-sets, <em>.onsong</em>-bestanden, OpenSong-nummers, -sets en -back-ups, <em>.cpm</em>-bestanden en JSON-exports. Zet veel bestanden in een zip-archief om ze in één keer over te zetten. Sets worden setlists.</p>
 		</details>
 		<details>
 			<summary><h4>Kan ik een akkoordenschema in pdf of Word importeren?</h4></summary>
@@ -525,14 +589,38 @@
 			<p>Kies <em>Setlist delen</em> in het menu van de setlist, kies <em>Link</em> en daarna <em>Link maken</em>, en stuur de link of laat de QR-code zien. Iedereen kan hem openen, met of zonder Campfire geïnstalleerd. Een los nummer deel je op dezelfde manier.</p>
 			<p>Een link is een kopie in je eigen Dropbox of Google Drive, dus bij de eerste wordt je gevraagd die te verbinden. Je bandleden openen dezelfde link opnieuw om je laatste wijzigingen te krijgen. <em>Instellingen → Bibliotheek → Gedeelde links</em> toont je links, en <em>Delen stoppen</em> beëindigt er een.</p>
 		</details>
+		<details>
+			<summary><h4>Hoe druk ik een nummer of een setlist af?</h4></summary>
+			<p>Kies <em>Nummer delen</em> of <em>Setlist delen</em> in het menu en daarna <em>PDF</em>. Stel het papier, de kolommen, de marges en de inhoud in, zoals tabs of bladmuziek, en bewaar of deel de pdf en druk hem van daaruit af. Elk nummer wordt afgedrukt in de toonsoort, met de capo en in het tempo waarin je het speelt, en een setlist in zijn volgorde.</p>
+		</details>
 		<h3 class="topic">Spelen</h3>
 		<details>
 			<summary><h4>Werkt Campfire met een bladomslagpedaal?</h4></summary>
-			<p>Ja. Pedalen die de pijltjestoetsen sturen en pedalen die Page Up en Page Down sturen, werken allebei. Omhoog en omlaag gaan door het nummer, en in een setlist gaan links en rechts naar het vorige en het volgende nummer. Ctrl+/ (⌘/ op een Mac) toont alle sneltoetsen.</p>
+			<p>Ja. Pedalen die de pijltjestoetsen sturen en pedalen die Page Up en Page Down sturen, werken allebei. Omhoog en omlaag gaan door het nummer, en in een setlist gaan links en rechts naar het vorige en het volgende nummer. Met <em>Volgend nummer bevestigen</em> aan, in <em>Instellingen → Nummer</em>, toont een stap voorbij het einde van een nummer eerst het volgende. Ctrl+/ (⌘/ op een Mac) toont alle sneltoetsen.</p>
+		</details>
+		<details>
+			<summary><h4>Kan een nummer vanzelf scrollen?</h4></summary>
+			<p>Ja. Kies <em>Doorlopend</em> bij <em>Indeling</em> in <em>Instellingen → Nummer</em> en start het scrollen van een nummer met de afspeelknop. Het scrolt in één kolom in zijn eigen tempo, op basis van zijn duur of zijn tempo en maatsoort, en <em>Wachten voor het scrollen</em> houdt het stil terwijl de eerste regels worden gespeeld. De <em>Scrollsnelheid</em> die je instelt, wordt per nummer onthouden. Terwijl er een begeleiding speelt, volgt het nummer in plaats daarvan de begeleiding.</p>
+		</details>
+		<details>
+			<summary><h4>Hoe voorkom ik dat ik op het podium per ongeluk een nummer verander?</h4></summary>
+			<p>Zet <em>Alleen lezen</em> aan in <em>Instellingen → Algemeen</em>. Bewerken, verwijderen, herschikken en transponeren zijn verborgen tot je het weer uitzet.</p>
+		</details>
+		<details>
+			<summary><h4>Verandert transponeren het bestand van een nummer?</h4></summary>
+			<p>Nee. De transpositie, capo en het tempo die je tijdens het spelen instelt, worden bewaard voor je apparaat, of voor de setlist waaruit je het nummer hebt geopend, zodat een set een nummer in een andere toonsoort kan spelen, en synchronisatie brengt ze naar je andere apparaten. Om te veranderen wat in het bestand zelf staat, gebruik je <em>Standaardwaarden van het nummer bewerken</em> of de editor.</p>
+		</details>
+		<details>
+			<summary><h4>Welke toonsoort toont Campfire bij een nummer met capo?</h4></summary>
+			<p>De toonsoort die de band hoort. Een capo behoudt de grepen die je neemt en verhoogt de toonhoogte: Em-grepen met de capo op de 2e fret klinken in F♯m. <em>Akkoordnamen met capo</em>, in <em>Instellingen → Akkoorden</em>, noemt de akkoorden naar de grepen die je speelt of naar hoe ze klinken. Zet je een capo alleen op om een nummer makkelijker te spelen, zet dan <em>Capo behoudt toonsoort</em> aan: het nummer blijft dan in zijn toonsoort, en in plaats daarvan schuiven de grepen.</p>
 		</details>
 		<details>
 			<summary><h4>Welke instrumenten krijgen akkoorddiagrammen?</h4></summary>
 			<p>Gitaar, ukelele, mandoline, banjo en keyboard, in standaardstemming en in de andere stemmingen die de app biedt, zoals drop D of open G. Kies je instrument en stemming op het tabblad <em>Akkoorden</em>: het is één keuze voor de hele app, en de tuner gebruikt die ook. Wil je een akkoord anders spelen, selecteer het dan en kies een andere greep.</p>
+		</details>
+		<details>
+			<summary><h4>Kan een nummer delen hebben voor maar één instrument?</h4></summary>
+			<p>Ja. Zet de naam van het instrument achter een directief of een sectie, zoals in <code>{capo-guitar: 5}</code> of <code>{start_of_verse-ukulele}</code>, en alleen wie dat instrument heeft gekozen ziet het, op de pagina van het nummer, in de pdf en in de lijsten. Het bestand houdt elk deel, zodat elke speler van een gedeeld nummer het zijne ziet. In de editor schrijft <em>Voor wie</em> wat je toevoegt voor het instrument dat je kiest.</p>
 		</details>
 		<details>
 			<summary><h4>Waarom ziet een tab er anders uit dan de tab die ik heb geïmporteerd?</h4></summary>
@@ -582,6 +670,10 @@
 			</ul>
 		</details>
 		<details>
+			<summary><h4>Waar bewaart de web-app mijn nummers?</h4></summary>
+			<p>In de opslag van je browser voor deze site, alleen op die computer. Als je de sitegegevens wist, zijn ze weg, en een browser met weinig ruimte kan ze ook zelf wissen, tenzij hij heeft toegezegd ze te bewaren; dat zie je in <em>Instellingen → Bibliotheek</em>. Exporteer de bibliotheek of koppel synchronisatie om ergens anders een kopie te hebben. De bibliotheek opent in één browsertabblad tegelijk.</p>
+		</details>
+		<details>
 			<summary><h4>Hoe werkt synchronisatie, en wat kan Campfire in mijn cloudopslag zien?</h4></summary>
 			<p>Campfire heeft geen eigen server: de bestanden gaan rechtstreeks tussen je apparaten en je Dropbox of Google Drive. Campfire ziet daar alleen wat van zichzelf is: in Dropbox zijn map, <em>Apps/Campfire Sync</em>, en in Google Drive alleen de bestanden die het zelf heeft gemaakt. <em>Verbinding verbreken</em> in de instellingen stopt de synchronisatie zonder iets te verwijderen. Het <a href="../privacy/">privacybeleid</a> bevat de details.</p>
 		</details>
@@ -603,6 +695,10 @@
 		<details>
 			<summary><h4>Een synchronisatie vraagt of bestanden moeten worden verwijderd. Wat moet ik doen?</h4></summary>
 			<p>Campfire vraagt het voordat een synchronisatie wordt uitgevoerd die veel van je bestanden tegelijk zou verwijderen, omdat dat meestal betekent dat een map per ongeluk is verplaatst of leeggemaakt. Wilde je ze niet verwijderen, kies dan de optie die ze bewaart, en ze worden teruggezet.</p>
+		</details>
+		<details>
+			<summary><h4>Wat als een nummer op twee apparaten tegelijk wordt gewijzigd?</h4></summary>
+			<p>Er gaat niets verloren. Als twee apparaten hetzelfde nummer wijzigen voordat ze synchroniseren, bewaart Campfire beide versies, de andere als kopie met (2) achter de naam. Een nummer dat op het ene apparaat is gewijzigd en op het andere verwijderd, komt terug, want een wijziging wint altijd van een verwijdering.</p>
 		</details>
 		<details>
 			<summary><h4>Hoe verwijder ik mijn gegevens?</h4></summary>

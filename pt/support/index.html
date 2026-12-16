@@ -168,7 +168,7 @@
 				"name": "Posso trazer a minha biblioteca de outro app de cancioneiro?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Sim. O Campfire importa os backups e os arquivos de músicas de outros apps de cancioneiro, como backups .sbpbackup, conjuntos .sbp, arquivos .onsong e exportações em JSON. Coloque vários arquivos em um arquivo zip para trazê-los de uma vez. Os conjuntos viram repertórios."
+					"text": "Sim. O Campfire importa os backups e os arquivos de músicas de outros apps de cancioneiro, como backups .sbpbackup, conjuntos .sbp, arquivos .onsong, músicas, conjuntos e backups do OpenSong, arquivos .cpm e exportações em JSON. Coloque vários arquivos em um arquivo zip para trazê-los de uma vez. Os conjuntos viram repertórios."
 				}
 			},
 			{
@@ -213,10 +213,50 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Como imprimo uma música ou um repertório?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Escolha Compartilhar música ou Compartilhar repertório no menu dele e depois PDF. Ajuste o papel, as colunas, as margens e o que incluir, como tablaturas ou partituras, depois salve ou compartilhe o PDF e imprima a partir daí. Cada música sai no tom, com o capotraste e no andamento em que você a toca, e um repertório na ordem dele."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "O Campfire funciona com um pedal virador de páginas?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Sim. Funcionam tanto os pedais que enviam as setas do teclado quanto os que enviam Page Up e Page Down. Cima e baixo percorrem a música, e em um repertório esquerda e direita vão para a música anterior e para a próxima. Ctrl+/ (⌘/ no Mac) lista todos os atalhos de teclado."
+					"text": "Sim. Funcionam tanto os pedais que enviam as setas do teclado quanto os que enviam Page Up e Page Down. Cima e baixo percorrem a música, e em um repertório esquerda e direita vão para a música anterior e para a próxima. Com Confirmar a próxima música ativado, em Ajustes → Música, um passo além do fim de uma música mostra primeiro a próxima. Ctrl+/ (⌘/ no Mac) lista todos os atalhos de teclado."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Uma música pode rolar sozinha?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Sim. Escolha Contínuo em Layout, nos Ajustes → Música, e inicie a rolagem de uma música pelo botão de tocar dela. Ela rola em uma coluna no próprio ritmo, pela duração ou pelo andamento e pela fórmula de compasso, e a Pausa antes de rolar a mantém parada enquanto as primeiras linhas são tocadas. A Velocidade da rolagem que você ajustar fica guardada para cada música. Enquanto uma base toca, a música segue a base."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Como evito mudar uma música sem querer no palco?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ative Somente leitura em Ajustes → Geral. Editar, excluir, reordenar e transpor ficam ocultos até você desativar de novo."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Transpor uma música muda o arquivo dela?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Não. A transposição, o capotraste e o andamento que você ajusta enquanto toca ficam guardados para o seu dispositivo, ou para o repertório de onde você abriu a música, então um repertório pode tocar uma música em outro tom, e a sincronização os leva para os seus outros dispositivos. Para mudar o que o próprio arquivo diz, use Editar padrões da música ou o editor."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Qual tom o Campfire mostra para uma música com capotraste?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "O tom que a banda ouve. O capotraste mantém as formas que você faz e sobe a altura: formas de Em com o capotraste na casa 2 soam em F♯m. Nomes dos acordes com capotraste, em Ajustes → Acordes, nomeia os acordes pelas formas que você toca ou por como soam. Se você coloca o capotraste só para deixar uma música mais fácil de tocar, ative Capotraste mantém o tom: a música fica no tom dela, e são as formas que mudam."
 				}
 			},
 			{
@@ -225,6 +265,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Violão, ukulele, bandolim, banjo e teclado, na afinação padrão e nas outras afinações que o app oferece, como Drop D ou Aberta em G. Escolha o seu instrumento e a afinação na aba Acordes: é uma escolha só para o app inteiro, e o afinador também a usa. Para tocar um acorde de outro jeito, toque nele e escolha outra forma."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Uma música pode ter partes só para um instrumento?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Sim. Acrescente o nome do instrumento a uma diretiva ou a uma seção, como em {capo-guitar: 5} ou {start_of_verse-ukulele}, e só quem escolheu esse instrumento a vê, na página da música, no PDF dela e nas listas. O arquivo guarda todas as partes, então cada músico de uma música compartilhada vê a sua. No editor, Para quem escreve o que você acrescenta para o instrumento que escolher."
 				}
 			},
 			{
@@ -309,6 +357,14 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Onde o app web guarda minhas músicas?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "No armazenamento do seu navegador para este site, só naquele computador. Limpar os dados do site as apaga, e um navegador com pouco espaço também pode apagá-las, a menos que tenha concordado em guardá-las, o que Ajustes → Biblioteca informa. Exporte a biblioteca ou conecte a sincronização para ter uma cópia em outro lugar. A biblioteca abre em uma aba do navegador por vez."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Como funciona a sincronização, e o que o Campfire pode ver no meu armazenamento na nuvem?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -337,6 +393,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "O Campfire pergunta antes de fazer uma sincronização que excluiria muitos arquivos seus de uma vez, porque isso geralmente quer dizer que uma pasta foi movida ou esvaziada sem querer. Se você não queria excluí-los, escolha a opção que os mantém, e eles serão copiados de volta."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "E se uma música for alterada em dois dispositivos ao mesmo tempo?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Nada se perde. Se dois dispositivos alterarem a mesma música antes de sincronizar, o Campfire guarda as duas versões, a outra como cópia com (2) depois do nome. Uma música alterada em um dispositivo e apagada em outro volta, porque uma alteração sempre vence uma exclusão."
 				}
 			},
 			{
@@ -501,7 +565,7 @@
 		</details>
 		<details>
 			<summary><h4>Posso trazer a minha biblioteca de outro app de cancioneiro?</h4></summary>
-			<p>Sim. O Campfire importa os backups e os arquivos de músicas de outros apps de cancioneiro, como backups <em>.sbpbackup</em>, conjuntos <em>.sbp</em>, arquivos <em>.onsong</em> e exportações em JSON. Coloque vários arquivos em um arquivo zip para trazê-los de uma vez. Os conjuntos viram repertórios.</p>
+			<p>Sim. O Campfire importa os backups e os arquivos de músicas de outros apps de cancioneiro, como backups <em>.sbpbackup</em>, conjuntos <em>.sbp</em>, arquivos <em>.onsong</em>, músicas, conjuntos e backups do OpenSong, arquivos <em>.cpm</em> e exportações em JSON. Coloque vários arquivos em um arquivo zip para trazê-los de uma vez. Os conjuntos viram repertórios.</p>
 		</details>
 		<details>
 			<summary><h4>Posso importar uma cifra em PDF ou Word?</h4></summary>
@@ -525,14 +589,38 @@
 			<p>Escolha <em>Compartilhar repertório</em> no menu do repertório, selecione <em>Link</em> e depois <em>Criar link</em>, e envie o link ou mostre o QR code dele. Qualquer pessoa pode abri-lo, com ou sem o Campfire instalado. Uma música sozinha é compartilhada do mesmo jeito.</p>
 			<p>Um link é uma cópia guardada no seu próprio Dropbox ou Google Drive, então o primeiro pede que você o conecte. O pessoal da banda abre o mesmo link de novo para receber as suas últimas alterações. <em>Ajustes → Biblioteca → Links compartilhados</em> lista os seus links, e <em>Parar de compartilhar</em> encerra um deles.</p>
 		</details>
+		<details>
+			<summary><h4>Como imprimo uma música ou um repertório?</h4></summary>
+			<p>Escolha <em>Compartilhar música</em> ou <em>Compartilhar repertório</em> no menu dele e depois <em>PDF</em>. Ajuste o papel, as colunas, as margens e o que incluir, como tablaturas ou partituras, depois salve ou compartilhe o PDF e imprima a partir daí. Cada música sai no tom, com o capotraste e no andamento em que você a toca, e um repertório na ordem dele.</p>
+		</details>
 		<h3 class="topic">Tocar</h3>
 		<details>
 			<summary><h4>O Campfire funciona com um pedal virador de páginas?</h4></summary>
-			<p>Sim. Funcionam tanto os pedais que enviam as setas do teclado quanto os que enviam Page Up e Page Down. Cima e baixo percorrem a música, e em um repertório esquerda e direita vão para a música anterior e para a próxima. Ctrl+/ (⌘/ no Mac) lista todos os atalhos de teclado.</p>
+			<p>Sim. Funcionam tanto os pedais que enviam as setas do teclado quanto os que enviam Page Up e Page Down. Cima e baixo percorrem a música, e em um repertório esquerda e direita vão para a música anterior e para a próxima. Com <em>Confirmar a próxima música</em> ativado, em <em>Ajustes → Música</em>, um passo além do fim de uma música mostra primeiro a próxima. Ctrl+/ (⌘/ no Mac) lista todos os atalhos de teclado.</p>
+		</details>
+		<details>
+			<summary><h4>Uma música pode rolar sozinha?</h4></summary>
+			<p>Sim. Escolha <em>Contínuo</em> em <em>Layout</em>, nos <em>Ajustes → Música</em>, e inicie a rolagem de uma música pelo botão de tocar dela. Ela rola em uma coluna no próprio ritmo, pela duração ou pelo andamento e pela fórmula de compasso, e a <em>Pausa antes de rolar</em> a mantém parada enquanto as primeiras linhas são tocadas. A <em>Velocidade da rolagem</em> que você ajustar fica guardada para cada música. Enquanto uma base toca, a música segue a base.</p>
+		</details>
+		<details>
+			<summary><h4>Como evito mudar uma música sem querer no palco?</h4></summary>
+			<p>Ative <em>Somente leitura</em> em <em>Ajustes → Geral</em>. Editar, excluir, reordenar e transpor ficam ocultos até você desativar de novo.</p>
+		</details>
+		<details>
+			<summary><h4>Transpor uma música muda o arquivo dela?</h4></summary>
+			<p>Não. A transposição, o capotraste e o andamento que você ajusta enquanto toca ficam guardados para o seu dispositivo, ou para o repertório de onde você abriu a música, então um repertório pode tocar uma música em outro tom, e a sincronização os leva para os seus outros dispositivos. Para mudar o que o próprio arquivo diz, use <em>Editar padrões da música</em> ou o editor.</p>
+		</details>
+		<details>
+			<summary><h4>Qual tom o Campfire mostra para uma música com capotraste?</h4></summary>
+			<p>O tom que a banda ouve. O capotraste mantém as formas que você faz e sobe a altura: formas de Em com o capotraste na casa 2 soam em F♯m. <em>Nomes dos acordes com capotraste</em>, em <em>Ajustes → Acordes</em>, nomeia os acordes pelas formas que você toca ou por como soam. Se você coloca o capotraste só para deixar uma música mais fácil de tocar, ative <em>Capotraste mantém o tom</em>: a música fica no tom dela, e são as formas que mudam.</p>
 		</details>
 		<details>
 			<summary><h4>Quais instrumentos têm diagramas de acordes?</h4></summary>
 			<p>Violão, ukulele, bandolim, banjo e teclado, na afinação padrão e nas outras afinações que o app oferece, como Drop D ou Aberta em G. Escolha o seu instrumento e a afinação na aba <em>Acordes</em>: é uma escolha só para o app inteiro, e o afinador também a usa. Para tocar um acorde de outro jeito, toque nele e escolha outra forma.</p>
+		</details>
+		<details>
+			<summary><h4>Uma música pode ter partes só para um instrumento?</h4></summary>
+			<p>Sim. Acrescente o nome do instrumento a uma diretiva ou a uma seção, como em <code>{capo-guitar: 5}</code> ou <code>{start_of_verse-ukulele}</code>, e só quem escolheu esse instrumento a vê, na página da música, no PDF dela e nas listas. O arquivo guarda todas as partes, então cada músico de uma música compartilhada vê a sua. No editor, <em>Para quem</em> escreve o que você acrescenta para o instrumento que escolher.</p>
 		</details>
 		<details>
 			<summary><h4>Por que uma tablatura está diferente da que eu importei?</h4></summary>
@@ -582,6 +670,10 @@
 			</ul>
 		</details>
 		<details>
+			<summary><h4>Onde o app web guarda minhas músicas?</h4></summary>
+			<p>No armazenamento do seu navegador para este site, só naquele computador. Limpar os dados do site as apaga, e um navegador com pouco espaço também pode apagá-las, a menos que tenha concordado em guardá-las, o que <em>Ajustes → Biblioteca</em> informa. Exporte a biblioteca ou conecte a sincronização para ter uma cópia em outro lugar. A biblioteca abre em uma aba do navegador por vez.</p>
+		</details>
+		<details>
 			<summary><h4>Como funciona a sincronização, e o que o Campfire pode ver no meu armazenamento na nuvem?</h4></summary>
 			<p>O Campfire não tem servidor próprio: os arquivos vão direto entre os seus dispositivos e o seu Dropbox ou Google Drive. O Campfire só vê o que é dele lá: no Dropbox, a própria pasta, <em>Apps/Campfire Sync</em>, e no Google Drive, só os arquivos que ele mesmo criou. <em>Desconectar</em> nas configurações para a sincronização sem excluir nada. A <a href="../privacy/">política de privacidade</a> traz os detalhes.</p>
 		</details>
@@ -603,6 +695,10 @@
 		<details>
 			<summary><h4>Uma sincronização está perguntando se deve excluir arquivos. O que eu faço?</h4></summary>
 			<p>O Campfire pergunta antes de fazer uma sincronização que excluiria muitos arquivos seus de uma vez, porque isso geralmente quer dizer que uma pasta foi movida ou esvaziada sem querer. Se você não queria excluí-los, escolha a opção que os mantém, e eles serão copiados de volta.</p>
+		</details>
+		<details>
+			<summary><h4>E se uma música for alterada em dois dispositivos ao mesmo tempo?</h4></summary>
+			<p>Nada se perde. Se dois dispositivos alterarem a mesma música antes de sincronizar, o Campfire guarda as duas versões, a outra como cópia com (2) depois do nome. Uma música alterada em um dispositivo e apagada em outro volta, porque uma alteração sempre vence uma exclusão.</p>
 		</details>
 		<details>
 			<summary><h4>Como eu excluo os meus dados?</h4></summary>

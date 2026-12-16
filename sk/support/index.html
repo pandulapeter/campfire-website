@@ -168,7 +168,7 @@
 				"name": "Môžem si preniesť knižnicu z inej spevníkovej aplikácie?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Áno. Campfire importuje zálohy a súbory piesní iných spevníkových aplikácií, napríklad zálohy .sbpbackup, sety .sbp, súbory .onsong a exporty JSON. Ak dáš veľa súborov do archívu zip, prenesieš ich naraz. Zo setov sa stanú setlisty."
+					"text": "Áno. Campfire importuje zálohy a súbory piesní iných spevníkových aplikácií, napríklad zálohy .sbpbackup, sety .sbp, súbory .onsong, piesne, sety a zálohy OpenSong, súbory .cpm a exporty JSON. Ak dáš veľa súborov do archívu zip, prenesieš ich naraz. Zo setov sa stanú setlisty."
 				}
 			},
 			{
@@ -213,10 +213,50 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Ako vytlačím pieseň alebo setlist?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "V jej menu zvoľ Zdieľať pieseň alebo Zdieľať setlist a vyber PDF. Nastav papier, stĺpce, okraje a čo sa má zahrnúť, napríklad tabulatúry alebo noty, potom PDF ulož alebo zdieľaj a vytlač ho odtiaľ. Každá pieseň sa vytlačí v tónine, s kapodastrom a v tempe, v ktorých ju hráš, a setlist v poradí, v akom sa hrá."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Funguje Campfire s pedálom na otáčanie strán?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Áno. Fungujú pedály, ktoré posielajú šípky, aj tie, ktoré posielajú Page Up a Page Down. Hore a dole sa posúvaš piesňou a v setliste vľavo a vpravo prejdeš na predchádzajúcu a ďalšiu pieseň. Ctrl+/ (⌘/ na Macu) zobrazí všetky klávesové skratky."
+					"text": "Áno. Fungujú pedály, ktoré posielajú šípky, aj tie, ktoré posielajú Page Up a Page Down. Hore a dole sa posúvaš piesňou a v setliste vľavo a vpravo prejdeš na predchádzajúcu a ďalšiu pieseň. Keď je v Nastavenia → Pieseň zapnuté Potvrdzovať ďalšiu pieseň, krok za koniec piesne najprv ukáže, ktorá príde ďalej. Ctrl+/ (⌘/ na Macu) zobrazí všetky klávesové skratky."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Môže sa pieseň posúvať sama?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Áno. V Nastavenia → Pieseň zvoľ pri Rozloženie možnosť Plynulé a potom spusti posúvanie piesne jej tlačidlom prehrávania. Pieseň sa posúva v jednom stĺpci vlastným tempom podľa svojej dĺžky alebo podľa tempa a taktu a Pauza pred posúvaním ju podrží, kým sa hrajú prvé riadky. Rýchlosť posúvania, ktorú nastavíš, sa pamätá pre každú pieseň zvlášť. Keď hrá sprievod, pieseň sa namiesto toho riadi ním."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ako na pódiu zabrániť náhodnej zmene piesne?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Zapni Len na čítanie v Nastavenia → Všeobecné. Úpravy, mazanie, preusporiadanie a transpozícia zostanú skryté, kým ho znova nevypneš."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Zmení transpozícia súbor piesne?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Nie. Transpozícia, kapodaster a tempo, ktoré nastavíš pri hraní, sa ukladajú pre tvoje zariadenie alebo pre setlist, z ktorého si pieseň otvoril, takže setlist môže hrať pieseň v inej tónine, a synchronizácia ich prenesie na tvoje ďalšie zariadenia. Ak chceš zmeniť, čo hovorí samotný súbor, použi Upraviť predvolené hodnoty piesne alebo editor."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Akú tóninu Campfire ukáže pri piesni s kapodastrom?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Tóninu, ktorú počuje kapela. Kapodaster zachová hmaty, ktoré chytáš, a zvýši ladenie: hmaty Em s kapodastrom na 2. pražci znejú v F♯m. Názvy akordov s kapodastrom v Nastavenia → Akordy pomenúvajú akordy podľa hmatov, ktoré hráš, alebo podľa toho, ako znejú. Ak nasadzuješ kapodaster len preto, aby sa pieseň ľahšie hrala, zapni Kapodaster zachová tóninu: pieseň potom zostane vo svojej tónine a namiesto toho sa posunú hmaty."
 				}
 			},
 			{
@@ -225,6 +265,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Gitara, ukulele, mandolína, banjo a klávesy, v štandardnom ladení aj v ďalších ladeniach, ktoré aplikácia ponúka, napríklad drop D alebo open G. Nástroj a ladenie vyberieš na karte Akordy: je to jedna voľba pre celú aplikáciu a používa ju aj ladička. Ak chceš akord hrať inak, ťukni naň a vyber iný hmat."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Môže mať pieseň časti len pre jeden nástroj?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Áno. Pridaj názov nástroja k direktíve alebo časti, napríklad {capo-guitar: 5} alebo {start_of_verse-ukulele}, a uvidia ju len tí, ktorí si ten nástroj vybrali, na stránke piesne, v jej PDF aj v zoznamoch. Súbor si ponechá všetky časti, takže každý hráč zdieľanej piesne vidí tú svoju. V editore zapíše Pre koho to, čo pridáš, pre nástroj, ktorý vyberieš."
 				}
 			},
 			{
@@ -309,6 +357,14 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Kde webová aplikácia uchováva moje piesne?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "V úložisku prehliadača pre túto stránku, len na danom počítači. Vymazanie údajov stránky ich zmaže a prehliadač, ktorému chýba miesto, ich môže zmazať aj sám, ak nesľúbil, že ich zachová, čo zistíš v Nastavenia → Knižnica. Kópiu inde si uchováš exportom knižnice alebo pripojením synchronizácie. Knižnica sa otvára vždy len v jednej karte prehliadača."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Ako funguje synchronizácia a čo Campfire vidí v mojom cloudovom úložisku?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -337,6 +393,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Campfire sa spýta skôr, než vykoná synchronizáciu, ktorá by naraz odstránila veľa tvojich súborov, pretože to zvyčajne znamená, že sa priečinok omylom presunul alebo vyprázdnil. Ak si ich nechcel odstrániť, zvoľ možnosť, ktorá ich zachová, a skopírujú sa späť."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Čo ak sa pieseň zmení na dvoch zariadeniach naraz?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Nič sa nestratí. Keď dve zariadenia zmenia tú istú pieseň skôr, než sa synchronizujú, Campfire ponechá obe verzie, tú druhú ako kópiu s (2) za názvom. Pieseň zmenená na jednom zariadení a zmazaná na inom sa vráti, pretože zmena má vždy prednosť pred zmazaním."
 				}
 			},
 			{
@@ -501,7 +565,7 @@
 		</details>
 		<details>
 			<summary><h4>Môžem si preniesť knižnicu z inej spevníkovej aplikácie?</h4></summary>
-			<p>Áno. Campfire importuje zálohy a súbory piesní iných spevníkových aplikácií, napríklad zálohy <em>.sbpbackup</em>, sety <em>.sbp</em>, súbory <em>.onsong</em> a exporty JSON. Ak dáš veľa súborov do archívu zip, prenesieš ich naraz. Zo setov sa stanú setlisty.</p>
+			<p>Áno. Campfire importuje zálohy a súbory piesní iných spevníkových aplikácií, napríklad zálohy <em>.sbpbackup</em>, sety <em>.sbp</em>, súbory <em>.onsong</em>, piesne, sety a zálohy OpenSong, súbory <em>.cpm</em> a exporty JSON. Ak dáš veľa súborov do archívu zip, prenesieš ich naraz. Zo setov sa stanú setlisty.</p>
 		</details>
 		<details>
 			<summary><h4>Môžem importovať akordy z PDF alebo Wordu?</h4></summary>
@@ -525,14 +589,38 @@
 			<p>V ponuke setlistu zvoľ <em>Zdieľať setlist</em>, vyber <em>Odkaz</em>, potom <em>Vytvoriť odkaz</em> a pošli odkaz alebo ukáž jeho QR kód. Otvoriť ho môže ktokoľvek, s nainštalovaným Campfire aj bez neho. Jednotlivá pieseň sa zdieľa rovnako.</p>
 			<p>Odkaz je kópia uložená v tvojom vlastnom Dropboxe alebo na Disku Google, takže pri prvom ťa Campfire požiada o jeho pripojenie. Spoluhráči otvoria ten istý odkaz znova a dostanú tvoje najnovšie zmeny. <em>Nastavenia → Knižnica → Zdieľané odkazy</em> zobrazuje tvoje odkazy a <em>Zastaviť zdieľanie</em> odkaz zruší.</p>
 		</details>
+		<details>
+			<summary><h4>Ako vytlačím pieseň alebo setlist?</h4></summary>
+			<p>V jej menu zvoľ <em>Zdieľať pieseň</em> alebo <em>Zdieľať setlist</em> a vyber <em>PDF</em>. Nastav papier, stĺpce, okraje a čo sa má zahrnúť, napríklad tabulatúry alebo noty, potom PDF ulož alebo zdieľaj a vytlač ho odtiaľ. Každá pieseň sa vytlačí v tónine, s kapodastrom a v tempe, v ktorých ju hráš, a setlist v poradí, v akom sa hrá.</p>
+		</details>
 		<h3 class="topic">Hranie</h3>
 		<details>
 			<summary><h4>Funguje Campfire s pedálom na otáčanie strán?</h4></summary>
-			<p>Áno. Fungujú pedály, ktoré posielajú šípky, aj tie, ktoré posielajú Page Up a Page Down. Hore a dole sa posúvaš piesňou a v setliste vľavo a vpravo prejdeš na predchádzajúcu a ďalšiu pieseň. Ctrl+/ (⌘/ na Macu) zobrazí všetky klávesové skratky.</p>
+			<p>Áno. Fungujú pedály, ktoré posielajú šípky, aj tie, ktoré posielajú Page Up a Page Down. Hore a dole sa posúvaš piesňou a v setliste vľavo a vpravo prejdeš na predchádzajúcu a ďalšiu pieseň. Keď je v <em>Nastavenia → Pieseň</em> zapnuté <em>Potvrdzovať ďalšiu pieseň</em>, krok za koniec piesne najprv ukáže, ktorá príde ďalej. Ctrl+/ (⌘/ na Macu) zobrazí všetky klávesové skratky.</p>
+		</details>
+		<details>
+			<summary><h4>Môže sa pieseň posúvať sama?</h4></summary>
+			<p>Áno. V <em>Nastavenia → Pieseň</em> zvoľ pri <em>Rozloženie</em> možnosť <em>Plynulé</em> a potom spusti posúvanie piesne jej tlačidlom prehrávania. Pieseň sa posúva v jednom stĺpci vlastným tempom podľa svojej dĺžky alebo podľa tempa a taktu a <em>Pauza pred posúvaním</em> ju podrží, kým sa hrajú prvé riadky. <em>Rýchlosť posúvania</em>, ktorú nastavíš, sa pamätá pre každú pieseň zvlášť. Keď hrá sprievod, pieseň sa namiesto toho riadi ním.</p>
+		</details>
+		<details>
+			<summary><h4>Ako na pódiu zabrániť náhodnej zmene piesne?</h4></summary>
+			<p>Zapni <em>Len na čítanie</em> v <em>Nastavenia → Všeobecné</em>. Úpravy, mazanie, preusporiadanie a transpozícia zostanú skryté, kým ho znova nevypneš.</p>
+		</details>
+		<details>
+			<summary><h4>Zmení transpozícia súbor piesne?</h4></summary>
+			<p>Nie. Transpozícia, kapodaster a tempo, ktoré nastavíš pri hraní, sa ukladajú pre tvoje zariadenie alebo pre setlist, z ktorého si pieseň otvoril, takže setlist môže hrať pieseň v inej tónine, a synchronizácia ich prenesie na tvoje ďalšie zariadenia. Ak chceš zmeniť, čo hovorí samotný súbor, použi <em>Upraviť predvolené hodnoty piesne</em> alebo editor.</p>
+		</details>
+		<details>
+			<summary><h4>Akú tóninu Campfire ukáže pri piesni s kapodastrom?</h4></summary>
+			<p>Tóninu, ktorú počuje kapela. Kapodaster zachová hmaty, ktoré chytáš, a zvýši ladenie: hmaty Em s kapodastrom na 2. pražci znejú v F♯m. <em>Názvy akordov s kapodastrom</em> v <em>Nastavenia → Akordy</em> pomenúvajú akordy podľa hmatov, ktoré hráš, alebo podľa toho, ako znejú. Ak nasadzuješ kapodaster len preto, aby sa pieseň ľahšie hrala, zapni <em>Kapodaster zachová tóninu</em>: pieseň potom zostane vo svojej tónine a namiesto toho sa posunú hmaty.</p>
 		</details>
 		<details>
 			<summary><h4>Pre ktoré nástroje sú diagramy akordov?</h4></summary>
 			<p>Gitara, ukulele, mandolína, banjo a klávesy, v štandardnom ladení aj v ďalších ladeniach, ktoré aplikácia ponúka, napríklad drop D alebo open G. Nástroj a ladenie vyberieš na karte <em>Akordy</em>: je to jedna voľba pre celú aplikáciu a používa ju aj ladička. Ak chceš akord hrať inak, ťukni naň a vyber iný hmat.</p>
+		</details>
+		<details>
+			<summary><h4>Môže mať pieseň časti len pre jeden nástroj?</h4></summary>
+			<p>Áno. Pridaj názov nástroja k direktíve alebo časti, napríklad <code>{capo-guitar: 5}</code> alebo <code>{start_of_verse-ukulele}</code>, a uvidia ju len tí, ktorí si ten nástroj vybrali, na stránke piesne, v jej PDF aj v zoznamoch. Súbor si ponechá všetky časti, takže každý hráč zdieľanej piesne vidí tú svoju. V editore zapíše <em>Pre koho</em> to, čo pridáš, pre nástroj, ktorý vyberieš.</p>
 		</details>
 		<details>
 			<summary><h4>Prečo tabulatúra vyzerá inak ako tá, ktorú som importoval?</h4></summary>
@@ -582,6 +670,10 @@
 			</ul>
 		</details>
 		<details>
+			<summary><h4>Kde webová aplikácia uchováva moje piesne?</h4></summary>
+			<p>V úložisku prehliadača pre túto stránku, len na danom počítači. Vymazanie údajov stránky ich zmaže a prehliadač, ktorému chýba miesto, ich môže zmazať aj sám, ak nesľúbil, že ich zachová, čo zistíš v <em>Nastavenia → Knižnica</em>. Kópiu inde si uchováš exportom knižnice alebo pripojením synchronizácie. Knižnica sa otvára vždy len v jednej karte prehliadača.</p>
+		</details>
+		<details>
 			<summary><h4>Ako funguje synchronizácia a čo Campfire vidí v mojom cloudovom úložisku?</h4></summary>
 			<p>Campfire nemá žiadny vlastný server: súbory putujú priamo medzi tvojimi zariadeniami a tvojím Dropboxom alebo Diskom Google. Campfire tam vidí len to, čo je jeho: v Dropboxe svoj priečinok <em>Apps/Campfire Sync</em> a na Disku Google len súbory, ktoré sám vytvoril. <em>Odpojiť</em> v nastaveniach zastaví synchronizáciu bez toho, aby sa čokoľvek odstránilo. Podrobnosti nájdeš v <a href="../privacy/">zásadách ochrany súkromia</a>.</p>
 		</details>
@@ -603,6 +695,10 @@
 		<details>
 			<summary><h4>Synchronizácia sa pýta, či odstrániť súbory. Čo mám urobiť?</h4></summary>
 			<p>Campfire sa spýta skôr, než vykoná synchronizáciu, ktorá by naraz odstránila veľa tvojich súborov, pretože to zvyčajne znamená, že sa priečinok omylom presunul alebo vyprázdnil. Ak si ich nechcel odstrániť, zvoľ možnosť, ktorá ich zachová, a skopírujú sa späť.</p>
+		</details>
+		<details>
+			<summary><h4>Čo ak sa pieseň zmení na dvoch zariadeniach naraz?</h4></summary>
+			<p>Nič sa nestratí. Keď dve zariadenia zmenia tú istú pieseň skôr, než sa synchronizujú, Campfire ponechá obe verzie, tú druhú ako kópiu s (2) za názvom. Pieseň zmenená na jednom zariadení a zmazaná na inom sa vráti, pretože zmena má vždy prednosť pred zmazaním.</p>
 		</details>
 		<details>
 			<summary><h4>Ako odstránim svoje údaje?</h4></summary>

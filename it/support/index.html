@@ -168,7 +168,7 @@
 				"name": "Posso trasferire la mia libreria da un’altra app di canzonieri?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Sì. Campfire importa i backup e i file delle canzoni di altre app per canzonieri, come i backup .sbpbackup, i set .sbp, i file .onsong e le esportazioni JSON. Metti più file in un archivio zip per trasferirli tutti in una volta. I set diventano scalette."
+					"text": "Sì. Campfire importa i backup e i file delle canzoni di altre app per canzonieri, come i backup .sbpbackup, i set .sbp, i file .onsong, le canzoni, i set e i backup di OpenSong, i file .cpm e le esportazioni JSON. Metti più file in un archivio zip per trasferirli tutti in una volta. I set diventano scalette."
 				}
 			},
 			{
@@ -213,10 +213,50 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Come stampo una canzone o una scaletta?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Scegli Condividi la canzone o Condividi scaletta nel suo menu e poi PDF. Imposta la carta, le colonne, i margini e cosa includere, come le intavolature o gli spartiti, poi salva o condividi il PDF e stampalo da lì. Ogni canzone viene stampata nella tonalità, con il capotasto e nel tempo in cui la suoni, e una scaletta nel suo ordine."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Campfire funziona con un pedale voltapagine?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Sì. Funzionano sia i pedali che inviano i tasti freccia sia quelli che inviano Pagina su e Pagina giù. Su e giù scorrono la canzone, e in una scaletta sinistra e destra passano alla canzone precedente e a quella successiva. Ctrl+/ (⌘/ su un Mac) elenca tutte le scorciatoie da tastiera."
+					"text": "Sì. Funzionano sia i pedali che inviano i tasti freccia sia quelli che inviano Pagina su e Pagina giù. Su e giù scorrono la canzone, e in una scaletta sinistra e destra passano alla canzone precedente e a quella successiva. Con Conferma la canzone successiva attivo, in Impostazioni → Canzone, un passo oltre la fine di una canzone mostra prima la successiva. Ctrl+/ (⌘/ su un Mac) elenca tutte le scorciatoie da tastiera."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Una canzone può scorrere da sola?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Sì. Scegli Continuo in Layout, dentro Impostazioni → Canzone, poi avvia lo scorrimento di una canzone con il suo pulsante di riproduzione. Scorre su una colonna al suo ritmo, in base alla durata o al tempo e al metro, e l’Attesa prima dello scorrimento la tiene ferma mentre si suonano le prime righe. La Velocità di scorrimento che imposti viene ricordata per ogni canzone. Mentre suona una base, la canzone segue la base."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Come evito di modificare una canzone per sbaglio sul palco?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Attiva Sola lettura in Impostazioni → Generali. Modifica, eliminazione, riordino e trasposizione restano nascosti finché non la disattivi."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Trasporre una canzone ne modifica il file?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "No. La trasposizione, il capotasto e il tempo che imposti mentre suoni sono salvati per il tuo dispositivo, o per la scaletta da cui hai aperto la canzone, così una scaletta può suonare una canzone in un’altra tonalità, e la sincronizzazione li porta sugli altri tuoi dispositivi. Per cambiare ciò che dice il file stesso, usa Modifica i valori predefiniti o l’editor."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Quale tonalità mostra Campfire per una canzone con il capotasto?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Quella che sente la band. Il capotasto mantiene le posizioni che diteggi e alza l’intonazione: le posizioni di Em con il capotasto al 2° tasto suonano in F♯m. Nomi degli accordi con il capotasto, in Impostazioni → Accordi, chiama gli accordi con le posizioni che suoni o con il loro suono. Se metti il capotasto solo per rendere più facile una canzone, attiva Il capotasto mantiene la tonalità: la canzone resta nella sua tonalità e si spostano invece le posizioni."
 				}
 			},
 			{
@@ -225,6 +265,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Chitarra, ukulele, mandolino, banjo e tastiera, in accordatura standard e nelle altre accordature che l’app offre, come il drop D o l’open G. Scegli strumento e accordatura nella scheda Accordi: è un’unica scelta per tutta l’app, e la usa anche l’accordatore. Per suonare un accordo in un altro modo, toccalo e scegli un’altra diteggiatura."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Una canzone può avere parti per un solo strumento?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Sì. Aggiungi il nome dello strumento a una direttiva o a una sezione, come in {capo-guitar: 5} o {start_of_verse-ukulele}, e solo chi ha scelto quello strumento la vede, nella pagina della canzone, nel suo PDF e negli elenchi. Il file conserva tutte le parti, così ogni musicista di una canzone condivisa vede la sua. Nell’editor, Per chi scrive ciò che aggiungi per lo strumento che scegli."
 				}
 			},
 			{
@@ -309,6 +357,14 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Dove conserva le mie canzoni l’app web?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Nello spazio di archiviazione del browser per questo sito, solo su quel computer. Cancellare i dati del sito le elimina, e un browser a corto di spazio può cancellarle anche da sé, a meno che non abbia accettato di conservarle, cosa che ti dice Impostazioni → Libreria. Esporta la libreria o collega la sincronizzazione per tenerne una copia altrove. La libreria si apre in una sola scheda del browser alla volta."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Come funziona la sincronizzazione, e cosa può vedere Campfire nel mio spazio cloud?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -337,6 +393,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Campfire chiede conferma prima di eseguire una sincronizzazione che eliminerebbe molti dei tuoi file in una volta, perché di solito significa che una cartella è stata spostata o svuotata per errore. Se non volevi eliminarli, scegli l’opzione che li conserva, e verranno ricopiati."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "E se una canzone viene modificata su due dispositivi insieme?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Non si perde nulla. Se due dispositivi modificano la stessa canzone prima di sincronizzarsi, Campfire conserva entrambe le versioni, l’altra come copia con (2) dopo il nome. Una canzone modificata su un dispositivo ed eliminata su un altro ritorna, perché una modifica vince sempre su un’eliminazione."
 				}
 			},
 			{
@@ -501,7 +565,7 @@
 		</details>
 		<details>
 			<summary><h4>Posso trasferire la mia libreria da un’altra app di canzonieri?</h4></summary>
-			<p>Sì. Campfire importa i backup e i file delle canzoni di altre app per canzonieri, come i backup <em>.sbpbackup</em>, i set <em>.sbp</em>, i file <em>.onsong</em> e le esportazioni JSON. Metti più file in un archivio zip per trasferirli tutti in una volta. I set diventano scalette.</p>
+			<p>Sì. Campfire importa i backup e i file delle canzoni di altre app per canzonieri, come i backup <em>.sbpbackup</em>, i set <em>.sbp</em>, i file <em>.onsong</em>, le canzoni, i set e i backup di OpenSong, i file <em>.cpm</em> e le esportazioni JSON. Metti più file in un archivio zip per trasferirli tutti in una volta. I set diventano scalette.</p>
 		</details>
 		<details>
 			<summary><h4>Posso importare uno spartito PDF o Word?</h4></summary>
@@ -525,14 +589,38 @@
 			<p>Scegli <em>Condividi scaletta</em> nel menu della scaletta, seleziona <em>Link</em>, poi <em>Crea link</em>, e invia il link o mostra il suo codice QR. Chiunque può aprirlo, con o senza Campfire installata. Una singola canzone si condivide allo stesso modo.</p>
 			<p>Un link è una copia conservata nel tuo Dropbox o Google Drive, quindi la prima volta ti viene chiesto di connetterlo. I tuoi compagni di band riaprono lo stesso link per ricevere le tue ultime modifiche. <em>Impostazioni → Libreria → Link condivisi</em> elenca i tuoi link, e <em>Interrompi condivisione</em> ne disattiva uno.</p>
 		</details>
+		<details>
+			<summary><h4>Come stampo una canzone o una scaletta?</h4></summary>
+			<p>Scegli <em>Condividi la canzone</em> o <em>Condividi scaletta</em> nel suo menu e poi <em>PDF</em>. Imposta la carta, le colonne, i margini e cosa includere, come le intavolature o gli spartiti, poi salva o condividi il PDF e stampalo da lì. Ogni canzone viene stampata nella tonalità, con il capotasto e nel tempo in cui la suoni, e una scaletta nel suo ordine.</p>
+		</details>
 		<h3 class="topic">Suonare</h3>
 		<details>
 			<summary><h4>Campfire funziona con un pedale voltapagine?</h4></summary>
-			<p>Sì. Funzionano sia i pedali che inviano i tasti freccia sia quelli che inviano Pagina su e Pagina giù. Su e giù scorrono la canzone, e in una scaletta sinistra e destra passano alla canzone precedente e a quella successiva. Ctrl+/ (⌘/ su un Mac) elenca tutte le scorciatoie da tastiera.</p>
+			<p>Sì. Funzionano sia i pedali che inviano i tasti freccia sia quelli che inviano Pagina su e Pagina giù. Su e giù scorrono la canzone, e in una scaletta sinistra e destra passano alla canzone precedente e a quella successiva. Con <em>Conferma la canzone successiva</em> attivo, in <em>Impostazioni → Canzone</em>, un passo oltre la fine di una canzone mostra prima la successiva. Ctrl+/ (⌘/ su un Mac) elenca tutte le scorciatoie da tastiera.</p>
+		</details>
+		<details>
+			<summary><h4>Una canzone può scorrere da sola?</h4></summary>
+			<p>Sì. Scegli <em>Continuo</em> in <em>Layout</em>, dentro <em>Impostazioni → Canzone</em>, poi avvia lo scorrimento di una canzone con il suo pulsante di riproduzione. Scorre su una colonna al suo ritmo, in base alla durata o al tempo e al metro, e l’<em>Attesa prima dello scorrimento</em> la tiene ferma mentre si suonano le prime righe. La <em>Velocità di scorrimento</em> che imposti viene ricordata per ogni canzone. Mentre suona una base, la canzone segue la base.</p>
+		</details>
+		<details>
+			<summary><h4>Come evito di modificare una canzone per sbaglio sul palco?</h4></summary>
+			<p>Attiva <em>Sola lettura</em> in <em>Impostazioni → Generali</em>. Modifica, eliminazione, riordino e trasposizione restano nascosti finché non la disattivi.</p>
+		</details>
+		<details>
+			<summary><h4>Trasporre una canzone ne modifica il file?</h4></summary>
+			<p>No. La trasposizione, il capotasto e il tempo che imposti mentre suoni sono salvati per il tuo dispositivo, o per la scaletta da cui hai aperto la canzone, così una scaletta può suonare una canzone in un’altra tonalità, e la sincronizzazione li porta sugli altri tuoi dispositivi. Per cambiare ciò che dice il file stesso, usa <em>Modifica i valori predefiniti</em> o l’editor.</p>
+		</details>
+		<details>
+			<summary><h4>Quale tonalità mostra Campfire per una canzone con il capotasto?</h4></summary>
+			<p>Quella che sente la band. Il capotasto mantiene le posizioni che diteggi e alza l’intonazione: le posizioni di Em con il capotasto al 2° tasto suonano in F♯m. <em>Nomi degli accordi con il capotasto</em>, in <em>Impostazioni → Accordi</em>, chiama gli accordi con le posizioni che suoni o con il loro suono. Se metti il capotasto solo per rendere più facile una canzone, attiva <em>Il capotasto mantiene la tonalità</em>: la canzone resta nella sua tonalità e si spostano invece le posizioni.</p>
 		</details>
 		<details>
 			<summary><h4>Quali strumenti hanno i diagrammi degli accordi?</h4></summary>
 			<p>Chitarra, ukulele, mandolino, banjo e tastiera, in accordatura standard e nelle altre accordature che l’app offre, come il drop D o l’open G. Scegli strumento e accordatura nella scheda <em>Accordi</em>: è un’unica scelta per tutta l’app, e la usa anche l’accordatore. Per suonare un accordo in un altro modo, toccalo e scegli un’altra diteggiatura.</p>
+		</details>
+		<details>
+			<summary><h4>Una canzone può avere parti per un solo strumento?</h4></summary>
+			<p>Sì. Aggiungi il nome dello strumento a una direttiva o a una sezione, come in <code>{capo-guitar: 5}</code> o <code>{start_of_verse-ukulele}</code>, e solo chi ha scelto quello strumento la vede, nella pagina della canzone, nel suo PDF e negli elenchi. Il file conserva tutte le parti, così ogni musicista di una canzone condivisa vede la sua. Nell’editor, <em>Per chi</em> scrive ciò che aggiungi per lo strumento che scegli.</p>
 		</details>
 		<details>
 			<summary><h4>Perché un’intavolatura appare diversa da quella che ho importato?</h4></summary>
@@ -582,6 +670,10 @@
 			</ul>
 		</details>
 		<details>
+			<summary><h4>Dove conserva le mie canzoni l’app web?</h4></summary>
+			<p>Nello spazio di archiviazione del browser per questo sito, solo su quel computer. Cancellare i dati del sito le elimina, e un browser a corto di spazio può cancellarle anche da sé, a meno che non abbia accettato di conservarle, cosa che ti dice <em>Impostazioni → Libreria</em>. Esporta la libreria o collega la sincronizzazione per tenerne una copia altrove. La libreria si apre in una sola scheda del browser alla volta.</p>
+		</details>
+		<details>
 			<summary><h4>Come funziona la sincronizzazione, e cosa può vedere Campfire nel mio spazio cloud?</h4></summary>
 			<p>Campfire non ha un server suo: i file passano direttamente tra i tuoi dispositivi e il tuo Dropbox o Google Drive. Lì Campfire vede solo ciò che è suo: in Dropbox la propria cartella, <em>Apps/Campfire Sync</em>, e in Google Drive solo i file che ha creato da sé. <em>Disconnetti</em> nelle impostazioni interrompe la sincronizzazione senza eliminare nulla. L’<a href="../privacy/">informativa sulla privacy</a> spiega i dettagli.</p>
 		</details>
@@ -603,6 +695,10 @@
 		<details>
 			<summary><h4>Una sincronizzazione chiede se eliminare dei file. Cosa devo fare?</h4></summary>
 			<p>Campfire chiede conferma prima di eseguire una sincronizzazione che eliminerebbe molti dei tuoi file in una volta, perché di solito significa che una cartella è stata spostata o svuotata per errore. Se non volevi eliminarli, scegli l’opzione che li conserva, e verranno ricopiati.</p>
+		</details>
+		<details>
+			<summary><h4>E se una canzone viene modificata su due dispositivi insieme?</h4></summary>
+			<p>Non si perde nulla. Se due dispositivi modificano la stessa canzone prima di sincronizzarsi, Campfire conserva entrambe le versioni, l’altra come copia con (2) dopo il nome. Una canzone modificata su un dispositivo ed eliminata su un altro ritorna, perché una modifica vince sempre su un’eliminazione.</p>
 		</details>
 		<details>
 			<summary><h4>Come elimino i miei dati?</h4></summary>

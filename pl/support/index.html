@@ -168,7 +168,7 @@
 				"name": "Czy mogę przenieść bibliotekę z innej aplikacji-śpiewnika?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Tak. Campfire importuje kopie zapasowe i pliki piosenek z innych aplikacji-śpiewników, takie jak kopie .sbpbackup, sety .sbp, pliki .onsong i eksporty JSON. Spakuj wiele plików do archiwum zip, żeby przenieść je za jednym razem. Sety stają się setlistami."
+					"text": "Tak. Campfire importuje kopie zapasowe i pliki piosenek z innych aplikacji-śpiewników, takie jak kopie .sbpbackup, sety .sbp, pliki .onsong, piosenki, sety i kopie zapasowe OpenSong, pliki .cpm i eksporty JSON. Spakuj wiele plików do archiwum zip, żeby przenieść je za jednym razem. Sety stają się setlistami."
 				}
 			},
 			{
@@ -213,10 +213,50 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Jak wydrukować piosenkę lub setlistę?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Wybierz w jej menu Udostępnij piosenkę albo Udostępnij setlistę, a potem PDF. Ustaw papier, kolumny, marginesy i to, co ma się znaleźć w pliku, na przykład tabulatury lub nuty, a potem zapisz lub udostępnij PDF i wydrukuj go stamtąd. Każda piosenka drukuje się w tonacji, z kapodastrem i w tempie, w jakich ją grasz, a setlista w swojej kolejności."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Czy Campfire działa z pedałem do przewracania stron?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Tak. Działają zarówno pedały wysyłające klawisze strzałek, jak i te wysyłające Page Up i Page Down. Góra i dół przesuwają piosenkę, a w setliście lewo i prawo przechodzą do poprzedniej i następnej piosenki. Ctrl+/ (⌘/ na Macu) pokazuje wszystkie skróty klawiszowe."
+					"text": "Tak. Działają zarówno pedały wysyłające klawisze strzałek, jak i te wysyłające Page Up i Page Down. Góra i dół przesuwają piosenkę, a w setliście lewo i prawo przechodzą do poprzedniej i następnej piosenki. Gdy w Ustawienia → Piosenka włączone jest Potwierdzaj następną piosenkę, krok za koniec piosenki najpierw pokazuje następną. Ctrl+/ (⌘/ na Macu) pokazuje wszystkie skróty klawiszowe."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Czy piosenka może przewijać się sama?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Tak. W Ustawienia → Piosenka wybierz w Układ opcję Ciągły, a potem włącz przewijanie piosenki jej przyciskiem odtwarzania. Piosenka przewija się w jednej kolumnie we własnym tempie, według swojej długości albo tempa i metrum, a Przerwa przed przewijaniem zatrzymuje ją, gdy grane są pierwsze wiersze. Ustawiona Szybkość przewijania jest zapamiętywana dla każdej piosenki. Gdy gra podkład, piosenka podąża za nim."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Jak uniknąć przypadkowej zmiany piosenki na scenie?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Włącz Tylko do odczytu w Ustawienia → Ogólne. Edycja, usuwanie, zmiana kolejności i transpozycja są ukryte, dopóki znów tego nie wyłączysz."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Czy transpozycja zmienia plik piosenki?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Nie. Transpozycja, kapodaster i tempo ustawione podczas grania są zapamiętywane dla twojego urządzenia albo dla setlisty, z której otwarto piosenkę, więc setlista może grać piosenkę w innej tonacji, a synchronizacja przenosi je na twoje inne urządzenia. Aby zmienić to, co zapisano w samym pliku, użyj Edytuj domyślne ustawienia piosenki albo edytora."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Jaką tonację Campfire pokazuje dla piosenki z kapodastrem?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Tę, którą słyszy zespół. Kapodaster zachowuje chwyty, które łapiesz, i podnosi wysokość dźwięku: chwyty Em z kapodastrem na 2. progu brzmią w F♯m. Nazwy akordów z kapodastrem, w Ustawienia → Akordy, nazywają akordy według chwytów, które grasz, albo według tego, jak brzmią. Jeśli zakładasz kapodaster tylko po to, żeby łatwiej zagrać piosenkę, włącz Kapodaster zachowuje tonację: piosenka zostaje wtedy w swojej tonacji, a przesuwają się chwyty."
 				}
 			},
 			{
@@ -225,6 +265,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Gitara, ukulele, mandolina, banjo i klawisze, w stroju standardowym i w innych strojach, które oferuje aplikacja, np. drop D lub open G. Wybierz instrument i strój na karcie Akordy: to jeden wybór dla całej aplikacji, z którego korzysta też tuner. Aby zagrać akord inaczej, stuknij go i wybierz inny chwyt."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Czy piosenka może mieć części tylko dla jednego instrumentu?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Tak. Dodaj nazwę instrumentu do dyrektywy lub sekcji, na przykład {capo-guitar: 5} albo {start_of_verse-ukulele}, a zobaczą ją tylko ci, którzy wybrali ten instrument, na stronie piosenki, w jej PDF i na listach. Plik zachowuje wszystkie części, więc każdy muzyk udostępnionej piosenki widzi swoją. W edytorze Dla kogo zapisuje to, co dodajesz, dla wybranego instrumentu."
 				}
 			},
 			{
@@ -309,6 +357,14 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Gdzie aplikacja webowa przechowuje moje piosenki?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "W pamięci przeglądarki dla tej witryny, tylko na tym komputerze. Wyczyszczenie danych witryny je usuwa, a przeglądarka, której brakuje miejsca, też może je usunąć, chyba że zgodziła się je zachować, co pokazuje Ustawienia → Biblioteka. Wyeksportuj bibliotekę albo podłącz synchronizację, żeby mieć kopię gdzie indziej. Biblioteka otwiera się naraz tylko w jednej karcie przeglądarki."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Jak działa synchronizacja i co Campfire widzi w mojej chmurze?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -337,6 +393,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Campfire pyta przed przeprowadzeniem synchronizacji, która usunęłaby wiele twoich plików naraz, bo zwykle oznacza to, że folder został przypadkiem przeniesiony lub opróżniony. Jeśli usunięcie nie było zamierzone, wybierz opcję, która je zachowuje, a pliki zostaną skopiowane z powrotem."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Co, jeśli piosenka zmieni się na dwóch urządzeniach naraz?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Nic nie ginie. Jeśli dwa urządzenia zmienią tę samą piosenkę, zanim się zsynchronizują, Campfire zachowuje obie wersje, drugą jako kopię z (2) po nazwie. Piosenka zmieniona na jednym urządzeniu i usunięta na innym wraca, bo zmiana zawsze wygrywa z usunięciem."
 				}
 			},
 			{
@@ -501,7 +565,7 @@
 		</details>
 		<details>
 			<summary><h4>Czy mogę przenieść bibliotekę z innej aplikacji-śpiewnika?</h4></summary>
-			<p>Tak. Campfire importuje kopie zapasowe i pliki piosenek z innych aplikacji-śpiewników, takie jak kopie <em>.sbpbackup</em>, sety <em>.sbp</em>, pliki <em>.onsong</em> i eksporty JSON. Spakuj wiele plików do archiwum zip, żeby przenieść je za jednym razem. Sety stają się setlistami.</p>
+			<p>Tak. Campfire importuje kopie zapasowe i pliki piosenek z innych aplikacji-śpiewników, takie jak kopie <em>.sbpbackup</em>, sety <em>.sbp</em>, pliki <em>.onsong</em>, piosenki, sety i kopie zapasowe OpenSong, pliki <em>.cpm</em> i eksporty JSON. Spakuj wiele plików do archiwum zip, żeby przenieść je za jednym razem. Sety stają się setlistami.</p>
 		</details>
 		<details>
 			<summary><h4>Czy mogę zaimportować tekst z akordami z PDF-a lub Worda?</h4></summary>
@@ -525,14 +589,38 @@
 			<p>Wybierz <em>Udostępnij setlistę</em> w menu setlisty, wybierz <em>Link</em>, a potem <em>Utwórz link</em>, i wyślij link albo pokaż jego kod QR. Każdy może go otworzyć, z zainstalowanym Campfire lub bez. Pojedynczą piosenkę udostępnia się tak samo.</p>
 			<p>Link to kopia przechowywana w twoim własnym Dropboksie lub na Dysku Google, więc przy pierwszym linku aplikacja poprosi o jego połączenie. Członkowie zespołu otwierają ten sam link jeszcze raz, żeby dostać twoje najnowsze zmiany. <em>Ustawienia → Biblioteka → Udostępnione linki</em> pokazuje twoje linki, a <em>Zakończ udostępnianie</em> wyłącza wybrany link.</p>
 		</details>
+		<details>
+			<summary><h4>Jak wydrukować piosenkę lub setlistę?</h4></summary>
+			<p>Wybierz w jej menu <em>Udostępnij piosenkę</em> albo <em>Udostępnij setlistę</em>, a potem <em>PDF</em>. Ustaw papier, kolumny, marginesy i to, co ma się znaleźć w pliku, na przykład tabulatury lub nuty, a potem zapisz lub udostępnij PDF i wydrukuj go stamtąd. Każda piosenka drukuje się w tonacji, z kapodastrem i w tempie, w jakich ją grasz, a setlista w swojej kolejności.</p>
+		</details>
 		<h3 class="topic">Granie</h3>
 		<details>
 			<summary><h4>Czy Campfire działa z pedałem do przewracania stron?</h4></summary>
-			<p>Tak. Działają zarówno pedały wysyłające klawisze strzałek, jak i te wysyłające Page Up i Page Down. Góra i dół przesuwają piosenkę, a w setliście lewo i prawo przechodzą do poprzedniej i następnej piosenki. Ctrl+/ (⌘/ na Macu) pokazuje wszystkie skróty klawiszowe.</p>
+			<p>Tak. Działają zarówno pedały wysyłające klawisze strzałek, jak i te wysyłające Page Up i Page Down. Góra i dół przesuwają piosenkę, a w setliście lewo i prawo przechodzą do poprzedniej i następnej piosenki. Gdy w <em>Ustawienia → Piosenka</em> włączone jest <em>Potwierdzaj następną piosenkę</em>, krok za koniec piosenki najpierw pokazuje następną. Ctrl+/ (⌘/ na Macu) pokazuje wszystkie skróty klawiszowe.</p>
+		</details>
+		<details>
+			<summary><h4>Czy piosenka może przewijać się sama?</h4></summary>
+			<p>Tak. W <em>Ustawienia → Piosenka</em> wybierz w <em>Układ</em> opcję <em>Ciągły</em>, a potem włącz przewijanie piosenki jej przyciskiem odtwarzania. Piosenka przewija się w jednej kolumnie we własnym tempie, według swojej długości albo tempa i metrum, a <em>Przerwa przed przewijaniem</em> zatrzymuje ją, gdy grane są pierwsze wiersze. Ustawiona <em>Szybkość przewijania</em> jest zapamiętywana dla każdej piosenki. Gdy gra podkład, piosenka podąża za nim.</p>
+		</details>
+		<details>
+			<summary><h4>Jak uniknąć przypadkowej zmiany piosenki na scenie?</h4></summary>
+			<p>Włącz <em>Tylko do odczytu</em> w <em>Ustawienia → Ogólne</em>. Edycja, usuwanie, zmiana kolejności i transpozycja są ukryte, dopóki znów tego nie wyłączysz.</p>
+		</details>
+		<details>
+			<summary><h4>Czy transpozycja zmienia plik piosenki?</h4></summary>
+			<p>Nie. Transpozycja, kapodaster i tempo ustawione podczas grania są zapamiętywane dla twojego urządzenia albo dla setlisty, z której otwarto piosenkę, więc setlista może grać piosenkę w innej tonacji, a synchronizacja przenosi je na twoje inne urządzenia. Aby zmienić to, co zapisano w samym pliku, użyj <em>Edytuj domyślne ustawienia piosenki</em> albo edytora.</p>
+		</details>
+		<details>
+			<summary><h4>Jaką tonację Campfire pokazuje dla piosenki z kapodastrem?</h4></summary>
+			<p>Tę, którą słyszy zespół. Kapodaster zachowuje chwyty, które łapiesz, i podnosi wysokość dźwięku: chwyty Em z kapodastrem na 2. progu brzmią w F♯m. <em>Nazwy akordów z kapodastrem</em>, w <em>Ustawienia → Akordy</em>, nazywają akordy według chwytów, które grasz, albo według tego, jak brzmią. Jeśli zakładasz kapodaster tylko po to, żeby łatwiej zagrać piosenkę, włącz <em>Kapodaster zachowuje tonację</em>: piosenka zostaje wtedy w swojej tonacji, a przesuwają się chwyty.</p>
 		</details>
 		<details>
 			<summary><h4>Dla jakich instrumentów są diagramy akordów?</h4></summary>
 			<p>Gitara, ukulele, mandolina, banjo i klawisze, w stroju standardowym i w innych strojach, które oferuje aplikacja, np. drop D lub open G. Wybierz instrument i strój na karcie <em>Akordy</em>: to jeden wybór dla całej aplikacji, z którego korzysta też tuner. Aby zagrać akord inaczej, stuknij go i wybierz inny chwyt.</p>
+		</details>
+		<details>
+			<summary><h4>Czy piosenka może mieć części tylko dla jednego instrumentu?</h4></summary>
+			<p>Tak. Dodaj nazwę instrumentu do dyrektywy lub sekcji, na przykład <code>{capo-guitar: 5}</code> albo <code>{start_of_verse-ukulele}</code>, a zobaczą ją tylko ci, którzy wybrali ten instrument, na stronie piosenki, w jej PDF i na listach. Plik zachowuje wszystkie części, więc każdy muzyk udostępnionej piosenki widzi swoją. W edytorze <em>Dla kogo</em> zapisuje to, co dodajesz, dla wybranego instrumentu.</p>
 		</details>
 		<details>
 			<summary><h4>Dlaczego tabulatura wygląda inaczej niż zaimportowana?</h4></summary>
@@ -582,6 +670,10 @@
 			</ul>
 		</details>
 		<details>
+			<summary><h4>Gdzie aplikacja webowa przechowuje moje piosenki?</h4></summary>
+			<p>W pamięci przeglądarki dla tej witryny, tylko na tym komputerze. Wyczyszczenie danych witryny je usuwa, a przeglądarka, której brakuje miejsca, też może je usunąć, chyba że zgodziła się je zachować, co pokazuje <em>Ustawienia → Biblioteka</em>. Wyeksportuj bibliotekę albo podłącz synchronizację, żeby mieć kopię gdzie indziej. Biblioteka otwiera się naraz tylko w jednej karcie przeglądarki.</p>
+		</details>
+		<details>
 			<summary><h4>Jak działa synchronizacja i co Campfire widzi w mojej chmurze?</h4></summary>
 			<p>Campfire nie ma własnego serwera: pliki trafiają bezpośrednio z twoich urządzeń do twojego Dropboksa lub Dysku Google i z powrotem. Campfire widzi tam tylko to, co jego: w Dropboksie swój folder, <em>Apps/Campfire Sync</em>, a na Dysku Google tylko pliki, które sam utworzył. <em>Rozłącz</em> w ustawieniach zatrzymuje synchronizację bez usuwania czegokolwiek. Szczegóły znajdziesz w <a href="../privacy/">polityce prywatności</a>.</p>
 		</details>
@@ -603,6 +695,10 @@
 		<details>
 			<summary><h4>Synchronizacja pyta, czy usunąć pliki. Co zrobić?</h4></summary>
 			<p>Campfire pyta przed przeprowadzeniem synchronizacji, która usunęłaby wiele twoich plików naraz, bo zwykle oznacza to, że folder został przypadkiem przeniesiony lub opróżniony. Jeśli usunięcie nie było zamierzone, wybierz opcję, która je zachowuje, a pliki zostaną skopiowane z powrotem.</p>
+		</details>
+		<details>
+			<summary><h4>Co, jeśli piosenka zmieni się na dwóch urządzeniach naraz?</h4></summary>
+			<p>Nic nie ginie. Jeśli dwa urządzenia zmienią tę samą piosenkę, zanim się zsynchronizują, Campfire zachowuje obie wersje, drugą jako kopię z (2) po nazwie. Piosenka zmieniona na jednym urządzeniu i usunięta na innym wraca, bo zmiana zawsze wygrywa z usunięciem.</p>
 		</details>
 		<details>
 			<summary><h4>Jak usunąć moje dane?</h4></summary>

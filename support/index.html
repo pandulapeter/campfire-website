@@ -168,7 +168,7 @@
 				"name": "Can I move my library from another songbook app?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Yes. Campfire imports other songbook apps' backups and song files, such as .sbpbackup backups, .sbp sets, .onsong files, and JSON exports. Put many files in a zip archive to bring them over in one go. Sets become setlists."
+					"text": "Yes. Campfire imports other songbook apps' backups and song files, such as .sbpbackup backups, .sbp sets, .onsong files, OpenSong songs, sets, and backups, .cpm files, and JSON exports. Put many files in a zip archive to bring them over in one go. Sets become setlists."
 				}
 			},
 			{
@@ -213,10 +213,50 @@
 			},
 			{
 				"@type": "Question",
+				"name": "How do I print a song or a setlist?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Choose Share song or Share setlist in its menu and pick PDF. Set the paper, the columns, the margins, and what to include, such as tablature or sheet music, then save or share the PDF and print it from there. Each song prints in the key, capo, and tempo you play it in, and a setlist in its running order."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Does Campfire work with a page-turner pedal?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Yes. Pedals that send the arrow keys and pedals that send Page Up and Page Down both work. Up and down step through the song, and in a setlist left and right go to the previous and the next song. Ctrl+/ (⌘/ on a Mac) lists every keyboard shortcut."
+					"text": "Yes. Pedals that send the arrow keys and pedals that send Page Up and Page Down both work. Up and down step through the song, and in a setlist left and right go to the previous and the next song. With Confirm the next song on, in Settings → Song, a step past the end of a song shows the next one first. Ctrl+/ (⌘/ on a Mac) lists every keyboard shortcut."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Can a song scroll by itself?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Yes. Choose Continuous under Layout in Settings → Song, then start a song scrolling with its play button. It scrolls in one column at the song's own pace, from its duration or its tempo and time signature, and Lead-in before scrolling holds it still while the first lines are played. The Scroll speed you set is kept for each song. While a backing plays, the song follows the backing instead."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "How do I avoid changing a song by accident on stage?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Switch on Read only in Settings → General. Editing, deleting, reordering, and transposing are hidden until you switch it off again."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Does transposing a song change its file?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "No. The transposition, capo, and tempo you set while playing are kept for your device, or for the setlist you opened the song from, so a set can play a song in another key, and sync takes them to your other devices. To change what the file itself says, use Edit song defaults or the editor."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Which key does Campfire show for a song with a capo?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "The key the band hears. A capo keeps the shapes you finger and raises the pitch: Em shapes with the capo on fret 2 sound in F♯m. Chord names with a capo, in Settings → Chords, names the chords by the shapes you play or by how they sound. If you put on a capo only to make a song easier to play, switch on Capo keeps the key: the song then stays in its key, and the shapes move instead."
 				}
 			},
 			{
@@ -225,6 +265,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Guitar, ukulele, mandolin, banjo, and keyboard, in standard tuning and the other tunings the app offers, such as drop D or open G. Pick your instrument and tuning on the Chords tab: it is one choice for the whole app, and the tuner uses it too. To play a chord another way, tap it and pick another shape."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Can a song have parts for one instrument only?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Yes. Add the instrument's name to a directive or a section, as in {capo-guitar: 5} or {start_of_verse-ukulele}, and only those who picked that instrument see it, on the song's page, in its PDF, and in the lists. The file keeps every part, so each player of a shared song sees their own. In the editor, Who it’s for writes what you add for the instrument you pick."
 				}
 			},
 			{
@@ -309,6 +357,14 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Where does the web app keep my songs?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "In your browser's storage for this site, on that computer only. Clearing the site's data deletes them, and a browser short of space may clear it too unless it has agreed to keep it, which Settings → Library tells you. Export the library or connect sync to keep a copy elsewhere. The library opens in one browser tab at a time."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "How does sync work, and what can Campfire see in my cloud storage?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -337,6 +393,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Campfire asks before carrying out a sync that would delete many of your files at once, since that usually means a folder was moved or emptied by accident. If you did not mean to delete them, choose the option that keeps them, and they will be copied back."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "What if a song is changed on two devices at once?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Nothing is lost. If two devices change the same song before they sync, Campfire keeps both versions, the other one as a copy with (2) after its name. A song changed on one device and deleted on another comes back, since a change always beats a deletion."
 				}
 			},
 			{
@@ -501,7 +565,7 @@
 		</details>
 		<details>
 			<summary><h4>Can I move my library from another songbook app?</h4></summary>
-			<p>Yes. Campfire imports other songbook apps' backups and song files, such as <em>.sbpbackup</em> backups, <em>.sbp</em> sets, <em>.onsong</em> files, and JSON exports. Put many files in a zip archive to bring them over in one go. Sets become setlists.</p>
+			<p>Yes. Campfire imports other songbook apps' backups and song files, such as <em>.sbpbackup</em> backups, <em>.sbp</em> sets, <em>.onsong</em> files, OpenSong songs, sets, and backups, <em>.cpm</em> files, and JSON exports. Put many files in a zip archive to bring them over in one go. Sets become setlists.</p>
 		</details>
 		<details>
 			<summary><h4>Can I import a PDF or Word chord sheet?</h4></summary>
@@ -525,14 +589,38 @@
 			<p>Choose <em>Share setlist</em> in the setlist's menu, pick <em>Link</em>, then <em>Create link</em>, and send the link or show its QR code. Anyone can open it, with or without Campfire installed. A single song is shared the same way.</p>
 			<p>A link is a copy kept in your own Dropbox or Google Drive, so the first one asks you to connect it. Your bandmates open the same link again to get your latest changes. <em>Settings → Library → Shared links</em> lists your links, and <em>Stop sharing</em> ends one.</p>
 		</details>
+		<details>
+			<summary><h4>How do I print a song or a setlist?</h4></summary>
+			<p>Choose <em>Share song</em> or <em>Share setlist</em> in its menu and pick <em>PDF</em>. Set the paper, the columns, the margins, and what to include, such as tablature or sheet music, then save or share the PDF and print it from there. Each song prints in the key, capo, and tempo you play it in, and a setlist in its running order.</p>
+		</details>
 		<h3 class="topic">Playing</h3>
 		<details>
 			<summary><h4>Does Campfire work with a page-turner pedal?</h4></summary>
-			<p>Yes. Pedals that send the arrow keys and pedals that send Page Up and Page Down both work. Up and down step through the song, and in a setlist left and right go to the previous and the next song. Ctrl+/ (⌘/ on a Mac) lists every keyboard shortcut.</p>
+			<p>Yes. Pedals that send the arrow keys and pedals that send Page Up and Page Down both work. Up and down step through the song, and in a setlist left and right go to the previous and the next song. With <em>Confirm the next song</em> on, in <em>Settings → Song</em>, a step past the end of a song shows the next one first. Ctrl+/ (⌘/ on a Mac) lists every keyboard shortcut.</p>
+		</details>
+		<details>
+			<summary><h4>Can a song scroll by itself?</h4></summary>
+			<p>Yes. Choose <em>Continuous</em> under <em>Layout</em> in <em>Settings → Song</em>, then start a song scrolling with its play button. It scrolls in one column at the song's own pace, from its duration or its tempo and time signature, and <em>Lead-in before scrolling</em> holds it still while the first lines are played. The <em>Scroll speed</em> you set is kept for each song. While a backing plays, the song follows the backing instead.</p>
+		</details>
+		<details>
+			<summary><h4>How do I avoid changing a song by accident on stage?</h4></summary>
+			<p>Switch on <em>Read only</em> in <em>Settings → General</em>. Editing, deleting, reordering, and transposing are hidden until you switch it off again.</p>
+		</details>
+		<details>
+			<summary><h4>Does transposing a song change its file?</h4></summary>
+			<p>No. The transposition, capo, and tempo you set while playing are kept for your device, or for the setlist you opened the song from, so a set can play a song in another key, and sync takes them to your other devices. To change what the file itself says, use <em>Edit song defaults</em> or the editor.</p>
+		</details>
+		<details>
+			<summary><h4>Which key does Campfire show for a song with a capo?</h4></summary>
+			<p>The key the band hears. A capo keeps the shapes you finger and raises the pitch: Em shapes with the capo on fret 2 sound in F♯m. <em>Chord names with a capo</em>, in <em>Settings → Chords</em>, names the chords by the shapes you play or by how they sound. If you put on a capo only to make a song easier to play, switch on <em>Capo keeps the key</em>: the song then stays in its key, and the shapes move instead.</p>
 		</details>
 		<details>
 			<summary><h4>Which instruments get chord diagrams?</h4></summary>
 			<p>Guitar, ukulele, mandolin, banjo, and keyboard, in standard tuning and the other tunings the app offers, such as drop D or open G. Pick your instrument and tuning on the <em>Chords</em> tab: it is one choice for the whole app, and the tuner uses it too. To play a chord another way, tap it and pick another shape.</p>
+		</details>
+		<details>
+			<summary><h4>Can a song have parts for one instrument only?</h4></summary>
+			<p>Yes. Add the instrument's name to a directive or a section, as in <code>{capo-guitar: 5}</code> or <code>{start_of_verse-ukulele}</code>, and only those who picked that instrument see it, on the song's page, in its PDF, and in the lists. The file keeps every part, so each player of a shared song sees their own. In the editor, <em>Who it’s for</em> writes what you add for the instrument you pick.</p>
 		</details>
 		<details>
 			<summary><h4>Why does a tab look different from the one I imported?</h4></summary>
@@ -582,6 +670,10 @@
 			</ul>
 		</details>
 		<details>
+			<summary><h4>Where does the web app keep my songs?</h4></summary>
+			<p>In your browser's storage for this site, on that computer only. Clearing the site's data deletes them, and a browser short of space may clear it too unless it has agreed to keep it, which <em>Settings → Library</em> tells you. Export the library or connect sync to keep a copy elsewhere. The library opens in one browser tab at a time.</p>
+		</details>
+		<details>
 			<summary><h4>How does sync work, and what can Campfire see in my cloud storage?</h4></summary>
 			<p>Campfire has no server of its own: the files go directly between your devices and your Dropbox or Google Drive. Campfire sees only what is its own there: in Dropbox its folder, <em>Apps/Campfire Sync</em>, and in Google Drive only the files it created itself. <em>Disconnect</em> in the settings stops syncing without deleting anything. The <a href="../privacy/">privacy policy</a> has the details.</p>
 		</details>
@@ -603,6 +695,10 @@
 		<details>
 			<summary><h4>A sync is asking whether to delete files. What should I do?</h4></summary>
 			<p>Campfire asks before carrying out a sync that would delete many of your files at once, since that usually means a folder was moved or emptied by accident. If you did not mean to delete them, choose the option that keeps them, and they will be copied back.</p>
+		</details>
+		<details>
+			<summary><h4>What if a song is changed on two devices at once?</h4></summary>
+			<p>Nothing is lost. If two devices change the same song before they sync, Campfire keeps both versions, the other one as a copy with (2) after its name. A song changed on one device and deleted on another comes back, since a change always beats a deletion.</p>
 		</details>
 		<details>
 			<summary><h4>How do I delete my data?</h4></summary>

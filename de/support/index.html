@@ -168,7 +168,7 @@
 				"name": "Kann ich meine Bibliothek aus einer anderen Songbook-App übernehmen?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Ja. Campfire importiert die Backups und Song-Dateien anderer Songbook-Apps, etwa Backups (.sbpbackup), Sets (.sbp), .onsong-Dateien und JSON-Exporte. Pack viele Dateien in ein Zip-Archiv, um sie in einem Rutsch zu übernehmen. Sets werden zu Setlists."
+					"text": "Ja. Campfire importiert die Backups und Song-Dateien anderer Songbook-Apps, etwa Backups (.sbpbackup), Sets (.sbp), .onsong-Dateien, OpenSong-Songs, -Sets und -Backups, .cpm-Dateien und JSON-Exporte. Pack viele Dateien in ein Zip-Archiv, um sie in einem Rutsch zu übernehmen. Sets werden zu Setlists."
 				}
 			},
 			{
@@ -213,10 +213,50 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Wie drucke ich einen Song oder eine Setlist?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Wähl im Menü Song teilen oder Setlist teilen und dann PDF. Stell das Papier, die Spalten, die Ränder und den Inhalt ein, etwa Tabulaturen oder Noten, speichere oder teile das PDF und drucke es von dort. Jeder Song wird in der Tonart, mit dem Capo und im Tempo gedruckt, in denen du ihn spielst, und eine Setlist in ihrer Reihenfolge."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Funktioniert Campfire mit einem Fußpedal zum Umblättern?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Ja. Pedale, die die Pfeiltasten senden, funktionieren ebenso wie solche, die Bild auf und Bild ab senden. Hoch und runter blättern durch den Song, und in einer Setlist springen links und rechts zum vorherigen und nächsten Song. Strg+/ (⌘/ auf einem Mac) zeigt alle Tastenkürzel."
+					"text": "Ja. Pedale, die die Pfeiltasten senden, funktionieren ebenso wie solche, die Bild auf und Bild ab senden. Hoch und runter blättern durch den Song, und in einer Setlist springen links und rechts zum vorherigen und nächsten Song. Ist Nächsten Song bestätigen in Einstellungen → Song an, zeigt ein Schritt über das Ende eines Songs zuerst den nächsten an. Strg+/ (⌘/ auf einem Mac) zeigt alle Tastenkürzel."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Kann ein Song von selbst scrollen?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja. Wähl unter Layout in Einstellungen → Song die Option Fortlaufend und starte das Scrollen eines Songs mit seiner Wiedergabetaste. Er scrollt in einer Spalte in seinem eigenen Tempo, nach seiner Dauer oder nach Tempo und Taktart, und der Vorlauf vor dem Scrollen hält ihn an, während die ersten Zeilen gespielt werden. Das Scroll-Tempo, das du einstellst, wird für jeden Song gespeichert. Während eine Begleitung spielt, folgt der Song stattdessen ihr."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Wie verhindere ich, dass ich auf der Bühne versehentlich einen Song ändere?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Schalte Nur lesen in Einstellungen → Allgemein ein. Bearbeiten, Löschen, Umsortieren und Transponieren sind ausgeblendet, bis du es wieder ausschaltest."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ändert das Transponieren die Datei eines Songs?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Nein. Transposition, Capo und Tempo, die du beim Spielen einstellst, gelten für dein Gerät oder für die Setlist, aus der du den Song geöffnet hast, sodass ein Set einen Song in einer anderen Tonart spielen kann, und die Synchronisierung bringt sie auf deine anderen Geräte. Um zu ändern, was in der Datei selbst steht, nimm Song-Standardwerte bearbeiten oder den Editor."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Welche Tonart zeigt Campfire bei einem Song mit Capo?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Die Tonart, die die Band hört. Ein Capo behält die Griffe, die du greifst, und hebt die Tonhöhe an: Em-Griffe mit dem Capo im 2. Bund klingen in F♯m. Akkordnamen mit Capo in Einstellungen → Akkorde benennt die Akkorde nach den Griffen, die du spielst, oder danach, wie sie klingen. Setzt du einen Capo nur auf, damit ein Song leichter zu spielen ist, schalte Capo behält die Tonart ein: Der Song bleibt dann in seiner Tonart, und stattdessen verschieben sich die Griffe."
 				}
 			},
 			{
@@ -225,6 +265,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Gitarre, Ukulele, Mandoline, Banjo und Keyboard, in Standardstimmung und in den anderen Stimmungen, die die App anbietet, etwa Drop D oder Open G. Instrument und Stimmung wählst du im Tab Akkorde: Es ist eine Einstellung für die ganze App, und das Stimmgerät nutzt sie auch. Um einen Akkord anders zu greifen, tipp ihn an und wähl einen anderen Griff."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Kann ein Song Teile für nur ein Instrument haben?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja. Häng den Namen des Instruments an eine Direktive oder einen Abschnitt, etwa {capo-guitar: 5} oder {start_of_verse-ukulele}, und nur wer dieses Instrument gewählt hat, sieht ihn, auf der Seite des Songs, in seinem PDF und in den Listen. Die Datei behält jeden Teil, sodass jeder Spieler eines geteilten Songs seinen eigenen sieht. Im Editor schreibt Für wen das, was du hinzufügst, für das gewählte Instrument."
 				}
 			},
 			{
@@ -309,6 +357,14 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Wo speichert die Web-App meine Songs?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Im Speicher deines Browsers für diese Website, nur auf diesem Computer. Wenn du die Website-Daten löschst, sind sie weg, und ein Browser mit wenig Platz kann sie auch selbst löschen, sofern er nicht zugesagt hat, sie zu behalten; das zeigt dir Einstellungen → Bibliothek. Exportiere die Bibliothek oder verbinde die Synchronisierung, um anderswo eine Kopie zu haben. Die Bibliothek ist immer nur in einem Browser-Tab geöffnet."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Wie funktioniert die Synchronisierung, und was sieht Campfire in meinem Cloud-Speicher?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -337,6 +393,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Campfire fragt nach, bevor eine Synchronisierung viele deiner Dateien auf einmal löschen würde, denn meist heißt das, dass ein Ordner versehentlich verschoben oder geleert wurde. Wenn du sie nicht löschen wolltest, wähle die Option, die sie behält, dann werden sie zurückkopiert."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Was passiert, wenn ein Song auf zwei Geräten gleichzeitig geändert wird?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Nichts geht verloren. Ändern zwei Geräte denselben Song, bevor sie synchronisieren, behält Campfire beide Fassungen, die andere als Kopie mit (2) hinter dem Namen. Ein Song, der auf einem Gerät geändert und auf einem anderen gelöscht wurde, kommt zurück, denn eine Änderung schlägt immer eine Löschung."
 				}
 			},
 			{
@@ -501,7 +565,7 @@
 		</details>
 		<details>
 			<summary><h4>Kann ich meine Bibliothek aus einer anderen Songbook-App übernehmen?</h4></summary>
-			<p>Ja. Campfire importiert die Backups und Song-Dateien anderer Songbook-Apps, etwa Backups (<em>.sbpbackup</em>), Sets (<em>.sbp</em>), <em>.onsong</em>-Dateien und JSON-Exporte. Pack viele Dateien in ein Zip-Archiv, um sie in einem Rutsch zu übernehmen. Sets werden zu Setlists.</p>
+			<p>Ja. Campfire importiert die Backups und Song-Dateien anderer Songbook-Apps, etwa Backups (<em>.sbpbackup</em>), Sets (<em>.sbp</em>), <em>.onsong</em>-Dateien, OpenSong-Songs, -Sets und -Backups, <em>.cpm</em>-Dateien und JSON-Exporte. Pack viele Dateien in ein Zip-Archiv, um sie in einem Rutsch zu übernehmen. Sets werden zu Setlists.</p>
 		</details>
 		<details>
 			<summary><h4>Kann ich ein Akkordblatt als PDF oder Word-Datei importieren?</h4></summary>
@@ -525,14 +589,38 @@
 			<p>Wähle <em>Setlist teilen</em> im Menü der Setlist, dann <em>Link</em> und <em>Link erstellen</em>, und schick den Link oder zeig seinen QR-Code. Jeder kann ihn öffnen, ob Campfire installiert ist oder nicht. Ein einzelner Song wird genauso geteilt.</p>
 			<p>Ein Link ist eine Kopie in deiner eigenen Dropbox oder deinem eigenen Google Drive, deshalb bittet dich der erste darum, den Dienst zu verbinden. Deine Bandkollegen öffnen denselben Link erneut, um deine neuesten Änderungen zu bekommen. <em>Einstellungen → Bibliothek → Geteilte Links</em> listet deine Links auf, und <em>Teilen beenden</em> beendet einen.</p>
 		</details>
+		<details>
+			<summary><h4>Wie drucke ich einen Song oder eine Setlist?</h4></summary>
+			<p>Wähl im Menü <em>Song teilen</em> oder <em>Setlist teilen</em> und dann <em>PDF</em>. Stell das Papier, die Spalten, die Ränder und den Inhalt ein, etwa Tabulaturen oder Noten, speichere oder teile das PDF und drucke es von dort. Jeder Song wird in der Tonart, mit dem Capo und im Tempo gedruckt, in denen du ihn spielst, und eine Setlist in ihrer Reihenfolge.</p>
+		</details>
 		<h3 class="topic">Spielen</h3>
 		<details>
 			<summary><h4>Funktioniert Campfire mit einem Fußpedal zum Umblättern?</h4></summary>
-			<p>Ja. Pedale, die die Pfeiltasten senden, funktionieren ebenso wie solche, die Bild auf und Bild ab senden. Hoch und runter blättern durch den Song, und in einer Setlist springen links und rechts zum vorherigen und nächsten Song. Strg+/ (⌘/ auf einem Mac) zeigt alle Tastenkürzel.</p>
+			<p>Ja. Pedale, die die Pfeiltasten senden, funktionieren ebenso wie solche, die Bild auf und Bild ab senden. Hoch und runter blättern durch den Song, und in einer Setlist springen links und rechts zum vorherigen und nächsten Song. Ist <em>Nächsten Song bestätigen</em> in <em>Einstellungen → Song</em> an, zeigt ein Schritt über das Ende eines Songs zuerst den nächsten an. Strg+/ (⌘/ auf einem Mac) zeigt alle Tastenkürzel.</p>
+		</details>
+		<details>
+			<summary><h4>Kann ein Song von selbst scrollen?</h4></summary>
+			<p>Ja. Wähl unter <em>Layout</em> in <em>Einstellungen → Song</em> die Option <em>Fortlaufend</em> und starte das Scrollen eines Songs mit seiner Wiedergabetaste. Er scrollt in einer Spalte in seinem eigenen Tempo, nach seiner Dauer oder nach Tempo und Taktart, und der <em>Vorlauf vor dem Scrollen</em> hält ihn an, während die ersten Zeilen gespielt werden. Das <em>Scroll-Tempo</em>, das du einstellst, wird für jeden Song gespeichert. Während eine Begleitung spielt, folgt der Song stattdessen ihr.</p>
+		</details>
+		<details>
+			<summary><h4>Wie verhindere ich, dass ich auf der Bühne versehentlich einen Song ändere?</h4></summary>
+			<p>Schalte <em>Nur lesen</em> in <em>Einstellungen → Allgemein</em> ein. Bearbeiten, Löschen, Umsortieren und Transponieren sind ausgeblendet, bis du es wieder ausschaltest.</p>
+		</details>
+		<details>
+			<summary><h4>Ändert das Transponieren die Datei eines Songs?</h4></summary>
+			<p>Nein. Transposition, Capo und Tempo, die du beim Spielen einstellst, gelten für dein Gerät oder für die Setlist, aus der du den Song geöffnet hast, sodass ein Set einen Song in einer anderen Tonart spielen kann, und die Synchronisierung bringt sie auf deine anderen Geräte. Um zu ändern, was in der Datei selbst steht, nimm <em>Song-Standardwerte bearbeiten</em> oder den Editor.</p>
+		</details>
+		<details>
+			<summary><h4>Welche Tonart zeigt Campfire bei einem Song mit Capo?</h4></summary>
+			<p>Die Tonart, die die Band hört. Ein Capo behält die Griffe, die du greifst, und hebt die Tonhöhe an: Em-Griffe mit dem Capo im 2. Bund klingen in F♯m. <em>Akkordnamen mit Capo</em> in <em>Einstellungen → Akkorde</em> benennt die Akkorde nach den Griffen, die du spielst, oder danach, wie sie klingen. Setzt du einen Capo nur auf, damit ein Song leichter zu spielen ist, schalte <em>Capo behält die Tonart</em> ein: Der Song bleibt dann in seiner Tonart, und stattdessen verschieben sich die Griffe.</p>
 		</details>
 		<details>
 			<summary><h4>Für welche Instrumente gibt es Akkorddiagramme?</h4></summary>
 			<p>Gitarre, Ukulele, Mandoline, Banjo und Keyboard, in Standardstimmung und in den anderen Stimmungen, die die App anbietet, etwa Drop D oder Open G. Instrument und Stimmung wählst du im Tab <em>Akkorde</em>: Es ist eine Einstellung für die ganze App, und das Stimmgerät nutzt sie auch. Um einen Akkord anders zu greifen, tipp ihn an und wähl einen anderen Griff.</p>
+		</details>
+		<details>
+			<summary><h4>Kann ein Song Teile für nur ein Instrument haben?</h4></summary>
+			<p>Ja. Häng den Namen des Instruments an eine Direktive oder einen Abschnitt, etwa <code>{capo-guitar: 5}</code> oder <code>{start_of_verse-ukulele}</code>, und nur wer dieses Instrument gewählt hat, sieht ihn, auf der Seite des Songs, in seinem PDF und in den Listen. Die Datei behält jeden Teil, sodass jeder Spieler eines geteilten Songs seinen eigenen sieht. Im Editor schreibt <em>Für wen</em> das, was du hinzufügst, für das gewählte Instrument.</p>
 		</details>
 		<details>
 			<summary><h4>Warum sieht eine Tabulatur anders aus als die importierte?</h4></summary>
@@ -582,6 +670,10 @@
 			</ul>
 		</details>
 		<details>
+			<summary><h4>Wo speichert die Web-App meine Songs?</h4></summary>
+			<p>Im Speicher deines Browsers für diese Website, nur auf diesem Computer. Wenn du die Website-Daten löschst, sind sie weg, und ein Browser mit wenig Platz kann sie auch selbst löschen, sofern er nicht zugesagt hat, sie zu behalten; das zeigt dir <em>Einstellungen → Bibliothek</em>. Exportiere die Bibliothek oder verbinde die Synchronisierung, um anderswo eine Kopie zu haben. Die Bibliothek ist immer nur in einem Browser-Tab geöffnet.</p>
+		</details>
+		<details>
 			<summary><h4>Wie funktioniert die Synchronisierung, und was sieht Campfire in meinem Cloud-Speicher?</h4></summary>
 			<p>Campfire hat keinen eigenen Server: Die Dateien gehen direkt zwischen deinen Geräten und deiner Dropbox oder deinem Google Drive hin und her. Campfire sieht dort nur, was ihm selbst gehört: in Dropbox seinen Ordner, <em>Apps/Campfire Sync</em>, und in Google Drive nur die Dateien, die es selbst angelegt hat. <em>Trennen</em> in den Einstellungen beendet die Synchronisierung, ohne etwas zu löschen. Die Details stehen in der <a href="../privacy/">Datenschutzerklärung</a>.</p>
 		</details>
@@ -603,6 +695,10 @@
 		<details>
 			<summary><h4>Eine Synchronisierung fragt, ob Dateien gelöscht werden sollen. Was soll ich tun?</h4></summary>
 			<p>Campfire fragt nach, bevor eine Synchronisierung viele deiner Dateien auf einmal löschen würde, denn meist heißt das, dass ein Ordner versehentlich verschoben oder geleert wurde. Wenn du sie nicht löschen wolltest, wähle die Option, die sie behält, dann werden sie zurückkopiert.</p>
+		</details>
+		<details>
+			<summary><h4>Was passiert, wenn ein Song auf zwei Geräten gleichzeitig geändert wird?</h4></summary>
+			<p>Nichts geht verloren. Ändern zwei Geräte denselben Song, bevor sie synchronisieren, behält Campfire beide Fassungen, die andere als Kopie mit (2) hinter dem Namen. Ein Song, der auf einem Gerät geändert und auf einem anderen gelöscht wurde, kommt zurück, denn eine Änderung schlägt immer eine Löschung.</p>
 		</details>
 		<details>
 			<summary><h4>Wie lösche ich meine Daten?</h4></summary>
