@@ -115,8 +115,15 @@ html, body { overflow-x: clip; }
    and scaled there with the frame (tour.js): laying it out for every frame on the way would be slow, and would count as
    the page shifting under the visitor. */
 .device-slot { position: absolute; inset: 0; }
-.device-slot > .device { position: absolute; left: 50%; top: 50%; translate: -50% -50%; }
-.device-slot > .device[data-shape="laptop"]:not([data-bare="1"]) { translate: -50% calc(-50% - 7px); }
+.device-slot > .device { position: absolute; left: 50%; top: 50%; translate: -50% calc(-50% - var(--rise)); }
+.device-slot > .device[data-shape="laptop"]:not([data-bare="1"]) { translate: -50% calc(-50% - 7px - var(--rise)); }
+.device-slot { --rise: 0px; }
+/* Beside the text, the room is as tall as the window without the browser's own bar. While a touch screen's browser shows
+   its bar, the bottom of the room is out of sight, so the device glides up by half of that, to the middle of what is
+   seen, and nothing is laid out again. */
+@supports (height: 100dvh) {
+	@media (min-width: 861px) and (min-height: 501px) { .device-slot { --rise: calc((100vh - 100dvh) / 2); } }
+}
 .device { position: relative; isolation: isolate; transform-origin: 0 0; --pad: 12px; --r: 48px; --sr: 36px; width: 300px; height: 600px; padding: var(--pad); border-radius: var(--r); background: #ECEBEF; box-shadow: 0 0 0 1px #D3D1D8, inset 0 1px 0 rgb(255 255 255 / 0.6), 0 4px 8px -2px rgb(29 26 35 / 0.2), 0 40px 64px -28px rgb(29 26 35 / 0.28); transition: translate 0.6s cubic-bezier(.4,0,.2,1), border-radius 0.6s; }
 @media (prefers-color-scheme: dark) { .device { background: #1D1B20; box-shadow: 0 0 0 1px #3A3740, inset 0 1px 0 rgb(255 255 255 / 0.1), 0 4px 8px -2px rgb(0 0 0 / 0.45), 0 40px 64px -28px rgb(0 0 0 / 0.6); } }
 .device[data-shape="laptop"] { padding-bottom: calc(var(--pad) * 1.6); }

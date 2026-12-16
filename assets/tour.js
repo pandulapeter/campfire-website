@@ -1535,7 +1535,7 @@ function qrSVG(text) {
 	var walked = chapters.filter(function (ch) { return ch.querySelector(".tabs"); }), walkHold = 0;
 	function walking(ch) { return !narrowQuery.matches && ch.classList.contains("walked"); }
 	function tabNames(ch) { return [].map.call(ch.querySelectorAll(".tabs button"), function (b) { return b.dataset.tab; }); }
-	function stretch() { return innerHeight * 0.5; }
+	function stretch() { return view().tall * 0.5; }
 	function stickTop(ch) { return parseFloat(ch.querySelector(".stick").style.top) || 0; }
 	// The text stays in place only where all of it fits the window, under whichever tab is on show. It is measured under
 	// each tab, its card in the loupe included, and keeps the height of the tallest, so the text never moves as tabs change.
@@ -1562,7 +1562,7 @@ function qrSVG(text) {
 			ch.dataset.tab = tab;
 			panels.forEach(function (p, i) { p.hidden = shown[i]; });
 			loupe.innerHTML = kept.html; loupe.className = kept.cls; loupe.hidden = kept.hidden; loupe.dataset.k = kept.k;
-			var header = 73, top = Math.min(header + innerHeight * 0.06, innerHeight - tall - 24);
+			var header = 73, seen = view().low, top = Math.min(header + seen * 0.06, seen - tall - 24);
 			if (top + leadTop < header + 8) return;
 			ch.classList.add("walked");
 			stick.style.minHeight = Math.ceil(tall) + "px"; stick.style.top = Math.floor(top) + "px";
@@ -1634,6 +1634,14 @@ function qrSVG(text) {
 	// The header's height, while it stays at the top of the window: a short window scrolls it away with the page.
 	var header = d.querySelector(".site-header");
 	function headerH() { return header && getComputedStyle(header).position !== "static" ? header.offsetHeight : 0; }
+	// The window's height with the browser's own bar in sight (low) and out of it (tall), as CSS has them in svh and vh.
+	// What is sized by these stays put while the bar of a touch screen's browser comes and goes as the page scrolls.
+	var rulers = ["100svh", "100vh"].map(function (height) {
+		var el = d.createElement("div"); el.setAttribute("aria-hidden", "true");
+		el.style.cssText = "position:fixed;top:0;left:0;width:0;visibility:hidden;pointer-events:none;height:" + height;
+		return d.body.appendChild(el);
+	}), seen = null;
+	function view() { return seen || (seen = { low: rulers[0].offsetHeight || innerHeight, tall: rulers[1].offsetHeight || innerHeight }); }
 	// The visitor's own screen (ownQuery): their window, a CSS pixel standing for one of the app's dp, as the app lays
 	// itself out in it, scaled down whole to the room there is, as a screenshot of it would be. Upright on a phone that is
 	// the app's phone layout, held sideways, unfolded, or on a tablet its wider ones. It is measured again only when the
@@ -1726,7 +1734,7 @@ function qrSVG(text) {
 		device.dataset.bare = bare ? "1" : "";
 		logicalOf(screen, isOwn);
 		if (narrow) { var sz = narrowSize(name, isOwn); W = sz[0]; H = sz[1]; tour.style.setProperty("--dock", dockHeight() + "px"); }
-		else { W = col.clientWidth - 16; if (name === "laptop" && !isOwn) W = W / 1.1; H = innerHeight - 73 - 104; }
+		else { W = col.clientWidth - 16; if (name === "laptop" && !isOwn) W = W / 1.1; H = view().low - 73 - 104; }
 		var w = W - 2 * pad, h = H - 2 * pad;
 		if (!narrow) { if (w / h > a) w = h * a; else h = w / a; }
 		if (!narrow && !isOwn && w > shape.max[0]) { w = shape.max[0]; h = w / shape.a; }
@@ -1819,7 +1827,7 @@ function qrSVG(text) {
 		var e = morphT < 0.5 ? 2 * morphT * morphT : 1 - Math.pow(-2 * morphT + 2, 2) / 2;
 		var lid = heroFrame.getBoundingClientRect(), box = slot.getBoundingClientRect();
 		var W = parseFloat(device.style.width), H = parseFloat(device.style.height);
-		var left = box.left + box.width / 2 - W / 2, top = box.top + box.height / 2 - H / 2, s = lid.width / W, k = 1 - e;
+		var left = box.left + box.width / 2 - W / 2, top = box.top + box.height / 2 - H / 2 - Math.max(0, view().tall - innerHeight) / 2, s = lid.width / W, k = 1 - e;
 		device.style.transform = k > 0.001 ? "translate(" + (lid.left - left) * k + "px," + (lid.top - top) * k + "px) scale(" + (s + (1 - s) * e) + ")" : "";
 	}
 
@@ -1927,7 +1935,10 @@ function qrSVG(text) {
 	// everything where it is. Turning the phone can change its kind of screen, and with it every chapter's.
 	var sizedFor = innerWidth, kindWas = ownMode() && narrowShape();
 	addEventListener("resize", function () {
+		var was = view(); seen = null;
 		if (narrowQuery.matches && innerWidth === sizedFor) return;
+		// Beside the text, the bar only moves the device, by its style, and the ring and the line to it go with it.
+		if (coarse.matches && innerWidth === sizedFor && view().low === was.low && view().tall === was.tall) { pick(); followLoupe(700); return; }
 		sizedFor = innerWidth; morphEnd = null;
 		var kind = ownMode() && narrowShape();
 		if (kind !== kindWas) { kindWas = kind; syncShapePills(); fitTabs(); fitWalks(); render(); fillDocks(); pick(); return; }
