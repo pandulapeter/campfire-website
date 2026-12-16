@@ -1746,9 +1746,9 @@ function qrSVG(text) {
 	}
 	// Sizes the device. Given the frame it had ([was]), it goes there from that one.
 	function fit(was) {
-		// The visitor's own screen, and every screen on a narrow window, is drawn bare: a screen with a hairline round it,
-		// no bezel, no status bar.
-		var name = device.dataset.shape, shape = shapes[name], narrow = narrowQuery.matches, isOwn = device.dataset.own === "1", bare = narrow || isOwn;
+		// On a narrow window every screen is drawn bare: a screen with a hairline round it, no bezel, no status bar. Beside
+		// the text it is the hero's tablet that came down the page, so it keeps a device's frame, the visitor's own screen too.
+		var name = device.dataset.shape, shape = shapes[name], narrow = narrowQuery.matches, isOwn = device.dataset.own === "1", bare = narrow;
 		var W, H, pad = bare ? 0 : shape.pad, a = isOwn ? ownWindow().w / own.h : shape.a;
 		device.dataset.bare = bare ? "1" : "";
 		logicalOf(screen, isOwn);
@@ -1756,8 +1756,8 @@ function qrSVG(text) {
 		else { W = col.clientWidth - 16; if (name === "laptop" && !isOwn) W = W / 1.1; H = view().low - 73 - 104; }
 		var w = W - 2 * pad, h = H - 2 * pad;
 		if (!narrow) { if (w / h > a) w = h * a; else h = w / a; }
-		if (!narrow && !isOwn && w > shape.max[0]) { w = shape.max[0]; h = w / shape.a; }
-		if (!narrow && !isOwn && h > shape.max[1]) { h = shape.max[1]; w = h * shape.a; }
+		if (!narrow && w > shape.max[0]) { w = shape.max[0]; h = w / a; }
+		if (!narrow && h > shape.max[1]) { h = shape.max[1]; w = h * a; }
 		var bottom = name === "laptop" && !bare ? pad * 1.6 : pad;
 		device.style.setProperty("--pad", pad + "px");
 		device.style.setProperty("--r", bare ? "14px" : name === "laptop" ? shape.r + "px " + shape.r + "px 0 0" : shape.r + "px");

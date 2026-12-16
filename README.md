@@ -122,10 +122,11 @@ there is shown in English, which is how a screenshot with nothing translated in 
 
 Every screen of the tour is HTML that `tour.js` lays out as the app does, from what `tour-extract.py` copies out
 of the app's repository, so it is transposed, resized, and played in the page. Only a window 1200 pixels wide and up, worked with a mouse, shows
-the app on drawn devices. Anywhere else (phones, foldables, tablets, and small windows) the screen is the app as it
+the app on the device each chapter is about. Anywhere else (phones, foldables, tablets, and small windows) the screen is the app as it
 would look on the visitor's own screen, a CSS pixel for each of the app's dp, with its navigation, columns, and dock
-as the app lays them out there, scaled down whole to fit, small text and all. On a window narrower than 861 pixels or
-shorter than 501, each chapter shows that screen under its heading, at most half the window tall, and an upright
+as the app lays them out there, scaled down whole to fit, small text and all. Beside the text it is in the frame of the
+hero's tablet, which comes down the page to it. On a window narrower than 861 pixels or
+shorter than 501, each chapter shows that screen under its heading, without a frame, at most half the window tall, and an upright
 screen is shown held sideways, so that it fills the column's width and leaves room for its text. The chapter about
 columns draws a laptop, a tablet, and a phone instead. The song
 screen's dock follows the app's rules for that window (`DockLayout.kt`): a side panel 840 dp wide and up, else rows

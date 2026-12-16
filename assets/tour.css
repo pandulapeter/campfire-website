@@ -324,7 +324,7 @@ html, body { overflow-x: clip; }
 	.layer.hero-shot { display: none; }
 }
 
-/* A bare screen (tour.js): the visitor's own, and every screen on a narrow window. Its frame is a hairline drawn inside
+/* A bare screen (tour.js): every screen on a narrow window. Its frame is a hairline drawn inside
    it, with no bezel; it is a window of the app, a CSS pixel for each of the app's dp, laid out as the app lays itself
    out there and scaled down whole, as a screenshot would be. It has no status bar or home indicator: a small inset keeps
    its bars off the frame instead. The still copies in the chapters of a narrow window are laid out the same way. */

@@ -24,6 +24,8 @@ const faults = (page, key) => page.evaluate(key => {
 		if (Math.abs(off) > 2) faults.push(`${what} is ${Math.round(off)} px off the middle`);
 	};
 	if (shown.width < 80 || shown.height < 80) faults.push(`the device is ${Math.round(shown.width)} by ${Math.round(shown.height)} px`);
+	// Beside the text the device is the hero's, in its frame; on a narrow window there is no room for one.
+	if ((device.dataset.bare === "1") !== narrow) faults.push(narrow ? "the device has a frame" : "the device has no frame");
 	if (narrow) {
 		if (!active.contains(device)) faults.push("the device is not in the chapter being read");
 		document.querySelectorAll(".dock").forEach(dock => {
