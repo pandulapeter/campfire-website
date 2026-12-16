@@ -50,6 +50,9 @@ LANGUAGES = {
 }
 # The languages written from the right, whose pages are marked dir="rtl": the stylesheet mirrors the layout from that.
 RIGHT_TO_LEFT = {"fa", "he"}
+# The languages whose letters are in font files of their own, beside the Latin ones every page preloads.
+SCRIPTS = {"el": "greek", "fa": "arabic", "he": "hebrew", "uk": "cyrillic"}
+PRELOADED_FONT = re.compile(r'(\t<link rel="preload" href="[^"]*/)(\w+)(\.woff2)(?:\?v=\w+)?(" as="font"[^>]*>\n)')
 # The pages that are translated, by their address.
 PAGES = {
 	"/": "index.html",
@@ -320,6 +323,8 @@ def head_and_picker(text, source_path, language):
 	text = re.sub(r'(\t<link rel="canonical" href="[^"]*">\n)', lambda match: match[1] + alternates, text, count=1)
 	text = re.sub(r'\t<meta property="og:locale" content="[^"]*">\n', "", text)
 	text = re.sub(r'(\t<meta property="og:site_name" content="[^"]*">\n)', lambda match: match[1] + f'\t<meta property="og:locale" content="{LANGUAGES[language][2]}">\n', text, count=1)
+	if language in SCRIPTS:
+		text = PRELOADED_FONT.sub(lambda match: match[0] + f"{match[1]}{match[2]}_{SCRIPTS[language]}{match[3]}{match[4]}", text)
 	match = re.search(r'([ \t]*)<details class="languages"[^>]*>.*?</details>', text, re.S)
 	if not match:
 		sys.exit(f"localize.py: {PAGES[source_path]} has no <details class=\"languages\"> for the language picker.")

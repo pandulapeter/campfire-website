@@ -57,10 +57,10 @@ in a light and a dark version that follow the visitor's system setting, as the a
 
 The fonts are made from the app's TTF files (in `composeResources/font` of its repository) with
 [fontTools](https://github.com/fonttools/fonttools) (`pip install fonttools brotli`), keeping Latin (with Romanian's
-Ș, ș, Ț, and ț), punctuation, arrows, and the ♭ ♮ ♯ signs chords are shown with:
+Ș, ș, Ț, and ț), punctuation, arrows, the ⌘, ■, and ▶ of keys and buttons, and the ♭ ♮ ♯ signs chords are shown with:
 
 ```
-pyftsubset inter_regular.ttf --unicodes="U+0000-017F,U+0218-021B,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+266D-266F" \
+pyftsubset inter_regular.ttf --unicodes="U+0000-017F,U+0218-021B,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2318,U+25A0,U+25B6,U+266D-266F" \
     --layout-features='*' --flavor=woff2 --output-file=inter_regular.woff2
 ```
 
@@ -92,7 +92,11 @@ pyftsubset inter_regular.ttf --unicodes="U+0600-06FF,U+200C-200D,U+FB50-FDFF,U+F
     --flavor=woff2 --output-file=inter_regular_arabic.woff2
 ```
 
-The cuts are made again whenever the app's files change, so that the site is always set in the fonts of the app.
+The same is done for `inter_medium`, `inter_bold`, `jetbrains_mono_regular`, and `jetbrains_mono_bold`. The cuts are made
+again whenever the app's files change, so that the site is always set in the fonts of the app. Text waits for them rather
+than show in a font of the system first (`font-display: block`), so each page preloads the ones it opens with, and
+`localize.py` adds those of the language's own script (its `SCRIPTS`). A sign none of them has is drawn, never typed. Only
+the tour's made-up chords website and PDF are in other fonts, as things from outside the app.
 
 Every visitor is offered two versions first: on Android, iOS, and iPadOS the app from the store, then the web app; on
 Windows, macOS, and Linux the web app, then the app for that system. A short script in the head of `index.html`, `privacy/`,

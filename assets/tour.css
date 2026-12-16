@@ -403,7 +403,7 @@ html, body { overflow-x: clip; }
 .src-bar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; background: #ECECEE; border-bottom: 1px solid #D6D6DA; font: 700 11px var(--sans); color: #555; }
 .src-bar i { width: 8px; height: 8px; border-radius: 50%; background: #C4C4C8; }
 .src-bar span { margin-left: 6px; }
-.src-text { margin: 0; padding: 12px 14px; font: 12px/1.45 "SF Mono", Menlo, Consolas, monospace; color: #222; white-space: pre; overflow: hidden; }
+.src-text { margin: 0; padding: 12px 14px; font: 12px/1.45 var(--mono); color: #222; white-space: pre; overflow: hidden; }
 .src-text mark { background: #B5D3FF; color: inherit; }
 .src-text .cp { color: #8A3FA0; }
 .src-text .ch { color: #1A5FB4; font-weight: 700; }
@@ -1083,7 +1083,7 @@ html, body { overflow-x: clip; }
 .tn-seg span { flex: 1; display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 4); font: 500 calc(var(--u) * 14)/1 var(--sans); }
 .tn-seg span + span { box-shadow: inset 1px 0 0 var(--outline); }
 .tn-seg span.cur { background: var(--secondary-container); color: var(--on-secondary-container); }
-.tn-seg span.ok::before { content: "✓"; font-size: calc(var(--u) * 13); }
+.tn-seg span.ok::before { content: ""; width: calc(var(--u) * 4); height: calc(var(--u) * 8); margin: 0 calc(var(--u) * 3) calc(var(--u) * 2); border: solid currentColor; border-width: 0 calc(var(--u) * 1.6) calc(var(--u) * 1.6) 0; transform: rotate(45deg); }
 .tn-ref { display: flex; align-items: center; justify-content: center; gap: calc(var(--u) * 8); padding-top: calc(var(--u) * 16); }
 .tn-ref .cs-play { margin: 0; }
 /* A window under 480 dp tall has the note beside its meter (TunerDisplay.kt, compact). */

@@ -3,27 +3,35 @@
 
 /* The fonts are cut down to the Latin letters, punctuation and arrows, and compressed as WOFF2. Cyrillic,
    Greek, Hebrew, and the Arabic script, which the app's own files hold too, are cut into faces of their own, each with
-   a unicode-range that keeps a page with none of its letters from downloading it. */
-@font-face { font-family: Inter; src: url("fonts/inter_regular.woff2?v=0b354d6b") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: Inter; src: url("fonts/inter_bold.woff2?v=676dbe48") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular.woff2?v=05f8eec0") format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold.woff2?v=884a2224") format("woff2"); font-weight: 700; font-display: swap; }
-@font-face { font-family: Inter; src: url("fonts/inter_regular_cyrillic.woff2?v=6251e1ca") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0400-04FF, U+2116; }
-@font-face { font-family: Inter; src: url("fonts/inter_bold_cyrillic.woff2?v=7917eab7") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0400-04FF, U+2116; }
-@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular_cyrillic.woff2?v=7b1d71a5") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0400-04FF, U+2116; }
-@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold_cyrillic.woff2?v=47a50f3a") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0400-04FF, U+2116; }
-@font-face { font-family: Inter; src: url("fonts/inter_regular_greek.woff2?v=b0400d2e") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0370-03FF; }
-@font-face { font-family: Inter; src: url("fonts/inter_bold_greek.woff2?v=7edc690b") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0370-03FF; }
-@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular_greek.woff2?v=72dd9da0") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0370-03FF; }
-@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold_greek.woff2?v=57909506") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0370-03FF; }
-@font-face { font-family: Inter; src: url("fonts/inter_regular_hebrew.woff2?v=b9ededb2") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
-@font-face { font-family: Inter; src: url("fonts/inter_bold_hebrew.woff2?v=c1720b7d") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
-@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular_hebrew.woff2?v=d8483620") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
-@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold_hebrew.woff2?v=bf118e79") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
-@font-face { font-family: Inter; src: url("fonts/inter_regular_arabic.woff2?v=7720f97a") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC; }
-@font-face { font-family: Inter; src: url("fonts/inter_bold_arabic.woff2?v=3d042a51") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC; }
-@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular_arabic.woff2?v=c7868c76") format("woff2"); font-weight: 400; font-display: swap; unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC; }
-@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold_arabic.woff2?v=a80efff3") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC; }
+   a unicode-range that keeps a page with none of its letters from downloading it. They are the app's own files, and text
+   waits for them rather than show in one of the system's fonts first; every page preloads the ones it opens with. Until
+   then the text keeps the room it will take, measured in Arial widened to Inter's letters. */
+@font-face { font-family: "Inter's room"; src: local("Arial"); size-adjust: 107%; ascent-override: 90.5%; descent-override: 22.6%; line-gap-override: 0%; }
+@font-face { font-family: Inter; src: url("fonts/inter_regular.woff2?v=a9dabc9e") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: Inter; src: url("fonts/inter_medium.woff2?v=45668417") format("woff2"); font-weight: 500; font-display: block; }
+@font-face { font-family: Inter; src: url("fonts/inter_bold.woff2?v=1b781c5f") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular.woff2?v=db08c440") format("woff2"); font-weight: 400; font-display: block; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold.woff2?v=cc118f65") format("woff2"); font-weight: 700; font-display: block; }
+@font-face { font-family: Inter; src: url("fonts/inter_regular_cyrillic.woff2?v=3dbe60c6") format("woff2"); font-weight: 400; font-display: block; unicode-range: U+0400-04FF, U+2116; }
+@font-face { font-family: Inter; src: url("fonts/inter_medium_cyrillic.woff2?v=c9cfef69") format("woff2"); font-weight: 500; font-display: block; unicode-range: U+0400-04FF, U+2116; }
+@font-face { font-family: Inter; src: url("fonts/inter_bold_cyrillic.woff2?v=60f31a76") format("woff2"); font-weight: 700; font-display: block; unicode-range: U+0400-04FF, U+2116; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular_cyrillic.woff2?v=6df9ffdc") format("woff2"); font-weight: 400; font-display: block; unicode-range: U+0400-04FF, U+2116; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold_cyrillic.woff2?v=147d68cb") format("woff2"); font-weight: 700; font-display: block; unicode-range: U+0400-04FF, U+2116; }
+@font-face { font-family: Inter; src: url("fonts/inter_regular_greek.woff2?v=bb4a55ea") format("woff2"); font-weight: 400; font-display: block; unicode-range: U+0370-03FF; }
+@font-face { font-family: Inter; src: url("fonts/inter_medium_greek.woff2?v=da4e518d") format("woff2"); font-weight: 500; font-display: block; unicode-range: U+0370-03FF; }
+@font-face { font-family: Inter; src: url("fonts/inter_bold_greek.woff2?v=ab8d57af") format("woff2"); font-weight: 700; font-display: block; unicode-range: U+0370-03FF; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular_greek.woff2?v=476b6be1") format("woff2"); font-weight: 400; font-display: block; unicode-range: U+0370-03FF; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold_greek.woff2?v=9d968132") format("woff2"); font-weight: 700; font-display: block; unicode-range: U+0370-03FF; }
+@font-face { font-family: Inter; src: url("fonts/inter_regular_hebrew.woff2?v=b9ededb2") format("woff2"); font-weight: 400; font-display: block; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+@font-face { font-family: Inter; src: url("fonts/inter_medium_hebrew.woff2?v=53be090b") format("woff2"); font-weight: 500; font-display: block; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+@font-face { font-family: Inter; src: url("fonts/inter_bold_hebrew.woff2?v=c1720b7d") format("woff2"); font-weight: 700; font-display: block; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular_hebrew.woff2?v=d8483620") format("woff2"); font-weight: 400; font-display: block; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold_hebrew.woff2?v=bf118e79") format("woff2"); font-weight: 700; font-display: block; unicode-range: U+0590-05FF, U+FB1D-FB4F; }
+@font-face { font-family: Inter; src: url("fonts/inter_regular_arabic.woff2?v=7720f97a") format("woff2"); font-weight: 400; font-display: block; unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Inter; src: url("fonts/inter_medium_arabic.woff2?v=dc18a91b") format("woff2"); font-weight: 500; font-display: block; unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: Inter; src: url("fonts/inter_bold_arabic.woff2?v=3d042a51") format("woff2"); font-weight: 700; font-display: block; unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_regular_arabic.woff2?v=c7868c76") format("woff2"); font-weight: 400; font-display: block; unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains_mono_bold_arabic.woff2?v=a80efff3") format("woff2"); font-weight: 700; font-display: block; unicode-range: U+0600-06FF, U+200C-200D, U+FB50-FDFF, U+FE70-FEFC; }
 /* abc2svg's music font, cut down to the symbols the tour's staves use, which are drawn with nothing in their place
    until it is there. */
 @font-face { font-family: "abc2svg music"; src: url("fonts/abc2svg_music.woff2?v=88e85d9e") format("woff2"); font-display: block; }
@@ -44,7 +52,7 @@
 	--outline-variant: #C9C3D9;
 	--chord: #A04F03;
 	--band: #E9E1FC;
-	--sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+	--sans: Inter, "Inter's room", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	--mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
