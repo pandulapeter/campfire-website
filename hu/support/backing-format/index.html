@@ -251,6 +251,7 @@
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Amit egy sáv egy szakasz utolsó ütemében játszik.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Nem engedi megjelenni a rácsot az oldalon, így az csak dalszöveg alatt szól.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Megnevezi azt a rácsot, amelynek ütemei egy versszakot vagy refrént kísérnek.</td></tr>
+				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Kihagy egy tabulatúrát a dal sorrendjéből.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -263,6 +264,8 @@
 		<ul>
 			<li>A fejlécben vagy szakaszok között a dal stílusát nevezi meg.</li>
 			<li>Egy rácson, versszakon vagy refrénen belül annak a szakasznak a stílusát nevezi meg.</li>
+			<li>Egy tabulatúrán belül azt a stílust nevezi meg, amelyet a zenekar a tabulatúra alatt játszik a dal stílusa helyett; a <code>none</code> egyedül hagyja szólni a tabulatúrát.</li>
+			<li>Egy ABC-dallamon belül, a kezdősora utáni első sorként írva azt a stílust nevezi meg, amelyet a zenekar a dallam akkordjelei alatt játszik, fölötte a dallammal.</li>
 			<li>Egy szakasz előtt álló <a href="#over">over sor</a> után annak a szakasznak a stílusát nevezi meg, bármilyen távolságban, amíg a szakasz el nem kezdődik. Így kap stílust egy olyan bekezdés is, amelynek nincs saját blokkja.</li>
 		</ul>
 		<p>Az a rács, amelyben nincs stílussor, a dal stílusát játssza, az a versszak vagy refrén pedig, amelyben nincs, a rácsáét. A <code>{x_campfire_style: none}</code> nem nevez meg stílust: a szakasz ütemei csendben telnek el.</p>
@@ -381,6 +384,25 @@
 			<li>A <code>{x_campfire_over: none}</code> hatására a szakasz nem kap kíséretet.</li>
 			<li>A dalszöveg fölötti akkordok maguk semmit sem játszanak: akkor látszanak kiemelve, amikor a rács akkordjai megszólalnak.</li>
 		</ul>
+		<p>Ha egyik rácsnak sincs ilyen neve, de egy tabulatúra saját neve ez (<code>{start_of_tab: Riff}</code>), a szakaszt ez a tabulatúra kíséri: a hangjai a dalszöveg alatt szólnak, a szakasz stílusában, ennek híján a tabulatúra sajátjában. Önmagában a név, over sor nélkül, sosem köt a szakaszhoz tabulatúrát.</p>
+
+		<h2 id="tab">Tabulatúrák</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+{x_campfire_tab: play="false"}
+e|-----0-----0---|
+B|---1-----1-----|
+{end_of_tab}</code></pre>
+		<p>A tabulatúra egyszer szól a helyén a dalban, a hangjai úgy, ahogy le vannak írva, a saját hangszerén és a saját hangolásában. Ez a sor, bárhol a tabulatúrán belül, kihagyja a dal sorrendjéből: ekkor csak önmagában szól. Az az ütem, amelynek oszlopaiból nem derül ki, mikor szólnak a hangjai, egy hangot sem játszik, de megtartja a hosszát és az akkordjait. Az egy hangszerre írt tabulatúra (<code>{start_of_tab-bass}</code>) csak annak a hangszernek a játékosainál szól.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Attribútum</th><th>Érték</th><th>Alapértelmezés</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>play</code></td><td>A <code>false</code> kihagyja a tabulatúrát a dal sorrendjéből. Más értéket a Campfire nem ír: helyette kiveszi a sort.</td><td>Szól</td></tr>
+			</tbody>
+		</table>
+		</div>
 
 		<h2 id="built-in-styles">Beépített stílusok</h2>
 		<p>Egy stílussor az azonosítójával nevez meg egy beépített stílust, amely mindig ugyanazt a stílust játssza.</p>
@@ -402,6 +424,7 @@
 				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>blues</code></td><td translate="no">Blues</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>

@@ -253,6 +253,7 @@
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>מה שערוץ מנגן בתיבה האחרונה של קטע.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>משאירה טבלה מחוץ לעמוד, כדי שתתנגן רק מתחת למילים.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>מציינת את הטבלה שעליה מנוגנים בית או פזמון.</td></tr>
+				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>מוציא טאב מסדר הנגינה של השיר.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -265,6 +266,8 @@
 		<ul>
 			<li>בראש הקובץ, או בין קטעים, היא מציינת את הסגנון של השיר.</li>
 			<li>בתוך טבלה, או בתוך בית או פזמון, היא מציינת את הסגנון של הקטע הזה.</li>
+			<li>בתוך טאב, היא מציינת את הסגנון שהלהקה מנגנת מתחת לטאב, במקום הסגנון של השיר; <code>none</code> משאיר את הטאב לנגן לבד.</li>
+			<li>בתוך מנגינת ABC, כשהיא נכתבת כשורה הראשונה אחרי שורת הפתיחה שלה, היא מציינת את הסגנון שהלהקה מנגנת מתחת לסמלי האקורדים של המנגינה, והמנגינה מעליו.</li>
 			<li>אחרי <a href="#over">שורת over</a> שעומדת בראש קטע, היא מציינת את הסגנון של הקטע הזה, בכל מרחק, עד שהקטע נפתח. כך פסקה שאין לה בלוק משלה מקבלת סגנון.</li>
 		</ul>
 		<p>טבלה בלי שורת סגנון מתנגנת בסגנון של השיר, ובית או פזמון בלי שורה כזו מתנגנים בסגנון של הטבלה שלהם. <code>{x_campfire_style: none}</code> לא מציין שום סגנון: התיבות של הקטע עוברות בשקט.</p>
@@ -383,6 +386,25 @@
 			<li><code>{x_campfire_over: none}</code> משאיר את הקטע בלי ליווי.</li>
 			<li>האקורדים שמעל המילים לא מנגנים כלום בעצמם: הם מוארים כשהאקורדים של הטבלה נשמעים.</li>
 		</ul>
+		<p>כשאף טבלה לא נושאת את התווית והתווית של טאב היא זו (<code>{start_of_tab: Riff}</code>), הקטע מנוגן על הטאב הזה: התווים שלו מתנגנים מתחת למילים, בסגנון של הקטע, ואם אין, בסגנון של הטאב עצמו. תווית לבדה, בלי שורת over, אף פעם לא מקשרת לטאב.</p>
+
+		<h2 id="tab">טאבים</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+{x_campfire_tab: play="false"}
+e|-----0-----0---|
+B|---1-----1-----|
+{end_of_tab}</code></pre>
+		<p>טאב מתנגן פעם אחת במקומו בשיר, התווים שלו כפי שנכתבו, בכלי שלו ובכיוון שלו. השורה הזו, בכל מקום בתוך הטאב, מוציאה אותו מסדר הנגינה של השיר: אז הוא מתנגן רק לבד. תיבה שהעמודות שלה לא אומרות מתי התווים שלה נופלים לא מנגנת אף תו, אבל שומרת על האורך ועל האקורדים שלה. טאב שנכתב לכלי אחד (<code>{start_of_tab-bass}</code>) מתנגן רק לנגנים של הכלי הזה.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>מאפיין</th><th>ערך</th><th>ברירת מחדל</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>play</code></td><td><code>false</code> מוציא את הטאב מסדר הנגינה של השיר. Campfire לא כותב ערך אחר: במקום זאת הוא מסיר את השורה.</td><td>מתנגן</td></tr>
+			</tbody>
+		</table>
+		</div>
 
 		<h2 id="built-in-styles">סגנונות מובנים</h2>
 		<p>שורת סגנון מציינת סגנון מובנה לפי המזהה שלו, שתמיד מנגן את אותו סגנון.</p>
@@ -404,6 +426,7 @@
 				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>blues</code></td><td translate="no">Blues</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>

@@ -251,6 +251,7 @@
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Ce que joue une piste dans la dernière mesure d’une section.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Garde une grille hors de la page, pour qu’elle ne soit jouée que sous des paroles.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Nomme la grille sur laquelle un couplet ou un refrain est joué.</td></tr>
+				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Retire une tablature de l’ordre de la chanson.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -263,6 +264,8 @@
 		<ul>
 			<li>Dans l’en-tête, ou entre les sections, elle nomme le style de la chanson.</li>
 			<li>Dans une grille, ou dans un couplet ou un refrain, elle nomme le style de cette section.</li>
+			<li>Dans une tablature, elle nomme le style que le groupe joue sous la tablature, à la place de celui de la chanson ; <code>none</code> laisse la tablature jouer seule.</li>
+			<li>Dans un air ABC, écrite comme première ligne après sa ligne de début, elle nomme le style que le groupe joue sous les symboles d’accords de l’air, avec la mélodie par-dessus.</li>
 			<li>Après la <a href="#over">ligne over</a> en tête d’une section, elle nomme le style de cette section, à n’importe quelle distance, jusqu’à l’ouverture de la section. C’est ainsi qu’un paragraphe sans bloc propre en reçoit un.</li>
 		</ul>
 		<p>Une grille sans ligne de style joue le style de la chanson, et un couplet ou un refrain qui n’en a pas joue celui de sa grille. <code>{x_campfire_style: none}</code> ne nomme aucun style : les mesures de la section passent en silence.</p>
@@ -381,6 +384,25 @@
 			<li><code>{x_campfire_over: none}</code> ne donne aucun accompagnement à la section.</li>
 			<li>Les accords placés au-dessus des paroles ne jouent rien eux-mêmes : ils s’allument à mesure qu’on entend les accords de la grille.</li>
 		</ul>
+		<p>Si aucune grille ne porte ce libellé et que le libellé propre d’une tablature est celui-là (<code>{start_of_tab: Riff}</code>), la section est jouée sur cette tablature : ses notes sonnent sous les paroles, dans le style de la section, sinon dans celui de la tablature. Un libellé seul, sans ligne over, ne lie jamais une tablature.</p>
+
+		<h2 id="tab">Tablatures</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+{x_campfire_tab: play="false"}
+e|-----0-----0---|
+B|---1-----1-----|
+{end_of_tab}</code></pre>
+		<p>Une tablature est jouée une fois à son emplacement dans la chanson, ses notes telles qu’écrites, sur son propre instrument et dans son propre accordage. Cette ligne, n’importe où dans la tablature, la retire de l’ordre de la chanson : elle n’est alors jouée que seule. Une mesure dont les colonnes ne disent pas quand tombent ses notes ne joue aucune note, mais garde sa durée et ses accords. Une tablature écrite pour un instrument (<code>{start_of_tab-bass}</code>) n’est jouée que pour les musiciens de cet instrument.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Attribut</th><th>Valeur</th><th>Par défaut</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>play</code></td><td><code>false</code> retire la tablature de l’ordre de la chanson. Campfire n’écrit aucune autre valeur : il retire la ligne à la place.</td><td>Jouée</td></tr>
+			</tbody>
+		</table>
+		</div>
 
 		<h2 id="built-in-styles">Styles intégrés</h2>
 		<p>Une ligne de style désigne un style intégré par son identifiant, qui joue toujours le même style.</p>
@@ -402,6 +424,7 @@
 				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>blues</code></td><td translate="no">Blues</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>

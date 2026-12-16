@@ -253,6 +253,7 @@
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>آنچه یک ترک در میزان آخر بخش می‌نوازد.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>جدول را از صفحه پنهان می‌کند تا فقط زیر شعر نواخته شود.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>جدولی را نام می‌برد که بند یا ترجیع‌بند روی آن نواخته می‌شود.</td></tr>
+				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>یک تبلچر را از ترتیب اجرای آهنگ بیرون می‌گذارد.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -265,6 +266,8 @@
 		<ul>
 			<li>در سرآیند فایل یا میان بخش‌ها، سبک آهنگ را مشخص می‌کند.</li>
 			<li>درون یک جدول، یا درون یک بند یا ترجیع‌بند، سبک همان بخش را مشخص می‌کند.</li>
+			<li>درون یک تبلچر، سبکی را مشخص می‌کند که گروه زیر آن تبلچر می‌نوازد، به جای سبک آهنگ؛ <code>none</code> تبلچر را تنها می‌گذارد تا خودش نواخته شود.</li>
+			<li>درون یک ملودی ABC، که به‌صورت نخستین خط پس از خط آغاز آن نوشته می‌شود، سبکی را مشخص می‌کند که گروه زیر نمادهای آکورد ملودی می‌نوازد، و خود ملودی روی آن شنیده می‌شود.</li>
 			<li>پس از <a href="#over">خط over</a> که بالای یک بخش می‌آید، با هر فاصله‌ای تا آغاز آن بخش، سبک همان بخش را مشخص می‌کند. پاراگرافی که بلوک خودش را ندارد، از همین راه صاحب سبک می‌شود.</li>
 		</ul>
 		<p>جدولی که خط سبک ندارد با سبک آهنگ نواخته می‌شود، و بند یا ترجیع‌بندی که خط سبک ندارد با سبک جدولش. <code>{x_campfire_style: none}</code> هیچ سبکی را نام نمی‌برد: میزان‌های آن بخش در سکوت می‌گذرند.</p>
@@ -383,6 +386,25 @@
 			<li>با <code>{x_campfire_over: none}</code> بخش همراهی ندارد.</li>
 			<li>آکوردهای بالای شعر خودشان چیزی نمی‌نوازند: هم‌زمان با شنیده شدن آکوردهای جدول روشن می‌شوند.</li>
 		</ul>
+		<p>اگر هیچ جدولی آن عنوان را نداشته باشد و عنوانِ خود یک تبلچر همان باشد (<code>{start_of_tab: Riff}</code>)، بخش روی آن تبلچر نواخته می‌شود: نت‌های تبلچر زیر شعر شنیده می‌شوند، با سبک بخش، و اگر نبود با سبک خود تبلچر. عنوان به‌تنهایی، بدون خط over، هرگز تبلچری را به بخش وصل نمی‌کند.</p>
+
+		<h2 id="tab">تبلچرها</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+{x_campfire_tab: play="false"}
+e|-----0-----0---|
+B|---1-----1-----|
+{end_of_tab}</code></pre>
+		<p>تبلچر یک بار در جای خودش در آهنگ نواخته می‌شود، نت‌هایش همان‌گونه که نوشته شده، با ساز خودش و کوک خودش. این خط، هر جای درون تبلچر که باشد، آن را از ترتیب اجرای آهنگ بیرون می‌گذارد: آن‌گاه فقط به‌تنهایی نواخته می‌شود. میزانی که ستون‌هایش نشان نمی‌دهند نت‌ها کی نواخته شوند، هیچ نتی نمی‌نوازد، اما طول و آکوردهایش را نگه می‌دارد. تبلچری که برای یک ساز نوشته شده (<code>{start_of_tab-bass}</code>) فقط برای نوازندگان همان ساز نواخته می‌شود.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>ویژگی</th><th>مقدار</th><th>پیش‌فرض</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>play</code></td><td><code>false</code> تبلچر را از ترتیب اجرای آهنگ بیرون می‌گذارد. Campfire مقدار دیگری نمی‌نویسد: به جای آن، خط را برمی‌دارد.</td><td>نواخته می‌شود</td></tr>
+			</tbody>
+		</table>
+		</div>
 
 		<h2 id="built-in-styles">سبک‌های داخلی</h2>
 		<p>خط سبک، سبک داخلی را با شناسه‌اش نام می‌برد، و هر شناسه همیشه همان سبک را می‌نوازد.</p>
@@ -404,6 +426,7 @@
 				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>blues</code></td><td translate="no">Blues</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>

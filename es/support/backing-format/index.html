@@ -251,6 +251,7 @@
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Lo que toca una pista en el último compás de una sección.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Mantiene una cuadrícula fuera de la página, para que suene solo bajo la letra.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Indica la cuadrícula sobre la que se toca una estrofa o un estribillo.</td></tr>
+				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Deja una tablatura fuera del orden de la canción.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -263,6 +264,8 @@
 		<ul>
 			<li>En el encabezado, o entre secciones, indica el estilo de la canción.</li>
 			<li>Dentro de una cuadrícula, o dentro de una estrofa o un estribillo, indica el estilo de esa sección.</li>
+			<li>Dentro de una tablatura, indica el estilo que toca la banda debajo de ella, en lugar del de la canción; <code>none</code> deja que la tablatura suene sola.</li>
+			<li>Dentro de una melodía ABC, escrita como la primera línea tras su línea de inicio, indica el estilo que toca la banda bajo los símbolos de acordes de la melodía, con la melodía por encima.</li>
 			<li>Después de la <a href="#over">línea over</a> que encabeza una sección, indica el estilo de esa sección, a cualquier distancia, hasta que la sección se abre. Así es como un párrafo sin bloque propio recibe uno.</li>
 		</ul>
 		<p>Una cuadrícula sin línea de estilo suena con el estilo de la canción, y una estrofa o un estribillo sin ella suena con el de su cuadrícula. <code>{x_campfire_style: none}</code> no indica ningún estilo: los compases de la sección pasan en silencio.</p>
@@ -381,6 +384,25 @@
 			<li><code>{x_campfire_over: none}</code> deja la sección sin base.</li>
 			<li>Los acordes que hay sobre la letra no hacen sonar nada por sí mismos: se iluminan a medida que se oyen los acordes de la cuadrícula.</li>
 		</ul>
+		<p>Si ninguna cuadrícula lleva la etiqueta y la etiqueta propia de una tablatura es esa (<code>{start_of_tab: Riff}</code>), la sección se toca sobre esa tablatura: sus notas suenan bajo la letra, en el estilo de la sección o, si no, en el de la tablatura. Una etiqueta sola, sin línea over, nunca enlaza una tablatura.</p>
+
+		<h2 id="tab">Tablaturas</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+{x_campfire_tab: play="false"}
+e|-----0-----0---|
+B|---1-----1-----|
+{end_of_tab}</code></pre>
+		<p>Una tablatura suena una vez en su lugar de la canción, con sus notas tal como están escritas, en su propio instrumento y su propia afinación. Esta línea, en cualquier parte dentro de la tablatura, la deja fuera del orden de la canción: entonces solo suena sola. Un compás cuyas columnas no indican cuándo caen sus notas no toca ninguna nota, pero conserva su duración y sus acordes. Una tablatura escrita para un instrumento (<code>{start_of_tab-bass}</code>) solo suena para quienes tocan ese instrumento.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Atributo</th><th>Valor</th><th>Predeterminado</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>play</code></td><td><code>false</code> deja la tablatura fuera del orden de la canción. Campfire no escribe ningún otro valor: en su lugar, quita la línea.</td><td>Se toca</td></tr>
+			</tbody>
+		</table>
+		</div>
 
 		<h2 id="built-in-styles">Estilos incluidos</h2>
 		<p>Una línea de estilo indica un estilo incluido por su id, que siempre toca el mismo estilo.</p>
@@ -402,6 +424,7 @@
 				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>blues</code></td><td translate="no">Blues</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>

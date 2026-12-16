@@ -251,6 +251,7 @@
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>O que uma faixa toca no último compasso de uma seção.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Deixa uma grade fora da página, para ser tocada só sob a letra.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Indica a grade sobre a qual uma estrofe ou um refrão é tocado.</td></tr>
+				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Deixa uma tablatura fora da ordem da música.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -263,6 +264,8 @@
 		<ul>
 			<li>No cabeçalho, ou entre seções, ela indica o estilo da música.</li>
 			<li>Dentro de uma grade, ou dentro de uma estrofe ou de um refrão, ela indica o estilo dessa seção.</li>
+			<li>Dentro de uma tablatura, ela indica o estilo que a banda toca sob a tablatura, no lugar do da música; <code>none</code> deixa a tablatura tocar sozinha.</li>
+			<li>Dentro de uma melodia ABC, escrita como a primeira linha depois da linha de início, ela indica o estilo que a banda toca sob as cifras da melodia, com a melodia por cima.</li>
 			<li>Depois da <a href="#over">linha over</a> que encabeça uma seção, ela indica o estilo dessa seção, a qualquer distância, até a seção começar. É assim que um parágrafo sem bloco próprio ganha um estilo próprio.</li>
 		</ul>
 		<p>Uma grade sem linha de estilo toca o estilo da música, e uma estrofe ou um refrão sem ela toca o da sua grade. <code>{x_campfire_style: none}</code> não indica nenhum estilo: os compassos da seção passam em silêncio.</p>
@@ -381,6 +384,25 @@
 			<li><code>{x_campfire_over: none}</code> deixa a seção sem base.</li>
 			<li>Os acordes sobre a letra não tocam nada por si: eles se acendem à medida que os acordes da grade são ouvidos.</li>
 		</ul>
+		<p>Quando nenhuma grade tem o rótulo e o rótulo próprio de uma tablatura é esse (<code>{start_of_tab: Riff}</code>), a seção é tocada sobre essa tablatura: as notas dela soam sob a letra, no estilo da seção ou, sem ele, no da própria tablatura. Um rótulo sozinho, sem linha over, nunca liga uma tablatura.</p>
+
+		<h2 id="tab">Tablaturas</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+{x_campfire_tab: play="false"}
+e|-----0-----0---|
+B|---1-----1-----|
+{end_of_tab}</code></pre>
+		<p>Uma tablatura toca uma vez no seu lugar na música, com as notas como foram escritas, no próprio instrumento e na própria afinação. Esta linha, em qualquer ponto dentro da tablatura, a deixa de fora da ordem da música: então ela só toca sozinha. Um compasso cujas colunas não dizem quando caem as notas não toca nenhuma nota, mas mantém a duração e os acordes. Uma tablatura escrita para um instrumento (<code>{start_of_tab-bass}</code>) só toca para quem toca esse instrumento.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Atributo</th><th>Valor</th><th>Padrão</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>play</code></td><td><code>false</code> deixa a tablatura fora da ordem da música. O Campfire não escreve outro valor: em vez disso, tira a linha.</td><td>Tocada</td></tr>
+			</tbody>
+		</table>
+		</div>
 
 		<h2 id="built-in-styles">Estilos incluídos</h2>
 		<p>Uma linha de estilo indica um estilo incluído pelo id dele, que sempre toca o mesmo estilo.</p>
@@ -402,6 +424,7 @@
 				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>blues</code></td><td translate="no">Blues</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>

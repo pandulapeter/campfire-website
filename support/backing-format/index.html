@@ -251,6 +251,7 @@
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>What a track plays in a section's last bar.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Keeps a grid off the page, to be played only under lyrics.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Names the grid a verse or a chorus is played over.</td></tr>
+				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Leaves a tab out of the song's order.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -263,6 +264,8 @@
 		<ul>
 			<li>In the header, or between sections, it names the song's style.</li>
 			<li>Inside a grid, or inside a verse or a chorus, it names that section's style.</li>
+			<li>Inside a tab, it names the style the band plays under the tab, in place of the song's; <code>none</code> leaves the tab to play alone.</li>
+			<li>Inside an ABC tune, written as the first line after its start line, it names the style the band plays under the tune's chord symbols, with the tune's melody over it.</li>
 			<li>After the <a href="#over">over line</a> heading a section, it names that section's style, at any distance, until the section opens. That is how a paragraph with no block of its own gets one.</li>
 		</ul>
 		<p>A grid with no style line plays the song's style, and a verse or a chorus with none plays its grid's. <code>{x_campfire_style: none}</code> names no style: the section's bars pass in silence.</p>
@@ -381,6 +384,25 @@
 			<li><code>{x_campfire_over: none}</code> gives the section no backing.</li>
 			<li>The chords over the lyrics play nothing themselves: they light up as the grid's chords are heard.</li>
 		</ul>
+		<p>Where no grid has the label and a tab's own label is it (<code>{start_of_tab: Riff}</code>), the section is played over that tab: its notes play under the lyrics, in the section's style, else the tab's own. A label alone, with no over line, never binds a tab.</p>
+
+		<h2 id="tab">Tabs</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+{x_campfire_tab: play="false"}
+e|-----0-----0---|
+B|---1-----1-----|
+{end_of_tab}</code></pre>
+		<p>A tab plays once at its place in the song, its notes as written, on its own instrument and in its own tuning. This line, anywhere inside the tab, leaves it out of the song's order: it then plays only alone. A bar whose columns do not say when its notes fall plays no note, keeping its length and its chords. A tab written for one instrument (<code>{start_of_tab-bass}</code>) plays only for that instrument's players.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Attribute</th><th>Value</th><th>Default</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>play</code></td><td><code>false</code> leaves the tab out of the song's order. Campfire writes no other value: it takes the line out instead.</td><td>Played</td></tr>
+			</tbody>
+		</table>
+		</div>
 
 		<h2 id="built-in-styles">Built-in styles</h2>
 		<p>A style line names a built-in style by its id, which always plays the same style.</p>
@@ -402,6 +424,7 @@
 				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>blues</code></td><td translate="no">Blues</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>

@@ -253,6 +253,7 @@
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Що доріжка грає в останньому такті частини.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Прибирає сітку зі сторінки, щоб вона звучала лише під текстом.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Називає сітку, на яку грається куплет чи приспів.</td></tr>
+				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Вилучає табулатуру з порядку пісні.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -265,6 +266,8 @@
 		<ul>
 			<li>У заголовку або між частинами він називає стиль пісні.</li>
 			<li>Усередині сітки або всередині куплета чи приспіву він називає стиль цієї частини.</li>
+			<li>Усередині табулатури він називає стиль, який гурт грає під табулатурою, замість стилю пісні; <code>none</code> лишає табулатуру грати саму.</li>
+			<li>Усередині мелодії ABC, записаний першим рядком після її початкового рядка, він називає стиль, який гурт грає під акордовими позначками мелодії, з мелодією над ним.</li>
 			<li>Після <a href="#over">рядка over</a>, що стоїть на початку частини, він називає стиль цієї частини, на будь-якій відстані, доки частина не відкриється. Так стиль отримує й абзац, що не має власного блоку.</li>
 		</ul>
 		<p>Сітка без рядка стилю грає стиль пісні, а куплет чи приспів без нього – стиль своєї сітки. <code>{x_campfire_style: none}</code> не називає жодного стилю: такти частини минають у тиші.</p>
@@ -383,6 +386,25 @@
 			<li><code>{x_campfire_over: none}</code> лишає частину без акомпанементу.</li>
 			<li>Акорди над текстом самі нічого не грають: вони підсвічуються, коли чути акорди сітки.</li>
 		</ul>
+		<p>Якщо жодна сітка не має цієї мітки, а власна мітка табулатури саме така (<code>{start_of_tab: Riff}</code>), частина грається на цю табулатуру: її ноти звучать під текстом, у стилі частини, інакше — у власному стилі табулатури. Сама мітка, без рядка over, ніколи не прив’язує табулатуру.</p>
+
+		<h2 id="tab">Табулатури</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+{x_campfire_tab: play="false"}
+e|-----0-----0---|
+B|---1-----1-----|
+{end_of_tab}</code></pre>
+		<p>Табулатура звучить один раз на своєму місці в пісні, її ноти — як записано, на власному інструменті й у власному строї. Цей рядок, будь-де всередині табулатури, вилучає її з порядку пісні: тоді вона грає лише окремо. Такт, стовпці якого не кажуть, коли звучать його ноти, не грає жодної ноти, але зберігає свою тривалість і акорди. Табулатура, записана для одного інструмента (<code>{start_of_tab-bass}</code>), грає лише для тих, хто грає на цьому інструменті.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Атрибут</th><th>Значення</th><th>Типово</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>play</code></td><td><code>false</code> вилучає табулатуру з порядку пісні. Іншого значення Campfire не записує: натомість прибирає рядок.</td><td>Грає</td></tr>
+			</tbody>
+		</table>
+		</div>
 
 		<h2 id="built-in-styles">Вбудовані стилі</h2>
 		<p>Рядок стилю називає вбудований стиль за його ідентифікатором, який завжди грає той самий стиль.</p>
@@ -404,6 +426,7 @@
 				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>blues</code></td><td translate="no">Blues</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>

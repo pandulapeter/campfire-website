@@ -251,6 +251,7 @@
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Wat een spoor speelt in de laatste maat van een sectie.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Houdt een raster van de pagina, zodat het alleen onder songtekst wordt gespeeld.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Noemt het raster waarover een couplet of een refrein wordt gespeeld.</td></tr>
+				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Laat een tab weg uit de volgorde van het nummer.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -263,6 +264,8 @@
 		<ul>
 			<li>In de kop, of tussen secties, noemt de regel de stijl van het nummer.</li>
 			<li>Binnen een raster, of binnen een couplet of een refrein, noemt de regel de stijl van die sectie.</li>
+			<li>Binnen een tab noemt de regel de stijl die de band onder de tab speelt, in plaats van die van het nummer; <code>none</code> laat de tab alleen spelen.</li>
+			<li>Binnen een ABC-melodie, geschreven als eerste regel na de beginregel, noemt de regel de stijl die de band onder de akkoordsymbolen van de melodie speelt, met de melodie erboven.</li>
 			<li>Na de <a href="#over">over-regel</a> boven een sectie noemt de regel de stijl van die sectie, op elke afstand, tot de sectie begint. Zo krijgt een alinea zonder eigen blok een eigen stijl.</li>
 		</ul>
 		<p>Een raster zonder stijlregel speelt de stijl van het nummer, en een couplet of een refrein zonder stijlregel speelt die van zijn raster. <code>{x_campfire_style: none}</code> noemt geen stijl: de maten van de sectie gaan in stilte voorbij.</p>
@@ -381,6 +384,25 @@
 			<li><code>{x_campfire_over: none}</code> geeft de sectie geen begeleiding.</li>
 			<li>De akkoorden boven de songtekst spelen zelf niets: ze lichten op zodra de akkoorden van het raster klinken.</li>
 		</ul>
+		<p>Waar geen raster het label heeft en het eigen label van een tab het wel is (<code>{start_of_tab: Riff}</code>), wordt de sectie over die tab gespeeld: de noten klinken onder de tekst, in de stijl van de sectie, anders in die van de tab zelf. Een label alleen, zonder over-regel, koppelt nooit een tab.</p>
+
+		<h2 id="tab">Tabs</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+{x_campfire_tab: play="false"}
+e|-----0-----0---|
+B|---1-----1-----|
+{end_of_tab}</code></pre>
+		<p>Een tab klinkt één keer op zijn plek in het nummer, de noten zoals ze zijn geschreven, op zijn eigen instrument en in zijn eigen stemming. Deze regel, waar dan ook in de tab, laat hem weg uit de volgorde van het nummer: hij klinkt dan alleen los. Een maat waarvan de kolommen niet zeggen wanneer de noten vallen, speelt geen enkele noot, maar houdt zijn lengte en zijn akkoorden. Een tab voor één instrument (<code>{start_of_tab-bass}</code>) klinkt alleen voor wie dat instrument speelt.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Attribuut</th><th>Waarde</th><th>Standaard</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>play</code></td><td><code>false</code> laat de tab weg uit de volgorde van het nummer. Campfire schrijft geen andere waarde: het haalt in plaats daarvan de regel weg.</td><td>Gespeeld</td></tr>
+			</tbody>
+		</table>
+		</div>
 
 		<h2 id="built-in-styles">Ingebouwde stijlen</h2>
 		<p>Een stijlregel noemt een ingebouwde stijl bij zijn id, die altijd dezelfde stijl speelt.</p>
@@ -402,6 +424,7 @@
 				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>blues</code></td><td translate="no">Blues</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>

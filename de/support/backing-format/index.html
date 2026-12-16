@@ -251,6 +251,7 @@
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Was eine Spur im letzten Takt eines Abschnitts spielt.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Hält ein Raster von der Seite fern, damit es nur unter dem Songtext gespielt wird.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Nennt das Raster, über das eine Strophe oder ein Refrain gespielt wird.</td></tr>
+				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Nimmt eine Tabulatur aus der Abfolge des Songs.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -263,6 +264,8 @@
 		<ul>
 			<li>Im Kopf der Datei oder zwischen Abschnitten nennt sie den Stil des Songs.</li>
 			<li>In einem Raster oder in einer Strophe oder einem Refrain nennt sie den Stil dieses Abschnitts.</li>
+			<li>In einer Tabulatur nennt sie den Stil, den die Band darunter spielt, anstelle des Stils des Songs; <code>none</code> lässt die Tabulatur allein spielen.</li>
+			<li>In einer ABC-Melodie, als erste Zeile nach ihrer Startzeile geschrieben, nennt sie den Stil, den die Band unter den Akkordsymbolen der Melodie spielt, mit der Melodie darüber.</li>
 			<li>Nach der <a href="#over">Over-Zeile</a> am Anfang eines Abschnitts nennt sie den Stil dieses Abschnitts, in beliebigem Abstand, bis der Abschnitt beginnt. So bekommt ein Absatz ohne eigenen Block einen.</li>
 		</ul>
 		<p>Ein Raster ohne Stil-Zeile spielt den Stil des Songs, und eine Strophe oder ein Refrain ohne eine spielt den seines Rasters. <code>{x_campfire_style: none}</code> nennt keinen Stil: Die Takte des Abschnitts vergehen in Stille.</p>
@@ -381,6 +384,25 @@
 			<li><code>{x_campfire_over: none}</code> gibt dem Abschnitt keine Begleitung.</li>
 			<li>Die Akkorde über dem Text spielen selbst nichts: Sie leuchten auf, wenn die Akkorde des Rasters zu hören sind.</li>
 		</ul>
+		<p>Hat kein Raster diesen Namen und trägt eine Tabulatur ihn selbst (<code>{start_of_tab: Riff}</code>), wird der Abschnitt über diese Tabulatur gespielt: Ihre Noten erklingen unter dem Text, im Stil des Abschnitts, sonst im eigenen Stil der Tabulatur. Ein Name allein, ohne Over-Zeile, verbindet nie eine Tabulatur.</p>
+
+		<h2 id="tab">Tabulaturen</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+{x_campfire_tab: play="false"}
+e|-----0-----0---|
+B|---1-----1-----|
+{end_of_tab}</code></pre>
+		<p>Eine Tabulatur erklingt einmal an ihrer Stelle im Song, ihre Noten wie geschrieben, auf ihrem eigenen Instrument und in ihrer eigenen Stimmung. Diese Zeile, irgendwo in der Tabulatur, nimmt sie aus der Abfolge des Songs: Dann spielt sie nur allein. Ein Takt, dessen Spalten nicht sagen, wann seine Noten fallen, spielt keine Note, behält aber seine Länge und seine Akkorde. Eine Tabulatur für ein Instrument (<code>{start_of_tab-bass}</code>) spielt nur für dessen Spieler.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Attribut</th><th>Wert</th><th>Standard</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>play</code></td><td><code>false</code> nimmt die Tabulatur aus der Abfolge des Songs. Einen anderen Wert schreibt Campfire nicht: Stattdessen entfernt es die Zeile.</td><td>Gespielt</td></tr>
+			</tbody>
+		</table>
+		</div>
 
 		<h2 id="built-in-styles">Mitgelieferte Stile</h2>
 		<p>Eine Stil-Zeile nennt einen mitgelieferten Stil über seine ID, die immer denselben Stil spielt.</p>
@@ -402,6 +424,7 @@
 				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>blues</code></td><td translate="no">Blues</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>

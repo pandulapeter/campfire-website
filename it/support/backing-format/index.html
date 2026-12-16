@@ -251,6 +251,7 @@
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Ciò che una traccia suona nell’ultima battuta di una sezione.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Tiene una griglia fuori dalla pagina, perché suoni solo sotto il testo.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Indica la griglia su cui viene suonata una strofa o un ritornello.</td></tr>
+				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Lascia un’intavolatura fuori dall’ordine della canzone.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -263,6 +264,8 @@
 		<ul>
 			<li>Nell’intestazione, o tra le sezioni, indica lo stile della canzone.</li>
 			<li>Dentro una griglia, o dentro una strofa o un ritornello, indica lo stile di quella sezione.</li>
+			<li>Dentro un’intavolatura, indica lo stile che la band suona sotto l’intavolatura, al posto di quello della canzone; <code>none</code> lascia suonare l’intavolatura da sola.</li>
+			<li>Dentro una melodia ABC, scritta come prima riga dopo la sua riga d’inizio, indica lo stile che la band suona sotto i simboli degli accordi della melodia, con la melodia sopra.</li>
 			<li>Dopo la <a href="#over">riga over</a> in testa a una sezione, indica lo stile di quella sezione, a qualsiasi distanza, finché la sezione non si apre. È così che un paragrafo senza un blocco proprio ne riceve uno.</li>
 		</ul>
 		<p>Una griglia senza riga dello stile suona lo stile della canzone, e una strofa o un ritornello che non ne ha suona quello della sua griglia. <code>{x_campfire_style: none}</code> non indica nessuno stile: le battute della sezione passano in silenzio.</p>
@@ -381,6 +384,25 @@
 			<li><code>{x_campfire_over: none}</code> lascia la sezione senza base.</li>
 			<li>Gli accordi sopra il testo non suonano nulla da soli: si illuminano man mano che si sentono gli accordi della griglia.</li>
 		</ul>
+		<p>Se nessuna griglia ha l’etichetta e l’etichetta propria di un’intavolatura è quella (<code>{start_of_tab: Riff}</code>), la sezione viene suonata su quell’intavolatura: le sue note suonano sotto il testo, nello stile della sezione, altrimenti in quello dell’intavolatura. Un’etichetta da sola, senza riga over, non lega mai un’intavolatura.</p>
+
+		<h2 id="tab">Intavolature</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+{x_campfire_tab: play="false"}
+e|-----0-----0---|
+B|---1-----1-----|
+{end_of_tab}</code></pre>
+		<p>Un’intavolatura suona una volta al suo posto nella canzone, con le note come sono scritte, sul proprio strumento e nella propria accordatura. Questa riga, ovunque dentro l’intavolatura, la lascia fuori dall’ordine della canzone: allora suona solo da sola. Una battuta le cui colonne non dicono quando cadono le note non suona nessuna nota, ma conserva la sua durata e i suoi accordi. Un’intavolatura scritta per uno strumento (<code>{start_of_tab-bass}</code>) suona solo per chi suona quello strumento.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Attributo</th><th>Valore</th><th>Predefinito</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>play</code></td><td><code>false</code> lascia l’intavolatura fuori dall’ordine della canzone. Campfire non scrive altri valori: toglie invece la riga.</td><td>Suonata</td></tr>
+			</tbody>
+		</table>
+		</div>
 
 		<h2 id="built-in-styles">Stili inclusi</h2>
 		<p>Una riga dello stile indica uno stile incluso con il suo id, che suona sempre lo stesso stile.</p>
@@ -402,6 +424,7 @@
 				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>blues</code></td><td translate="no">Blues</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>

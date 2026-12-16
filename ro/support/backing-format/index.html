@@ -251,6 +251,7 @@
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Ce cântă o pistă în ultima măsură a unei secțiuni.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Ține o grilă în afara paginii, ca să sune doar sub versuri.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Numește grila care acompaniază o strofă sau un refren.</td></tr>
+				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Scoate o tabulatură din ordinea cântecului.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -263,6 +264,8 @@
 		<ul>
 			<li>În antet sau între secțiuni, numește stilul cântecului.</li>
 			<li>În interiorul unei grile, al unei strofe sau al unui refren, numește stilul acelei secțiuni.</li>
+			<li>În interiorul unei tabulaturi, numește stilul pe care formația îl cântă sub tabulatură, în locul celui al cântecului; <code>none</code> lasă tabulatura să cânte singură.</li>
+			<li>În interiorul unei melodii ABC, scris ca primul rând după rândul ei de început, numește stilul pe care formația îl cântă sub simbolurile de acord ale melodiei, cu melodia deasupra.</li>
 			<li>După <a href="#over">rândul over</a> care precedă o secțiune, numește stilul acelei secțiuni, la orice distanță, până se deschide secțiunea. Așa primește un stil propriu un paragraf fără bloc propriu.</li>
 		</ul>
 		<p>O grilă fără rând de stil cântă stilul cântecului, iar o strofă sau un refren fără un astfel de rând îl cântă pe cel al grilei sale. <code>{x_campfire_style: none}</code> nu numește niciun stil: măsurile secțiunii trec în liniște.</p>
@@ -381,6 +384,25 @@
 			<li><code>{x_campfire_over: none}</code> lasă secțiunea fără acompaniament.</li>
 			<li>Acordurile de deasupra versurilor nu cântă nimic ele însele: se aprind pe măsură ce se aud acordurile grilei.</li>
 		</ul>
+		<p>Acolo unde nicio grilă nu are eticheta, iar eticheta proprie a unei tabulaturi este aceasta (<code>{start_of_tab: Riff}</code>), secțiunea e cântată peste acea tabulatură: notele ei sună sub versuri, în stilul secțiunii, altfel în cel al tabulaturii. O etichetă singură, fără rând over, nu leagă niciodată o tabulatură.</p>
+
+		<h2 id="tab">Tabulaturi</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+{x_campfire_tab: play="false"}
+e|-----0-----0---|
+B|---1-----1-----|
+{end_of_tab}</code></pre>
+		<p>O tabulatură se cântă o dată la locul ei în cântec, cu notele așa cum sunt scrise, pe propriul instrument și în propriul acordaj. Acest rând, oriunde în interiorul tabulaturii, o scoate din ordinea cântecului: atunci se cântă doar singură. O măsură ale cărei coloane nu spun când cad notele nu cântă nicio notă, dar își păstrează durata și acordurile. O tabulatură scrisă pentru un instrument (<code>{start_of_tab-bass}</code>) se cântă doar pentru cei care cântă la acel instrument.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Atribut</th><th>Valoare</th><th>Implicit</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>play</code></td><td><code>false</code> scoate tabulatura din ordinea cântecului. Campfire nu scrie altă valoare: în schimb, elimină rândul.</td><td>Se cântă</td></tr>
+			</tbody>
+		</table>
+		</div>
 
 		<h2 id="built-in-styles">Stiluri predefinite</h2>
 		<p>Un rând de stil numește un stil predefinit prin id-ul lui, care cântă mereu același stil.</p>
@@ -402,6 +424,7 @@
 				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>blues</code></td><td translate="no">Blues</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>

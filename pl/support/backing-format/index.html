@@ -251,6 +251,7 @@
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Co ścieżka gra w ostatnim takcie sekcji.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Ukrywa siatkę na stronie, żeby grała tylko pod tekstem.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Wskazuje siatkę, na której grana jest zwrotka lub refren.</td></tr>
+				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Wyłącza tabulaturę z kolejności piosenki.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -263,6 +264,8 @@
 		<ul>
 			<li>W nagłówku albo między sekcjami wskazuje styl piosenki.</li>
 			<li>Wewnątrz siatki albo wewnątrz zwrotki lub refrenu wskazuje styl tej sekcji.</li>
+			<li>Wewnątrz tabulatury wskazuje styl, który zespół gra pod tabulaturą, zamiast stylu piosenki; <code>none</code> pozwala tabulaturze grać samej.</li>
+			<li>Wewnątrz melodii ABC, zapisana jako pierwsza linia po jej linii początkowej, wskazuje styl, który zespół gra pod symbolami akordów melodii, z melodią nad nim.</li>
 			<li>Po <a href="#over">linii over</a> poprzedzającej sekcję wskazuje styl tej sekcji, w dowolnej odległości, aż do otwarcia sekcji. W ten sposób akapit bez własnego bloku dostaje własny styl.</li>
 		</ul>
 		<p>Siatka bez linii stylu gra styl piosenki, a zwrotka lub refren bez niej gra styl swojej siatki. <code>{x_campfire_style: none}</code> nie wskazuje żadnego stylu: takty sekcji mijają w ciszy.</p>
@@ -381,6 +384,25 @@
 			<li><code>{x_campfire_over: none}</code> zostawia sekcję bez podkładu.</li>
 			<li>Akordy nad tekstem same nic nie grają: podświetlają się, gdy słychać akordy siatki.</li>
 		</ul>
+		<p>Gdy żadna siatka nie ma tej etykiety, a własna etykieta tabulatury jest właśnie nią (<code>{start_of_tab: Riff}</code>), sekcja jest grana na tej tabulaturze: jej nuty brzmią pod tekstem, w stylu sekcji, a jeśli go nie ma, w stylu tabulatury. Sama etykieta, bez linii over, nigdy nie wiąże tabulatury.</p>
+
+		<h2 id="tab">Tabulatury</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+{x_campfire_tab: play="false"}
+e|-----0-----0---|
+B|---1-----1-----|
+{end_of_tab}</code></pre>
+		<p>Tabulatura brzmi raz w swoim miejscu w piosence, z nutami tak, jak je zapisano, na własnym instrumencie i we własnym stroju. Ta linia, w dowolnym miejscu tabulatury, wyłącza ją z kolejności piosenki: wtedy gra tylko osobno. Takt, którego kolumny nie mówią, kiedy padają jego nuty, nie gra żadnej nuty, ale zachowuje swoją długość i akordy. Tabulatura zapisana dla jednego instrumentu (<code>{start_of_tab-bass}</code>) gra tylko dla grających na tym instrumencie.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Atrybut</th><th>Wartość</th><th>Domyślnie</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>play</code></td><td><code>false</code> wyłącza tabulaturę z kolejności piosenki. Campfire nie zapisuje innej wartości: zamiast tego usuwa linię.</td><td>Grana</td></tr>
+			</tbody>
+		</table>
+		</div>
 
 		<h2 id="built-in-styles">Wbudowane style</h2>
 		<p>Linia stylu wskazuje wbudowany styl po jego identyfikatorze, który zawsze gra ten sam styl.</p>
@@ -402,6 +424,7 @@
 				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>blues</code></td><td translate="no">Blues</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>

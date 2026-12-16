@@ -251,6 +251,7 @@
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Co stopa hraje v posledním taktu části.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Nechá mřížku mimo stránku, aby hrála jen pod textem.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Určuje mřížku, na kterou se hraje sloka nebo refrén.</td></tr>
+				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Vynechá tabulaturu z pořadí písně.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -263,6 +264,8 @@
 		<ul>
 			<li>V hlavičce nebo mezi částmi určuje styl písně.</li>
 			<li>Uvnitř mřížky nebo uvnitř sloky či refrénu určuje styl té části.</li>
+			<li>Uvnitř tabulatury určuje styl, který pod ní hraje kapela, místo stylu písně; <code>none</code> nechá tabulaturu hrát samotnou.</li>
+			<li>Uvnitř melodie ABC, zapsaný jako první řádek za jejím počátečním řádkem, určuje styl, který kapela hraje pod akordovými značkami melodie, s melodií nad ním.</li>
 			<li>Za <a href="#over">řádkem over</a>, který stojí v čele části, určuje styl té části, v libovolné vzdálenosti, dokud se část neotevře. Tak dostane styl i odstavec, který nemá vlastní blok.</li>
 		</ul>
 		<p>Mřížka bez řádku se stylem hraje styl písně a sloka nebo refrén bez něj hraje styl své mřížky. <code>{x_campfire_style: none}</code> neurčuje žádný styl: takty části uplynou v tichu.</p>
@@ -381,6 +384,25 @@
 			<li><code>{x_campfire_over: none}</code> nechá část bez doprovodu.</li>
 			<li>Akordy nad textem samy nic nehrají: rozsvěcují se, jak znějí akordy mřížky.</li>
 		</ul>
+		<p>Pokud žádná mřížka takové označení nemá a vlastní označení tabulatury mu odpovídá (<code>{start_of_tab: Riff}</code>), hraje se část na tuto tabulaturu: její noty zní pod textem, ve stylu části, jinak ve vlastním stylu tabulatury. Samotné označení bez řádku over tabulaturu nikdy nepřiřadí.</p>
+
+		<h2 id="tab">Tabulatury</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+{x_campfire_tab: play="false"}
+e|-----0-----0---|
+B|---1-----1-----|
+{end_of_tab}</code></pre>
+		<p>Tabulatura zazní jednou na svém místě v písni, její noty tak, jak jsou zapsané, na vlastním nástroji a ve vlastním ladění. Tento řádek kdekoli uvnitř tabulatury ji vynechá z pořadí písně: pak hraje jen samostatně. Takt, jehož sloupce neurčují, kdy noty zazní, nezahraje žádnou notu, ale zachová si délku i akordy. Tabulatura zapsaná pro jeden nástroj (<code>{start_of_tab-bass}</code>) hraje jen hráčům tohoto nástroje.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Atribut</th><th>Hodnota</th><th>Výchozí</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>play</code></td><td><code>false</code> vynechá tabulaturu z pořadí písně. Jinou hodnotu Campfire nezapisuje: místo toho řádek odstraní.</td><td>Hraje se</td></tr>
+			</tbody>
+		</table>
+		</div>
 
 		<h2 id="built-in-styles">Vestavěné styly</h2>
 		<p>Řádek se stylem určuje vestavěný styl jeho id, které vždy hraje stejný styl.</p>
@@ -402,6 +424,7 @@
 				<tr><td translate="no"><code>funk</code></td><td translate="no">Funk</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>dance</code></td><td translate="no">Dance</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>reggae</code></td><td translate="no">Reggae</td><td translate="no">4/4</td></tr>
+				<tr><td translate="no"><code>blues</code></td><td translate="no">Blues</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>shuffle</code></td><td translate="no">Shuffle</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>swing</code></td><td translate="no">Swing</td><td translate="no">4/4</td></tr>
 				<tr><td translate="no"><code>bossa-nova</code></td><td translate="no">Bossa nova</td><td translate="no">4/4</td></tr>
