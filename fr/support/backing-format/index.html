@@ -252,6 +252,7 @@
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Garde une grille hors de la page, pour qu’elle ne soit jouée que sous des paroles.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Nomme la grille sur laquelle un couplet ou un refrain est joué.</td></tr>
 				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Retire une tablature de l’ordre de la chanson.</td></tr>
+				<tr><td translate="no"><a href="#tune"><code>x_campfire_tune</code></a></td><td>Nomme l’instrument qui joue la mélodie d’un air ABC.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -400,6 +401,27 @@ B|---1-----1-----|
 			</thead>
 			<tbody>
 				<tr><td translate="no"><code>play</code></td><td><code>false</code> retire la tablature de l’ordre de la chanson. Campfire n’écrit aucune autre valeur : il retire la ligne à la place.</td><td>Jouée</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h2 id="tune">Airs ABC</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+{x_campfire_tune: instrument="organ"}
+X:1
+M:4/4
+L:1/4
+K:G
+"G"B2 A G|"D7"A4|"G"G4|]
+{end_of_abc}</code></pre>
+		<p>Un air ABC joue sa mélodie à sa place dans la chanson, avec le groupe en dessous, puis de nouveau sous les paroles d’une section jouée par-dessus. Cette ligne, n’importe où dans l’air, nomme l’instrument qui joue la mélodie. Le volume de la mélodie par rapport au groupe se règle dans l’application, pas dans le fichier.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Attribut</th><th>Valeur</th><th>Par défaut</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>instrument</code></td><td>L’instrument : n’importe lequel des <a href="#instruments">instruments</a>, sauf la batterie. Un instrument que Campfire ne connaît pas est gardé tel qu’il est écrit, et c’est le vibraphone qui joue la mélodie. Campfire n’écrit jamais le vibraphone : il retire la ligne à la place.</td><td translate="no"><code>vibraphone</code></td></tr>
 			</tbody>
 		</table>
 		</div>

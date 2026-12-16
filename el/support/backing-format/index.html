@@ -254,6 +254,7 @@
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Κρατά ένα πλέγμα έξω από τη σελίδα, για να παίζει μόνο κάτω από στίχους.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Ονομάζει το πλέγμα πάνω στο οποίο παίζεται ένα κουπλέ ή ένα ρεφρέν.</td></tr>
 				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Αφήνει μια ταμπλατούρα έξω από τη σειρά του τραγουδιού.</td></tr>
+				<tr><td translate="no"><a href="#tune"><code>x_campfire_tune</code></a></td><td>Ονομάζει το όργανο που παίζει μια μελωδία ABC.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -402,6 +403,27 @@ B|---1-----1-----|
 			</thead>
 			<tbody>
 				<tr><td translate="no"><code>play</code></td><td>Το <code>false</code> αφήνει την ταμπλατούρα έξω από τη σειρά του τραγουδιού. Το Campfire δεν γράφει άλλη τιμή: αντί γι’ αυτό αφαιρεί τη γραμμή.</td><td>Παίζεται</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h2 id="tune">Μελωδίες ABC</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+{x_campfire_tune: instrument="organ"}
+X:1
+M:4/4
+L:1/4
+K:G
+"G"B2 A G|"D7"A4|"G"G4|]
+{end_of_abc}</code></pre>
+		<p>Μια μελωδία ABC παίζεται στη θέση της στο τραγούδι, με την μπάντα από κάτω, και ξανά κάτω από τους στίχους ενός μέρους που παίζεται πάνω της. Αυτή η γραμμή, οπουδήποτε μέσα στη μελωδία, ονομάζει το όργανο με το οποίο παίζεται. Το πόσο δυνατά ακούγεται η μελωδία σε σχέση με την μπάντα ρυθμίζεται στην εφαρμογή, όχι στο αρχείο.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Ιδιότητα</th><th>Τιμή</th><th>Προεπιλογή</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>instrument</code></td><td>Το όργανο: οποιοδήποτε από τα <a href="#instruments">όργανα</a> εκτός από τα ντραμς. Ένα που το Campfire δεν γνωρίζει μένει όπως είναι γραμμένο, και τη μελωδία την παίζει το βιμπράφωνο. Το Campfire δεν γράφει ποτέ το βιμπράφωνο: αντί γι’ αυτό αφαιρεί τη γραμμή.</td><td translate="no"><code>vibraphone</code></td></tr>
 			</tbody>
 		</table>
 		</div>

@@ -252,6 +252,7 @@
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Tiene una griglia fuori dalla pagina, perché suoni solo sotto il testo.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Indica la griglia su cui viene suonata una strofa o un ritornello.</td></tr>
 				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Lascia un’intavolatura fuori dall’ordine della canzone.</td></tr>
+				<tr><td translate="no"><a href="#tune"><code>x_campfire_tune</code></a></td><td>Indica lo strumento che suona una melodia ABC.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -400,6 +401,27 @@ B|---1-----1-----|
 			</thead>
 			<tbody>
 				<tr><td translate="no"><code>play</code></td><td><code>false</code> lascia l’intavolatura fuori dall’ordine della canzone. Campfire non scrive altri valori: toglie invece la riga.</td><td>Suonata</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h2 id="tune">Melodie ABC</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+{x_campfire_tune: instrument="organ"}
+X:1
+M:4/4
+L:1/4
+K:G
+"G"B2 A G|"D7"A4|"G"G4|]
+{end_of_abc}</code></pre>
+		<p>Una melodia ABC suona al suo posto nella canzone, con la band sotto, e di nuovo sotto il testo di una sezione suonata sopra di essa. Questa riga, in qualsiasi punto della melodia, indica lo strumento che la suona. Il volume della melodia rispetto alla band si regola nell’app, non nel file.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Attributo</th><th>Valore</th><th>Predefinito</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>instrument</code></td><td>Lo strumento: uno qualsiasi degli <a href="#instruments">strumenti</a> tranne la batteria. Uno che Campfire non conosce resta com’è scritto, e la melodia la suona il vibrafono. Campfire non scrive mai il vibrafono: toglie invece la riga.</td><td translate="no"><code>vibraphone</code></td></tr>
 			</tbody>
 		</table>
 		</div>

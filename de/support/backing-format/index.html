@@ -252,6 +252,7 @@
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Hält ein Raster von der Seite fern, damit es nur unter dem Songtext gespielt wird.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Nennt das Raster, über das eine Strophe oder ein Refrain gespielt wird.</td></tr>
 				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Nimmt eine Tabulatur aus der Abfolge des Songs.</td></tr>
+				<tr><td translate="no"><a href="#tune"><code>x_campfire_tune</code></a></td><td>Nennt das Instrument, das eine ABC-Melodie spielt.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -400,6 +401,27 @@ B|---1-----1-----|
 			</thead>
 			<tbody>
 				<tr><td translate="no"><code>play</code></td><td><code>false</code> nimmt die Tabulatur aus der Abfolge des Songs. Einen anderen Wert schreibt Campfire nicht: Stattdessen entfernt es die Zeile.</td><td>Gespielt</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h2 id="tune">ABC-Melodien</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+{x_campfire_tune: instrument="organ"}
+X:1
+M:4/4
+L:1/4
+K:G
+"G"B2 A G|"D7"A4|"G"G4|]
+{end_of_abc}</code></pre>
+		<p>Eine ABC-Melodie erklingt an ihrer Stelle im Song, mit der Band darunter, und noch einmal unter dem Text eines Abschnitts, der über ihr gespielt wird. Diese Zeile, irgendwo innerhalb der Melodie, nennt das Instrument, auf dem sie gespielt wird. Wie laut die Melodie gegenüber der Band ist, wird in der App eingestellt, nicht in der Datei.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Attribut</th><th>Wert</th><th>Standard</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>instrument</code></td><td>Das Instrument: jedes der <a href="#instruments">Instrumente</a> außer dem Schlagzeug. Eines, das Campfire nicht kennt, bleibt stehen, wie es geschrieben ist, und die Melodie spielt das Vibraphon. Das Vibraphon schreibt Campfire nie: Stattdessen entfernt es die Zeile.</td><td translate="no"><code>vibraphone</code></td></tr>
 			</tbody>
 		</table>
 		</div>

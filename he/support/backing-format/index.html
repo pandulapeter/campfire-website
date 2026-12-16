@@ -254,6 +254,7 @@
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>משאירה טבלה מחוץ לעמוד, כדי שתתנגן רק מתחת למילים.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>מציינת את הטבלה שעליה מנוגנים בית או פזמון.</td></tr>
 				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>מוציא טאב מסדר הנגינה של השיר.</td></tr>
+				<tr><td translate="no"><a href="#tune"><code>x_campfire_tune</code></a></td><td>מציינת את הכלי שמנגן מנגינת ABC.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -402,6 +403,27 @@ B|---1-----1-----|
 			</thead>
 			<tbody>
 				<tr><td translate="no"><code>play</code></td><td><code>false</code> מוציא את הטאב מסדר הנגינה של השיר. Campfire לא כותב ערך אחר: במקום זאת הוא מסיר את השורה.</td><td>מתנגן</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h2 id="tune">מנגינות ABC</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+{x_campfire_tune: instrument="organ"}
+X:1
+M:4/4
+L:1/4
+K:G
+"G"B2 A G|"D7"A4|"G"G4|]
+{end_of_abc}</code></pre>
+		<p>מנגינת ABC מתנגנת במקומה בשיר, והלהקה מתחתיה, ושוב מתחת למילים של קטע שמנוגן מעליה. השורה הזו, בכל מקום בתוך המנגינה, מציינת את הכלי שמנגן אותה. עוצמת המנגינה ביחס ללהקה נקבעת באפליקציה, לא בקובץ.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>מאפיין</th><th>ערך</th><th>ברירת מחדל</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>instrument</code></td><td>הכלי: כל אחד מ<a href="#instruments">הכלים</a> חוץ מהתופים. כלי ש-Campfire לא מכיר נשמר כפי שנכתב, ואת המנגינה מנגן הוויברפון. Campfire אף פעם לא כותב את הוויברפון: במקום זאת הוא מסיר את השורה.</td><td translate="no"><code>vibraphone</code></td></tr>
 			</tbody>
 		</table>
 		</div>

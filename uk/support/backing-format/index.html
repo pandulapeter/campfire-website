@@ -254,6 +254,7 @@
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Прибирає сітку зі сторінки, щоб вона звучала лише під текстом.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Називає сітку, на яку грається куплет чи приспів.</td></tr>
 				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Вилучає табулатуру з порядку пісні.</td></tr>
+				<tr><td translate="no"><a href="#tune"><code>x_campfire_tune</code></a></td><td>Називає інструмент, який грає мелодію ABC.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -402,6 +403,27 @@ B|---1-----1-----|
 			</thead>
 			<tbody>
 				<tr><td translate="no"><code>play</code></td><td><code>false</code> вилучає табулатуру з порядку пісні. Іншого значення Campfire не записує: натомість прибирає рядок.</td><td>Грає</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h2 id="tune">Мелодії ABC</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+{x_campfire_tune: instrument="organ"}
+X:1
+M:4/4
+L:1/4
+K:G
+"G"B2 A G|"D7"A4|"G"G4|]
+{end_of_abc}</code></pre>
+		<p>Мелодія ABC звучить на своєму місці в пісні, з гуртом під нею, і ще раз під текстом частини, яка грається на неї. Цей рядок, будь-де всередині мелодії, називає інструмент, на якому її грають. Гучність мелодії відносно гурту налаштовується в застосунку, а не у файлі.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Атрибут</th><th>Значення</th><th>Типово</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>instrument</code></td><td>Інструмент: будь-який з <a href="#instruments">інструментів</a>, крім ударних. Інструмент, якого Campfire не знає, лишається так, як його записано, а мелодію грає вібрафон. Вібрафон Campfire ніколи не записує: натомість прибирає рядок.</td><td translate="no"><code>vibraphone</code></td></tr>
 			</tbody>
 		</table>
 		</div>

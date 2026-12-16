@@ -252,6 +252,7 @@
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Ține o grilă în afara paginii, ca să sune doar sub versuri.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Numește grila care acompaniază o strofă sau un refren.</td></tr>
 				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Scoate o tabulatură din ordinea cântecului.</td></tr>
+				<tr><td translate="no"><a href="#tune"><code>x_campfire_tune</code></a></td><td>Numește instrumentul care cântă o melodie ABC.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -400,6 +401,27 @@ B|---1-----1-----|
 			</thead>
 			<tbody>
 				<tr><td translate="no"><code>play</code></td><td><code>false</code> scoate tabulatura din ordinea cântecului. Campfire nu scrie altă valoare: în schimb, elimină rândul.</td><td>Se cântă</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h2 id="tune">Melodii ABC</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+{x_campfire_tune: instrument="organ"}
+X:1
+M:4/4
+L:1/4
+K:G
+"G"B2 A G|"D7"A4|"G"G4|]
+{end_of_abc}</code></pre>
+		<p>O melodie ABC se aude la locul ei în cântec, cu trupa dedesubt, și din nou sub versurile unei secțiuni cântate peste ea. Acest rând, oriunde în interiorul melodiei, numește instrumentul la care este cântată. Cât de tare se aude melodia față de trupă se reglează în aplicație, nu în fișier.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Atribut</th><th>Valoare</th><th>Implicit</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>instrument</code></td><td>Instrumentul: oricare dintre <a href="#instruments">instrumente</a>, în afară de tobe. Unul pe care Campfire nu îl cunoaște rămâne așa cum este scris, iar melodia se aude la vibrafon. Campfire nu scrie niciodată vibrafonul: în schimb, elimină rândul.</td><td translate="no"><code>vibraphone</code></td></tr>
 			</tbody>
 		</table>
 		</div>

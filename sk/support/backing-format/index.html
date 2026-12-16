@@ -252,6 +252,7 @@
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Nechá mriežku mimo strany, aby hrala len pod textom.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Určuje mriežku, na ktorú sa hrá sloha alebo refrén.</td></tr>
 				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Vynechá tabulatúru z poradia piesne.</td></tr>
+				<tr><td translate="no"><a href="#tune"><code>x_campfire_tune</code></a></td><td>Určuje nástroj, ktorý hrá melódiu ABC.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -400,6 +401,27 @@ B|---1-----1-----|
 			</thead>
 			<tbody>
 				<tr><td translate="no"><code>play</code></td><td><code>false</code> vynechá tabulatúru z poradia piesne. Inú hodnotu Campfire nezapisuje: namiesto toho riadok odstráni.</td><td>Hrá sa</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h2 id="tune">Melódie ABC</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+{x_campfire_tune: instrument="organ"}
+X:1
+M:4/4
+L:1/4
+K:G
+"G"B2 A G|"D7"A4|"G"G4|]
+{end_of_abc}</code></pre>
+		<p>Melódia ABC zaznie na svojom mieste v piesni s kapelou pod sebou a znova pod textom časti, ktorá sa na ňu hrá. Tento riadok, kdekoľvek vnútri melódie, určuje nástroj, na ktorom sa hrá. Aká hlasná je melódia oproti kapele, sa nastavuje v aplikácii, nie v súbore.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Atribút</th><th>Hodnota</th><th>Predvolené</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>instrument</code></td><td>Nástroj: ktorýkoľvek z <a href="#instruments">nástrojov</a> okrem bicích. Nástroj, ktorý Campfire nepozná, zostane tak, ako je zapísaný, a melódiu hrá vibrafón. Vibrafón Campfire nikdy nezapisuje: namiesto toho riadok odstráni.</td><td translate="no"><code>vibraphone</code></td></tr>
 			</tbody>
 		</table>
 		</div>

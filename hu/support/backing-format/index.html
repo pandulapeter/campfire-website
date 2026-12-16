@@ -252,6 +252,7 @@
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Nem engedi megjelenni a rácsot az oldalon, így az csak dalszöveg alatt szól.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Megnevezi azt a rácsot, amelynek ütemei egy versszakot vagy refrént kísérnek.</td></tr>
 				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Kihagy egy tabulatúrát a dal sorrendjéből.</td></tr>
+				<tr><td translate="no"><a href="#tune"><code>x_campfire_tune</code></a></td><td>Megnevezi az ABC-dallamot játszó hangszert.</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -400,6 +401,27 @@ B|---1-----1-----|
 			</thead>
 			<tbody>
 				<tr><td translate="no"><code>play</code></td><td>A <code>false</code> kihagyja a tabulatúrát a dal sorrendjéből. Más értéket a Campfire nem ír: helyette kiveszi a sort.</td><td>Szól</td></tr>
+			</tbody>
+		</table>
+		</div>
+
+		<h2 id="tune">ABC-dallamok</h2>
+		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+{x_campfire_tune: instrument="organ"}
+X:1
+M:4/4
+L:1/4
+K:G
+"G"B2 A G|"D7"A4|"G"G4|]
+{end_of_abc}</code></pre>
+		<p>Egy ABC-dallam a dalban elfoglalt helyén szólal meg, alatta a zenekarral, majd újra annak a szakasznak a szövege alatt, amelyet kísér. Ez a sor, bárhol a dallamon belül, azt a hangszert nevezi meg, amelyen a dallam szól. Azt, hogy a dallam mennyire hangos a zenekarhoz képest, az alkalmazásban lehet beállítani, nem a fájlban.</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Attribútum</th><th>Érték</th><th>Alapértelmezés</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>instrument</code></td><td>A hangszer: a dobok kivételével bármelyik a <a href="#instruments">hangszerek</a> közül. Amelyiket a Campfire nem ismeri, az úgy marad, ahogy le van írva, a dallam pedig vibrafonon szól. A vibrafont a Campfire sosem írja ki: helyette kiveszi a sort.</td><td translate="no"><code>vibraphone</code></td></tr>
 			</tbody>
 		</table>
 		</div>
