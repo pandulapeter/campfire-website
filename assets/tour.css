@@ -150,6 +150,8 @@ html, body { overflow-x: clip; }
 /* The device as it was, fading away over the one that changes its shape (tour.js). Only its screen is seen. */
 .device.ghost { background: none; box-shadow: none; pointer-events: none; }
 .device.ghost .base { display: none; }
+/* A phone's camera would be as wide as the frame it is on its way from or to. */
+.device .screen.resizing::after { opacity: 0; transition: none; }
 .device.ghost, .device.ghost * { transition: none !important; animation: none !important; }
 .device.landing, .device.landing .screen, .device.landing .base { transition: none !important; }
 .layer > picture, .layer > picture img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: top center; }

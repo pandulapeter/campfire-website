@@ -1769,7 +1769,19 @@ function qrSVG(text) {
 		var f = getComputedStyle(device), s = getComputedStyle(screen);
 		return { frame: { width: f.width, height: f.height, padding: f.padding }, w: parseFloat(s.width), h: parseFloat(s.height) };
 	}
+	// Each change of shape is a turn, so that what one has put off is dropped once another has begun.
+	var turn = 0, fromRight = getComputedStyle(screen).direction === "rtl";
+	// How a screen laid out at [w] by [h] is drawn in a frame of another size: filling it, unless that would enlarge it by
+	// more than a third, as a phone's in a tablet's frame. Then it is seen whole, never enlarged, in the middle.
+	function drawn(box, w, h) {
+		var k = Math.max(box.w / w, box.h / h);
+		if (k > 1.35) k = Math.min(1, box.w / w, box.h / h);
+		var side = Math.max(0, box.w - k * w) / 2;
+		return { scale: k, translate: (fromRight ? -side : side) + "px 0px" };
+	}
+	function drawnNow(layer) { var c = getComputedStyle(layer); return { scale: parseFloat(c.scale) || 1, translate: (parseFloat(c.translate) || 0) + "px 0px" }; }
 	function settle() {
+		turn++;
 		resizing.forEach(function (a) { a.cancel(); }); resizing = []; screen.classList.remove("resizing");
 		if (ghost) { ghost.remove(); ghost = null; }
 		if (waiting) { waiting.style.contentVisibility = waiting.style.opacity = ""; waiting = null; }
@@ -1778,8 +1790,8 @@ function qrSVG(text) {
 	// and fades away over it, so that the screen is never empty while the next one is laid out.
 	var ghost = null, ghostAs = null, waiting = null;
 	function ghostOf() {
-		// Changed again before the last change was seen: what is seen is still the ghost of that one.
-		if (ghost && waiting) return ghostAs;
+		// Changed again before the last change was mostly seen: what is seen is still the ghost of that one.
+		if (ghost && (waiting || +getComputedStyle(ghost).opacity > 0.5)) { ghostAs.from = drawnNow(ghostAs.layer); ghostAs.at = getComputedStyle(ghost).transform; return ghostAs; }
 		if (!device.animate || narrowQuery.matches || reduced.matches || morphT < 0.98 || !heroShot.classList.contains("gone") || heroShot.getAnimations().length) return null;
 		var copy = still(null), layer = copy.querySelector(".layer"), on = screen.querySelector(".layer.on"), moving = screen.classList.contains("resizing");
 		if (!layer) return null;
@@ -1787,7 +1799,7 @@ function qrSVG(text) {
 		copy.classList.add("ghost"); layer.style.contentVisibility = layer.style.opacity = "";
 		// Laying out the tools' sheets that are not open is most of the work on a song's copy, and none of it is seen.
 		layer.querySelectorAll(".sheet").forEach(function (el) { if (!sheet || !el.classList.contains(sheet)) el.remove(); });
-		return { el: copy, layer: layer, top: body ? body.scrollTop : 0, laptop: device.dataset.shape === "laptop",
+		return { el: copy, layer: layer, top: body ? body.scrollTop : 0, laptop: device.dataset.shape === "laptop", from: moving ? drawnNow(on) : null, at: "none",
 			w: parseFloat(moving ? screen.style.getPropertyValue("--fw") : s.width), h: parseFloat(moving ? screen.style.getPropertyValue("--fh") : s.height) };
 	}
 	function haunt(g, was, now, how) {
@@ -1795,17 +1807,17 @@ function qrSVG(text) {
 		face.style.setProperty("--fw", g.w + "px"); face.style.setProperty("--fh", g.h + "px"); face.classList.add("resizing");
 		slot.appendChild(g.el); ghost = g.el; ghostAs = g;
 		if (g.top) g.el.querySelector(".ae-body").scrollTop = g.top;
-		resizing.push(g.el.animate([was.frame, now.frame], how), g.el.animate([{ transform: "none" }, { transform: "translateY(" + drop + "px)" }], how),
-			g.layer.animate([{ scale: Math.max(was.w / g.w, was.h / g.h) }, { scale: Math.max(now.w / g.w, now.h / g.h) }], how));
+		resizing.push(g.el.animate([was.frame, now.frame], how), g.el.animate([{ transform: g.at }, { transform: "translateY(" + drop + "px)" }], how),
+			g.layer.animate([g.from || drawn(was, g.w, g.h), drawn(now, g.w, g.h)], how));
 	}
 	function resizeFrom(was) {
 		settle();
 		var now = frameBox();
 		if (!device.animate || !was.w || !now.w || (Math.abs(was.w - now.w) < 1 && Math.abs(was.h - now.h) < 1)) return;
 		screen.style.setProperty("--fw", now.w + "px"); screen.style.setProperty("--fh", now.h + "px"); screen.classList.add("resizing");
-		var how = { duration: 600, easing: "cubic-bezier(.4,0,.2,1)" }, k = Math.max(was.w / now.w, was.h / now.h), frame = device.animate([was.frame, now.frame], how);
+		var how = { duration: 600, easing: "cubic-bezier(.4,0,.2,1)" }, first = drawn(was, now.w, now.h), frame = device.animate([was.frame, now.frame], how);
 		resizing = [frame];
-		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { resizing.push(l.animate([{ scale: k }, { scale: 1 }], how)); });
+		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { resizing.push(l.animate([first, { scale: 1, translate: "0px 0px" }], how)); });
 		if (was.ghost) haunt(was.ghost, was, now, how);
 		frame.onfinish = function () { settle(); placeLoupe(); placeSync(); };
 	}
@@ -1983,13 +1995,13 @@ function qrSVG(text) {
 	// The next screen is laid out a moment after the ghost, which is seen until then, so that no frame has to do both.
 	// Its first frame is transparent: the browser would count its new layout as the page shifting, seen or not.
 	function relaid(layer) {
-		var over = ghost;
+		var over = ghost, mine = turn;
 		layer.style.contentVisibility = "hidden"; waiting = layer;
 		requestAnimationFrame(function () { requestAnimationFrame(function () {
-			if (over !== ghost) return;
+			if (mine !== turn) return;
 			layer.style.opacity = "0"; layer.style.contentVisibility = "";
 			requestAnimationFrame(function () {
-				if (over !== ghost) return;
+				if (mine !== turn) return;
 				layer.style.opacity = ""; waiting = null;
 				resizing.push(over.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, easing: "ease-out", fill: "forwards" }));
 			});

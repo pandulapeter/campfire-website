@@ -218,10 +218,10 @@ for (const name of ["phone", "unfolded phone", "desktop"]) {
 // Beside the text one screen gives way to the next as the page is scrolled, and there is always one to see.
 test.describe("desktop", () => {
 	test.use(windows.desktop);
-	test("the device is never empty as the page scrolls", async ({ page }) => {
+	test("the device is never empty, nor its screen blown up, as the page scrolls", async ({ page }) => {
 		await open(page, "/");
-		const empty = await page.evaluate(async () => {
-			const screen = document.getElementById("screen"), tour = document.getElementById("tour"), empty = [];
+		const wrong = await page.evaluate(async () => {
+			const screen = document.getElementById("screen"), tour = document.getElementById("tour"), wrong = [];
 			const end = tour.getBoundingClientRect().bottom + scrollY;
 			const shown = el => getComputedStyle(el).contentVisibility === "hidden" ? 0 : +getComputedStyle(el).opacity;
 			for (let y = 0; y < end; y += 60) {
@@ -230,10 +230,13 @@ test.describe("desktop", () => {
 				if (!screen.querySelector(".hero-shot.gone")) continue;
 				const layers = [...screen.querySelectorAll(".layer:not(.hero-shot)"), ...document.querySelectorAll(".device.ghost")];
 				const seen = 1 - layers.reduce((rest, el) => rest * (1 - shown(el)), 1);
-				if (seen < 0.9) { const { key, tab } = document.querySelector(".chapter.active").dataset; empty.push(`${key}/${tab}: ${seen.toFixed(2)}`); }
+				// Nor is a phone's screen ever blown up to fill a larger one's frame.
+				const large = layers.map(el => [el, el.classList.contains("ghost") ? el.querySelector(".layer") : el]).filter(([el, layer]) => shown(el) > 0.3 && parseFloat(getComputedStyle(layer).scale) > 1.4);
+				if (large.length) wrong.push(`enlarged to ${large.map(([, layer]) => getComputedStyle(layer).scale)}`);
+				if (seen < 0.9) { const { key, tab } = document.querySelector(".chapter.active").dataset; wrong.push(`${key}/${tab}: ${seen.toFixed(2)}`); }
 			}
-			return empty;
+			return wrong;
 		});
-		expect(empty).toEqual([]);
+		expect(wrong).toEqual([]);
 	});
 });
