@@ -118,6 +118,18 @@ test.describe("text size", () => {
 
 test.describe("text size", () => {
 	test.use(windows.desktop);
+	test("the size chosen is the columns chapter's alone", async ({ page }) => {
+		await open(page, "/");
+		const width = () => page.evaluate(() => document.querySelector("#sv-staff svg").viewBox.baseVal.width);
+		await goTo(page, "read");
+		await expect.poll(() => faults(page, "read")).toEqual([]);
+		for (let size = 1; size < 4; size++) await page.evaluate(() => document.querySelector('[data-key="read"] [data-act="size+"]').click());
+		expect(await width()).toBeLessThan(300);
+		await goTo(page, "tools");
+		await expect.poll(width).toBe(460);
+		await goTo(page, "read");
+		await expect.poll(width).toBeLessThan(300);
+	});
 	test("a grid too tall for the phone goes on on its next page between two rows", async ({ page }) => {
 		await open(page, "/");
 		await goTo(page, "read");
@@ -136,6 +148,44 @@ test.describe("text size", () => {
 		})).toEqual({ perRow: [2], cut: 0, underItsHead: true });
 	});
 });
+
+for (const name of ["small phone", "phone"]) {
+	test.describe(name, () => {
+		test.use(windows[name]);
+		test("nothing of the song is cut off or left without its head at any size", async ({ page }) => {
+			await open(page, "/");
+			await goTo(page, "read");
+			await expect.poll(() => faults(page, "read")).toEqual([]);
+			for (const tab of ["laptop", "tablet", "phone"]) {
+				await page.evaluate(tab => document.querySelector(`[data-tabs="read"] [data-tab="${tab}"]`).click(), tab);
+				for (let step = 0; step < 3; step++) await page.evaluate(() => document.querySelector('[data-key="read"] [data-act="size-"]').click());
+				for (let size = 0; size < 4; size++) {
+					if (size) await page.evaluate(() => document.querySelector('[data-key="read"] [data-act="size+"]').click());
+					await expect.poll(() => page.evaluate(() => {
+						const faults = [], cols = document.querySelector("#device .sv-cols"), box = cols.getBoundingClientRect(), step = box.width * (1 + parseFloat(getComputedStyle(cols).columnGap) / cols.clientWidth);
+						cols.querySelectorAll(".sv-sec").forEach(sec => {
+							const head = sec.querySelector(".ap-pill"), first = sec.querySelector(".ap-gbar, .sv-staff > svg, .tab, .ap-line");
+							if (first.getBoundingClientRect().top < head.getBoundingClientRect().top) faults.push(`${head.textContent} is alone at the foot of its column`);
+							sec.querySelectorAll(".ap-seg").forEach(word => { const r = word.getBoundingClientRect(); if ((r.right - box.left) % step > box.width + 2) faults.push(`"${word.textContent}" is cut off`); });
+						});
+						return faults;
+					}), { message: `${tab} at size ${size}` }).toEqual([]);
+				}
+			}
+		});
+		test("the editor shows what its controls change", async ({ page }) => {
+			await open(page, "/");
+			await goTo(page, "editor");
+			for (const [tab, target] of [["parts", ".ae-intro"], ["styles", ".ae-style"]]) {
+				await page.evaluate(tab => document.querySelector(`[data-tabs="editor"] [data-tab="${tab}"]`).click(), tab);
+				await expect.poll(() => page.evaluate(target => {
+					const r = document.querySelector("#screen .ed " + target).getBoundingClientRect(), screen = document.getElementById("screen").getBoundingClientRect();
+					return r.top > screen.top && r.bottom < screen.bottom;
+				}, target), { message: tab }).toBe(true);
+			}
+		});
+	});
+}
 
 // The score Google gives for how much a page jumps about: up to 0.1 is good. Only Chromium measures it.
 for (const name of ["phone", "unfolded phone", "desktop"]) {

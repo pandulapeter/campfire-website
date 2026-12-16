@@ -519,7 +519,7 @@ html, body { overflow-x: clip; }
 .ap-pill { display: inline-flex; align-items: center; gap: calc(var(--u) * 4 * var(--ts)); margin: calc(var(--u) * 2) 0 calc(var(--u) * 4 * var(--ts)) calc(var(--u) * -12); padding: calc(var(--u) * 6 * var(--ts)) calc(var(--u) * 12 * var(--ts)); border-radius: calc(var(--u) * 16 * var(--ts)); background: var(--container-high); box-shadow: 0 calc(var(--u) * 1) calc(var(--u) * 3) rgb(0 0 0 / 0.18); color: var(--primary); font: 500 calc(var(--u) * 14 * var(--ts))/calc(var(--u) * 20 * var(--ts)) var(--sans); letter-spacing: 0.007em; }
 .ap-pill .ic { width: calc(var(--u) * 20 * var(--ts)); height: calc(var(--u) * 20 * var(--ts)); }
 .ap-pill .ic.up { transform: rotate(180deg); }
-.ap-line { display: flex; flex-wrap: wrap; margin-bottom: 0.2em; }
+.ap-line { display: flex; flex-wrap: wrap; align-items: flex-end; margin-bottom: 0.2em; }
 .ap-seg { display: inline-flex; flex-direction: column; }
 .ap-seg b { align-self: flex-start; min-height: 1.25em; line-height: 1.25em; padding-inline-end: 0.25em; color: var(--chord); font-weight: 700; transition: background-color 0.15s; }
 .ap-seg > span { white-space: pre; }

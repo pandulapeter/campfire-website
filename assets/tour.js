@@ -532,12 +532,19 @@ function qrSVG(text) {
 	}
 	// A line of chords over lyrics. A bracket starting with * is an annotation, written over the words but no chord; the
 	// chords of a song that is only previewed are not the tour's song, so nothing transposes them.
+	// A line wraps between its words, as the app's do: the words a chord stands over stay with it, at least as many letters
+	// as its name and a space, and the ones after them are free to move to the next row.
 	function lyricLine(line, still) {
 		var h = '<div class="ap-line">', parts = line.split("[");
-		if (parts[0]) h += '<span class="ap-seg"><b></b><span>' + esc(parts[0]) + '</span></span>';
+		function words(text, name) {
+			var all = text.match(/\s*\S+\s*/g) || [text], under = all.shift();
+			while (all.length && under.length < name.length + 2) under += all.shift();
+			return (esc(under) || "&nbsp;") + '</span></span>' + all.map(function (w) { return '<span class="ap-seg"><span>' + esc(w) + '</span></span>'; }).join("");
+		}
+		if (parts[0]) h += '<span class="ap-seg"><b></b><span>' + words(parts[0], "");
 		parts.slice(1).forEach(function (p) {
 			var q = p.split("]"), head = q[0].charAt(0) === "*" ? '<b class="an">' + esc(q[0].slice(1)) + '</b>' : still === true ? '<b>' + esc(q[0]) + '</b>' : '<b class="c" data-c="' + esc(q[0]) + '" data-live="tools">' + esc(q[0]) + '</b>';
-			h += '<span class="ap-seg">' + head + '<span>' + (esc(q[1] || "") || "&nbsp;") + '</span></span>';
+			h += '<span class="ap-seg">' + head + '<span>' + words(q[1] || "", q[0]);
 		});
 		return h + '</div>';
 	}
@@ -851,13 +858,14 @@ function qrSVG(text) {
 	}
 	// The staves abc2svg engraved at this transposition, their chord symbols named as the lyrics' are; the tab's frets
 	// moved on the neck, an octave up where one would fall below the nut, its tuning left alone.
-	var staffChords = null;
+	var staffChords = null, textSizes = [1, 1.25, 1.6, 2], sizeIndex = 0;
 	function renderNotation() {
 		// Each symbol is named as the lyrics' chords are, from the one it is drawn for as written, which is in the same
-		// place in the untransposed staves (NotationChordNames.kt). The editor's song keeps its own text size.
+		// place in the untransposed staves (NotationChordNames.kt). The song is at the size chosen only in the chapter on
+		// columns, and the editor's always at its own.
 		if (typeof CAMPFIRE_STAVES !== "undefined") {
 			if (!staffChords) { var tmp = d.createElement("div"); tmp.innerHTML = CAMPFIRE_STAVES[0]; staffChords = [].map.call(tmp.querySelectorAll(".gch"), function (g) { return g.textContent.trim(); }); }
-			[["sv-staff", sizeIndex], ["ed-staff", 0]].forEach(function (place) {
+			[["sv-staff", Math.max(0, textSizes.indexOf(+sv.style.getPropertyValue("--ts")))], ["ed-staff", 0]].forEach(function (place) {
 				var staff = $(place[0]);
 				if (!staff) return;
 				staff.innerHTML = CAMPFIRE_STAVES[place[1] ? offset + "@" + textSizes[place[1]] : offset];
@@ -928,7 +936,7 @@ function qrSVG(text) {
 	function stopTuner() { clearInterval(tunerTimer); tunerTimer = null; }
 
 	// ---------- Page turns ----------
-	var page = 0, textSizes = [1, 1.25, 1.6, 2], sizeIndex = 0;
+	var page = 0;
 	function gapOf() { return parseFloat(getComputedStyle(cols).columnGap) || 0; }
 	function pageCount() { var g = gapOf(); return Math.max(1, Math.round((cols.scrollWidth + g) / (cols.clientWidth + g))); }
 	// The page's columns as the app sets them (SongGridSearch.kt): as many as fit at 384 dp each, none wider than 560 dp,
@@ -969,6 +977,16 @@ function qrSVG(text) {
 		rows.style.setProperty("--gw", (width(rows.firstChild) / parseFloat(getComputedStyle(rows).fontSize)).toFixed(3) + "em");
 		grid.classList.add("broken");
 	}
+	// A section never leaves its head alone at the foot of a column: Safari does not keep the two together when asked to
+	// (break-after), so a section whose first line is in another column than its head starts in that column.
+	function keepHeads(list) {
+		var secs = [].slice.call(list.querySelectorAll(".sv-sec"));
+		secs.forEach(function (sec) { sec.style.breakBefore = ""; });
+		secs.forEach(function (sec) {
+			var head = sec.querySelector(".ap-pill"), first = sec.querySelector(".ap-gbar, .sv-staff > svg, .tab, .ap-line");
+			if (head && first && first.getBoundingClientRect().top < head.getBoundingClientRect().top) sec.style.breakBefore = "column";
+		});
+	}
 	function showPage() {
 		framePage();
 		fitGrid();
@@ -977,6 +995,7 @@ function qrSVG(text) {
 		cols.classList.remove("even"); cols.classList.add("whole");
 		if (pageCount() > 1) cols.classList.remove("whole");
 		else { cols.classList.add("even"); if (pageCount() > 1 || cols.scrollHeight > cols.clientHeight + 1) cols.classList.remove("even"); }
+		keepHeads(cols);
 		var n = pageCount(); page = Math.min(page, n - 1);
 		var drop = pageDrop();
 		cols.style.transform = page || drop ? "translate(" + (-(cols.clientWidth + gapOf()) * page) + "px," + drop + "px)" : "";
@@ -1350,6 +1369,7 @@ function qrSVG(text) {
 		// The page count, once the columns are laid out.
 		setTimeout(function () {
 			var c = $("im-cols"); if (!c) return;
+			keepHeads(c);
 			var g = parseFloat(getComputedStyle(c).columnGap) || 0, n = Math.max(1, Math.ceil((c.scrollWidth + g) / (c.clientWidth + g) - 0.01));
 			$("im-page").innerHTML = stepperHTML(n, 0);
 		}, 60);
@@ -1960,9 +1980,15 @@ function qrSVG(text) {
 		if (key === "editor") {
 			var edTop = edTab === "parts" || edTab === "styles" ? edBody.querySelectorAll(".ae-label")[1] : $("ed-line1").closest(".ae-part");
 			fitActs();
-			edBody.scrollTop = sc[1] === "phone" || edTop.className === "ae-part" ? edTop.offsetTop - edBody.offsetTop : 0;
+			var edAt = sc[1] === "phone" || edTop.className === "ae-part" ? edTop.offsetTop - edBody.offsetTop : 0;
+			// On a low screen the intro would still be under its foot: it is scrolled to then.
+			var edHead = edTop.className === "ae-part" ? null : edBody.querySelector(".ae-intro").closest(".ae-head");
+			if (edHead && edHead.offsetTop + 2 * edHead.offsetHeight - edBody.offsetTop - edAt > edBody.clientHeight) edAt = edHead.closest(".ae-part").offsetTop - edBody.offsetTop;
+			edBody.scrollTop = edAt;
 		}
+		var tsWas = sv.style.getPropertyValue("--ts") || "1";
 		sv.style.setProperty("--ts", key === "read" ? textSizes[sizeIndex] : 1);
+		if (sv.style.getPropertyValue("--ts") !== tsWas) renderNotation();
 		if (key !== "read") page = 0;
 		if (sc[0] === "song") requestAnimationFrame(showPage);
 		refreshLoupe(true);
