@@ -194,14 +194,18 @@
 			if (!native) return;
 			d.documentElement.dataset.os = os;
 			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
-			d.addEventListener("DOMContentLoaded", function () {
+			function name() {
 				d.querySelectorAll("[data-native]").forEach(function (link) {
 					link.href = native[0];
 					link.target = "_blank";
 					link.rel = "noopener";
-					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+					if (link.hasAttribute("data-native-label") && link.textContent !== native[1]) link.textContent = native[1];
 				});
-			});
+			}
+			// The hero's buttons are named as soon as they are there, before they are drawn: a longer name can take a second
+			// row, which would push down everything under it.
+			d.nameNativeLinks = name;
+			d.addEventListener("DOMContentLoaded", name);
 		}(document));
 	</script>
 </head>
@@ -280,6 +284,7 @@
 					<a class="button for-mobile" href="#download" data-native data-native-label>התקנת האפליקציה</a>
 					<a class="button tonal for-mobile" href="../app/" target="_blank" rel="noopener">פתיחה בדפדפן</a>
 				</div>
+				<script>if (document.nameNativeLinks) document.nameNativeLinks();</script>
 				<p class="all-platforms"><a href="#download"><span>כל הגרסאות</span></a></p>
 			</div>
 			<div class="stage" id="stage">
