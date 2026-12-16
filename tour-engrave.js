@@ -3,7 +3,9 @@
 // and the header lines the app puts in front of a tune (AbcRendererImpl.kt), once for every transposition the tour
 // offers and at every text size of its chapter on columns, into assets/tour-staves.js. abc2svg runs only in the app,
 // so the page swaps between these. As in the app (NotationPlacement), a larger text size engraves the staff for a
-// column that many times fewer units wide, its measures broken into more systems, and draws it that much larger. It ends by listing
+// column that many times fewer units wide, its measures broken into more systems, and draws it that much larger. A system
+// whose measures need more room than that is drawn smaller to fit. The page holds several engravings at once, so none may
+// rely on an id: the stave lines abc2svg defines once and refers to are written out in every system. It ends by listing
 // the music symbols the staves use, which assets/fonts/abc2svg_music.woff2 has to hold (see the README). Run it after
 // tour-extract.py: node tour-engrave.js [../Campfire]
 const fs = require("fs");
@@ -31,18 +33,25 @@ function render(transposition, size) {
 	};
 	var output = vm.runInContext("campfireRender()", context);
 	if (output.charAt(0) === "\0") throw new Error(output.slice(1));
+	var lines = {};
 	return output.split("\0").map(function (svg) {
 		var height = svg.match(/viewBox="0 0 [\d.]+ ([\d.]+)"/)[1];
 		var body = svg.slice(svg.indexOf(">", svg.indexOf("viewBox")) + 1, svg.lastIndexOf("</svg>"))
 			.replace(/<style>[\s\S]*?<\/style>\n?/g, "")
+			.replace(/<rect class="campfire-note"[^>]*>\n?/g, "") // the boxes the app lights the note being heard with
 			.replace(/xlink:href/g, "href")
 			.replace(/ class="(stroke|bW|bthW|slW|sW)"/g, function (_, name) {
 				return ' fill="none" stroke="currentColor"' + (name === "bW" ? ' stroke-width="1"' : name === "bthW" ? ' stroke-width="3"' : "");
 			})
 			.replace(/ class="f\d+ (gch|lyr)"/g, ' class="$1"')
 			.replace(/[^\x00-\x7f]/g, function (c) { return "&#x" + c.charCodeAt(0).toString(16) + ";"; })
+			.replace(/<defs>\n?<path id="(\w+)"([^>]*?)\/>\n?<\/defs>\n?/g, function (_, id, attributes) { lines[id] = attributes; return ""; })
+			.replace(/<use x="([^"]*)" y="([^"]*)" href="#(\w+)"\/>/g, function (_, x, y, id) { return '<path transform="translate(' + Number(x) + "," + Number(y) + ')"' + lines[id] + "/>"; })
 			.trim();
-		return body && '<svg viewBox="0 0 ' + width + " " + Number(height) + '">\n' + body + "\n</svg>";
+		if (/ id=|href=/.test(body)) throw new Error("An engraving still relies on an id: " + body.match(/<[^>]*(?: id=|href=)[^>]*>/)[0]);
+		// The stave lines end 2 units before the page does.
+		var fitted = Math.max.apply(null, [width].concat((body.match(/ d="m0 0h[\d.]+/g) || []).map(function (line) { return Number((parseFloat(line.slice(9)) + 2).toFixed(1)); })));
+		return body && '<svg viewBox="0 0 ' + fitted + " " + Number(height) + '">\n' + body + "\n</svg>";
 	}).filter(Boolean).join("\n");
 }
 

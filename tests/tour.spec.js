@@ -92,6 +92,25 @@ test.describe("folding", () => {
 	});
 });
 
+test.describe("text size", () => {
+	test.use(windows.phone);
+	test("the sheet music stays within its systems at every size", async ({ page }) => {
+		await open(page, "/");
+		await goTo(page, "read");
+		await expect.poll(() => faults(page, "read")).toEqual([]);
+		for (let size = 0; size < 4; size++) {
+			if (size) await page.evaluate(() => document.querySelector('[data-key="read"] [data-act="size+"]').click());
+			// How far anything drawn reaches past the right edge of its system, in the system's own units.
+			const over = await page.evaluate(() => [...document.querySelectorAll("#sv-staff svg")].map(svg => Math.round(Math.max(...[...svg.querySelectorAll("path, use")].map(el => {
+				const b = el.getBBox(), m = svg.getScreenCTM().inverse().multiply(el.getScreenCTM());
+				return (b.x + b.width) * m.a + m.e;
+			})) - svg.viewBox.baseVal.width)));
+			expect(over.length).toBeGreaterThan(1);
+			expect(Math.max(...over), `at size ${size}: ${over}`).toBeLessThanOrEqual(0);
+		}
+	});
+});
+
 // The score Google gives for how much a page jumps about: up to 0.1 is good. Only Chromium measures it.
 for (const name of ["phone", "unfolded phone", "desktop"]) {
 	test.describe(name, () => {
