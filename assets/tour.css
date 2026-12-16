@@ -534,6 +534,11 @@ html, body { overflow-x: clip; }
 .ap-gseg + .ap-gseg { box-shadow: inset 1px 0 0 var(--container-highest); }
 .ap-gbar .rpt { flex: none; width: 0.3em; height: 100%; fill: var(--outline); margin-inline-start: 0.08em; }
 .ap-gbar .rpt.end { margin: 0 0.08em 0 0; }
+/* Rows broken to fit a narrow column (fitGrid) can be taller than the page, and go on in the next column between two of
+   them. They are lines of text then, as Safari never breaks a flexbox or a grid across columns. */
+.ap-song .sv-sec > .ap-grid.broken { display: block; break-inside: auto; }
+.ap-grid.broken .ap-grows { display: block; width: calc(var(--gc) * (var(--gw) + 0.3em) + 0.1em); }
+.ap-grid.broken .ap-gbar { display: inline-flex; width: var(--gw); margin: 0 0 0.3em; margin-inline-end: 0.3em; vertical-align: top; }
 .ap-gx { margin-inline-start: 0.28em; color: var(--muted); }
 /* Sheet music and tabs */
 /* The staff is engraved for each text size (tour-engrave.js), its units that many times larger: as wide as the page's

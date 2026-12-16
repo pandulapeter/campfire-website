@@ -94,7 +94,7 @@ test.describe("folding", () => {
 
 test.describe("text size", () => {
 	test.use(windows.phone);
-	test("the sheet music stays within its systems at every size", async ({ page }) => {
+	test("the sheet music and the grid stay within their room at every size", async ({ page }) => {
 		await open(page, "/");
 		await goTo(page, "read");
 		await expect.poll(() => faults(page, "read")).toEqual([]);
@@ -105,9 +105,35 @@ test.describe("text size", () => {
 				const b = el.getBBox(), m = svg.getScreenCTM().inverse().multiply(el.getScreenCTM());
 				return (b.x + b.width) * m.a + m.e;
 			})) - svg.viewBox.baseVal.width)));
+			// The page is laid out again on the next frame. Its columns cut off whatever is wider than they are.
+			await expect.poll(() => page.evaluate(() => {
+				const grid = document.querySelector("#device .sv-cols .ap-grid"), width = el => parseFloat(getComputedStyle(el).width);
+				return Math.max(0, Math.round(width(grid.firstChild) - width(grid)));
+			}), { message: `the grid at size ${size}` }).toBe(0);
 			expect(over.length).toBeGreaterThan(1);
 			expect(Math.max(...over), `at size ${size}: ${over}`).toBeLessThanOrEqual(0);
 		}
+	});
+});
+
+test.describe("text size", () => {
+	test.use(windows.desktop);
+	test("a grid too tall for the phone goes on on its next page between two rows", async ({ page }) => {
+		await open(page, "/");
+		await goTo(page, "read");
+		await expect.poll(() => faults(page, "read")).toEqual([]);
+		await page.evaluate(() => document.querySelector('[data-tabs="read"] [data-tab="phone"]').click());
+		for (let size = 1; size < 4; size++) await page.evaluate(() => document.querySelector('[data-key="read"] [data-act="size+"]').click());
+		await expect.poll(() => page.evaluate(() => {
+			const cols = document.querySelector("#device .sv-cols"), box = cols.getBoundingClientRect(), rows = {};
+			const head = cols.querySelector(".ap-pill").getBoundingClientRect(), bars = [...cols.querySelectorAll(".ap-gbar")];
+			bars.forEach(bar => { const r = bar.getBoundingClientRect(), page = Math.floor((r.left - box.left) / box.width); (rows[page + ":" + Math.round(r.top)] ||= []).push(r); });
+			return {
+				perRow: [...new Set(Object.values(rows).map(row => row.length))],
+				cut: bars.filter(bar => bar.getClientRects().length > 1 || bar.getBoundingClientRect().bottom > box.bottom + 1).length,
+				underItsHead: bars[0].getBoundingClientRect().left < head.right,
+			};
+		})).toEqual({ perRow: [2], cut: 0, underItsHead: true });
 	});
 });
 

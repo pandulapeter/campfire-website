@@ -954,8 +954,24 @@ function qrSVG(text) {
 		var spare = cols.clientHeight - bottom;
 		return bottom && spare > 12 ? Math.round(spare * 0.45) : 0;
 	}
+	// The grid's rows as the app breaks them (GridBarLayout.barsPerRow): where the bars of a line do not fit the column,
+	// as few rows as hold them, the bars shared out evenly, so that four bars slightly too wide are two and two.
+	function fitGrid() {
+		var grid = cols.querySelector(".ap-grid"), rows = grid && grid.firstChild;
+		if (!rows) return;
+		var width = function (el) { return parseFloat(getComputedStyle(el).width) || 0; };
+		grid.classList.remove("broken");
+		for (var n = 1; n <= gridPerRow; n++) {
+			rows.style.setProperty("--gc", Math.ceil(gridPerRow / n));
+			if (width(rows) <= width(grid) + 0.5) break;
+		}
+		if (n === 1) return;
+		rows.style.setProperty("--gw", (width(rows.firstChild) / parseFloat(getComputedStyle(rows).fontSize)).toFixed(3) + "em");
+		grid.classList.add("broken");
+	}
 	function showPage() {
 		framePage();
+		fitGrid();
 		// A song read whole on one page keeps its sections whole, its columns evened out; one that is stepped through
 		// is set like a magazine, its columns filled and its sections running on.
 		cols.classList.remove("even"); cols.classList.add("whole");
