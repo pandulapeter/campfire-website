@@ -214,3 +214,26 @@ for (const name of ["phone", "unfolded phone", "desktop"]) {
 		});
 	});
 }
+
+// Beside the text one screen gives way to the next as the page is scrolled, and there is always one to see.
+test.describe("desktop", () => {
+	test.use(windows.desktop);
+	test("the device is never empty as the page scrolls", async ({ page }) => {
+		await open(page, "/");
+		const empty = await page.evaluate(async () => {
+			const screen = document.getElementById("screen"), tour = document.getElementById("tour"), empty = [];
+			const end = tour.getBoundingClientRect().bottom + scrollY;
+			const shown = el => getComputedStyle(el).contentVisibility === "hidden" ? 0 : +getComputedStyle(el).opacity;
+			for (let y = 0; y < end; y += 60) {
+				scrollTo({ top: y, behavior: "instant" });
+				await new Promise(requestAnimationFrame);
+				if (!screen.querySelector(".hero-shot.gone")) continue;
+				const layers = [...screen.querySelectorAll(".layer:not(.hero-shot)"), ...document.querySelectorAll(".device.ghost")];
+				const seen = 1 - layers.reduce((rest, el) => rest * (1 - shown(el)), 1);
+				if (seen < 0.9) { const { key, tab } = document.querySelector(".chapter.active").dataset; empty.push(`${key}/${tab}: ${seen.toFixed(2)}`); }
+			}
+			return empty;
+		});
+		expect(empty).toEqual([]);
+	});
+});

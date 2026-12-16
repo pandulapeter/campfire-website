@@ -1769,7 +1769,35 @@ function qrSVG(text) {
 		var f = getComputedStyle(device), s = getComputedStyle(screen);
 		return { frame: { width: f.width, height: f.height, padding: f.padding }, w: parseFloat(s.width), h: parseFloat(s.height) };
 	}
-	function settle() { resizing.forEach(function (a) { a.cancel(); }); resizing = []; screen.classList.remove("resizing"); }
+	function settle() {
+		resizing.forEach(function (a) { a.cancel(); }); resizing = []; screen.classList.remove("resizing");
+		if (ghost) { ghost.remove(); ghost = null; }
+		if (waiting) { waiting.style.contentVisibility = waiting.style.opacity = ""; waiting = null; }
+	}
+	// The device as it was before it changed its shape, a copy that keeps its layout, goes to the new size with the device
+	// and fades away over it, so that the screen is never empty while the next one is laid out.
+	var ghost = null, ghostAs = null, waiting = null;
+	function ghostOf() {
+		// Changed again before the last change was seen: what is seen is still the ghost of that one.
+		if (ghost && waiting) return ghostAs;
+		if (!device.animate || narrowQuery.matches || reduced.matches || morphT < 0.98 || !heroShot.classList.contains("gone") || heroShot.getAnimations().length) return null;
+		var copy = still(null), layer = copy.querySelector(".layer"), on = screen.querySelector(".layer.on"), moving = screen.classList.contains("resizing");
+		if (!layer) return null;
+		var s = getComputedStyle(screen), body = on.querySelector(".ae-body");
+		copy.classList.add("ghost"); layer.style.contentVisibility = layer.style.opacity = "";
+		// Laying out the tools' sheets that are not open is most of the work on a song's copy, and none of it is seen.
+		layer.querySelectorAll(".sheet").forEach(function (el) { if (!sheet || !el.classList.contains(sheet)) el.remove(); });
+		return { el: copy, layer: layer, top: body ? body.scrollTop : 0, laptop: device.dataset.shape === "laptop",
+			w: parseFloat(moving ? screen.style.getPropertyValue("--fw") : s.width), h: parseFloat(moving ? screen.style.getPropertyValue("--fh") : s.height) };
+	}
+	function haunt(g, was, now, how) {
+		var face = g.el.querySelector(".screen"), drop = (g.laptop ? 7 : 0) - (device.dataset.shape === "laptop" ? 7 : 0);
+		face.style.setProperty("--fw", g.w + "px"); face.style.setProperty("--fh", g.h + "px"); face.classList.add("resizing");
+		slot.appendChild(g.el); ghost = g.el; ghostAs = g;
+		if (g.top) g.el.querySelector(".ae-body").scrollTop = g.top;
+		resizing.push(g.el.animate([was.frame, now.frame], how), g.el.animate([{ transform: "none" }, { transform: "translateY(" + drop + "px)" }], how),
+			g.layer.animate([{ scale: Math.max(was.w / g.w, was.h / g.h) }, { scale: Math.max(now.w / g.w, now.h / g.h) }], how));
+	}
 	function resizeFrom(was) {
 		settle();
 		var now = frameBox();
@@ -1778,6 +1806,7 @@ function qrSVG(text) {
 		var how = { duration: 600, easing: "cubic-bezier(.4,0,.2,1)" }, k = Math.max(was.w / now.w, was.h / now.h), frame = device.animate([was.frame, now.frame], how);
 		resizing = [frame];
 		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { resizing.push(l.animate([{ scale: k }, { scale: 1 }], how)); });
+		if (was.ghost) haunt(was.ghost, was, now, how);
 		frame.onfinish = function () { settle(); placeLoupe(); placeSync(); };
 	}
 	// Sizes the device. Given the frame it had ([was]), it goes there from that one.
@@ -1842,6 +1871,11 @@ function qrSVG(text) {
 		}
 		copy.querySelectorAll("[id]").forEach(function (el) { el.removeAttribute("id"); });
 		return copy;
+	}
+	// The copies within two windows of the one that is seen are kept ready, and the others are left out of the page's work.
+	if (window.IntersectionObserver) {
+		var coming = new IntersectionObserver(function (seen) { seen.forEach(function (e) { e.target.classList.toggle("near", e.isIntersecting); }); }, { rootMargin: "200% 0px" });
+		chapters.forEach(function (ch) { coming.observe(docks[ch.dataset.key]); });
 	}
 	function fillDocks() {
 		chapters.forEach(function (ch) {
@@ -1946,17 +1980,33 @@ function qrSVG(text) {
 		if (key === "read") return ["song", ch.dataset.shape];
 		return [ch.dataset.screen, mine || ch.dataset.shape, !!mine];
 	}
+	// The next screen is laid out a moment after the ghost, which is seen until then, so that no frame has to do both.
+	// Its first frame is transparent: the browser would count its new layout as the page shifting, seen or not.
 	function relaid(layer) {
-		layer.style.contentVisibility = "hidden";
+		var over = ghost;
+		layer.style.contentVisibility = "hidden"; waiting = layer;
 		requestAnimationFrame(function () { requestAnimationFrame(function () {
-			layer.style.contentVisibility = "";
-			layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 350, easing: "ease-out" });
+			if (over !== ghost) return;
+			layer.style.opacity = "0"; layer.style.contentVisibility = "";
+			requestAnimationFrame(function () {
+				if (over !== ghost) return;
+				layer.style.opacity = ""; waiting = null;
+				resizing.push(over.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, easing: "ease-out", fill: "forwards" }));
+			});
 		}); });
+	}
+	// A screen that another one replaces on the same device fades away over it.
+	function fadeOut(layer) {
+		if (!layer.animate) return;
+		layer.classList.add("out");
+		layer.leaving = layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, easing: "ease-out" });
+		layer.leaving.onfinish = function () { layer.classList.remove("out"); };
 	}
 	function render() {
 		if (!current) return;
 		chapters.forEach(function (c) { c.classList.toggle("active", c === current); });
 		var key = current.dataset.key, sc = screenFor(current), was = narrowQuery.matches ? null : frameBox(), sized = device.dataset.shape + device.dataset.own;
+		if (was && sized !== sc[1] + (sc[2] ? "1" : "")) was.ghost = ghostOf();
 		screen.dataset.ch = key;
 		if (key === "share") screen.querySelectorAll('img[loading="lazy"]:not([src*="/covers/"])').forEach(function (img) { img.loading = "eager"; });
 		if (device.dataset.shape !== sc[1]) { device.dataset.shape = sc[1]; page = 0; }
@@ -1966,9 +2016,10 @@ function qrSVG(text) {
 		if (resized) fit(was); else if (!resizing.length) fit();
 		if (key === "share" && current.dataset.tab === "setlist" && !slTimers.length) slPlay();
 		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) {
-			var on = l.dataset.screen === sc[0];
-			// A screen that stays while the device changes is another layout of it, which fades in as another screen would.
-			if (on && resized && resizing.length && l.classList.contains("on")) relaid(l);
+			var on = l.dataset.screen === sc[0], wasOn = l.classList.contains("on");
+			if (on && resized && ghost) relaid(l);
+			else if (on || resized) { if (l.leaving) l.leaving.cancel(); l.classList.remove("out"); }
+			else if (wasOn && was && !reduced.matches && !device.classList.contains("landing")) fadeOut(l);
 			l.classList.toggle("on", on);
 		});
 		setSheet(key === "tools" ? current.dataset.tab : null);
