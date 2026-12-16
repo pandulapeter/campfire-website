@@ -19,6 +19,7 @@ support/song-format/index.html     what a song file holds, with links to the Cho
 privacy/index.html    the privacy policy
 cs/ de/ el/ es/ fa/ fr/ he/ hu/ it/ nl/ pl/ pt/ ro/ sk/ uk/  the pages above in each of the other languages, written by localize.py, see Languages
 i18n/                 the translations of the English pages' texts, one file per language
+tests/                the tests, see Testing
 404.html              the page GitHub Pages serves for an address that does not exist
 assets/tour.css       the tour's styles, on top of site.css
 assets/tour.js        the tour: the device, its chapters and tabs, and the controls that drive it. The screens in the device are HTML stand-ins of the app, not the app
@@ -286,6 +287,24 @@ python3 -m http.server 8000
 ```
 
 Then open http://localhost:8000. Any other static file server works too.
+
+## Testing
+
+`tests/` opens the site in real browsers with [Playwright](https://playwright.dev). In the tour, every chapter and tab has
+to show its device whole and in the middle of its place, on phones, unfolded phones, tablets, and desktops. Every page in
+every language has to fit the window, load without an error, and be in the app's fonts, and the home page may not jump
+about as it loads and scrolls.
+
+```
+cd tests
+npm ci
+npx playwright install chromium
+npm test
+```
+
+That runs one Chromium at a time, for a few minutes. GitHub runs the same on every push to `main` and every pull request
+(`.github/workflows/tests.yml`), in WebKit, the engine of Safari, as well, and checks that `stamp.py` was run. The site is
+published whether or not the tests pass, so a failure means that what is live may need a fix.
 
 ## Publishing
 

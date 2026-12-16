@@ -1,0 +1,119 @@
+// The home page's tour, in the windows it has a layout of its own for: in every chapter and tab the device is whole and
+// in the middle of its place, and what is laid over it stays where it belongs.
+import { test, expect, windows, address, open } from "./site.js";
+
+const chapters = ["import", "read", "editor", "tools", "backing", "share"];
+
+const goTo = (page, key) => page.evaluate(key => {
+	const chapter = document.querySelector(`[data-key="${key}"]`), dock = chapter.querySelector(".dock");
+	const narrow = matchMedia("(max-width: 860px), (max-height: 500px)").matches;
+	scrollTo({ top: scrollY + (narrow ? dock.getBoundingClientRect().top - 110 : chapter.getBoundingClientRect().top - 108), behavior: "instant" });
+}, key);
+
+// What is wrong with how the tour stands: an empty list, once everything has settled.
+const faults = (page, key) => page.evaluate(key => {
+	const faults = [], box = el => el.getBoundingClientRect(), narrow = matchMedia("(max-width: 860px), (max-height: 500px)").matches;
+	const device = document.getElementById("device"), shown = box(device), screen = box(document.getElementById("screen"));
+	const active = document.querySelector(".chapter.active");
+	if (active.dataset.key !== key) faults.push(`the chapter being read is ${active.dataset.key}`);
+	const within = (what, inner, outer, slack = 2) => {
+		if (inner.left < outer.left - slack || inner.right > outer.right + slack || inner.top < outer.top - slack || inner.bottom > outer.bottom + slack) faults.push(`${what} sticks out: ${[inner.left, inner.top, inner.right, inner.bottom].map(Math.round)} of ${[outer.left, outer.top, outer.right, outer.bottom].map(Math.round)}`);
+	};
+	const centered = (what, inner, outer, by = 0) => {
+		const off = (inner.top + inner.bottom - outer.top - outer.bottom) / 2 + by;
+		if (Math.abs(off) > 2) faults.push(`${what} is ${Math.round(off)} px off the middle`);
+	};
+	if (shown.width < 80 || shown.height < 80) faults.push(`the device is ${Math.round(shown.width)} by ${Math.round(shown.height)} px`);
+	if (narrow) {
+		if (!active.contains(device)) faults.push("the device is not in the chapter being read");
+		document.querySelectorAll(".dock").forEach(dock => {
+			const el = dock.querySelector(".device"), name = `the device of ${dock.closest(".chapter").dataset.key}`;
+			if (!el) { faults.push(`${name} is missing`); return; }
+			within(name, box(el), box(dock)); centered(name, box(el), box(dock));
+		});
+	} else {
+		const room = { left: 0, right: innerWidth, top: box(document.querySelector(".site-header")).bottom, bottom: innerHeight };
+		const base = device.dataset.shape === "laptop" && device.dataset.bare !== "1" ? 7 : 0;
+		within("the device", shown, room); centered("the device", shown, room, base);
+	}
+	const ring = document.getElementById("ring");
+	if (ring.classList.contains("on") && !ring.classList.contains("out")) within("the ring", box(ring), screen, 8);
+	const card = document.querySelector(".src.on:not(.fly):not(.drag):not(.under) .src-win");
+	if (card && narrow) {
+		if (box(card).top < box(active.querySelector("h2")).bottom) faults.push("the source covers the chapter's heading");
+		if (box(card).bottom > screen.bottom + 2) faults.push("the source sticks out under the screen");
+	}
+	const wide = document.documentElement.scrollWidth - document.documentElement.clientWidth;
+	if (wide > 0) faults.push(`the page is ${wide} px wider than the window`);
+	return faults;
+}, key);
+
+for (const [name, options] of Object.entries(windows)) {
+	test.describe(name, () => {
+		test.use(options);
+		for (const language of ["en", "he"]) {
+			test(`${language}: every tab shows its device whole and in the middle`, async ({ page }) => {
+				await open(page, address(language));
+				for (const key of chapters) {
+					await goTo(page, key);
+					await expect.poll(() => faults(page, key), { message: `on arriving at ${key}` }).toEqual([]);
+					for (const tab of await page.locator(`[data-tabs="${key}"] [data-tab]`).evaluateAll(tabs => tabs.map(tab => tab.dataset.tab))) {
+						// The last chapter lists its tabs as headings in a wide window, so the click is not a visitor's.
+						await page.evaluate(([key, tab]) => document.querySelector(`[data-tabs="${key}"] [data-tab="${tab}"]`).click(), [key, tab]);
+						await expect(page.locator(`[data-key="${key}"]`)).toHaveAttribute("data-tab", tab);
+						await expect.poll(() => faults(page, key), { message: `${key}, ${tab}` }).toEqual([]);
+					}
+				}
+				// On the way back the chapters hold the copies the device left behind.
+				for (const key of [...chapters].reverse()) {
+					await goTo(page, key);
+					await expect.poll(() => faults(page, key), { message: `back at ${key}` }).toEqual([]);
+				}
+			});
+		}
+	});
+}
+
+test.describe("folding", () => {
+	test.use(windows.phone);
+	test("the device fits each window a phone is folded and turned into", async ({ page }) => {
+		await open(page, "/");
+		await goTo(page, "editor");
+		const size = () => page.evaluate(() => { const r = document.getElementById("device").getBoundingClientRect(); return [r.width, r.height].map(Math.round).join(" by "); });
+		await expect.poll(() => faults(page, "editor")).toEqual([]);
+		const first = await size();
+		for (const name of ["unfolded phone", "phone", "phone held sideways", "tablet", "unfolded phone", "phone"]) {
+			await page.setViewportSize(windows[name].viewport);
+			await expect.poll(() => faults(page, "editor"), { message: name }).toEqual([]);
+		}
+		await expect.poll(size).toBe(first);
+	});
+});
+
+// The score Google gives for how much a page jumps about: up to 0.1 is good. Only Chromium measures it.
+for (const name of ["phone", "unfolded phone", "desktop"]) {
+	test.describe(name, () => {
+		test.use(windows[name]);
+		test("nothing jumps as the page loads and scrolls @chromium", async ({ page }) => {
+			await page.addInitScript(() => {
+				window.shifts = [];
+				new PerformanceObserver(list => list.getEntries().forEach(entry => { if (!entry.hadRecentInput) window.shifts.push([entry.startTime, entry.value]); })).observe({ type: "layout-shift", buffered: true });
+			});
+			await open(page, "/");
+			const worst = await page.evaluate(async () => {
+				const end = () => document.documentElement.scrollHeight - innerHeight;
+				for (let y = 0; y < end(); y += innerHeight * 0.6) {
+					for (let step = 1; step <= 8; step++) { scrollTo({ top: y + innerHeight * 0.6 * step / 8, behavior: "instant" }); await new Promise(requestAnimationFrame); }
+					await new Promise(done => setTimeout(done, 800));
+				}
+				let worst = 0, sum = 0, first = -Infinity, last = -Infinity;
+				for (const [time, value] of window.shifts) {
+					if (time - last > 1000 || time - first > 5000) { sum = 0; first = time; }
+					last = time; sum += value; worst = Math.max(worst, sum);
+				}
+				return worst;
+			});
+			expect(worst).toBeLessThan(0.1);
+		});
+	});
+}
