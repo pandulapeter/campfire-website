@@ -217,6 +217,21 @@ test.describe("on a desktop", () => {
 			await expect.poll(tracks).toBe(count);
 		}
 	});
+	test("a fast scroll back to the top lands on the hero's tablet with its screenshot in place", async ({ page }) => {
+		await open(page, "/");
+		await goTo(page, "import");
+		await page.waitForTimeout(800);
+		// Up in a few frames, as a flick of the wheel goes, and looked at as soon as the device has landed.
+		const shot = await page.evaluate(() => new Promise(done => {
+			const from = scrollY, steps = 4;
+			let i = 0;
+			(function step() {
+				scrollTo({ top: from * (1 - ++i / steps), behavior: "instant" });
+				requestAnimationFrame(() => i < steps ? step() : requestAnimationFrame(() => done(getComputedStyle(document.querySelector(".hero-shot")).transform)));
+			})();
+		}));
+		expect(shot).toMatch(/^(none|matrix\(1, 0, 0, 1, 0, 0\))$/);
+	});
 });
 
 for (const name of ["small phone", "phone"]) {
