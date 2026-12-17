@@ -43,6 +43,7 @@ assets/home.js        the placeholder of a hero screenshot that is missing, and 
 assets/fonts/         Inter and JetBrains Mono, the app's own files with the Hebrew and Arabic scripts merged into them, as WOFF2 cut down to Latin, Cyrillic, Greek, Hebrew, and Arabic, and abc2svg's music font, with their licenses
 assets/screenshots/   the screenshots of the hero's three devices and of the Backing screen for the help pages, in a light and a dark version, and the page of the tour's PDF export, those of the other languages in a folder per language
 assets/icon.svg       the app icon, for the header and the browser tab
+assets/paper-*.webp   the faint grain of paper on the home page's hero, a seamless tile for the light and one for the dark version
 assets/peter.webp     the photo of the author in the donation card, cropped square to 480 × 480
 assets/icon-192.png   the Play Store icon (`app/android/appIcon.png` in the app's repository), for home screens
 assets/demo-cover.png the cover of the app's demo songs, a copy of `app/android/appIcon.png` in the app's repository
