@@ -76,13 +76,19 @@ channelVersions.then(function (versions) {
 
 	channelVersions.then(function (versions) {
 		if (!Object.keys(versions).some(function (channel) { return recentEnough(versions[channel]); })) return;
-		// After a moment, once the page has settled, so that its opening is seen.
-		// Not for a visitor already past the hero's text, whose page it would push down: they get it next time.
-		setTimeout(function () {
-			if (card.parentElement.getBoundingClientRect().bottom < 100) return;
+		// Once the page has settled and is not being scrolled, so that its opening is seen and the tour's device has landed
+		// on the hero. Only at the top of the page, where it moves little of what is in view, or below what is in view: a
+		// visitor in between gets it on coming back up.
+		var pause;
+		function wait() { clearTimeout(pause); pause = setTimeout(open, 1000); }
+		function open() {
+			if (scrollY > 24 && card.parentElement.getBoundingClientRect().bottom < innerHeight) return;
+			removeEventListener("scroll", wait);
 			card.hidden = false;
 			animate(true, function () {});
-		}, 1000);
+		}
+		addEventListener("scroll", wait, { passive: true });
+		wait();
 		card.querySelector("button").onclick = function () {
 			this.onclick = null;
 			card.style.pointerEvents = "none";

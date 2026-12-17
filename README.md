@@ -166,7 +166,8 @@ keeps its room while hidden, so the buttons never change size; without JavaScrip
 
 The same request decides about the Christmas setlist's card in the hero (`#christmas-card`): `home.js` shows it in December
 only, once at least one channel, the web app included, serves the version in its `since` (6.1.0) or a later one, and until
-the visitor closes it.
+the visitor closes it. It opens only while the page rests at its top, or where it would open below what is in view, so
+that the page does not jump (its layout shift stays under 0.1).
 
 The same workflow also writes files under `latest/<platform>/` (`latest/android/5.8.1.json`, …), which the apps ask for at most
 once a day to learn whether they are current. Those requests, with the web app's first check of each day for its current
