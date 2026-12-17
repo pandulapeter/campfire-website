@@ -170,7 +170,7 @@
 	<link rel="preload" href="../assets/fonts/inter_regular_cyrillic.woff2?v=3dbe60c6" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold_cyrillic.woff2?v=147d68cb" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=11cdcd56">
+	<link rel="stylesheet" href="../assets/site.css?v=d0541085">
 	<link rel="stylesheet" href="../assets/tour.css?v=f8b62adc">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
@@ -287,7 +287,6 @@
 				<script>if (document.nameNativeLinks) document.nameNativeLinks();</script>
 				<p class="all-platforms"><a href="#download"><span>Усі версії</span></a></p>
 				<aside class="seasonal" id="christmas-card" aria-labelledby="christmas-card-title" hidden>
-					<svg class="hat" viewBox="0 0 64 48" aria-hidden="true"><path class="top" d="M8 36Q18 5 45 7Q56 9 58 22Q50 15 44 19Q46 28 50 36Z"/><circle class="fur" cx="58" cy="24" r="5.5"/><rect class="fur" x="3" y="31" width="51" height="12" rx="6"/></svg>
 					<div>
 						<h2 id="christmas-card-title">Christmas by the Campfire</h2>
 						<p>Вісім класичних різдвяних пісень англійською з текстом, акордами та акомпанементом, можна завантажити безкоштовно.</p>
@@ -302,8 +301,17 @@
 						try { if (new Date().getMonth() !== 11 || localStorage.getItem("christmas-card-closed")) return; } catch (e) {}
 						card.hidden = false;
 						card.querySelector("button").onclick = function () {
-							card.hidden = true;
 							try { localStorage.setItem("christmas-card-closed", "2026"); } catch (e) {}
+							if (!card.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { card.hidden = true; return; }
+							// It fades, then the space it took closes, so that what is around it slides into place.
+							this.onclick = null;
+							card.style.overflow = "hidden";
+							card.style.pointerEvents = "none";
+							card.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-out", fill: "forwards" });
+							card.animate([
+								{ height: card.offsetHeight + "px", marginTop: getComputedStyle(card).marginTop },
+								{ height: "0px", marginTop: "0px" }
+							], { duration: 320, delay: 80, easing: "cubic-bezier(.2, 0, 0, 1)", fill: "both" }).onfinish = function () { card.hidden = true; };
 						};
 					})();
 				</script>
