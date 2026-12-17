@@ -125,6 +125,8 @@ CAMPFIRE.ui = {
 	"style_play": "Prehrať tento štýl",
 	"backing_songs_style_automatic_note": "Pre celú pieseň nie je nastavený žiadny štýl sprievodu, takže časti bez vlastného štýlu hrajú automatický.",
 	"backing_new_style": "Nový štýl",
+	"backing_chart_replace": "Nahradiť…",
+	"backing_swing_straight": "Rovno",
 	"print_section_page": "Strana",
 	"print_a4": "A4",
 	"print_letter": "Letter",

@@ -123,6 +123,8 @@ CAMPFIRE.ui = {
 	"style_play": "Deze stijl afspelen",
 	"backing_songs_style_automatic_note": "Er is geen begeleidingsstijl ingesteld voor het hele liedje, dus delen zonder eigen stijl spelen de automatische.",
 	"backing_new_style": "Nieuwe stijl",
+	"backing_chart_replace": "Vervangen…",
+	"backing_swing_straight": "Recht",
 	"print_section_page": "Pagina",
 	"print_a4": "A4",
 	"print_letter": "Letter",

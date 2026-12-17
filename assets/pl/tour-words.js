@@ -125,6 +125,8 @@ CAMPFIRE.ui = {
 	"style_play": "Odtwórz ten styl",
 	"backing_songs_style_automatic_note": "Dla całej piosenki nie ustawiono stylu akompaniamentu, więc części bez własnego stylu grają automatyczny.",
 	"backing_new_style": "Nowy styl",
+	"backing_chart_replace": "Zastąp…",
+	"backing_swing_straight": "Równo",
 	"print_section_page": "Strona",
 	"print_a4": "A4",
 	"print_letter": "Letter",

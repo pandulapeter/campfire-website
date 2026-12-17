@@ -438,11 +438,13 @@ function qrSVG(text) {
 			'<aside class="ae-side"><p class="ae-label">' + UI.backing_styles + '</p>' + edStyleChips(true) +
 			'<span class="ae-btn">' + APP.icon("play") + UI.style_play + '</span>' +
 			'<div id="ed-auto"><p class="ae-text">' + UI.backing_songs_style_automatic_note + '</p><span class="ae-btn tonal">' + APP.icon("backing") + UI.backing_new_style + '</span></div>' +
-			'<p class="ae-plays" id="ed-plays"></p></aside></div></div>';
+			'<div class="ae-ctls" id="ed-ctls"><span class="ae-chip">' + UI.backing_chart_replace + '</span><span class="ae-chip" id="ed-swing">' + UI.backing_swing_straight + '</span>' + APP.icon("edit") + APP.icon("save") + APP.icon("delete") + '</div>' +
+				'<p class="ae-plays" id="ed-plays"></p><div id="ed-steps"></div></aside></div></div>';
 		return h;
 	}
 	// What the Parts and Styles tabs change: how many times the intro is played, and the style it plays, automatic or
-	// one of the built-in styles in the song's time.
+	// one of the built-in styles in the song's time. The song has one to begin with (set where the styles are read), so that
+	// the side panel has its tracks to show.
 	var edRepeat = gridRepeat, edStyle = 0;
 	function edStyles() { return [UI.backing_style_automatic].concat(styles.map(function (st) { return st.name; })); }
 	function renderEdParts() {
@@ -453,6 +455,13 @@ function qrSVG(text) {
 		d.querySelectorAll(".ae .ae-picked").forEach(function (chip) { chip.hidden = !edStyle; chip.lastChild.textContent = name; });
 		d.querySelector(".ae-side .ae-chip").classList.toggle("on", !edStyle);
 		$("ed-auto").hidden = !!edStyle;
+		// A style picked is edited in the panel as on the Backing screen (SongStylePanel.kt): its tracks' steps, then Add track,
+		// the steps per beat, and the pattern's length.
+		var own = edStyle ? styleGrid(styles[edStyle - 1]) : null;
+		$("ed-ctls").hidden = !own;
+		// A style swings where its steps are finer than the beat.
+		if (own) $("ed-swing").hidden = own.res === beatsPerBar;
+		$("ed-steps").innerHTML = own ? '<div class="gb-grid">' + stepsHTML(own) + '</div><div class="gb-foot"><span class="gb-tonal">' + APP.icon("add") + UI.backing_add_track + '</span><span class="gb-chip">' + stepsName(own) + '</span><span class="gb-chip">' + barsName(own) + '</span></div>' : "";
 		$("ed-plays").innerHTML = edStyle ? ui("style_plays_in", link) : ui("style_songs_plays_in", link);
 	}
 	function renderEdLine() {
@@ -679,22 +688,22 @@ function qrSVG(text) {
 	var pattern = styleGrid(styles[0]);
 	// A step as StepCell draws it: the file's own mark, a sounding step in the primary container, a rest or a hold in a
 	// surface a tone lighter where a beat starts.
-	function cellOf(tok, s, row) {
+	function cellOf(tok, s, row, pattern) {
 		var rest = tok === "." || tok === "-";
 		var cls = "gb-cell" + (s % (pattern.res / beatsPerBar) === 0 ? " beat" : "") + (rest ? "" : " on") + (tok === "X" ? " acc" : "");
 		return '<span class="' + cls + '" data-step="' + s + '" data-row="' + row + '" data-live="backing"><b>' + (tok === "." ? "·" : tok) + '</b></span>';
 	}
-	function stepsHTML() {
+	function stepsHTML(pattern) {
 		var h = "";
 		pattern.tracks.forEach(function (tr, row) {
 			h += '<div class="gb-row"><span class="gb-head">' + esc(instrumentNames[tr.name.split(/\s+/).pop()] || tr.name) + '</span>';
-			tr.steps.forEach(function (tok, s) { h += (s && s % pattern.res === 0 ? '<i class="gb-barline"></i>' : "") + cellOf(tok, s, row); });
+			tr.steps.forEach(function (tok, s) { h += (s && s % pattern.res === 0 ? '<i class="gb-barline"></i>' : "") + cellOf(tok, s, row, pattern); });
 			h += '</div>';
 		});
 		return h;
 	}
-	function stepsName() { var per = pattern.res / beatsPerBar; return per === 1 ? UI.backing_steps_quarters : per === 2 ? UI.backing_steps_eighths : per === 3 ? UI.backing_steps_triplets : UI.backing_steps_sixteenths; }
-	function barsName() { return plural("backing_pattern_bars", pattern.bars); }
+	function stepsName(pattern) { var per = pattern.res / beatsPerBar; return per === 1 ? UI.backing_steps_quarters : per === 2 ? UI.backing_steps_eighths : per === 3 ? UI.backing_steps_triplets : UI.backing_steps_sixteenths; }
+	function barsName(pattern) { return plural("backing_pattern_bars", pattern.bars); }
 	function stepper(value, tap) { return '<span class="cs-step">' + APP.icon("subtract") + '<b>' + value + '</b>' + APP.icon("add") + (tap ? '<i></i>' + APP.icon("tap_tempo") : "") + '</span>'; }
 	function styleHTML() {
 		var nav = function (cls, items, on) { return '<nav class="' + cls + '">' + items.map(function (n) { return '<span' + (n[0] === on ? ' class="on"' : '') + '><i>' + APP.icon(n[0]) + '</i>' + n[1] + '</span>'; }).join("") + '</nav>'; };
@@ -722,10 +731,10 @@ function qrSVG(text) {
 		return h + APP.icon("add") + '</div><span class="gb-tonal gb-add">' + APP.icon("add") + UI.backing_add_section + '</span></div></div></div>';
 	}
 	function renderStyle() {
-		$("gb-steps-wrap").innerHTML = stepsHTML();
+		$("gb-steps-wrap").innerHTML = stepsHTML(pattern);
 		$("gb-title").textContent = UI.backing_style + " · " + styles[styleNo].name; $("gb-style").textContent = styles[styleNo].name;
-		$("gb-res").textContent = stepsName(); $("gb-bars").textContent = barsName();
-		stepCells = screen.querySelectorAll(".gb-cell");
+		$("gb-res").textContent = stepsName(pattern); $("gb-bars").textContent = barsName(pattern);
+		stepCells = screen.querySelectorAll("#gb .gb-cell");
 	}
 	// The app opens a list of what a step can be; here a tap goes through that list: a strummed or struck step through a
 	// rest, a hit, and an accent, a note through the chord's root, third, fifth, and octave.
@@ -735,7 +744,7 @@ function qrSVG(text) {
 		var next = list[(list.indexOf(tok) + 1) % list.length];
 		tr.steps[s] = next;
 		cell.outerHTML = cellOf(next, s, +cell.dataset.row);
-		stepCells = screen.querySelectorAll(".gb-cell");
+		stepCells = screen.querySelectorAll("#gb .gb-cell");
 	}
 	function setStyle(n) {
 		styleNo = (n + styles.length) % styles.length; pattern = styleGrid(styles[styleNo]);
@@ -750,6 +759,7 @@ function qrSVG(text) {
 		el.className = "layer"; el.dataset.screen = key; el.innerHTML = layers[key];
 		screen.insertBefore(el, chip);
 	});
+	edStyle = styles.map(function (st) { return st.id; }).indexOf("waltz-ballad") + 1;
 	renderEdParts();
 	var heroShot = d.createElement("div");
 	heroShot.className = "layer hero-shot";
@@ -1309,7 +1319,9 @@ function qrSVG(text) {
 	function phoneHTML() {
 		return '<p class="src-label">' + word("source-phone") + '</p><div class="sync-phone"><div class="sync-screen ap-song">' +
 			'<div class="ap-bar"><span class="ap-ib">' + APP.icon("back") + '</span><span class="ap-cover" style="background-image:url(' + songCover + ')"></span><span class="ap-title"><b>' + esc(meta.title) + '</b><span>' + esc(meta.artist) + '</span></span></div>' +
-			'<div class="sv-cols">' + sectionHead(UI.song_editor_section_verse + " 1") + '<div id="sync-lines">' + linesHTML() + '</div></div></div></div>';
+			'<div class="sv-cols">' + sectionHead(UI.song_editor_section_verse + " 1") + '<div id="sync-lines">' + linesHTML() + '</div>' +
+			// The song goes on past the foot of the phone's screen.
+			verses.slice(1).map(function (v, i) { return '<div class="sv-sec">' + sectionHead(UI.song_editor_section_verse + " " + (i + 2)) + v.map(function (l) { return lyricLine(l); }).join("") + '</div>'; }).join("") + '</div></div></div>';
 	}
 	function linesHTML() { return [phoneLine].concat(verses[0].slice(1)).map(lyricLine).join(""); }
 	function saveEdit() {
@@ -1353,6 +1365,86 @@ function qrSVG(text) {
 		imShow(imBar("clear", title, ui("import_review_from", from), true) + '<div class="im-prog"><b id="im-phase" style="font-weight:400">' + phase + '</b><i id="im-barx"' + (count ? "" : ' class="any"') + '></i>' +
 			(count ? '<small id="im-count"></small><span id="im-file"></span>' : "") + '<small>' + UI.import_progress_wait + '</small></div>');
 	}
+	// A song read whole on one page, as the app sets it (SongGridSearch.kt, SectionGrid.kt, SectionPlacement.kt): every
+	// section in one piece, in the fewest columns that hold them, or in more where those fill the page more evenly; the
+	// columns about equally tall, only as wide as their lines, and the room they leave shared out around them. Columns are
+	// 384 to 560 dp wide, or down to 288 dp where only those hold the song and few of its lines wrap there. Says whether the
+	// song fits a page at the text size [ts]; where it does not, its sections are left as they were, to be stepped through.
+	function setWhole(c, ts) {
+		$("im").style.setProperty("--ts", ts);
+		var secs = [].slice.call(c.querySelectorAll(".sv-sec")), u = $("im").clientWidth / (parseFloat(getComputedStyle(screen).getPropertyValue("--logical")) || 1);
+		// The clip's width holds the 12 dp the section names reach out by.
+		var width = c.clientWidth / u, tall = c.clientHeight / u, gap = 16, between = 16 * ts, row = 48 * ts;
+		if (!u || !tall || !secs.length) return false;
+		function measure(w) {
+			c.style.width = w ? "calc(var(--u) * " + w + ")" : "max-content";
+			return secs.map(function (sec) { return (w ? sec.offsetHeight : sec.offsetWidth) / u; });
+		}
+		c.classList.add("measured");
+		var widest = measure(0), lines = secs.map(function (sec) { return sec.querySelectorAll(".ap-line").length; });
+		var flat = secs.map(function (sec) { return sec.offsetHeight / u; }), best = null, before = null, fewest = null;
+		function most(min) { return Math.min(secs.length, Math.max(1, Math.floor((width + gap) / (min * ts + gap)))); }
+		// The song in [n] columns, split where they come closest to equally tall; null where that takes more than the page.
+		function inColumns(n) {
+			var w = Math.min((width - gap * (n - 1)) / n, 560 * ts), heights = measure(w.toFixed(2)), ideal = (heights.reduce(function (a, b) { return a + b + between; }, 0) - between) / n;
+			var costs = [[{ cost: 0, starts: [] }]];
+			for (var k = 1; k <= n; k++) {
+				costs[k] = [];
+				for (var end = k; end <= secs.length - (n - k); end++) {
+					for (var start = end - 1, h = -between; start >= k - 1; start--) {
+						h += heights[start] + between;
+						if (h > tall) break;
+						var from = costs[k - 1][start], cost = from && from.cost + (h - ideal) * (h - ideal);
+						if (from && (!costs[k][end] || cost < costs[k][end].cost)) costs[k][end] = { cost: cost, starts: from.starts.concat(start) };
+					}
+				}
+			}
+			var found = costs[n][secs.length];
+			if (!found) return null;
+			var columns = found.starts.map(function (start, i) {
+				var end = i < n - 1 ? found.starts[i + 1] : secs.length, h = -between, wide = 0;
+				for (var s = start; s < end; s++) { h += heights[s] + between; wide = Math.max(wide, Math.min(w, Math.ceil(widest[s]) + 2)); }
+				return { from: start, to: end, height: h, width: wide };
+			});
+			var filled = columns.reduce(function (sum, col) { return sum + col.width; }, gap * (n - 1)), height = Math.max.apply(null, columns.map(function (col) { return col.height; }));
+			var wraps = heights.map(function (h, i) { return Math.max(0, Math.round((h - flat[i]) / (24 * ts))); });
+			return { columns: columns, height: height, wraps: wraps, uneven: Math.abs(Math.log(filled / width) - Math.log(height / tall)) };
+		}
+		function sum(list) { return list.reduce(function (a, b) { return a + b; }, 0); }
+		for (var n = 1; n <= most(384); n++) {
+			var set = inColumns(n);
+			if (!set) { if (best) break; continue; }
+			if (!best) { best = fewest = before = set; continue; }
+			if (sum(set.wraps) > sum(fewest.wraps) || set.uneven > before.uneven) break;
+			before = set;
+			if (set.uneven < best.uneven - 0.15) best = set;
+		}
+		for (; !best && n <= most(288); n++) {
+			set = inColumns(n);
+			if (set && sum(set.wraps.map(function (w, i) { return Math.min(w, lines[i]); })) * 4 <= sum(lines)) best = set;
+		}
+		c.classList.remove("measured"); c.style.width = "";
+		if (!best) return false;
+		// The room beside the columns is shared out evenly, up to 128 dp between two of them. The room under a column first
+		// widens the gaps between its sections, up to a line's height; what the fullest one then leaves is above and under
+		// them all, a little less of it above.
+		var free = width - sum(best.columns.map(function (col) { return col.width; })), count = best.columns.length;
+		var spares = best.columns.map(function (col) {
+			var spare = tall - col.height, gaps = col.to - col.from - 1;
+			col.extra = Math.min(row, spare / (gaps + 2));
+			return spare - col.extra * gaps;
+		});
+		c.style.setProperty("--gap", clamp(free / (count + 1), gap, 128).toFixed(2));
+		c.style.setProperty("--drop", (Math.min.apply(null, spares) * 0.45).toFixed(2));
+		c.classList.add("set");
+		best.columns.forEach(function (col) {
+			var el = d.createElement("div");
+			el.className = "im-col"; el.style.setProperty("--w", col.width.toFixed(2)); el.style.setProperty("--between", (between + col.extra).toFixed(2));
+			secs.slice(col.from, col.to).forEach(function (sec) { el.appendChild(sec); });
+			c.appendChild(el);
+		});
+		return true;
+	}
 	// A file's song opens as the song screen does, in preview: its sections paged in columns, the dock beside them with the
 	// diagrams of its chords and its tempo, and the Import card where the pages end (ImportPreviewBar.kt).
 	function imPreview(song) {
@@ -1374,8 +1466,8 @@ function qrSVG(text) {
 			'<div class="ap-diagrams">' + diagrams + '</div><div class="ap-chips"><span>' + chips + '</span></div></aside></div>');
 		// A song that takes more than a page at the usual text size is set smaller, down to the app's smallest size
 		// (UserPreferences.MIN_FONT_SCALE), until it fits: a low window then has more of it, and in two columns.
-		var c = $("im-cols"), n = 1;
-		[1, 0.9, 0.8].some(function (ts) {
+		var c = $("im-cols"), n = 1, sizes = [1, 0.9, 0.8];
+		if (!sizes.some(function (ts) { return setWhole(c, ts); })) sizes.some(function (ts) {
 			$("im").style.setProperty("--ts", ts);
 			keepHeads(c);
 			var g = parseFloat(getComputedStyle(c).columnGap) || 0;

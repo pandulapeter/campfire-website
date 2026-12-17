@@ -747,6 +747,11 @@ html, body { overflow-x: clip; }
 .ae-btn .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); }
 .ae-text { margin: calc(var(--u) * 12) 0 0; font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); }
 #ed-auto[hidden] { display: none; }
+.ae-ctls { display: flex; align-items: center; flex-wrap: wrap; gap: calc(var(--u) * 8); margin-top: calc(var(--u) * 12); color: var(--muted); }
+.ae-ctls[hidden] { display: none; }
+.ae-ctls .ae-chip { color: var(--on-background); }
+.ae-ctls > .ic { width: calc(var(--u) * 18); height: calc(var(--u) * 18); margin-inline-start: calc(var(--u) * 12); }
+.ae-side .gb-grid, .ae-side .gb-foot { padding-inline: 0; }
 .ae-plays { margin: calc(var(--u) * 12) 0 0; font: 400 calc(var(--u) * 12)/calc(var(--u) * 16) var(--sans); letter-spacing: 0.03em; color: var(--muted); }
 .ae-plays u { color: var(--primary); }
 .ae-suggest { display: flex; justify-content: space-between; align-items: center; gap: calc(var(--u) * 12); max-width: calc(var(--u) * 640); box-sizing: border-box; min-height: calc(var(--u) * 56); padding: calc(var(--u) * 10) calc(var(--u) * 16); border-radius: calc(var(--u) * 16); background: var(--secondary-container); color: var(--on-secondary-container); font: 400 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); }
@@ -810,6 +815,8 @@ html, body { overflow-x: clip; }
 .sync-screen { --u: calc(100cqw / 440); --ts: 1; container-type: inline-size; position: relative; height: calc(var(--w, 170px) * 1.15); overflow: hidden; border-radius: 17px; background: var(--background); color: var(--on-background); }
 .sync-screen .ap-bar { margin-top: calc(var(--u) * 30); }
 .sync-screen .sv-cols { padding: 0 calc(var(--u) * 20); font-size: calc(var(--u) * 16); line-height: 1.5; letter-spacing: 0.031em; }
+.sync-screen .sv-cols { height: auto; columns: auto; }
+.sync-screen #sync-lines { margin-bottom: calc(var(--u) * 16); }
 .sync-screen .ap-line.fresh b { animation: fresh 1.6s ease-out; }
 @keyframes fresh { from { background: var(--primary-container); } }
 
@@ -832,6 +839,11 @@ html, body { overflow-x: clip; }
 .im-card { position: absolute; left: calc(var(--u) * 8); right: calc(var(--u) * 8); bottom: calc(var(--u) * 8); max-width: calc(var(--u) * 720); margin: 0 auto; display: flex; align-items: center; gap: calc(var(--u) * 12); padding: calc(var(--u) * 12) calc(var(--u) * 16); border-radius: calc(var(--u) * 16); background: var(--secondary-container); color: var(--on-secondary-container); font: 500 calc(var(--u) * 14)/calc(var(--u) * 20) var(--sans); transition: transform 0.3s, opacity 0.3s; }
 /* In a preview the card sits where the pages end, under the song and beside the dock. */
 .im .sv-cols { clip-path: inset(-100vh 0 -100vh -100vw); }
+/* A song that fits the page stands in columns of whole sections, which tour.js measures and places (setWhole). */
+.im .sv-cols.measured { display: block; columns: auto; height: auto; }
+.im .sv-cols.set { display: flex; justify-content: center; align-items: flex-start; gap: calc(var(--u) * var(--gap)); box-sizing: border-box; padding-top: calc(var(--u) * var(--drop)); }
+.im-col { flex: none; width: calc(var(--u) * var(--w)); }
+.im .im-col .sv-sec { margin-bottom: calc(var(--u) * var(--between)); }
 .im .ap-left .im-card { position: static; flex: none; width: calc(100% - var(--u) * 16); margin: 0 auto calc(var(--u) * 8); box-sizing: border-box; }
 .im-card.gone { transform: translateY(120%); opacity: 0; }
 .im-card b { flex: 1; font-weight: 500; }

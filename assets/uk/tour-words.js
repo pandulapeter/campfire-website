@@ -125,6 +125,8 @@ CAMPFIRE.ui = {
 	"style_play": "Відтворити цей стиль",
 	"backing_songs_style_automatic_note": "Для всієї пісні не задано стилю супроводу, тож частини без власного стилю грають автоматичний.",
 	"backing_new_style": "Новий стиль",
+	"backing_chart_replace": "Замінити…",
+	"backing_swing_straight": "Рівно",
 	"print_section_page": "Сторінка",
 	"print_a4": "A4",
 	"print_letter": "Letter",

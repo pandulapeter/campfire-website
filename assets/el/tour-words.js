@@ -123,6 +123,8 @@ CAMPFIRE.ui = {
 	"style_play": "Αναπαραγωγή αυτού του στιλ",
 	"backing_songs_style_automatic_note": "Δεν έχει οριστεί στιλ συνοδείας για όλο το τραγούδι, οπότε τα μέρη χωρίς δικό τους στιλ παίζουν το αυτόματο.",
 	"backing_new_style": "Νέο στιλ",
+	"backing_chart_replace": "Αντικατάσταση…",
+	"backing_swing_straight": "Ίσια",
 	"print_section_page": "Σελίδα",
 	"print_a4": "A4",
 	"print_letter": "Letter",

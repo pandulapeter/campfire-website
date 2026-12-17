@@ -186,6 +186,39 @@ test.describe("on a phone", () => {
 	});
 });
 
+test.describe("on a desktop", () => {
+	test.use(windows.desktop);
+	test("an imported song fills its page evenly, its sections whole", async ({ page }) => {
+		await open(page, "/");
+		await goTo(page, "import");
+		for (const tab of ["doc", "web", "clip", "cho"]) {
+			await page.evaluate(tab => { document.getElementById("im").innerHTML = ""; document.querySelector(`[data-tabs="import"] [data-tab="${tab}"]`).click(); }, tab);
+			await expect.poll(() => page.evaluate(() => {
+				const columns = [...document.querySelectorAll("#im-cols.set > .im-col")];
+				if (columns.length < 2) return "not set in columns";
+				const room = document.getElementById("im-cols").getBoundingClientRect(), boxes = columns.map(c => c.getBoundingClientRect()), counts = columns.map(c => c.children.length);
+				if (Math.max(...counts) - Math.min(...counts) > 1) return `sections shared out ${counts}`;
+				if (Math.abs((boxes[0].left - room.left) - (room.right - boxes.at(-1).right)) > 3) return "not in the middle";
+				const last = Math.max(...[...document.querySelectorAll("#im-cols .ap-line")].map(l => l.getBoundingClientRect().bottom));
+				if (last > room.bottom + 1) return "cut off";
+				return [...document.querySelectorAll("#im-cols .ap-line")].some(l => l.offsetHeight > 2.6 * parseFloat(getComputedStyle(l).fontSize) * 1.5) ? "a line wraps" : "even";
+			}), { message: tab, timeout: 15_000 }).toBe("even");
+		}
+	});
+	test("the editor shows the tracks of the style picked", async ({ page }) => {
+		await open(page, "/");
+		await goTo(page, "editor");
+		await page.evaluate(() => document.querySelector('[data-tabs="editor"] [data-tab="styles"]').click());
+		const tracks = () => page.evaluate(() => document.querySelectorAll("#screen #ed-steps .gb-row").length);
+		await expect.poll(tracks).toBe(3);
+		await expect(page.locator('[data-key="editor"] [data-act="style"]')).toHaveCount(4);
+		for (const [style, count] of [[0, 0], [1, 2], [3, 3]]) {
+			await page.evaluate(style => document.querySelector(`[data-key="editor"] [data-act="style"][data-i="${style}"]`).click(), style);
+			await expect.poll(tracks).toBe(count);
+		}
+	});
+});
+
 for (const name of ["small phone", "phone"]) {
 	test.describe(name, () => {
 		test.use(windows[name]);

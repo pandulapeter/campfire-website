@@ -123,6 +123,8 @@ CAMPFIRE.ui = {
 	"style_play": "E stílus lejátszása",
 	"backing_songs_style_automatic_note": "Az egész dalhoz nincs kíséretstílus beállítva, ezért a saját stílus nélküli részek az automatikusat játsszák.",
 	"backing_new_style": "Új stílus",
+	"backing_chart_replace": "Csere…",
+	"backing_swing_straight": "Egyenes",
 	"print_section_page": "Oldal",
 	"print_a4": "A4",
 	"print_letter": "Letter",

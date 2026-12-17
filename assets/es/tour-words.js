@@ -123,6 +123,8 @@ CAMPFIRE.ui = {
 	"style_play": "Reproducir este estilo",
 	"backing_songs_style_automatic_note": "No hay ningún estilo de acompañamiento para toda la canción, así que las partes sin uno propio tocan el automático.",
 	"backing_new_style": "Estilo nuevo",
+	"backing_chart_replace": "Reemplazar…",
+	"backing_swing_straight": "Recto",
 	"print_section_page": "Página",
 	"print_a4": "A4",
 	"print_letter": "Carta",

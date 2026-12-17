@@ -125,6 +125,8 @@ CAMPFIRE.ui = {
 	"style_play": "Redă acest stil",
 	"backing_songs_style_automatic_note": "Nu este setat niciun stil de acompaniament pentru tot cântecul, așa că părțile fără un stil propriu cântă stilul automat.",
 	"backing_new_style": "Stil nou",
+	"backing_chart_replace": "Înlocuiește…",
+	"backing_swing_straight": "Drept",
 	"print_section_page": "Pagină",
 	"print_a4": "A4",
 	"print_letter": "Letter",

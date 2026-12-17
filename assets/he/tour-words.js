@@ -124,6 +124,8 @@ CAMPFIRE.ui = {
 	"style_play": "לנגן את הסגנון הזה",
 	"backing_songs_style_automatic_note": "לא הוגדר סגנון ליווי לשיר כולו, ולכן חלקים ללא סגנון משלהם מנגנים את הסגנון האוטומטי.",
 	"backing_new_style": "סגנון חדש",
+	"backing_chart_replace": "החלפה…",
+	"backing_swing_straight": "ישר",
 	"print_section_page": "עמוד",
 	"print_a4": "A4",
 	"print_letter": "Letter",

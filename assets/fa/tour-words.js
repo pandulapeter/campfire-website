@@ -123,6 +123,8 @@ CAMPFIRE.ui = {
 	"style_play": "پخش این سبک",
 	"backing_songs_style_automatic_note": "هیچ سبک همراهی‌ای برای کل آهنگ تعیین نشده، پس بخش‌هایی که سبک خودشان را ندارند سبک خودکار را می‌نوازند.",
 	"backing_new_style": "سبک تازه",
+	"backing_chart_replace": "جایگزینی…",
+	"backing_swing_straight": "صاف",
 	"print_section_page": "صفحه",
 	"print_a4": "A4",
 	"print_letter": "Letter",
@@ -148,7 +150,7 @@ CAMPFIRE.ui = {
 	"backing_sung_suggestion_action": "نواختنشان روی %1$s",
 	"style_plays_in": "نواخته در %1$s",
 	"style_songs_plays_in": "سبک همراهی آهنگ · نواخته در %1$s",
-	"print_font_size": "%1$d pt",
+	"print_font_size": "⁦%1$d pt⁩",
 	"print_margin": "%1$d میلی‌متر"
 };
 CAMPFIRE.scaleNames = {

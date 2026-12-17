@@ -123,6 +123,8 @@ CAMPFIRE.ui = {
 	"style_play": "Diesen Stil abspielen",
 	"backing_songs_style_automatic_note": "Für das ganze Lied ist kein Begleitstil festgelegt, daher spielen Teile ohne eigenen Stil den automatischen.",
 	"backing_new_style": "Neuer Stil",
+	"backing_chart_replace": "Ersetzen…",
+	"backing_swing_straight": "Gerade",
 	"print_section_page": "Seite",
 	"print_a4": "A4",
 	"print_letter": "Letter",
