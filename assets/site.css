@@ -217,6 +217,22 @@ html:not([data-mobile]) .for-mobile, html[data-mobile] .for-desktop { display: n
 .all-platforms a::after { content: "↓"; content: "↓" / ""; text-decoration: none; transform: translateY(2px); }
 /* Without a version of its own, the second button already leads to every platform. */
 html:not([data-os]) .all-platforms { display: none; }
+/* A card set apart in the hero, as the app's highlighted cards are, such as the Christmas setlist in December. */
+.seasonal { display: flex; align-items: flex-start; max-width: 30em; margin-top: 32px; border-radius: 16px; background: var(--background); color: var(--on-background); }
+.seasonal[hidden] { display: none; }
+/* A Santa hat hung on its corner, in the same red and white in either theme. */
+.seasonal { position: relative; }
+.seasonal .hat { position: absolute; top: -26px; inset-inline-start: -20px; width: 68px; height: 51px; transform: rotate(-18deg); pointer-events: none; }
+[dir="rtl"] .seasonal .hat { transform: scaleX(-1) rotate(-18deg); }
+.seasonal .hat .top { fill: #D32F2F; }
+.seasonal .hat .fur { fill: #FFFFFF; stroke: #E4DFEA; stroke-width: 1; }
+.seasonal > div { flex: 1; padding-block: 16px; padding-inline: 20px 0; }
+.seasonal h2 { margin: 0 0 4px; font-size: 17px; line-height: 1.35; }
+.seasonal p { margin: 0 0 12px; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.button.outlined { background: none; color: inherit; border: 1px solid currentColor; }
+.seasonal > button { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; margin: 6px; padding: 0; border: 0; border-radius: 20px; background: none; color: var(--muted); cursor: pointer; }
+.seasonal > button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+@media (hover: hover) and (pointer: fine) { .seasonal > button:hover { background: var(--container); color: var(--on-background); } }
 
 /* The screenshots sit in device frames drawn in CSS. Every measurement of a frame is a share of its width (cqw), so
    that a frame keeps its proportions at any size. The bezels are an almost white gray in the light scheme, where dark ones would contrast too much with the paper, and dark in the dark one. A
