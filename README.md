@@ -164,6 +164,10 @@ the browser's cache (GitHub Pages and Cloudflare still keep it for about 10 minu
 fades its line in. A channel the file does not name, or a file that does not arrive, leaves that line hidden. The line
 keeps its room while hidden, so the buttons never change size; without JavaScript no version shows.
 
+The same request decides about the Christmas setlist's card in the hero (`#christmas-card`): `home.js` shows it in December
+only, once at least one channel, the web app included, serves the version in its `since` (6.1.0) or a later one, and until
+the visitor closes it.
+
 The same workflow also writes files under `latest/<platform>/` (`latest/android/5.8.1.json`, …), which the apps ask for at most
 once a day to learn whether they are current. Those requests, with the web app's first check of each day for its current
 build, are counted, in daily totals, as the devices using the app. The site must never ask for

@@ -278,6 +278,8 @@ for (const name of ["phone", "unfolded phone", "desktop"]) {
 		test.use(windows[name]);
 		test("nothing jumps as the page loads and scrolls @chromium", async ({ page }) => {
 			await page.addInitScript(() => {
+				// The Christmas card moves what is below it on purpose.
+				localStorage.setItem("christmas-card-closed", "2026");
 				window.shifts = [];
 				new PerformanceObserver(list => list.getEntries().forEach(entry => { if (!entry.hadRecentInput) window.shifts.push([entry.startTime, entry.value]); })).observe({ type: "layout-shift", buffered: true });
 			});

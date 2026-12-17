@@ -283,6 +283,7 @@
 				</div>
 				<script>if (document.nameNativeLinks) document.nameNativeLinks();</script>
 				<p class="all-platforms"><a href="#download"><span>See all versions</span></a></p>
+				<!-- Shown by home.js, in December and once the app can open the setlist. -->
 				<aside class="seasonal" id="christmas-card" aria-labelledby="christmas-card-title" hidden>
 					<div>
 						<h2 id="christmas-card-title">Christmas by the Campfire</h2>
@@ -291,27 +292,6 @@
 					</div>
 					<button type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
 				</aside>
-				<script>
-					// Shown in December only, as the app's card is, until it is closed.
-					(function () {
-						var card = document.getElementById("christmas-card");
-						try { if (new Date().getMonth() !== 11 || localStorage.getItem("christmas-card-closed")) return; } catch (e) {}
-						card.hidden = false;
-						card.querySelector("button").onclick = function () {
-							try { localStorage.setItem("christmas-card-closed", "2026"); } catch (e) {}
-							if (!card.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { card.hidden = true; return; }
-							// It fades, then the space it took closes, so that what is around it slides into place.
-							this.onclick = null;
-							card.style.overflow = "hidden";
-							card.style.pointerEvents = "none";
-							card.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, easing: "ease-out", fill: "forwards" });
-							card.animate([
-								{ height: card.offsetHeight + "px", marginTop: getComputedStyle(card).marginTop },
-								{ height: "0px", marginTop: "0px" }
-							], { duration: 320, delay: 80, easing: "cubic-bezier(.2, 0, 0, 1)", fill: "both" }).onfinish = function () { card.hidden = true; };
-						};
-					})();
-				</script>
 			</div>
 			<div class="stage" id="stage">
 				<div class="laptop"><div class="lid"><picture class="screen">
@@ -673,6 +653,6 @@
 <script src="assets/tour-staves.js?v=ea64344d"></script>
 <script src="assets/tour-ui.js?v=277d6efb"></script>
 <script src="assets/tour.js?v=a255ed5e"></script>
-<script src="assets/home.js?v=a5589312"></script>
+<script src="assets/home.js?v=8716ab79"></script>
 </body>
 </html>
