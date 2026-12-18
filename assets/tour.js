@@ -300,7 +300,7 @@ function qrSVG(text) {
 		var card = list.querySelector('.ls-card.new');
 		if (card) list.scrollTo({ top: Math.max(0, card.offsetTop - list.clientHeight * 0.35), behavior: reduced.matches ? "auto" : "smooth" });
 		libCount += songs.length; $("lib-count").textContent = libCount;
-		setTimeout(function () { if (card) card.classList.remove("new"); }, 1800);
+		setTimeout(function () { if (card) { card.classList.add("settling"); card.classList.remove("new"); } }, 1800);
 	}
 
 	// ---------- The things songs come in from ----------
