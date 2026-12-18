@@ -2038,7 +2038,12 @@ function qrSVG(text) {
 		var lid = heroFrame.getBoundingClientRect(), box = slot.getBoundingClientRect();
 		var W = parseFloat(device.style.width), H = parseFloat(device.style.height);
 		var left = box.left + box.width / 2 - W / 2, top = box.top + box.height / 2 - H / 2 - Math.max(0, view().tall - innerHeight) / 2, s = lid.width / W, k = 1 - e;
-		device.style.transform = k > 0.001 ? "translate(" + (lid.left - left) * k + "px," + (lid.top - top) * k + "px) scale(" + (s + (1 - s) * e) + ")" : "";
+		// The device grows faster than the column it is headed for comes up the window, so its bottom is held at the line
+		// it ends on, or at the bottom of the hero's tablet while that is still lower, and never leaves the window on its way.
+		var scale = s + (1 - s) * e, dy = (lid.top - top) * k, rest = Math.max(0, morphEnd - scrollY);
+		var over = top + dy + H * scale - Math.max(top - rest + H, lid.top + H * s);
+		if (over > 0) dy -= over;
+		device.style.transform = k > 0.001 || over > 0 ? "translate(" + (lid.left - left) * k + "px," + dy + "px) scale(" + scale + ")" : "";
 	}
 
 	// ---------- Which chapter is being read ----------
