@@ -201,7 +201,7 @@ html:not([data-mobile]) .for-mobile, html[data-mobile] .for-desktop { display: n
 .cue span { color: var(--muted); font-weight: 400; }
 
 /* The hero stands on a band across the whole window, drawn by a shadow beyond its sides that is cut to its height. */
-.hero { display: grid; grid-template-columns: 9fr 10fr; gap: 32px; align-items: center; padding: 64px 0 72px; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+.hero { display: grid; grid-template-columns: 9fr 10fr; gap: 32px; align-items: center; padding: 44px 0 72px; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
 /* The cue runs above both columns, where every language has room for it on one line, 14px above the heading. */
 .hero > .cue { grid-column: 1 / -1; margin-bottom: -18px; }
 /* The copy starts right under the cue, however much taller the devices beside it are. */
