@@ -202,10 +202,19 @@ html:not([data-mobile]) .for-mobile, html[data-mobile] .for-desktop { display: n
 
 /* The hero stands on a band across the whole window, drawn by a shadow beyond its sides that is cut to its height. */
 .hero { display: grid; grid-template-columns: 9fr 10fr; gap: 32px; align-items: center; padding: 44px 0 72px; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
-/* The cue runs above both columns, where every language has room for it on one line, 14px above the heading. */
+/* The cue runs 14px above the heading, past the copy's column where it needs to. */
 .hero > .cue { grid-column: 1 / -1; margin-bottom: -18px; }
 /* The copy starts right under the cue, however much taller the devices beside it are. */
 .hero > .cue + div { align-self: start; }
+/* Beside the copy, the devices start level with the cue, which breaks into two lines rather than come within 16px of the
+   laptop's lid: the lid begins 14.4% into the stage. */
+@media (min-width: 861px) {
+	.hero { grid-template-rows: auto 1fr; }
+	.hero > .cue { grid-row: 1; max-width: calc(100% - (100% - 32px) * 10 / 19 * 0.856 - 16px); }
+	.hero > .cue + div { grid-row: 2; }
+	.hero > .stage { grid-area: 1 / 2 / span 2; align-self: start; }
+}
+@media (min-width: 1280px) { .hero > .cue { max-width: calc(100% - (100% - 32px) * 10 / 19 * 0.856 - 2px); } }
 .hero h1 { font-size: clamp(36px, 5.2vw, 58px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 24px; }
 /* Persian's letters reach higher and lower than Latin ones, and would touch between lines set this close. */
 .hero h1:lang(fa) { line-height: 1.2; }
