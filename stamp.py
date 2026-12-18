@@ -34,7 +34,11 @@ def stamped(page, text):
 		target = target.resolve()
 		if not target.is_file() or root / "assets" not in target.parents:
 			return match[0]
-		return path + "?v=" + hashlib.sha256(target.read_bytes()).hexdigest()[:8]
+		# A text file is hashed as the repository holds it, whatever line endings Git gave it on this computer.
+		content = target.read_bytes()
+		if target.suffix in (".css", ".js", ".svg"):
+			content = content.replace(b"\r\n", b"\n")
+		return path + "?v=" + hashlib.sha256(content).hexdigest()[:8]
 	if page.suffix == ".css":
 		# Only what a stylesheet loads, not the files its comments name.
 		return re.sub(r'url\("[^"]*"\)', lambda url: link.sub(replace, url[0]), text)

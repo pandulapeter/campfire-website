@@ -9,7 +9,8 @@ pages="assets/site.css assets/tour.css index.html support/index.html support/bac
 languages="cs de el es fa fr he hu it nl pl pt ro sk uk"
 unstaged=$(git diff --name-only -- $pages i18n)
 before=$(for page in $pages; do echo "$page $(git hash-object "$page")"; done)
-python3 stamp.py > /dev/null || exit 1
+# In UTF-8 whatever the computer's own encoding is, as Windows' is not.
+PYTHONUTF8=1 python3 stamp.py > /dev/null || exit 1
 blocked=""
 for page in $pages; do
 	printf '%s\n' "$before" | grep -qxF "$page $(git hash-object "$page")" && continue
