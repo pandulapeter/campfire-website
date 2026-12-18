@@ -174,9 +174,10 @@ any of them: `/latest/versions.json` is the only file under `latest/` it may req
 
 The band under the hero (`#christmas-band`) offers the Christmas setlist. It is hidden in the page, and a line of script
 right after it shows it in December, before the page is first drawn, so that nothing moves. Its words stay on the side of
-the tour's copy, so that the device coming down from the hero only ever crosses its painting. Both paintings are in the
-public domain and are covers of songs in the setlist: George Henry Durrie's Winter in the Country
-(`assets/christmas-sleigh.webp`), and on phones Viggo Johansen's Glade jul (`assets/christmas-tree.webp`), brightened.
+the tour's copy, so that the device coming down from the hero only ever crosses its painting. The painting, Viggo
+Johansen's Glade jul, is in the public domain and is the cover of Silent Night in the setlist. It is brightened, and cut
+twice: a wide strip for larger screens (`assets/christmas-tree-wide.webp`), and most of it for phones
+(`assets/christmas-tree.webp`).
 
 ## The tour's sheet music
 
