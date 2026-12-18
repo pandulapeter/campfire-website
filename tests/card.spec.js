@@ -1,4 +1,4 @@
-// The Christmas setlist's card in the hero: in December only, once a channel serves 6.1.0, until it is closed.
+// The Christmas setlist's card at the bottom of the window: in December only, once a channel serves 6.1.0, until it is closed.
 import { test, expect, open, windows } from "./site.js";
 
 const serve = async (page, versions, date = "2026-12-17T12:00:00") => {
@@ -36,44 +36,23 @@ test("the card closes and stays closed", async ({ page }) => {
 	await expect(card).toBeHidden();
 });
 
-test("the card waits for a visitor already past it to come back up", async ({ page }) => {
-	await page.addInitScript(() => addEventListener("load", () => scrollTo({ top: 3000, behavior: "instant" })));
-	const card = await serve(page, { web: "6.1.0" });
-	expect(await page.evaluate(() => scrollY)).toBeGreaterThan(2000);
-	await expect(card).toBeHidden();
-	await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
-	await expect(card).toBeVisible();
-});
-
 // The score Google gives for how much a page jumps about, as in tour.spec.js, wherever the visitor is as the card opens.
 for (const name of Object.keys(windows)) test.describe(name, () => {
 	test.use(windows[name]);
-	for (const scrolled of [0, 0.25, 0.5, 1]) test(`the card opens without the page jumping, ${scrolled} windows down @chromium`, async ({ page }) => {
+	for (const scrolled of [0, 0.25, 0.5, 1]) test(`the card floats in the bottom middle without moving the page, ${scrolled} windows down @chromium`, async ({ page }) => {
 		await page.addInitScript(scrolled => {
 			window.shifted = 0;
 			new PerformanceObserver(list => list.getEntries().forEach(entry => { if (!entry.hadRecentInput) window.shifted += entry.value; })).observe({ type: "layout-shift", buffered: true });
 			addEventListener("load", () => scrollTo({ top: innerHeight * scrolled, behavior: "instant" }));
 		}, scrolled);
 		const card = await serve(page, { web: "6.1.0" });
-		await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
 		await expect(card).toBeVisible();
 		await page.waitForTimeout(1000);
+		const { box, width, height } = await card.evaluate(element => ({ box: element.getBoundingClientRect().toJSON(), width: document.documentElement.clientWidth, height: innerHeight }));
+		expect(Math.abs((box.left + box.right) / 2 - width / 2)).toBeLessThan(1);
+		expect(height - box.bottom).toBeCloseTo(16, 0);
+		expect(box.left).toBeGreaterThanOrEqual(16);
+		expect(box.top).toBeGreaterThan(0);
 		expect(await page.evaluate(() => window.shifted)).toBeLessThan(0.1);
 	});
-});
-
-test("the card opens at once, then slows into place", async ({ page }) => {
-	await page.addInitScript(() => {
-		window.heights = [];
-		(function watch() {
-			const card = document.getElementById("christmas-card");
-			if (card && !card.hidden) window.heights.push(card.offsetHeight);
-			requestAnimationFrame(watch);
-		})();
-	});
-	await serve(page, { web: "6.1.0" });
-	const heights = await page.evaluate(() => window.heights);
-	const full = heights.at(-1);
-	expect(heights[0]).toBeLessThan(full / 2);
-	expect(heights.filter(height => height > full / 2 && height < full).length).toBeGreaterThan(heights.filter(height => height <= full / 2).length);
 });

@@ -41,7 +41,7 @@ channelVersions.then(function (versions) {
 	});
 });
 
-// The Christmas setlist's card in the hero, shown in December only, as the app's card is, once any channel serves a
+// The Christmas setlist's card, floating at the bottom of the window, shown in December only, as the app's card is, once any channel serves a
 // version that has it, until it is closed.
 (function () {
 	var card = document.getElementById("christmas-card");
@@ -57,38 +57,21 @@ channelVersions.then(function (versions) {
 		return true;
 	}
 
-	// The card fades while the space it takes opens or closes, so that what is around it slides into place.
+	// The card fades as it slides up from the bottom of the window, or back down.
 	function animate(opening, done) {
 		if (!card.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) { done(); return; }
-		var fade = [{ opacity: 1 }, { opacity: 0 }];
-		var space = [{ height: card.offsetHeight + "px", marginTop: getComputedStyle(card).marginTop }, { height: "0px", marginTop: "0px" }];
-		if (opening) { fade.reverse(); space.reverse(); }
-		card.style.overflow = "hidden";
-		fade = card.animate(fade, { duration: 180, delay: opening ? 140 : 0, easing: "ease-out", fill: "both" });
-		space = card.animate(space, { duration: 320, delay: opening ? 0 : 80, easing: "cubic-bezier(.2, 0, 0, 1)", fill: "both" });
-		space.onfinish = function () {
-			done();
-			fade.cancel();
-			space.cancel();
-			card.style.overflow = "";
-		};
+		var frames = [{ opacity: 0, transform: "translateY(32px)" }, { opacity: 1, transform: "none" }];
+		if (!opening) frames.reverse();
+		card.animate(frames, { duration: opening ? 320 : 180, easing: "cubic-bezier(.2, 0, 0, 1)" }).onfinish = done;
 	}
 
 	channelVersions.then(function (versions) {
 		if (!Object.keys(versions).some(function (channel) { return recentEnough(versions[channel]); })) return;
-		// Once the page has settled and is not being scrolled, so that its opening is seen and the tour's device has landed
-		// on the hero. Only at the top of the page, where it moves little of what is in view, or below what is in view: a
-		// visitor in between gets it on coming back up.
-		var pause;
-		function wait() { clearTimeout(pause); pause = setTimeout(open, 1000); }
-		function open() {
-			if (scrollY > 24 && card.parentElement.getBoundingClientRect().bottom < innerHeight) return;
-			removeEventListener("scroll", wait);
+		// Once the page has settled, so that its coming in is seen.
+		setTimeout(function () {
 			card.hidden = false;
 			animate(true, function () {});
-		}
-		addEventListener("scroll", wait, { passive: true });
-		wait();
+		}, 1000);
 		card.querySelector("button").onclick = function () {
 			this.onclick = null;
 			card.style.pointerEvents = "none";
