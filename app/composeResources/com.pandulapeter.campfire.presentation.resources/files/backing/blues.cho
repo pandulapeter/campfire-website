@@ -4,4 +4,5 @@
 {x_campfire_track: hat:    x . x x . x x . x x . x}
 {x_campfire_track: bass:   R . 3 5 . 6 7 . 6 5 . 3}
 {x_campfire_track: guitar: 5 . 5 6 . 6 5 . 5 6 . 6}
+{x_campfire_track: guitar: R . R R . R R . R R . R}
 {x_campfire_end_of_style}
