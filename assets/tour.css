@@ -684,8 +684,9 @@ html, body { overflow-x: clip; }
 /* A song that has just arrived is lit, and only that one fades back: a transition on every card would start anew on each
    of them at every frame of the page's change of colors. The cards out of sight are left out of that work altogether. */
 .ls-card.new { background: var(--primary-container); }
-/* Nor is any of the list worked on under the hero's screenshot, where each row keeps its place and its height. */
-.device.landing .ls-list > * { content-visibility: hidden; }
+/* Nor is any of the list worked on under the hero's screenshot. It is left out as a whole: left out one by one, the rows
+   can count as jumping into place while the page loads, and the list itself would lose how far it was scrolled. */
+.device.landing .lib-main { content-visibility: hidden; }
 .ls-card.settling { transition: background-color 1s; }
 .ls-top { display: flex; align-items: center; min-height: calc(var(--u) * 42); }
 .ls-cover { flex: none; width: calc(var(--u) * 42); height: calc(var(--u) * 42); margin-inline-end: calc(var(--u) * 12); border-radius: calc(var(--u) * 8); overflow: hidden; background: var(--container-highest); }
