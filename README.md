@@ -36,7 +36,7 @@ tour-sound/           the two Kotlin files tour-sound.sh runs inside a worktree 
 s/index.html          the landing page of a shared song or setlist link, see Shared links
 shared/               the zips the site offers everyone itself, see Shared links
 shared.json           the short address of each of those zips and the long link it leads to, see Shared links
-share.py              writes the page of every short address in shared.json, such as christmas-2026/index.html
+share.py              writes the page of every short address in shared.json, such as christmas/index.html
 .well-known/          assetlinks.json and apple-app-site-association, which let the Android and iOS apps open those links
 assets/site.css       the one stylesheet every page shares
 assets/home.js        the placeholder of a hero screenshot that is missing, and the versions of the download section
@@ -244,10 +244,11 @@ of its own are in the page.
 ### Zips the site offers itself
 
 A setlist or song the site offers everyone has one name, used everywhere: lowercase letters, digits, and hyphens, such as
-`christmas-2026`. To add one:
+`christmas`. To add one:
 
 1. Put the zip in `shared/<name>.zip`, laid out as the app's own shared copy: the songs and the setlist's JSON at its
-   root, the pictures under `images/`.
+   root, the pictures under `images/`. A setlist offered year after year is dated without a year (`"date": "--12-24"`),
+   which the app reads as the next such day, so neither the zip nor its name ever needs a new year.
 2. Add `<name>` to `shared.json` with its `link`, `https://campfire-songbook.com/s/#2.site.<song or setlist>.<name>.<percent-encoded title>`,
    and a `description` for link previews.
 3. Commit. `stamp.py` runs `share.py`, which checks the link and writes the page of the short address,

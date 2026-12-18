@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # Writes the page of every short address in shared.json: a page that leads to the address's long link, with a link
-# preview of its own. An address is the name of its zip in shared/, so campfire-songbook.com/christmas-2026/ is
-# shared/christmas-2026.zip. It removes the page of an address no longer listed, and stops at a link the app or the
+# preview of its own. An address is the name of its zip in shared/, so campfire-songbook.com/christmas/ is
+# shared/christmas.zip. It removes the page of an address no longer listed, and stops at a link the app or the
 # landing page would not read. stamp.py runs it before every commit.
 import html
 import json

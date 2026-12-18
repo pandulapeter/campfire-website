@@ -92,7 +92,7 @@ channelVersions.then(function (versions) {
 		card.querySelector("button").onclick = function () {
 			this.onclick = null;
 			card.style.pointerEvents = "none";
-			try { localStorage.setItem("christmas-card-closed", "2026"); } catch (e) {}
+			try { localStorage.setItem("christmas-card-closed", "1"); } catch (e) {}
 			animate(false, function () { card.hidden = true; });
 		};
 	});
