@@ -575,7 +575,6 @@
 	"The chart is a list of named sections of bars, each with its own style. <em>Replace…</em> takes a common chord progression, such as the 12-bar blues, or the chart of a song in your library, the sections you check; one in another time signature is listed, but can be taken only once you change it.": "Акорди – це список названих частин із тактів, кожна зі своїм стилем. <em>Замінити…</em> бере поширену послідовність акордів, як-от 12-тактовий блюз, або акорди пісні з твоєї бібліотеки, ті частини, які ти позначиш; пісня в іншому розмірі є в списку, але взяти її можна, лише коли ти його зміниш.",
 	"<em>Save as new style…</em> keeps the style in your library, and <em>Save as song…</em> starts a song from it. <em>Read only</em> leaves them out.": "<em>Зберегти як новий стиль…</em> зберігає стиль у твоїй бібліотеці, а <em>Зберегти як пісню…</em> починає з нього пісню. У режимі <em>Лише читання</em> їх немає.",
 	"Christmas by the Campfire": "Christmas by the Campfire",
-	"Eight classic carols with lyrics, chords, and backing, free to download.": "Вісім класичних різдвяних пісень англійською з текстом, акордами та акомпанементом, можна завантажити безкоштовно.",
-	"Get the setlist": "Отримати сетлист",
-	"Close": "Закрити"
+	"Eight classic carols with lyrics, chords, and backing.": "Вісім класичних різдвяних пісень англійською з текстом, акордами та акомпанементом.",
+	"Get the free setlist": "Отримати сетлист безкоштовно"
 }

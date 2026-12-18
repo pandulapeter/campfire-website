@@ -217,17 +217,32 @@ html:not([data-mobile]) .for-mobile, html[data-mobile] .for-desktop { display: n
 .all-platforms a::after { content: "↓"; content: "↓" / ""; text-decoration: none; transform: translateY(2px); }
 /* Without a version of its own, the second button already leads to every platform. */
 html:not([data-os]) .all-platforms { display: none; }
-/* A card floating over the page at the bottom of the window, in its middle, such as the Christmas setlist in December. The
-   header and its menu stay above it. */
-.seasonal { display: flex; align-items: flex-start; position: fixed; z-index: 90; inset-inline: 16px; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); max-width: 30em; margin: 0 auto; border-radius: 16px; background: var(--container-low); border: 1px solid var(--outline-variant); box-shadow: 0 8px 24px rgb(0 0 0 / 0.16); color: var(--on-background); }
+/* A band across the whole window under the hero, such as the Christmas setlist's in December, the same in both schemes. Its
+   words keep to the side of the tour's copy, where the device coming down from the hero never crosses them; a painting,
+   fading into the band, takes the rest. */
+.seasonal { position: relative; isolation: isolate; color: #FBF4E4; }
 .seasonal[hidden] { display: none; }
-.seasonal > div { flex: 1; padding-block: 16px; padding-inline: 20px 0; }
-.seasonal h2 { margin: 0 0 4px; font-size: 17px; line-height: 1.35; }
-.seasonal p { margin: 0 0 12px; font-size: 15px; line-height: 1.45; color: var(--muted); }
-.button.outlined { background: none; color: inherit; border: 1px solid currentColor; }
-.seasonal > button { flex-shrink: 0; display: grid; place-items: center; width: 40px; height: 40px; margin: 6px; padding: 0; border: 0; border-radius: 20px; background: none; color: var(--muted); cursor: pointer; }
-.seasonal > button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-@media (hover: hover) and (pointer: fine) { .seasonal > button:hover { background: var(--container); color: var(--on-background); } }
+.seasonal::before { content: ""; position: absolute; z-index: -2; inset: 0 -100vmax; background: #17352C; }
+.seasonal picture { --fade: 200px; position: absolute; z-index: -1; inset-block: 0; inset-inline: 40% calc((min(1080px, 100vw) - 100vw) / 2 - 24px); -webkit-mask: linear-gradient(90deg, transparent, #000 var(--fade)); mask: linear-gradient(90deg, transparent, #000 var(--fade)); }
+[dir="rtl"] .seasonal picture { -webkit-mask-image: linear-gradient(-90deg, transparent, #000 var(--fade)); mask-image: linear-gradient(-90deg, transparent, #000 var(--fade)); }
+.seasonal img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 80%; }
+.seasonal > div { width: min(45%, 440px); padding: 18px 0 20px; }
+.seasonal h2 { margin: 0 0 2px; font-size: 20px; }
+.seasonal p { margin: 0 0 12px; font-size: 15px; line-height: 1.4; color: #C9D6CC; }
+.seasonal .button { background: #F2CD80; color: #2A1D05; }
+.seasonal a:focus-visible { outline-color: #FBF4E4; }
+@media (max-width: 860px) {
+	.seasonal > div { width: 50%; }
+	.seasonal picture { inset-inline-start: 48%; }
+}
+@media (max-width: 600px) {
+	.seasonal > div { width: 62%; }
+	.seasonal picture { --fade: 75%; inset-inline-end: -16px; }
+	.seasonal img { object-position: 50% 42%; }
+	[dir="rtl"] .seasonal img { object-position: 90% 42%; }
+	.seasonal h2 { font-size: 18px; white-space: nowrap; }
+	.seasonal p { font-size: 14px; }
+}
 
 /* The screenshots sit in device frames drawn in CSS. Every measurement of a frame is a share of its width (cqw), so
    that a frame keeps its proportions at any size. The bezels are an almost white gray in the light scheme, where dark ones would contrast too much with the paper, and dark in the dark one. A

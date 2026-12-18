@@ -167,7 +167,7 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=0fdb3f86">
+	<link rel="stylesheet" href="../assets/site.css?v=b4677ed1">
 	<link rel="stylesheet" href="../assets/tour.css?v=d69027a5">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
@@ -299,6 +299,19 @@
 				</picture></div></div>
 			</div>
 		</div>
+		<!-- The Christmas setlist, shown in December, before the page is first drawn so that nothing moves. -->
+		<aside class="seasonal" id="christmas-band" aria-labelledby="christmas-band-title" hidden>
+			<picture>
+				<source srcset="../assets/christmas-tree.webp?v=69cd9aa7" media="(max-width: 600px)" width="800" height="651">
+				<img src="../assets/christmas-sleigh.webp?v=69dfa369" width="2000" height="459" loading="lazy" alt="">
+			</picture>
+			<div>
+				<h2 id="christmas-band-title">Christmas by the Campfire</h2>
+				<p>Huit chants de Noël classiques en anglais avec paroles, accords et accompagnement.</p>
+				<a class="button small" href="../christmas/">Obtenir la setlist gratuite</a>
+			</div>
+		</aside>
+		<script>if (new Date().getMonth() === 11) document.getElementById("christmas-band").hidden = false;</script>
 		<div class="tour" id="tour">
 			<div class="device-col" id="device-col">
 				<div class="device-slot" id="device-slot">
@@ -554,16 +567,6 @@
 		</div>
 	</main>
 
-	<!-- Shown by home.js, in December and once the app can open the setlist. -->
-	<aside class="seasonal" id="christmas-card" aria-labelledby="christmas-card-title" hidden>
-		<div>
-			<h2 id="christmas-card-title">Christmas by the Campfire</h2>
-			<p>Huit chants de Noël classiques en anglais avec paroles, accords et accompagnement, à télécharger gratuitement.</p>
-			<a class="button small outlined" href="../christmas/">Obtenir la setlist</a>
-		</div>
-		<button type="button" aria-label="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-	</aside>
-
 	<footer class="site-footer">
 		<div class="coffee">
 			<a href="https://pandulapeter.com" target="_blank" rel="noopener" aria-label="Le site de Péter Pandula"><img src="../assets/peter.webp?v=70634f3d" width="480" height="480" loading="lazy" alt="Péter jouant de la guitare électrique sur scène."></a>
@@ -654,6 +657,6 @@
 <script src="../assets/tour-staves.js?v=ea64344d"></script>
 <script src="../assets/tour-ui.js?v=277d6efb"></script>
 <script src="../assets/tour.js?v=e3f717c1"></script>
-<script src="../assets/home.js?v=3988f48b"></script>
+<script src="../assets/home.js?v=2687f926"></script>
 </body>
 </html>

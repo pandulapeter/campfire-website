@@ -165,14 +165,18 @@ the browser's cache (GitHub Pages and Cloudflare still keep it for about 10 minu
 fades its line in. A channel the file does not name, or a file that does not arrive, leaves that line hidden. The line
 keeps its room while hidden, so the buttons never change size; without JavaScript no version shows.
 
-The same request decides about the Christmas setlist's card (`#christmas-card`): `home.js` shows it in December only,
-once at least one channel, the web app included, serves the version in its `since` (6.1.0) or a later one, and until the
-visitor closes it. It floats over the page at the bottom of the window, in its middle, so it never moves the content.
-
 The same workflow also writes files under `latest/<platform>/` (`latest/android/5.8.1.json`, …), which the apps ask for at most
 once a day to learn whether they are current. Those requests, with the web app's first check of each day for its current
 build, are counted, in daily totals, as the devices using the app. The site must never ask for
 any of them: `/latest/versions.json` is the only file under `latest/` it may request.
+
+## The Christmas band
+
+The band under the hero (`#christmas-band`) offers the Christmas setlist. It is hidden in the page, and a line of script
+right after it shows it in December, before the page is first drawn, so that nothing moves. Its words stay on the side of
+the tour's copy, so that the device coming down from the hero only ever crosses its painting. Both paintings are in the
+public domain and are covers of songs in the setlist: George Henry Durrie's Winter in the Country
+(`assets/christmas-sleigh.webp`), and on phones Viggo Johansen's Glade jul (`assets/christmas-tree.webp`), brightened.
 
 ## The tour's sheet music
 

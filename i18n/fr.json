@@ -575,7 +575,6 @@
 	"The chart is a list of named sections of bars, each with its own style. <em>Replace…</em> takes a common chord progression, such as the 12-bar blues, or the chart of a song in your library, the sections you check; one in another time signature is listed, but can be taken only once you change it.": "La grille d’accords est une liste de sections nommées, faites de mesures, chacune avec son propre style. <em>Remplacer…</em> reprend une suite d’accords courante, comme le blues de 12 mesures, ou la grille d’accords d’une chanson de ta bibliothèque, avec les sections que tu coches ; une grille dans une autre signature rythmique est listée, mais ne peut être reprise qu’une fois que tu l’as changée.",
 	"<em>Save as new style…</em> keeps the style in your library, and <em>Save as song…</em> starts a song from it. <em>Read only</em> leaves them out.": "<em>Enregistrer comme nouveau style…</em> garde le style dans ta bibliothèque, et <em>Enregistrer comme chanson…</em> en fait le point de départ d’une chanson. <em>Lecture seule</em> les masque.",
 	"Christmas by the Campfire": "Christmas by the Campfire",
-	"Eight classic carols with lyrics, chords, and backing, free to download.": "Huit chants de Noël classiques en anglais avec paroles, accords et accompagnement, à télécharger gratuitement.",
-	"Get the setlist": "Obtenir la setlist",
-	"Close": "Fermer"
+	"Eight classic carols with lyrics, chords, and backing.": "Huit chants de Noël classiques en anglais avec paroles, accords et accompagnement.",
+	"Get the free setlist": "Obtenir la setlist gratuite"
 }

@@ -575,7 +575,6 @@
 	"The chart is a list of named sections of bars, each with its own style. <em>Replace…</em> takes a common chord progression, such as the 12-bar blues, or the chart of a song in your library, the sections you check; one in another time signature is listed, but can be taken only once you change it.": "Rozpis akordov je zoznam pomenovaných častí zložených z taktov, každá s vlastným štýlom. <em>Nahradiť…</em> prevezme bežný akordový postup, napríklad dvanásťtaktové blues, alebo rozpis akordov piesne z tvojej knižnice, a to časti, ktoré zaškrtneš; pieseň v inom taktovom označení je v zozname tiež, ale prevziať ju možno až potom, čo ho zmeníš.",
 	"<em>Save as new style…</em> keeps the style in your library, and <em>Save as song…</em> starts a song from it. <em>Read only</em> leaves them out.": "<em>Uložiť ako nový štýl…</em> uloží štýl do tvojej knižnice a <em>Uložiť ako pieseň…</em> z neho založí pieseň. V režime <em>Len na čítanie</em> tieto voľby chýbajú.",
 	"Christmas by the Campfire": "Christmas by the Campfire",
-	"Eight classic carols with lyrics, chords, and backing, free to download.": "Osem klasických kolied v angličtine s textom, akordmi a sprievodom, zadarmo na stiahnutie.",
-	"Get the setlist": "Získať setlist",
-	"Close": "Zavrieť"
+	"Eight classic carols with lyrics, chords, and backing.": "Osem klasických kolied v angličtine s textom, akordmi a sprievodom.",
+	"Get the free setlist": "Získať setlist zadarmo"
 }

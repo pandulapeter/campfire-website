@@ -575,7 +575,6 @@
 	"The chart is a list of named sections of bars, each with its own style. <em>Replace…</em> takes a common chord progression, such as the 12-bar blues, or the chart of a song in your library, the sections you check; one in another time signature is listed, but can be taken only once you change it.": "Akordy to lista nazwanych sekcji z taktami, każda z własnym stylem. <em>Zastąp…</em> bierze popularną progresję akordów, na przykład 12-taktowego bluesa, albo akordy piosenki z twojej biblioteki, z zaznaczonych przez ciebie sekcji; te w innym metrum są na liście, ale można je wziąć dopiero po zmianie metrum.",
 	"<em>Save as new style…</em> keeps the style in your library, and <em>Save as song…</em> starts a song from it. <em>Read only</em> leaves them out.": "<em>Zapisz jako nowy styl…</em> zachowuje styl w twojej bibliotece, a <em>Zapisz jako piosenkę…</em> zaczyna od niego piosenkę. Tryb <em>Tylko do odczytu</em> je ukrywa.",
 	"Christmas by the Campfire": "Christmas by the Campfire",
-	"Eight classic carols with lyrics, chords, and backing, free to download.": "Osiem klasycznych kolęd po angielsku z tekstem, akordami i podkładem, do pobrania za darmo.",
-	"Get the setlist": "Pobierz setlistę",
-	"Close": "Zamknij"
+	"Eight classic carols with lyrics, chords, and backing.": "Osiem klasycznych kolęd po angielsku z tekstem, akordami i podkładem.",
+	"Get the free setlist": "Pobierz setlistę za darmo"
 }

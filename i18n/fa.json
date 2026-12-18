@@ -575,7 +575,6 @@
 	"The chart is a list of named sections of bars, each with its own style. <em>Replace…</em> takes a common chord progression, such as the 12-bar blues, or the chart of a song in your library, the sections you check; one in another time signature is listed, but can be taken only once you change it.": "چارت فهرستی از بخش‌های نام‌دار است که هر کدام میزان‌ها و سبک خودش را دارد. <em>جایگزینی…</em> یک توالی آکورد رایج، مثل بلوز 12 میزانی، یا چارت یکی از آهنگ‌های کتابخانه‌تان را به‌جای آن می‌گذارد، با بخش‌هایی که علامت می‌زنید؛ آهنگی با میزان‌نمای متفاوت هم در فهرست هست، اما تا میزان‌نما را تغییر ندهید نمی‌توانید آن را بیاورید.",
 	"<em>Save as new style…</em> keeps the style in your library, and <em>Save as song…</em> starts a song from it. <em>Read only</em> leaves them out.": "<em>ذخیره به‌عنوان سبک تازه…</em> سبک را در کتابخانه‌تان نگه می‌دارد و <em>ذخیره به‌عنوان آهنگ…</em> آهنگی تازه را با آن آغاز می‌کند. در حالت <em>فقط خواندنی</em> این دو گزینه نیستند.",
 	"Christmas by the Campfire": "Christmas by the Campfire",
-	"Eight classic carols with lyrics, chords, and backing, free to download.": "هشت سرود کلاسیک کریسمس به زبان انگلیسی با متن، آکورد و همراهی، با دریافت رایگان.",
-	"Get the setlist": "دریافت فهرست اجرا",
-	"Close": "بستن"
+	"Eight classic carols with lyrics, chords, and backing.": "هشت سرود کلاسیک کریسمس به زبان انگلیسی با متن، آکورد و همراهی.",
+	"Get the free setlist": "دریافت رایگان فهرست اجرا"
 }
