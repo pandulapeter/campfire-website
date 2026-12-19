@@ -1,7 +1,7 @@
 {
 	"android": {"version": "6.1.0"},
 	"ios": {"version": "6.0.0"},
-	"macos": {"version": "6.0.0"},
+	"macos": {"version": "6.1.0"},
 	"windows": {"version": "6.1.0"},
 	"linux": {"version": "6.1.0"},
 	"web": {"version": "6.1.0"}
