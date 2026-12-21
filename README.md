@@ -238,7 +238,7 @@ fetches nothing. It shows the title as text and offers the ways to open the link
 language picked in the site's picker or else the first of the browser's languages the site has, with its texts for
 every language in the page. Two cards come first, in the order the rest of the site uses: the app at
 `campfire://s/<payload>` (on Android an `intent://` address that falls back to Play with the link in the install
-referrer) and the web app at `/app/#<payload>`. A line under them links to the system's store listing (on iOS and iPadOS
+referrer; in the browser inside another app that address is the `https` form with the payload after a `#` of its own, since Facebook adds `?fbclid=…` to it, which the app takes before a fragment but not in a `campfire://` payload) and the web app at `/app/#<payload>`. A line under them links to the system's store listing (on iOS and iPadOS
 copying the link first, for the app's first launch), then come the file's direct download and a link to the home page. A Google Drive file is downloaded with an API key,
 `googleDriveKey` in the page: the "Campfire Links" project's "Campfire website links", which Google accepts only for the
 Drive API and from `https://campfire-songbook.com/*` (the browser's referrer), so a copy of it works nowhere else.

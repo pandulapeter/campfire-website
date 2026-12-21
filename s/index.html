@@ -740,7 +740,12 @@
 		// install, through the referrer (encoded once, then once more as part of the fallback's own address).
 		var scheme = "campfire://s/" + link.payload;
 		var play = native.android + "&referrer=" + encodeURIComponent("campfire_link=" + link.payload);
-		var intent = "intent://s/" + link.payload + "#Intent;scheme=campfire;package=com.pandulapeter.campfire;S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+		var intentEnd = ";package=com.pandulapeter.campfire;S.browser_fallback_url=" + encodeURIComponent(play) + ";end";
+		var intent = "intent://s/" + link.payload + "#Intent;scheme=campfire" + intentEnd;
+		// Facebook's browser adds ?fbclid=… to the address it opens, which the app reads as part of a campfire://
+		// payload and so finds no link in it. The https form takes a query before its fragment, and Android reads an
+		// intent:// address up to its last #, so there the payload stays in a fragment of its own.
+		if (inAppBrowser) intent = "intent://campfire-songbook.com/s/#" + link.payload + "#Intent;scheme=https" + intentEnd;
 		var landing = "https://campfire-songbook.com/s/#" + link.payload;
 
 		choices(
