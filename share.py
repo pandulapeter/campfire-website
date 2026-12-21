@@ -16,6 +16,8 @@ marker = "<!-- Written by share.py from shared.json. -->"
 # The website's links in ShareLinks.kt (data/model/…/share in the app's repository); keep the two in step.
 grammar = re.compile(r"https://campfire-songbook\.com/s/#2\.site\.(song|setlist)\.([a-z0-9][a-z0-9-]{0,63})\.((?:[A-Za-z0-9_~-]|%[0-9A-Fa-f]{2})*)")
 max_title_bytes = 120
+# The link preview of an address with no image of its own in shared.json.
+default_image = {"file": "og-image.jpg", "alt": "Campfire running on a laptop and a phone"}
 
 template = """<!doctype html>
 <html lang="en">
@@ -34,10 +36,10 @@ template = """<!doctype html>
 	<meta property="og:url" content="https://campfire-songbook.com/{address}/">
 	<meta property="og:title" content="{title}">
 	<meta property="og:description" content="{description}">
-	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/{image}">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
-	<meta property="og:image:alt" content="Campfire running on a laptop and a phone">
+	<meta property="og:image:alt" content="{image_alt}">
 	<meta name="twitter:card" content="summary_large_image">
 	<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 	<link rel="stylesheet" href="../assets/site.css">
@@ -71,9 +73,13 @@ def main(finish=lambda page, text: text):
 			sys.exit(f"shared.json: shared/{address}.zip is missing")
 		if (root / address).exists() and address not in existing:
 			sys.exit(f"shared.json: /{address}/ is already something else on the site")
+		image = entry.get("image", default_image)
+		if not (root / "assets" / image["file"]).is_file():
+			sys.exit(f"shared.json: assets/{image['file']}, the image of {address}, is missing")
 		page = root / address / "index.html"
 		pages[address] = finish(page, template.format(
 			marker=marker, address=address, title=html.escape(title.decode()), description=html.escape(entry["description"]),
+			image=html.escape(image["file"]), image_alt=html.escape(image["alt"]),
 			target=html.escape(entry["link"].replace("https://campfire-songbook.com/", "../"))))
 	for address in existing.keys() - pages.keys():
 		shutil.rmtree(root / address)

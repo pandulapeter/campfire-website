@@ -254,7 +254,9 @@ A setlist or song the site offers everyone has one name, used everywhere: lowerc
    root, the pictures under `images/`. A setlist offered year after year is dated without a year (`"date": "--12-24"`),
    which the app reads as the next such day, so neither the zip nor its name ever needs a new year.
 2. Add `<name>` to `shared.json` with its `link`, `https://campfire-songbook.com/s/#2.site.<song or setlist>.<name>.<percent-encoded title>`,
-   and a `description` for link previews.
+   and a `description` for link previews. An `image` is optional: the `file` in `assets/` (a 1200 × 630 JPG) and its `alt`
+   text. Without one the preview shows `og-image.jpg`. The image of `christmas` has Harald Sohlberg's Winter Night in the
+   Mountains, in the public domain, behind the setlist, as the app's promo video does.
 3. Commit. `stamp.py` runs `share.py`, which checks the link and writes the page of the short address,
    `campfire-songbook.com/<name>/`. Removing an entry removes its page.
 

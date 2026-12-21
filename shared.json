@@ -1,6 +1,10 @@
 {
 	"christmas": {
 		"link": "https://campfire-songbook.com/s/#2.site.setlist.christmas.Christmas%20by%20the%20Campfire",
-		"description": "Eight public domain carols with lyrics, chords, and backing, to open in Campfire, the free songbook app."
+		"description": "Eight public domain carols with lyrics, chords, and backing, to open in Campfire, the free songbook app.",
+		"image": {
+			"file": "og-image-christmas.jpg",
+			"alt": "Christmas by the Campfire: its carols listed in Campfire on a phone, in front of a painting of snowy mountains at night"
+		}
 	}
 }
