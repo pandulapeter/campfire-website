@@ -70,7 +70,7 @@
 		}(document, location));
 	</script>
 	<title>פורמט הליווי – Campfire</title>
-	<meta name="description" content="מדריך עזר להנחיות ChordPro שבהן Campfire כותב את רצועת הליווי של שיר: סגנונות, ערוצים, צעדים, מילויים וקטעים שמנוגנים על טבלה.">
+	<meta name="description" content="מדריך עזר להנחיות ChordPro שבהן Campfire כותב את רצועת הליווי של שיר: סגנונות, ערוצים, צעדים, מילויים וקטעים שמנוגנים על גריד.">
 	<link rel="canonical" href="https://campfire-songbook.com/he/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -96,7 +96,7 @@
 	<meta property="og:locale" content="he_IL">
 	<meta property="og:url" content="https://campfire-songbook.com/he/support/backing-format/">
 	<meta property="og:title" content="פורמט הליווי – Campfire">
-	<meta property="og:description" content="מדריך עזר להנחיות ChordPro שבהן Campfire כותב את רצועת הליווי של שיר: סגנונות, ערוצים, צעדים, מילויים וקטעים שמנוגנים על טבלה.">
+	<meta property="og:description" content="מדריך עזר להנחיות ChordPro שבהן Campfire כותב את רצועת הליווי של שיר: סגנונות, ערוצים, צעדים, מילויים וקטעים שמנוגנים על גריד.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -251,29 +251,29 @@
 				<tr><td translate="no"><a href="#start-of-style"><code>x_campfire_start_of_style</code></a><br><code>x_campfire_end_of_style</code></td><td>פותחות וסוגרות סגנון: השם, המשקל והסווינג שלו.</td></tr>
 				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>התבנית של כלי אחד בסגנון.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>מה שערוץ מנגן בתיבה האחרונה של קטע.</td></tr>
-				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>משאירה טבלה מחוץ לעמוד, כדי שתתנגן רק מתחת למילים.</td></tr>
-				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>מציינת את הטבלה שעליה מנוגנים בית או פזמון.</td></tr>
-				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>מוציא טאב מסדר הנגינה של השיר.</td></tr>
+				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>משאירה גריד מחוץ לעמוד, כדי שיתנגן רק מתחת למילים.</td></tr>
+				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>מציינת את הגריד שעליו מנוגנים בית או פזמון.</td></tr>
+				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>מוציאה טאב מסדר הנגינה של השיר.</td></tr>
 				<tr><td translate="no"><a href="#tune"><code>x_campfire_tune</code></a></td><td>מציינת את הכלי שמנגן מנגינת ABC.</td></tr>
 			</tbody>
 		</table>
 		</div>
 		<p>שמות של הנחיות ומאפיינים נקראים בלי הבדל בין אותיות גדולות לקטנות, וכפי ש־ChordPro מתיר, הערך של הנחיה יכול לבוא אחרי השם שלה אחרי רווח במקום נקודתיים: <code>{x_campfire_style folk}</code>. Campfire כותב אותם באותיות קטנות, עם נקודתיים.</p>
-		<p>התיבות עצמן הן טבלת ChordPro רגילה, בין <code>{start_of_grid}</code> ל־<code>{end_of_grid}</code>, שמתוארת ב<a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">מדריך הטבלאות של ChordPro</a>. הטמפו והמשקל הם <code>{tempo}</code> ו־<code>{time}</code> של השיר: 120 ו־4/4 כשאין לו כאלה.</p>
+		<p>התיבות עצמן הן גריד ChordPro רגיל, בין <code>{start_of_grid}</code> ל־<code>{end_of_grid}</code>, שמתואר ב<a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">מדריך הגרידים של ChordPro</a>. הטמפו והמשקל הם <code>{tempo}</code> ו־<code>{time}</code> של השיר: 120 ו־4/4 כשאין לו כאלה.</p>
 
 		<h2 id="style">ציון הסגנון שמתנגן</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
 		<p>השם הוא של סגנון שכתוב באותו קובץ, או המזהה של <a href="#built-in-styles">סגנון מובנה</a>, כמו <code>boom-chuck</code>. המקום של השורה קובע מה מתנגן בו:</p>
 		<ul>
 			<li>בראש הקובץ, או בין קטעים, היא מציינת את הסגנון של השיר.</li>
-			<li>בתוך טבלה, או בתוך בית או פזמון, היא מציינת את הסגנון של הקטע הזה.</li>
+			<li>בתוך גריד, או בתוך בית או פזמון, היא מציינת את הסגנון של הקטע הזה.</li>
 			<li>בתוך טאב, היא מציינת את הסגנון שהלהקה מנגנת מתחת לטאב, במקום הסגנון של השיר; <code>none</code> משאיר את הטאב לנגן לבד.</li>
 			<li>בתוך מנגינת ABC, כשהיא נכתבת כשורה הראשונה אחרי שורת הפתיחה שלה, היא מציינת את הסגנון שהלהקה מנגנת מתחת לסמלי האקורדים של המנגינה, והמנגינה מעליו.</li>
 			<li>אחרי <a href="#over">שורת over</a> שעומדת בראש קטע, היא מציינת את הסגנון של הקטע הזה, בכל מרחק, עד שהקטע נפתח. כך פסקה שאין לה בלוק משלה מקבלת סגנון.</li>
 		</ul>
-		<p>טבלה בלי שורת סגנון מתנגנת בסגנון של השיר, ובית או פזמון בלי שורה כזו מתנגנים בסגנון של הטבלה שלהם. <code>{x_campfire_style: none}</code> לא מציין שום סגנון: התיבות של הקטע עוברות בשקט.</p>
+		<p>גריד בלי שורת סגנון מתנגן בסגנון של השיר, ובית או פזמון בלי שורה כזו מתנגנים בסגנון של הגריד שלהם. <code>{x_campfire_style: none}</code> לא מציין שום סגנון: התיבות של הקטע עוברות בשקט.</p>
 		<h3 id="resolving">איזה סגנון מתנגן</h3>
-		<p>קטע מתנגן בסגנון הראשון מבין אלה שיכול להתנגן: הסגנון שלו, הסגנון של הטבלה שהוא מנוגן עליה והסגנון של השיר. שם מוצא את הסגנון של הקובץ עצמו שנושא את השם הזה, ואם אין כזה, את הסגנון המובנה עם המזהה הזה. שם שלא מוצא אף אחד מהם, סגנון שנכתב למשקל אחר משל הקטע, או סגנון שה־<code>requires</code> שלו מציין תכונה שהתוכנה לא מכירה, מדולגים לטובת הבא. כשלא נשאר אף אחד, מתנגן הסגנון האוטומטי של המשקל.</p>
+		<p>קטע מתנגן בסגנון הראשון מבין אלה שיכול להתנגן: הסגנון שלו, הסגנון של הגריד שהוא מנוגן עליו והסגנון של השיר. שם מוצא את הסגנון של הקובץ עצמו שנושא את השם הזה, ואם אין כזה, את הסגנון המובנה עם המזהה הזה. שם שלא מוצא אף אחד מהם, סגנון שנכתב למשקל אחר משל הקטע, או סגנון שה־<code>requires</code> שלו מציין תכונה שהתוכנה לא מכירה, מדולגים לטובת הבא. כשלא נשאר אף אחד, מתנגן הסגנון האוטומטי של המשקל.</p>
 
 		<h2 id="start-of-style">סגנון</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
@@ -358,36 +358,36 @@
 		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
 		<p>מילוי נכתב כמו ערוץ, תחת הכותרת של הערוץ שהוא ממלא את מקומו. הוא מתנגן במקום התבנית של הערוץ הזה בתיבה האחרונה של קטע.</p>
 
-		<h2 id="hidden">טבלאות מוסתרות</h2>
+		<h2 id="hidden">גרידים מוסתרים</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_grid: Verse}
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
-		<p>טבלה שיש בה השורה הזו לא מוצגת ולא מתנגנת במקום שלה, רק במקום שבו קטע מנוגן עליה. בית או פזמון שלא מציינים טבלה מנוגנים על הטבלה המוסתרת שנושאת את התווית שלהם: <code>{start_of_verse}</code> מוצא את הטבלה המוסתרת עם התווית <code>Verse</code>.</p>
-		<p>Campfire כותב את השורה בלי ערך. כל ערך מסתיר גם הוא את הטבלה, כולל <code>false</code>: כדי להציג אותה, הסירו את השורה.</p>
+		<p>גריד שיש בו השורה הזו לא מוצג ולא מתנגן במקום שלו, רק במקום שבו קטע מנוגן עליו. בית או פזמון שלא מציינים גריד מנוגנים על הגריד המוסתר שנושא את התווית שלהם: <code>{start_of_verse}</code> מוצא את הגריד המוסתר עם התווית <code>Verse</code>.</p>
+		<p>Campfire כותב את השורה בלי ערך. כל ערך מסתיר גם הוא את הגריד, כולל <code>false</code>: כדי להציג אותו, הסירו את השורה.</p>
 
-		<h2 id="over">מנוגן על טבלה</h2>
+		<h2 id="over">מנוגן על גריד</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>בתוך בית או פזמון, השורה הזו מציינת את הטבלה שעליה הקטע מנוגן: הליווי מנגן את התיבות של הטבלה הזו במקום של הקטע. שורת סגנון מיד אחריה מציינת את הסגנון של הקטע עצמו.</p>
+		<p>בתוך בית או פזמון, השורה הזו מציינת את הגריד שעליו הקטע מנוגן: הליווי מנגן את התיבות של הגריד הזה במקום של הקטע. שורת סגנון מיד אחריה מציינת את הסגנון של הקטע עצמו.</p>
 		<div class="table">
 		<table>
 			<thead>
 				<tr><th>מאפיין</th><th>ערך</th><th>ברירת מחדל</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>התווית של הטבלה, או, לטבלה בלי תווית, התווית של הקטע שהיא נמצאת בו, ואם אין, סוג הקטע (<code>intro</code>). <code>{x_campfire_over: Intro}</code> היא הצורה המקוצרת.</td><td>אין</td></tr>
-				<tr><td translate="no"><code>times</code></td><td>כמה פעמים הטבלה מתנגנת מתחת לקטע, מ־1 עד 16: מספר קטן יותר נקרא כ־1, וגדול יותר כ־16.</td><td>כמה שהאקורדים של הקטע צריכים</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>התווית של הגריד, או, לגריד בלי תווית, התווית של הקטע שהוא נמצא בו, ואם אין, סוג הקטע (<code>intro</code>). <code>{x_campfire_over: Intro}</code> היא הצורה המקוצרת.</td><td>אין</td></tr>
+				<tr><td translate="no"><code>times</code></td><td>כמה פעמים הגריד מתנגן מתחת לקטע, מ־1 עד 16: מספר קטן יותר נקרא כ־1, וגדול יותר כ־16.</td><td>כמה שהאקורדים של הקטע צריכים</td></tr>
 			</tbody>
 		</table>
 		</div>
 		<ul>
 			<li><code>{x_campfire_over: none}</code> משאיר את הקטע בלי ליווי.</li>
-			<li>האקורדים שמעל המילים לא מנגנים כלום בעצמם: הם מוארים כשהאקורדים של הטבלה נשמעים.</li>
+			<li>האקורדים שמעל המילים לא מנגנים כלום בעצמם: הם מוארים כשהאקורדים של הגריד נשמעים.</li>
 		</ul>
-		<p>כשאף טבלה לא נושאת את התווית והתווית של טאב היא זו (<code>{start_of_tab: Riff}</code>), הקטע מנוגן על הטאב הזה: התווים שלו מתנגנים מתחת למילים, בסגנון של הקטע, ואם אין, בסגנון של הטאב עצמו. תווית לבדה, בלי שורת over, אף פעם לא מקשרת לטאב.</p>
+		<p>כשאף גריד לא נושא את התווית והתווית של טאב היא זו (<code>{start_of_tab: Riff}</code>), הקטע מנוגן על הטאב הזה: התווים שלו מתנגנים מתחת למילים, בסגנון של הקטע, ואם אין, בסגנון של הטאב עצמו. תווית לבדה, בלי שורת over, אף פעם לא מקשרת לטאב.</p>
 
 		<h2 id="tab">טאבים</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
@@ -395,7 +395,7 @@
 e|-----0-----0---|
 B|---1-----1-----|
 {end_of_tab}</code></pre>
-		<p>טאב מתנגן פעם אחת במקומו בשיר, התווים שלו כפי שנכתבו, בכלי שלו ובכיוון שלו. השורה הזו, בכל מקום בתוך הטאב, מוציאה אותו מסדר הנגינה של השיר: אז הוא מתנגן רק לבד. תיבה שהעמודות שלה לא אומרות מתי התווים שלה נופלים לא מנגנת אף תו, אבל שומרת על האורך ועל האקורדים שלה. טאב שנכתב לכלי אחד (<code>{start_of_tab-bass}</code>) מתנגן רק לנגנים של הכלי הזה.</p>
+		<p>טאב מתנגן פעם אחת במקומו בשיר, התווים שלו כפי שנכתבו, בכלי שלו ובכיוון שלו. השורה הזו, בכל מקום בתוך הטאב, מוציאה אותו מסדר הנגינה של השיר: אז הוא מתנגן רק לבד. תיבה שהטורים שלה לא אומרים מתי התווים שלה נופלים לא מנגנת אף תו, אבל שומרת על האורך ועל האקורדים שלה. טאב שנכתב לכלי אחד (<code>{start_of_tab-bass}</code>) מתנגן רק לנגנים של הכלי הזה.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -423,7 +423,7 @@ K:G
 				<tr><th>מאפיין</th><th>ערך</th><th>ברירת מחדל</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>instrument</code></td><td>הכלי: כל אחד מ<a href="#instruments">הכלים</a> חוץ מהתופים. כלי ש-Campfire לא מכיר נשמר כפי שנכתב, ואת המנגינה מנגן הוויברפון. Campfire אף פעם לא כותב את הוויברפון: במקום זאת הוא מסיר את השורה.</td><td translate="no"><code>vibraphone</code></td></tr>
+				<tr><td translate="no"><code>instrument</code></td><td>הכלי: כל אחד מ<a href="#instruments">הכלים</a> חוץ מהתופים. כלי ש־Campfire לא מכיר נשמר כפי שנכתב, ואת המנגינה מנגן הוויברפון. Campfire אף פעם לא כותב את הוויברפון: במקום זאת הוא מסיר את השורה.</td><td translate="no"><code>vibraphone</code></td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -470,7 +470,7 @@ K:G
 		<ul>
 			<li>שמרו את מה שאתם לא יודעים לקרוא. מאפיין, צעד, כלי או הנחיה שאתם לא מכירים נכתבים בחזרה כמו שהיו, והנחיה שבתוך סגנון עוברת יחד עם הסגנון.</li>
 			<li>סגנון שה־<code>requires</code> שלו מציין תכונה שאתם לא מכירים נשמר כפי שנכתב ולא מתנגן: מדלגים על השם שלו, כמו על שם שלא מוצא כלום.</li>
-			<li>לעולם אל תקראו לטבלה, לקטע או לסגנון <code>none</code>, שפירושו אין טבלה ואין סגנון.</li>
+			<li>לעולם אל תקראו לגריד, לקטע או לסגנון <code>none</code>, שפירושו אין גריד ואין סגנון.</li>
 		</ul>
 		<p>מאפיינים אחרי <code>;</code> בסוף ערוץ, תוספות אחרי צעד כמו <code>x@60</code>, וקבוצות בסוגריים שמורים לשימוש עתידי: Campfire 6.0.0 שומר אותם ועדיין לא מנגן אותם.</p>
 		<p>המפרט המלא, עם כל מקרי הקצה, נמצא ב<a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">קובץ BACKING_FORMAT.md במאגר של האפליקציה</a>.</p>
