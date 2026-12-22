@@ -25,6 +25,13 @@ Campfire is made by Péter Pandula and licensed under the Mozilla Public License
 - [Home page](https://campfire-songbook.com/): the features, screenshots, and download links for every platform
 - [Web app](https://campfire-songbook.com/app/): the full app in the browser, with nothing to install
 - [Support and FAQ](https://campfire-songbook.com/support/): how to import, share setlists, use the tuner, sync, and back up
+- [Add a song from a website or a text file](https://campfire-songbook.com/support/add-songs/): pasting, files, and links, and what ChordPro does with the chords
+- [Make a chord sheet with lyrics and print it](https://campfire-songbook.com/support/chord-sheet/): an example to copy, and fitting a song on one page
+- [Change a song's key and find the capo](https://campfire-songbook.com/support/change-key/): a worked example and a capo chart
+- [Read chord sheets hands-free](https://campfire-songbook.com/support/hands-free/): page-turner pedals, their modes, and auto-scroll speed
+- [Make a practice track from a song's chords](https://campfire-songbook.com/support/practice-track/): writing the chords bar by bar and playing along
+- [Make a setlist and send it to your band](https://campfire-songbook.com/support/share-setlist/): keys per set, running time, and a link, PDF, or zip
+- [Keep the same songbook on every device](https://campfire-songbook.com/support/sync-devices/): sync through Dropbox or Google Drive, or a zip
 - [Backing tracks guide](https://campfire-songbook.com/support/backing-tracks/): chord grids, backing styles, the Backing screen, and the mixer
 - [Backing format reference](https://campfire-songbook.com/support/backing-format/): the x_campfire_ directives a backing track is written with in a song's ChordPro file, with the built-in styles' ids
 - [Song files](https://campfire-songbook.com/support/song-format/): what a song file holds, with links to the ChordPro and ABC references
