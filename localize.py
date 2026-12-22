@@ -57,6 +57,13 @@ PRELOADED_FONT = re.compile(r'(\t<link rel="preload" href="[^"]*/)(\w+)(\.woff2)
 PAGES = {
 	"/": "index.html",
 	"/support/": "support/index.html",
+	"/support/add-songs/": "support/add-songs/index.html",
+	"/support/chord-sheet/": "support/chord-sheet/index.html",
+	"/support/change-key/": "support/change-key/index.html",
+	"/support/hands-free/": "support/hands-free/index.html",
+	"/support/practice-track/": "support/practice-track/index.html",
+	"/support/share-setlist/": "support/share-setlist/index.html",
+	"/support/sync-devices/": "support/sync-devices/index.html",
 	"/support/backing-tracks/": "support/backing-tracks/index.html",
 	"/support/backing-format/": "support/backing-format/index.html",
 	"/support/song-format/": "support/song-format/index.html",
@@ -64,7 +71,15 @@ PAGES = {
 }
 # The pages that are only in some languages, by their address: the others' pages link to the English one, and leave out
 # every element marked data-languages, the cards that lead to such pages, that does not name them.
-LIMITED = {}
+LIMITED = {path: ("en", "de", "es", "pt") for path in (
+	"/support/add-songs/",
+	"/support/chord-sheet/",
+	"/support/change-key/",
+	"/support/hands-free/",
+	"/support/practice-track/",
+	"/support/share-setlist/",
+	"/support/sync-devices/",
+)}
 
 TOKEN = re.compile(r"<!--.*?-->|<![^>]*>|<(script|style)\b[^>]*>.*?</\1\s*>|</?[A-Za-z][^>]*>|[^<]+", re.S)
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}

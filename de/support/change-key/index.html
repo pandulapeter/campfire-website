@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="de">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker, and the menu that stands for it and the header's links on a narrow screen, are each a
+		// <details>, closed by a click anywhere else, by one of their links, or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		// The header, the hero's devices, and the tour's device, its docks, and its loupes stay in sight or change with what
+		// is shown, so the place is never taken from them.
+		(function (d, l) {
+			var languages = ["de", "en", "es", "pt"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			var still = ".site-header, .stage, .device-col, .dock, .loupe";
+			function anchors() { return [].filter.call(d.querySelectorAll(blocks), function (element) { return !element.closest(still); }); }
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = anchors();
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll(".site-header details[open]").forEach(function (open) { if (!open.contains(event.target) || event.target.closest("a")) open.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll(".site-header details[open]").forEach(function (open) { open.open = false; open.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = anchors()[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Tonart eines Songs ändern und den Capo finden – Campfire</title>
+	<meta name="description" content="Bring einen Song in eine Tonart, die zur Stimme passt, und finde den Capo-Bund, bei dem die Akkorde leicht bleiben: die Schritte, ein Beispiel und eine Capo-Tabelle.">
+	<link rel="canonical" href="https://campfire-songbook.com/de/support/change-key/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/change-key/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/change-key/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/change-key/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/change-key/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/change-key/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="de_DE">
+	<meta property="og:url" content="https://campfire-songbook.com/de/support/change-key/">
+	<meta property="og:title" content="Tonart eines Songs ändern und den Capo finden – Campfire">
+	<meta property="og:description" content="Bring einen Song in eine Tonart, die zur Stimme passt, und finde den Capo-Bund, bei dem die Akkorde leicht bleiben: die Schritte, ein Beispiel und eine Capo-Tabelle.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire auf einem Laptop und einem Smartphone">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="../../../assets/site.css?v=9fbd1536">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Jetzt bei Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Laden im App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Für Windows herunterladen"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Für macOS herunterladen"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Für Linux herunterladen"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Zum Inhalt springen</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../../"><img src="../../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Hauptnavigation">
+			<a class="optional" href="../../#download">Download</a>
+			<a class="optional" href="../" aria-current="page">Support</a>
+			<a class="optional" href="../../privacy/">Datenschutz</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Sprache: Deutsch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>DE</span></summary>
+				<ul>
+					<li><a href="../../../support/change-key/" hreflang="en" lang="en">English</a></li>
+					<li><a href="./" hreflang="de" lang="de" aria-current="true">Deutsch</a></li>
+					<li><a href="../../../es/support/change-key/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../../pt/support/change-key/" hreflang="pt" lang="pt">Português</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../../app/" target="_blank" rel="noopener">Web-App öffnen</a>
+			<a class="button small for-mobile" href="../../#download" data-native>App herunterladen</a>
+			<details class="menu">
+				<summary aria-label="Menü"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+				<div>
+					<a href="../../#download">Download</a>
+					<a href="../" aria-current="page">Support</a>
+					<a href="../../privacy/">Datenschutz</a>
+					<ul class="language-links" translate="no" aria-label="Sprache">
+						<li><a href="../../../support/change-key/" hreflang="en" lang="en">English</a></li>
+						<li><a href="./" hreflang="de" lang="de" aria-current="true">Deutsch</a></li>
+						<li><a href="../../../es/support/change-key/" hreflang="es" lang="es">Español</a></li>
+						<li><a href="../../../pt/support/change-key/" hreflang="pt" lang="pt">Português</a></li>
+					</ul>
+				</div>
+			</details>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<p class="crumb"><a href="../">Support</a></p>
+		<h1>So änderst du die Tonart eines Songs und findest den Capo-Bund</h1>
+		<p class="answer">Zähl, um wie viele Halbtöne der Song verschoben werden muss, ein Halbton pro Bund, und verschiebe jeden Akkord um dieselbe Zahl. Such dann den Capo-Bund, an dem einfache Griffe in der neuen Tonart klingen: Ein Song in E♭ lässt sich mit D-Griffen und Capo im 1. Bund spielen oder mit C-Griffen und Capo im 3. Bund.</p>
+
+		<h2 id="steps">In Campfire</h2>
+		<ol>
+			<li>Öffne den Song und tippe oben rechts auf seine Tonart. Das Blatt <em>Spielweise</em> öffnet sich.</li>
+			<li>Geh unter <em>Transposition</em> nach unten oder oben, bis der Song gut in der Stimme liegt. Mit jedem Schritt wandern alle Akkorde mit.</li>
+			<li>Schließ das Blatt, wähle im Menü des Songs <em>Vorlieben</em>, öffne die Seite <em>Akkorde</em> und schalte <em>Capo behält die Tonart</em> ein. Lass <em>Akkordnamen mit Capo</em> auf <em>Griffe</em>. Ab jetzt ändert ein Capo die Griffe, die du spielst, und nicht die Tonart, in der du singst.</li>
+			<li>Öffne das Blatt <em>Spielweise</em> wieder und setz den <em>Kapodaster</em> Bund für Bund höher, während du die Akkorde über dem Text beobachtest. Bleib beim ersten Bund, dessen Griffe dir gefallen.</li>
+		</ol>
+		<p>Die Datei des Songs bleibt, wie sie war: Tonart und Capo merkt sich Campfire für dich, oder nur für die Setlist, aus der du den Song geöffnet hast. Um sie in die Datei zu schreiben, tippe auf demselben Blatt auf <em>In Song-Datei verschieben</em>. Siehst du diese Einstellungen nicht, ist <em>Nur lesen</em> in <em>Einstellungen → Allgemein</em> an.</p>
+
+		<h2 id="voice">Die Tonart finden, die zur Stimme passt</h2>
+		<p>Sing den höchsten Ton des Songs, meist im Refrain. Strengt er an, such den Ton auf einer Saite der Gitarre und geh Bund für Bund nach unten, bis du bei einem Ton bist, den du bequem halten kannst: Die Zahl der Bünde ist die Zahl der Halbtöne, um die du den Song verschiebst. Sing dann den tiefsten Ton, um dieselbe Zahl verschoben, und prüf, ob er noch da ist.</p>
+
+		<h2 id="example">Ein Beispiel</h2>
+		<p>Red River Valley steht in G, und der höchste Ton liegt für die Stimme vier Halbtöne zu hoch. Vier Halbtöne unter G liegt E♭ (Es), eine Tonart mit wenigen offenen Akkorden. Da hilft ein Capo:</p>
+		<div class="table"><table>
+			<thead><tr><th>Notiert in G</th><th>Klingt in E♭</th><th>Capo 1, D-Griffe</th><th>Capo 3, C-Griffe</th></tr></thead>
+			<tbody translate="no">
+				<tr><td>G</td><td>E♭</td><td>D</td><td>C</td></tr>
+				<tr><td>G7</td><td>E♭7</td><td>D7</td><td>C7</td></tr>
+				<tr><td>C</td><td>A♭</td><td>G</td><td>F</td></tr>
+				<tr><td>D7</td><td>B♭7</td><td>A7</td><td>G7</td></tr>
+			</tbody>
+		</table></div>
+		<p>Mit D-Griffen braucht kein Akkord einen Barré, also ist der 1. Bund die leichtere Wahl. Stimme, Bass und Klavier sind so oder so in E♭.</p>
+
+		<h2 id="chart">Capo-Tabelle</h2>
+		<p>Such oben die Griffe, die du spielen willst, geh nach unten bis zur Tonart, die du hören willst, und lies links den Bund ab.</p>
+		<div class="table"><table>
+			<thead><tr><th>Capo</th><th>G</th><th>C</th><th>D</th><th>A</th><th>E</th><th translate="no">Am</th><th translate="no">Em</th><th translate="no">Dm</th></tr></thead>
+			<tbody translate="no">
+				<tr><td>0</td><td>G</td><td>C</td><td>D</td><td>A</td><td>E</td><td>Am</td><td>Em</td><td>Dm</td></tr>
+				<tr><td>1</td><td>A♭</td><td>D♭</td><td>E♭</td><td>B♭</td><td>F</td><td>B♭m</td><td>Fm</td><td>E♭m</td></tr>
+				<tr><td>2</td><td>A</td><td>D</td><td>E</td><td>B</td><td>F♯</td><td>Bm</td><td>F♯m</td><td>Em</td></tr>
+				<tr><td>3</td><td>B♭</td><td>E♭</td><td>F</td><td>C</td><td>G</td><td>Cm</td><td>Gm</td><td>Fm</td></tr>
+				<tr><td>4</td><td>B</td><td>E</td><td>F♯</td><td>D♭</td><td>A♭</td><td>C♯m</td><td>G♯m</td><td>F♯m</td></tr>
+				<tr><td>5</td><td>C</td><td>F</td><td>G</td><td>D</td><td>A</td><td>Dm</td><td>Am</td><td>Gm</td></tr>
+				<tr><td>6</td><td>D♭</td><td>F♯</td><td>A♭</td><td>E♭</td><td>B♭</td><td>E♭m</td><td>B♭m</td><td>A♭m</td></tr>
+				<tr><td>7</td><td>D</td><td>G</td><td>A</td><td>E</td><td>B</td><td>Em</td><td>Bm</td><td>Am</td></tr>
+			</tbody>
+		</table></div>
+		<p>Die Tabelle nennt die Töne wie englische Liedblätter: B ist das deutsche H, B♭ das deutsche B und E♭ das deutsche Es.</p>
+		<p>Ein Capo kann den Klang nur höher machen. Um tiefer zu kommen, spiel die Griffe einer tieferen Tonart und lass den Capo einen Teil davon zurückholen, wie im Beispiel: D liegt fünf Halbtöne unter G, und mit dem Capo im 1. Bund sind es vier.</p>
+
+		<div class="contact">
+			<h2>Probier es mit einem eigenen Song</h2>
+			<p>Campfire ist kostenlos für Android, iOS, iPadOS, macOS, Windows und Linux und läuft auch im Browser, ganz ohne Installation.</p>
+			<div class="actions">
+				<a class="button for-desktop" href="../../../app/" target="_blank" rel="noopener">Im Browser öffnen</a>
+				<a class="button tonal for-desktop" href="../../#download" data-native data-native-label>Download</a>
+				<a class="button for-mobile" href="../../#download" data-native data-native-label>App laden</a>
+				<a class="button tonal for-mobile" href="../../../app/" target="_blank" rel="noopener">Im Browser öffnen</a>
+			</div>
+		</div>
+		<nav class="guides" aria-label="Anleitungen">
+			<a href="../practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Übungstrack erstellen</strong> Aus den Akkorden eines Songs, in deinem Tempo.</span></a>
+			<a href="../share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Setlist verschicken</strong> Ein Set zusammenstellen und mit der Band teilen.</span></a>
+		</nav>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© <span class="year">2026</span> · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<!-- The year is the visitor's own; the one written here is for a page without scripts. -->
+			<script>document.querySelector(".year").textContent = new Date().getFullYear();</script>
+			<nav aria-label="Fußzeile">
+				<a href="../">Support</a>
+				<a href="../../privacy/">Datenschutz</a>
+				<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Quellcode</a>
+			</nav>
+			<ul class="language-links" translate="no" aria-label="Sprache">
+				<li><a href="../../../support/change-key/" hreflang="en" lang="en">English</a></li>
+				<li><a href="./" hreflang="de" lang="de" aria-current="true">Deutsch</a></li>
+				<li><a href="../../../es/support/change-key/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../../pt/support/change-key/" hreflang="pt" lang="pt">Português</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>

@@ -178,7 +178,7 @@ html { scroll-padding-top: 73px; }
 .language-links { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
 .language-links a { text-decoration: none; }
 /* Where the page has its full width, all of them fit one row. */
-@media (min-width: 1080px) { .legal .language-links { column-gap: 0; justify-content: space-between; } }
+@media (min-width: 1080px) { .legal .language-links:has(li:nth-child(6)) { column-gap: 0; justify-content: space-between; } }
 .language-links a[aria-current] { color: var(--on-background); font-weight: 700; }
 @media (hover: hover) and (pointer: fine) { .language-links a:hover { color: var(--primary); } }
 /* Without the coffee box above it (on the privacy policy and support pages), a line separates it from the page. */
@@ -402,6 +402,11 @@ section > .lead { max-width: none; text-wrap: wrap; }
 .document .contact { background: var(--container); border-radius: 20px; padding: 24px; margin: 32px 0; }
 .document .contact h2 { margin-top: 0; }
 .document .contact p:last-child { margin-bottom: 0; }
+.document .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.document .contact .button.tonal { background: var(--background); }
+
+/* A guide to one task gives its answer first, above the steps. */
+.document .answer { margin: 0 0 32px; padding: 20px 24px; border-radius: 20px; background: var(--container); color: var(--on-background); font-size: 18px; }
 
 /* The help pages under support: the cards that lead to them and to the questions, a link back above each page's
    heading, a screenshot in its device, and what a reference is made of. A song's text and its directives read from the
@@ -412,7 +417,9 @@ section > .lead { max-width: none; text-wrap: wrap; }
 .guides strong { display: block; margin-bottom: 2px; font-size: 16px; line-height: 1.3; }
 @media (hover: hover) and (pointer: fine) { .guides a:hover { background: color-mix(in srgb, var(--primary) 8%, var(--container-low)); border-color: var(--outline); } }
 @media (hover: none) { .guides a:active { background: color-mix(in srgb, var(--primary) 18%, var(--container-low)); border-color: var(--primary); transform: scale(0.98); } }
+.guides + .guides { margin-top: 12px; }
 @media (max-width: 560px) { .guides { grid-template-columns: 1fr; } }
+@media (min-width: 561px) { .guides a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 .document .crumb { margin: 0 0 12px; font-size: 14px; }
 .document .crumb a { text-decoration: none; }
 .document .crumb a::before { content: "← "; content: "← " / ""; }
@@ -430,6 +437,7 @@ section > .lead { max-width: none; text-wrap: wrap; }
 .document :is(th, td):last-child { padding-inline-end: 0; }
 .document th { font-size: 13px; font-weight: 600; color: var(--on-background); white-space: nowrap; }
 .document td:first-child code { white-space: nowrap; }
+@media (max-width: 560px) { .document :is(th, td):not(:last-child) { padding-inline-end: 12px; } .document th { white-space: normal; } }
 .document td[translate="no"] { line-height: 2; }
 
 @media (max-width: 860px) {

@@ -13,6 +13,13 @@ Plain HTML and CSS served by GitHub Pages straight from the root of `main`, with
 ```
 index.html            the home page: the hero, then a tour in which a device beside the text shows the app as each chapter describes it, then the rest of the features and the downloads
 support/index.html    support: the list of guides, frequently asked questions, and how to get in touch
+support/add-songs/index.html       a guide to one task, in English, German, Spanish, and Portuguese only: add a song from a website or a text file
+support/chord-sheet/index.html     a guide to one task, in English, German, Spanish, and Portuguese only: make a chord sheet with lyrics and print it
+support/change-key/index.html      a guide to one task, in English, German, Spanish, and Portuguese only: change a song's key and find the capo
+support/hands-free/index.html      a guide to one task, in English, German, Spanish, and Portuguese only: read chord sheets hands-free
+support/practice-track/index.html  a guide to one task, in English, German, Spanish, and Portuguese only: make a practice track from a song's chords
+support/share-setlist/index.html   a guide to one task, in English, German, Spanish, and Portuguese only: make a setlist and send it to your band
+support/sync-devices/index.html    a guide to one task, in English, German, Spanish, and Portuguese only: keep the same songbook on every device
 support/backing-tracks/index.html  the guide to backing tracks and backing styles
 support/backing-format/index.html  the reference of the backing format, the app's x_campfire_ directives, written from documentation/BACKING_FORMAT.md in the app's repository
 support/song-format/index.html     what a song file holds, with links to the ChordPro and ABC references
@@ -268,6 +275,12 @@ With the app installed, Android and iOS open these links themselves, which `.wel
 names the Android package and the SHA-256 of the certificate Play installs it with, and `apple-app-site-association`
 the team and bundle ID. Both must be live before an app release that relies on them; Apple fetches its file through its
 own CDN and keeps it for a day or more.
+
+## Guides
+
+A guide under `support/` that answers one problem starts with the answer (`.answer`), then has the steps in the app with
+the names of its buttons, then an example and the details. It speaks of released features only. A video would go between
+the answer and the steps, in a `<figure class="shot">`.
 
 ## Languages
 

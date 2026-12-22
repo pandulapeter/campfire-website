@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker, and the menu that stands for it and the header's links on a narrow screen, are each a
+		// <details>, closed by a click anywhere else, by one of their links, or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		// The header, the hero's devices, and the tour's device, its docks, and its loupes stay in sight or change with what
+		// is shown, so the place is never taken from them.
+		(function (d, l) {
+			var languages = ["de", "en", "es", "pt"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			var still = ".site-header, .stage, .device-col, .dock, .loupe";
+			function anchors() { return [].filter.call(d.querySelectorAll(blocks), function (element) { return !element.closest(still); }); }
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = anchors();
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll(".site-header details[open]").forEach(function (open) { if (!open.contains(event.target) || event.target.closest("a")) open.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll(".site-header details[open]").forEach(function (open) { open.open = false; open.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = anchors()[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Add a song from a website or a text file – Campfire</title>
+	<meta name="description" content="Turn a chord sheet from a web page, a text, a PDF, or a Word file into a song you can transpose: the steps, what to check, and an example.">
+	<link rel="canonical" href="https://campfire-songbook.com/support/add-songs/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/add-songs/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/add-songs/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/add-songs/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/add-songs/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/add-songs/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="en_US">
+	<meta property="og:url" content="https://campfire-songbook.com/support/add-songs/">
+	<meta property="og:title" content="Add a song from a website or a text file – Campfire">
+	<meta property="og:description" content="Turn a chord sheet from a web page, a text, a PDF, or a Word file into a song you can transpose: the steps, what to check, and an example.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire running on a laptop and a phone">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="preload" href="../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="../../assets/site.css?v=9fbd1536">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Get it on Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Get it on the App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Download for Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Download for macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Download for Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../../"><img src="../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Main">
+			<a class="optional" href="../../#download">Download</a>
+			<a class="optional" href="../../support/" aria-current="page">Support</a>
+			<a class="optional" href="../../privacy/">Privacy</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Language: English"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>EN</span></summary>
+				<ul>
+					<li><a href="./" hreflang="en" lang="en" aria-current="true">English</a></li>
+					<li><a href="../../de/support/add-songs/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../es/support/add-songs/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../pt/support/add-songs/" hreflang="pt" lang="pt">Português</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../app/" target="_blank" rel="noopener">Open the web app</a>
+			<a class="button small for-mobile" href="../../#download" data-native>Download the app</a>
+			<details class="menu">
+				<summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+				<div>
+					<a href="../../#download">Download</a>
+					<a href="../../support/" aria-current="page">Support</a>
+					<a href="../../privacy/">Privacy</a>
+					<ul class="language-links" translate="no" aria-label="Language">
+						<li><a href="./" hreflang="en" lang="en" aria-current="true">English</a></li>
+						<li><a href="../../de/support/add-songs/" hreflang="de" lang="de">Deutsch</a></li>
+						<li><a href="../../es/support/add-songs/" hreflang="es" lang="es">Español</a></li>
+						<li><a href="../../pt/support/add-songs/" hreflang="pt" lang="pt">Português</a></li>
+					</ul>
+				</div>
+			</details>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<p class="crumb"><a href="../">Support</a></p>
+		<h1>How to get a song from a website or a text file into your songbook</h1>
+		<p class="answer">Copy the lyrics together with their chords, as text, and paste them into the song list: in Campfire, that is <em>New song</em>, then <em>Paste from clipboard</em>. The chords above the lyrics become chords tied to their syllables, so the song can be transposed and drawn at any text size. Nothing is saved until you have looked it over.</p>
+
+		<h2 id="steps">In Campfire</h2>
+		<ol>
+			<li>On the web page or in the text, select the song from its title to its last line, and copy it.</li>
+			<li>On the <em>Songs</em> screen, press <em>New song</em> and choose <em>Paste from clipboard</em>, or press Ctrl+V (⌘V on a Mac). The song opens in the editor.</li>
+			<li>Check the title, the artist, and the first and last lines. If something of the page was left in, such as a comment, delete it. If too much was taken out, tap <em>Use the whole page</em>.</li>
+			<li>Compare a few chords with the original. On the <em>Visual</em> pane, a chord that stands over the wrong syllable can be dragged to the right one.</li>
+			<li>Tap <em>Save</em>.</li>
+		</ol>
+
+		<h2 id="other">From a file, a link, or a phone</h2>
+		<ul>
+			<li><strong>A file:</strong> choose <em>Import files</em> in the same menu. Campfire reads ChordPro, plain text, Word .docx, and PDF files whose text can be selected, and zip archives of them, and shows what it found before adding anything.</li>
+			<li><strong>A link:</strong> the Android, iOS, macOS, Windows, and Linux apps can read a public page from its address alone: copy the link and paste it the same way. In the browser version, or when a page cannot be read, copy its text instead.</li>
+			<li><strong>A phone or a tablet:</strong> select the song’s text on the page, tap <em>Share</em>, and pick Campfire.</li>
+			<li><strong>A photo or a scan:</strong> it holds no text to read, but it can be shown as a picture on a song’s page.</li>
+		</ul>
+
+		<h2 id="example">What happens to the chords</h2>
+		<p>Most chord sheets place the chords with spaces, on a line of their own:</p>
+		<pre translate="no"><code>          G               D7      G
+From this valley they say you are going</code></pre>
+		<p>That holds only in a font whose letters are all equally wide. Paste it into a message or a document in another font, or make the text larger, and the chords drift away from their words. ChordPro, the format Campfire keeps songs in, writes each chord inside the line, right before its syllable:</p>
+		<pre translate="no"><code>{title: Red River Valley}
+{key: G}
+
+{start_of_verse: Verse 1}
+From this [G]valley they say [D7]you are [G]going
+We will miss your bright eyes and sweet [D7]smile
+For they [G]say you are [G7]taking the [C]sunshine
+That has [D7]brightened our path for [G]a while
+{end_of_verse}</code></pre>
+		<p>Now the chords cannot drift, a program can transpose them, and the file is still plain text that any editor opens. If you paste a chord sheet anywhere else, pick a monospaced font such as Courier to keep it readable.</p>
+		<p>Your songs stay on your device. <a href="../song-format/">Song files</a> says more about what they hold.</p>
+
+		<div class="contact">
+			<h2>Try it with a song of yours</h2>
+			<p>Campfire is free on Android, iOS, iPadOS, macOS, Windows, and Linux, and it runs in the browser with nothing to install.</p>
+			<div class="actions">
+				<a class="button for-desktop" href="../../app/" target="_blank" rel="noopener">Open in your browser</a>
+				<a class="button tonal for-desktop" href="../../#download" data-native data-native-label>Download</a>
+				<a class="button for-mobile" href="../../#download" data-native data-native-label>Get the app</a>
+				<a class="button tonal for-mobile" href="../../app/" target="_blank" rel="noopener">Open in your browser</a>
+			</div>
+		</div>
+		<nav class="guides" aria-label="Guides">
+			<a href="../chord-sheet/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6Z"/><path d="M9 7h2M14 7h1M9 10h6M9 14h1M13 14h2M9 17h6"/></svg><span><strong>Make a chord sheet</strong> Lyrics with chords, ready to print.</span></a>
+			<a href="../change-key/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><path d="M9.5 17.5V5M16 20V7M12.5 10.5 16 7l3.5 3.5"/></svg><span><strong>Change a song’s key</strong> Move it to fit the voice, and find the capo.</span></a>
+		</nav>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© <span class="year">2026</span> · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<!-- The year is the visitor's own; the one written here is for a page without scripts. -->
+			<script>document.querySelector(".year").textContent = new Date().getFullYear();</script>
+			<nav aria-label="Footer">
+				<a href="../../support/">Support</a>
+				<a href="../../privacy/">Privacy</a>
+				<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Source code</a>
+			</nav>
+			<ul class="language-links" translate="no" aria-label="Language">
+				<li><a href="./" hreflang="en" lang="en" aria-current="true">English</a></li>
+				<li><a href="../../de/support/add-songs/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../es/support/add-songs/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../pt/support/add-songs/" hreflang="pt" lang="pt">Português</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>

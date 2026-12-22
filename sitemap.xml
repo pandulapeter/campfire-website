@@ -641,6 +641,230 @@
 		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/"/>
 	</url>
 	<url>
+		<loc>https://campfire-songbook.com/support/add-songs/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/add-songs/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/de/support/add-songs/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/add-songs/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/es/support/add-songs/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/add-songs/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/pt/support/add-songs/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/add-songs/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/add-songs/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/support/chord-sheet/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/chord-sheet/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/de/support/chord-sheet/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/chord-sheet/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/es/support/chord-sheet/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/chord-sheet/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/pt/support/chord-sheet/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/chord-sheet/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/chord-sheet/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/support/change-key/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/change-key/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/de/support/change-key/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/change-key/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/es/support/change-key/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/change-key/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/pt/support/change-key/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/change-key/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/change-key/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/support/hands-free/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/hands-free/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/de/support/hands-free/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/hands-free/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/es/support/hands-free/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/hands-free/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/pt/support/hands-free/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/hands-free/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/hands-free/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/support/practice-track/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/practice-track/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/de/support/practice-track/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/practice-track/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/es/support/practice-track/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/practice-track/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/pt/support/practice-track/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/practice-track/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/practice-track/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/support/share-setlist/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/share-setlist/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/de/support/share-setlist/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/share-setlist/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/es/support/share-setlist/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/share-setlist/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/pt/support/share-setlist/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/share-setlist/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/share-setlist/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/support/sync-devices/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/sync-devices/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/de/support/sync-devices/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/sync-devices/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/es/support/sync-devices/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/sync-devices/"/>
+	</url>
+	<url>
+		<loc>https://campfire-songbook.com/pt/support/sync-devices/</loc>
+		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/sync-devices/"/>
+		<xhtml:link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/sync-devices/"/>
+	</url>
+	<url>
 		<loc>https://campfire-songbook.com/support/backing-tracks/</loc>
 		<xhtml:link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/"/>
 		<xhtml:link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/"/>
