@@ -287,7 +287,7 @@
 			<tbody>
 				<tr><td translate="no"><code>label</code></td><td>Nazwa stylu, po której wskazuje go linia stylu.</td><td>Brak</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Metrum, dla którego napisane są ścieżki, na przykład <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
-				<tr><td translate="no"><code>swing</code></td><td>O ile opóźnione są części poza miarą (zobacz <a href="#swing">Swing</a>): ułamek dziesiętny od 0, równo, do 1, pełny puls triolowy.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>O ile opóźnione są offbeaty (zobacz <a href="#swing">Swing</a>): ułamek dziesiętny od 0, równo, do 1, pełny puls triolowy.</td><td translate="no"><code>0</code></td></tr>
 				<tr><td translate="no"><code>requires</code></td><td>Funkcje, które program musi znać, żeby zagrać styl, oddzielone przecinkami. Campfire 6.0.0 nie definiuje żadnej.</td><td>Brak</td></tr>
 			</tbody>
 		</table>
@@ -296,8 +296,8 @@
 		<h3 id="step">Krok stylu</h3>
 		<p>Krok stylu to najdrobniejsza komórka, na której rozpisane są jego ścieżki: ćwierćnuty, ósemki, triole lub szesnastki, zależnie od tego, na co dzielą się takty większości jego ścieżek, a przy remisie dłuższa wartość. Liczą się tylko ścieżki instrumentów, które Campfire gra, ze wszystkimi krokami czytelnymi.</p>
 		<h3 id="swing">Swing</h3>
-		<p>Swing opóźnia części poza miarą. Licząc od początku taktu, pierwszy z każdych dwóch podziałów jest wydłużany o <code>swing</code> razy jedną trzecią podziału, a drugi skracany o tyle samo, a każdy dźwięk w nich przesuwa się proporcjonalnie. Przy <code>swing="1"</code> część poza miarą wypada tam, gdzie ostatnia nuta trioli, a nuta na mierze nigdy się nie przesuwa.</p>
-		<p>Podział, który swinguje, to krok stylu, podwajany tak długo, jak żaden krok uderzany przez własne ścieżki stylu nie wypada na jego część poza miarą, i nigdy dłuższy niż pół miary: szesnastki z każdą nutą na ósemce swingują swoje ósemki. Przejścia nigdy o tym nie decydują, ale swingują razem z nim. Tam, gdzie miara zawiera trzy kroki, nic nie swinguje.</p>
+		<p>Swing opóźnia offbeaty. Licząc od początku taktu, pierwszy z każdych dwóch podziałów jest wydłużany o <code>swing</code> razy jedną trzecią podziału, a drugi skracany o tyle samo, a każdy dźwięk w nich przesuwa się proporcjonalnie. Przy <code>swing="1"</code> offbeat wypada tam, gdzie ostatnia nuta trioli, a nuta na mierze nigdy się nie przesuwa.</p>
+		<p>Podział, który swinguje, to krok stylu, podwajany tak długo, jak żaden krok uderzany przez własne ścieżki stylu nie wypada na jego offbeacie, i nigdy dłuższy niż pół miary: szesnastki z każdą nutą na ósemce swingują swoje ósemki. Przejścia nigdy o tym nie decydują, ale swingują razem z nim. Tam, gdzie miara zawiera trzy kroki, nic nie swinguje.</p>
 
 		<h2 id="track">Ścieżki</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
@@ -393,7 +393,7 @@
 e|-----0-----0---|
 B|---1-----1-----|
 {end_of_tab}</code></pre>
-		<p>Tabulatura brzmi raz w swoim miejscu w piosence, z nutami tak, jak je zapisano, na własnym instrumencie i we własnym stroju. Ta linia, w dowolnym miejscu tabulatury, wyłącza ją z kolejności piosenki: wtedy gra tylko osobno. Takt, którego kolumny nie mówią, kiedy padają jego nuty, nie gra żadnej nuty, ale zachowuje swoją długość i akordy. Tabulatura zapisana dla jednego instrumentu (<code>{start_of_tab-bass}</code>) gra tylko dla grających na tym instrumencie.</p>
+		<p>Tabulatura brzmi raz w swoim miejscu w piosence, dokładnie tak, jak ją zapisano, na własnym instrumencie i we własnym stroju. Ta linia, w dowolnym miejscu tabulatury, wyłącza ją z kolejności piosenki: wtedy gra tylko osobno. Takt, którego kolumny nie mówią, kiedy padają jego nuty, nie gra żadnej nuty, ale zachowuje swoją długość i akordy. Tabulatura zapisana dla jednego instrumentu (<code>{start_of_tab-bass}</code>) gra tylko dla grających na tym instrumencie.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -414,7 +414,7 @@ L:1/4
 K:G
 "G"B2 A G|"D7"A4|"G"G4|]
 {end_of_abc}</code></pre>
-		<p>Melodia ABC rozbrzmiewa na swoim miejscu w piosence, z zespołem pod nią, i ponownie pod tekstem sekcji granej nad nią. Ta linia, w dowolnym miejscu melodii, wskazuje instrument, na którym jest grana. Głośność melodii względem zespołu ustawia się w aplikacji, a nie w pliku.</p>
+		<p>Melodia ABC rozbrzmiewa na swoim miejscu w piosence, na tle zespołu, i ponownie pod tekstem sekcji granej na niej. Ta linia, w dowolnym miejscu melodii, wskazuje instrument, na którym jest grana. Głośność melodii względem zespołu ustawia się w aplikacji, a nie w pliku.</p>
 		<div class="table">
 		<table>
 			<thead>
