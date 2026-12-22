@@ -1662,7 +1662,7 @@ function qrSVG(text) {
 		if (chKey === "read") ch.dataset.shape = tab;
 		var bar = ch.querySelector(".tabs");
 		bar.querySelectorAll("button").forEach(function (b) {
-			var on = b.dataset.tab === tab; b.setAttribute("aria-selected", on);
+			var on = b.dataset.tab === tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
 			if (on && bar.classList.contains("auto")) { b.style.setProperty("--dur", srcDur[tab] + "ms"); b.style.animation = "none"; b.offsetWidth; b.style.animation = ""; b.classList.toggle("paused", !running); }
 		});
 		ch.querySelectorAll(".panel").forEach(function (p) { p.hidden = p.dataset.panel !== tab; });
@@ -1681,6 +1681,26 @@ function qrSVG(text) {
 	});
 	d.querySelectorAll(".tabs").forEach(function (bar) {
 		bar.addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) walkTo(byKey[bar.dataset.tabs], b.dataset.tab); });
+		// For the keyboard and screen readers: the chapter's heading names the row, each tab names its panel, and only the
+		// tab on show is a stop of the Tab key. The arrows, Home, and End pick the others.
+		var key = bar.dataset.tabs, title = byKey[key].querySelector("h2"), buttons = [].slice.call(bar.querySelectorAll("button"));
+		title.id = "chapter-" + key; bar.setAttribute("aria-labelledby", title.id);
+		buttons.forEach(function (b) {
+			var panel = byKey[key].querySelector('.panel[data-panel="' + b.dataset.tab + '"]');
+			b.id = title.id + "-" + b.dataset.tab; b.tabIndex = b.getAttribute("aria-selected") === "true" ? 0 : -1;
+			if (!panel) return;
+			panel.id = b.id + "-panel"; panel.setAttribute("role", "tabpanel");
+			panel.setAttribute("aria-labelledby", b.id); b.setAttribute("aria-controls", panel.id);
+		});
+		bar.addEventListener("keydown", function (e) {
+			if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+			var at = buttons.indexOf(e.target.closest("button")), step = getComputedStyle(bar).direction === "rtl" ? -1 : 1, last = buttons.length - 1;
+			var to = e.key === "ArrowRight" ? at + step : e.key === "ArrowLeft" ? at - step : e.key === "Home" ? 0 : e.key === "End" ? last : null;
+			if (at < 0 || to === null) return;
+			e.preventDefault();
+			var next = buttons[to < 0 ? last : to > last ? 0 : to];
+			next.focus({ preventScroll: true }); next.click();
+		});
 	});
 
 	// ---------- A wide window walks through a chapter's tabs as the page is scrolled ----------

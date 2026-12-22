@@ -325,3 +325,25 @@ test.describe("desktop", () => {
 		expect(wrong).toEqual([]);
 	});
 });
+
+test.describe("keyboard", () => {
+	test.use(windows.desktop);
+	for (const [language, next, previous] of [["en", "ArrowRight", "ArrowLeft"], ["he", "ArrowLeft", "ArrowRight"]]) {
+		test(`${language}: the arrows, Home, and End pick a chapter's tabs`, async ({ page }) => {
+			await open(page, address(language));
+			await goTo(page, "tools");
+			await expect(page.locator('[data-key="tools"]')).toHaveClass(/active/);
+			await page.locator('[data-tabs="tools"] [data-tab="chords"]').focus();
+			for (const [key, tab] of [[next, "scales"], [previous, "chords"], [previous, "tuner"], ["Home", "chords"], ["End", "tuner"]]) {
+				await page.keyboard.press(key);
+				const button = page.locator(`[data-tabs="tools"] [data-tab="${tab}"]`);
+				await expect(button).toBeFocused();
+				await expect(button).toHaveAttribute("aria-selected", "true");
+				await expect(page.locator('[data-tabs="tools"] [tabindex="0"]')).toHaveCount(1);
+			}
+			// Every tab with a text of its own names it, and every row of tabs has a name.
+			expect(await page.evaluate(() => [...document.querySelectorAll(".chapter .panel")].filter(panel => document.querySelector(`[aria-controls="${panel.id}"]`)?.id !== panel.getAttribute("aria-labelledby")).length)).toBe(0);
+			expect(await page.evaluate(() => [...document.querySelectorAll("[role=tablist]")].filter(row => !document.getElementById(row.getAttribute("aria-labelledby"))).length)).toBe(0);
+		});
+	}
+});
