@@ -294,7 +294,7 @@ language without writing anything, and a translation no page uses any more is re
 
 `localize.py` also writes each page's language picker (a list of links to the same page in every language, in the
 header on screens wider than 860 pixels, where it fits beside the longer languages' links and buttons, and as a row in
-the footer on every screen), the addresses of its other languages for search engines (`hreflang`), its `og:locale`, and `sitemap.xml`.
+the footer on every screen), the addresses of its other languages for search engines (`hreflang`), the list of languages in the script at the top of its head, its `og:locale`, and `sitemap.xml`.
 The English pages are also those of every other language: a short script at the top of each page's head sends a visitor
 who lands on one to the same page in the first of their browser's languages the site has, unless they picked a language
 in the picker, which is remembered in the browser. A page in another language never sends anyone elsewhere, so a link to
@@ -309,7 +309,12 @@ reads, and file names and folders in a sentence, which keep their own direction.
 its sheets read from the left on every page, as the app lays out a song in its own language's direction. An English word next to another across a sentence break (*Péter. Campfire*) is read as one
 run from the left, so a sentence in either never starts with one right after another ends with one.
 
-To add a language, add it to `LANGUAGES` in `localize.py` (and to `RIGHT_TO_LEFT` if it is written from the right), to the list in the head script of every English page `localize.py` translates (its `PAGES`), to
+A page can be in some of the languages only: name them in `LIMITED` in `localize.py` and in `limited` in `tests/site.js`.
+Its picker, `hreflang`, and sitemap entries then hold those alone, a link to it from a page in another language leads to
+the English one, and an element marked `data-languages="de es pt"` is left out of the pages of the languages it does
+not name, which is how a card that leads to such a page is kept out of the others.
+
+To add a language, add it to `LANGUAGES` in `localize.py` (and to `RIGHT_TO_LEFT` if it is written from the right), to
 `languages` in `.githooks/pre-commit`, and to the texts of `404.html` and `s/index.html`; then start its file from
 `python3 localize.py --keys`.
 

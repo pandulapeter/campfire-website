@@ -3,6 +3,9 @@ import { test as base, expect } from "@playwright/test";
 
 export const languages = ["en", "cs", "de", "el", "es", "fa", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
 export const pages = ["", "support/", "support/backing-tracks/", "support/backing-format/", "support/song-format/", "privacy/"];
+// The pages that are only in some languages.
+const limited = {};
+export const pagesIn = language => pages.filter(page => (limited[page] ?? languages).includes(language));
 export const address = (language, page = "") => "/" + (language === "en" ? "" : language + "/") + page;
 
 const touch = { hasTouch: true, isMobile: true };

@@ -13,7 +13,7 @@
 # name in a folder named after the language beside it, where there is one (assets/screenshots/hu/phone-songs-dark.webp
 # for assets/screenshots/phone-songs-dark.webp), so a screenshot taken in a language shows up on its pages as soon as
 # it is there. Every page, the English ones included, gets its language picker, the addresses of its other languages
-# for search engines, and its locale for link previews, written by this script; sitemap.xml lists them all.
+# for search engines, the list of languages its script chooses from, and its locale for link previews, written by this script; sitemap.xml lists them all.
 #
 # stamp.py runs it first, so the pre-commit hook keeps the translated pages in step. Run it alone to see what is
 # missing; --check <language> checks one language's file without writing anything, and --keys prints every text of
@@ -62,6 +62,9 @@ PAGES = {
 	"/support/song-format/": "support/song-format/index.html",
 	"/privacy/": "privacy/index.html",
 }
+# The pages that are only in some languages, by their address: the others' pages link to the English one, and leave out
+# every element marked data-languages, the cards that lead to such pages, that does not name them.
+LIMITED = {}
 
 TOKEN = re.compile(r"<!--.*?-->|<![^>]*>|<(script|style)\b[^>]*>.*?</\1\s*>|</?[A-Za-z][^>]*>|[^<]+", re.S)
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -232,6 +235,26 @@ class Translator:
 		return [leading + self(core, preformatted) + trailing]
 
 
+def languages_of(path):
+	"""The codes of the languages the page at path is in, in the order of the picker."""
+	return [code for code in LANGUAGES if code in LIMITED.get(path, LANGUAGES)]
+
+
+def without_other_languages(element, language):
+	"""The element without what is marked for other languages than this one, and the white space before it."""
+	children = []
+	for child in element.children:
+		if isinstance(child, Element):
+			named = child.attribute("data-languages")
+			if named is not None and language not in named.split():
+				if children and isinstance(children[-1], str) and not children[-1].strip():
+					children.pop()
+				continue
+			without_other_languages(child, language)
+		children.append(child)
+	element.children = children
+
+
 def page_address(language, path):
 	return path if language == "en" else f"/{language}{path}"
 
@@ -247,7 +270,8 @@ def localized_url(url, source_path, language, target_path):
 	path = parts.path
 	suffix = ("?" + parts.query if parts.query else "") + ("#" + parts.fragment if parts.fragment else "")
 	if not absolute and (path in PAGES or path == "/index.html"):
-		path = page_address(language, "/" if path == "/index.html" else path)
+		path = "/" if path == "/index.html" else path
+		path = page_address(language if language in languages_of(path) else "en", path)
 	elif path.startswith("/assets/"):
 		variant = posixpath.join(posixpath.dirname(path), language, posixpath.basename(path))
 		if (root / variant.lstrip("/")).is_file():
@@ -283,7 +307,8 @@ def picker(source_path, language, indent):
 	name, word, _ = LANGUAGES[language]
 	here = page_address(language, source_path)
 	items = []
-	for code, (own_name, _, _) in LANGUAGES.items():
+	for code in languages_of(source_path):
+		own_name = LANGUAGES[code][0]
 		href = posixpath.relpath(page_address(code, source_path), here)
 		href = "./" if href == "." else href + "/"
 		current = ' aria-current="true"' if code == language else ""
@@ -300,7 +325,8 @@ def language_links(source_path, language, indent):
 	"""A list of links to the same page in every language: the footer's row, and the languages of the menu on a narrow screen."""
 	here = page_address(language, source_path)
 	items = []
-	for code, (own_name, _, _) in LANGUAGES.items():
+	for code in languages_of(source_path):
+		own_name = LANGUAGES[code][0]
 		href = posixpath.relpath(page_address(code, source_path), here)
 		href = "./" if href == "." else href + "/"
 		current = ' aria-current="true"' if code == language else ""
@@ -318,11 +344,13 @@ def head_and_picker(text, source_path, language):
 	text = re.sub(r'(<link rel="canonical" href=")[^"]*(">)', lambda match: match[1] + address + match[2], text, count=1)
 	text = re.sub(r'(<meta property="og:url" content=")[^"]*(">)', lambda match: match[1] + address + match[2], text, count=1)
 	text = re.sub(r'\t<link rel="alternate" hreflang="[^"]*" href="[^"]*">\n', "", text)
-	alternates = "".join(f'\t<link rel="alternate" hreflang="{code}" href="{SITE}{page_address(code, source_path).lstrip("/")}">\n' for code in LANGUAGES)
+	alternates = "".join(f'\t<link rel="alternate" hreflang="{code}" href="{SITE}{page_address(code, source_path).lstrip("/")}">\n' for code in languages_of(source_path))
 	alternates += f'\t<link rel="alternate" hreflang="x-default" href="{SITE}{source_path.lstrip("/")}">\n'
 	text = re.sub(r'(\t<link rel="canonical" href="[^"]*">\n)', lambda match: match[1] + alternates, text, count=1)
 	text = re.sub(r'\t<meta property="og:locale" content="[^"]*">\n', "", text)
 	text = re.sub(r'(\t<meta property="og:site_name" content="[^"]*">\n)', lambda match: match[1] + f'\t<meta property="og:locale" content="{LANGUAGES[language][2]}">\n', text, count=1)
+	codes = json.dumps(sorted(languages_of(source_path)))
+	text = re.sub(r"(\bvar languages = )\[[^\]]*\]", lambda match: match[1] + codes, text, count=1)
 	if language in SCRIPTS:
 		text = PRELOADED_FONT.sub(lambda match: match[0] + f"{match[1]}{match[2]}_{SCRIPTS[language]}{match[3]}{match[4]}", text)
 	match = re.search(r'([ \t]*)<details class="languages"[^>]*>.*?</details>', text, re.S)
@@ -338,9 +366,9 @@ def head_and_picker(text, source_path, language):
 def sitemap():
 	urls = []
 	for path in PAGES:
-		links = "".join(f'\n\t\t<xhtml:link rel="alternate" hreflang="{code}" href="{SITE}{page_address(code, path).lstrip("/")}"/>' for code in LANGUAGES)
+		links = "".join(f'\n\t\t<xhtml:link rel="alternate" hreflang="{code}" href="{SITE}{page_address(code, path).lstrip("/")}"/>' for code in languages_of(path))
 		links += f'\n\t\t<xhtml:link rel="alternate" hreflang="x-default" href="{SITE}{path.lstrip("/")}"/>'
-		for code in LANGUAGES:
+		for code in languages_of(path):
 			urls.append(f"\t<url>\n\t\t<loc>{SITE}{page_address(code, path).lstrip('/')}</loc>{links}\n\t</url>")
 	return (
 		'<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -370,7 +398,10 @@ def main(only=None, check=False, finish=lambda page, text: text):
 		translate = Translator(language, json.loads(strings_file.read_text()) if strings_file.exists() else {})
 		pages = {}
 		for source_path, file in PAGES.items():
+			if language not in languages_of(source_path):
+				continue
 			document = parse((root / file).read_text())
+			without_other_languages(document, language)
 			translate.element(document)
 			text = "".join(map(serialize, document.children))
 			pages[source_path] = head_and_picker(localize_links(text, source_path, language), source_path, language)
@@ -390,8 +421,9 @@ def main(only=None, check=False, finish=lambda page, text: text):
 			print(f"localize.py: i18n/{language}.json translates a text no page has any more: {json.dumps(key, ensure_ascii=False)}", file=sys.stderr)
 		if check or translate.mismatched:
 			continue
-		for source_path, file in PAGES.items():
-			write(root / language / file, finish(root / language / file, pages[source_path]))
+		for source_path, text in pages.items():
+			page = root / language / PAGES[source_path]
+			write(page, finish(page, text))
 	if not check:
 		write(root / "sitemap.xml", sitemap())
 	if failed:

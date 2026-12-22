@@ -19,9 +19,7 @@ import share  # noqa: E402
 
 root = pathlib.Path(__file__).resolve().parent
 stylesheets = [root / "assets/site.css", root / "assets/tour.css"]
-pages = [root / "index.html", root / "support/index.html", root / "privacy/index.html",
-         root / "support/backing-tracks/index.html", root / "support/backing-format/index.html", root / "support/song-format/index.html",
-         root / "404.html", root / "s/index.html"]
+pages = [root / file for file in [*localize.PAGES.values(), "404.html", "s/index.html"]]
 link = re.compile(r'(?P<path>(?:https://campfire-songbook\.com/|/|(?:\.\./)*)?(?:assets/)?[\w./-]+\.(?:css|js|webp|png|jpg|svg|woff2))(?:\?v=\w+)?(?=["\')\s,])')
 
 def stamped(page, text):

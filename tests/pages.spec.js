@@ -1,9 +1,9 @@
 // Every page in every language: it fits the window, nothing fails, and its text is in the app's fonts.
-import { test, expect, languages, pages, address, open } from "./site.js";
+import { test, expect, languages, pagesIn, address, open } from "./site.js";
 
 for (const language of languages) {
 	test(`${language}: the pages fit narrow and wide windows`, async ({ page }) => {
-		for (const name of [...pages, ...(language === "en" ? ["s/", "404.html"] : [])]) {
+		for (const name of [...pagesIn(language), ...(language === "en" ? ["s/", "404.html"] : [])]) {
 			await page.setViewportSize({ width: 320, height: 640 });
 			await open(page, address(language, name));
 			for (const width of [320, 390, 768, 861, 1280]) {
@@ -16,7 +16,7 @@ for (const language of languages) {
 	// The sources in the tour's import chapter stand for things from outside the app, and are in other fonts on purpose.
 	test(`${language}: no text falls back to a font of the system @chromium`, async ({ page }) => {
 		const client = await page.context().newCDPSession(page), fallen = new Set();
-		for (const name of pages) {
+		for (const name of pagesIn(language)) {
 			await open(page, address(language, name));
 			await page.evaluate(async () => {
 				document.querySelectorAll(".layer").forEach(el => el.classList.add("on"));
