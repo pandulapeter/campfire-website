@@ -1872,7 +1872,7 @@ function qrSVG(text) {
 		return { frame: { width: f.width, height: f.height, padding: f.padding }, w: parseFloat(s.width), h: parseFloat(s.height) };
 	}
 	// Each change of shape is a turn, so that what one has put off is dropped once another has begun.
-	var turn = 0, fromRight = getComputedStyle(screen).direction === "rtl";
+	var turn = 0, fromRight = getComputedStyle(d.documentElement).direction === "rtl";
 	// How a screen laid out at [w] by [h] is drawn in a frame of another size: filling it, unless that would enlarge it by
 	// more than a third, as a phone's in a tablet's frame. Then it is seen whole, never enlarged, in the middle.
 	function drawn(box, w, h) {

@@ -120,6 +120,10 @@ html, body { overflow-x: clip; }
 .device-slot > .device { position: absolute; left: 50%; top: 50%; translate: -50% calc(-50% - var(--rise)); }
 .device-slot > .device[data-shape="laptop"]:not([data-bare="1"]) { translate: -50% calc(-50% - 7px - var(--rise)); }
 .device-slot { --rise: 0px; }
+/* The frame is measured from the left on every page: a browser takes a box written from the right to have moved whenever
+   its width changes, and would count each change of shape as the page shifting. What is on the screen keeps its direction. */
+[dir="rtl"] .device-slot > .device, [dir="rtl"] .device-slot > .device > .screen { direction: ltr; }
+[dir="rtl"] .device-slot > .device > .screen > * { direction: rtl; }
 /* Beside the text, the room is as tall as the window without the browser's own bar. While a touch screen's browser shows
    its bar, the bottom of the room is out of sight, so the device glides up by half of that, to the middle of what is
    seen, and nothing is laid out again. */
