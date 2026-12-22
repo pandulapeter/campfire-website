@@ -177,6 +177,8 @@ html { scroll-padding-top: 73px; }
 /* Every language of the page, on a row of its own under the rest. */
 .language-links { display: flex; flex-wrap: wrap; flex-basis: 100%; gap: 4px 16px; margin: 0; padding: 0; list-style: none; }
 .language-links a { text-decoration: none; }
+/* Where the page has its full width, all of them fit one row. */
+@media (min-width: 1080px) { .legal .language-links { column-gap: 0; justify-content: space-between; } }
 .language-links a[aria-current] { color: var(--on-background); font-weight: 700; }
 @media (hover: hover) and (pointer: fine) { .language-links a:hover { color: var(--primary); } }
 /* Without the coffee box above it (on the privacy policy and support pages), a line separates it from the page. */
