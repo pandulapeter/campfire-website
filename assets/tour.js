@@ -1917,7 +1917,8 @@ function qrSVG(text) {
 		var now = frameBox();
 		if (!device.animate || !was.w || !now.w || (Math.abs(was.w - now.w) < 1 && Math.abs(was.h - now.h) < 1)) return;
 		screen.style.setProperty("--fw", now.w + "px"); screen.style.setProperty("--fh", now.h + "px"); screen.classList.add("resizing");
-		var how = { duration: 600, easing: "cubic-bezier(.4,0,.2,1)" }, first = drawn(was, now.w, now.h), frame = device.animate([was.frame, now.frame], how);
+		// Filled backwards: an animation can start a frame after it is made, and that frame would show the size it ends at.
+		var how = { duration: 600, easing: "cubic-bezier(.4,0,.2,1)", fill: "backwards" }, first = drawn(was, now.w, now.h), frame = device.animate([was.frame, now.frame], how);
 		resizing = [frame];
 		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) { resizing.push(l.animate([first, { scale: 1, translate: "0px 0px" }], how)); });
 		if (was.ghost) haunt(was.ghost, was, now, how);
