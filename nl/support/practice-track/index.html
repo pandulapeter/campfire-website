@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="nl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker, and the menu that stands for it and the header's links on a narrow screen, are each a
+		// <details>, closed by a click anywhere else, by one of their links, or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		// The header, the hero's devices, and the tour's device, its docks, and its loupes stay in sight or change with what
+		// is shown, so the place is never taken from them.
+		(function (d, l) {
+			var languages = ["cs", "de", "el", "en", "es", "fa", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			var still = ".site-header, .stage, .device-col, .dock, .loupe";
+			function anchors() { return [].filter.call(d.querySelectorAll(blocks), function (element) { return !element.closest(still); }); }
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = anchors();
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll(".site-header details[open]").forEach(function (open) { if (!open.contains(event.target) || event.target.closest("a")) open.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll(".site-header details[open]").forEach(function (open) { open.open = false; open.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = anchors()[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Oefentrack maken van de akkoorden van een nummer – Campfire</title>
+	<meta name="description" content="Maak van akkoorden een begeleidingstrack om mee te oefenen: schrijf ze maat voor maat, controleer ze, vertraag de band en laat je eigen partij weg.">
+	<link rel="canonical" href="https://campfire-songbook.com/nl/support/practice-track/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/practice-track/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/practice-track/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/practice-track/">
+	<link rel="alternate" hreflang="el" href="https://campfire-songbook.com/el/support/practice-track/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/practice-track/">
+	<link rel="alternate" hreflang="fa" href="https://campfire-songbook.com/fa/support/practice-track/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/support/practice-track/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/support/practice-track/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/support/practice-track/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/support/practice-track/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/support/practice-track/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/support/practice-track/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/practice-track/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/support/practice-track/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/support/practice-track/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/support/practice-track/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/practice-track/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="nl_NL">
+	<meta property="og:url" content="https://campfire-songbook.com/nl/support/practice-track/">
+	<meta property="og:title" content="Oefentrack maken van de akkoorden van een nummer – Campfire">
+	<meta property="og:description" content="Maak van akkoorden een begeleidingstrack om mee te oefenen: schrijf ze maat voor maat, controleer ze, vertraag de band en laat je eigen partij weg.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire op een laptop en een telefoon">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Ontdek het op Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Download in de App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Downloaden voor Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Downloaden voor macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Downloaden voor Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../../"><img src="../../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Hoofdmenu">
+			<a class="optional" href="../../#download">Downloaden</a>
+			<a class="optional" href="../" aria-current="page">Ondersteuning</a>
+			<a class="optional" href="../../privacy/">Privacy</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Taal: Nederlands"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>NL</span></summary>
+				<ul>
+					<li><a href="../../../support/practice-track/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../../cs/support/practice-track/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../../de/support/practice-track/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../../el/support/practice-track/" hreflang="el" lang="el">Ελληνικά</a></li>
+					<li><a href="../../../es/support/practice-track/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../../fa/support/practice-track/" hreflang="fa" lang="fa">فارسی</a></li>
+					<li><a href="../../../fr/support/practice-track/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../../he/support/practice-track/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../../hu/support/practice-track/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../../it/support/practice-track/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="./" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li>
+					<li><a href="../../../pl/support/practice-track/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../../pt/support/practice-track/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../../ro/support/practice-track/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../../sk/support/practice-track/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="../../../uk/support/practice-track/" hreflang="uk" lang="uk">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../../app/" target="_blank" rel="noopener">Open de web-app</a>
+			<a class="button small for-mobile" href="../../#download" data-native>Download de app</a>
+			<details class="menu">
+				<summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+				<div>
+					<a href="../../#download">Downloaden</a>
+					<a href="../" aria-current="page">Ondersteuning</a>
+					<a href="../../privacy/">Privacy</a>
+					<ul class="language-links" translate="no" aria-label="Taal">
+						<li><a href="../../../support/practice-track/" hreflang="en" lang="en">English</a></li>
+						<li><a href="../../../cs/support/practice-track/" hreflang="cs" lang="cs">Čeština</a></li>
+						<li><a href="../../../de/support/practice-track/" hreflang="de" lang="de">Deutsch</a></li>
+						<li><a href="../../../el/support/practice-track/" hreflang="el" lang="el">Ελληνικά</a></li>
+						<li><a href="../../../es/support/practice-track/" hreflang="es" lang="es">Español</a></li>
+						<li><a href="../../../fa/support/practice-track/" hreflang="fa" lang="fa">فارسی</a></li>
+						<li><a href="../../../fr/support/practice-track/" hreflang="fr" lang="fr">Français</a></li>
+						<li><a href="../../../he/support/practice-track/" hreflang="he" lang="he">עברית</a></li>
+						<li><a href="../../../hu/support/practice-track/" hreflang="hu" lang="hu">Magyar</a></li>
+						<li><a href="../../../it/support/practice-track/" hreflang="it" lang="it">Italiano</a></li>
+						<li><a href="./" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li>
+						<li><a href="../../../pl/support/practice-track/" hreflang="pl" lang="pl">Polski</a></li>
+						<li><a href="../../../pt/support/practice-track/" hreflang="pt" lang="pt">Português</a></li>
+						<li><a href="../../../ro/support/practice-track/" hreflang="ro" lang="ro">Română</a></li>
+						<li><a href="../../../sk/support/practice-track/" hreflang="sk" lang="sk">Slovenčina</a></li>
+						<li><a href="../../../uk/support/practice-track/" hreflang="uk" lang="uk">Українська</a></li>
+					</ul>
+				</div>
+			</details>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<p class="crumb"><a href="../">Ondersteuning</a></p>
+		<h1>Een oefentrack maken van de akkoorden van een nummer</h1>
+		<p class="answer">Een band moet weten hoeveel maten elk akkoord duurt, en dat staat niet in een songtekst met akkoorden. Schrijf de akkoorden maat voor maat op, laat de app ze spelen en begin langzamer dan de opname. In Campfire maakt <em>Begeleiding toevoegen aan elke sectie</em> maten uit de akkoorden boven de songtekst, zodat je ze alleen nog hoeft na te kijken.</p>
+
+		<h2 id="steps">In Campfire</h2>
+		<ol>
+			<li>Open een nummer met akkoorden en kies <em>Bestand bewerken</em> in het menu.</li>
+			<li>Tik in de weergave <em>Visueel</em> op <em>Begeleiding toevoegen aan elke sectie</em>.</li>
+			<li>Tel mee met de opname en vergelijk de maten. Tik op een maat om het akkoord te wijzigen. Met <em>Maat toevoegen</em> en <em>Maat herhalen</em> laat je een akkoord langer duren.</li>
+			<li>Tik op <em>Opslaan</em>, sluit de editor en tik op de afspeelknop naast de naam van een sectie.</li>
+			<li>Tik op het tempo en verlaag het tot je foutloos kunt meespelen.</li>
+			<li>Zet in <em>Instellingen → Begeleiding</em> het instrument uit dat je zelf speelt, en stel <em>Aftellen</em> in op één of twee maten.</li>
+		</ol>
+
+		<h2 id="example">Waarom je de maten moet nakijken</h2>
+		<p>Dit is een couplet van Red River Valley met de akkoorden:</p>
+		<pre translate="no"><code>From this [G]valley they say [D7]you are [G]going
+We will miss your bright eyes and sweet [D7]smile
+For they [G]say you are [G7]taking the [C]sunshine
+That has [D7]brightened our path for [G]a while</code></pre>
+		<p>Negen akkoorden, maar hoeveel maten? Ga je alleen op de woorden af, dan kom je eerst op twaalf uit. Veel muzikanten houden het eind van de regels langer aan en tellen er zestien:</p>
+		<pre translate="no"><code>| G  | D7 | G  | G  |
+| G  | G  | D7 | D7 |
+| G  | G7 | C  | C  |
+| D7 | D7 | G  | G  |</code></pre>
+		<p>Geen van beide is fout, maar slechts één past bij de versie die jij speelt. Tik aan het begin van elke maat één keer met je voet, zing het couplet en schrijf op bij welk akkoord je bent.</p>
+
+		<h2 id="practise">Ermee oefenen</h2>
+		<ul>
+			<li>Begin in een tempo waarin elke wisseling schoon klinkt, ook als dat de helft van het origineel is. Heb je het drie keer achter elkaar goed gespeeld, ga dan vijf tellen per minuut omhoog.</li>
+			<li>Laat alleen de drums en de bas aanstaan als je aan je timing werkt, en haal de rest er later bij.</li>
+			<li>Oefen je een solo, speel dan over de sectie met de akkoorden in beeld en mik bij elke wisseling op een noot van het nieuwe akkoord.</li>
+		</ul>
+		<p>Over stijlen, tabs en het scherm Begeleiding lees je in de handleiding voor <a href="../backing-tracks/">begeleidingstracks</a>.</p>
+
+		<div class="contact">
+			<h2>Probeer het met een nummer van jezelf</h2>
+			<p>Campfire is gratis op Android, iOS, iPadOS, macOS, Windows en Linux, en werkt ook in de browser, zonder iets te installeren.</p>
+			<div class="actions">
+				<a class="button for-desktop" href="../../../app/" target="_blank" rel="noopener">Open in je browser</a>
+				<a class="button tonal for-desktop" href="../../#download" data-native data-native-label>Downloaden</a>
+				<a class="button for-mobile" href="../../#download" data-native data-native-label>Download de app</a>
+				<a class="button tonal for-mobile" href="../../../app/" target="_blank" rel="noopener">Open in je browser</a>
+			</div>
+		</div>
+		<nav class="guides" aria-label="Handleidingen">
+			<a href="../change-key/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><path d="M9.5 17.5V5M16 20V7M12.5 10.5 16 7l3.5 3.5"/></svg><span><strong>Een nummer transponeren</strong> Naar een toonsoort die bij de stem past, met de juiste plek voor de capo.</span></a>
+			<a href="../hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Handsfree lezen</strong> Met een pedaal, of met een nummer dat vanzelf scrolt.</span></a>
+		</nav>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© <span class="year">2026</span> · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<!-- The year is the visitor's own; the one written here is for a page without scripts. -->
+			<script>document.querySelector(".year").textContent = new Date().getFullYear();</script>
+			<nav aria-label="Voettekst">
+				<a href="../">Ondersteuning</a>
+				<a href="../../privacy/">Privacy</a>
+				<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Broncode</a>
+			</nav>
+			<ul class="language-links" translate="no" aria-label="Taal">
+				<li><a href="../../../support/practice-track/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../../cs/support/practice-track/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../../de/support/practice-track/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../../el/support/practice-track/" hreflang="el" lang="el">Ελληνικά</a></li>
+				<li><a href="../../../es/support/practice-track/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../../fa/support/practice-track/" hreflang="fa" lang="fa">فارسی</a></li>
+				<li><a href="../../../fr/support/practice-track/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../../he/support/practice-track/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../../hu/support/practice-track/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../../it/support/practice-track/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="./" hreflang="nl" lang="nl" aria-current="true">Nederlands</a></li>
+				<li><a href="../../../pl/support/practice-track/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../../pt/support/practice-track/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../../ro/support/practice-track/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../../sk/support/practice-track/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="../../../uk/support/practice-track/" hreflang="uk" lang="uk">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>

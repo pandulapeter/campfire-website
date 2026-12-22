@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="pl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker, and the menu that stands for it and the header's links on a narrow screen, are each a
+		// <details>, closed by a click anywhere else, by one of their links, or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		// The header, the hero's devices, and the tour's device, its docks, and its loupes stay in sight or change with what
+		// is shown, so the place is never taken from them.
+		(function (d, l) {
+			var languages = ["cs", "de", "el", "en", "es", "fa", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			var still = ".site-header, .stage, .device-col, .dock, .loupe";
+			function anchors() { return [].filter.call(d.querySelectorAll(blocks), function (element) { return !element.closest(still); }); }
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = anchors();
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll(".site-header details[open]").forEach(function (open) { if (!open.contains(event.target) || event.target.closest("a")) open.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll(".site-header details[open]").forEach(function (open) { open.open = false; open.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = anchors()[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Zmiana tonacji piosenki i kapodaster – Campfire</title>
+	<meta name="description" content="Dopasuj tonację piosenki do głosu i sprawdź, na którym progu założyć kapodaster, żeby akordy były łatwe: kroki, przykład i tabela kapodastra.">
+	<link rel="canonical" href="https://campfire-songbook.com/pl/support/change-key/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/change-key/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/change-key/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/change-key/">
+	<link rel="alternate" hreflang="el" href="https://campfire-songbook.com/el/support/change-key/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/change-key/">
+	<link rel="alternate" hreflang="fa" href="https://campfire-songbook.com/fa/support/change-key/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/support/change-key/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/support/change-key/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/support/change-key/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/support/change-key/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/support/change-key/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/support/change-key/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/change-key/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/support/change-key/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/support/change-key/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/support/change-key/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/change-key/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="pl_PL">
+	<meta property="og:url" content="https://campfire-songbook.com/pl/support/change-key/">
+	<meta property="og:title" content="Zmiana tonacji piosenki i kapodaster – Campfire">
+	<meta property="og:description" content="Dopasuj tonację piosenki do głosu i sprawdź, na którym progu założyć kapodaster, żeby akordy były łatwe: kroki, przykład i tabela kapodastra.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire na laptopie i telefonie">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Pobierz z Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Pobierz z App Store"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Pobierz na Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Pobierz na macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Pobierz na Linuksa"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Przejdź do treści</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../../"><img src="../../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Menu główne">
+			<a class="optional" href="../../#download">Pobierz</a>
+			<a class="optional" href="../" aria-current="page">Pomoc</a>
+			<a class="optional" href="../../privacy/">Prywatność</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Język: Polski"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>PL</span></summary>
+				<ul>
+					<li><a href="../../../support/change-key/" hreflang="en" lang="en">English</a></li>
+					<li><a href="../../../cs/support/change-key/" hreflang="cs" lang="cs">Čeština</a></li>
+					<li><a href="../../../de/support/change-key/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../../el/support/change-key/" hreflang="el" lang="el">Ελληνικά</a></li>
+					<li><a href="../../../es/support/change-key/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../../fa/support/change-key/" hreflang="fa" lang="fa">فارسی</a></li>
+					<li><a href="../../../fr/support/change-key/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../../he/support/change-key/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../../hu/support/change-key/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../../it/support/change-key/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../../../nl/support/change-key/" hreflang="nl" lang="nl">Nederlands</a></li>
+					<li><a href="./" hreflang="pl" lang="pl" aria-current="true">Polski</a></li>
+					<li><a href="../../../pt/support/change-key/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../../ro/support/change-key/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../../sk/support/change-key/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="../../../uk/support/change-key/" hreflang="uk" lang="uk">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../../app/" target="_blank" rel="noopener">Otwórz aplikację internetową</a>
+			<a class="button small for-mobile" href="../../#download" data-native>Pobierz aplikację</a>
+			<details class="menu">
+				<summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+				<div>
+					<a href="../../#download">Pobierz</a>
+					<a href="../" aria-current="page">Pomoc</a>
+					<a href="../../privacy/">Prywatność</a>
+					<ul class="language-links" translate="no" aria-label="Język">
+						<li><a href="../../../support/change-key/" hreflang="en" lang="en">English</a></li>
+						<li><a href="../../../cs/support/change-key/" hreflang="cs" lang="cs">Čeština</a></li>
+						<li><a href="../../../de/support/change-key/" hreflang="de" lang="de">Deutsch</a></li>
+						<li><a href="../../../el/support/change-key/" hreflang="el" lang="el">Ελληνικά</a></li>
+						<li><a href="../../../es/support/change-key/" hreflang="es" lang="es">Español</a></li>
+						<li><a href="../../../fa/support/change-key/" hreflang="fa" lang="fa">فارسی</a></li>
+						<li><a href="../../../fr/support/change-key/" hreflang="fr" lang="fr">Français</a></li>
+						<li><a href="../../../he/support/change-key/" hreflang="he" lang="he">עברית</a></li>
+						<li><a href="../../../hu/support/change-key/" hreflang="hu" lang="hu">Magyar</a></li>
+						<li><a href="../../../it/support/change-key/" hreflang="it" lang="it">Italiano</a></li>
+						<li><a href="../../../nl/support/change-key/" hreflang="nl" lang="nl">Nederlands</a></li>
+						<li><a href="./" hreflang="pl" lang="pl" aria-current="true">Polski</a></li>
+						<li><a href="../../../pt/support/change-key/" hreflang="pt" lang="pt">Português</a></li>
+						<li><a href="../../../ro/support/change-key/" hreflang="ro" lang="ro">Română</a></li>
+						<li><a href="../../../sk/support/change-key/" hreflang="sk" lang="sk">Slovenčina</a></li>
+						<li><a href="../../../uk/support/change-key/" hreflang="uk" lang="uk">Українська</a></li>
+					</ul>
+				</div>
+			</details>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<p class="crumb"><a href="../">Pomoc</a></p>
+		<h1>Jak zmienić tonację piosenki i znaleźć próg dla kapodastra</h1>
+		<p class="answer">Policz, o ile półtonów trzeba przesunąć piosenkę (jeden próg to jeden półton), i przesuń o tyle samo każdy akord. Potem poszukaj progu, na którym z kapodastrem łatwe chwyty zabrzmią w nowej tonacji: piosenkę w E♭ można grać chwytami D z kapodastrem na 1. progu albo chwytami C z kapodastrem na 3. progu.</p>
+
+		<h2 id="steps">W Campfire</h2>
+		<ol>
+			<li>Otwórz piosenkę i stuknij jej tonację w prawym górnym rogu. Otworzy się panel <em>Granie</em>.</li>
+			<li>W sekcji <em>Transpozycja</em> przechodź w dół lub w górę, aż piosenka będzie wygodna dla głosu. Z każdym krokiem przesuwają się wszystkie akordy.</li>
+			<li>Zamknij panel, wybierz <em>Preferencje</em> w menu piosenki i na stronie <em>Akordy</em> włącz <em>Kapodaster zachowuje tonację</em>, a <em>Nazwy akordów z kapodastrem</em> zostaw na <em>Chwyty</em>. Od teraz kapodaster zmienia chwyty, które grasz, a nie tonację, w której śpiewasz.</li>
+			<li>Otwórz znowu panel <em>Granie</em> i zwiększaj <em>Kapodaster</em> po jednym progu, patrząc na akordy nad tekstem. Zatrzymaj się na pierwszym progu, którego chwyty ci odpowiadają.</li>
+		</ol>
+		<p>Plik piosenki się nie zmienia: tonacja i kapodaster są zapamiętywane dla ciebie albo tylko dla setlisty, z której otwarto piosenkę. Żeby zapisać je w pliku, stuknij <em>Przenieś do pliku piosenki</em> w tym samym panelu. Jeśli nie widzisz tych ustawień, w <em>Ustawienia → Ogólne</em> włączone jest <em>Tylko do odczytu</em>.</p>
+
+		<h2 id="voice">Jak znaleźć tonację dopasowaną do głosu</h2>
+		<p>Zaśpiewaj najwyższy dźwięk piosenki, zwykle w refrenie. Jeśli przychodzi z trudem, znajdź go na jednej strunie gitary i schodź próg po progu, aż trafisz na dźwięk, który utrzymasz swobodnie: liczba progów mówi, o ile przesunąć piosenkę. Potem zaśpiewaj najniższy dźwięk przesunięty o tyle samo, żeby sprawdzić, czy jeszcze go masz.</p>
+
+		<h2 id="example">Przykład</h2>
+		<p>Red River Valley jest w G, a jej najwyższy dźwięk jest dla wokalu o cztery półtony za wysoki. Cztery półtony w dół od G to E♭, tonacja, w której jest niewiele otwartych akordów, więc pomaga kapodaster:</p>
+		<div class="table"><table>
+			<thead><tr><th>Zapisane w G</th><th>Brzmi w E♭</th><th>Kapodaster 1, chwyty D</th><th>Kapodaster 3, chwyty C</th></tr></thead>
+			<tbody translate="no">
+				<tr><td>G</td><td>E♭</td><td>D</td><td>C</td></tr>
+				<tr><td>G7</td><td>E♭7</td><td>D7</td><td>C7</td></tr>
+				<tr><td>C</td><td>A♭</td><td>G</td><td>F</td></tr>
+				<tr><td>D7</td><td>B♭7</td><td>A7</td><td>G7</td></tr>
+			</tbody>
+		</table></div>
+		<p>Chwyty D nie wymagają żadnego barré, więc 1. próg jest łatwiejszym wyborem. Śpiew, bas i pianino są w obu przypadkach w E♭.</p>
+
+		<h2 id="chart">Tabela kapodastra</h2>
+		<p>Znajdź na górze chwyty, którymi chcesz grać, zejdź w dół do tonacji, którą chcesz usłyszeć, i odczytaj próg po lewej.</p>
+		<div class="table"><table>
+			<thead><tr><th>Kapodaster</th><th>G</th><th>C</th><th>D</th><th>A</th><th>E</th><th translate="no">Am</th><th translate="no">Em</th><th translate="no">Dm</th></tr></thead>
+			<tbody translate="no">
+				<tr><td>0</td><td>G</td><td>C</td><td>D</td><td>A</td><td>E</td><td>Am</td><td>Em</td><td>Dm</td></tr>
+				<tr><td>1</td><td>A♭</td><td>D♭</td><td>E♭</td><td>B♭</td><td>F</td><td>B♭m</td><td>Fm</td><td>E♭m</td></tr>
+				<tr><td>2</td><td>A</td><td>D</td><td>E</td><td>B</td><td>F♯</td><td>Bm</td><td>F♯m</td><td>Em</td></tr>
+				<tr><td>3</td><td>B♭</td><td>E♭</td><td>F</td><td>C</td><td>G</td><td>Cm</td><td>Gm</td><td>Fm</td></tr>
+				<tr><td>4</td><td>B</td><td>E</td><td>F♯</td><td>D♭</td><td>A♭</td><td>C♯m</td><td>G♯m</td><td>F♯m</td></tr>
+				<tr><td>5</td><td>C</td><td>F</td><td>G</td><td>D</td><td>A</td><td>Dm</td><td>Am</td><td>Gm</td></tr>
+				<tr><td>6</td><td>D♭</td><td>F♯</td><td>A♭</td><td>E♭</td><td>B♭</td><td>E♭m</td><td>B♭m</td><td>A♭m</td></tr>
+				<tr><td>7</td><td>D</td><td>G</td><td>A</td><td>E</td><td>B</td><td>Em</td><td>Bm</td><td>Am</td></tr>
+			</tbody>
+		</table></div>
+		<p>Tabela nazywa dźwięki tak jak angielskie śpiewniki: B to polskie H, a B♭ to polskie B.</p>
+		<p>Kapodaster może tylko podwyższyć dźwięk. Żeby zejść niżej, graj chwytami niższej tonacji i pozwól, by kapodaster oddał część różnicy, jak w przykładzie: D leży pięć półtonów poniżej G, a z kapodastrem na 1. progu zostają cztery.</p>
+
+		<div class="contact">
+			<h2>Wypróbuj na własnej piosence</h2>
+			<p>Campfire jest darmowy na Androidzie, iOS, iPadOS, macOS, Windows i Linuksie, a w przeglądarce działa bez instalowania czegokolwiek.</p>
+			<div class="actions">
+				<a class="button for-desktop" href="../../../app/" target="_blank" rel="noopener">Otwórz w przeglądarce</a>
+				<a class="button tonal for-desktop" href="../../#download" data-native data-native-label>Pobierz</a>
+				<a class="button for-mobile" href="../../#download" data-native data-native-label>Pobierz aplikację</a>
+				<a class="button tonal for-mobile" href="../../../app/" target="_blank" rel="noopener">Otwórz w przeglądarce</a>
+			</div>
+		</div>
+		<nav class="guides" aria-label="Przewodniki">
+			<a href="../practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Zrób podkład do ćwiczeń</strong> Z akordów piosenki, we własnym tempie.</span></a>
+			<a href="../share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Wyślij setlistę</strong> Ułóż set i udostępnij go zespołowi.</span></a>
+		</nav>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© <span class="year">2026</span> · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<!-- The year is the visitor's own; the one written here is for a page without scripts. -->
+			<script>document.querySelector(".year").textContent = new Date().getFullYear();</script>
+			<nav aria-label="Stopka">
+				<a href="../">Pomoc</a>
+				<a href="../../privacy/">Prywatność</a>
+				<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Kod źródłowy</a>
+			</nav>
+			<ul class="language-links" translate="no" aria-label="Język">
+				<li><a href="../../../support/change-key/" hreflang="en" lang="en">English</a></li>
+				<li><a href="../../../cs/support/change-key/" hreflang="cs" lang="cs">Čeština</a></li>
+				<li><a href="../../../de/support/change-key/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../../el/support/change-key/" hreflang="el" lang="el">Ελληνικά</a></li>
+				<li><a href="../../../es/support/change-key/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../../fa/support/change-key/" hreflang="fa" lang="fa">فارسی</a></li>
+				<li><a href="../../../fr/support/change-key/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../../he/support/change-key/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../../hu/support/change-key/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../../it/support/change-key/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../../../nl/support/change-key/" hreflang="nl" lang="nl">Nederlands</a></li>
+				<li><a href="./" hreflang="pl" lang="pl" aria-current="true">Polski</a></li>
+				<li><a href="../../../pt/support/change-key/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../../ro/support/change-key/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../../sk/support/change-key/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="../../../uk/support/change-key/" hreflang="uk" lang="uk">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>

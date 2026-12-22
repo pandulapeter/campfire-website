@@ -13,13 +13,13 @@ Plain HTML and CSS served by GitHub Pages straight from the root of `main`, with
 ```
 index.html            the home page: the hero, then a tour in which a device beside the text shows the app as each chapter describes it, then the rest of the features and the downloads
 support/index.html    support: the list of guides, frequently asked questions, and how to get in touch
-support/add-songs/index.html       a guide to one task, in English, German, Spanish, and Portuguese only: add a song from a website or a text file
-support/chord-sheet/index.html     a guide to one task, in English, German, Spanish, and Portuguese only: make a chord sheet with lyrics and print it
-support/change-key/index.html      a guide to one task, in English, German, Spanish, and Portuguese only: change a song's key and find the capo
-support/hands-free/index.html      a guide to one task, in English, German, Spanish, and Portuguese only: read chord sheets hands-free
-support/practice-track/index.html  a guide to one task, in English, German, Spanish, and Portuguese only: make a practice track from a song's chords
-support/share-setlist/index.html   a guide to one task, in English, German, Spanish, and Portuguese only: make a setlist and send it to your band
-support/sync-devices/index.html    a guide to one task, in English, German, Spanish, and Portuguese only: keep the same songbook on every device
+support/add-songs/index.html       a guide to one task: add a song from a website or a text file
+support/chord-sheet/index.html     a guide to one task: make a chord sheet with lyrics and print it
+support/change-key/index.html      a guide to one task: change a song's key and find the capo
+support/hands-free/index.html      a guide to one task: read chord sheets hands-free
+support/practice-track/index.html  a guide to one task: make a practice track from a song's chords
+support/share-setlist/index.html   a guide to one task: make a setlist and send it to your band
+support/sync-devices/index.html    a guide to one task: keep the same songbook on every device
 support/backing-tracks/index.html  the guide to backing tracks and backing styles
 support/backing-format/index.html  the reference of the backing format, the app's x_campfire_ directives, written from documentation/BACKING_FORMAT.md in the app's repository
 support/song-format/index.html     what a song file holds, with links to the ChordPro and ABC references
@@ -321,11 +321,6 @@ others; the few things that differ beyond that are marked `[dir="rtl"]` in it: t
 reads, and file names and folders in a sentence, which keep their own direction. The tour's songs are in English, so
 its sheets read from the left on every page, as the app lays out a song in its own language's direction. An English word next to another across a sentence break (*Péter. Campfire*) is read as one
 run from the left, so a sentence in either never starts with one right after another ends with one.
-
-A page can be in some of the languages only: name them in `LIMITED` in `localize.py` and in `limited` in `tests/site.js`.
-Its picker, `hreflang`, and sitemap entries then hold those alone, a link to it from a page in another language leads to
-the English one, and an element marked `data-languages="de es pt"` is left out of the pages of the languages it does
-not name, which is how a card that leads to such a page is kept out of the others.
 
 To add a language, add it to `LANGUAGES` in `localize.py` (and to `RIGHT_TO_LEFT` if it is written from the right), to
 `languages` in `.githooks/pre-commit`, and to the texts of `404.html` and `s/index.html`; then start its file from

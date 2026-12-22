@@ -107,6 +107,8 @@ code, kbd { font-family: var(--mono); font-size: 0.9em; }
 /* An emphasis or a piece of code inside a sentence takes the direction of its own first letter, so that a file name or a
    folder (.cho, Apps/Campfire Sync) keeps its dot and slashes in place in a sentence written from the right. */
 [dir="rtl"] :is(em, code, kbd) { unicode-bidi: plaintext; }
+/* The chord names of a table keep their accidentals on their right. */
+[dir="rtl"] tbody[translate="no"] td { unicode-bidi: plaintext; text-align: right; }
 /* Hebrew and Persian have no italics, which a browser would only fake by slanting the letters: an emphasis stays upright, in the
    color of the text around it at full strength. */
 :is(:lang(he), :lang(fa)) em { font-style: normal; color: var(--on-background); }

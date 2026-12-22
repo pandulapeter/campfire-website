@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="cs">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<script>
+		// The site is in the languages of the picker, each in a folder of its own, and the English pages, at the root,
+		// are also those of every other language. A visitor who lands on one of them is sent to the same page in the
+		// language they last picked in the picker, which is remembered, or else in the first of their browser's languages
+		// the site has. The picker, and the menu that stands for it and the header's links on a narrow screen, are each a
+		// <details>, closed by a click anywhere else, by one of their links, or by Escape. A page in another language
+		// has the same elements in the same order, only with longer or shorter text, so a visitor who picks one is kept at
+		// the element at the top of the window, as far into it as they were, or at the bottom of the page if they were there.
+		// The header, the hero's devices, and the tour's device, its docks, and its loupes stay in sight or change with what
+		// is shown, so the place is never taken from them.
+		(function (d, l) {
+			var languages = ["cs", "de", "el", "en", "es", "fa", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
+			var picked = null;
+			var blocks = "h1, h2, h3, p, li, dt, dd, summary, figure, pre, img";
+			var still = ".site-header, .stage, .device-col, .dock, .loupe";
+			function anchors() { return [].filter.call(d.querySelectorAll(blocks), function (element) { return !element.closest(still); }); }
+			function top() { var header = d.querySelector(".site-header"); return header ? header.getBoundingClientRect().bottom : 0; }
+			try { picked = localStorage.getItem("language"); } catch (e) {}
+			d.addEventListener("click", function (event) {
+				var link = event.target.closest("a[hreflang]");
+				if (link) try {
+					localStorage.setItem("language", link.hreflang);
+					sessionStorage.removeItem("position");
+					var line = top();
+					var elements = anchors();
+					if (scrollY && scrollY + innerHeight >= d.documentElement.scrollHeight - 1) sessionStorage.setItem("position", JSON.stringify([link.pathname, -1, 0]));
+					else for (var index = 0; scrollY && index < elements.length; index++) {
+						var box = elements[index].getBoundingClientRect();
+						if (box.height && box.bottom > line) {
+							sessionStorage.setItem("position", JSON.stringify([link.pathname, index, (line - box.top) / box.height]));
+							break;
+						}
+					}
+				} catch (e) {}
+				d.querySelectorAll(".site-header details[open]").forEach(function (open) { if (!open.contains(event.target) || event.target.closest("a")) open.open = false; });
+			});
+			d.addEventListener("keydown", function (event) {
+				if (event.key === "Escape") d.querySelectorAll(".site-header details[open]").forEach(function (open) { open.open = false; open.querySelector("summary").focus(); });
+			});
+			var position = null;
+			try { position = JSON.parse(sessionStorage.getItem("position")); sessionStorage.removeItem("position"); } catch (e) {}
+			if (position && position[0] === l.pathname && !l.hash) {
+				var scrolled = null;
+				var restore = function () {
+					if (scrolled !== null && scrolled !== scrollY) return;
+					if (position[1] < 0) {
+						scrollTo(0, d.documentElement.scrollHeight);
+						scrolled = scrollY;
+						return;
+					}
+					var element = anchors()[position[1]];
+					if (!element) return;
+					var box = element.getBoundingClientRect();
+					scrollBy(0, box.top + position[2] * box.height - top());
+					scrolled = scrollY;
+				};
+				d.addEventListener("DOMContentLoaded", restore);
+				addEventListener("load", restore);
+			}
+			if (d.documentElement.lang !== "en") return;
+			// Older browsers still name Hebrew by its retired code, iw.
+			var preferred = [picked].concat((navigator.languages || [navigator.language]).map(function (tag) { return String(tag).slice(0, 2).toLowerCase().replace("iw", "he"); }))
+				.filter(function (code) { return languages.indexOf(code) !== -1; })[0];
+			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
+		}(document, location));
+	</script>
+	<title>Jak sestavit setlist a poslat ho kapele – Campfire</title>
+	<meta name="description" content="Seřaď písně, nastav u každé tóninu a tempo, spočítej celkovou délku a pošli celé kapele stejné texty s akordy.">
+	<link rel="canonical" href="https://campfire-songbook.com/cs/support/share-setlist/">
+	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/share-setlist/">
+	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/share-setlist/">
+	<link rel="alternate" hreflang="de" href="https://campfire-songbook.com/de/support/share-setlist/">
+	<link rel="alternate" hreflang="el" href="https://campfire-songbook.com/el/support/share-setlist/">
+	<link rel="alternate" hreflang="es" href="https://campfire-songbook.com/es/support/share-setlist/">
+	<link rel="alternate" hreflang="fa" href="https://campfire-songbook.com/fa/support/share-setlist/">
+	<link rel="alternate" hreflang="fr" href="https://campfire-songbook.com/fr/support/share-setlist/">
+	<link rel="alternate" hreflang="he" href="https://campfire-songbook.com/he/support/share-setlist/">
+	<link rel="alternate" hreflang="hu" href="https://campfire-songbook.com/hu/support/share-setlist/">
+	<link rel="alternate" hreflang="it" href="https://campfire-songbook.com/it/support/share-setlist/">
+	<link rel="alternate" hreflang="nl" href="https://campfire-songbook.com/nl/support/share-setlist/">
+	<link rel="alternate" hreflang="pl" href="https://campfire-songbook.com/pl/support/share-setlist/">
+	<link rel="alternate" hreflang="pt" href="https://campfire-songbook.com/pt/support/share-setlist/">
+	<link rel="alternate" hreflang="ro" href="https://campfire-songbook.com/ro/support/share-setlist/">
+	<link rel="alternate" hreflang="sk" href="https://campfire-songbook.com/sk/support/share-setlist/">
+	<link rel="alternate" hreflang="uk" href="https://campfire-songbook.com/uk/support/share-setlist/">
+	<link rel="alternate" hreflang="x-default" href="https://campfire-songbook.com/support/share-setlist/">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
+	<meta property="og:type" content="website">
+	<meta property="og:site_name" content="Campfire">
+	<meta property="og:locale" content="cs_CZ">
+	<meta property="og:url" content="https://campfire-songbook.com/cs/support/share-setlist/">
+	<meta property="og:title" content="Jak sestavit setlist a poslat ho kapele – Campfire">
+	<meta property="og:description" content="Seřaď písně, nastav u každé tóninu a tempo, spočítej celkovou délku a pošli celé kapele stejné texty s akordy.">
+	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
+	<meta property="og:image:width" content="1200">
+	<meta property="og:image:height" content="630">
+	<meta property="og:image:alt" content="Campfire na notebooku a telefonu">
+	<meta name="twitter:card" content="summary_large_image">
+	<link rel="icon" href="../../../assets/icon.svg?v=8ba29e56" type="image/svg+xml">
+	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
+	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<script>
+		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
+		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
+		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
+		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
+		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		(function (d) {
+			var agent = navigator.userAgent;
+			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var native = {
+				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "Stáhnout z Google Play"],
+				ios: ["https://apps.apple.com/app/id6815160850", "Stáhnout v App Storu"],
+				windows: ["https://apps.microsoft.com/detail/9MSR62F288M1", "Stáhnout pro Windows"],
+				macos: ["https://apps.apple.com/app/id6815160850", "Stáhnout pro macOS"],
+				linux: ["https://github.com/pandulapeter/campfire/releases/latest", "Stáhnout pro Linux"]
+			}[os];
+			if (!native) return;
+			d.documentElement.dataset.os = os;
+			if (os === "android" || os === "ios") d.documentElement.dataset.mobile = "";
+			d.addEventListener("DOMContentLoaded", function () {
+				d.querySelectorAll("[data-native]").forEach(function (link) {
+					link.href = native[0];
+					link.target = "_blank";
+					link.rel = "noopener";
+					if (link.hasAttribute("data-native-label")) link.textContent = native[1];
+				});
+			});
+		}(document));
+	</script>
+</head>
+<body>
+<a class="skip" href="#main">Přeskočit na obsah</a>
+<header class="site-header">
+	<div class="wrap">
+		<a class="brand" translate="no" href="../../"><img src="../../../assets/icon.svg?v=8ba29e56" alt="">Campfire</a>
+		<nav aria-label="Hlavní navigace">
+			<a class="optional" href="../../#download">Stáhnout</a>
+			<a class="optional" href="../" aria-current="page">Podpora</a>
+			<a class="optional" href="../../privacy/">Soukromí</a>
+			<details class="languages" translate="no">
+				<summary aria-label="Jazyk: Čeština"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.8 3.9 6 3.9 9.5s-1.3 6.7-3.9 9.5c-2.6-2.8-3.9-6-3.9-9.5s1.3-6.7 3.9-9.5Z"/></svg><span>CS</span></summary>
+				<ul>
+					<li><a href="../../../support/share-setlist/" hreflang="en" lang="en">English</a></li>
+					<li><a href="./" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li>
+					<li><a href="../../../de/support/share-setlist/" hreflang="de" lang="de">Deutsch</a></li>
+					<li><a href="../../../el/support/share-setlist/" hreflang="el" lang="el">Ελληνικά</a></li>
+					<li><a href="../../../es/support/share-setlist/" hreflang="es" lang="es">Español</a></li>
+					<li><a href="../../../fa/support/share-setlist/" hreflang="fa" lang="fa">فارسی</a></li>
+					<li><a href="../../../fr/support/share-setlist/" hreflang="fr" lang="fr">Français</a></li>
+					<li><a href="../../../he/support/share-setlist/" hreflang="he" lang="he">עברית</a></li>
+					<li><a href="../../../hu/support/share-setlist/" hreflang="hu" lang="hu">Magyar</a></li>
+					<li><a href="../../../it/support/share-setlist/" hreflang="it" lang="it">Italiano</a></li>
+					<li><a href="../../../nl/support/share-setlist/" hreflang="nl" lang="nl">Nederlands</a></li>
+					<li><a href="../../../pl/support/share-setlist/" hreflang="pl" lang="pl">Polski</a></li>
+					<li><a href="../../../pt/support/share-setlist/" hreflang="pt" lang="pt">Português</a></li>
+					<li><a href="../../../ro/support/share-setlist/" hreflang="ro" lang="ro">Română</a></li>
+					<li><a href="../../../sk/support/share-setlist/" hreflang="sk" lang="sk">Slovenčina</a></li>
+					<li><a href="../../../uk/support/share-setlist/" hreflang="uk" lang="uk">Українська</a></li>
+				</ul>
+			</details>
+			<a class="button small for-desktop" href="../../../app/" target="_blank" rel="noopener">Otevřít webovou aplikaci</a>
+			<a class="button small for-mobile" href="../../#download" data-native>Stáhnout aplikaci</a>
+			<details class="menu">
+				<summary aria-label="Nabídka"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+				<div>
+					<a href="../../#download">Stáhnout</a>
+					<a href="../" aria-current="page">Podpora</a>
+					<a href="../../privacy/">Soukromí</a>
+					<ul class="language-links" translate="no" aria-label="Jazyk">
+						<li><a href="../../../support/share-setlist/" hreflang="en" lang="en">English</a></li>
+						<li><a href="./" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li>
+						<li><a href="../../../de/support/share-setlist/" hreflang="de" lang="de">Deutsch</a></li>
+						<li><a href="../../../el/support/share-setlist/" hreflang="el" lang="el">Ελληνικά</a></li>
+						<li><a href="../../../es/support/share-setlist/" hreflang="es" lang="es">Español</a></li>
+						<li><a href="../../../fa/support/share-setlist/" hreflang="fa" lang="fa">فارسی</a></li>
+						<li><a href="../../../fr/support/share-setlist/" hreflang="fr" lang="fr">Français</a></li>
+						<li><a href="../../../he/support/share-setlist/" hreflang="he" lang="he">עברית</a></li>
+						<li><a href="../../../hu/support/share-setlist/" hreflang="hu" lang="hu">Magyar</a></li>
+						<li><a href="../../../it/support/share-setlist/" hreflang="it" lang="it">Italiano</a></li>
+						<li><a href="../../../nl/support/share-setlist/" hreflang="nl" lang="nl">Nederlands</a></li>
+						<li><a href="../../../pl/support/share-setlist/" hreflang="pl" lang="pl">Polski</a></li>
+						<li><a href="../../../pt/support/share-setlist/" hreflang="pt" lang="pt">Português</a></li>
+						<li><a href="../../../ro/support/share-setlist/" hreflang="ro" lang="ro">Română</a></li>
+						<li><a href="../../../sk/support/share-setlist/" hreflang="sk" lang="sk">Slovenčina</a></li>
+						<li><a href="../../../uk/support/share-setlist/" hreflang="uk" lang="uk">Українська</a></li>
+					</ul>
+				</div>
+			</details>
+		</nav>
+	</div>
+</header>
+<div class="wrap">
+
+	<main class="document" id="main">
+		<p class="crumb"><a href="../">Podpora</a></p>
+		<h1>Jak sestavit setlist a poslat ho kapele</h1>
+		<p class="answer">Seřaď písně, urči u každé tóninu, kapodastr a tempo, sečti celkovou délku a pošli všem stejné texty s akordy. V Campfire je to všechno v setlistu: pošleš ho jako jediný odkaz, který se otevře v aplikaci nebo v prohlížeči, nebo jako PDF pro ty, kdo hrají z papíru.</p>
+
+		<h2 id="steps">V Campfire</h2>
+		<ol>
+			<li>Na obrazovce <em>Setlisty</em> stiskni <em>Nový setlist</em> a zvol <em>Vytvořit setlist</em>. Zadej název a datum koncertu.</li>
+			<li>Klepni na <em>Vybrat písně</em> a vyber je. Jejich pořadí změníš v nabídce setlistu přes <em>Změnit pořadí</em>.</li>
+			<li>Otevři každou píseň ze setlistu a nastav jí tóninu, kapodastr a tempo. Pamatují se jen pro tento setlist, takže v příštím může být stejná píseň v jiné tónině.</li>
+			<li>V nabídce setlistu zvol <em>Sdílet nebo exportovat</em> a pak <em>Odkaz</em>. Poprvé připoj svůj vlastní Dropbox nebo Disk Google, kde bude sdílená kopie uložená.</li>
+			<li>Klepni na <em>Vytvořit odkaz</em> a pak odkaz pošli, nebo na zkoušce ukaž jeho QR kód.</li>
+		</ol>
+
+		<h2 id="band">Co kapela dostane</h2>
+		<ul>
+			<li><strong>Odkaz</strong> otevře písně v Campfire, nainstalovaném nebo v prohlížeči, bez zakládání účtu. Otevřít ho může každý, kdo ho má.</li>
+			<li><strong>Tvoje změny</strong> se objeví pod stejným odkazem. Popros ostatní, ať ho před koncertem otevřou znovu: písně, které už mají naimportované, se samy nezmění.</li>
+			<li><strong>PDF</strong> ze stejné obrazovky obsahuje všechny písně v pořadí a tónině, ve kterých je hraješ, připravené k tisku.</li>
+			<li><strong>Zip</strong> obsahuje stejné písně jako soubor, který pošleš i bez cloudového úložiště.</li>
+		</ul>
+		<p><em>Přestat sdílet</em> po koncertu odkaz ukončí.</p>
+
+		<h2 id="time">Spočítej celkovou délku</h2>
+		<p>Počítej i pauzy mezi písněmi. Dvanáct písní po čtyřech minutách je 48 minut a jedenáct pauz po 30 sekundách přidá pět a půl: dohromady 53 a půl minuty. Na 45 minut stačí deset písní: 40 minut a devět pauz dá 44 a půl.</p>
+
+		<h2 id="order">Seřaď písně</h2>
+		<ul>
+			<li>Začni písní, kterou všichni zahrají i v polospánku, a tu nejsilnější si nech na konec.</li>
+			<li>Písně se stejným laděním nebo kapodastrem dej k sobě, ať je méně pauz.</li>
+			<li>Vyhni se třem písním po sobě ve stejné tónině a ve stejném tempu.</li>
+			<li>Označ jednu píseň, kterou vynecháte, když se bude tlačit čas, a jednu, kterou přidáte, když zbude.</li>
+		</ul>
+
+		<div class="contact">
+			<h2>Vyzkoušej to s vlastní písní</h2>
+			<p>Campfire je zdarma pro Android, iOS, iPadOS, macOS, Windows a Linux a v prohlížeči běží bez instalace.</p>
+			<div class="actions">
+				<a class="button for-desktop" href="../../../app/" target="_blank" rel="noopener">Otevřít v prohlížeči</a>
+				<a class="button tonal for-desktop" href="../../#download" data-native data-native-label>Stáhnout</a>
+				<a class="button for-mobile" href="../../#download" data-native data-native-label>Stáhnout aplikaci</a>
+				<a class="button tonal for-mobile" href="../../../app/" target="_blank" rel="noopener">Otevřít v prohlížeči</a>
+			</div>
+		</div>
+		<nav class="guides" aria-label="Návody">
+			<a href="../change-key/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><path d="M9.5 17.5V5M16 20V7M12.5 10.5 16 7l3.5 3.5"/></svg><span><strong>Změň tóninu písně</strong> Přizpůsob ji hlasu a najdi pražec pro kapodastr.</span></a>
+			<a href="../hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Čti bez použití rukou</strong> S pedálem, nebo s písní, která se posouvá sama.</span></a>
+		</nav>
+	</main>
+
+	<footer class="site-footer">
+		<div class="legal">
+			<p>© <span class="year">2026</span> · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<!-- The year is the visitor's own; the one written here is for a page without scripts. -->
+			<script>document.querySelector(".year").textContent = new Date().getFullYear();</script>
+			<nav aria-label="Zápatí">
+				<a href="../">Podpora</a>
+				<a href="../../privacy/">Soukromí</a>
+				<a class="source" href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>Zdrojový kód</a>
+			</nav>
+			<ul class="language-links" translate="no" aria-label="Jazyk">
+				<li><a href="../../../support/share-setlist/" hreflang="en" lang="en">English</a></li>
+				<li><a href="./" hreflang="cs" lang="cs" aria-current="true">Čeština</a></li>
+				<li><a href="../../../de/support/share-setlist/" hreflang="de" lang="de">Deutsch</a></li>
+				<li><a href="../../../el/support/share-setlist/" hreflang="el" lang="el">Ελληνικά</a></li>
+				<li><a href="../../../es/support/share-setlist/" hreflang="es" lang="es">Español</a></li>
+				<li><a href="../../../fa/support/share-setlist/" hreflang="fa" lang="fa">فارسی</a></li>
+				<li><a href="../../../fr/support/share-setlist/" hreflang="fr" lang="fr">Français</a></li>
+				<li><a href="../../../he/support/share-setlist/" hreflang="he" lang="he">עברית</a></li>
+				<li><a href="../../../hu/support/share-setlist/" hreflang="hu" lang="hu">Magyar</a></li>
+				<li><a href="../../../it/support/share-setlist/" hreflang="it" lang="it">Italiano</a></li>
+				<li><a href="../../../nl/support/share-setlist/" hreflang="nl" lang="nl">Nederlands</a></li>
+				<li><a href="../../../pl/support/share-setlist/" hreflang="pl" lang="pl">Polski</a></li>
+				<li><a href="../../../pt/support/share-setlist/" hreflang="pt" lang="pt">Português</a></li>
+				<li><a href="../../../ro/support/share-setlist/" hreflang="ro" lang="ro">Română</a></li>
+				<li><a href="../../../sk/support/share-setlist/" hreflang="sk" lang="sk">Slovenčina</a></li>
+				<li><a href="../../../uk/support/share-setlist/" hreflang="uk" lang="uk">Українська</a></li>
+			</ul>
+		</div>
+	</footer>
+</div>
+</body>
+</html>
