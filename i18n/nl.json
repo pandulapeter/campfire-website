@@ -129,7 +129,7 @@
 	"Keep the campfire burning": "Houd het kampvuur brandend",
 	"Hi, I’m Péter. Campfire is the app I wanted on my own music stand, so working on it has been my passion project for years. It’s free and <a href=\"https://github.com/pandulapeter/campfire\" target=\"_blank\" rel=\"noopener\">open source</a>, and it will stay that way. If it has earned a place on yours too, a coffee helps me keep going.": "Hoi, ik ben Péter. Campfire is de app die ik op mijn eigen muziekstandaard wilde hebben, dus eraan werken is al jaren mijn passieproject. Het is gratis en <a href=\"https://github.com/pandulapeter/campfire\" target=\"_blank\" rel=\"noopener\">open source</a>, en dat blijft zo. Heeft het ook op jouw standaard een plek verdiend, dan helpt een kopje koffie me om door te gaan.",
 	"Buy me a coffee": "Trakteer me op een koffie",
-	"© 2026 · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>": "© 2026 · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>",
+	"© <span class=\"year\">2026</span> · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>": "© <span class=\"year\">2026</span> · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>",
 	"Footer": "Voettekst",
 	"Source code": "Broncode",
 	"A chords website": "Een akkoordensite",

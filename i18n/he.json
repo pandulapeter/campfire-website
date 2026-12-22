@@ -129,7 +129,7 @@
 	"Keep the campfire burning": "שמרו על המדורה בוערת",
 	"Hi, I’m Péter. Campfire is the app I wanted on my own music stand, so working on it has been my passion project for years. It’s free and <a href=\"https://github.com/pandulapeter/campfire\" target=\"_blank\" rel=\"noopener\">open source</a>, and it will stay that way. If it has earned a place on yours too, a coffee helps me keep going.": "היי, אני Péter. בניתי את Campfire כי זו האפליקציה שרציתי על כן התווים שלי, והעבודה עליו היא פרויקט התשוקה שלי כבר שנים. הוא חינמי ו<a href=\"https://github.com/pandulapeter/campfire\" target=\"_blank\" rel=\"noopener\">בקוד פתוח</a>, וכך הוא יישאר. אם הוא הרוויח מקום גם על הכן שלכם, קפה יעזור לי להמשיך.",
 	"Buy me a coffee": "קנו לי קפה",
-	"© 2026 · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>": "© 2026 · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>",
+	"© <span class=\"year\">2026</span> · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>": "© <span class=\"year\">2026</span> · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>",
 	"Footer": "כותרת תחתונה",
 	"Source code": "קוד מקור",
 	"A chords website": "אתר אקורדים",

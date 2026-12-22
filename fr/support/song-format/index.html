@@ -272,7 +272,9 @@ w:Oh, give me a home where the buf-fa-lo roam,
 
 	<footer class="site-footer">
 		<div class="legal">
-			<p>© 2026 · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<p>© <span class="year">2026</span> · <a href="https://pandulapeter.com" target="_blank" rel="noopener">Péter Pandula</a></p>
+			<!-- The year is the visitor's own; the one written here is for a page without scripts. -->
+			<script>document.querySelector(".year").textContent = new Date().getFullYear();</script>
 			<nav aria-label="Pied de page">
 				<a href="../">Assistance</a>
 				<a href="../../privacy/">Confidentialité</a>

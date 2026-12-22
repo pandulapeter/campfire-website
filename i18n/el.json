@@ -129,7 +129,7 @@
 	"Keep the campfire burning": "Κράτα τη φωτιά αναμμένη",
 	"Hi, I’m Péter. Campfire is the app I wanted on my own music stand, so working on it has been my passion project for years. It’s free and <a href=\"https://github.com/pandulapeter/campfire\" target=\"_blank\" rel=\"noopener\">open source</a>, and it will stay that way. If it has earned a place on yours too, a coffee helps me keep going.": "Γεια, είμαι ο Péter. Το Campfire είναι η εφαρμογή που ήθελα στο δικό μου αναλόγιο, οπότε εδώ και χρόνια δουλεύω πάνω της με πάθος στον ελεύθερο χρόνο μου. Είναι δωρεάν και <a href=\"https://github.com/pandulapeter/campfire\" target=\"_blank\" rel=\"noopener\">ανοιχτού κώδικα</a>, και έτσι θα μείνει. Αν κέρδισε μια θέση και στο δικό σου αναλόγιο, ένας καφές με βοηθά να συνεχίσω.",
 	"Buy me a coffee": "Κέρασέ με έναν καφέ",
-	"© 2026 · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>": "© 2026 · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>",
+	"© <span class=\"year\">2026</span> · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>": "© <span class=\"year\">2026</span> · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>",
 	"Footer": "Υποσέλιδο",
 	"Source code": "Πηγαίος κώδικας",
 	"A chords website": "Ένας ιστότοπος με συγχορδίες",

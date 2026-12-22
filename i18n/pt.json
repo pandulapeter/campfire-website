@@ -129,7 +129,7 @@
 	"Keep the campfire burning": "Mantenha a fogueira acesa",
 	"Hi, I’m Péter. Campfire is the app I wanted on my own music stand, so working on it has been my passion project for years. It’s free and <a href=\"https://github.com/pandulapeter/campfire\" target=\"_blank\" rel=\"noopener\">open source</a>, and it will stay that way. If it has earned a place on yours too, a coffee helps me keep going.": "Oi, eu sou o Péter. O Campfire é o app que eu queria na minha própria estante de partitura, por isso trabalhar nele é o meu projeto do coração há anos. Ele é gratuito e de <a href=\"https://github.com/pandulapeter/campfire\" target=\"_blank\" rel=\"noopener\">código aberto</a>, e vai continuar assim. Se ele também conquistou um lugar na sua estante, um café me ajuda a seguir em frente.",
 	"Buy me a coffee": "Me pague um café",
-	"© 2026 · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>": "© 2026 · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>",
+	"© <span class=\"year\">2026</span> · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>": "© <span class=\"year\">2026</span> · <a href=\"https://pandulapeter.com\" target=\"_blank\" rel=\"noopener\">Péter Pandula</a>",
 	"Footer": "Rodapé",
 	"Source code": "Código-fonte",
 	"A chords website": "Um site de cifras",
