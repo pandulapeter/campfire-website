@@ -426,7 +426,7 @@ html, body { overflow-x: clip; }
 .src-win .web { position: relative; inset: auto; height: calc(var(--u) * 700); }
 .src-bar { display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; background: #ECECEE; border-bottom: 1px solid #D6D6DA; font: 700 11px var(--sans); color: #555; }
 .src-bar i { width: 8px; height: 8px; border-radius: 50%; background: #C4C4C8; }
-.src-bar span { margin-left: 6px; }
+.src-bar span { margin-left: 6px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .src-text { margin: 0; padding: 12px 14px; font: 12px/1.45 var(--mono); color: #222; white-space: pre; overflow: hidden; }
 .src-text mark { background: #B5D3FF; color: inherit; }
 .src-text .cp { color: #8A3FA0; }
@@ -436,6 +436,12 @@ html, body { overflow-x: clip; }
 .src-pdf small { display: block; margin-bottom: 12px; color: #777; }
 .src-pdf p { margin: 0 0 8px; white-space: pre; }
 .src-pdf b { color: #222; }
+/* Beside a smaller device the window is narrower, and its text smaller with it, so that every line still fits. */
+@media (min-width: 861px) and (min-height: 501px) {
+	.src-bar { font-size: min(11px, 4.6cqw); }
+	.src-pdf { font-size: min(12px, 5cqw); }
+	.src-pdf h6 { font-size: min(17px, 6.4cqw); }
+}
 .src-file { display: flex; align-items: center; gap: 14px; padding: 18px; }
 .src-file .doc { flex: none; position: relative; width: 52px; height: 64px; border-radius: 6px; background: #E8E4F4; box-shadow: inset 0 0 0 1px #CFC8E2; }
 .src-file .doc::after { content: "ZIP"; position: absolute; left: 6px; right: 6px; bottom: 8px; padding: 2px 0; border-radius: 3px; background: #6E5BC9; color: #fff; font: 700 10px var(--sans); text-align: center; }
@@ -488,7 +494,6 @@ html, body { overflow-x: clip; }
 	/* The screen is small here: what stands over it is too, the label over a source and the toast as a phone's would be. */
 	.src-label { margin-bottom: 3px; font-size: 8px; }
 	.src-win { max-height: var(--tall, none); }
-	.src-bar span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.toast { top: 8px; gap: 6px; max-width: calc(100% - 16px); padding: 5px 10px 5px 8px; border-radius: 8px; font-size: 11px; }
 	.toast .ic { width: 13px; height: 13px; }
 	.loupe { align-self: stretch; margin: 4px 0 28px; padding: 12px 14px 14px; border-radius: 18px; box-shadow: inset 0 0 0 2px var(--primary); }
