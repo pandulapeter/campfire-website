@@ -576,5 +576,7 @@
 	"Open the menu and choose <em>Save as new style…</em> to use it in your songs.": "منو را باز کنید و <em>ذخیره به‌عنوان سبک تازه…</em> را انتخاب کنید تا بتوانید سبک را در آهنگ‌هایتان به کار ببرید.",
 	"The Backing screen: a grid of steps with a row for the bass and one for the guitar.": "صفحهٔ همراهی: جدول قدم‌ها با یک ردیف برای باس و یک ردیف برای گیتار.",
 	"Do backing tracks work in other apps?": "آیا ترک‌های همراهی در برنامه‌های دیگر کار می‌کنند؟",
-	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "نه، ولی آنجا ضرری هم ندارند: همراهی در فایل آهنگ ذخیره می‌شود و برنامه‌های دیگر ChordPro آن را نادیده می‌گیرند. <a href=\"../backing-format/\">مرجع قالب همراهی</a> شرح می‌دهد که چطور نوشته می‌شود."
+	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "نه، ولی آنجا ضرری هم ندارند: همراهی در فایل آهنگ ذخیره می‌شود و برنامه‌های دیگر ChordPro آن را نادیده می‌گیرند. <a href=\"../backing-format/\">مرجع قالب همراهی</a> شرح می‌دهد که چطور نوشته می‌شود.",
+	"A song being drawn on, with words underlined in red and a line highlighted in yellow.": "نقاشی روی یک آهنگ، با کلمه‌هایی که زیرشان خط قرمز کشیده شده و سطری که با زرد برجسته شده است.",
+	"A song with the menu of the audience screen open, set to show the lyrics.": "یک آهنگ با منوی باز صفحهٔ تماشاگران، که در آن متن ترانه انتخاب شده است."
 }

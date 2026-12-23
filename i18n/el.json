@@ -576,5 +576,7 @@
 	"Open the menu and choose <em>Save as new style…</em> to use it in your songs.": "Άνοιξε το μενού και επίλεξε <em>Αποθήκευση ως νέου στιλ…</em> για να το χρησιμοποιείς στα τραγούδια σου.",
 	"The Backing screen: a grid of steps with a row for the bass and one for the guitar.": "Η οθόνη «Συνοδεία»: ένα πλέγμα βημάτων με μία γραμμή για το μπάσο και μία για την κιθάρα.",
 	"Do backing tracks work in other apps?": "Λειτουργούν τα backing tracks σε άλλες εφαρμογές;",
-	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "Όχι, αλλά ούτε ενοχλούν εκεί: η συνοδεία αποθηκεύεται στο αρχείο του τραγουδιού, και οι άλλες εφαρμογές ChordPro την αγνοούν. Η <a href=\"../backing-format/\">αναφορά της μορφής συνοδείας</a> περιγράφει πώς γράφεται."
+	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "Όχι, αλλά ούτε ενοχλούν εκεί: η συνοδεία αποθηκεύεται στο αρχείο του τραγουδιού, και οι άλλες εφαρμογές ChordPro την αγνοούν. Η <a href=\"../backing-format/\">αναφορά της μορφής συνοδείας</a> περιγράφει πώς γράφεται.",
+	"A song being drawn on, with words underlined in red and a line highlighted in yellow.": "Σχεδίαση πάνω σε τραγούδι: λέξεις υπογραμμισμένες με κόκκινο και ένας στίχος τονισμένος με κίτρινο.",
+	"A song with the menu of the audience screen open, set to show the lyrics.": "Ένα τραγούδι με ανοιχτό το μενού της οθόνης κοινού, όπου είναι επιλεγμένοι οι στίχοι."
 }

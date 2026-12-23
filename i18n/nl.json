@@ -576,5 +576,7 @@
 	"Open the menu and choose <em>Save as new style…</em> to use it in your songs.": "Open het menu en kies <em>Opslaan als nieuwe stijl…</em> om hem in je nummers te gebruiken.",
 	"The Backing screen: a grid of steps with a row for the bass and one for the guitar.": "Het scherm Begeleiding: een stappenraster met een rij voor de bas en een voor de gitaar.",
 	"Do backing tracks work in other apps?": "Werken begeleidingstracks in andere apps?",
-	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "Nee, maar ze kunnen daar geen kwaad: de begeleiding wordt in het bestand van het nummer opgeslagen, en andere ChordPro-apps negeren die. De <a href=\"../backing-format/\">naslag van het begeleidingsformaat</a> beschrijft hoe je die schrijft."
+	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "Nee, maar ze kunnen daar geen kwaad: de begeleiding wordt in het bestand van het nummer opgeslagen, en andere ChordPro-apps negeren die. De <a href=\"../backing-format/\">naslag van het begeleidingsformaat</a> beschrijft hoe je die schrijft.",
+	"A song being drawn on, with words underlined in red and a line highlighted in yellow.": "Tekenen op een nummer, met rood onderstreepte woorden en een geel gemarkeerde regel.",
+	"A song with the menu of the audience screen open, set to show the lyrics.": "Een nummer met het menu van het publieksscherm open, waarin de tekst is gekozen."
 }

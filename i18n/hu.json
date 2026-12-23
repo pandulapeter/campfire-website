@@ -576,5 +576,7 @@
 	"Open the menu and choose <em>Save as new style…</em> to use it in your songs.": "Nyisd meg a menüt, és válaszd a <em>Mentés új stílusként…</em> lehetőséget, hogy a dalaidban is használhasd.",
 	"The Backing screen: a grid of steps with a row for the bass and one for the guitar.": "A Kíséret képernyő: lépésrács, egy sorral a basszusnak és eggyel a gitárnak.",
 	"Do backing tracks work in other apps?": "Más alkalmazásokban is működnek a kísérősávok?",
-	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "Nem, de gondot sem okoznak: a kíséret a dal fájljába mentődik, és más ChordPro-alkalmazások figyelmen kívül hagyják. A leírásának módját a <a href=\"../backing-format/\">kíséretformátum referenciája</a> ismerteti."
+	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "Nem, de gondot sem okoznak: a kíséret a dal fájljába mentődik, és más ChordPro-alkalmazások figyelmen kívül hagyják. A leírásának módját a <a href=\"../backing-format/\">kíséretformátum referenciája</a> ismerteti.",
+	"A song being drawn on, with words underlined in red and a line highlighted in yellow.": "Rajzolás egy dalra: pirossal aláhúzott szavak és egy sárgával kiemelt sor.",
+	"A song with the menu of the audience screen open, set to show the lyrics.": "Egy dal a közönségképernyő megnyitott menüjével, amelyben a dalszöveg van kiválasztva."
 }

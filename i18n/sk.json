@@ -576,5 +576,7 @@
 	"Open the menu and choose <em>Save as new style…</em> to use it in your songs.": "Otvor ponuku a zvoľ <em>Uložiť ako nový štýl…</em>, aby sa dal použiť v tvojich piesňach.",
 	"The Backing screen: a grid of steps with a row for the bass and one for the guitar.": "Obrazovka Sprievod: mriežka krokov s riadkom pre basu a riadkom pre gitaru.",
 	"Do backing tracks work in other apps?": "Fungujú sprievodné stopy v iných aplikáciách?",
-	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "Nie, ale nijako tam neprekážajú: sprievod sa ukladá do súboru piesne a iné aplikácie pre ChordPro ho ignorujú. Ako sa zapisuje, opisuje <a href=\"../backing-format/\">prehľad formátu sprievodu</a>."
+	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "Nie, ale nijako tam neprekážajú: sprievod sa ukladá do súboru piesne a iné aplikácie pre ChordPro ho ignorujú. Ako sa zapisuje, opisuje <a href=\"../backing-format/\">prehľad formátu sprievodu</a>.",
+	"A song being drawn on, with words underlined in red and a line highlighted in yellow.": "Kreslenie do piesne: slová podčiarknuté červenou a riadok zvýraznený žltou.",
+	"A song with the menu of the audience screen open, set to show the lyrics.": "Pieseň s otvorenou ponukou obrazovky pre publikum, v ktorej je vybraný text."
 }

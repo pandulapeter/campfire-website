@@ -576,5 +576,7 @@
 	"Open the menu and choose <em>Save as new style…</em> to use it in your songs.": "Apri il menu e scegli <em>Salva come nuovo stile…</em> per usarlo nelle tue canzoni.",
 	"The Backing screen: a grid of steps with a row for the bass and one for the guitar.": "La schermata Basi: una griglia di passi con una riga per il basso e una per la chitarra.",
 	"Do backing tracks work in other apps?": "Le basi di accompagnamento funzionano in altre app?",
-	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "No, ma non danno fastidio: la base è salvata nel file della canzone, e le altre app ChordPro la ignorano. Il <a href=\"../backing-format/\">riferimento del formato delle basi</a> descrive come si scrive."
+	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "No, ma non danno fastidio: la base è salvata nel file della canzone, e le altre app ChordPro la ignorano. Il <a href=\"../backing-format/\">riferimento del formato delle basi</a> descrive come si scrive.",
+	"A song being drawn on, with words underlined in red and a line highlighted in yellow.": "Una canzone su cui si disegna, con parole sottolineate in rosso e una riga evidenziata in giallo.",
+	"A song with the menu of the audience screen open, set to show the lyrics.": "Una canzone con il menu dello schermo per il pubblico aperto, con il testo selezionato."
 }

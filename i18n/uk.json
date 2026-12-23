@@ -576,5 +576,7 @@
 	"Open the menu and choose <em>Save as new style…</em> to use it in your songs.": "Відкрий меню й вибери <em>Зберегти як новий стиль…</em>, щоб використовувати стиль у своїх піснях.",
 	"The Backing screen: a grid of steps with a row for the bass and one for the guitar.": "Екран «Акомпанемент»: сітка кроків із рядком для баса й рядком для гітари.",
 	"Do backing tracks work in other apps?": "Чи працює акомпанемент в інших застосунках?",
-	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "Ні, але він там нічому не шкодить: акомпанемент зберігається у файлі пісні, а інші застосунки ChordPro його ігнорують. Як його записують, описує <a href=\"../backing-format/\">довідник формату акомпанементу</a>."
+	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "Ні, але він там нічому не шкодить: акомпанемент зберігається у файлі пісні, а інші застосунки ChordPro його ігнорують. Як його записують, описує <a href=\"../backing-format/\">довідник формату акомпанементу</a>.",
+	"A song being drawn on, with words underlined in red and a line highlighted in yellow.": "Малювання на пісні: слова, підкреслені червоним, і рядок, виділений жовтим.",
+	"A song with the menu of the audience screen open, set to show the lyrics.": "Пісня з відкритим меню екрана для глядачів, де вибрано текст."
 }

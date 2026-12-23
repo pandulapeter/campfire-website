@@ -576,5 +576,7 @@
 	"Open the menu and choose <em>Save as new style…</em> to use it in your songs.": "Deschide meniul și alege <em>Salvează ca stil nou…</em> ca să-l folosești în cântecele tale.",
 	"The Backing screen: a grid of steps with a row for the bass and one for the guitar.": "Ecranul Acompaniament: o grilă de pași cu un rând pentru bas și unul pentru chitară.",
 	"Do backing tracks work in other apps?": "Funcționează pistele de acompaniament în alte aplicații?",
-	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "Nu, dar nici nu deranjează acolo: acompaniamentul este salvat în fișierul cântecului, iar alte aplicații ChordPro îl ignoră. <a href=\"../backing-format/\">Referința formatului de acompaniament</a> descrie cum se scrie."
+	"No, but they do no harm there: the backing is saved in the song’s file, and other ChordPro apps ignore it. The <a href=\"../backing-format/\">backing format reference</a> describes how it is written.": "Nu, dar nici nu deranjează acolo: acompaniamentul este salvat în fișierul cântecului, iar alte aplicații ChordPro îl ignoră. <a href=\"../backing-format/\">Referința formatului de acompaniament</a> descrie cum se scrie.",
+	"A song being drawn on, with words underlined in red and a line highlighted in yellow.": "Un cântec pe care se desenează, cu cuvinte subliniate cu roșu și un rând evidențiat cu galben.",
+	"A song with the menu of the audience screen open, set to show the lyrics.": "Un cântec cu meniul ecranului pentru public deschis, în care sunt alese versurile."
 }
