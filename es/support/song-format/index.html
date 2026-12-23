@@ -247,6 +247,29 @@ w:Oh, give me a home where the buf-fa-lo roam,
 
 		<h2 id="drawings">Dibujos</h2>
 		<p>Lo que <a href="../draw-on-song/">dibujas en una canción</a> también se guarda en su archivo, en líneas que otros programas de ChordPro ignoran.</p>
+		<p>Cada trazo es una línea propia, justo encima de la letra, la tablatura, la cuadrícula de acordes o la partitura en la que está dibujado:</p>
+		<pre translate="no" dir="ltr"><code>{x_campfire_mark: tool="pen" color="red" at="6" path="0 -40 12 3 40 -8"}
+{x_campfire_mark: tool="highlighter" color="yellow" at="0" to="11" span="560" path="0 -30 560 0"}
+[Am]There is a [C]house</code></pre>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Atributo</th><th>Valor</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>tool</code></td><td><code>pen</code> o <code>highlighter</code>.</td></tr>
+				<tr><td translate="no"><code>color</code></td><td><code>red</code>, <code>yellow</code>, <code>green</code> o <code>blue</code>.</td></tr>
+				<tr><td translate="no"><code>at</code></td><td>El carácter de la letra en el que empieza, contando desde 0 y sin los acordes.</td></tr>
+				<tr><td translate="no"><code>note</code></td><td>La nota de la tablatura o de la partitura en la que empieza, contando desde 0.</td></tr>
+				<tr><td translate="no"><code>bar</code></td><td>El compás de la cuadrícula de acordes en el que empieza, contando desde 0.</td></tr>
+				<tr><td translate="no"><code>line</code></td><td>La línea en la que empieza, cuando no hay ninguna nota ni compás que contar.</td></tr>
+				<tr><td translate="no"><code>to</code> <code>span</code></td><td>Dónde termina un trazo sobre varias palabras, notas o compases, y qué ancho tenía al dibujarlo.</td></tr>
+				<tr><td translate="no"><code>path</code></td><td>La forma del trazo, en centésimas del tamaño del texto.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>Si editas el archivo en otra aplicación, mueve estas líneas junto con lo que tienen debajo. Campfire lo hace solo.</p>
+		<p>El formato completo está descrito <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/DRAWING_FORMAT.md" target="_blank" rel="noopener">en GitHub</a>, para quien cree una aplicación que lea archivos ChordPro.</p>
 
 		<h2 id="references">Referencias</h2>
 		<ul>

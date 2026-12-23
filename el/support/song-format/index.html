@@ -249,6 +249,29 @@ w:Oh, give me a home where the buf-fa-lo roam,
 
 		<h2 id="drawings">Σχέδια</h2>
 		<p>Ό,τι <a href="../draw-on-song/">σχεδιάζεις σε ένα τραγούδι</a> αποθηκεύεται κι αυτό στο αρχείο του, σε γραμμές που τα άλλα προγράμματα ChordPro αγνοούν.</p>
+		<p>Κάθε γραμμή που σχεδιάζεις γράφεται σε δική της σειρά, ακριβώς πάνω από τους στίχους, την ταμπλατούρα, το πλέγμα συγχορδιών ή την παρτιτούρα όπου σχεδιάστηκε:</p>
+		<pre translate="no" dir="ltr"><code>{x_campfire_mark: tool="pen" color="red" at="6" path="0 -40 12 3 40 -8"}
+{x_campfire_mark: tool="highlighter" color="yellow" at="0" to="11" span="560" path="0 -30 560 0"}
+[Am]There is a [C]house</code></pre>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Ιδιότητα</th><th>Τιμή</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>tool</code></td><td><code>pen</code> ή <code>highlighter</code>.</td></tr>
+				<tr><td translate="no"><code>color</code></td><td><code>red</code>, <code>yellow</code>, <code>green</code> ή <code>blue</code>.</td></tr>
+				<tr><td translate="no"><code>at</code></td><td>Ο χαρακτήρας των στίχων από όπου ξεκινά, μετρώντας από το 0 χωρίς τις συγχορδίες.</td></tr>
+				<tr><td translate="no"><code>note</code></td><td>Η νότα της ταμπλατούρας ή της παρτιτούρας από όπου ξεκινά, μετρώντας από το 0.</td></tr>
+				<tr><td translate="no"><code>bar</code></td><td>Το μέτρο του πλέγματος συγχορδιών από όπου ξεκινά, μετρώντας από το 0.</td></tr>
+				<tr><td translate="no"><code>line</code></td><td>Η σειρά από όπου ξεκινά, όταν δεν υπάρχει νότα ή μέτρο για να μετρηθεί.</td></tr>
+				<tr><td translate="no"><code>to</code> <code>span</code></td><td>Πού τελειώνει μια γραμμή πάνω από πολλές λέξεις, νότες ή μέτρα και πόσο πλατιά ήταν όταν σχεδιάστηκε.</td></tr>
+				<tr><td translate="no"><code>path</code></td><td>Το σχήμα της γραμμής, σε εκατοστά του μεγέθους του κειμένου.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>Αν επεξεργάζεσαι το αρχείο σε άλλη εφαρμογή, μετακίνησε αυτές τις σειρές μαζί με ό,τι βρίσκεται από κάτω τους. Το Campfire το κάνει μόνο του.</p>
+		<p>Ολόκληρη η μορφή περιγράφεται <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/DRAWING_FORMAT.md" target="_blank" rel="noopener">στο GitHub</a>, για όποιον φτιάχνει εφαρμογή που διαβάζει αρχεία ChordPro.</p>
 
 		<h2 id="references">Αναφορές</h2>
 		<ul>

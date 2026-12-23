@@ -247,6 +247,29 @@ w:Oh, give me a home where the buf-fa-lo roam,
 
 		<h2 id="drawings">Desene</h2>
 		<p>Ce <a href="../draw-on-song/">desenezi pe un cântec</a> se păstrează tot în fișierul lui, pe rânduri pe care alte programe ChordPro le ignoră.</p>
+		<p>Fiecare linie desenată este un rând separat, chiar deasupra versurilor, a tabulaturii, a grilei de acorduri sau a partiturii pe care e desenată:</p>
+		<pre translate="no" dir="ltr"><code>{x_campfire_mark: tool="pen" color="red" at="6" path="0 -40 12 3 40 -8"}
+{x_campfire_mark: tool="highlighter" color="yellow" at="0" to="11" span="560" path="0 -30 560 0"}
+[Am]There is a [C]house</code></pre>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Atribut</th><th>Valoare</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>tool</code></td><td><code>pen</code> sau <code>highlighter</code>.</td></tr>
+				<tr><td translate="no"><code>color</code></td><td><code>red</code>, <code>yellow</code>, <code>green</code> sau <code>blue</code>.</td></tr>
+				<tr><td translate="no"><code>at</code></td><td>Caracterul din versuri de la care începe, numărat de la 0, fără acorduri.</td></tr>
+				<tr><td translate="no"><code>note</code></td><td>Nota din tabulatură sau din partitură de la care începe, numărată de la 0.</td></tr>
+				<tr><td translate="no"><code>bar</code></td><td>Măsura din grila de acorduri de la care începe, numărată de la 0.</td></tr>
+				<tr><td translate="no"><code>line</code></td><td>Rândul de la care începe, când nu există nicio notă sau măsură de numărat.</td></tr>
+				<tr><td translate="no"><code>to</code> <code>span</code></td><td>Unde se termină o linie desenată peste mai multe cuvinte, note sau măsuri și cât de lată era când a fost desenată.</td></tr>
+				<tr><td translate="no"><code>path</code></td><td>Forma liniei, în sutimi din dimensiunea textului.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>Dacă editezi fișierul în altă aplicație, mută aceste rânduri împreună cu ce se află sub ele. Campfire face asta singur.</p>
+		<p>Întregul format este descris <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/DRAWING_FORMAT.md" target="_blank" rel="noopener">pe GitHub</a>, pentru oricine creează o aplicație care citește fișiere ChordPro.</p>
 
 		<h2 id="references">Referințe</h2>
 		<ul>

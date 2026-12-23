@@ -247,6 +247,29 @@ w:Oh, give me a home where the buf-fa-lo roam,
 
 		<h2 id="drawings">Kresby</h2>
 		<p>Co <a href="../draw-on-song/">nakreslíš do písně</a>, se ukládá také do jejího souboru, na řádky, které ostatní programy pro ChordPro ignorují.</p>
+		<p>Každý tah má vlastní řádek přímo nad textem, tabulaturou, mřížkou akordů nebo notami, do kterých je nakreslený:</p>
+		<pre translate="no" dir="ltr"><code>{x_campfire_mark: tool="pen" color="red" at="6" path="0 -40 12 3 40 -8"}
+{x_campfire_mark: tool="highlighter" color="yellow" at="0" to="11" span="560" path="0 -30 560 0"}
+[Am]There is a [C]house</code></pre>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Atribut</th><th>Hodnota</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>tool</code></td><td><code>pen</code> nebo <code>highlighter</code>.</td></tr>
+				<tr><td translate="no"><code>color</code></td><td><code>red</code>, <code>yellow</code>, <code>green</code> nebo <code>blue</code>.</td></tr>
+				<tr><td translate="no"><code>at</code></td><td>Znak textu, u kterého začíná, počítáno od 0 bez akordů.</td></tr>
+				<tr><td translate="no"><code>note</code></td><td>Nota tabulatury nebo not, u které začíná, počítáno od 0.</td></tr>
+				<tr><td translate="no"><code>bar</code></td><td>Takt mřížky akordů, u kterého začíná, počítáno od 0.</td></tr>
+				<tr><td translate="no"><code>line</code></td><td>Řádek, u kterého začíná, když není žádná nota ani takt k počítání.</td></tr>
+				<tr><td translate="no"><code>to</code> <code>span</code></td><td>Kde končí tah přes několik slov, not nebo taktů a jak byl široký, když byl nakreslen.</td></tr>
+				<tr><td translate="no"><code>path</code></td><td>Tvar tahu v setinách velikosti textu.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>Pokud soubor upravuješ v jiné aplikaci, přesouvej tyto řádky spolu s tím, co je pod nimi. Campfire to dělá sám.</p>
+		<p>Celý formát je popsaný <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/DRAWING_FORMAT.md" target="_blank" rel="noopener">na GitHubu</a> pro každého, kdo vytváří aplikaci, která čte soubory ChordPro.</p>
 
 		<h2 id="references">Dokumentace</h2>
 		<ul>

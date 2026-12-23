@@ -247,6 +247,29 @@ w:Oh, give me a home where the buf-fa-lo roam,
 
 		<h2 id="drawings">Drawings</h2>
 		<p>What you <a href="../draw-on-song/">draw on a song</a> is kept in its file too, on lines that other ChordPro programs ignore.</p>
+		<p>Each stroke is a line of its own, right above the lyrics, the tab, the chord grid, or the sheet music it is drawn on:</p>
+		<pre translate="no" dir="ltr"><code>{x_campfire_mark: tool="pen" color="red" at="6" path="0 -40 12 3 40 -8"}
+{x_campfire_mark: tool="highlighter" color="yellow" at="0" to="11" span="560" path="0 -30 560 0"}
+[Am]There is a [C]house</code></pre>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Attribute</th><th>Value</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>tool</code></td><td><code>pen</code> or <code>highlighter</code>.</td></tr>
+				<tr><td translate="no"><code>color</code></td><td><code>red</code>, <code>yellow</code>, <code>green</code>, or <code>blue</code>.</td></tr>
+				<tr><td translate="no"><code>at</code></td><td>The character of the lyrics it starts at, counted from 0 without the chords.</td></tr>
+				<tr><td translate="no"><code>note</code></td><td>The note of the tab or the sheet music it starts at, counted from 0.</td></tr>
+				<tr><td translate="no"><code>bar</code></td><td>The bar of the chord grid it starts at, counted from 0.</td></tr>
+				<tr><td translate="no"><code>line</code></td><td>The line it starts at, where there is no note or bar to count.</td></tr>
+				<tr><td translate="no"><code>to</code> <code>span</code></td><td>Where a stroke over several words, notes, or bars ends, and how wide it was when it was drawn.</td></tr>
+				<tr><td translate="no"><code>path</code></td><td>The shape of the stroke, in hundredths of the text size.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>If you edit the file in another app, move these lines together with what is below them. Campfire does this by itself.</p>
+		<p>The whole format is described <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/DRAWING_FORMAT.md" target="_blank" rel="noopener">on GitHub</a>, for anyone making an app that reads ChordPro files.</p>
 
 		<h2 id="references">References</h2>
 		<ul>

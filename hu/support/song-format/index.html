@@ -247,6 +247,29 @@ w:Oh, give me a home where the buf-fa-lo roam,
 
 		<h2 id="drawings">Rajzok</h2>
 		<p>Amit <a href="../draw-on-song/">egy dalra rajzolsz</a>, szintén a dal fájljába kerül, olyan sorokba, amelyeket más ChordPro-programok figyelmen kívül hagynak.</p>
+		<p>Minden vonás külön sor, közvetlenül a dalszöveg, a tab, az akkordrács vagy a kotta fölött, amelyre rajzoltad:</p>
+		<pre translate="no" dir="ltr"><code>{x_campfire_mark: tool="pen" color="red" at="6" path="0 -40 12 3 40 -8"}
+{x_campfire_mark: tool="highlighter" color="yellow" at="0" to="11" span="560" path="0 -30 560 0"}
+[Am]There is a [C]house</code></pre>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Attribútum</th><th>Érték</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>tool</code></td><td><code>pen</code> vagy <code>highlighter</code>.</td></tr>
+				<tr><td translate="no"><code>color</code></td><td><code>red</code>, <code>yellow</code>, <code>green</code> vagy <code>blue</code>.</td></tr>
+				<tr><td translate="no"><code>at</code></td><td>A dalszöveg karaktere, amelynél kezdődik, 0-tól számolva, az akkordok nélkül.</td></tr>
+				<tr><td translate="no"><code>note</code></td><td>A tab vagy a kotta hangja, amelynél kezdődik, 0-tól számolva.</td></tr>
+				<tr><td translate="no"><code>bar</code></td><td>Az akkordrács üteme, amelynél kezdődik, 0-tól számolva.</td></tr>
+				<tr><td translate="no"><code>line</code></td><td>A sor, amelynél kezdődik, ha nincs megszámolható hang vagy ütem.</td></tr>
+				<tr><td translate="no"><code>to</code> <code>span</code></td><td>Hol ér véget egy több szón, hangon vagy ütemen átívelő vonás, és milyen széles volt, amikor megrajzoltad.</td></tr>
+				<tr><td translate="no"><code>path</code></td><td>A vonás alakja, a szövegméret századrészeiben.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>Ha más alkalmazásban szerkeszted a fájlt, ezeket a sorokat az alattuk lévővel együtt mozgasd. A Campfire ezt magától megteszi.</p>
+		<p>A teljes formátum leírása <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/DRAWING_FORMAT.md" target="_blank" rel="noopener">a GitHubon</a> olvasható, bárkinek, aki ChordPro-fájlokat olvasó alkalmazást készít.</p>
 
 		<h2 id="references">Referenciák</h2>
 		<ul>

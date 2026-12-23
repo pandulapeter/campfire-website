@@ -247,6 +247,29 @@ w:Oh, give me a home where the buf-fa-lo roam,
 
 		<h2 id="drawings">Kresby</h2>
 		<p>Čo <a href="../draw-on-song/">nakreslíš do piesne</a>, sa ukladá aj do jej súboru, na riadky, ktoré ostatné programy pre ChordPro ignorujú.</p>
+		<p>Každý ťah má vlastný riadok priamo nad textom, tabulatúrou, mriežkou akordov alebo notami, do ktorých je nakreslený:</p>
+		<pre translate="no" dir="ltr"><code>{x_campfire_mark: tool="pen" color="red" at="6" path="0 -40 12 3 40 -8"}
+{x_campfire_mark: tool="highlighter" color="yellow" at="0" to="11" span="560" path="0 -30 560 0"}
+[Am]There is a [C]house</code></pre>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Atribút</th><th>Hodnota</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>tool</code></td><td><code>pen</code> alebo <code>highlighter</code>.</td></tr>
+				<tr><td translate="no"><code>color</code></td><td><code>red</code>, <code>yellow</code>, <code>green</code> alebo <code>blue</code>.</td></tr>
+				<tr><td translate="no"><code>at</code></td><td>Znak textu, pri ktorom sa začína, počítané od 0 bez akordov.</td></tr>
+				<tr><td translate="no"><code>note</code></td><td>Nota tabulatúry alebo nôt, pri ktorej sa začína, počítané od 0.</td></tr>
+				<tr><td translate="no"><code>bar</code></td><td>Takt mriežky akordov, pri ktorom sa začína, počítané od 0.</td></tr>
+				<tr><td translate="no"><code>line</code></td><td>Riadok, pri ktorom sa začína, keď nie je žiadna nota ani takt na počítanie.</td></tr>
+				<tr><td translate="no"><code>to</code> <code>span</code></td><td>Kde sa končí ťah cez viac slov, nôt alebo taktov a aký bol široký, keď bol nakreslený.</td></tr>
+				<tr><td translate="no"><code>path</code></td><td>Tvar ťahu v stotinách veľkosti textu.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>Ak súbor upravuješ v inej aplikácii, presúvaj tieto riadky spolu s tým, čo je pod nimi. Campfire to robí sám.</p>
+		<p>Celý formát je opísaný <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/DRAWING_FORMAT.md" target="_blank" rel="noopener">na GitHube</a> pre každého, kto vytvára aplikáciu, ktorá číta súbory ChordPro.</p>
 
 		<h2 id="references">Dokumentácia</h2>
 		<ul>

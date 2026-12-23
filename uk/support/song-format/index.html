@@ -249,6 +249,29 @@ w:Oh, give me a home where the buf-fa-lo roam,
 
 		<h2 id="drawings">Малюнки</h2>
 		<p>Те, що ти <a href="../draw-on-song/">малюєш на пісні</a>, теж зберігається в її файлі, у рядках, які інші програми ChordPro ігнорують.</p>
+		<p>Кожен штрих – це окремий рядок просто над текстом, табулатурою, сіткою акордів або нотами, на яких його намальовано:</p>
+		<pre translate="no" dir="ltr"><code>{x_campfire_mark: tool="pen" color="red" at="6" path="0 -40 12 3 40 -8"}
+{x_campfire_mark: tool="highlighter" color="yellow" at="0" to="11" span="560" path="0 -30 560 0"}
+[Am]There is a [C]house</code></pre>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Атрибут</th><th>Значення</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>tool</code></td><td><code>pen</code> або <code>highlighter</code>.</td></tr>
+				<tr><td translate="no"><code>color</code></td><td><code>red</code>, <code>yellow</code>, <code>green</code> або <code>blue</code>.</td></tr>
+				<tr><td translate="no"><code>at</code></td><td>Символ тексту, з якого він починається, рахуючи від 0, без акордів.</td></tr>
+				<tr><td translate="no"><code>note</code></td><td>Нота табулатури або нотного запису, з якої він починається, рахуючи від 0.</td></tr>
+				<tr><td translate="no"><code>bar</code></td><td>Такт сітки акордів, з якого він починається, рахуючи від 0.</td></tr>
+				<tr><td translate="no"><code>line</code></td><td>Рядок, з якого він починається, коли немає ноти чи такту, щоб порахувати.</td></tr>
+				<tr><td translate="no"><code>to</code> <code>span</code></td><td>Де закінчується штрих над кількома словами, нотами чи тактами і якої ширини він був, коли його намалювали.</td></tr>
+				<tr><td translate="no"><code>path</code></td><td>Форма штриха в сотих частках розміру тексту.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>Якщо ти редагуєш файл в іншому застосунку, переміщуй ці рядки разом із тим, що під ними. Campfire робить це сам.</p>
+		<p>Увесь формат описано <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/DRAWING_FORMAT.md" target="_blank" rel="noopener">на GitHub</a> для всіх, хто створює застосунок, що читає файли ChordPro.</p>
 
 		<h2 id="references">Довідники</h2>
 		<ul>

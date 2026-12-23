@@ -249,6 +249,29 @@ w:Oh, give me a home where the buf-fa-lo roam,
 
 		<h2 id="drawings">نقاشی‌ها</h2>
 		<p>آنچه <a href="../draw-on-song/">روی آهنگ می‌کشید</a> هم در فایل آن نگه‌داری می‌شود، در سطرهایی که برنامه‌های دیگر ChordPro نادیده می‌گیرند.</p>
+		<p>هر خط کشیده‌شده یک سطر جداگانه است، درست بالای متن ترانه، تبلچر، جدول آکورد یا نت‌نوشتی که روی آن کشیده شده است:</p>
+		<pre translate="no" dir="ltr"><code>{x_campfire_mark: tool="pen" color="red" at="6" path="0 -40 12 3 40 -8"}
+{x_campfire_mark: tool="highlighter" color="yellow" at="0" to="11" span="560" path="0 -30 560 0"}
+[Am]There is a [C]house</code></pre>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>ویژگی</th><th>مقدار</th></tr>
+			</thead>
+			<tbody>
+				<tr><td translate="no"><code>tool</code></td><td><code>pen</code> یا <code>highlighter</code>.</td></tr>
+				<tr><td translate="no"><code>color</code></td><td><code>red</code>، <code>yellow</code>، <code>green</code> یا <code>blue</code>.</td></tr>
+				<tr><td translate="no"><code>at</code></td><td>نویسه‌ای از متن ترانه که از آن شروع می‌شود، با شمارش از ۰ و بدون آکوردها.</td></tr>
+				<tr><td translate="no"><code>note</code></td><td>نتی از تبلچر یا نت‌نوشت که از آن شروع می‌شود، با شمارش از ۰.</td></tr>
+				<tr><td translate="no"><code>bar</code></td><td>میزانی از جدول آکورد که از آن شروع می‌شود، با شمارش از ۰.</td></tr>
+				<tr><td translate="no"><code>line</code></td><td>سطری که از آن شروع می‌شود، وقتی نت یا میزانی برای شمردن نیست.</td></tr>
+				<tr><td translate="no"><code>to</code> <code>span</code></td><td>جایی که خطی روی چند کلمه، نت یا میزان تمام می‌شود، و پهنای آن هنگام کشیدن.</td></tr>
+				<tr><td translate="no"><code>path</code></td><td>شکل خط، بر حسب صدم اندازهٔ متن.</td></tr>
+			</tbody>
+		</table>
+		</div>
+		<p>اگر فایل را در برنامهٔ دیگری ویرایش می‌کنید، این سطرها را همراه با آنچه زیرشان است جابه‌جا کنید. Campfire خودش این کار را می‌کند.</p>
+		<p>کل این قالب <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/DRAWING_FORMAT.md" target="_blank" rel="noopener">در GitHub</a> توضیح داده شده است، برای هر کسی که برنامه‌ای می‌سازد که فایل‌های ChordPro را می‌خواند.</p>
 
 		<h2 id="references">مرجع‌ها</h2>
 		<ul>
