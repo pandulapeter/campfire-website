@@ -499,7 +499,7 @@
 	"Where are my drawings kept?": "نقاشی‌هایم کجا نگه‌داری می‌شوند؟",
 	"In the song’s file, so sync takes them to your other devices. They stay on the words, notes, and bars you drew them on when you change the text size or the key.": "در فایل آهنگ، پس همگام‌سازی آن‌ها را به دستگاه‌های دیگرتان هم می‌برد. وقتی اندازهٔ متن یا گام را تغییر دهید، روی همان کلمه‌ها، نت‌ها و میزان‌هایی می‌مانند که رویشان کشیده‌اید.",
 	"Are my drawings printed?": "نقاشی‌هایم چاپ می‌شوند؟",
-	"Yes, the PDF has them in color. To print a song without them, switch off <em>Drawings</em> in <em>Settings → Features</em> first. This only hides them.": "بله، در PDF رنگی هستند. برای چاپ آهنگ بدون آن‌ها، اول <em>نقاشی‌ها</em> را در <em>تنظیمات ← قابلیت‌ها</em> خاموش کنید. این کار فقط پنهانشان می‌کند.",
+	"Yes, the PDF has them in color. To print a song without them, untick <em>Drawings</em> among the PDF’s options.": "بله، در PDF رنگی هستند. برای چاپ آهنگ بدون آن‌ها، تیک <em>نقاشی‌ها</em> را در گزینه‌های PDF بردارید.",
 	"Does a shared link include my drawings?": "آیا پیوند اشتراکی نقاشی‌هایم را دارد؟",
 	"Yes. To leave them out, switch off <em>Include drawings</em> on the screen where you share the link.": "بله. برای کنار گذاشتنشان، <em>گنجاندن نقاشی‌ها</em> را در صفحه‌ای که پیوند را به اشتراک می‌گذارید خاموش کنید.",
 	"Why can’t I find <em>Draw on the song</em> in the menu?": "چرا <em>کشیدن روی آهنگ</em> را در منو پیدا نمی‌کنم؟",

@@ -499,7 +499,7 @@
 	"Where are my drawings kept?": "איפה הציורים שלי נשמרים?",
 	"In the song’s file, so sync takes them to your other devices. They stay on the words, notes, and bars you drew them on when you change the text size or the key.": "בקובץ השיר, כך שהסנכרון מביא אותם גם למכשירים האחרים שלכם. הם נשארים על המילים, הצלילים והתיבות שעליהם ציירתם אותם כשמשנים את גודל הטקסט או את הטונליות.",
 	"Are my drawings printed?": "הציורים שלי מודפסים?",
-	"Yes, the PDF has them in color. To print a song without them, switch off <em>Drawings</em> in <em>Settings → Features</em> first. This only hides them.": "כן, ב־PDF הם מופיעים בצבע. כדי להדפיס שיר בלעדיהם, כבו קודם את <em>ציורים</em> ב<em>הגדרות ← תכונות</em>. זה רק מסתיר אותם.",
+	"Yes, the PDF has them in color. To print a song without them, untick <em>Drawings</em> among the PDF’s options.": "כן, ב־PDF הם מופיעים בצבע. כדי להדפיס שיר בלעדיהם, בטלו את הסימון של <em>ציורים</em> באפשרויות ה־PDF.",
 	"Does a shared link include my drawings?": "קישור משותף כולל את הציורים שלי?",
 	"Yes. To leave them out, switch off <em>Include drawings</em> on the screen where you share the link.": "כן. כדי להשאיר אותם בחוץ, כבו את <em>הכללת הציורים</em> במסך שבו משתפים את הקישור.",
 	"Why can’t I find <em>Draw on the song</em> in the menu?": "למה <em>ציור על השיר</em> לא מופיע בתפריט?",

@@ -499,7 +499,7 @@
 	"Where are my drawings kept?": "Gdzie są przechowywane moje rysunki?",
 	"In the song’s file, so sync takes them to your other devices. They stay on the words, notes, and bars you drew them on when you change the text size or the key.": "W pliku piosenki, więc synchronizacja przenosi je też na twoje pozostałe urządzenia. Zostają przy słowach, nutach i taktach, na których je narysujesz, gdy zmieniasz rozmiar tekstu lub tonację.",
 	"Are my drawings printed?": "Czy moje rysunki się drukują?",
-	"Yes, the PDF has them in color. To print a song without them, switch off <em>Drawings</em> in <em>Settings → Features</em> first. This only hides them.": "Tak, w PDF-ie są w kolorze. Żeby wydrukować piosenkę bez nich, najpierw wyłącz <em>Rysunki</em> w <em>Ustawienia → Funkcje</em>. To je tylko ukrywa.",
+	"Yes, the PDF has them in color. To print a song without them, untick <em>Drawings</em> among the PDF’s options.": "Tak, w PDF-ie są w kolorze. Żeby wydrukować piosenkę bez nich, odznacz <em>Rysunki</em> w opcjach PDF-a.",
 	"Does a shared link include my drawings?": "Czy udostępniony link zawiera moje rysunki?",
 	"Yes. To leave them out, switch off <em>Include drawings</em> on the screen where you share the link.": "Tak. Żeby je pominąć, wyłącz <em>Dołącz rysunki</em> na ekranie, na którym udostępniasz link.",
 	"Why can’t I find <em>Draw on the song</em> in the menu?": "Dlaczego w menu nie ma <em>Rysuj na piosence</em>?",

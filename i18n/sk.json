@@ -499,7 +499,7 @@
 	"Where are my drawings kept?": "Kam sa moje kresby ukladajú?",
 	"In the song’s file, so sync takes them to your other devices. They stay on the words, notes, and bars you drew them on when you change the text size or the key.": "Do súboru piesne, takže ich synchronizácia prenesie aj do tvojich ostatných zariadení. Zostanú pri slovách, notách a taktoch, na ktoré ich nakreslíš, aj keď zmeníš veľkosť textu alebo tóninu.",
 	"Are my drawings printed?": "Vytlačia sa aj moje kresby?",
-	"Yes, the PDF has them in color. To print a song without them, switch off <em>Drawings</em> in <em>Settings → Features</em> first. This only hides them.": "Áno, v PDF sú farebne. Ak chceš pieseň vytlačiť bez nich, najprv vypni <em>Kresby</em> v <em>Nastavenia → Funkcie</em>. Tým sa len skryjú.",
+	"Yes, the PDF has them in color. To print a song without them, untick <em>Drawings</em> among the PDF’s options.": "Áno, v PDF sú farebne. Ak chceš pieseň vytlačiť bez nich, zruš zaškrtnutie <em>Kresby</em> v možnostiach PDF.",
 	"Does a shared link include my drawings?": "Sú moje kresby aj v zdieľanom odkaze?",
 	"Yes. To leave them out, switch off <em>Include drawings</em> on the screen where you share the link.": "Áno. Ak ich zdieľať nechceš, vypni <em>Zahrnúť kresby</em> na obrazovke, na ktorej odkaz zdieľaš.",
 	"Why can’t I find <em>Draw on the song</em> in the menu?": "Prečo v ponuke nevidím <em>Kresliť do piesne</em>?",

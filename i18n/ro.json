@@ -499,7 +499,7 @@
 	"Where are my drawings kept?": "Unde se păstrează desenele mele?",
 	"In the song’s file, so sync takes them to your other devices. They stay on the words, notes, and bars you drew them on when you change the text size or the key.": "În fișierul cântecului, așa că sincronizarea le duce și pe celelalte dispozitive ale tale. Rămân la cuvintele, notele și măsurile pe care le-ai desenat când schimbi dimensiunea textului sau tonalitatea.",
 	"Are my drawings printed?": "Se tipăresc desenele mele?",
-	"Yes, the PDF has them in color. To print a song without them, switch off <em>Drawings</em> in <em>Settings → Features</em> first. This only hides them.": "Da, PDF-ul le conține în culori. Ca să tipărești un cântec fără ele, dezactivează mai întâi <em>Desene</em> în <em>Setări → Funcții</em>. Astfel sunt doar ascunse.",
+	"Yes, the PDF has them in color. To print a song without them, untick <em>Drawings</em> among the PDF’s options.": "Da, PDF-ul le conține în culori. Ca să tipărești un cântec fără ele, debifează <em>Desene</em> în opțiunile PDF-ului.",
 	"Does a shared link include my drawings?": "Un link partajat conține desenele mele?",
 	"Yes. To leave them out, switch off <em>Include drawings</em> on the screen where you share the link.": "Da. Ca să le lași deoparte, dezactivează <em>Include desenele</em> pe ecranul pe care partajezi linkul.",
 	"Why can’t I find <em>Draw on the song</em> in the menu?": "De ce nu găsesc <em>Desenează pe cântec</em> în meniu?",
