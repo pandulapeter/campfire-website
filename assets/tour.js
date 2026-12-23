@@ -462,7 +462,7 @@ function qrSVG(text) {
 		// A style swings where its steps are finer than the beat.
 		if (own) $("ed-swing").hidden = own.res === beatsPerBar;
 		$("ed-steps").innerHTML = own ? '<div class="gb-grid">' + stepsHTML(own) + '</div><div class="gb-foot"><span class="gb-tonal">' + APP.icon("add") + UI.backing_add_track + '</span><span class="gb-chip">' + stepsName(own) + '</span><span class="gb-chip">' + barsName(own) + '</span></div>' : "";
-		$("ed-plays").innerHTML = edStyle ? ui("style_plays_in", link) : ui("style_songs_plays_in", link);
+		$("ed-plays").innerHTML = ui("style_plays_in", link);
 	}
 	function renderEdLine() {
 		$("ed-line1").innerHTML = edLineHTML(edLine);
@@ -489,7 +489,7 @@ function qrSVG(text) {
 		h += '<div class="sheet cs metronome">' + sheetHead(UI.song_details_dock_tempo, esc(meta.artist + " - " + meta.title), "") + '<div class="cs-body tempo">' +
 			'<span class="cs-step">' + APP.icon("subtract") + '<b id="mt-bpm">' + songTempo + '</b>' + APP.icon("add") + '<i></i>' + APP.icon("tap_tempo") + '</span>' +
 			'<div class="cs-beatrow"><span class="mt-beats tp-beats"><i class="acc"></i><i></i><i></i></span><span class="cs-play fab" id="mt-play" style="--s:56">' + APP.icon("play") + '</span></div>' +
-			'<p class="cs-note">' + UI.song_details_overrides_kept_app + '</p></div></div>';
+			'<p class="cs-note">' + UI.song_details_overrides_none + '</p></div></div>';
 		h += '<div class="sheet cs tuner">' + sheetHead(UI.tuner, null, '<span class="cs-seg"><span class="on">' + UI.tuner_strings + '</span><span>' + UI.tuner_mode_chromatic + '</span></span>') +
 			'<div class="cs-body tuner"><div class="tn-note" id="tn-note">E<small>2</small></div>' +
 			'<div class="tn-meter"><span>' + UI.tuner_flat + '</span>' + meterSVG() + '<span>' + UI.tuner_sharp + '</span></div>' +
