@@ -112,7 +112,7 @@
 				"name": "Kan ik mijn nummers overzetten vanuit een andere app?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Ja. Exporteer ze daar en importeer het bestand in Instellingen → Bibliotheek. Campfire leest de bestanden van de meeste songboek-apps, zoals .sbpbackup, .onsong, OpenSong en ChordPro, en sets worden setlists."
+					"text": "Ja. Exporteer ze daar en importeer het bestand in Instellingen → Bibliotheek. Campfire leest de bestanden van de meeste songboek-apps, zoals .sbpbackup, .onsong, OpenSong, OpenLyrics en ChordPro, en sets worden setlists."
 				}
 			},
 			{
@@ -120,7 +120,15 @@
 				"name": "Waarom kan mijn pdf niet worden gelezen?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Waarschijnlijk is het een scan, en daar zit geen tekst in. Een pdf werkt als je de tekst kunt selecteren. Sla oude .doc-bestanden eerst op als .docx."
+					"text": "Waarschijnlijk is het een scan, en daar zit geen tekst in. Een pdf werkt als je de tekst kunt selecteren. Sla oude .doc-bestanden eerst op als .docx. De noten van bladmuziek kunnen niet uit een pdf worden gelezen: exporteer die liever als MusicXML."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Kan ik bladmuziek importeren?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja, als MusicXML-bestand (.musicxml of .mxl), dat de meeste notatieprogramma’s kunnen exporteren, of als ABC-melodie. Campfire tekent de noten met de tekst en de akkoorden, en transponeert ze mee met het nummer."
 				}
 			},
 			{
@@ -129,6 +137,22 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "De tab is omgezet naar jouw instrument en stemming. Het bestand van het nummer blijft zoals het was."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Hoe past er meer van een nummer op een klein scherm?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Zet Akkoorden in de tekst tonen aan in Instellingen → Nummer. De akkoorden staan dan in de tekst, in plaats van erboven."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Waar vind ik de links en bijlagen van een nummer?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "In Over het nummer, dat opent als je op de titel tikt. Waar er ruimte is, staan ze ook naast de titel, tenzij je Links naast de titel uitzet in Instellingen → Nummer."
 				}
 			},
 			{
@@ -145,6 +169,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Zet Alleen lezen aan in Instellingen → Algemeen."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Kan ik een verwijderd nummer terughalen?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja, met Ongedaan maken in de melding die meteen daarna verschijnt. Zo haal je ook een verwijderde setlist terug. Had je die als link gedeeld, dan werkt die link voorgoed niet meer."
 				}
 			},
 			{
@@ -181,6 +213,22 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Wat is het verschil tussen een gedeelde link importeren en volgen?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Importeren voegt een eigen kopie toe, die blijft zoals hij is. Volgen toont de versie van de afzender, met de wijzigingen zodra die er zijn. Die versie kun je niet bewerken, maar de toonsoort, de capo en het tempo stel je wel zelf in, en Een kopie opslaan maakt een kopie die je kunt bewerken."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Staan mijn laatste wijzigingen in mijn gedeelde link?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja, zolang synchronisatie verbonden is. Op het scherm waar je de link deelt, staat wanneer hij is bijgewerkt. Verbreek je de verbinding, dan werkt de link nog wel, maar wordt hij niet meer bijgewerkt. De link naar een nummer bevat niet de toonsoort, de capo en het tempo die je alleen voor jezelf hebt ingesteld, totdat je op dat scherm Verplaatsen naar het bestand van het nummer kiest."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Kan ik verbergen wat ik niet gebruik?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -202,7 +250,7 @@
 	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../assets/site.css?v=69753fab">
+	<link rel="stylesheet" href="../../assets/site.css?v=bc529ee4">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -305,21 +353,35 @@
 			<a href="hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Handsfree scrollen</strong> Vanzelf, of met een pedaal.</span></a>
 			<a href="practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Een begeleidingstrack toevoegen</strong> Een band die de akkoorden van je nummer speelt.</span></a>
 			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>Zo werken begeleidingstracks</strong> Secties, rasters en stijlen.</span></a>
+			<a href="draw-on-song/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg><span><strong>Op een nummer tekenen</strong> Omcirkel een woord, markeer een regel.</span></a>
+			<a href="second-screen/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg><span><strong>De tekst op een tweede scherm tonen</strong> Grote letters voor het publiek.</span></a>
 			<a href="share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Een setlist versturen</strong> Eén link voor de hele band.</span></a>
 			<a href="sync-devices/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3Z"/><rect x="15.5" y="9" width="6" height="11" rx="1.2"/><path d="M6 18h6"/></svg><span><strong>Eén songboek op elk apparaat</strong> Telefoon, tablet en computer blijven gelijk.</span></a>
 		</nav>
 		<h2 id="faq">Veelgestelde vragen</h2>
 		<details>
 			<summary><h4>Kan ik mijn nummers overzetten vanuit een andere app?</h4></summary>
-			<p>Ja. Exporteer ze daar en importeer het bestand in <em>Instellingen → Bibliotheek</em>. Campfire leest de bestanden van de meeste songboek-apps, zoals <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong en ChordPro, en sets worden setlists.</p>
+			<p>Ja. Exporteer ze daar en importeer het bestand in <em>Instellingen → Bibliotheek</em>. Campfire leest de bestanden van de meeste songboek-apps, zoals <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong, OpenLyrics en ChordPro, en sets worden setlists.</p>
 		</details>
 		<details>
 			<summary><h4>Waarom kan mijn pdf niet worden gelezen?</h4></summary>
-			<p>Waarschijnlijk is het een scan, en daar zit geen tekst in. Een pdf werkt als je de tekst kunt selecteren. Sla oude <em>.doc</em>-bestanden eerst op als <em>.docx</em>.</p>
+			<p>Waarschijnlijk is het een scan, en daar zit geen tekst in. Een pdf werkt als je de tekst kunt selecteren. Sla oude <em>.doc</em>-bestanden eerst op als <em>.docx</em>. De noten van bladmuziek kunnen niet uit een pdf worden gelezen: exporteer die liever als MusicXML.</p>
+		</details>
+		<details>
+			<summary><h4>Kan ik bladmuziek importeren?</h4></summary>
+			<p>Ja, als MusicXML-bestand (<em>.musicxml</em> of <em>.mxl</em>), dat de meeste notatieprogramma’s kunnen exporteren, of als ABC-melodie. Campfire tekent de noten met de tekst en de akkoorden, en transponeert ze mee met het nummer.</p>
 		</details>
 		<details>
 			<summary><h4>Waarom ziet een tab er anders uit dan de tab die ik heb geïmporteerd?</h4></summary>
 			<p>De tab is omgezet naar jouw instrument en stemming. Het bestand van het nummer blijft zoals het was.</p>
+		</details>
+		<details>
+			<summary><h4>Hoe past er meer van een nummer op een klein scherm?</h4></summary>
+			<p>Zet <em>Akkoorden in de tekst tonen</em> aan in <em>Instellingen → Nummer</em>. De akkoorden staan dan in de tekst, in plaats van erboven.</p>
+		</details>
+		<details>
+			<summary><h4>Waar vind ik de links en bijlagen van een nummer?</h4></summary>
+			<p>In <em>Over het nummer</em>, dat opent als je op de titel tikt. Waar er ruimte is, staan ze ook naast de titel, tenzij je <em>Links naast de titel</em> uitzet in <em>Instellingen → Nummer</em>.</p>
 		</details>
 		<details>
 			<summary><h4>Waarom hoort de tuner me niet?</h4></summary>
@@ -328,6 +390,10 @@
 		<details>
 			<summary><h4>Hoe voorkom ik dat ik op het podium per ongeluk iets verander?</h4></summary>
 			<p>Zet <em>Alleen lezen</em> aan in <em>Instellingen → Algemeen</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Kan ik een verwijderd nummer terughalen?</h4></summary>
+			<p>Ja, met <em>Ongedaan maken</em> in de melding die meteen daarna verschijnt. Zo haal je ook een verwijderde setlist terug. Had je die als link gedeeld, dan werkt die link voorgoed niet meer.</p>
 		</details>
 		<details>
 			<summary><h4>Werkt Campfire offline?</h4></summary>
@@ -344,6 +410,15 @@
 		<details>
 			<summary><h4>Wat als ik een nummer op twee apparaten tegelijk wijzig?</h4></summary>
 			<p>Beide versies blijven bewaard, een ervan met (2) achter de naam.</p>
+		</details>
+		<details>
+			<summary><h4>Wat is het verschil tussen een gedeelde link importeren en volgen?</h4></summary>
+			<p><em>Importeren</em> voegt een eigen kopie toe, die blijft zoals hij is. <em>Volgen</em> toont de versie van de afzender, met de wijzigingen zodra die er zijn. Die versie kun je niet bewerken, maar de toonsoort, de capo en het tempo stel je wel zelf in, en <em>Een kopie opslaan</em> maakt een kopie die je kunt bewerken.</p>
+		</details>
+		<details>
+			<summary><h4>Staan mijn laatste wijzigingen in mijn gedeelde link?</h4></summary>
+			<p>Ja, zolang synchronisatie verbonden is. Op het scherm waar je de link deelt, staat wanneer hij is bijgewerkt. Verbreek je de verbinding, dan werkt de link nog wel, maar wordt hij niet meer bijgewerkt.</p>
+			<p>De link naar een nummer bevat niet de toonsoort, de capo en het tempo die je alleen voor jezelf hebt ingesteld, totdat je op dat scherm <em>Verplaatsen naar het bestand van het nummer</em> kiest.</p>
 		</details>
 		<details>
 			<summary><h4>Kan ik verbergen wat ik niet gebruik?</h4></summary>

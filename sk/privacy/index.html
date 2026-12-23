@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../assets/site.css?v=69753fab">
+	<link rel="stylesheet" href="../../assets/site.css?v=bc529ee4">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -231,9 +231,9 @@
 		<p>Synchronizácia je vypnutá, kým nepripojíš svoj vlastný Dropbox alebo Disk Google.</p>
 		<ul>
 			<li><strong>Kam idú tvoje súbory.</strong> Rovno z tvojho zariadenia do tvojho vlastného úložiska, nikdy nie ku mne. Platia tam vlastné zásady ochrany súkromia danej služby: <a href="https://www.dropbox.com/privacy" target="_blank" rel="noopener">Dropbox</a>, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>.</li>
-			<li><strong>Čo sa synchronizuje.</strong> Tvoje piesne, setlisty a štýly, obrázky a súbory priložené k piesňam a to, ako ich hráš: tónina, kapodaster, tempo, rýchlosť posúvania, prízvuky metronómu, hmaty akordov a farby štítkov. Ostatné nastavenia zostávajú v zariadení.</li>
+			<li><strong>Čo sa synchronizuje.</strong> Tvoje piesne, setlisty a štýly, obrázky a súbory priložené k piesňam a to, ako ich hráš: tónina, kapodaster, tempo, rýchlosť posúvania, prízvuky metronómu, hmaty akordov a farby štítkov. Ostatné nastavenia zostávajú v zariadení, ak nezapneš <em>Synchronizovať predvoľby</em>.</li>
 			<li><strong>Tvoj účet.</strong> Prihlasuješ sa na vlastnej stránke služby, takže Campfire nikdy nevidí tvoje heslo. Prečíta si tvoje meno a e-mailovú adresu, aby ukázal, ktorý účet je pripojený, a ID účtu, aby ho neskôr spoznal. Tieto údaje a kľúč, ktorý aplikácii dáva prístup, sa uchovávajú len v tvojom zariadení a Android, iOS a iPadOS tento kľúč šifrujú.</li>
-			<li><strong>Odpojenie.</strong> <em>Odpojiť</em> odstráni pripojenie zo zariadenia. Tvoje súbory a zdieľané odkazy zostanú, kde sú.</li>
+			<li><strong>Odpojenie.</strong> <em>Odpojiť</em> odstráni pripojenie zo zariadenia. Tvoje súbory a zdieľané odkazy zostanú, kde sú, ale odkazy sa už podľa tvojich zmien neaktualizujú.</li>
 		</ul>
 		<h3 id="dropbox">Dropbox</h3>
 		<p>Campfire môže otvoriť len svoj vlastný priečinok <em>Apps/Campfire Sync</em> a vytvárať odkazy na to, čo je v ňom. Odpojenie zároveň požiada Dropbox, aby tento prístup ukončil, a ukončiť ho môžeš aj ty medzi pripojenými aplikáciami svojho účtu Dropbox.</p>
@@ -242,7 +242,7 @@
 		<p>Campfire používa to, čo číta z tvojho Disku Google, len na synchronizáciu tvojej knižnice a tvojich zdieľaných odkazov medzi tvojimi vlastnými zariadeniami. Nikdy sa to nepoužíva na reklamu, nikdy sa to nepredáva, nikto to nečíta a nikdy sa to nepoužíva na trénovanie modelov AI. Používanie informácií, ktoré Campfire získa z rozhraní Google API, a ich prenos do akejkoľvek inej aplikácie sa budú riadiť <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Pravidlami pre údaje používateľov v službách Google API</a> vrátane požiadaviek na obmedzené používanie.</p>
 		<h2 id="links">Zdieľané odkazy</h2>
 		<ul>
-			<li><strong>Vytvorenie odkazu.</strong> Kópia piesne alebo setlistu so svojimi obrázkami a priloženými súbormi sa uloží do tvojho vlastného Dropboxu alebo na tvoj Disk Google. Stiahnuť si ju môže každý, kto má odkaz. Kým je zapnutá synchronizácia, kópia sa mení podľa tvojich úprav. Vedľa nej sa uchováva zoznam toho, čo zdieľaš.</li>
+			<li><strong>Vytvorenie odkazu.</strong> Kópia piesne alebo setlistu so svojimi obrázkami, priloženými súbormi, a ak ich nevynecháš, aj tvojimi kresbami sa uloží do tvojho vlastného Dropboxu alebo na tvoj Disk Google. Stiahnuť si ju môže každý, kto má odkaz. Kým je zapnutá synchronizácia, kópia sa mení podľa tvojich úprav. Vedľa nej sa uchováva zoznam toho, čo zdieľaš.</li>
 			<li><strong>Zastavenie zdieľania.</strong> Keď prestaneš zdieľať alebo pieseň či setlist odstrániš, kópia sa odstráni a odkaz prestane fungovať. Ľuďom zostane to, čo už importovali, a tým, ktorí odkaz sledujú, posledná verzia.</li>
 			<li><strong>Otvorenie odkazu.</strong> Súbor príde priamo z Dropboxu alebo od Googlu. Stránka odkazu na tomto webe prečíta odkaz v tvojom prehliadači a ja nevidím, ku ktorej piesni vedie. Ak z tej stránky nainštaluješ Campfire v Androide, Google Play odovzdá odkaz aplikácii.</li>
 			<li><strong>Sledovanie odkazu.</strong> Ak odkaz namiesto importu sleduješ, Campfire uchováva kópiu v tvojom zariadení. Keď je aplikácia otvorená, najviac raz za minútu zisťuje v Dropboxe alebo u Googlu, či sa niečo nezmenilo, kým odkaz neprestaneš sledovať. Odosielateľovi ani mne sa o tebe nič neposiela. So zapnutou synchronizáciou sa zoznam sledovaných odkazov uchováva v tvojom cloudovom úložisku, aby ich mali aj tvoje ostatné zariadenia.</li>

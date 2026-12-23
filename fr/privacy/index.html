@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../assets/site.css?v=69753fab">
+	<link rel="stylesheet" href="../../assets/site.css?v=bc529ee4">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -231,9 +231,9 @@
 		<p>La synchronisation est désactivée tant que tu n’as pas connecté ton propre Dropbox ou Google Drive.</p>
 		<ul>
 			<li><strong>Où vont tes fichiers.</strong> Directement de ton appareil à ton propre stockage, jamais chez moi. La politique de confidentialité du service s’y applique : <a href="https://www.dropbox.com/privacy" target="_blank" rel="noopener">Dropbox</a>, <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a>.</li>
-			<li><strong>Ce qui est synchronisé.</strong> Tes chansons, tes setlists et tes styles, les images et les fichiers joints aux chansons, et la façon dont tu les joues : la tonalité, le capo, le tempo, la vitesse de défilement, les accents de métronome, les doigtés d’accords et les couleurs d’étiquettes. Tes autres réglages restent sur l’appareil.</li>
+			<li><strong>Ce qui est synchronisé.</strong> Tes chansons, tes setlists et tes styles, les images et les fichiers joints aux chansons, et la façon dont tu les joues : la tonalité, le capo, le tempo, la vitesse de défilement, les accents de métronome, les doigtés d’accords et les couleurs d’étiquettes. Tes autres réglages restent sur l’appareil, sauf si tu actives <em>Synchroniser les préférences</em>.</li>
 			<li><strong>Ton compte.</strong> Tu te connectes sur la page du service lui-même : Campfire ne voit donc jamais ton mot de passe. Il lit ton nom et ton adresse e-mail, pour montrer quel compte est connecté, et l’identifiant du compte, pour le reconnaître plus tard. Ces informations et la clé qui donne à l’app son accès sont gardées uniquement sur ton appareil, et Android, iOS et iPadOS chiffrent la clé.</li>
-			<li><strong>Déconnexion.</strong> <em>Déconnecter</em> supprime la connexion de l’appareil. Tes fichiers et tes liens partagés restent où ils sont.</li>
+			<li><strong>Déconnexion.</strong> <em>Déconnecter</em> supprime la connexion de l’appareil. Tes fichiers et tes liens partagés restent où ils sont, mais les liens ne suivent plus tes modifications.</li>
 		</ul>
 		<h3 id="dropbox">Dropbox</h3>
 		<p>Campfire ne peut ouvrir que son propre dossier, <em>Apps/Campfire Sync</em>, et créer des liens vers ce qu’il contient. La déconnexion demande aussi à Dropbox de mettre fin à cet accès, et tu peux y mettre fin toi-même parmi les applications connectées de ton compte Dropbox.</p>
@@ -242,7 +242,7 @@
 		<p>Campfire n’utilise ce qu’il lit dans ton Google Drive que pour synchroniser ta bibliothèque et tes liens partagés entre tes propres appareils. Ces données ne servent jamais à la publicité, ne sont jamais vendues, ne sont jamais lues par personne et ne servent jamais à entraîner des modèles d’IA. L’utilisation par Campfire des informations reçues des API Google et leur transfert vers toute autre app respecteront le <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Règlement sur les données utilisateur dans les services d’API Google</a>, y compris les exigences d’utilisation limitée.</p>
 		<h2 id="links">Liens partagés</h2>
 		<ul>
-			<li><strong>En créer un.</strong> Une copie de la chanson ou de la setlist, avec ses images et ses fichiers joints, est placée dans ton propre Dropbox ou Google Drive. Toute personne qui a le lien peut la télécharger. La copie suit tes modifications tant que la synchronisation est active, et une liste de ce que tu partages est gardée à côté.</li>
+			<li><strong>En créer un.</strong> Une copie de la chanson ou de la setlist, avec ses images, ses fichiers joints et, si tu ne les exclus pas, tes dessins, est placée dans ton propre Dropbox ou Google Drive. Toute personne qui a le lien peut la télécharger. La copie suit tes modifications tant que la synchronisation est active, et une liste de ce que tu partages est gardée à côté.</li>
 			<li><strong>Arrêter.</strong> Arrête le partage, ou supprime la chanson ou la setlist : la copie est supprimée et le lien cesse de fonctionner. Chacun garde ce qu’il a importé, et ceux qui suivent le lien gardent la dernière version.</li>
 			<li><strong>En ouvrir un.</strong> Le fichier vient directement de Dropbox ou de Google. La page du lien sur ce site lit le lien dans ton navigateur, et je ne peux pas voir vers quelle chanson il mène. Si tu installes Campfire depuis cette page sur Android, Google Play transmet le lien à l’app.</li>
 			<li><strong>En suivre un.</strong> Si tu suis un lien au lieu de l’importer, Campfire garde une copie sur ton appareil et demande à Dropbox ou à Google s’il y a des modifications tant que l’app est ouverte, au plus une fois par minute, jusqu’à ce que tu ne le suives plus. Rien sur toi n’est envoyé à l’expéditeur ni à moi. Si la synchronisation est active, la liste des liens que tu suis est gardée dans ton stockage cloud, pour que tes autres appareils les aient aussi.</li>

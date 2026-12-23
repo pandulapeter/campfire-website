@@ -147,7 +147,9 @@
 					"Μετρονόμος",
 					"Κουρδιστήρι",
 					"Backing tracks",
-					"Εισαγωγή από PDF, Word και απλό κείμενο",
+					"Σχεδίαση πάνω στα τραγούδια",
+					"Στίχοι για το κοινό σε δεύτερη οθόνη",
+					"Εισαγωγή από PDF, Word, MusicXML και απλό κείμενο",
 					"Λειτουργεί εκτός σύνδεσης",
 					"Συγχρονισμός μέσω του δικού σου χώρου αποθήκευσης στο cloud: Dropbox ή Google Drive"
 				],
@@ -170,8 +172,8 @@
 	<link rel="preload" href="../assets/fonts/inter_regular_greek.woff2?v=bb4a55ea" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold_greek.woff2?v=9d968132" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=69753fab">
-	<link rel="stylesheet" href="../assets/tour.css?v=32ab1be2">
+	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
+	<link rel="stylesheet" href="../assets/tour.css?v=1d7516ff">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -345,7 +347,7 @@
 						<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
 						<button type="button" role="tab" data-tab="backup" aria-selected="false">Άλλες εφαρμογές</button>
 					</div>
-					<div class="panel" data-panel="doc"><p class="lead">Άνοιξε ένα PDF, ένα έγγραφο Word ή ένα αρχείο απλού κειμένου, ή σύρε το πάνω στο παράθυρο, και το τραγούδι διαβάζεται από εκεί.</p></div>
+					<div class="panel" data-panel="doc"><p class="lead">Άνοιξε ένα PDF, ένα έγγραφο Word, ένα αρχείο απλού κειμένου ή μια παρτιτούρα MusicXML, ή σύρε το πάνω στο παράθυρο, και το τραγούδι διαβάζεται από εκεί.</p></div>
 					<div class="panel" data-panel="web" hidden><p class="lead">Επικόλλησε τη διεύθυνση ενός τραγουδιού από οποιονδήποτε ιστότοπο με συγχορδίες, ή κοινοποίησε τη σελίδα στο Campfire. Τα μενού, οι διαφημίσεις και τα σχόλιά της αφαιρούνται, πάνω στη συσκευή σου.</p></div>
 					<div class="panel" data-panel="clip" hidden><p class="lead">Αντίγραψε συγχορδίες και στίχους από οπουδήποτε και επικόλλησέ τα. Οι συγχορδίες μένουν πάνω από τις σωστές συλλαβές, και τα μέρη κρατούν τα ονόματά τους.</p></div>
 					<div class="panel" data-panel="cho" hidden><p class="lead">Τα αρχεία ChordPro εισάγονται όπως είναι, αφού κάθε τραγούδι του Campfire είναι ένα τέτοιο: ένα απλό αρχείο κειμένου, όπου τίποτα δεν μένει κλειδωμένο.</p></div>
@@ -392,7 +394,7 @@
 						<p class="lead">Κάθε μέρος έχει μια λαβή: σύρε τη για να βάλεις το τραγούδι σε νέα σειρά.</p>
 						<ul class="points">
 							<li>Μετονόμασε και αντίγραψε μέρη, επανάλαβε ένα ρεφρέν ή συγχώνευσε ένα μέρος με το από πάνω.</li>
-							<li>Το συν ανάμεσα σε δύο μέρη προσθέτει ένα μέρος, μια σημείωση, μια εικόνα, μια ταμπλατούρα, μια παρτιτούρα ή μια αλλαγή τόνου.</li>
+							<li>Το συν ανάμεσα σε δύο μέρη προσθέτει ένα μέρος, ένα σχόλιο, μια εικόνα, μια ταμπλατούρα, μια παρτιτούρα ή μια αλλαγή τόνου.</li>
 						</ul>
 					</div>
 					<div class="panel" data-panel="styles" hidden>
@@ -491,7 +493,7 @@
 					</div>
 					<div class="panel" data-panel="link" hidden>
 						<h3 class="pick"><button type="button" data-pick="link">Κοινοποίηση ως σύνδεσμος</button></h3>
-						<p class="lead">Κοινοποίησε ένα τραγούδι ή μια setlist ως σύνδεσμο ή κωδικό QR, που φυλάσσεται στο δικό σου Dropbox ή Google Drive. Το άνοιγμά του δεν χρειάζεται λογαριασμό.</p>
+						<p class="lead">Κοινοποίησε ένα τραγούδι ή μια setlist ως σύνδεσμο ή κωδικό QR, που φυλάσσεται στο δικό σου Dropbox ή Google Drive. Το άνοιγμά του δεν χρειάζεται λογαριασμό, και όποιος τον παρακολουθεί βλέπει τις αλλαγές σου.</p>
 						<ol class="steps" id="share-steps">
 							<li>Κοινοποίησε το τραγούδι ως σύνδεσμο</li>
 							<li>Στείλε τον ή δείξε τον κωδικό</li>
@@ -518,6 +520,16 @@
 					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
 					<h3>Αναζήτηση και ετικέτες</h3>
 					<p>Βρες τραγούδια με τίτλο, καλλιτέχνη, στίχους ή τις δικές σου χρωματιστές ετικέτες, με τα πιο κοντινά αποτελέσματα πρώτα.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg>
+					<h3>Σχεδίαση πάνω στα τραγούδια</h3>
+					<p>Κύκλωσε μια λέξη ή τόνισε μια γραμμή, στους στίχους, στις ταμπλατούρες και στις παρτιτούρες.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg>
+					<h3>Οθόνη κοινού</h3>
+					<p>Δείξε τους στίχους με μεγάλα γράμματα σε προβολέα ή τηλεόραση, ενώ εσύ διαβάζεις τη δική σου σελίδα.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>

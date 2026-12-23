@@ -112,7 +112,7 @@
 				"name": "Can I move my songs from another app?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Yes. Export them there and import the file in Settings → Library. Campfire reads the files of most songbook apps, such as .sbpbackup, .onsong, OpenSong, and ChordPro ones, and sets become setlists."
+					"text": "Yes. Export them there and import the file in Settings → Library. Campfire reads the files of most songbook apps, such as .sbpbackup, .onsong, OpenSong, OpenLyrics, and ChordPro ones, and sets become setlists."
 				}
 			},
 			{
@@ -120,7 +120,15 @@
 				"name": "Why can’t my PDF be read?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "It is probably a scan, which has no text in it. A PDF works if you can select its text. Save old .doc files as .docx first."
+					"text": "It is probably a scan, which has no text in it. A PDF works if you can select its text. Save old .doc files as .docx first. The notes of sheet music can’t be read from a PDF: export it as MusicXML instead."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Can I import sheet music?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Yes, as a MusicXML file (.musicxml or .mxl), which most notation programs can export, or as an ABC tune. Campfire draws the notes with their lyrics and chords, and transposes them with the song."
 				}
 			},
 			{
@@ -129,6 +137,22 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "It is moved to your instrument and tuning. The song’s file stays as it was."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "How do I fit more of a song on a small screen?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Switch on Show chords inline in Settings → Song. The chords move into the lyrics, instead of standing above them."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Where are a song’s links and attachments?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "In About the song, which opens when you tap the title. Where there is room, they are beside the title too, unless you switch off Links beside the title in Settings → Song."
 				}
 			},
 			{
@@ -145,6 +169,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Switch on Read only in Settings → General."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Can I get back a song I deleted?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Yes, with Undo in the message that appears right after. It brings back a deleted setlist too. If you shared it as a link, that link stops working for good."
 				}
 			},
 			{
@@ -181,6 +213,22 @@
 			},
 			{
 				"@type": "Question",
+				"name": "What is the difference between importing and following a shared link?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Import adds a copy of your own, which stays as it is. Follow shows the sender’s version, and their changes as they make them. You can’t edit that one, but you can still set its key, capo, and tempo, and Save a copy makes one you can edit."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Does my shared link have my latest changes?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Yes, while sync is connected. The screen where you share the link says when it is up to date. If you disconnect, the link still works, but stops updating. The link to a song leaves out the key, the capo, and the tempo you set only for yourself, until you choose Move to song file on that screen."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Can I hide the parts I don’t use?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -202,7 +250,7 @@
 	<link rel="apple-touch-icon" href="../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=69753fab">
+	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -305,21 +353,35 @@
 			<a href="hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Scroll hands-free</strong> By itself, or with a pedal.</span></a>
 			<a href="practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Add a backing track</strong> A band that plays your song’s chords.</span></a>
 			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>How backing tracks work</strong> Sections, grids, and styles.</span></a>
+			<a href="draw-on-song/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg><span><strong>Draw on a song</strong> Circle a word, highlight a line.</span></a>
+			<a href="second-screen/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg><span><strong>Show the lyrics on a second screen</strong> Big letters for the audience.</span></a>
 			<a href="share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Send a setlist</strong> One link for the whole band.</span></a>
 			<a href="sync-devices/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3Z"/><rect x="15.5" y="9" width="6" height="11" rx="1.2"/><path d="M6 18h6"/></svg><span><strong>One songbook on every device</strong> Phone, tablet, and computer in step.</span></a>
 		</nav>
 		<h2 id="faq">Common questions</h2>
 		<details>
 			<summary><h4>Can I move my songs from another app?</h4></summary>
-			<p>Yes. Export them there and import the file in <em>Settings → Library</em>. Campfire reads the files of most songbook apps, such as <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong, and ChordPro ones, and sets become setlists.</p>
+			<p>Yes. Export them there and import the file in <em>Settings → Library</em>. Campfire reads the files of most songbook apps, such as <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong, OpenLyrics, and ChordPro ones, and sets become setlists.</p>
 		</details>
 		<details>
 			<summary><h4>Why can’t my PDF be read?</h4></summary>
-			<p>It is probably a scan, which has no text in it. A PDF works if you can select its text. Save old <em>.doc</em> files as <em>.docx</em> first.</p>
+			<p>It is probably a scan, which has no text in it. A PDF works if you can select its text. Save old <em>.doc</em> files as <em>.docx</em> first. The notes of sheet music can’t be read from a PDF: export it as MusicXML instead.</p>
+		</details>
+		<details>
+			<summary><h4>Can I import sheet music?</h4></summary>
+			<p>Yes, as a MusicXML file (<em>.musicxml</em> or <em>.mxl</em>), which most notation programs can export, or as an ABC tune. Campfire draws the notes with their lyrics and chords, and transposes them with the song.</p>
 		</details>
 		<details>
 			<summary><h4>Why does a tab look different from the one I imported?</h4></summary>
 			<p>It is moved to your instrument and tuning. The song’s file stays as it was.</p>
+		</details>
+		<details>
+			<summary><h4>How do I fit more of a song on a small screen?</h4></summary>
+			<p>Switch on <em>Show chords inline</em> in <em>Settings → Song</em>. The chords move into the lyrics, instead of standing above them.</p>
+		</details>
+		<details>
+			<summary><h4>Where are a song’s links and attachments?</h4></summary>
+			<p>In <em>About the song</em>, which opens when you tap the title. Where there is room, they are beside the title too, unless you switch off <em>Links beside the title</em> in <em>Settings → Song</em>.</p>
 		</details>
 		<details>
 			<summary><h4>Why can’t the tuner hear me?</h4></summary>
@@ -328,6 +390,10 @@
 		<details>
 			<summary><h4>How do I avoid changing something by accident on stage?</h4></summary>
 			<p>Switch on <em>Read only</em> in <em>Settings → General</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Can I get back a song I deleted?</h4></summary>
+			<p>Yes, with <em>Undo</em> in the message that appears right after. It brings back a deleted setlist too. If you shared it as a link, that link stops working for good.</p>
 		</details>
 		<details>
 			<summary><h4>Does Campfire work offline?</h4></summary>
@@ -344,6 +410,15 @@
 		<details>
 			<summary><h4>What if I change a song on two devices at once?</h4></summary>
 			<p>Both versions are kept, one of them with (2) after its name.</p>
+		</details>
+		<details>
+			<summary><h4>What is the difference between importing and following a shared link?</h4></summary>
+			<p><em>Import</em> adds a copy of your own, which stays as it is. <em>Follow</em> shows the sender’s version, and their changes as they make them. You can’t edit that one, but you can still set its key, capo, and tempo, and <em>Save a copy</em> makes one you can edit.</p>
+		</details>
+		<details>
+			<summary><h4>Does my shared link have my latest changes?</h4></summary>
+			<p>Yes, while sync is connected. The screen where you share the link says when it is up to date. If you disconnect, the link still works, but stops updating.</p>
+			<p>The link to a song leaves out the key, the capo, and the tempo you set only for yourself, until you choose <em>Move to song file</em> on that screen.</p>
 		</details>
 		<details>
 			<summary><h4>Can I hide the parts I don’t use?</h4></summary>

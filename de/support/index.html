@@ -112,7 +112,7 @@
 				"name": "Kann ich meine Songs aus einer anderen App übernehmen?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Ja. Exportiere sie dort und importiere die Datei in Einstellungen → Bibliothek. Campfire liest die Dateien der meisten Songbook-Apps, etwa .sbpbackup, .onsong, OpenSong und ChordPro, und Sets werden zu Setlists."
+					"text": "Ja. Exportiere sie dort und importiere die Datei in Einstellungen → Bibliothek. Campfire liest die Dateien der meisten Songbook-Apps, etwa .sbpbackup, .onsong, OpenSong, OpenLyrics und ChordPro, und Sets werden zu Setlists."
 				}
 			},
 			{
@@ -120,7 +120,15 @@
 				"name": "Warum lässt sich mein PDF nicht lesen?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Wahrscheinlich ist es ein Scan, der keinen Text enthält. Ein PDF funktioniert, wenn du seinen Text markieren kannst. Alte .doc-Dateien speicherst du vorher als .docx."
+					"text": "Wahrscheinlich ist es ein Scan, der keinen Text enthält. Ein PDF funktioniert, wenn du seinen Text markieren kannst. Alte .doc-Dateien speicherst du vorher als .docx. Noten lassen sich aus einem PDF nicht auslesen: Exportiere sie stattdessen als MusicXML."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Kann ich Noten importieren?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja, als MusicXML-Datei (.musicxml oder .mxl), die die meisten Notenprogramme exportieren können, oder als ABC-Melodie. Campfire zeichnet die Noten mit Text und Akkorden und transponiert sie mit dem Song."
 				}
 			},
 			{
@@ -129,6 +137,22 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Sie wird auf dein Instrument und deine Stimmung übertragen. Die Datei des Songs bleibt, wie sie war."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Wie passt mehr von einem Song auf einen kleinen Bildschirm?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Schalte Akkorde im Liedtext anzeigen in Einstellungen → Song ein. Die Akkorde rücken dann in den Text, statt darüber zu stehen."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Wo finde ich die Links und Anhänge eines Songs?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "In Über den Song, das sich öffnet, wenn du auf den Titel tippst. Wo Platz ist, stehen sie auch neben dem Titel, es sei denn, du schaltest Links neben dem Titel in Einstellungen → Song aus."
 				}
 			},
 			{
@@ -145,6 +169,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Schalte Nur lesen in Einstellungen → Allgemein ein."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Kann ich einen gelöschten Song zurückholen?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja, mit Rückgängig in der Meldung, die gleich danach erscheint. Das holt auch eine gelöschte Setlist zurück. Hattest du sie als Link geteilt, funktioniert dieser Link nicht mehr."
 				}
 			},
 			{
@@ -181,6 +213,22 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Was ist der Unterschied zwischen dem Importieren eines geteilten Links und dem Folgen?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Importieren fügt eine eigene Kopie hinzu, die so bleibt, wie sie ist. Folgen zeigt die Version des Absenders und seine Änderungen, sobald er sie macht. Bearbeiten kannst du sie nicht, aber Tonart, Capo und Tempo stellst du trotzdem selbst ein, und Kopie speichern legt eine Kopie an, die du bearbeiten kannst."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Enthält mein geteilter Link meine letzten Änderungen?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja, solange die Synchronisierung verbunden ist. Auf dem Bildschirm, auf dem du den Link teilst, steht, wann er aktuell ist. Wenn du die Verbindung trennst, funktioniert der Link weiter, wird aber nicht mehr aktualisiert. Der Link zu einem Song enthält Tonart, Capo und Tempo nicht, wenn du sie nur für dich eingestellt hast, bis du auf diesem Bildschirm In Song-Datei verschieben wählst."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Kann ich ausblenden, was ich nicht nutze?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -202,7 +250,7 @@
 	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../assets/site.css?v=69753fab">
+	<link rel="stylesheet" href="../../assets/site.css?v=bc529ee4">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -305,21 +353,35 @@
 			<a href="hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Freihändig scrollen</strong> Von selbst oder mit einem Pedal.</span></a>
 			<a href="practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Begleitspur hinzufügen</strong> Eine Band, die die Akkorde deines Songs spielt.</span></a>
 			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>So funktionieren Begleitspuren</strong> Abschnitte, Raster und Stile.</span></a>
+			<a href="draw-on-song/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg><span><strong>Auf einen Song zeichnen</strong> Kreise ein Wort ein, markiere eine Zeile.</span></a>
+			<a href="second-screen/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg><span><strong>Den Text auf einem zweiten Bildschirm zeigen</strong> Große Buchstaben für das Publikum.</span></a>
 			<a href="share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Setlist verschicken</strong> Ein Link für die ganze Band.</span></a>
 			<a href="sync-devices/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3Z"/><rect x="15.5" y="9" width="6" height="11" rx="1.2"/><path d="M6 18h6"/></svg><span><strong>Ein Songbuch auf allen Geräten</strong> Handy, Tablet und Computer auf demselben Stand.</span></a>
 		</nav>
 		<h2 id="faq">Häufige Fragen</h2>
 		<details>
 			<summary><h4>Kann ich meine Songs aus einer anderen App übernehmen?</h4></summary>
-			<p>Ja. Exportiere sie dort und importiere die Datei in <em>Einstellungen → Bibliothek</em>. Campfire liest die Dateien der meisten Songbook-Apps, etwa <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong und ChordPro, und Sets werden zu Setlists.</p>
+			<p>Ja. Exportiere sie dort und importiere die Datei in <em>Einstellungen → Bibliothek</em>. Campfire liest die Dateien der meisten Songbook-Apps, etwa <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong, OpenLyrics und ChordPro, und Sets werden zu Setlists.</p>
 		</details>
 		<details>
 			<summary><h4>Warum lässt sich mein PDF nicht lesen?</h4></summary>
-			<p>Wahrscheinlich ist es ein Scan, der keinen Text enthält. Ein PDF funktioniert, wenn du seinen Text markieren kannst. Alte <em>.doc</em>-Dateien speicherst du vorher als <em>.docx</em>.</p>
+			<p>Wahrscheinlich ist es ein Scan, der keinen Text enthält. Ein PDF funktioniert, wenn du seinen Text markieren kannst. Alte <em>.doc</em>-Dateien speicherst du vorher als <em>.docx</em>. Noten lassen sich aus einem PDF nicht auslesen: Exportiere sie stattdessen als MusicXML.</p>
+		</details>
+		<details>
+			<summary><h4>Kann ich Noten importieren?</h4></summary>
+			<p>Ja, als MusicXML-Datei (<em>.musicxml</em> oder <em>.mxl</em>), die die meisten Notenprogramme exportieren können, oder als ABC-Melodie. Campfire zeichnet die Noten mit Text und Akkorden und transponiert sie mit dem Song.</p>
 		</details>
 		<details>
 			<summary><h4>Warum sieht eine Tabulatur anders aus als die importierte?</h4></summary>
 			<p>Sie wird auf dein Instrument und deine Stimmung übertragen. Die Datei des Songs bleibt, wie sie war.</p>
+		</details>
+		<details>
+			<summary><h4>Wie passt mehr von einem Song auf einen kleinen Bildschirm?</h4></summary>
+			<p>Schalte <em>Akkorde im Liedtext anzeigen</em> in <em>Einstellungen → Song</em> ein. Die Akkorde rücken dann in den Text, statt darüber zu stehen.</p>
+		</details>
+		<details>
+			<summary><h4>Wo finde ich die Links und Anhänge eines Songs?</h4></summary>
+			<p>In <em>Über den Song</em>, das sich öffnet, wenn du auf den Titel tippst. Wo Platz ist, stehen sie auch neben dem Titel, es sei denn, du schaltest <em>Links neben dem Titel</em> in <em>Einstellungen → Song</em> aus.</p>
 		</details>
 		<details>
 			<summary><h4>Warum hört mich das Stimmgerät nicht?</h4></summary>
@@ -328,6 +390,10 @@
 		<details>
 			<summary><h4>Wie verhindere ich, dass ich auf der Bühne versehentlich etwas ändere?</h4></summary>
 			<p>Schalte <em>Nur lesen</em> in <em>Einstellungen → Allgemein</em> ein.</p>
+		</details>
+		<details>
+			<summary><h4>Kann ich einen gelöschten Song zurückholen?</h4></summary>
+			<p>Ja, mit <em>Rückgängig</em> in der Meldung, die gleich danach erscheint. Das holt auch eine gelöschte Setlist zurück. Hattest du sie als Link geteilt, funktioniert dieser Link nicht mehr.</p>
 		</details>
 		<details>
 			<summary><h4>Funktioniert Campfire offline?</h4></summary>
@@ -344,6 +410,15 @@
 		<details>
 			<summary><h4>Was passiert, wenn ich einen Song auf zwei Geräten gleichzeitig ändere?</h4></summary>
 			<p>Beide Fassungen bleiben erhalten, eine davon mit (2) hinter dem Namen.</p>
+		</details>
+		<details>
+			<summary><h4>Was ist der Unterschied zwischen dem Importieren eines geteilten Links und dem Folgen?</h4></summary>
+			<p><em>Importieren</em> fügt eine eigene Kopie hinzu, die so bleibt, wie sie ist. <em>Folgen</em> zeigt die Version des Absenders und seine Änderungen, sobald er sie macht. Bearbeiten kannst du sie nicht, aber Tonart, Capo und Tempo stellst du trotzdem selbst ein, und <em>Kopie speichern</em> legt eine Kopie an, die du bearbeiten kannst.</p>
+		</details>
+		<details>
+			<summary><h4>Enthält mein geteilter Link meine letzten Änderungen?</h4></summary>
+			<p>Ja, solange die Synchronisierung verbunden ist. Auf dem Bildschirm, auf dem du den Link teilst, steht, wann er aktuell ist. Wenn du die Verbindung trennst, funktioniert der Link weiter, wird aber nicht mehr aktualisiert.</p>
+			<p>Der Link zu einem Song enthält Tonart, Capo und Tempo nicht, wenn du sie nur für dich eingestellt hast, bis du auf diesem Bildschirm <em>In Song-Datei verschieben</em> wählst.</p>
 		</details>
 		<details>
 			<summary><h4>Kann ich ausblenden, was ich nicht nutze?</h4></summary>

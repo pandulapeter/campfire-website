@@ -112,7 +112,7 @@
 				"name": "Puis-je transférer mes chansons depuis une autre app ?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Oui. Exporte-les depuis cette app et importe le fichier dans Réglages → Bibliothèque. Campfire lit les fichiers de la plupart des apps de recueil, comme .sbpbackup, .onsong, OpenSong et ChordPro, et les sets deviennent des setlists."
+					"text": "Oui. Exporte-les depuis cette app et importe le fichier dans Réglages → Bibliothèque. Campfire lit les fichiers de la plupart des apps de recueil, comme .sbpbackup, .onsong, OpenSong, OpenLyrics et ChordPro, et les sets deviennent des setlists."
 				}
 			},
 			{
@@ -120,7 +120,15 @@
 				"name": "Pourquoi mon PDF ne peut-il pas être lu ?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "C’est sans doute un scan, qui ne contient pas de texte. Un PDF fonctionne si tu peux en sélectionner le texte. Enregistre d’abord les anciens fichiers .doc en .docx."
+					"text": "C’est sans doute un scan, qui ne contient pas de texte. Un PDF fonctionne si tu peux en sélectionner le texte. Enregistre d’abord les anciens fichiers .doc en .docx. Les notes d’une partition ne peuvent pas être lues dans un PDF : exporte-la plutôt en MusicXML."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Puis-je importer des partitions ?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Oui, sous forme de fichier MusicXML (.musicxml ou .mxl), que la plupart des logiciels de notation savent exporter, ou de mélodie ABC. Campfire dessine les notes avec leurs paroles et leurs accords, et les transpose avec la chanson."
 				}
 			},
 			{
@@ -129,6 +137,22 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Elle est adaptée à ton instrument et à ton accordage. Le fichier de la chanson reste tel quel."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Comment afficher une plus grande partie d’une chanson sur un petit écran ?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Active Afficher les accords dans les paroles dans Réglages → Chanson. Les accords passent dans les paroles au lieu d’être au-dessus."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Où sont les liens et les pièces jointes d’une chanson ?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Dans À propos de la chanson, qui s’ouvre quand tu touches le titre. S’il y a la place, ils sont aussi à côté du titre, sauf si tu désactives Liens à côté du titre dans Réglages → Chanson."
 				}
 			},
 			{
@@ -145,6 +169,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Active Lecture seule dans Réglages → Général."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Puis-je récupérer une chanson que j’ai supprimée ?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Oui, avec Annuler dans le message qui s’affiche juste après. Cela récupère aussi une setlist supprimée. Si tu l’avais partagée par un lien, ce lien cesse définitivement de fonctionner."
 				}
 			},
 			{
@@ -181,6 +213,22 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Quelle est la différence entre importer et suivre un lien partagé ?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Importer ajoute ta propre copie, qui reste telle quelle. Suivre affiche la version de l’expéditeur, avec ses modifications au fur et à mesure. Tu ne peux pas la modifier, mais tu peux régler sa tonalité, son capo et son tempo, et Enregistrer une copie en crée une que tu peux modifier."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Mon lien partagé contient-il mes dernières modifications ?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Oui, tant que la synchronisation est connectée. L’écran où tu partages le lien indique quand il est à jour. Si tu te déconnectes, le lien fonctionne toujours, mais n’est plus mis à jour. Le lien d’une chanson ne contient pas la tonalité, le capo et le tempo que tu as réglés pour toi seulement, tant que tu n’as pas choisi Déplacer dans le fichier de la chanson sur cet écran."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Puis-je masquer ce que je n’utilise pas ?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -202,7 +250,7 @@
 	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../assets/site.css?v=69753fab">
+	<link rel="stylesheet" href="../../assets/site.css?v=bc529ee4">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -305,21 +353,35 @@
 			<a href="hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Défilement mains libres</strong> Tout seul, ou avec une pédale.</span></a>
 			<a href="practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Ajouter une piste d’accompagnement</strong> Un groupe qui joue les accords de ta chanson.</span></a>
 			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>Comment fonctionnent les pistes d’accompagnement</strong> Sections, grilles et styles.</span></a>
+			<a href="draw-on-song/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg><span><strong>Dessiner sur une chanson</strong> Entoure un mot, surligne une ligne.</span></a>
+			<a href="second-screen/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg><span><strong>Afficher les paroles sur un second écran</strong> De grandes lettres pour le public.</span></a>
 			<a href="share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Envoyer une setlist</strong> Un seul lien pour tout le groupe.</span></a>
 			<a href="sync-devices/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3Z"/><rect x="15.5" y="9" width="6" height="11" rx="1.2"/><path d="M6 18h6"/></svg><span><strong>Un seul recueil sur tous tes appareils</strong> Téléphone, tablette et ordinateur toujours à jour.</span></a>
 		</nav>
 		<h2 id="faq">Questions fréquentes</h2>
 		<details>
 			<summary><h4>Puis-je transférer mes chansons depuis une autre app ?</h4></summary>
-			<p>Oui. Exporte-les depuis cette app et importe le fichier dans <em>Réglages → Bibliothèque</em>. Campfire lit les fichiers de la plupart des apps de recueil, comme <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong et ChordPro, et les sets deviennent des setlists.</p>
+			<p>Oui. Exporte-les depuis cette app et importe le fichier dans <em>Réglages → Bibliothèque</em>. Campfire lit les fichiers de la plupart des apps de recueil, comme <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong, OpenLyrics et ChordPro, et les sets deviennent des setlists.</p>
 		</details>
 		<details>
 			<summary><h4>Pourquoi mon PDF ne peut-il pas être lu ?</h4></summary>
-			<p>C’est sans doute un scan, qui ne contient pas de texte. Un PDF fonctionne si tu peux en sélectionner le texte. Enregistre d’abord les anciens fichiers <em>.doc</em> en <em>.docx</em>.</p>
+			<p>C’est sans doute un scan, qui ne contient pas de texte. Un PDF fonctionne si tu peux en sélectionner le texte. Enregistre d’abord les anciens fichiers <em>.doc</em> en <em>.docx</em>. Les notes d’une partition ne peuvent pas être lues dans un PDF : exporte-la plutôt en MusicXML.</p>
+		</details>
+		<details>
+			<summary><h4>Puis-je importer des partitions ?</h4></summary>
+			<p>Oui, sous forme de fichier MusicXML (<em>.musicxml</em> ou <em>.mxl</em>), que la plupart des logiciels de notation savent exporter, ou de mélodie ABC. Campfire dessine les notes avec leurs paroles et leurs accords, et les transpose avec la chanson.</p>
 		</details>
 		<details>
 			<summary><h4>Pourquoi une tablature est-elle différente de celle que j’ai importée ?</h4></summary>
 			<p>Elle est adaptée à ton instrument et à ton accordage. Le fichier de la chanson reste tel quel.</p>
+		</details>
+		<details>
+			<summary><h4>Comment afficher une plus grande partie d’une chanson sur un petit écran ?</h4></summary>
+			<p>Active <em>Afficher les accords dans les paroles</em> dans <em>Réglages → Chanson</em>. Les accords passent dans les paroles au lieu d’être au-dessus.</p>
+		</details>
+		<details>
+			<summary><h4>Où sont les liens et les pièces jointes d’une chanson ?</h4></summary>
+			<p>Dans <em>À propos de la chanson</em>, qui s’ouvre quand tu touches le titre. S’il y a la place, ils sont aussi à côté du titre, sauf si tu désactives <em>Liens à côté du titre</em> dans <em>Réglages → Chanson</em>.</p>
 		</details>
 		<details>
 			<summary><h4>Pourquoi l’accordeur ne m’entend-il pas ?</h4></summary>
@@ -328,6 +390,10 @@
 		<details>
 			<summary><h4>Comment éviter de modifier quelque chose par erreur sur scène ?</h4></summary>
 			<p>Active <em>Lecture seule</em> dans <em>Réglages → Général</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Puis-je récupérer une chanson que j’ai supprimée ?</h4></summary>
+			<p>Oui, avec <em>Annuler</em> dans le message qui s’affiche juste après. Cela récupère aussi une setlist supprimée. Si tu l’avais partagée par un lien, ce lien cesse définitivement de fonctionner.</p>
 		</details>
 		<details>
 			<summary><h4>Campfire fonctionne-t-il hors ligne ?</h4></summary>
@@ -344,6 +410,15 @@
 		<details>
 			<summary><h4>Et si je modifie une chanson sur deux appareils à la fois ?</h4></summary>
 			<p>Les deux versions sont gardées, l’une avec (2) après son nom.</p>
+		</details>
+		<details>
+			<summary><h4>Quelle est la différence entre importer et suivre un lien partagé ?</h4></summary>
+			<p><em>Importer</em> ajoute ta propre copie, qui reste telle quelle. <em>Suivre</em> affiche la version de l’expéditeur, avec ses modifications au fur et à mesure. Tu ne peux pas la modifier, mais tu peux régler sa tonalité, son capo et son tempo, et <em>Enregistrer une copie</em> en crée une que tu peux modifier.</p>
+		</details>
+		<details>
+			<summary><h4>Mon lien partagé contient-il mes dernières modifications ?</h4></summary>
+			<p>Oui, tant que la synchronisation est connectée. L’écran où tu partages le lien indique quand il est à jour. Si tu te déconnectes, le lien fonctionne toujours, mais n’est plus mis à jour.</p>
+			<p>Le lien d’une chanson ne contient pas la tonalité, le capo et le tempo que tu as réglés pour toi seulement, tant que tu n’as pas choisi <em>Déplacer dans le fichier de la chanson</em> sur cet écran.</p>
 		</details>
 		<details>
 			<summary><h4>Puis-je masquer ce que je n’utilise pas ?</h4></summary>

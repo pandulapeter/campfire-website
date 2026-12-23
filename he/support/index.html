@@ -112,7 +112,7 @@
 				"name": "אפשר להעביר את השירים שלי מאפליקציה אחרת?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "כן. ייצאו אותם משם וייבאו את הקובץ בהגדרות ← ספרייה. Campfire קורא את הקבצים של רוב אפליקציות השירון, כמו ‎.sbpbackup, ‎.onsong, OpenSong ו־ChordPro, וסטים הופכים לסט־ליסטים."
+					"text": "כן. ייצאו אותם משם וייבאו את הקובץ בהגדרות ← ספרייה. Campfire קורא את הקבצים של רוב אפליקציות השירון, כמו ‎.sbpbackup, ‎.onsong, OpenSong, OpenLyrics ו־ChordPro, וסטים הופכים לסט־ליסטים."
 				}
 			},
 			{
@@ -120,7 +120,15 @@
 				"name": "למה ה־PDF שלי לא נקרא?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "כנראה שזו סריקה, ואין בה טקסט. קובץ PDF עובד אם אפשר לסמן את הטקסט שבו. קובצי ‎.doc ישנים שמרו קודם כ־‎.docx."
+					"text": "כנראה שזו סריקה, ואין בה טקסט. קובץ PDF עובד אם אפשר לסמן את הטקסט שבו. קובצי ‎.doc ישנים שמרו קודם כ־‎.docx. אי אפשר לקרוא תווים מתוך PDF: ייצאו אותם במקום זה כ־MusicXML."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "אפשר לייבא תווים?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "כן, כקובץ MusicXML‏ (‎.musicxml או ‎.mxl), שרוב תוכנות התווים יודעות לייצא, או כמנגינת ABC. Campfire מצייר את התווים עם המילים והאקורדים שלהם, ומשנה את הטונליות שלהם יחד עם השיר."
 				}
 			},
 			{
@@ -129,6 +137,22 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "הוא מועבר לכלי ולכיוון שלכם. קובץ השיר נשאר כמו שהיה."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "איך רואים יותר מהשיר על מסך קטן?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "הפעילו את הצגת אקורדים בתוך המילים בהגדרות ← שיר. האקורדים עוברים אל תוך המילים, במקום לעמוד מעליהן."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "איפה הקישורים והקבצים המצורפים של שיר?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "בעל השיר, שנפתח כשמקישים על הכותרת. כשיש מקום הם מופיעים גם ליד הכותרת, אלא אם כיביתם את קישורים ליד הכותרת בהגדרות ← שיר."
 				}
 			},
 			{
@@ -145,6 +169,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "הפעילו קריאה בלבד בהגדרות ← כללי."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "אפשר להחזיר שיר שמחקתי?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "כן, עם ביטול פעולה בהודעה שמופיעה מיד אחרי המחיקה. כך חוזר גם סט־ליסט שנמחק. אם שיתפתם אותו בקישור, הקישור הזה מפסיק לעבוד לתמיד."
 				}
 			},
 			{
@@ -181,6 +213,22 @@
 			},
 			{
 				"@type": "Question",
+				"name": "מה ההבדל בין ייבוא של קישור משותף לבין מעקב אחריו?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "ייבוא מוסיף עותק משלכם, שנשאר כמו שהוא. מעקב מציג את הגרסה של השולח, ואת השינויים ככל שהם נעשים. אותה אי אפשר לערוך, אבל עדיין אפשר לקבוע לה טונליות, קאפו וטמפו, ושמירת עותק יוצרת עותק שאפשר לערוך."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "השינויים האחרונים שלי נמצאים בקישור המשותף?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "כן, כל עוד הסנכרון מחובר. במסך שבו משתפים את הקישור כתוב מתי הוא מעודכן. אם תנתקו, הקישור ימשיך לעבוד, אבל יפסיק להתעדכן. הקישור לשיר לא כולל את הטונליות, הקאפו והטמפו שקבעתם רק לעצמכם, עד שתבחרו במסך הזה העברה לקובץ השיר."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "אפשר להסתיר חלקים שלא משתמשים בהם?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -204,7 +252,7 @@
 	<link rel="preload" href="../../assets/fonts/inter_bold_hebrew.woff2?v=c1720b7d" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular_hebrew.woff2?v=b9ededb2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../assets/site.css?v=69753fab">
+	<link rel="stylesheet" href="../../assets/site.css?v=bc529ee4">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -307,21 +355,35 @@
 			<a href="hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>גללו בלי ידיים</strong> אוטומטית, או עם דוושה.</span></a>
 			<a href="practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>הוסיפו רצועת ליווי</strong> להקה שמנגנת את האקורדים של השיר שלכם.</span></a>
 			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>איך רצועות ליווי עובדות</strong> קטעים, גרידים וסגנונות.</span></a>
+			<a href="draw-on-song/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg><span><strong>ציירו על שיר</strong> הקיפו מילה, הדגישו שורה.</span></a>
+			<a href="second-screen/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg><span><strong>הציגו את המילים על מסך שני</strong> אותיות גדולות לקהל.</span></a>
 			<a href="share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>שלחו סט־ליסט</strong> קישור אחד לכל הלהקה.</span></a>
 			<a href="sync-devices/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3Z"/><rect x="15.5" y="9" width="6" height="11" rx="1.2"/><path d="M6 18h6"/></svg><span><strong>שירון אחד בכל המכשירים</strong> הטלפון, הטאבלט והמחשב תמיד מסונכרנים.</span></a>
 		</nav>
 		<h2 id="faq">שאלות נפוצות</h2>
 		<details>
 			<summary><h4>אפשר להעביר את השירים שלי מאפליקציה אחרת?</h4></summary>
-			<p>כן. ייצאו אותם משם וייבאו את הקובץ ב<em>הגדרות ← ספרייה</em>. Campfire קורא את הקבצים של רוב אפליקציות השירון, כמו <em>‎.sbpbackup</em>, <em>‎.onsong</em>, OpenSong ו־ChordPro, וסטים הופכים לסט־ליסטים.</p>
+			<p>כן. ייצאו אותם משם וייבאו את הקובץ ב<em>הגדרות ← ספרייה</em>. Campfire קורא את הקבצים של רוב אפליקציות השירון, כמו <em>‎.sbpbackup</em>, <em>‎.onsong</em>, OpenSong, OpenLyrics ו־ChordPro, וסטים הופכים לסט־ליסטים.</p>
 		</details>
 		<details>
 			<summary><h4>למה ה־PDF שלי לא נקרא?</h4></summary>
-			<p>כנראה שזו סריקה, ואין בה טקסט. קובץ PDF עובד אם אפשר לסמן את הטקסט שבו. קובצי <em>‎.doc</em> ישנים שמרו קודם כ־<em>‎.docx</em>.</p>
+			<p>כנראה שזו סריקה, ואין בה טקסט. קובץ PDF עובד אם אפשר לסמן את הטקסט שבו. קובצי <em>‎.doc</em> ישנים שמרו קודם כ־<em>‎.docx</em>. אי אפשר לקרוא תווים מתוך PDF: ייצאו אותם במקום זה כ־MusicXML.</p>
+		</details>
+		<details>
+			<summary><h4>אפשר לייבא תווים?</h4></summary>
+			<p>כן, כקובץ MusicXML‏ (<em>‎.musicxml</em> או <em>‎.mxl</em>), שרוב תוכנות התווים יודעות לייצא, או כמנגינת ABC. Campfire מצייר את התווים עם המילים והאקורדים שלהם, ומשנה את הטונליות שלהם יחד עם השיר.</p>
 		</details>
 		<details>
 			<summary><h4>למה טאב נראה שונה מזה שייבאתי?</h4></summary>
 			<p>הוא מועבר לכלי ולכיוון שלכם. קובץ השיר נשאר כמו שהיה.</p>
+		</details>
+		<details>
+			<summary><h4>איך רואים יותר מהשיר על מסך קטן?</h4></summary>
+			<p>הפעילו את <em>הצגת אקורדים בתוך המילים</em> ב<em>הגדרות ← שיר</em>. האקורדים עוברים אל תוך המילים, במקום לעמוד מעליהן.</p>
+		</details>
+		<details>
+			<summary><h4>איפה הקישורים והקבצים המצורפים של שיר?</h4></summary>
+			<p>ב<em>על השיר</em>, שנפתח כשמקישים על הכותרת. כשיש מקום הם מופיעים גם ליד הכותרת, אלא אם כיביתם את <em>קישורים ליד הכותרת</em> ב<em>הגדרות ← שיר</em>.</p>
 		</details>
 		<details>
 			<summary><h4>למה הטיונר לא שומע אותי?</h4></summary>
@@ -330,6 +392,10 @@
 		<details>
 			<summary><h4>איך נמנעים משינוי בטעות על הבמה?</h4></summary>
 			<p>הפעילו <em>קריאה בלבד</em> ב<em>הגדרות ← כללי</em>.</p>
+		</details>
+		<details>
+			<summary><h4>אפשר להחזיר שיר שמחקתי?</h4></summary>
+			<p>כן, עם <em>ביטול פעולה</em> בהודעה שמופיעה מיד אחרי המחיקה. כך חוזר גם סט־ליסט שנמחק. אם שיתפתם אותו בקישור, הקישור הזה מפסיק לעבוד לתמיד.</p>
 		</details>
 		<details>
 			<summary><h4>האם Campfire עובד אופליין?</h4></summary>
@@ -346,6 +412,15 @@
 		<details>
 			<summary><h4>מה קורה אם משנים שיר בשני מכשירים בבת אחת?</h4></summary>
 			<p>שתי הגרסאות נשמרות, אחת מהן עם (2) אחרי השם שלה.</p>
+		</details>
+		<details>
+			<summary><h4>מה ההבדל בין ייבוא של קישור משותף לבין מעקב אחריו?</h4></summary>
+			<p><em>ייבוא</em> מוסיף עותק משלכם, שנשאר כמו שהוא. <em>מעקב</em> מציג את הגרסה של השולח, ואת השינויים ככל שהם נעשים. אותה אי אפשר לערוך, אבל עדיין אפשר לקבוע לה טונליות, קאפו וטמפו, ו<em>שמירת עותק</em> יוצרת עותק שאפשר לערוך.</p>
+		</details>
+		<details>
+			<summary><h4>השינויים האחרונים שלי נמצאים בקישור המשותף?</h4></summary>
+			<p>כן, כל עוד הסנכרון מחובר. במסך שבו משתפים את הקישור כתוב מתי הוא מעודכן. אם תנתקו, הקישור ימשיך לעבוד, אבל יפסיק להתעדכן.</p>
+			<p>הקישור לשיר לא כולל את הטונליות, הקאפו והטמפו שקבעתם רק לעצמכם, עד שתבחרו במסך הזה <em>העברה לקובץ השיר</em>.</p>
 		</details>
 		<details>
 			<summary><h4>אפשר להסתיר חלקים שלא משתמשים בהם?</h4></summary>

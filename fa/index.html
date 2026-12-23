@@ -147,7 +147,9 @@
 					"مترونوم",
 					"تیونر",
 					"ترک‌های همراهی",
-					"وارد کردن از PDF، Word و متن ساده",
+					"نقاشی روی آهنگ‌ها",
+					"متن ترانه برای تماشاگران روی نمایشگر دوم",
+					"وارد کردن از PDF، Word، MusicXML و متن ساده",
 					"کار آفلاین",
 					"همگام‌سازی از راه فضای ابری خودتان: Dropbox یا Google Drive"
 				],
@@ -170,8 +172,8 @@
 	<link rel="preload" href="../assets/fonts/inter_regular_arabic.woff2?v=7720f97a" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold_arabic.woff2?v=a80efff3" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=69753fab">
-	<link rel="stylesheet" href="../assets/tour.css?v=32ab1be2">
+	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
+	<link rel="stylesheet" href="../assets/tour.css?v=1d7516ff">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -345,7 +347,7 @@
 						<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
 						<button type="button" role="tab" data-tab="backup" aria-selected="false">برنامه‌های دیگر</button>
 					</div>
-					<div class="panel" data-panel="doc"><p class="lead">یک فایل PDF، سند Word یا متن ساده را باز کنید یا روی پنجره بیندازید تا آهنگ از دل آن بیرون کشیده شود.</p></div>
+					<div class="panel" data-panel="doc"><p class="lead">یک فایل PDF، سند Word، متن ساده یا نت‌نوشت MusicXML را باز کنید یا روی پنجره بیندازید تا آهنگ از دل آن بیرون کشیده شود.</p></div>
 					<div class="panel" data-panel="web" hidden><p class="lead">نشانی آهنگ را از هر سایت آکوردی بچسبانید، یا صفحه را با Campfire به اشتراک بگذارید. منوها، تبلیغ‌ها و نظرهای صفحه روی دستگاه خودتان کنار گذاشته می‌شوند.</p></div>
 					<div class="panel" data-panel="clip" hidden><p class="lead">متن و آکورد را از هر جا کپی کنید و بچسبانید. آکوردها بالای هجای درست می‌مانند و بخش‌ها نامشان را حفظ می‌کنند.</p></div>
 					<div class="panel" data-panel="cho" hidden><p class="lead">فایل‌های ChordPro همان‌طور که هستند وارد می‌شوند، چون هر آهنگ Campfire خودش یکی از آن‌هاست: یک فایل متنی ساده که شما را به هیچ برنامه‌ای وابسته نمی‌کند.</p></div>
@@ -491,7 +493,7 @@
 					</div>
 					<div class="panel" data-panel="link" hidden>
 						<h3 class="pick"><button type="button" data-pick="link">اشتراک‌گذاری با پیوند</button></h3>
-						<p class="lead">آهنگ یا فهرست اجرا را با پیوند یا کد QR به اشتراک بگذارید؛ نسخه‌اش در Dropbox یا Google Drive خودتان می‌ماند. باز کردنش حساب کاربری نمی‌خواهد.</p>
+						<p class="lead">آهنگ یا فهرست اجرا را با پیوند یا کد QR به اشتراک بگذارید؛ نسخه‌اش در Dropbox یا Google Drive خودتان می‌ماند. باز کردنش حساب کاربری نمی‌خواهد، و هر کس دنبالش کند تغییرهای شما را می‌بیند.</p>
 						<ol class="steps" id="share-steps">
 							<li>اشتراک‌گذاری آهنگ با پیوند</li>
 							<li>آن را بفرستید، یا کد را نشان دهید</li>
@@ -518,6 +520,16 @@
 					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
 					<h3>جستجو و برچسب</h3>
 					<p>آهنگ‌ها را با عنوان، هنرمند، متن یا برچسب‌های رنگی خودتان پیدا کنید؛ نزدیک‌ترین نتیجه‌ها اول می‌آیند.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg>
+					<h3>نقاشی روی آهنگ‌ها</h3>
+					<p>دور یک کلمه خط بکشید یا سطری را هایلایت کنید، روی متن ترانه، تبلچرها و نت‌نوشت‌ها.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg>
+					<h3>صفحهٔ تماشاگران</h3>
+					<p>متن ترانه را با حروف درشت روی پروژکتور یا تلویزیون نشان دهید، در حالی که خودتان از صفحهٔ خودتان می‌خوانید.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>

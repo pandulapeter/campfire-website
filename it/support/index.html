@@ -112,7 +112,7 @@
 				"name": "Posso trasferire le mie canzoni da un’altra app?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Sì. Esportale da lì e importa il file in Impostazioni → Libreria. Campfire legge i file di quasi tutte le app per canzonieri, come .sbpbackup, .onsong, OpenSong e ChordPro, e i set diventano scalette."
+					"text": "Sì. Esportale da lì e importa il file in Impostazioni → Libreria. Campfire legge i file di quasi tutte le app per canzonieri, come .sbpbackup, .onsong, OpenSong, OpenLyrics e ChordPro, e i set diventano scalette."
 				}
 			},
 			{
@@ -120,7 +120,15 @@
 				"name": "Perché il mio PDF non viene letto?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Probabilmente è una scansione, che non contiene testo. Un PDF funziona se puoi selezionarne il testo. Salva prima i vecchi file .doc come .docx."
+					"text": "Probabilmente è una scansione, che non contiene testo. Un PDF funziona se puoi selezionarne il testo. Salva prima i vecchi file .doc come .docx. Le note di uno spartito non si possono leggere da un PDF: esportalo invece come MusicXML."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Posso importare spartiti?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Sì, come file MusicXML (.musicxml o .mxl), che quasi tutti i programmi di notazione possono esportare, o come melodia ABC. Campfire disegna le note con il testo e gli accordi, e le traspone insieme alla canzone."
 				}
 			},
 			{
@@ -129,6 +137,22 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Viene adattata al tuo strumento e alla tua accordatura. Il file della canzone resta com’era."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Come faccio a vedere più parte di una canzone su uno schermo piccolo?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Attiva Mostra accordi nel testo in Impostazioni → Canzone. Gli accordi passano dentro il testo, invece di stare sopra."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Dove sono i link e gli allegati di una canzone?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "In Informazioni sulla canzone, che si apre toccando il titolo. Dove c’è spazio sono anche accanto al titolo, a meno che tu non disattivi Link accanto al titolo in Impostazioni → Canzone."
 				}
 			},
 			{
@@ -145,6 +169,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Attiva Sola lettura in Impostazioni → Generali."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Posso recuperare una canzone che ho eliminato?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Sì, con Annulla nel messaggio che compare subito dopo. Recupera anche una scaletta eliminata. Se l’avevi condivisa con un link, quel link smette per sempre di funzionare."
 				}
 			},
 			{
@@ -181,6 +213,22 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Che differenza c’è tra importare e seguire un link condiviso?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Importa aggiunge una copia tua, che resta com’è. Segui mostra la versione di chi condivide, con le sue modifiche man mano che le fa. Quella non puoi modificarla, ma puoi impostarne la tonalità, il capotasto e il tempo, e Salva una copia ne crea una che puoi modificare."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Il mio link condiviso contiene le mie ultime modifiche?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Sì, finché la sincronizzazione è connessa. La schermata in cui condividi il link indica quando è aggiornato. Se la disconnetti, il link funziona ancora, ma non si aggiorna più. Il link di una canzone non contiene la tonalità, il capotasto e il tempo che hai impostato solo per te, finché non scegli Sposta nel file della canzone in quella schermata."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Posso nascondere le parti che non uso?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -202,7 +250,7 @@
 	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../assets/site.css?v=69753fab">
+	<link rel="stylesheet" href="../../assets/site.css?v=bc529ee4">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -305,21 +353,35 @@
 			<a href="hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Scorri a mani libere</strong> La canzone scorre da sola, o con un pedale.</span></a>
 			<a href="practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Aggiungi una base di accompagnamento</strong> Una band che suona gli accordi della tua canzone.</span></a>
 			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>Come funzionano le basi di accompagnamento</strong> Sezioni, griglie e stili.</span></a>
+			<a href="draw-on-song/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg><span><strong>Disegna su una canzone</strong> Cerchia una parola, evidenzia una riga.</span></a>
+			<a href="second-screen/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg><span><strong>Mostra il testo su un secondo schermo</strong> Lettere grandi per il pubblico.</span></a>
 			<a href="share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Invia una scaletta</strong> Un solo link per tutta la band.</span></a>
 			<a href="sync-devices/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3Z"/><rect x="15.5" y="9" width="6" height="11" rx="1.2"/><path d="M6 18h6"/></svg><span><strong>Un solo canzoniere su tutti i dispositivi</strong> Telefono, tablet e computer sempre allineati.</span></a>
 		</nav>
 		<h2 id="faq">Domande frequenti</h2>
 		<details>
 			<summary><h4>Posso trasferire le mie canzoni da un’altra app?</h4></summary>
-			<p>Sì. Esportale da lì e importa il file in <em>Impostazioni → Libreria</em>. Campfire legge i file di quasi tutte le app per canzonieri, come <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong e ChordPro, e i set diventano scalette.</p>
+			<p>Sì. Esportale da lì e importa il file in <em>Impostazioni → Libreria</em>. Campfire legge i file di quasi tutte le app per canzonieri, come <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong, OpenLyrics e ChordPro, e i set diventano scalette.</p>
 		</details>
 		<details>
 			<summary><h4>Perché il mio PDF non viene letto?</h4></summary>
-			<p>Probabilmente è una scansione, che non contiene testo. Un PDF funziona se puoi selezionarne il testo. Salva prima i vecchi file <em>.doc</em> come <em>.docx</em>.</p>
+			<p>Probabilmente è una scansione, che non contiene testo. Un PDF funziona se puoi selezionarne il testo. Salva prima i vecchi file <em>.doc</em> come <em>.docx</em>. Le note di uno spartito non si possono leggere da un PDF: esportalo invece come MusicXML.</p>
+		</details>
+		<details>
+			<summary><h4>Posso importare spartiti?</h4></summary>
+			<p>Sì, come file MusicXML (<em>.musicxml</em> o <em>.mxl</em>), che quasi tutti i programmi di notazione possono esportare, o come melodia ABC. Campfire disegna le note con il testo e gli accordi, e le traspone insieme alla canzone.</p>
 		</details>
 		<details>
 			<summary><h4>Perché un’intavolatura appare diversa da quella che ho importato?</h4></summary>
 			<p>Viene adattata al tuo strumento e alla tua accordatura. Il file della canzone resta com’era.</p>
+		</details>
+		<details>
+			<summary><h4>Come faccio a vedere più parte di una canzone su uno schermo piccolo?</h4></summary>
+			<p>Attiva <em>Mostra accordi nel testo</em> in <em>Impostazioni → Canzone</em>. Gli accordi passano dentro il testo, invece di stare sopra.</p>
+		</details>
+		<details>
+			<summary><h4>Dove sono i link e gli allegati di una canzone?</h4></summary>
+			<p>In <em>Informazioni sulla canzone</em>, che si apre toccando il titolo. Dove c’è spazio sono anche accanto al titolo, a meno che tu non disattivi <em>Link accanto al titolo</em> in <em>Impostazioni → Canzone</em>.</p>
 		</details>
 		<details>
 			<summary><h4>Perché l’accordatore non mi sente?</h4></summary>
@@ -328,6 +390,10 @@
 		<details>
 			<summary><h4>Come evito di modificare qualcosa per sbaglio sul palco?</h4></summary>
 			<p>Attiva <em>Sola lettura</em> in <em>Impostazioni → Generali</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Posso recuperare una canzone che ho eliminato?</h4></summary>
+			<p>Sì, con <em>Annulla</em> nel messaggio che compare subito dopo. Recupera anche una scaletta eliminata. Se l’avevi condivisa con un link, quel link smette per sempre di funzionare.</p>
 		</details>
 		<details>
 			<summary><h4>Campfire funziona offline?</h4></summary>
@@ -344,6 +410,15 @@
 		<details>
 			<summary><h4>E se modifico una canzone su due dispositivi insieme?</h4></summary>
 			<p>Vengono conservate entrambe le versioni, una con (2) dopo il nome.</p>
+		</details>
+		<details>
+			<summary><h4>Che differenza c’è tra importare e seguire un link condiviso?</h4></summary>
+			<p><em>Importa</em> aggiunge una copia tua, che resta com’è. <em>Segui</em> mostra la versione di chi condivide, con le sue modifiche man mano che le fa. Quella non puoi modificarla, ma puoi impostarne la tonalità, il capotasto e il tempo, e <em>Salva una copia</em> ne crea una che puoi modificare.</p>
+		</details>
+		<details>
+			<summary><h4>Il mio link condiviso contiene le mie ultime modifiche?</h4></summary>
+			<p>Sì, finché la sincronizzazione è connessa. La schermata in cui condividi il link indica quando è aggiornato. Se la disconnetti, il link funziona ancora, ma non si aggiorna più.</p>
+			<p>Il link di una canzone non contiene la tonalità, il capotasto e il tempo che hai impostato solo per te, finché non scegli <em>Sposta nel file della canzone</em> in quella schermata.</p>
 		</details>
 		<details>
 			<summary><h4>Posso nascondere le parti che non uso?</h4></summary>

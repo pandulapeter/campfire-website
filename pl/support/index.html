@@ -112,7 +112,7 @@
 				"name": "Czy mogę przenieść piosenki z innej aplikacji?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Tak. Wyeksportuj je tam i zaimportuj plik w Ustawienia → Biblioteka. Campfire czyta pliki większości aplikacji-śpiewników, takie jak .sbpbackup, .onsong, OpenSong i ChordPro, a sety stają się setlistami."
+					"text": "Tak. Wyeksportuj je tam i zaimportuj plik w Ustawienia → Biblioteka. Campfire czyta pliki większości aplikacji-śpiewników, takie jak .sbpbackup, .onsong, OpenSong, OpenLyrics i ChordPro, a sety stają się setlistami."
 				}
 			},
 			{
@@ -120,7 +120,15 @@
 				"name": "Dlaczego nie da się odczytać mojego PDF-a?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "To pewnie skan, w którym nie ma tekstu. PDF działa, jeśli da się zaznaczyć jego tekst. Stare pliki .doc zapisz najpierw jako .docx."
+					"text": "To pewnie skan, w którym nie ma tekstu. PDF działa, jeśli da się zaznaczyć jego tekst. Stare pliki .doc zapisz najpierw jako .docx. Nut nie da się odczytać z PDF-a: wyeksportuj je zamiast tego jako MusicXML."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Czy mogę zaimportować nuty?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Tak, jako plik MusicXML (.musicxml lub .mxl), który potrafi wyeksportować większość programów do notacji, albo jako melodię ABC. Campfire rysuje nuty razem z tekstem i akordami i transponuje je wraz z piosenką."
 				}
 			},
 			{
@@ -129,6 +137,22 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Została przeniesiona na twój instrument i strój. Plik piosenki pozostaje bez zmian."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Jak zmieścić więcej piosenki na małym ekranie?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Włącz Pokazuj akordy w tekście w Ustawienia → Piosenka. Akordy trafią do tekstu, zamiast stać nad nim."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Gdzie są linki i załączniki piosenki?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "W oknie O piosence, które otwiera się po stuknięciu tytułu. Tam, gdzie jest miejsce, są też obok tytułu, chyba że wyłączysz Linki obok tytułu w Ustawienia → Piosenka."
 				}
 			},
 			{
@@ -145,6 +169,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Włącz Tylko do odczytu w Ustawienia → Ogólne."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Czy mogę odzyskać usuniętą piosenkę?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Tak, przyciskiem Cofnij w komunikacie, który pojawia się zaraz po usunięciu. Przywraca on też usuniętą setlistę. Jeśli była udostępniona linkiem, ten link przestaje działać na zawsze."
 				}
 			},
 			{
@@ -181,6 +213,22 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Czym różni się import udostępnionego linku od obserwowania go?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Importuj dodaje twoją własną kopię, która pozostaje bez zmian. Obserwuj pokazuje wersję nadawcy i jego zmiany na bieżąco. Tej wersji nie możesz edytować, ale możesz ustawić jej tonację, kapodaster i tempo, a Zapisz kopię tworzy kopię, którą możesz edytować."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Czy mój udostępniony link zawiera ostatnie zmiany?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Tak, dopóki synchronizacja jest połączona. Ekran, na którym udostępniasz link, pokazuje, kiedy jest on aktualny. Po odłączeniu link nadal działa, ale przestaje się aktualizować. Link do piosenki nie zawiera tonacji, kapodastra ani tempa ustawionych tylko dla ciebie, dopóki na tym ekranie nie wybierzesz Przenieś do pliku piosenki."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Czy mogę ukryć części, których nie używam?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -202,7 +250,7 @@
 	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../assets/site.css?v=69753fab">
+	<link rel="stylesheet" href="../../assets/site.css?v=bc529ee4">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -305,21 +353,35 @@
 			<a href="hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Przewijaj bez użycia rąk</strong> Automatycznie albo pedałem.</span></a>
 			<a href="practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Dodaj podkład</strong> Zespół, który gra akordy twojej piosenki.</span></a>
 			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>Jak działają podkłady</strong> Sekcje, siatki i style.</span></a>
+			<a href="draw-on-song/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg><span><strong>Rysuj na piosence</strong> Zakreśl słowo, wyróżnij wers.</span></a>
+			<a href="second-screen/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg><span><strong>Pokaż tekst na drugim ekranie</strong> Duże litery dla publiczności.</span></a>
 			<a href="share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Wyślij setlistę</strong> Jeden link dla całego zespołu.</span></a>
 			<a href="sync-devices/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3Z"/><rect x="15.5" y="9" width="6" height="11" rx="1.2"/><path d="M6 18h6"/></svg><span><strong>Jeden śpiewnik na wszystkich urządzeniach</strong> Telefon, tablet i komputer zawsze zgodne.</span></a>
 		</nav>
 		<h2 id="faq">Częste pytania</h2>
 		<details>
 			<summary><h4>Czy mogę przenieść piosenki z innej aplikacji?</h4></summary>
-			<p>Tak. Wyeksportuj je tam i zaimportuj plik w <em>Ustawienia → Biblioteka</em>. Campfire czyta pliki większości aplikacji-śpiewników, takie jak <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong i ChordPro, a sety stają się setlistami.</p>
+			<p>Tak. Wyeksportuj je tam i zaimportuj plik w <em>Ustawienia → Biblioteka</em>. Campfire czyta pliki większości aplikacji-śpiewników, takie jak <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong, OpenLyrics i ChordPro, a sety stają się setlistami.</p>
 		</details>
 		<details>
 			<summary><h4>Dlaczego nie da się odczytać mojego PDF-a?</h4></summary>
-			<p>To pewnie skan, w którym nie ma tekstu. PDF działa, jeśli da się zaznaczyć jego tekst. Stare pliki <em>.doc</em> zapisz najpierw jako <em>.docx</em>.</p>
+			<p>To pewnie skan, w którym nie ma tekstu. PDF działa, jeśli da się zaznaczyć jego tekst. Stare pliki <em>.doc</em> zapisz najpierw jako <em>.docx</em>. Nut nie da się odczytać z PDF-a: wyeksportuj je zamiast tego jako MusicXML.</p>
+		</details>
+		<details>
+			<summary><h4>Czy mogę zaimportować nuty?</h4></summary>
+			<p>Tak, jako plik MusicXML (<em>.musicxml</em> lub <em>.mxl</em>), który potrafi wyeksportować większość programów do notacji, albo jako melodię ABC. Campfire rysuje nuty razem z tekstem i akordami i transponuje je wraz z piosenką.</p>
 		</details>
 		<details>
 			<summary><h4>Dlaczego tabulatura wygląda inaczej niż zaimportowana?</h4></summary>
 			<p>Została przeniesiona na twój instrument i strój. Plik piosenki pozostaje bez zmian.</p>
+		</details>
+		<details>
+			<summary><h4>Jak zmieścić więcej piosenki na małym ekranie?</h4></summary>
+			<p>Włącz <em>Pokazuj akordy w tekście</em> w <em>Ustawienia → Piosenka</em>. Akordy trafią do tekstu, zamiast stać nad nim.</p>
+		</details>
+		<details>
+			<summary><h4>Gdzie są linki i załączniki piosenki?</h4></summary>
+			<p>W oknie <em>O piosence</em>, które otwiera się po stuknięciu tytułu. Tam, gdzie jest miejsce, są też obok tytułu, chyba że wyłączysz <em>Linki obok tytułu</em> w <em>Ustawienia → Piosenka</em>.</p>
 		</details>
 		<details>
 			<summary><h4>Dlaczego tuner mnie nie słyszy?</h4></summary>
@@ -328,6 +390,10 @@
 		<details>
 			<summary><h4>Jak uniknąć przypadkowych zmian na scenie?</h4></summary>
 			<p>Włącz <em>Tylko do odczytu</em> w <em>Ustawienia → Ogólne</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Czy mogę odzyskać usuniętą piosenkę?</h4></summary>
+			<p>Tak, przyciskiem <em>Cofnij</em> w komunikacie, który pojawia się zaraz po usunięciu. Przywraca on też usuniętą setlistę. Jeśli była udostępniona linkiem, ten link przestaje działać na zawsze.</p>
 		</details>
 		<details>
 			<summary><h4>Czy Campfire działa offline?</h4></summary>
@@ -344,6 +410,15 @@
 		<details>
 			<summary><h4>Co, jeśli zmienię piosenkę na dwóch urządzeniach naraz?</h4></summary>
 			<p>Zostają obie wersje, jedna z nich z (2) po nazwie.</p>
+		</details>
+		<details>
+			<summary><h4>Czym różni się import udostępnionego linku od obserwowania go?</h4></summary>
+			<p><em>Importuj</em> dodaje twoją własną kopię, która pozostaje bez zmian. <em>Obserwuj</em> pokazuje wersję nadawcy i jego zmiany na bieżąco. Tej wersji nie możesz edytować, ale możesz ustawić jej tonację, kapodaster i tempo, a <em>Zapisz kopię</em> tworzy kopię, którą możesz edytować.</p>
+		</details>
+		<details>
+			<summary><h4>Czy mój udostępniony link zawiera ostatnie zmiany?</h4></summary>
+			<p>Tak, dopóki synchronizacja jest połączona. Ekran, na którym udostępniasz link, pokazuje, kiedy jest on aktualny. Po odłączeniu link nadal działa, ale przestaje się aktualizować.</p>
+			<p>Link do piosenki nie zawiera tonacji, kapodastra ani tempa ustawionych tylko dla ciebie, dopóki na tym ekranie nie wybierzesz <em>Przenieś do pliku piosenki</em>.</p>
 		</details>
 		<details>
 			<summary><h4>Czy mogę ukryć części, których nie używam?</h4></summary>

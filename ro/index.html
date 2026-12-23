@@ -147,7 +147,9 @@
 					"Metronom",
 					"Acordor",
 					"Piste de acompaniament",
-					"Import din PDF, Word și text simplu",
+					"Desene pe cântece",
+					"Versuri pentru public pe un al doilea ecran",
+					"Import din PDF, Word, MusicXML și text simplu",
 					"Funcționează offline",
 					"Sincronizare prin propriul tău spațiu de stocare în cloud: Dropbox sau Google Drive"
 				],
@@ -167,8 +169,8 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=69753fab">
-	<link rel="stylesheet" href="../assets/tour.css?v=32ab1be2">
+	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
+	<link rel="stylesheet" href="../assets/tour.css?v=1d7516ff">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -342,7 +344,7 @@
 						<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
 						<button type="button" role="tab" data-tab="backup" aria-selected="false">Alte aplicații</button>
 					</div>
-					<div class="panel" data-panel="doc"><p class="lead">Deschide un PDF, un document Word sau un fișier text simplu ori trage-l peste fereastră, iar cântecul este extras din el.</p></div>
+					<div class="panel" data-panel="doc"><p class="lead">Deschide un PDF, un document Word, un fișier text simplu sau o partitură MusicXML ori trage fișierul peste fereastră, iar cântecul este extras din el.</p></div>
 					<div class="panel" data-panel="web" hidden><p class="lead">Lipește adresa unui cântec de pe orice site de acorduri sau partajează pagina către Campfire. Meniurile, reclamele și comentariile ei sunt lăsate deoparte, pe dispozitivul tău.</p></div>
 					<div class="panel" data-panel="clip" hidden><p class="lead">Copiază acorduri și versuri de oriunde și lipește-le. Acordurile rămân deasupra silabelor potrivite, iar secțiunile își păstrează numele.</p></div>
 					<div class="panel" data-panel="cho" hidden><p class="lead">Fișierele ChordPro intră așa cum sunt, pentru că fiecare cântec din Campfire este unul: un simplu fișier text, în care nimic nu rămâne blocat.</p></div>
@@ -389,7 +391,7 @@
 						<p class="lead">Fiecare secțiune are un mâner: trage de el ca să pui cântecul într-o nouă ordine.</p>
 						<ul class="points">
 							<li>Redenumește și duplică secțiunile, repetă un refren sau unește o secțiune cu cea de deasupra.</li>
-							<li>Plusul dintre două secțiuni adaugă o secțiune, o notă, o imagine, o tabulatură, o partitură sau o schimbare de tonalitate.</li>
+							<li>Plusul dintre două secțiuni adaugă o secțiune, un comentariu, o imagine, o tabulatură, o partitură sau o schimbare de tonalitate.</li>
 						</ul>
 					</div>
 					<div class="panel" data-panel="styles" hidden>
@@ -488,7 +490,7 @@
 					</div>
 					<div class="panel" data-panel="link" hidden>
 						<h3 class="pick"><button type="button" data-pick="link">Partajează ca link</button></h3>
-						<p class="lead">Partajează un cântec sau un set ca link sau ca un cod QR, păstrat în propriul tău Dropbox sau Google Drive. Deschiderea lui nu necesită niciun cont.</p>
+						<p class="lead">Partajează un cântec sau un set ca link sau ca un cod QR, păstrat în propriul tău Dropbox sau Google Drive. Deschiderea lui nu necesită niciun cont, iar cine îl urmărește îți vede modificările.</p>
 						<ol class="steps" id="share-steps">
 							<li>Partajează cântecul ca link</li>
 							<li>Trimite-l sau arată codul</li>
@@ -515,6 +517,16 @@
 					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
 					<h3>Căutare și etichete</h3>
 					<p>Găsește cântece după titlu, artist, versuri sau propriile etichete colorate, cu cele mai apropiate rezultate primele.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg>
+					<h3>Desene pe cântece</h3>
+					<p>Încercuiește un cuvânt sau evidențiază un rând, pe versuri, pe tabulaturi și pe partituri.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg>
+					<h3>Ecranul publicului</h3>
+					<p>Arată versurile cu litere mari pe un proiector sau un televizor, în timp ce tu îți citești propria pagină.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>

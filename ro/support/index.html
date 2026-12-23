@@ -112,7 +112,7 @@
 				"name": "Îmi pot muta cântecele din altă aplicație?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Da. Exportă-le de acolo și importă fișierul în Setări → Bibliotecă. Campfire citește fișierele celor mai multe aplicații de cântece, cum ar fi .sbpbackup, .onsong, OpenSong și ChordPro, iar seturile devin liste."
+					"text": "Da. Exportă-le de acolo și importă fișierul în Setări → Bibliotecă. Campfire citește fișierele celor mai multe aplicații de cântece, cum ar fi .sbpbackup, .onsong, OpenSong, OpenLyrics și ChordPro, iar seturile devin liste."
 				}
 			},
 			{
@@ -120,7 +120,15 @@
 				"name": "De ce nu poate fi citit PDF-ul meu?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Probabil e o scanare, care nu conține text. Un PDF merge dacă îi poți selecta textul. Salvează mai întâi fișierele .doc vechi ca .docx."
+					"text": "Probabil e o scanare, care nu conține text. Un PDF merge dacă îi poți selecta textul. Salvează mai întâi fișierele .doc vechi ca .docx. Notele unei partituri nu pot fi citite dintr-un PDF: export-o mai bine ca MusicXML."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Pot importa partituri?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Da, ca fișier MusicXML (.musicxml sau .mxl), pe care îl pot exporta majoritatea programelor de notație, sau ca melodie ABC. Campfire desenează notele cu versurile și acordurile lor și le transpune odată cu cântecul."
 				}
 			},
 			{
@@ -129,6 +137,22 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Este mutată pe instrumentul și acordajul tău. Fișierul cântecului rămâne cum era."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Cum încape mai mult dintr-un cântec pe un ecran mic?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Activează Arată acordurile în versuri în Setări → Cântec. Acordurile trec în interiorul versurilor, în loc să stea deasupra lor."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Unde sunt linkurile și atașamentele unui cântec?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "În Despre cântec, care se deschide când atingi titlul. Unde este loc, apar și lângă titlu, dacă nu dezactivezi Linkuri lângă titlu în Setări → Cântec."
 				}
 			},
 			{
@@ -145,6 +169,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Pornește Doar citire în Setări → General."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Pot recupera un cântec pe care l-am șters?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Da, cu Anulează din mesajul care apare imediat după aceea. Recuperează și o listă ștearsă. Dacă o partajaseși printr-un link, acel link nu mai funcționează deloc."
 				}
 			},
 			{
@@ -181,6 +213,22 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Care e diferența dintre a importa și a urmări un link partajat?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Importă adaugă o copie a ta, care rămâne neschimbată. Urmărește arată versiunea expeditorului, cu modificările lui pe măsură ce le face. Pe aceasta nu o poți edita, dar îi poți seta tonalitatea, capodastrul și tempoul, iar Salvează o copie creează una pe care o poți edita."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Linkul meu partajat conține ultimele mele modificări?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Da, cât timp sincronizarea este conectată. Ecranul pe care partajezi linkul arată când este la zi. Dacă o deconectezi, linkul funcționează în continuare, dar nu se mai actualizează. Linkul unui cântec nu conține tonalitatea, capodastrul și tempoul setate doar pentru tine, până când alegi Mută în fișierul cântecului pe acel ecran."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Pot ascunde părțile pe care nu le folosesc?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -202,7 +250,7 @@
 	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../assets/site.css?v=69753fab">
+	<link rel="stylesheet" href="../../assets/site.css?v=bc529ee4">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -305,21 +353,35 @@
 			<a href="hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Derulează cu mâinile libere</strong> Automat sau cu o pedală.</span></a>
 			<a href="practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Adaugă o pistă de acompaniament</strong> O trupă care cântă acordurile cântecului tău.</span></a>
 			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>Cum funcționează pistele de acompaniament</strong> Secțiuni, grile și stiluri.</span></a>
+			<a href="draw-on-song/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg><span><strong>Desenează pe un cântec</strong> Încercuiește un cuvânt, evidențiază un rând.</span></a>
+			<a href="second-screen/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg><span><strong>Arată versurile pe un al doilea ecran</strong> Litere mari pentru public.</span></a>
 			<a href="share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Trimite o listă</strong> Un singur link pentru toată trupa.</span></a>
 			<a href="sync-devices/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3Z"/><rect x="15.5" y="9" width="6" height="11" rx="1.2"/><path d="M6 18h6"/></svg><span><strong>Același caiet de cântece pe toate dispozitivele</strong> Telefon, tabletă și computer, mereu la zi.</span></a>
 		</nav>
 		<h2 id="faq">Întrebări frecvente</h2>
 		<details>
 			<summary><h4>Îmi pot muta cântecele din altă aplicație?</h4></summary>
-			<p>Da. Exportă-le de acolo și importă fișierul în <em>Setări → Bibliotecă</em>. Campfire citește fișierele celor mai multe aplicații de cântece, cum ar fi <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong și ChordPro, iar seturile devin liste.</p>
+			<p>Da. Exportă-le de acolo și importă fișierul în <em>Setări → Bibliotecă</em>. Campfire citește fișierele celor mai multe aplicații de cântece, cum ar fi <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong, OpenLyrics și ChordPro, iar seturile devin liste.</p>
 		</details>
 		<details>
 			<summary><h4>De ce nu poate fi citit PDF-ul meu?</h4></summary>
-			<p>Probabil e o scanare, care nu conține text. Un PDF merge dacă îi poți selecta textul. Salvează mai întâi fișierele <em>.doc</em> vechi ca <em>.docx</em>.</p>
+			<p>Probabil e o scanare, care nu conține text. Un PDF merge dacă îi poți selecta textul. Salvează mai întâi fișierele <em>.doc</em> vechi ca <em>.docx</em>. Notele unei partituri nu pot fi citite dintr-un PDF: export-o mai bine ca MusicXML.</p>
+		</details>
+		<details>
+			<summary><h4>Pot importa partituri?</h4></summary>
+			<p>Da, ca fișier MusicXML (<em>.musicxml</em> sau <em>.mxl</em>), pe care îl pot exporta majoritatea programelor de notație, sau ca melodie ABC. Campfire desenează notele cu versurile și acordurile lor și le transpune odată cu cântecul.</p>
 		</details>
 		<details>
 			<summary><h4>De ce arată o tabulatură altfel decât cea pe care am importat-o?</h4></summary>
 			<p>Este mutată pe instrumentul și acordajul tău. Fișierul cântecului rămâne cum era.</p>
+		</details>
+		<details>
+			<summary><h4>Cum încape mai mult dintr-un cântec pe un ecran mic?</h4></summary>
+			<p>Activează <em>Arată acordurile în versuri</em> în <em>Setări → Cântec</em>. Acordurile trec în interiorul versurilor, în loc să stea deasupra lor.</p>
+		</details>
+		<details>
+			<summary><h4>Unde sunt linkurile și atașamentele unui cântec?</h4></summary>
+			<p>În <em>Despre cântec</em>, care se deschide când atingi titlul. Unde este loc, apar și lângă titlu, dacă nu dezactivezi <em>Linkuri lângă titlu</em> în <em>Setări → Cântec</em>.</p>
 		</details>
 		<details>
 			<summary><h4>De ce nu mă aude acordorul?</h4></summary>
@@ -328,6 +390,10 @@
 		<details>
 			<summary><h4>Cum evit să modific ceva din greșeală pe scenă?</h4></summary>
 			<p>Pornește <em>Doar citire</em> în <em>Setări → General</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Pot recupera un cântec pe care l-am șters?</h4></summary>
+			<p>Da, cu <em>Anulează</em> din mesajul care apare imediat după aceea. Recuperează și o listă ștearsă. Dacă o partajaseși printr-un link, acel link nu mai funcționează deloc.</p>
 		</details>
 		<details>
 			<summary><h4>Funcționează Campfire offline?</h4></summary>
@@ -344,6 +410,15 @@
 		<details>
 			<summary><h4>Ce se întâmplă dacă modific un cântec pe două dispozitive deodată?</h4></summary>
 			<p>Se păstrează ambele versiuni, una dintre ele cu (2) după nume.</p>
+		</details>
+		<details>
+			<summary><h4>Care e diferența dintre a importa și a urmări un link partajat?</h4></summary>
+			<p><em>Importă</em> adaugă o copie a ta, care rămâne neschimbată. <em>Urmărește</em> arată versiunea expeditorului, cu modificările lui pe măsură ce le face. Pe aceasta nu o poți edita, dar îi poți seta tonalitatea, capodastrul și tempoul, iar <em>Salvează o copie</em> creează una pe care o poți edita.</p>
+		</details>
+		<details>
+			<summary><h4>Linkul meu partajat conține ultimele mele modificări?</h4></summary>
+			<p>Da, cât timp sincronizarea este conectată. Ecranul pe care partajezi linkul arată când este la zi. Dacă o deconectezi, linkul funcționează în continuare, dar nu se mai actualizează.</p>
+			<p>Linkul unui cântec nu conține tonalitatea, capodastrul și tempoul setate doar pentru tine, până când alegi <em>Mută în fișierul cântecului</em> pe acel ecran.</p>
 		</details>
 		<details>
 			<summary><h4>Pot ascunde părțile pe care nu le folosesc?</h4></summary>

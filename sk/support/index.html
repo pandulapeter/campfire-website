@@ -112,7 +112,7 @@
 				"name": "Môžem si preniesť piesne z inej aplikácie?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Áno. Exportuj ich tam a súbor importuj v Nastavenia → Knižnica. Campfire načíta súbory väčšiny spevníkových aplikácií, napríklad .sbpbackup, .onsong, OpenSong a ChordPro, a zo setov sa stanú setlisty."
+					"text": "Áno. Exportuj ich tam a súbor importuj v Nastavenia → Knižnica. Campfire načíta súbory väčšiny spevníkových aplikácií, napríklad .sbpbackup, .onsong, OpenSong, OpenLyrics a ChordPro, a zo setov sa stanú setlisty."
 				}
 			},
 			{
@@ -120,7 +120,15 @@
 				"name": "Prečo sa moje PDF nedá načítať?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Pravdepodobne je to sken, v ktorom žiadny text nie je. PDF funguje, ak sa v ňom dá označiť text. Staré súbory .doc najprv ulož ako .docx."
+					"text": "Pravdepodobne je to sken, v ktorom žiadny text nie je. PDF funguje, ak sa v ňom dá označiť text. Staré súbory .doc najprv ulož ako .docx. Noty sa z PDF načítať nedajú, preto ich radšej exportuj ako MusicXML."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Dajú sa importovať noty?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Áno, ako súbor MusicXML (.musicxml alebo .mxl), ktorý vie exportovať väčšina notačných programov, alebo ako melódia vo formáte ABC. Campfire noty vykreslí aj s textom a akordmi a transponuje ich spolu s piesňou."
 				}
 			},
 			{
@@ -129,6 +137,22 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Preniesla sa na tvoj nástroj a ladenie. Súbor piesne zostáva, ako bol."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Ako dostanem na malú obrazovku väčšiu časť piesne?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Zapni Zobrazovať akordy v texte v Nastavenia → Pieseň. Akordy sa presunú z miesta nad textom priamo doň."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Kde nájdem odkazy a prílohy piesne?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "V okne O piesni, ktoré otvoríš ťuknutím na názov. Kde je dosť miesta, sú aj vedľa názvu, ak v Nastavenia → Pieseň nevypneš Odkazy vedľa názvu."
 				}
 			},
 			{
@@ -145,6 +169,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Zapni Len na čítanie v Nastavenia → Všeobecné."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Môžem vrátiť odstránenú pieseň?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Áno, voľbou Vrátiť späť v správe, ktorá sa objaví hneď po odstránení. Vráti aj odstránený setlist. Ak boli zdieľané odkazom, ten odkaz už fungovať nebude."
 				}
 			},
 			{
@@ -181,6 +213,22 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Aký je rozdiel medzi importom a sledovaním zdieľaného odkazu?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Importovať pridá tvoju vlastnú kópiu, ktorá zostane tak, ako je. Sledovať ukazuje verziu odosielateľa aj zmeny, ktoré v nej robí. Upraviť ju nemôžeš, ale tóninu, kapodaster a tempo si nastavíš po svojom, a Uložiť kópiu vytvorí kópiu, ktorú upraviť môžeš."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Sú v mojom zdieľanom odkaze posledné zmeny?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Áno, kým je pripojená synchronizácia. Či je odkaz aktuálny, ukazuje obrazovka, na ktorej ho zdieľaš. Po odpojení odkaz funguje ďalej, ale prestane sa aktualizovať. V odkaze na pieseň nie je tónina, kapodaster ani tempo, ktoré máš nastavené len pre seba, kým na tej obrazovke nezvolíš Presunúť do súboru piesne."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Môžem skryť časti, ktoré nepoužívam?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -202,7 +250,7 @@
 	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../assets/site.css?v=69753fab">
+	<link rel="stylesheet" href="../../assets/site.css?v=bc529ee4">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -305,21 +353,35 @@
 			<a href="hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Posúvaj pieseň bez použitia rúk</strong> Automaticky alebo pedálom.</span></a>
 			<a href="practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Pridaj sprievodnú stopu</strong> Kapela, ktorá hrá akordy tvojej piesne.</span></a>
 			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>Ako fungujú sprievodné stopy</strong> Časti, mriežky a štýly.</span></a>
+			<a href="draw-on-song/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg><span><strong>Kresli do piesne</strong> Zakrúžkuj slovo, zvýrazni riadok.</span></a>
+			<a href="second-screen/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg><span><strong>Ukáž text na druhej obrazovke</strong> Veľké písmená pre publikum.</span></a>
 			<a href="share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Pošli setlist</strong> Jeden odkaz pre celú kapelu.</span></a>
 			<a href="sync-devices/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3Z"/><rect x="15.5" y="9" width="6" height="11" rx="1.2"/><path d="M6 18h6"/></svg><span><strong>Jeden spevník na všetkých zariadeniach</strong> V telefóne, tablete aj počítači to isté.</span></a>
 		</nav>
 		<h2 id="faq">Časté otázky</h2>
 		<details>
 			<summary><h4>Môžem si preniesť piesne z inej aplikácie?</h4></summary>
-			<p>Áno. Exportuj ich tam a súbor importuj v <em>Nastavenia → Knižnica</em>. Campfire načíta súbory väčšiny spevníkových aplikácií, napríklad <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong a ChordPro, a zo setov sa stanú setlisty.</p>
+			<p>Áno. Exportuj ich tam a súbor importuj v <em>Nastavenia → Knižnica</em>. Campfire načíta súbory väčšiny spevníkových aplikácií, napríklad <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong, OpenLyrics a ChordPro, a zo setov sa stanú setlisty.</p>
 		</details>
 		<details>
 			<summary><h4>Prečo sa moje PDF nedá načítať?</h4></summary>
-			<p>Pravdepodobne je to sken, v ktorom žiadny text nie je. PDF funguje, ak sa v ňom dá označiť text. Staré súbory <em>.doc</em> najprv ulož ako <em>.docx</em>.</p>
+			<p>Pravdepodobne je to sken, v ktorom žiadny text nie je. PDF funguje, ak sa v ňom dá označiť text. Staré súbory <em>.doc</em> najprv ulož ako <em>.docx</em>. Noty sa z PDF načítať nedajú, preto ich radšej exportuj ako MusicXML.</p>
+		</details>
+		<details>
+			<summary><h4>Dajú sa importovať noty?</h4></summary>
+			<p>Áno, ako súbor MusicXML (<em>.musicxml</em> alebo <em>.mxl</em>), ktorý vie exportovať väčšina notačných programov, alebo ako melódia vo formáte ABC. Campfire noty vykreslí aj s textom a akordmi a transponuje ich spolu s piesňou.</p>
 		</details>
 		<details>
 			<summary><h4>Prečo tabulatúra vyzerá inak ako v importovanom súbore?</h4></summary>
 			<p>Preniesla sa na tvoj nástroj a ladenie. Súbor piesne zostáva, ako bol.</p>
+		</details>
+		<details>
+			<summary><h4>Ako dostanem na malú obrazovku väčšiu časť piesne?</h4></summary>
+			<p>Zapni <em>Zobrazovať akordy v texte</em> v <em>Nastavenia → Pieseň</em>. Akordy sa presunú z miesta nad textom priamo doň.</p>
+		</details>
+		<details>
+			<summary><h4>Kde nájdem odkazy a prílohy piesne?</h4></summary>
+			<p>V okne <em>O piesni</em>, ktoré otvoríš ťuknutím na názov. Kde je dosť miesta, sú aj vedľa názvu, ak v <em>Nastavenia → Pieseň</em> nevypneš <em>Odkazy vedľa názvu</em>.</p>
 		</details>
 		<details>
 			<summary><h4>Prečo ma ladička nepočuje?</h4></summary>
@@ -328,6 +390,10 @@
 		<details>
 			<summary><h4>Ako na pódiu zabrániť náhodným zmenám?</h4></summary>
 			<p>Zapni <em>Len na čítanie</em> v <em>Nastavenia → Všeobecné</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Môžem vrátiť odstránenú pieseň?</h4></summary>
+			<p>Áno, voľbou <em>Vrátiť späť</em> v správe, ktorá sa objaví hneď po odstránení. Vráti aj odstránený setlist. Ak boli zdieľané odkazom, ten odkaz už fungovať nebude.</p>
 		</details>
 		<details>
 			<summary><h4>Funguje Campfire offline?</h4></summary>
@@ -344,6 +410,15 @@
 		<details>
 			<summary><h4>Čo ak zmením pieseň na dvoch zariadeniach naraz?</h4></summary>
 			<p>Zostanú obe verzie, jedna z nich s (2) za názvom.</p>
+		</details>
+		<details>
+			<summary><h4>Aký je rozdiel medzi importom a sledovaním zdieľaného odkazu?</h4></summary>
+			<p><em>Importovať</em> pridá tvoju vlastnú kópiu, ktorá zostane tak, ako je. <em>Sledovať</em> ukazuje verziu odosielateľa aj zmeny, ktoré v nej robí. Upraviť ju nemôžeš, ale tóninu, kapodaster a tempo si nastavíš po svojom, a <em>Uložiť kópiu</em> vytvorí kópiu, ktorú upraviť môžeš.</p>
+		</details>
+		<details>
+			<summary><h4>Sú v mojom zdieľanom odkaze posledné zmeny?</h4></summary>
+			<p>Áno, kým je pripojená synchronizácia. Či je odkaz aktuálny, ukazuje obrazovka, na ktorej ho zdieľaš. Po odpojení odkaz funguje ďalej, ale prestane sa aktualizovať.</p>
+			<p>V odkaze na pieseň nie je tónina, kapodaster ani tempo, ktoré máš nastavené len pre seba, kým na tej obrazovke nezvolíš <em>Presunúť do súboru piesne</em>.</p>
 		</details>
 		<details>
 			<summary><h4>Môžem skryť časti, ktoré nepoužívam?</h4></summary>

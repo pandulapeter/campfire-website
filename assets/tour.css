@@ -70,7 +70,6 @@ html, body { overflow-x: clip; }
 /* What follows the tour starts close under it: the last chapter already leaves room below its text. */
 .after > section:first-child { padding-top: 32px; }
 /* The few things the tour does not show, in one row. */
-@media (min-width: 861px) and (min-height: 501px) { .after .features { grid-template-columns: repeat(4, 1fr); gap: 32px; } }
 .after .features p { font-size: 15px; }
 .after #features h2 { margin-bottom: 28px; }
 /* The last chapter is as tall as the window under the header, so the device stays in the middle of it until the

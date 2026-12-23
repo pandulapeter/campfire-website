@@ -147,7 +147,9 @@
 					"Metronóm",
 					"Ladička",
 					"Sprievodné stopy",
-					"Import z PDF, Wordu a obyčajného textu",
+					"Kreslenie do piesní",
+					"Texty pre publikum na druhej obrazovke",
+					"Import z PDF, Wordu, MusicXML a obyčajného textu",
 					"Funguje offline",
 					"Synchronizácia cez tvoje vlastné cloudové úložisko: Dropbox alebo Disk Google"
 				],
@@ -167,8 +169,8 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=69753fab">
-	<link rel="stylesheet" href="../assets/tour.css?v=32ab1be2">
+	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
+	<link rel="stylesheet" href="../assets/tour.css?v=1d7516ff">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -342,7 +344,7 @@
 						<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
 						<button type="button" role="tab" data-tab="backup" aria-selected="false">Iné aplikácie</button>
 					</div>
-					<div class="panel" data-panel="doc"><p class="lead">Otvor PDF, dokument Word alebo obyčajný textový súbor, alebo ho presuň do okna, a pieseň sa z neho načíta.</p></div>
+					<div class="panel" data-panel="doc"><p class="lead">Otvor PDF, dokument Word, obyčajný textový súbor alebo noty v MusicXML, alebo súbor presuň do okna, a pieseň sa z neho načíta.</p></div>
 					<div class="panel" data-panel="web" hidden><p class="lead">Vlož adresu piesne z akejkoľvek stránky s akordmi alebo stránku nazdieľaj do Campfire. Ponuky, reklamy a komentáre sa vynechajú priamo v tvojom zariadení.</p></div>
 					<div class="panel" data-panel="clip" hidden><p class="lead">Skopíruj akordy a text odkiaľkoľvek a vlož ich. Akordy zostanú nad správnymi slabikami a časti si ponechajú svoje názvy.</p></div>
 					<div class="panel" data-panel="cho" hidden><p class="lead">Súbory ChordPro sa importujú tak, ako sú, pretože každá pieseň v Campfire je práve taký súbor: obyčajný text, ktorý nie je viazaný na žiadnu aplikáciu.</p></div>
@@ -389,7 +391,7 @@
 						<p class="lead">Každá časť má úchyt: potiahnutím zaň zoradíš pieseň nanovo.</p>
 						<ul class="points">
 							<li>Časti môžeš premenovať a duplikovať, refrén zopakovať alebo časť zlúčiť s tou nad ňou.</li>
-							<li>Plus medzi dvoma časťami pridá novú časť, poznámku, obrázok, tabulatúru, noty alebo zmenu tóniny.</li>
+							<li>Plus medzi dvoma časťami pridá novú časť, komentár, obrázok, tabulatúru, noty alebo zmenu tóniny.</li>
 						</ul>
 					</div>
 					<div class="panel" data-panel="styles" hidden>
@@ -488,7 +490,7 @@
 					</div>
 					<div class="panel" data-panel="link" hidden>
 						<h3 class="pick"><button type="button" data-pick="link">Zdieľať ako odkaz</button></h3>
-						<p class="lead">Zdieľaj pieseň alebo set ako odkaz alebo QR kód, uložený v tvojom vlastnom Dropboxe alebo na Disku Google. Na otvorenie nie je potrebný žiadny účet.</p>
+						<p class="lead">Zdieľaj pieseň alebo set ako odkaz alebo QR kód, uložený v tvojom vlastnom Dropboxe alebo na Disku Google. Na otvorenie nie je potrebný žiadny účet, a kto odkaz sleduje, uvidí aj tvoje zmeny.</p>
 						<ol class="steps" id="share-steps">
 							<li>Nazdieľaj pieseň ako odkaz</li>
 							<li>Pošli ho alebo ukáž kód</li>
@@ -515,6 +517,16 @@
 					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
 					<h3>Hľadanie a štítky</h3>
 					<p>Nájdi piesne podľa názvu, interpreta, textu alebo vlastných farebných štítkov, najbližšie zhody sú na začiatku.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg>
+					<h3>Kreslenie do piesní</h3>
+					<p>Zakrúžkuj slovo alebo zvýrazni riadok, v texte, v tabulatúre aj v notách.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg>
+					<h3>Obrazovka pre publikum</h3>
+					<p>Ukáž text veľkými písmenami na projektore alebo v televízore, zatiaľ čo ty čítaš zo svojej strany.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>

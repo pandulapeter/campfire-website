@@ -147,7 +147,9 @@
 					"Metronoom",
 					"Tuner",
 					"Begeleidingstracks",
-					"Importeren uit pdf, Word en platte tekst",
+					"Tekenen op nummers",
+					"Songteksten voor het publiek op een tweede scherm",
+					"Importeren uit pdf, Word, MusicXML en platte tekst",
 					"Werkt offline",
 					"Synchronisatie via je eigen cloudopslag: Dropbox of Google Drive"
 				],
@@ -167,8 +169,8 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=69753fab">
-	<link rel="stylesheet" href="../assets/tour.css?v=32ab1be2">
+	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
+	<link rel="stylesheet" href="../assets/tour.css?v=1d7516ff">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -342,7 +344,7 @@
 						<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
 						<button type="button" role="tab" data-tab="backup" aria-selected="false">Andere apps</button>
 					</div>
-					<div class="panel" data-panel="doc"><p class="lead">Open een pdf, een Word-document of een bestand met platte tekst, of sleep het naar het venster, en het nummer wordt eruit gelezen.</p></div>
+					<div class="panel" data-panel="doc"><p class="lead">Open een pdf, een Word-document, een bestand met platte tekst of bladmuziek in MusicXML, of sleep het naar het venster, en het nummer wordt eruit gelezen.</p></div>
 					<div class="panel" data-panel="web" hidden><p class="lead">Plak het adres van een nummer op een willekeurige akkoordensite, of deel de pagina met Campfire. De menu’s, advertenties en reacties worden weggelaten, op je eigen apparaat.</p></div>
 					<div class="panel" data-panel="clip" hidden><p class="lead">Kopieer akkoorden en songtekst waar dan ook vandaan en plak ze. De akkoorden blijven boven de juiste lettergrepen staan, en de secties houden hun naam.</p></div>
 					<div class="panel" data-panel="cho" hidden><p class="lead">ChordPro-bestanden komen binnen zoals ze zijn, want elk Campfire-nummer is er een: een gewoon tekstbestand, geen gesloten formaat.</p></div>
@@ -389,7 +391,7 @@
 						<p class="lead">Elke sectie heeft een greep: sleep eraan om het nummer in een nieuwe volgorde te zetten.</p>
 						<ul class="points">
 							<li>Secties hernoemen en dupliceren, een refrein herhalen, of een sectie samenvoegen met de sectie erboven.</li>
-							<li>Het plusteken tussen twee secties voegt een sectie, een notitie, een afbeelding, een tab, bladmuziek of een toonsoortwissel toe.</li>
+							<li>Het plusteken tussen twee secties voegt een sectie, een opmerking, een afbeelding, een tab, bladmuziek of een toonsoortwissel toe.</li>
 						</ul>
 					</div>
 					<div class="panel" data-panel="styles" hidden>
@@ -488,7 +490,7 @@
 					</div>
 					<div class="panel" data-panel="link" hidden>
 						<h3 class="pick"><button type="button" data-pick="link">Delen als link</button></h3>
-						<p class="lead">Deel een nummer of een set als link of QR-code, bewaard in je eigen Dropbox of Google Drive. Voor het openen is geen account nodig.</p>
+						<p class="lead">Deel een nummer of een set als link of QR-code, bewaard in je eigen Dropbox of Google Drive. Voor het openen is geen account nodig, en wie de link volgt, ziet je wijzigingen.</p>
 						<ol class="steps" id="share-steps">
 							<li>Het nummer delen als link</li>
 							<li>Verstuur hem, of laat de code zien</li>
@@ -515,6 +517,16 @@
 					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
 					<h3>Zoeken en tags</h3>
 					<p>Vind nummers op titel, artiest, songtekst of je eigen gekleurde tags, met de beste overeenkomsten eerst.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg>
+					<h3>Tekenen op nummers</h3>
+					<p>Omcirkel een woord of markeer een regel, in de tekst, de tabs en de bladmuziek.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg>
+					<h3>Publieksscherm</h3>
+					<p>Toon de tekst in grote letters op een beamer of een tv, terwijl jij je eigen pagina leest.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>

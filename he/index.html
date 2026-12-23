@@ -147,7 +147,9 @@
 					"מטרונום",
 					"טיונר",
 					"רצועות ליווי",
-					"ייבוא מ־PDF, מ־Word ומטקסט רגיל",
+					"ציור על שירים",
+					"מילות השיר לקהל על מסך שני",
+					"ייבוא מ־PDF, מ־Word, מ־MusicXML ומטקסט רגיל",
 					"עובד אופליין",
 					"סנכרון דרך אחסון הענן שלכם: Dropbox או Google Drive"
 				],
@@ -170,8 +172,8 @@
 	<link rel="preload" href="../assets/fonts/inter_regular_hebrew.woff2?v=b9ededb2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold_hebrew.woff2?v=bf118e79" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=69753fab">
-	<link rel="stylesheet" href="../assets/tour.css?v=32ab1be2">
+	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
+	<link rel="stylesheet" href="../assets/tour.css?v=1d7516ff">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -345,7 +347,7 @@
 						<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
 						<button type="button" role="tab" data-tab="backup" aria-selected="false">אפליקציות אחרות</button>
 					</div>
-					<div class="panel" data-panel="doc"><p class="lead">פתחו קובץ PDF, מסמך Word או קובץ טקסט רגיל, או גררו אותו אל החלון, והשיר נקרא מתוכו.</p></div>
+					<div class="panel" data-panel="doc"><p class="lead">פתחו קובץ PDF, מסמך Word, קובץ טקסט רגיל או תווים ב־MusicXML, או גררו את הקובץ אל החלון, והשיר נקרא מתוכו.</p></div>
 					<div class="panel" data-panel="web" hidden><p class="lead">הדביקו כתובת של שיר מכל אתר אקורדים, או שתפו את הדף אל Campfire. התפריטים, הפרסומות והתגובות נשארים בחוץ, והכול נעשה במכשיר שלכם.</p></div>
 					<div class="panel" data-panel="clip" hidden><p class="lead">העתיקו אקורדים ומילים מכל מקום והדביקו אותם. האקורדים נשארים מעל ההברות הנכונות, והקטעים שומרים על השמות שלהם.</p></div>
 					<div class="panel" data-panel="cho" hidden><p class="lead">קובצי ChordPro נכנסים כמו שהם, כי כל שיר ב־Campfire הוא קובץ כזה: קובץ טקסט רגיל שלא נועל אתכם לשום דבר.</p></div>
@@ -491,7 +493,7 @@
 					</div>
 					<div class="panel" data-panel="link" hidden>
 						<h3 class="pick"><button type="button" data-pick="link">שיתוף כקישור</button></h3>
-						<p class="lead">שתפו שיר או סט כקישור או כקוד QR, שנשמר ב־Dropbox או ב־Google Drive שלכם. כדי לפתוח אותו לא צריך חשבון.</p>
+						<p class="lead">שתפו שיר או סט כקישור או כקוד QR, שנשמר ב־Dropbox או ב־Google Drive שלכם. כדי לפתוח אותו לא צריך חשבון, ומי שעוקבים אחריו רואים את השינויים שלכם.</p>
 						<ol class="steps" id="share-steps">
 							<li>שתפו את השיר כקישור</li>
 							<li>שלחו אותו, או הציגו את הקוד</li>
@@ -518,6 +520,16 @@
 					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
 					<h3>חיפוש ותגיות</h3>
 					<p>מוצאים שירים לפי שם, אמן, מילים או תגיות צבעוניות משלכם, וההתאמות הקרובות ביותר מופיעות ראשונות.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg>
+					<h3>ציור על שירים</h3>
+					<p>הקיפו מילה או הדגישו שורה, על המילים, על הטאבים ועל התווים.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg>
+					<h3>מסך לקהל</h3>
+					<p>הציגו את המילים באותיות גדולות על מקרן או טלוויזיה, בזמן שאתם קוראים מהעמוד שלכם.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>

@@ -112,7 +112,7 @@
 				"name": "Posso trazer as minhas músicas de outro app?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Sim. Exporte-as de lá e importe o arquivo em Ajustes → Biblioteca. O Campfire lê os arquivos da maioria dos apps de cancioneiro, como .sbpbackup, .onsong, OpenSong e ChordPro, e os conjuntos viram repertórios."
+					"text": "Sim. Exporte-as de lá e importe o arquivo em Ajustes → Biblioteca. O Campfire lê os arquivos da maioria dos apps de cancioneiro, como .sbpbackup, .onsong, OpenSong, OpenLyrics e ChordPro, e os conjuntos viram repertórios."
 				}
 			},
 			{
@@ -120,7 +120,15 @@
 				"name": "Por que o meu PDF não pode ser lido?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Provavelmente ele é uma digitalização, que não contém texto. Um PDF funciona se você consegue selecionar o texto dele. Arquivos .doc antigos precisam ser salvos antes como .docx."
+					"text": "Provavelmente ele é uma digitalização, que não contém texto. Um PDF funciona se você consegue selecionar o texto dele. Arquivos .doc antigos precisam ser salvos antes como .docx. As notas de uma partitura não podem ser lidas de um PDF: exporte-a como MusicXML."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Posso importar partituras?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Sim, como arquivo MusicXML (.musicxml ou .mxl), que a maioria dos programas de notação consegue exportar, ou como melodia ABC. O Campfire desenha as notas com a letra e os acordes, e as transpõe junto com a música."
 				}
 			},
 			{
@@ -129,6 +137,22 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Ela é passada para o seu instrumento e a sua afinação. O arquivo da música fica como estava."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Como faço caber mais de uma música em uma tela pequena?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ative Mostrar acordes na letra em Ajustes → Música. Os acordes passam para dentro da letra, em vez de ficarem acima dela."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Onde ficam os links e os anexos de uma música?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Em Sobre a música, que abre quando você toca no título. Onde há espaço, eles também ficam ao lado do título, a não ser que você desative Links ao lado do título em Ajustes → Música."
 				}
 			},
 			{
@@ -145,6 +169,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Ative Somente leitura em Ajustes → Geral."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Posso recuperar uma música que excluí?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Sim, com Desfazer na mensagem que aparece logo depois. Isso também recupera um repertório excluído. Se você o compartilhou por link, esse link para de funcionar para sempre."
 				}
 			},
 			{
@@ -181,6 +213,22 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Qual é a diferença entre importar e seguir um link compartilhado?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Importar adiciona uma cópia sua, que continua como está. Seguir mostra a versão de quem compartilhou, com as alterações conforme são feitas. Essa você não pode editar, mas pode ajustar o tom, o capotraste e o andamento, e Salvar uma cópia cria uma que você pode editar."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "O meu link compartilhado tem as minhas últimas alterações?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Sim, enquanto a sincronização está conectada. A tela em que você compartilha o link informa quando ele está atualizado. Se você desconectar, o link continua funcionando, mas deixa de ser atualizado. O link de uma música não inclui o tom, o capotraste e o andamento que você ajustou só para si, até você escolher Mover para o arquivo da música nessa tela."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Posso esconder as partes que não uso?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -202,7 +250,7 @@
 	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../assets/site.css?v=69753fab">
+	<link rel="stylesheet" href="../../assets/site.css?v=bc529ee4">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -305,21 +353,35 @@
 			<a href="hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Role a música sem usar as mãos</strong> Sozinha ou com um pedal.</span></a>
 			<a href="practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Adicione uma base de acompanhamento</strong> Uma banda que toca os acordes da sua música.</span></a>
 			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>Como funcionam as bases de acompanhamento</strong> Seções, grades e estilos.</span></a>
+			<a href="draw-on-song/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg><span><strong>Desenhe em uma música</strong> Circule uma palavra, destaque uma linha.</span></a>
+			<a href="second-screen/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg><span><strong>Mostre a letra em uma segunda tela</strong> Letras grandes para o público.</span></a>
 			<a href="share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Envie um repertório</strong> Um link só para a banda inteira.</span></a>
 			<a href="sync-devices/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3Z"/><rect x="15.5" y="9" width="6" height="11" rx="1.2"/><path d="M6 18h6"/></svg><span><strong>Um cancioneiro em todos os dispositivos</strong> Celular, tablet e computador em dia.</span></a>
 		</nav>
 		<h2 id="faq">Perguntas frequentes</h2>
 		<details>
 			<summary><h4>Posso trazer as minhas músicas de outro app?</h4></summary>
-			<p>Sim. Exporte-as de lá e importe o arquivo em <em>Ajustes → Biblioteca</em>. O Campfire lê os arquivos da maioria dos apps de cancioneiro, como <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong e ChordPro, e os conjuntos viram repertórios.</p>
+			<p>Sim. Exporte-as de lá e importe o arquivo em <em>Ajustes → Biblioteca</em>. O Campfire lê os arquivos da maioria dos apps de cancioneiro, como <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong, OpenLyrics e ChordPro, e os conjuntos viram repertórios.</p>
 		</details>
 		<details>
 			<summary><h4>Por que o meu PDF não pode ser lido?</h4></summary>
-			<p>Provavelmente ele é uma digitalização, que não contém texto. Um PDF funciona se você consegue selecionar o texto dele. Arquivos <em>.doc</em> antigos precisam ser salvos antes como <em>.docx</em>.</p>
+			<p>Provavelmente ele é uma digitalização, que não contém texto. Um PDF funciona se você consegue selecionar o texto dele. Arquivos <em>.doc</em> antigos precisam ser salvos antes como <em>.docx</em>. As notas de uma partitura não podem ser lidas de um PDF: exporte-a como MusicXML.</p>
+		</details>
+		<details>
+			<summary><h4>Posso importar partituras?</h4></summary>
+			<p>Sim, como arquivo MusicXML (<em>.musicxml</em> ou <em>.mxl</em>), que a maioria dos programas de notação consegue exportar, ou como melodia ABC. O Campfire desenha as notas com a letra e os acordes, e as transpõe junto com a música.</p>
 		</details>
 		<details>
 			<summary><h4>Por que uma tablatura está diferente da que eu importei?</h4></summary>
 			<p>Ela é passada para o seu instrumento e a sua afinação. O arquivo da música fica como estava.</p>
+		</details>
+		<details>
+			<summary><h4>Como faço caber mais de uma música em uma tela pequena?</h4></summary>
+			<p>Ative <em>Mostrar acordes na letra</em> em <em>Ajustes → Música</em>. Os acordes passam para dentro da letra, em vez de ficarem acima dela.</p>
+		</details>
+		<details>
+			<summary><h4>Onde ficam os links e os anexos de uma música?</h4></summary>
+			<p>Em <em>Sobre a música</em>, que abre quando você toca no título. Onde há espaço, eles também ficam ao lado do título, a não ser que você desative <em>Links ao lado do título</em> em <em>Ajustes → Música</em>.</p>
 		</details>
 		<details>
 			<summary><h4>Por que o afinador não me ouve?</h4></summary>
@@ -328,6 +390,10 @@
 		<details>
 			<summary><h4>Como evito mudar algo sem querer no palco?</h4></summary>
 			<p>Ative <em>Somente leitura</em> em <em>Ajustes → Geral</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Posso recuperar uma música que excluí?</h4></summary>
+			<p>Sim, com <em>Desfazer</em> na mensagem que aparece logo depois. Isso também recupera um repertório excluído. Se você o compartilhou por link, esse link para de funcionar para sempre.</p>
 		</details>
 		<details>
 			<summary><h4>O Campfire funciona offline?</h4></summary>
@@ -344,6 +410,15 @@
 		<details>
 			<summary><h4>O que acontece se eu alterar uma música em dois dispositivos ao mesmo tempo?</h4></summary>
 			<p>As duas versões são mantidas, uma delas com (2) depois do nome.</p>
+		</details>
+		<details>
+			<summary><h4>Qual é a diferença entre importar e seguir um link compartilhado?</h4></summary>
+			<p><em>Importar</em> adiciona uma cópia sua, que continua como está. <em>Seguir</em> mostra a versão de quem compartilhou, com as alterações conforme são feitas. Essa você não pode editar, mas pode ajustar o tom, o capotraste e o andamento, e <em>Salvar uma cópia</em> cria uma que você pode editar.</p>
+		</details>
+		<details>
+			<summary><h4>O meu link compartilhado tem as minhas últimas alterações?</h4></summary>
+			<p>Sim, enquanto a sincronização está conectada. A tela em que você compartilha o link informa quando ele está atualizado. Se você desconectar, o link continua funcionando, mas deixa de ser atualizado.</p>
+			<p>O link de uma música não inclui o tom, o capotraste e o andamento que você ajustou só para si, até você escolher <em>Mover para o arquivo da música</em> nessa tela.</p>
 		</details>
 		<details>
 			<summary><h4>Posso esconder as partes que não uso?</h4></summary>

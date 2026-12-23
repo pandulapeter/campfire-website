@@ -441,6 +441,8 @@ section > .lead { max-width: none; text-wrap: wrap; }
 @media (max-width: 360px) { .document .layers { padding: 12px; } .layers .bars { font-size: 13px; } .layers .bars > span { padding: 0 4px; } }
 /* A guide: a few short steps beside the one picture of the screen they lead to, or over it on a narrow screen. */
 .document .quick { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px 40px; align-items: start; margin-bottom: 40px; }
+/* A guide with no picture yet is its steps alone, across the page. */
+.document .quick:not(:has(picture)) { grid-template-columns: minmax(0, 1fr); margin-bottom: 0; }
 .document .quick ol { margin: 0 0 24px; padding-inline-start: 24px; font-size: 18px; }
 .document .quick li { margin-bottom: 14px; color: var(--on-background); }
 .document .quick p { font-size: 15px; }

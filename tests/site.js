@@ -2,7 +2,7 @@
 import { test as base, expect } from "@playwright/test";
 
 export const languages = ["en", "cs", "de", "el", "es", "fa", "fr", "he", "hu", "it", "nl", "pl", "pt", "ro", "sk", "uk"];
-export const pages = ["", "support/", "support/add-songs/", "support/chord-sheet/", "support/change-key/", "support/hands-free/", "support/practice-track/", "support/share-setlist/", "support/sync-devices/", "support/backing-tracks/", "support/backing-format/", "support/song-format/", "privacy/"];
+export const pages = ["", "support/", "support/add-songs/", "support/chord-sheet/", "support/change-key/", "support/hands-free/", "support/practice-track/", "support/draw-on-song/", "support/second-screen/", "support/share-setlist/", "support/sync-devices/", "support/backing-tracks/", "support/backing-format/", "support/song-format/", "privacy/"];
 export const address = (language, page = "") => "/" + (language === "en" ? "" : language + "/") + page;
 
 const touch = { hasTouch: true, isMobile: true };

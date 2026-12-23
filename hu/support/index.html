@@ -112,7 +112,7 @@
 				"name": "Áthozhatom a dalaimat egy másik alkalmazásból?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Igen. Exportáld őket ott, és importáld a fájlt a Beállítások → Könyvtár alatt. A Campfire a legtöbb daloskönyv-alkalmazás fájljait olvassa, például a .sbpbackup, az .onsong, az OpenSong- és a ChordPro-fájlokat, a setekből pedig listák lesznek."
+					"text": "Igen. Exportáld őket ott, és importáld a fájlt a Beállítások → Könyvtár alatt. A Campfire a legtöbb daloskönyv-alkalmazás fájljait olvassa, például a .sbpbackup, az .onsong, az OpenSong-, az OpenLyrics- és a ChordPro-fájlokat, a setekből pedig listák lesznek."
 				}
 			},
 			{
@@ -120,7 +120,15 @@
 				"name": "Miért nem olvasható be a PDF-em?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Valószínűleg beszkennelt oldal, amelyben nincs szöveg. Ha ki tudod jelölni a PDF szövegét, működni fog. A régi .doc fájlokat előbb mentsd .docx formátumban."
+					"text": "Valószínűleg beszkennelt oldal, amelyben nincs szöveg. Ha ki tudod jelölni a PDF szövegét, működni fog. A régi .doc fájlokat előbb mentsd .docx formátumban. A kotta hangjai nem olvashatók ki PDF-ből: exportáld inkább MusicXML-ként."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Importálhatok kottát?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Igen, MusicXML-fájlként (.musicxml vagy .mxl), amelyet a legtöbb kottaszerkesztő exportálni tud, vagy ABC-dallamként. A Campfire a szöveggel és az akkordokkal együtt rajzolja ki a kottát, és a dallal együtt transzponálja."
 				}
 			},
 			{
@@ -129,6 +137,22 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Mert átkerült a te hangszeredre és hangolásodra. A dal fájlja nem változott."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Hogyan fér ki több egy dalból egy kis képernyőre?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Kapcsold be az Akkordok mutatása a szövegben beállítást a Beállítások → Dal alatt. Az akkordok ekkor nem a szöveg fölött, hanem benne jelennek meg."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Hol vannak egy dal hivatkozásai és csatolmányai?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Az A dalról ablakban, amely a címre koppintva nyílik meg. Ahol van elég hely, a cím mellett is ott vannak, hacsak ki nem kapcsolod a Hivatkozások a cím mellett beállítást a Beállítások → Dal alatt."
 				}
 			},
 			{
@@ -145,6 +169,14 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Kapcsold be a Csak olvasás beállítást a Beállítások → Általános alatt."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Visszahozhatok egy törölt dalt?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Igen, a közvetlenül utána megjelenő üzenetben a Visszavonás gombbal. Ez a törölt listát is visszahozza. Ha linkkel megosztottad, az a link végleg megszűnik működni."
 				}
 			},
 			{
@@ -181,6 +213,22 @@
 			},
 			{
 				"@type": "Question",
+				"name": "Mi a különbség egy megosztott link importálása és követése között?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Az Importálás saját másolatot ad hozzá, amely nem változik. A Követés a küldő változatát mutatja, a módosításaival együtt, ahogy elvégzi őket. Ezt nem szerkesztheted, de a hangnemét, a capóját és a tempóját beállíthatod, a Másolat mentése pedig szerkeszthető másolatot készít."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "A megosztott linkemben benne vannak a legutóbbi módosításaim?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Igen, amíg a szinkronizálás csatlakoztatva van. Az a képernyő, ahol a linket megosztod, jelzi, mikor naprakész. Ha leválasztod, a link továbbra is működik, de nem frissül többé. Egy dal linkjében nincs benne az a hangnem, capo és tempó, amelyet csak magadnak állítottál be, amíg azon a képernyőn az Áthelyezés a dal fájljába lehetőséget nem választod."
+				}
+			},
+			{
+				"@type": "Question",
 				"name": "Elrejthetem, amit nem használok?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -202,7 +250,7 @@
 	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../assets/site.css?v=69753fab">
+	<link rel="stylesheet" href="../../assets/site.css?v=bc529ee4">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -305,21 +353,35 @@
 			<a href="hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Görgetés kéz nélkül</strong> Magától vagy pedállal.</span></a>
 			<a href="practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Kísérősáv hozzáadása</strong> Egy zenekar, amely a dalod akkordjait játssza.</span></a>
 			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>Így működnek a kísérősávok</strong> Részek, rácsok és stílusok.</span></a>
+			<a href="draw-on-song/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg><span><strong>Rajzolás egy dalra</strong> Karikázz be egy szót, emelj ki egy sort.</span></a>
+			<a href="second-screen/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg><span><strong>Dalszöveg egy második képernyőn</strong> Nagy betűk a közönségnek.</span></a>
 			<a href="share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Lista küldése</strong> Egyetlen link az egész zenekarnak.</span></a>
 			<a href="sync-devices/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3Z"/><rect x="15.5" y="9" width="6" height="11" rx="1.2"/><path d="M6 18h6"/></svg><span><strong>Egy daloskönyv minden eszközön</strong> Ugyanaz telefonon, tableten és számítógépen.</span></a>
 		</nav>
 		<h2 id="faq">Gyakori kérdések</h2>
 		<details>
 			<summary><h4>Áthozhatom a dalaimat egy másik alkalmazásból?</h4></summary>
-			<p>Igen. Exportáld őket ott, és importáld a fájlt a <em>Beállítások → Könyvtár</em> alatt. A Campfire a legtöbb daloskönyv-alkalmazás fájljait olvassa, például a <em>.sbpbackup</em>, az <em>.onsong</em>, az OpenSong- és a ChordPro-fájlokat, a setekből pedig listák lesznek.</p>
+			<p>Igen. Exportáld őket ott, és importáld a fájlt a <em>Beállítások → Könyvtár</em> alatt. A Campfire a legtöbb daloskönyv-alkalmazás fájljait olvassa, például a <em>.sbpbackup</em>, az <em>.onsong</em>, az OpenSong-, az OpenLyrics- és a ChordPro-fájlokat, a setekből pedig listák lesznek.</p>
 		</details>
 		<details>
 			<summary><h4>Miért nem olvasható be a PDF-em?</h4></summary>
-			<p>Valószínűleg beszkennelt oldal, amelyben nincs szöveg. Ha ki tudod jelölni a PDF szövegét, működni fog. A régi <em>.doc</em> fájlokat előbb mentsd <em>.docx</em> formátumban.</p>
+			<p>Valószínűleg beszkennelt oldal, amelyben nincs szöveg. Ha ki tudod jelölni a PDF szövegét, működni fog. A régi <em>.doc</em> fájlokat előbb mentsd <em>.docx</em> formátumban. A kotta hangjai nem olvashatók ki PDF-ből: exportáld inkább MusicXML-ként.</p>
+		</details>
+		<details>
+			<summary><h4>Importálhatok kottát?</h4></summary>
+			<p>Igen, MusicXML-fájlként (<em>.musicxml</em> vagy <em>.mxl</em>), amelyet a legtöbb kottaszerkesztő exportálni tud, vagy ABC-dallamként. A Campfire a szöveggel és az akkordokkal együtt rajzolja ki a kottát, és a dallal együtt transzponálja.</p>
 		</details>
 		<details>
 			<summary><h4>Miért néz ki másképp egy tabulatúra, mint amit importáltam?</h4></summary>
 			<p>Mert átkerült a te hangszeredre és hangolásodra. A dal fájlja nem változott.</p>
+		</details>
+		<details>
+			<summary><h4>Hogyan fér ki több egy dalból egy kis képernyőre?</h4></summary>
+			<p>Kapcsold be az <em>Akkordok mutatása a szövegben</em> beállítást a <em>Beállítások → Dal</em> alatt. Az akkordok ekkor nem a szöveg fölött, hanem benne jelennek meg.</p>
+		</details>
+		<details>
+			<summary><h4>Hol vannak egy dal hivatkozásai és csatolmányai?</h4></summary>
+			<p>Az <em>A dalról</em> ablakban, amely a címre koppintva nyílik meg. Ahol van elég hely, a cím mellett is ott vannak, hacsak ki nem kapcsolod a <em>Hivatkozások a cím mellett</em> beállítást a <em>Beállítások → Dal</em> alatt.</p>
 		</details>
 		<details>
 			<summary><h4>Miért nem hall engem a hangoló?</h4></summary>
@@ -328,6 +390,10 @@
 		<details>
 			<summary><h4>Hogyan kerülhetem el, hogy a színpadon véletlenül megváltoztassak valamit?</h4></summary>
 			<p>Kapcsold be a <em>Csak olvasás</em> beállítást a <em>Beállítások → Általános</em> alatt.</p>
+		</details>
+		<details>
+			<summary><h4>Visszahozhatok egy törölt dalt?</h4></summary>
+			<p>Igen, a közvetlenül utána megjelenő üzenetben a <em>Visszavonás</em> gombbal. Ez a törölt listát is visszahozza. Ha linkkel megosztottad, az a link végleg megszűnik működni.</p>
 		</details>
 		<details>
 			<summary><h4>Működik offline a Campfire?</h4></summary>
@@ -344,6 +410,15 @@
 		<details>
 			<summary><h4>Mi történik, ha egyszerre két eszközön módosítok egy dalt?</h4></summary>
 			<p>Mindkét változat megmarad, az egyik neve után (2) áll.</p>
+		</details>
+		<details>
+			<summary><h4>Mi a különbség egy megosztott link importálása és követése között?</h4></summary>
+			<p>Az <em>Importálás</em> saját másolatot ad hozzá, amely nem változik. A <em>Követés</em> a küldő változatát mutatja, a módosításaival együtt, ahogy elvégzi őket. Ezt nem szerkesztheted, de a hangnemét, a capóját és a tempóját beállíthatod, a <em>Másolat mentése</em> pedig szerkeszthető másolatot készít.</p>
+		</details>
+		<details>
+			<summary><h4>A megosztott linkemben benne vannak a legutóbbi módosításaim?</h4></summary>
+			<p>Igen, amíg a szinkronizálás csatlakoztatva van. Az a képernyő, ahol a linket megosztod, jelzi, mikor naprakész. Ha leválasztod, a link továbbra is működik, de nem frissül többé.</p>
+			<p>Egy dal linkjében nincs benne az a hangnem, capo és tempó, amelyet csak magadnak állítottál be, amíg azon a képernyőn az <em>Áthelyezés a dal fájljába</em> lehetőséget nem választod.</p>
 		</details>
 		<details>
 			<summary><h4>Elrejthetem, amit nem használok?</h4></summary>

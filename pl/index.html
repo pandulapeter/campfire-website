@@ -147,7 +147,9 @@
 					"Metronom",
 					"Tuner",
 					"Podkłady",
-					"Import z PDF-ów, Worda i zwykłego tekstu",
+					"Rysowanie na piosenkach",
+					"Teksty dla publiczności na drugim ekranie",
+					"Import z PDF-ów, Worda, MusicXML i zwykłego tekstu",
 					"Działa offline",
 					"Synchronizacja przez twoją własną chmurę: Dropbox lub Dysk Google"
 				],
@@ -167,8 +169,8 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=69753fab">
-	<link rel="stylesheet" href="../assets/tour.css?v=32ab1be2">
+	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
+	<link rel="stylesheet" href="../assets/tour.css?v=1d7516ff">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -342,7 +344,7 @@
 						<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
 						<button type="button" role="tab" data-tab="backup" aria-selected="false">Inne aplikacje</button>
 					</div>
-					<div class="panel" data-panel="doc"><p class="lead">Otwórz PDF, dokument Worda lub zwykły plik tekstowy albo upuść go na okno, a piosenka zostanie z niego odczytana.</p></div>
+					<div class="panel" data-panel="doc"><p class="lead">Otwórz PDF, dokument Worda, zwykły plik tekstowy lub nuty w MusicXML albo upuść plik na okno, a piosenka zostanie z niego odczytana.</p></div>
 					<div class="panel" data-panel="web" hidden><p class="lead">Wklej adres piosenki z dowolnej strony z akordami albo udostępnij stronę do Campfire. Menu, reklamy i komentarze są pomijane, na twoim urządzeniu.</p></div>
 					<div class="panel" data-panel="clip" hidden><p class="lead">Skopiuj akordy i tekst skądkolwiek i wklej je. Akordy zostają nad właściwymi sylabami, a sekcje zachowują swoje nazwy.</p></div>
 					<div class="panel" data-panel="cho" hidden><p class="lead">Pliki ChordPro trafiają do biblioteki bez zmian, bo każda piosenka w Campfire jest takim plikiem: zwykłym tekstem, niezwiązanym z żadną aplikacją.</p></div>
@@ -488,7 +490,7 @@
 					</div>
 					<div class="panel" data-panel="link" hidden>
 						<h3 class="pick"><button type="button" data-pick="link">Udostępnij jako link</button></h3>
-						<p class="lead">Udostępnij piosenkę lub set jako link albo kod QR, przechowywany w twoim własnym Dropboksie lub na Dysku Google. Otwarcie nie wymaga konta.</p>
+						<p class="lead">Udostępnij piosenkę lub set jako link albo kod QR, przechowywany w twoim własnym Dropboksie lub na Dysku Google. Otwarcie nie wymaga konta, a kto obserwuje link, widzi twoje zmiany.</p>
 						<ol class="steps" id="share-steps">
 							<li>Udostępnij piosenkę jako link</li>
 							<li>Wyślij go albo pokaż kod</li>
@@ -515,6 +517,16 @@
 					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
 					<h3>Wyszukiwanie i tagi</h3>
 					<p>Znajduj piosenki według tytułu, wykonawcy, tekstu lub własnych kolorowych tagów, z najlepszymi dopasowaniami na początku.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg>
+					<h3>Rysowanie na piosenkach</h3>
+					<p>Zakreśl słowo w kółko lub wyróżnij wers, w tekście, tabulaturach i nutach.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg>
+					<h3>Ekran dla publiczności</h3>
+					<p>Pokaż tekst dużymi literami na projektorze lub telewizorze, a ty czytaj ze swojej strony.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>

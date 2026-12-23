@@ -18,6 +18,8 @@ support/chord-sheet/index.html     a guide to one task: make a chord sheet and p
 support/change-key/index.html      a guide to one task: change a song's key, with or without a capo
 support/hands-free/index.html      a guide to one task: scroll a song hands-free
 support/practice-track/index.html  a guide to one task: add a backing track to a song
+support/draw-on-song/index.html    a guide to one task: draw on a song
+support/second-screen/index.html   a guide to one task: show the lyrics to an audience on another screen
 support/share-setlist/index.html   a guide to one task: make a setlist and send it to your band
 support/sync-devices/index.html    a guide to one task: keep the same songbook on every device
 support/backing-tracks/index.html  how backing tracks work: sections, grids, and styles
@@ -283,7 +285,8 @@ there are no introductions, edge cases, theory, or general advice. It speaks of 
 The pictures are `guide-<guide>-<theme>.webp`, one a guide, in every language. The app's screenshot tool takes them
 (`GuideShots.kt`), pressing the buttons by their names in the app, so that a step the app no longer has fails the render.
 A release that retakes the screenshots retakes them too. A changed step is changed in both places, and a new guide needs
-its shot there, or that release's commit to the site removes its picture.
+its shot there, or that release's commit to the site removes its picture. A guide with no picture is laid out as its
+steps alone, and takes the picture beside them as soon as its `.quick` has a `<picture>`.
 
 ## Languages
 

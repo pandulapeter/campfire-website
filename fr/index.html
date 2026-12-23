@@ -147,7 +147,9 @@
 					"Métronome",
 					"Accordeur",
 					"Pistes d’accompagnement",
-					"Import depuis PDF, Word et texte brut",
+					"Dessin sur les chansons",
+					"Paroles pour le public sur un second écran",
+					"Import depuis PDF, Word, MusicXML et texte brut",
 					"Fonctionne hors ligne",
 					"Synchronisation via ton propre stockage cloud : Dropbox ou Google Drive"
 				],
@@ -167,8 +169,8 @@
 	<link rel="preload" href="../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../assets/site.css?v=69753fab">
-	<link rel="stylesheet" href="../assets/tour.css?v=32ab1be2">
+	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
+	<link rel="stylesheet" href="../assets/tour.css?v=1d7516ff">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -342,7 +344,7 @@
 						<button type="button" role="tab" data-tab="cho" aria-selected="false">ChordPro</button>
 						<button type="button" role="tab" data-tab="backup" aria-selected="false">Autres apps</button>
 					</div>
-					<div class="panel" data-panel="doc"><p class="lead">Ouvre un PDF, un document Word ou un fichier texte brut, ou dépose-le sur la fenêtre, et la chanson en est extraite.</p></div>
+					<div class="panel" data-panel="doc"><p class="lead">Ouvre un PDF, un document Word, un fichier texte brut ou une partition MusicXML, ou dépose-le sur la fenêtre, et la chanson en est extraite.</p></div>
 					<div class="panel" data-panel="web" hidden><p class="lead">Colle l’adresse d’une chanson sur n’importe quel site d’accords, ou partage la page avec Campfire. Ses menus, ses pubs et ses commentaires sont écartés, sur ton appareil.</p></div>
 					<div class="panel" data-panel="clip" hidden><p class="lead">Copie des accords et des paroles où que ce soit et colle-les. Les accords restent au-dessus des bonnes syllabes, et les sections gardent leur nom.</p></div>
 					<div class="panel" data-panel="cho" hidden><p class="lead">Les fichiers ChordPro sont repris tels quels, puisque chaque chanson de Campfire en est un : un simple fichier texte, où rien ne t’enferme.</p></div>
@@ -389,7 +391,7 @@
 						<p class="lead">Chaque section a une poignée : fais-la glisser pour réorganiser la chanson.</p>
 						<ul class="points">
 							<li>Renomme et duplique les sections, répète un refrain, ou fusionne une section avec celle du dessus.</li>
-							<li>Le signe plus entre deux sections ajoute une section, une note, une image, une tablature, une partition ou un changement de tonalité.</li>
+							<li>Le signe plus entre deux sections ajoute une section, un commentaire, une image, une tablature, une partition ou un changement de tonalité.</li>
 						</ul>
 					</div>
 					<div class="panel" data-panel="styles" hidden>
@@ -488,7 +490,7 @@
 					</div>
 					<div class="panel" data-panel="link" hidden>
 						<h3 class="pick"><button type="button" data-pick="link">Partager par lien</button></h3>
-						<p class="lead">Partage une chanson ou un set par lien ou par code QR, conservé dans ton propre Dropbox ou Google Drive. L’ouvrir ne nécessite aucun compte.</p>
+						<p class="lead">Partage une chanson ou un set par lien ou par code QR, conservé dans ton propre Dropbox ou Google Drive. L’ouvrir ne nécessite aucun compte, et ceux qui le suivent voient tes modifications.</p>
 						<ol class="steps" id="share-steps">
 							<li>Partage la chanson par lien</li>
 							<li>Envoie-le, ou montre le code</li>
@@ -515,6 +517,16 @@
 					<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M7.5 10.5h6M10.5 7.5v6"/></svg>
 					<h3>Recherche et étiquettes</h3>
 					<p>Trouve tes chansons par titre, artiste, paroles ou tes propres étiquettes de couleur, les résultats les plus proches en premier.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg>
+					<h3>Dessin sur les chansons</h3>
+					<p>Entoure un mot ou surligne une ligne, sur les paroles, les tablatures et les partitions.</p>
+				</li>
+				<li>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg>
+					<h3>Écran du public</h3>
+					<p>Affiche les paroles en grand sur un projecteur ou une télé, pendant que tu lis ta propre page.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>

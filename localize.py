@@ -62,6 +62,8 @@ PAGES = {
 	"/support/change-key/": "support/change-key/index.html",
 	"/support/hands-free/": "support/hands-free/index.html",
 	"/support/practice-track/": "support/practice-track/index.html",
+	"/support/draw-on-song/": "support/draw-on-song/index.html",
+	"/support/second-screen/": "support/second-screen/index.html",
 	"/support/share-setlist/": "support/share-setlist/index.html",
 	"/support/sync-devices/": "support/sync-devices/index.html",
 	"/support/backing-tracks/": "support/backing-tracks/index.html",
