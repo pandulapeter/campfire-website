@@ -70,7 +70,7 @@
 		}(document, location));
 	</script>
 	<title>Begleitspuren – Campfire</title>
-	<meta name="description" content="So spielt in Campfire eine Band zu einem Song: Akkordraster, Begleitstile, der Bildschirm „Begleitung“ und der Mixer.">
+	<meta name="description" content="Lass in Campfire eine Band zu deinen Songs spielen: Ändere ihren Stil, lass deinen eigenen Part weg und schreib eigene Stile.">
 	<link rel="canonical" href="https://campfire-songbook.com/de/support/backing-tracks/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
@@ -96,7 +96,7 @@
 	<meta property="og:locale" content="de_DE">
 	<meta property="og:url" content="https://campfire-songbook.com/de/support/backing-tracks/">
 	<meta property="og:title" content="Begleitspuren – Campfire">
-	<meta property="og:description" content="So spielt in Campfire eine Band zu einem Song: Akkordraster, Begleitstile, der Bildschirm „Begleitung“ und der Mixer.">
+	<meta property="og:description" content="Lass in Campfire eine Band zu deinen Songs spielen: Ändere ihren Stil, lass deinen eigenen Part weg und schreib eigene Stile.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -203,7 +203,7 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Support</a></p>
 		<h1>Begleitspuren</h1>
-		<p>Campfire spielt eine Band zu den Akkorden eines Songs, auf deinem Gerät synthetisiert: Schlagzeug, Bass, Gitarre, Tasten und Pads. Dafür müssen die Akkorde als Raster geschrieben sein, Takt für Takt, und Campfire spielt sie im Begleitstil, den du wählst. Begleitspuren gibt es ab Campfire 6.0.0.</p>
+		<p>Campfire kann eine Band zu deinen Songs spielen lassen, nach deren eigenen Akkorden. Wie du sie zu einem Song hinzufügst, steht unter <a href="../practice-track/">Übungstrack erstellen</a>. Auf dieser Seite geht es darum, was du sonst noch damit machen kannst.</p>
 		<figure class="shot">
 			<div class="tablet"><div class="frame"><picture class="screen">
 				<source srcset="../../../assets/screenshots/de/tablet-song-dark.webp?v=e9021324" media="(prefers-color-scheme: dark)">
@@ -212,40 +212,17 @@
 			<figcaption>Das Intro ist ein Akkordraster, mit einer Wiedergabetaste neben dem Namen.</figcaption>
 		</figure>
 
-		<h2 id="grid">Ein Akkordraster hinzufügen</h2>
-		<ul>
-			<li><em>Begleitung hinzufügen</em> unter dem Namen einer Strophe oder eines Refrains im Bereich <em>Visuell</em> des Editors macht ein Raster aus den Akkorden, die dort schon über dem Text stehen. Das Raster bleibt im Song verborgen, und die anderen Abschnitte mit denselben Akkorden werden ebenfalls darüber gespielt.</li>
-			<li><em>Begleitung zu jedem Abschnitt hinzufügen</em> erledigt das für den ganzen Song auf einmal. Es wird dort angeboten, solange ein Song Akkorde, aber kein Raster hat.</li>
-			<li>Ein Song mit Akkorden, aber ohne Begleitung öffnet sich außerdem mit einer Karte, die eine anbietet: <em>Im Editor öffnen</em> fügt jedem Abschnitt eine Begleitung hinzu, zum Durchsehen und Speichern. <em>Verstanden</em> blendet die Karte für alle Songs aus.</li>
-			<li><em>Takte</em> im Menü <em>Hinzufügen</em> desselben Bereichs beginnt ein leeres Raster, das du Takt für Takt füllst.</li>
-			<li>Im Bereich <em>Text</em> wird ein Raster so geschrieben:</li>
-		</ul>
-		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
-|: G . . . | C . . . | G . . . | D . . . :|
-{end_of_grid}</code></pre>
-		<p>Die Zellen eines Takts teilen ihn gleichmäßig, ein <code>.</code> lässt den Akkord davor weiterklingen, und <code>|:</code> und <code>:|</code> wiederholen, was zwischen ihnen steht. Den Rest findest du in der <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Raster-Referenz von ChordPro</a>.</p>
+		<h2 id="style">Den Stil ändern</h2>
+		<p>Tippe im Bereich <em>Visuell</em> des Editors auf den Namen des Stils neben der Wiedergabetaste eines Abschnitts. Wähle einen der 22 mitgelieferten Stile, einen gespeicherten oder einen aus einem anderen Song. Jeder Abschnitt kann seinen eigenen haben.</p>
 
-		<h2 id="play">Abspielen</h2>
-		<p>Tipp auf dem Bildschirm des Songs auf die Wiedergabetaste neben dem Namen eines Abschnitts. Die Band setzt bei diesem Abschnitt ein und spielt bis zum Ende des Songs weiter, der Takt, der gerade gespielt wird, leuchtet auf, und die Seite läuft mit. Solange kein Takt einen Akkord enthält, gibt es nichts zu spielen, und die App sagt das.</p>
-
-		<h2 id="style">Einen Begleitstil wählen</h2>
-		<p>Im Bereich <em>Visuell</em> des Editors ist der Name neben der Wiedergabetaste eines Abschnitts sein Begleitstil. Wähle ihn aus, um die Begleitstile des Songs zu sehen: Wähle einen für den Abschnitt, oder öffne einen mit <em>Stil bearbeiten</em>, um ihn in einem Blatt zu ändern, wo eine schon laufende Begleitung ab dem nächsten Taktstrich darin weiterspielt. <em>Neuer Stil</em> beginnt einen <em>Ohne Vorlage</em> oder mit einem Ausgangspunkt:</p>
-		<ul>
-			<li><em>Mitgeliefert</em>: 22 Stile in 4/4, 3/4 und 6/8, von Boom-Chuck und Bluegrass bis Reggae, Swing und Bossa Nova.</li>
-			<li><em>Eigene</em>: die Stile, die du auf dem Bildschirm „Begleitung“ gespeichert hast. Das Menü einer Zeile benennt einen um oder löscht ihn; Songs, die ihn spielen, behalten ihre eigene Kopie.</li>
-			<li><em>Aus Songs</em>: die Stile der anderen Songs in deiner Bibliothek.</li>
-		</ul>
-		<p>Ein Abschnitt ohne eigenen Stil spielt den des Songs, und ein Song ohne Stil spielt den automatischen Stil seiner Taktart, im Editor <em>Automatisch</em> genannt.</p>
-
-		<h2 id="sung">Eine Strophe über ein Raster spielen</h2>
-		<p>Eine Strophe oder ein Refrain bekommt eine Begleitung, indem sie über die Takte eines Rasters gespielt wird: Sie spielen an der Stelle des Abschnitts, und die Akkorde über dem Text leuchten auf, wenn sie zu hören sind. Im Bereich <em>Visuell</em> des Editors nimmt <em>Begleitung hinzufügen</em> die Takte, die die Akkorde des Abschnitts enthalten. Gibt es mehrere Möglichkeiten, listet es sie auf, danach <em>Neue Takte aus den Akkorden dieses Abschnitts</em> und die Takte mit ähnlichen Akkorden. Der Stift neben dem Namen des Abschnitts öffnet sein Blatt, in dem du unter <em>Gespielt über</em> die Takte änderst und wie oft sie spielen, und der Chip neben seiner Wiedergabetaste wählt seinen Stil.</p>
-		<p>Schalte bei einem Raster <em>Im Song anzeigen</em> aus, um seine Takte zu verbergen. Sie spielen dann nur unter den Abschnitten, die darüber gespielt werden.</p>
+		<h2 id="mixer">Den eigenen Part weglassen</h2>
+		<p>In <em>Einstellungen → Begleitung</em> findest du einen Schalter und eine Lautstärke für jedes Instrument, dazu den Einzähler.</p>
 
 		<h2 id="tabs">Tabulaturen und Noten</h2>
-		<p>Eine Tabulatur erklingt einmal an ihrer Stelle im Song, ihre Noten wie geschrieben, auf ihrem eigenen Instrument und in ihrer eigenen Stimmung, und die Band spielt darunter im Stil des Songs. Im Bereich <em>Visuell</em> des Editors wählt der Stil-Chip in ihrer Überschrift einen anderen Stil oder keinen, und <em>Nicht im Song gespielt</em> nimmt die Tabulatur aus der Abfolge des Songs: Dann spielt sie nur über ihre eigene Wiedergabetaste, in Schleife. Eine Melodie in Noten spielt ebenso an ihrer Stelle über der Band. Eine Strophe oder ein Refrain kann über eine Tabulatur oder eine Melodie gesungen werden wie über ein Raster.</p>
+		<p>Sie spielen auch mit, an ihrer Stelle im Song, mit der Band darunter. Um eine Tabulatur wegzulassen, wähle im Bereich <em>Visuell</em> des Editors <em>Nicht im Song gespielt</em>.</p>
 
-		<h2 id="backing-screen">Der Bildschirm „Begleitung“</h2>
-		<p>Auf dem Bildschirm „Begleitung“ schreibst du einen Begleitstil und probierst Akkorde ohne Song aus. Er läuft in der Schleife, während du bearbeitest, und jede Änderung ist ab dem nächsten Schlag zu hören.</p>
+		<h2 id="backing-screen">Einen eigenen Stil schreiben</h2>
+		<p>Tippe auf dem Bildschirm <em>Begleitung</em> die Schritte jedes Instruments an, während die Band in Schleife spielt. <em>Als neuen Stil speichern…</em> bewahrt den Stil für deine Songs auf.</p>
 		<figure class="shot">
 			<div class="tablet"><div class="frame"><picture class="screen">
 				<source srcset="../../../assets/screenshots/de/tablet-backing-dark.webp?v=38897f90" media="(prefers-color-scheme: dark)">
@@ -253,20 +230,8 @@
 			</picture></div></div>
 			<figcaption>Ein Stil als Schrittraster, über den Akkorden, die er spielt.</figcaption>
 		</figure>
-		<ul>
-			<li>Jede Zeile des Schrittrasters ist eine Spur, mit ihrem Instrument, <em>Stumm</em>, <em>Solo</em> und <em>Pegel</em>.</li>
-			<li>Wähle einen Wert auf der Leiste über dem Raster, und ein Tippen schreibt ihn in einen Schritt; ein zweites Tippen macht wieder eine Pause daraus. Langes Drücken oder ein Rechtsklick wählt einen beliebigen Wert für einen Schritt: eine Pause, einen Schlag, einen Akzent, einen Ton des Akkords (seinen Grundton, Sekunde bis Septime oder Oktave), den ganzen Akkord, angeschlagen oder gehalten, oder ein Halten.</li>
-			<li><em>Schritte</em> einer Spur setzt ihren Wert auf jeden Schritt oder jeden Schlag oder leert alle Schritte.</li>
-			<li>Ein Muster hat 1 bis 8 Takte aus Vierteln, Achteln, Triolen oder Sechzehnteln, gerade oder mit Swing.</li>
-			<li>Die Akkorde sind eine Liste benannter Abschnitte aus Takten, die alle im Stil darüber gespielt werden. <em>Ersetzen…</em> übernimmt eine gängige Akkordfolge, etwa den 12-taktigen Blues, oder die Akkorde eines Songs aus deiner Bibliothek, und zwar die Abschnitte, die du ankreuzt; was in einer anderen Taktart steht, wird aufgeführt, kann aber erst übernommen werden, wenn du sie änderst.</li>
-			<li><em>Als neuen Stil speichern…</em> legt den Stil in deiner Bibliothek ab, und <em>Als Song speichern…</em> beginnt damit einen Song. <em>Nur lesen</em> blendet beide aus.</li>
-		</ul>
 
-		<h2 id="mixer">Der Mixer</h2>
-		<p>Der Tab <em>Begleitung</em> der Einstellungen hat einen Schalter und eine Lautstärke für Schlagzeug, Bass, Zupfinstrumente, Pad, Tasten, Tabs und Melodie, so kannst du den Part weglassen, den du selbst spielst. Dort stellst du auch den Einzähler ein und den Kammerton, auf den die Band gestimmt ist, denselben wie im Stimmgerät. Der Mixer wird pro Gerät gespeichert.</p>
-
-		<h2 id="storage">In der Datei des Songs</h2>
-		<p>Eine Begleitung wird in der Datei des Songs gespeichert, sie wird also mit dem Song synchronisiert, exportiert und geteilt, und andere ChordPro-Apps ignorieren sie. Die <a href="../backing-format/">Referenz zum Begleitformat</a> beschreibt jede Zeile.</p>
+		<p>Eine Begleitung wird in der Datei des Songs gespeichert, und andere ChordPro-Apps ignorieren sie. Wie sie geschrieben wird, steht in der <a href="../backing-format/">Referenz zum Begleitformat</a>.</p>
 	</main>
 
 	<footer class="site-footer">

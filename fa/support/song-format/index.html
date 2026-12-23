@@ -108,7 +108,7 @@
 	<link rel="preload" href="../../../assets/fonts/inter_bold_arabic.woff2?v=3d042a51" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular_arabic.woff2?v=7720f97a" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -205,10 +205,10 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">پشتیبانی</a></p>
 		<h1>فایل‌های آهنگ</h1>
-		<p>هر آهنگ در Campfire یک فایل متنی ساده در قالب <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a> است، که بسیاری از برنامه‌های آهنگ‌نامهٔ دیگر هم آن را می‌خوانند. نمای <em>متنی</em> ویرایشگر فایل را همان‌گونه که هست نشان می‌دهد و در نمای <em>دیداری</em> همان فایل را ویرایش می‌کنید، بی‌آنکه چیزی از آن را با دست بنویسید. این صفحه نشان می‌دهد که در فایل چه هست و به مرجع‌های کامل پیوند می‌دهد.</p>
+		<p>هر آهنگ یک فایل متنی ساده در قالب <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a> است، که بسیاری از برنامه‌های آهنگ‌نامهٔ دیگر هم آن را می‌خوانند. هیچ‌وقت مجبور نیستید آن را با دست بنویسید، ولی در نمای <em>متنی</em> ویرایشگر می‌توانید.</p>
 
 		<h2 id="chordpro">ChordPro</h2>
-		<p>آکوردها درون قلاب و پیش از هجایی می‌آیند که روی آن نواخته می‌شوند، و خط‌های درون آکولاد، که دستور نام دارند، باقی چیزها را می‌گویند: جزئیات آهنگ، جای آغاز و پایان هر بند یا ترجیع‌بند، و اینکه چه چیزی توضیح است.</p>
+		<p>آکوردها درون قلاب و پیش از هجای خودشان می‌آیند. خط‌های درون آکولاد جزئیات آهنگ را در خود دارند و بخش‌هایش را مشخص می‌کنند.</p>
 		<pre translate="no" dir="ltr"><code>{title: Home on the Range}
 {artist: Traditional American}
 {key: G}
@@ -227,23 +227,10 @@ Where the [G/B]deer and the [Em]antelope [A7]play [D7]
 {end_of_chorus}
 
 {chorus}</code></pre>
-		<ul>
-			<li>برنامه فایل را به شیوهٔ استاندارد ChordPro می‌خواند، و ویرایشگر خط‌هایی را که از آن‌ها سر در نمی‌آورد علامت می‌زند.</li>
-			<li>آکوردها در فایل با حروف نوشته می‌شوند. آلمانی، لاتین، اعداد نشویل، اعداد رومی و سرگم شیوه‌هایی برای نمایش آکوردها هستند و هرگز فایل را تغییر نمی‌دهند.</li>
-			<li>دستور یا بخشی که برای یک ساز نوشته شده، مثل <code>{capo-guitar: 5}</code> یا <code>{start_of_verse-ukulele}</code>، فقط به کسانی نشان داده می‌شود که آن ساز را در Campfire برگزیده‌اند، و فایل همه را نگه می‌دارد.</li>
-			<li>پسوند فایل‌ها <em>.cho</em> است. فایل‌های <em>.chopro</em> و <em>.chordpro</em> و <em>.crd</em> و <em>.chord</em> و <em>.pro</em> را هم می‌توانید در Campfire وارد کنید.</li>
-		</ul>
-		<h3>مرجع‌ها</h3>
-		<ul>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">دستورهای ChordPro</a>: همهٔ دستورهای استاندارد، از جزئیات آهنگ تا بخش‌ها، توضیح‌ها و شکل آکوردها.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/#conditional-directives" target="_blank" rel="noopener">دستورهای شرطی ChordPro</a>: دستورها و بخش‌هایی که برای یک ساز نوشته شده‌اند.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-chords/" target="_blank" rel="noopener">آکوردهای ChordPro</a>: اینکه نام آکوردها چگونه نوشته و خوانده می‌شود.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">جدول‌های ChordPro</a>: آکوردهایی که میزان به میزان نوشته شده‌اند و ترک‌های همراهی Campfire آن‌ها را می‌نوازند.</li>
-			<li><a href="../backing-format/">قالب همراهی</a>: دستورهای خود Campfire برای ترک‌های همراهی، که برنامه‌های دیگر ChordPro آن‌ها را نادیده می‌گیرند.</li>
-		</ul>
+		<p>برای اینکه چیزی فقط برای یک ساز باشد، نام آن ساز را اضافه کنید: <code>{capo-guitar: 5}</code> یا <code>{start_of_verse-ukulele}</code>.</p>
 
-		<h2 id="abc">نت‌نویسی ABC</h2>
-		<p>ملودی‌ای که با نت‌نویسی ABC میان <code>{start_of_abc}</code> و <code>{end_of_abc}</code> نوشته شود، در صفحهٔ آهنگ و در PDF آن به‌صورت نت‌نوشت رسم می‌شود.</p>
+		<h2 id="abc">نت‌نوشت</h2>
+		<p>ملودی‌ای که با نت‌نویسی ABC نوشته شده به‌صورت نت‌نوشت رسم می‌شود و گامش همراه آهنگ تغییر می‌کند.</p>
 		<pre translate="no" dir="ltr"><code>{start_of_abc}
 X:1
 M:3/4
@@ -259,16 +246,14 @@ w:Oh, give me a home where the buf-fa-lo roam,
 			</picture></div></div>
 			<figcaption>نغمه‌ای که به‌صورت نت‌نوشت رسم شده، کنار تبلچر و متن آهنگ.</figcaption>
 		</figure>
+
+		<h2 id="references">مرجع‌ها</h2>
 		<ul>
-			<li>گام نغمه همراه آهنگ تغییر می‌کند، و آکوردهای آن با همان نام‌گذاری‌ای که انتخاب کرده‌اید نشان داده می‌شوند.</li>
-			<li>ملودی نغمه در جای خودش در <a href="../backing-tracks/#tabs">همراهی</a> آهنگ نواخته می‌شود، و گروه زیر آکوردهای آن می‌نوازد.</li>
-			<li>فایل ABC که به‌تنهایی وارد شود، به آهنگی تبدیل می‌شود که نغمهٔ آن را در خود دارد.</li>
-		</ul>
-		<h3>مرجع‌ها</h3>
-		<ul>
-			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">یادگیری ABC</a>: آموزش‌ها و نمونه‌هایی از abcnotation.com.</li>
-			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">استاندارد ABC 2.1</a>: مشخصات کامل این نت‌نویسی.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_abc/" target="_blank" rel="noopener">کاربرد ABC در ChordPro</a>: اینکه نغمه چگونه درون فایل ChordPro جای می‌گیرد.</li>
+			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">دستورهای ChordPro</a></li>
+			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">جدول‌های ChordPro</a>، میزان‌هایی که ترک‌های همراهی می‌نوازند</li>
+			<li><a href="../backing-format/">قالب همراهی</a>، خط‌های خود Campfire برای ترک‌های همراهی</li>
+			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">یادگیری ABC</a></li>
+			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">استاندارد ABC 2.1</a></li>
 		</ul>
 	</main>
 

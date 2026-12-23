@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -203,10 +203,10 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Pomoc</a></p>
 		<h1>Pliki piosenek</h1>
-		<p>Każda piosenka w Campfire to zwykły plik tekstowy w formacie <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>, który czyta też wiele innych aplikacji-śpiewników. Widok <em>Tekst</em> edytora pokazuje plik taki, jaki jest, a widok <em>Wizualnie</em> edytuje ten sam plik bez ręcznego pisania czegokolwiek. Ta strona pokazuje, co zawiera plik, i podaje linki do pełnej dokumentacji.</p>
+		<p>Każda piosenka to zwykły plik tekstowy w formacie <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>, który czyta też wiele innych aplikacji-śpiewników. Nigdy nie musisz pisać go ręcznie, ale możesz, w widoku <em>Tekst</em> edytora.</p>
 
 		<h2 id="chordpro">ChordPro</h2>
-		<p>Akordy stoją w nawiasach kwadratowych przed sylabą, na której są grane, a linie w nawiasach klamrowych, zwane dyrektywami, mówią całą resztę: szczegóły piosenki, gdzie zaczyna się i kończy zwrotka lub refren i co jest komentarzem.</p>
+		<p>Akordy stoją w nawiasach kwadratowych przed swoją sylabą. Linie w nawiasach klamrowych zawierają szczegóły piosenki i oznaczają jej sekcje.</p>
 		<pre translate="no" dir="ltr"><code>{title: Home on the Range}
 {artist: Traditional American}
 {key: G}
@@ -225,23 +225,10 @@ Where the [G/B]deer and the [Em]antelope [A7]play [D7]
 {end_of_chorus}
 
 {chorus}</code></pre>
-		<ul>
-			<li>Campfire czyta plik tak, jak przewiduje standard ChordPro, a edytor oznacza linie, których nie potrafi zrozumieć.</li>
-			<li>Akordy są zapisane w pliku literami. Zapis niemiecki, zapis łaciński, system Nashville, cyfry rzymskie i Sargam to sposoby ich pokazywania i nigdy nie zmieniają pliku.</li>
-			<li>Dyrektywa lub sekcja zapisana dla jednego instrumentu, na przykład <code>{capo-guitar: 5}</code> albo <code>{start_of_verse-ukulele}</code>, jest pokazywana tylko tym, którzy wybrali ten instrument w Campfire, a plik zachowuje je wszystkie.</li>
-			<li>Pliki mają rozszerzenie <em>.cho</em>. Campfire importuje też <em>.chopro</em>, <em>.chordpro</em>, <em>.crd</em>, <em>.chord</em> i <em>.pro</em>.</li>
-		</ul>
-		<h3>Dokumentacja</h3>
-		<ul>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">Dyrektywy ChordPro</a>: każda dyrektywa standardu, od szczegółów piosenki po sekcje, komentarze i chwyty akordów.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/#conditional-directives" target="_blank" rel="noopener">Dyrektywy warunkowe ChordPro</a>: dyrektywy i sekcje zapisane dla jednego instrumentu.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-chords/" target="_blank" rel="noopener">Akordy ChordPro</a>: jak zapisuje się i odczytuje nazwy akordów.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Siatki ChordPro</a>: akordy zapisane takt po takcie, które grają podkłady Campfire.</li>
-			<li><a href="../backing-format/">Format podkładu</a>: własne dyrektywy Campfire dla podkładów, które inne aplikacje ChordPro ignorują.</li>
-		</ul>
+		<p>Jeśli coś jest tylko dla jednego instrumentu, dodaj jego nazwę: <code>{capo-guitar: 5}</code> albo <code>{start_of_verse-ukulele}</code>.</p>
 
-		<h2 id="abc">Notacja ABC</h2>
-		<p>Melodia zapisana w notacji ABC między <code>{start_of_abc}</code> a <code>{end_of_abc}</code> jest rysowana jako nuty na stronie piosenki i w jej PDF-ie.</p>
+		<h2 id="abc">Nuty</h2>
+		<p>Melodia w notacji ABC jest rysowana jako nuty i transponowana razem z piosenką.</p>
 		<pre translate="no" dir="ltr"><code>{start_of_abc}
 X:1
 M:3/4
@@ -257,16 +244,14 @@ w:Oh, give me a home where the buf-fa-lo roam,
 			</picture></div></div>
 			<figcaption>Melodia narysowana jako nuty, obok tabulatury i tekstu piosenki.</figcaption>
 		</figure>
+
+		<h2 id="references">Dokumentacja</h2>
 		<ul>
-			<li>Melodia jest transponowana razem z piosenką, a jej symbole akordów są pokazywane w wybranym przez ciebie zapisie akordów.</li>
-			<li>Melodia gra w swoim miejscu w <a href="../backing-tracks/#tabs">podkładzie</a> piosenki, a zespół gra pod nią jej symbole akordów.</li>
-			<li>Plik ABC zaimportowany osobno staje się piosenką zawierającą jego melodię.</li>
-		</ul>
-		<h3>Dokumentacja</h3>
-		<ul>
-			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Nauka ABC</a>: samouczki i przykłady z abcnotation.com.</li>
-			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">Standard ABC 2.1</a>: pełna specyfikacja notacji.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_abc/" target="_blank" rel="noopener">ABC w ChordPro</a>: jak umieszcza się melodię w pliku ChordPro.</li>
+			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">Dyrektywy ChordPro</a></li>
+			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Siatki ChordPro</a>, czyli takty, które grają podkłady</li>
+			<li><a href="../backing-format/">Format podkładu</a>, własne linie Campfire dla podkładów</li>
+			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Nauka ABC</a></li>
+			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">Standard ABC 2.1</a></li>
 		</ul>
 	</main>
 

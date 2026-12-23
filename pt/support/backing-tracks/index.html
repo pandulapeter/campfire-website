@@ -70,7 +70,7 @@
 		}(document, location));
 	</script>
 	<title>Bases de acompanhamento – Campfire</title>
-	<meta name="description" content="Como tocar uma banda por baixo de uma música no Campfire: grades de acordes, estilos de acompanhamento, a tela Bases e o mixer.">
+	<meta name="description" content="Toque uma banda por baixo das suas músicas no Campfire: mude o estilo dela, deixe de fora a sua própria parte e escreva os seus próprios estilos.">
 	<link rel="canonical" href="https://campfire-songbook.com/pt/support/backing-tracks/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
@@ -96,7 +96,7 @@
 	<meta property="og:locale" content="pt_BR">
 	<meta property="og:url" content="https://campfire-songbook.com/pt/support/backing-tracks/">
 	<meta property="og:title" content="Bases de acompanhamento – Campfire">
-	<meta property="og:description" content="Como tocar uma banda por baixo de uma música no Campfire: grades de acordes, estilos de acompanhamento, a tela Bases e o mixer.">
+	<meta property="og:description" content="Toque uma banda por baixo das suas músicas no Campfire: mude o estilo dela, deixe de fora a sua própria parte e escreva os seus próprios estilos.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -203,7 +203,7 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Suporte</a></p>
 		<h1>Bases de acompanhamento</h1>
-		<p>O Campfire toca uma banda por baixo dos acordes de uma música, sintetizada no seu dispositivo: bateria, baixo, violão, teclados e pads. Ele precisa dos acordes escritos em uma grade, compasso por compasso, e os toca no estilo de acompanhamento que você escolher. As bases de acompanhamento fazem parte do Campfire 6.0.0 e das versões posteriores.</p>
+		<p>O Campfire pode tocar uma banda por baixo das suas músicas, a partir dos acordes delas. Em <a href="../practice-track/">Faça uma faixa para praticar</a> estão os passos para adicioná-la a uma música. Esta página mostra o que mais você pode fazer com ela.</p>
 		<figure class="shot">
 			<div class="tablet"><div class="frame"><picture class="screen">
 				<source srcset="../../../assets/screenshots/pt/tablet-song-dark.webp?v=da47c837" media="(prefers-color-scheme: dark)">
@@ -212,40 +212,17 @@
 			<figcaption>A introdução é uma grade de acordes, com um botão de tocar ao lado do nome.</figcaption>
 		</figure>
 
-		<h2 id="grid">Adicione uma grade de acordes</h2>
-		<ul>
-			<li><em>Adicionar base</em>, abaixo do nome de uma estrofe ou de um refrão no painel <em>Visual</em> do editor, cria uma grade a partir dos acordes que já estão sobre a letra. A grade fica oculta na música, e as outras seções com os mesmos acordes também são tocadas sobre ela.</li>
-			<li><em>Adicionar base a cada seção</em>, que aparece ali enquanto a música tem acordes e nenhuma grade, faz isso para a música inteira de uma vez.</li>
-			<li>Uma música com acordes e sem base também se abre com um cartão que oferece uma: <em>Abrir no editor</em> adiciona uma base a cada seção, para você revisar e salvar. <em>Entendi</em> tira o cartão de todas as músicas.</li>
-			<li><em>Compassos</em>, no menu <em>Adicionar</em> do mesmo painel, começa uma grade vazia para preencher compasso por compasso.</li>
-			<li>No painel <em>Texto</em>, uma grade é digitada assim:</li>
-		</ul>
-		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
-|: G . . . | C . . . | G . . . | D . . . :|
-{end_of_grid}</code></pre>
-		<p>As células de um compasso o dividem em partes iguais, um <code>.</code> faz o acorde anterior continuar, e <code>|:</code> e <code>:|</code> repetem o que está entre eles. A <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">referência de grades do ChordPro</a> traz o resto.</p>
+		<h2 id="style">Mude o estilo</h2>
+		<p>No painel <em>Visual</em> do editor, toque no nome do estilo ao lado do botão de tocar de uma seção. Escolha um dos 22 estilos incluídos, um que você salvou ou um de outra música. Cada seção pode ter o seu.</p>
 
-		<h2 id="play">Toque a grade</h2>
-		<p>Toque no botão de tocar ao lado do nome de uma seção na tela da música. A banda entra a partir dessa seção e segue até o fim da música, o compasso que está tocando se acende e a página acompanha. Enquanto nenhum compasso tiver um acorde, não há nada para tocar, e o app avisa.</p>
-
-		<h2 id="style">Escolha um estilo de acompanhamento</h2>
-		<p>No painel <em>Visual</em> do editor, o nome ao lado do botão de tocar de uma seção é o estilo de acompanhamento dela. Escolha-o para ver os estilos de acompanhamento da música: escolha um para a seção, ou abra um com <em>Editar estilo</em> para mudá-lo em uma janela, onde uma base que já está tocando continua com ele a partir da próxima barra de compasso. <em>Novo estilo</em> começa um <em>Do zero</em> ou a partir de um ponto de partida:</p>
-		<ul>
-			<li><em>Incluídos</em>: 22 estilos em 4/4, 3/4 e 6/8, do boom-chuck e do bluegrass ao reggae, ao swing e à bossa nova.</li>
-			<li><em>Seus</em>: os estilos que você salvou na tela Bases. O menu de uma linha renomeia ou exclui um deles; as músicas que o tocam ficam com a sua própria cópia.</li>
-			<li><em>De músicas</em>: os estilos das outras músicas da sua biblioteca.</li>
-		</ul>
-		<p>Uma seção sem estilo próprio toca o da música, e uma música sem nenhum toca o estilo automático da sua fórmula de compasso, chamado <em>Automático</em> no editor.</p>
-
-		<h2 id="sung">Toque uma estrofe sobre uma grade</h2>
-		<p>Uma estrofe ou um refrão ganha uma base ao ser tocado sobre os compassos de uma grade: eles tocam no lugar da seção, e os acordes sobre a letra se acendem à medida que são ouvidos. No painel <em>Visual</em> do editor, <em>Adicionar base</em> usa os compassos que têm os acordes da seção. Quando há mais de uma opção, mostra uma lista com eles, seguidos de <em>Compassos novos com os acordes desta seção</em> e dos compassos com acordes parecidos. O lápis ao lado do nome da seção abre a janela dela, que muda em <em>Tocada sobre</em> os compassos sobre os quais ela é tocada e quantas vezes eles tocam, e a etiqueta ao lado do botão de tocar escolhe o estilo dela.</p>
-		<p>Desative <em>Mostrar na música</em> em uma grade para manter os compassos dela ocultos. Aí eles só tocam sob as seções tocadas sobre eles.</p>
+		<h2 id="mixer">Deixe de fora a sua própria parte</h2>
+		<p>Em <em>Ajustes → Bases</em> há um interruptor e um volume para cada instrumento, além da contagem.</p>
 
 		<h2 id="tabs">Tablaturas e partituras</h2>
-		<p>Uma tablatura toca uma vez no seu lugar na música, com as notas como foram escritas, no próprio instrumento e na própria afinação, e a banda toca por baixo no estilo da música. No painel <em>Visual</em> do editor, o chip de estilo no cabeçalho dela escolhe outro estilo, ou nenhum, e <em>Não tocada na música</em> a deixa de fora da ordem da música: então ela só toca pelo próprio botão de tocar, em loop. Uma melodia escrita em partitura toca do mesmo jeito sobre a banda no lugar dela. Uma estrofe ou um refrão pode ser cantado sobre uma tablatura ou uma melodia, como sobre uma grade.</p>
+		<p>Elas também tocam, no seu lugar na música, com a banda por baixo. Para deixar uma tablatura de fora, escolha <em>Não tocada na música</em> no painel <em>Visual</em> do editor.</p>
 
-		<h2 id="backing-screen">A tela Bases</h2>
-		<p>A tela Bases serve para escrever um estilo de acompanhamento e experimentar acordes sem uma música. Ela toca em loop enquanto você edita, e cada mudança é ouvida a partir do tempo seguinte.</p>
+		<h2 id="backing-screen">Escreva um estilo seu</h2>
+		<p>Na tela <em>Bases</em>, toque nos passos de cada instrumento enquanto a banda toca em loop. <em>Salvar como novo estilo…</em> guarda o estilo para as suas músicas.</p>
 		<figure class="shot">
 			<div class="tablet"><div class="frame"><picture class="screen">
 				<source srcset="../../../assets/screenshots/pt/tablet-backing-dark.webp?v=a56ade7f" media="(prefers-color-scheme: dark)">
@@ -253,20 +230,8 @@
 			</picture></div></div>
 			<figcaption>Um estilo em uma grade de passos, acima da tabela de acordes que ele toca.</figcaption>
 		</figure>
-		<ul>
-			<li>Cada linha da grade de passos é uma faixa, com o seu instrumento, <em>Silenciar</em>, <em>Solo</em> e <em>Nível</em>.</li>
-			<li>Escolha um valor na barra acima da grade, e um toque o escreve em um passo; um segundo toque o transforma de novo em pausa. Um toque longo ou um clique com o botão direito escolhe qualquer valor para um passo: uma pausa, uma batida, um acento, uma nota do acorde (a fundamental, da segunda à sétima, ou a oitava), o acorde inteiro tocado ou sustentado, ou uma sustentação.</li>
-			<li><em>Passos</em>, em uma faixa, coloca o valor dela em cada passo ou em cada tempo, ou limpa todos os passos.</li>
-			<li>Um padrão tem de 1 a 8 compassos de semínimas, colcheias, tercinas ou semicolcheias, retos ou com swing.</li>
-			<li>A tabela de acordes é uma lista de seções com nome, feitas de compassos, todas tocadas no estilo que está acima. <em>Substituir…</em> pega uma progressão de acordes comum, como o blues de 12 compassos, ou a tabela de acordes de uma música da sua biblioteca, com as seções que você marcar; uma em outra fórmula de compasso aparece na lista, mas só pode ser usada depois que você mudar a fórmula de compasso.</li>
-			<li><em>Salvar como novo estilo…</em> guarda o estilo na sua biblioteca, e <em>Salvar como música…</em> começa uma música a partir dele. O modo <em>Somente leitura</em> os esconde.</li>
-		</ul>
 
-		<h2 id="mixer">O mixer</h2>
-		<p>A aba <em>Bases</em> dos ajustes tem um interruptor e um volume para a bateria, o baixo, as cordas dedilhadas, o pad, os teclados, as tablaturas e a melodia, então você pode deixar de fora a parte que você mesmo toca. Ela também define a contagem e a frequência de referência em que a banda está afinada, a mesma do afinador. O mixer é guardado em cada dispositivo.</p>
-
-		<h2 id="storage">No arquivo da música</h2>
-		<p>Uma base é salva no arquivo da música, então ela é sincronizada, exportada e compartilhada com a música, e os outros apps de ChordPro a ignoram. A <a href="../backing-format/">referência do formato das bases</a> descreve cada linha.</p>
+		<p>Uma base é salva no arquivo da música, e os outros apps de ChordPro a ignoram. A <a href="../backing-format/">referência do formato das bases</a> descreve como ela é escrita.</p>
 	</main>
 
 	<footer class="site-footer">

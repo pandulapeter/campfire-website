@@ -408,7 +408,6 @@ section > .lead { max-width: none; text-wrap: wrap; }
 .document .contact .button.tonal { background: var(--background); }
 
 /* A guide to one task gives its answer first, above the steps. */
-.document .answer { margin: 0 0 32px; padding: 20px 24px; border-radius: 20px; background: var(--container); color: var(--on-background); font-size: 18px; }
 
 /* The help pages under support: the cards that lead to them and to the questions, a link back above each page's
    heading, a screenshot in its device, and what a reference is made of. A song's text and its directives read from the
@@ -427,6 +426,13 @@ section > .lead { max-width: none; text-wrap: wrap; }
 .document .crumb a::before { content: "← "; content: "← " / ""; }
 [dir="rtl"] .document .crumb a::before { content: "→ "; content: "→ " / ""; }
 .document .shot { margin: 32px 0; }
+/* A guide: a few short steps beside the one picture of the screen they lead to, or over it on a narrow screen. */
+.document .quick { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 24px 40px; align-items: start; margin-bottom: 40px; }
+.document .quick ol { margin: 0 0 24px; padding-inline-start: 24px; font-size: 18px; }
+.document .quick li { margin-bottom: 14px; color: var(--on-background); }
+.document .quick p { font-size: 15px; }
+.document .quick img { display: block; width: 100%; height: auto; border-radius: 16px; border: 1px solid var(--outline-variant); }
+@media (max-width: 640px) { .document .quick { grid-template-columns: minmax(0, 320px); } }
 .document .shot figcaption { margin-top: 14px; font-size: 14px; color: var(--muted); text-align: center; }
 .document :is(p, li, td) code { padding: 1px 5px; border-radius: 6px; background: var(--container); color: var(--on-background); overflow-wrap: anywhere; }
 .document a code { color: inherit; }

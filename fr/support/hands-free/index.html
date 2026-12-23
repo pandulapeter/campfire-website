@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Lire paroles et accords les mains libres – Campfire</title>
-	<meta name="description" content="Tourne les pages avec une pédale Bluetooth ou laisse la chanson défiler toute seule : l’installation, le mode de la pédale et la bonne vitesse.">
+	<title>Lire les mains libres – Campfire</title>
+	<meta name="description" content="Laisse une chanson défiler toute seule, ou tourne ses pages avec une pédale.">
 	<link rel="canonical" href="https://campfire-songbook.com/fr/support/hands-free/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/hands-free/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/hands-free/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="fr_FR">
 	<meta property="og:url" content="https://campfire-songbook.com/fr/support/hands-free/">
-	<meta property="og:title" content="Lire paroles et accords les mains libres – Campfire">
-	<meta property="og:description" content="Tourne les pages avec une pédale Bluetooth ou laisse la chanson défiler toute seule : l’installation, le mode de la pédale et la bonne vitesse.">
+	<meta property="og:title" content="Lire les mains libres – Campfire">
+	<meta property="og:description" content="Laisse une chanson défiler toute seule, ou tourne ses pages avec une pédale.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,56 +202,24 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Assistance</a></p>
-		<h1>Comment lire paroles et accords les mains libres, avec une pédale ou le défilement automatique</h1>
-		<p class="answer">Associe une pédale tourne-page Bluetooth et tourne les pages du pied, ou laisse la chanson défiler toute seule à son rythme. Choisis la pédale si le tempo ou le nombre de refrains change d’un soir à l’autre, et le défilement automatique si tu joues la chanson toujours de la même façon.</p>
-
-		<h2 id="pedal">Avec une pédale</h2>
-		<ol>
-			<li>Mets la pédale en mode d’association et connecte-la dans les réglages Bluetooth de ton appareil. Elle y apparaît comme un clavier.</li>
-			<li>Si la pédale a plusieurs modes, choisis-en un qui envoie les touches fléchées ou Page Up et Page Down. Son mode d’emploi en donne la liste.</li>
-			<li>Dans Campfire, ouvre <em>Réglages → Chanson</em> et mets <em>Mise en page</em> sur <em>Pages</em>. <em>Tourner par</em> détermine si un appui avance d’une page entière ou d’une colonne.</li>
-			<li>Ouvre une chanson et appuie sur la pédale. Dans une setlist, le premier appui après la dernière page montre quelle chanson arrive, et le second l’ouvre. Désactive <em>Confirmer la chanson suivante</em> pour y passer d’un seul appui.</li>
-		</ol>
-		<div class="table"><table>
-			<thead><tr><th>La pédale envoie</th><th>Campfire</th></tr></thead>
-			<tbody>
-				<tr><td>Bas, Droite ou Page Down</td><td>avance d’une page ou d’une colonne</td></tr>
-				<tr><td>Haut, Gauche ou Page Up</td><td>recule d’une page ou d’une colonne</td></tr>
-				<tr><td>Espace</td><td>lance et arrête le défilement, ou la piste d’accompagnement</td></tr>
-			</tbody>
-		</table></div>
-
-		<h2 id="scroll">Avec le défilement automatique</h2>
-		<ol>
-			<li>Dans <em>Réglages → Chanson</em>, mets <em>Mise en page</em> sur <em>Continu</em>.</li>
-			<li>Ouvre une chanson et choisis <em>Lancer le défilement</em>, le triangle qui pointe vers le bas. Une chanson qui tient sur l’écran n’a pas ce bouton. Le haut de la chanson reste d’abord immobile : c’est <em>Pause avant le défilement</em> qui règle cela.</li>
-			<li>Si la chanson te devance ou prend du retard, déplace le curseur vertical qui apparaît pendant le défilement, la <em>Vitesse de défilement</em>. Elle est gardée pour chaque chanson.</li>
-			<li>Dans une setlist, la chanson attend à la fin que tu passes à la suivante, avec une pédale ou en balayant l’écran. La suivante défile alors depuis le début, tant que <em>Défiler à travers la setlist</em> est activé, ce qui est le cas au départ.</li>
-		</ol>
-
-		<h2 id="speed">Trouver la bonne vitesse</h2>
-		<p>Divise la durée de la chanson par son nombre de lignes. Une chanson de 3 minutes et 20 secondes sur 40 lignes demande 200 ÷ 40 = 5 secondes par ligne. Dans Campfire, écris la durée dans la chanson, sous la forme <code>{duration: 3:20}</code> dans le volet <em>Texte</em> de l’éditeur ou sous <em>Durée</em> dans <em>Modifier les infos</em>, et le milieu du curseur correspond à ce rythme. Sans durée, Campfire compte deux mesures par ligne au tempo de la chanson : 4 secondes en 4/4 à 120 battements par minute.</p>
-
-		<h2 id="stage">Avant de monter sur scène</h2>
-		<ul>
-			<li>Agrandis le texte jusqu’à bien le lire de l’endroit où tu joues, puis compte les changements de page. Deux colonnes sur une tablette à l’horizontale en évitent souvent un.</li>
-			<li>Charge la pédale, et associe-la avant que la salle ne se remplisse d’autres appareils Bluetooth.</li>
-			<li>Active <em>Lecture seule</em> dans <em>Réglages → Général</em>, pour qu’une fausse manip ne puisse pas modifier une chanson.</li>
-		</ul>
-
-		<div class="contact">
-			<h2>Essaie avec une de tes chansons</h2>
-			<p>Campfire est gratuit sur Android, iOS, iPadOS, macOS, Windows et Linux, et il fonctionne dans le navigateur sans rien installer.</p>
-			<div class="actions">
-				<a class="button for-desktop" href="../../../app/" target="_blank" rel="noopener">Ouvrir dans le navigateur</a>
-				<a class="button tonal for-desktop" href="../../#download" data-native data-native-label>Télécharger</a>
-				<a class="button for-mobile" href="../../#download" data-native data-native-label>Télécharger l’app</a>
-				<a class="button tonal for-mobile" href="../../../app/" target="_blank" rel="noopener">Ouvrir dans le navigateur</a>
+		<h1>Lire les mains libres</h1>
+		<div class="quick">
+			<div>
+				<ol>
+					<li>Dans <em>Réglages → Chanson</em>, mets <em>Mise en page</em> sur <em>Continu</em>.</li>
+					<li>Ouvre une chanson et touche le triangle qui pointe vers le bas.</li>
+					<li>Règle la vitesse avec le curseur. Chaque chanson retient la sienne.</li>
+				</ol>
+				<p>Une pédale tourne-page Bluetooth fonctionne aussi : connecte-la à ton appareil et appuie dessus pour avancer dans la chanson.</p>
 			</div>
+			<picture>
+				<source srcset="../../../assets/screenshots/fr/guide-hands-free-dark.webp?v=ca9280e1" media="(prefers-color-scheme: dark)">
+				<img src="../../../assets/screenshots/fr/guide-hands-free-light.webp?v=9dba3e7f" width="720" height="1080" alt="Une chanson qui défile toute seule, avec un curseur pour sa vitesse.">
+			</picture>
 		</div>
 		<nav class="guides" aria-label="Guides">
-			<a href="../share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Envoyer une setlist</strong> Préparer un set et le partager avec le groupe.</span></a>
-			<a href="../practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Créer une piste pour s’exercer</strong> À partir des accords d’une chanson, à ton propre tempo.</span></a>
+			<a href="../share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Envoyer une setlist</strong> Un seul lien pour tout le groupe.</span></a>
+			<a href="../practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Créer une piste pour s’exercer</strong> Un groupe qui joue les accords de ta chanson.</span></a>
 		</nav>
 	</main>
 

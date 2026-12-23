@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -203,10 +203,10 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Ondersteuning</a></p>
 		<h1>Nummerbestanden</h1>
-		<p>Elk nummer in Campfire is een bestand met platte tekst in het <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>-formaat, dat veel andere songboek-apps ook lezen. De weergave <em>Tekst</em> van de editor toont het bestand zoals het is, en de weergave <em>Visueel</em> bewerkt hetzelfde bestand zonder dat je er iets van met de hand schrijft. Deze pagina laat zien wat een bestand bevat en linkt naar de volledige naslag.</p>
+		<p>Elk nummer is een bestand met platte tekst in het <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>-formaat, dat veel andere songboek-apps ook lezen. Je hoeft er nooit een met de hand te schrijven, maar het kan wel, in de weergave <em>Tekst</em> van de editor.</p>
 
 		<h2 id="chordpro">ChordPro</h2>
-		<p>Akkoorden staan tussen vierkante haken voor de lettergreep waarop ze worden gespeeld, en regels tussen accolades, directieven genoemd, zeggen al het andere: de gegevens van het nummer, waar een couplet of een refrein begint en eindigt, en wat een opmerking is.</p>
+		<p>Akkoorden staan tussen vierkante haken voor hun lettergreep. Regels tussen accolades bevatten de gegevens van het nummer en markeren de secties.</p>
 		<pre translate="no" dir="ltr"><code>{title: Home on the Range}
 {artist: Traditional American}
 {key: G}
@@ -225,23 +225,10 @@ Where the [G/B]deer and the [Em]antelope [A7]play [D7]
 {end_of_chorus}
 
 {chorus}</code></pre>
-		<ul>
-			<li>Campfire leest een bestand zoals de ChordPro-standaard dat doet, en de editor markeert de regels die hij niet kan begrijpen.</li>
-			<li>Akkoorden worden in het bestand als letters geschreven. Duits, Latijns, Nashville-cijfers, Romeinse cijfers en Sargam zijn manieren om ze te tonen, en veranderen het bestand nooit.</li>
-			<li>Een directief of een sectie voor één instrument, zoals <code>{capo-guitar: 5}</code> of <code>{start_of_verse-ukulele}</code>, wordt alleen getoond aan wie dat instrument in Campfire heeft gekozen, en het bestand bewaart ze allemaal.</li>
-			<li>Bestanden eindigen op <em>.cho</em>. Campfire importeert ook <em>.chopro</em>, <em>.chordpro</em>, <em>.crd</em>, <em>.chord</em> en <em>.pro</em>.</li>
-		</ul>
-		<h3>Naslag</h3>
-		<ul>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">ChordPro-directieven</a>: elk directief van de standaard, van de gegevens van het nummer tot secties, opmerkingen en akkoordgrepen.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/#conditional-directives" target="_blank" rel="noopener">Voorwaardelijke ChordPro-directieven</a>: directieven en secties voor één instrument.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-chords/" target="_blank" rel="noopener">ChordPro-akkoorden</a>: hoe akkoordnamen worden geschreven en gelezen.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">ChordPro-rasters</a>: akkoorden die maat voor maat zijn geschreven, en die de begeleidingstracks van Campfire spelen.</li>
-			<li><a href="../backing-format/">Begeleidingsformaat</a>: de eigen directieven van Campfire voor begeleidingstracks, die andere ChordPro-apps negeren.</li>
-		</ul>
+		<p>Geldt iets maar voor één instrument, zet dan de naam erachter: <code>{capo-guitar: 5}</code> of <code>{start_of_verse-ukulele}</code>.</p>
 
-		<h2 id="abc">ABC-notatie</h2>
-		<p>Een melodie die in ABC-notatie tussen <code>{start_of_abc}</code> en <code>{end_of_abc}</code> is geschreven, wordt als bladmuziek getekend op de pagina van het nummer en in de pdf ervan.</p>
+		<h2 id="abc">Bladmuziek</h2>
+		<p>Een melodie in ABC-notatie wordt als bladmuziek getekend, en met het nummer getransponeerd.</p>
 		<pre translate="no" dir="ltr"><code>{start_of_abc}
 X:1
 M:3/4
@@ -257,16 +244,14 @@ w:Oh, give me a home where the buf-fa-lo roam,
 			</picture></div></div>
 			<figcaption>Een melodie getekend als bladmuziek, naast de tab en de songtekst van het nummer.</figcaption>
 		</figure>
+
+		<h2 id="references">Naslag</h2>
 		<ul>
-			<li>De melodie wordt met het nummer mee getransponeerd, en de akkoordsymbolen worden getoond in de akkoordnotatie die je hebt gekozen.</li>
-			<li>De melodie klinkt op haar plek in de <a href="../backing-tracks/#tabs">begeleiding</a> van het nummer, met de band onder de akkoordsymbolen.</li>
-			<li>Een ABC-bestand dat los wordt geïmporteerd, wordt een nummer dat de melodie bevat.</li>
-		</ul>
-		<h3>Naslag</h3>
-		<ul>
-			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">ABC leren</a>: handleidingen en voorbeelden van abcnotation.com.</li>
-			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">De ABC-standaard 2.1</a>: de volledige specificatie van de notatie.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_abc/" target="_blank" rel="noopener">ABC in ChordPro</a>: hoe een melodie in een ChordPro-bestand wordt geplaatst.</li>
+			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">ChordPro-directieven</a></li>
+			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">ChordPro-rasters</a>, de maten die begeleidingstracks spelen</li>
+			<li><a href="../backing-format/">Begeleidingsformaat</a>, de eigen regels van Campfire voor begeleidingstracks</li>
+			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">ABC leren</a></li>
+			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">De ABC-standaard 2.1</a></li>
 		</ul>
 	</main>
 

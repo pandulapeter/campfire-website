@@ -70,7 +70,7 @@
 		}(document, location));
 	</script>
 	<title>Podkłady – Campfire</title>
-	<meta name="description" content="Jak grać piosenkę z zespołem w tle w Campfire: siatki akordów, style podkładu, ekran Podkład i mikser.">
+	<meta name="description" content="Graj piosenki z zespołem w tle w Campfire: zmień jego styl, pomiń własną partię i pisz własne style.">
 	<link rel="canonical" href="https://campfire-songbook.com/pl/support/backing-tracks/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
@@ -96,7 +96,7 @@
 	<meta property="og:locale" content="pl_PL">
 	<meta property="og:url" content="https://campfire-songbook.com/pl/support/backing-tracks/">
 	<meta property="og:title" content="Podkłady – Campfire">
-	<meta property="og:description" content="Jak grać piosenkę z zespołem w tle w Campfire: siatki akordów, style podkładu, ekran Podkład i mikser.">
+	<meta property="og:description" content="Graj piosenki z zespołem w tle w Campfire: zmień jego styl, pomiń własną partię i pisz własne style.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -203,7 +203,7 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Pomoc</a></p>
 		<h1>Podkłady</h1>
-		<p>W Campfire do akordów piosenki gra zespół, syntezowany na twoim urządzeniu: perkusja, bas, gitara, klawisze i pady. Potrzebuje on akordów zapisanych w siatce, takt po takcie, i gra je w wybranym przez ciebie stylu podkładu. Podkłady są częścią Campfire 6.0.0 i nowszych wersji.</p>
+		<p>W Campfire w tle twoich piosenek może grać zespół, według ich własnych akordów. Jak dodać go do piosenki, pokazuje przewodnik <a href="../practice-track/">Zrób podkład do ćwiczeń</a>. Ta strona mówi, co jeszcze można z nim zrobić.</p>
 		<figure class="shot">
 			<div class="tablet"><div class="frame"><picture class="screen">
 				<source srcset="../../../assets/screenshots/pl/tablet-song-dark.webp?v=5fa474ac" media="(prefers-color-scheme: dark)">
@@ -212,40 +212,17 @@
 			<figcaption>Intro to siatka akordów, z przyciskiem odtwarzania obok nazwy.</figcaption>
 		</figure>
 
-		<h2 id="grid">Dodaj siatkę akordów</h2>
-		<ul>
-			<li><em>Dodaj podkład</em>, pod nazwą zwrotki lub refrenu w widoku <em>Wizualnie</em> edytora, tworzy siatkę z akordów, które już są nad tekstem. Siatka pozostaje ukryta w piosence, a inne sekcje z tymi samymi akordami też są na niej grane.</li>
-			<li><em>Dodaj podkład do każdej sekcji</em>, dostępne tam, dopóki piosenka ma akordy, ale nie ma siatki, robi to od razu dla całej piosenki.</li>
-			<li>Piosenka z akordami, ale bez podkładu, otwiera się też z kartą, która go proponuje: <em>Otwórz w edytorze</em> dodaje podkład do każdej sekcji, do przejrzenia i zapisania. <em>Rozumiem</em> ukrywa kartę we wszystkich piosenkach.</li>
-			<li><em>Takty</em>, w menu <em>Dodaj</em> tego samego widoku, zaczyna pustą siatkę do wypełnienia takt po takcie.</li>
-			<li>W widoku <em>Tekst</em> siatkę wpisuje się tak:</li>
-		</ul>
-		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
-|: G . . . | C . . . | G . . . | D . . . :|
-{end_of_grid}</code></pre>
-		<p>Komórki taktu dzielą go równo, <code>.</code> przedłuża poprzedni akord, a <code>|:</code> i <code>:|</code> powtarzają to, co jest między nimi. Resztę znajdziesz w <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">opisie siatek ChordPro</a>.</p>
+		<h2 id="style">Zmień styl</h2>
+		<p>W widoku <em>Wizualnie</em> edytora stuknij nazwę stylu obok przycisku odtwarzania sekcji. Wybierz jeden z 22 wbudowanych stylów, własny zapisany albo styl z innej piosenki. Każda sekcja może mieć własny.</p>
 
-		<h2 id="play">Odtwórz ją</h2>
-		<p>Stuknij przycisk odtwarzania obok nazwy sekcji na ekranie piosenki. Zespół wchodzi od tej sekcji i gra do końca piosenki, grany takt jest podświetlony, a strona podąża za muzyką. Dopóki żaden takt nie zawiera akordu, nie ma czego grać, i aplikacja o tym mówi.</p>
-
-		<h2 id="style">Wybierz styl podkładu</h2>
-		<p>W widoku <em>Wizualnie</em> edytora nazwa obok przycisku odtwarzania sekcji to jej styl podkładu. Wybierz ją, żeby zobaczyć style podkładu piosenki: wybierz jeden dla sekcji albo otwórz któryś przez <em>Edytuj styl</em>, żeby zmienić go w panelu, gdzie grający już podkład gra dalej ze zmianami od następnej kreski taktowej. <em>Nowy styl</em> zaczyna styl <em>Od zera</em> albo od punktu wyjścia:</p>
-		<ul>
-			<li><em>Wbudowane</em>: 22 style w 4/4, 3/4 i 6/8, od boom-chuck i bluegrassu po reggae, swing i bossa novę.</li>
-			<li><em>Twoje</em>: style zapisane przez ciebie na ekranie Podkład. Menu przy wierszu zmienia nazwę stylu albo go usuwa; piosenki, które go grają, zachowują własną kopię.</li>
-			<li><em>Z piosenek</em>: style innych piosenek z twojej biblioteki.</li>
-		</ul>
-		<p>Sekcja bez własnego stylu gra styl piosenki, a piosenka bez stylu gra automatyczny styl swojego metrum, nazwany w edytorze <em>Automatyczny</em>.</p>
-
-		<h2 id="sung">Zagraj zwrotkę na siatce</h2>
-		<p>Zwrotka lub refren dostają podkład, gdy są grane na taktach siatki: grają one w miejscu sekcji, a akordy nad tekstem podświetlają się, gdy je słychać. W widoku <em>Wizualnie</em> edytora <em>Dodaj podkład</em> bierze takty, które zawierają akordy sekcji. Gdy jest z czego wybierać, pokazuje ich listę, a po nich <em>Nowe takty z akordów tej sekcji</em> i takty z podobnymi akordami. Ołówek obok nazwy sekcji otwiera jej panel, w którym zmienisz w <em>Grana na</em> takty, na których jest grana, i to, ile razy grają, a etykieta obok jej przycisku odtwarzania wybiera jej styl.</p>
-		<p>Wyłącz <em>Pokaż w piosence</em> dla siatki, żeby ukryć jej takty. Grają one wtedy tylko pod sekcjami, które są na nich grane.</p>
+		<h2 id="mixer">Pomiń własną partię</h2>
+		<p><em>Ustawienia → Podkład</em> ma przełącznik i głośność dla każdego instrumentu, a także odliczanie.</p>
 
 		<h2 id="tabs">Tabulatury i nuty</h2>
-		<p>Tabulatura brzmi raz w swoim miejscu w piosence, dokładnie tak, jak ją zapisano, na własnym instrumencie i we własnym stroju, a zespół gra pod nią w stylu piosenki. W widoku <em>Wizualnie</em> edytora etykieta stylu w jej nagłówku wybiera inny styl albo żaden, a <em>Nie grana w piosence</em> wyłącza ją z kolejności piosenki: wtedy gra tylko ze swojego przycisku odtwarzania, w pętli. Melodia zapisana nutami gra tak samo, w swoim miejscu, na tle zespołu. Zwrotkę lub refren można śpiewać na tabulaturze lub melodii, tak jak na siatce.</p>
+		<p>Też grają, w swoim miejscu w piosence i na tle zespołu. Żeby pominąć tabulaturę, wybierz <em>Nie grana w piosence</em> w widoku <em>Wizualnie</em> edytora.</p>
 
-		<h2 id="backing-screen">Ekran Podkład</h2>
-		<p>Ekran Podkład służy do pisania stylu podkładu i wypróbowywania akordów bez piosenki. Gra w pętli, gdy edytujesz, a każdą zmianę słychać od następnej miary.</p>
+		<h2 id="backing-screen">Napisz własny styl</h2>
+		<p>Na ekranie <em>Podkład</em> stukaj kroki poszczególnych instrumentów, gdy zespół gra w pętli. <em>Zapisz jako nowy styl…</em> zachowuje styl dla twoich piosenek.</p>
 		<figure class="shot">
 			<div class="tablet"><div class="frame"><picture class="screen">
 				<source srcset="../../../assets/screenshots/pl/tablet-backing-dark.webp?v=f1cffeb8" media="(prefers-color-scheme: dark)">
@@ -253,20 +230,8 @@
 			</picture></div></div>
 			<figcaption>Styl jako siatka kroków, nad akordami, które gra.</figcaption>
 		</figure>
-		<ul>
-			<li>Każdy wiersz siatki kroków to ścieżka, z własnym instrumentem oraz opcjami <em>Wycisz</em>, <em>Solo</em> i <em>Poziom</em>.</li>
-			<li>Wybierz wartość na pasku nad siatką, a stuknięcie wpisze ją w krok; drugie stuknięcie znów zrobi z niego pauzę. Długie naciśnięcie albo kliknięcie prawym przyciskiem wybiera dowolną wartość dla jednego kroku: pauzę, uderzenie, akcent, jedną nutę akordu (prymę, od sekundy do septymy albo oktawę), cały akord uderzony lub trzymany albo przedłużenie.</li>
-			<li><em>Kroki</em> ścieżki wpisują jej wartość na każdym kroku albo na każdej mierze lub czyszczą wszystkie kroki.</li>
-			<li>Wzór ma od 1 do 8 taktów ćwierćnut, ósemek, triol lub szesnastek, równo lub ze swingiem.</li>
-			<li>Akordy to lista nazwanych sekcji z taktami, a wszystkie są grane w stylu powyżej. <em>Zastąp…</em> bierze popularną progresję akordów, na przykład 12-taktowego bluesa, albo akordy piosenki z twojej biblioteki, z zaznaczonych przez ciebie sekcji; te w innym metrum są na liście, ale można je wziąć dopiero po zmianie metrum.</li>
-			<li><em>Zapisz jako nowy styl…</em> zachowuje styl w twojej bibliotece, a <em>Zapisz jako piosenkę…</em> zaczyna od niego piosenkę. Tryb <em>Tylko do odczytu</em> je ukrywa.</li>
-		</ul>
 
-		<h2 id="mixer">Mikser</h2>
-		<p>Karta <em>Podkład</em> w ustawieniach ma przełącznik i głośność dla perkusji, basu, instrumentów szarpanych, padu, klawiszy, tabulatur i melodii, więc możesz pominąć partię, którą grasz samodzielnie. Ustawia się tam też odliczanie i strój wzorcowy, w którym gra zespół, ten sam co w tunerze. Mikser jest zapamiętywany osobno dla każdego urządzenia.</p>
-
-		<h2 id="storage">W pliku piosenki</h2>
-		<p>Podkład jest zapisywany w pliku piosenki, więc jest synchronizowany, eksportowany i udostępniany razem z nią, a inne aplikacje ChordPro go ignorują. <a href="../backing-format/">Opis formatu podkładu</a> omawia każdą linię.</p>
+		<p>Podkład jest zapisywany w pliku piosenki, a inne aplikacje ChordPro go ignorują. Jak się go pisze, wyjaśnia <a href="../backing-format/">opis formatu podkładu</a>.</p>
 	</main>
 
 	<footer class="site-footer">

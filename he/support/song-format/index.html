@@ -108,7 +108,7 @@
 	<link rel="preload" href="../../../assets/fonts/inter_bold_hebrew.woff2?v=c1720b7d" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular_hebrew.woff2?v=b9ededb2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -205,10 +205,10 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">תמיכה</a></p>
 		<h1>קובצי שירים</h1>
-		<p>כל שיר ב־Campfire הוא קובץ טקסט רגיל בפורמט <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>, שגם הרבה אפליקציות שירון אחרות קוראות. התצוגה <em>טקסט</em> של העורך מציגה את הקובץ כמו שהוא, והתצוגה <em>חזותי</em> עורכת את אותו קובץ בלי לכתוב שום דבר ממנו ביד. הדף הזה מראה מה יש בקובץ ומקשר למדריכי העזר המלאים.</p>
+		<p>כל שיר הוא קובץ טקסט רגיל בפורמט <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>, שגם הרבה אפליקציות שירון אחרות קוראות. אף פעם לא חייבים לכתוב אותו ביד, אבל אפשר, בתצוגה <em>טקסט</em> של העורך.</p>
 
 		<h2 id="chordpro">ChordPro</h2>
-		<p>אקורדים נכתבים בסוגריים מרובעים לפני ההברה שעליה מנגנים אותם, ושורות בסוגריים מסולסלים, שנקראות הנחיות, אומרות את כל השאר: את פרטי השיר, איפה בית או פזמון מתחילים ונגמרים, ומהי הערה.</p>
+		<p>אקורדים נכתבים בסוגריים מרובעים לפני ההברה שלהם. שורות בסוגריים מסולסלים מכילות את פרטי השיר ומסמנות את הקטעים שלו.</p>
 		<pre translate="no" dir="ltr"><code>{title: Home on the Range}
 {artist: Traditional American}
 {key: G}
@@ -227,23 +227,10 @@ Where the [G/B]deer and the [Em]antelope [A7]play [D7]
 {end_of_chorus}
 
 {chorus}</code></pre>
-		<ul>
-			<li>Campfire קורא קובץ כמו שתקן ChordPro קובע, והעורך מסמן את השורות שהוא לא מצליח להבין.</li>
-			<li>אקורדים נכתבים בקובץ כאותיות. כתיב גרמני, כתיב לטיני, מספרי נאשוויל, ספרות רומיות ו־Sargam הם דרכים להציג אותם, והם אף פעם לא משנים את הקובץ.</li>
-			<li>הנחיה או קטע שנכתבו לכלי אחד, כמו <code>{capo-guitar: 5}</code> או <code>{start_of_verse-ukulele}</code>, מוצגים רק למי שבחרו בכלי הזה ב־Campfire, והקובץ שומר את כולם.</li>
-			<li>הסיומת של הקבצים היא <em>.cho</em>. אפשר לייבא ל־Campfire גם קובצי <em>.chopro</em>, <em>.chordpro</em>, <em>.crd</em>, <em>.chord</em> ו־<em>.pro</em>.</li>
-		</ul>
-		<h3>מדריכי עזר</h3>
-		<ul>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">ההנחיות של ChordPro</a>: כל הנחיות התקן, מפרטי השיר ועד קטעים, הערות וצורות אקורדים.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/#conditional-directives" target="_blank" rel="noopener">ההנחיות המותנות של ChordPro</a>: הנחיות וקטעים שנכתבו לכלי אחד.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-chords/" target="_blank" rel="noopener">אקורדים ב־ChordPro</a>: איך שמות אקורדים נכתבים ונקראים.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">גרידים ב־ChordPro</a>: אקורדים שכתובים תיבה אחר תיבה, שרצועות הליווי של Campfire מנגנות.</li>
-			<li><a href="../backing-format/">פורמט הליווי</a>: ההנחיות של Campfire עצמו לרצועות ליווי, שאפליקציות ChordPro אחרות מתעלמות מהן.</li>
-		</ul>
+		<p>לכלי אחד בלבד, הוסיפו את שמו: <code>{capo-guitar: 5}</code> או <code>{start_of_verse-ukulele}</code>.</p>
 
-		<h2 id="abc">כתיב ABC</h2>
-		<p>מנגינה שכתובה בכתיב ABC בין <code>{start_of_abc}</code> ל־<code>{end_of_abc}</code> מצוירת כתווים בעמוד של השיר וב־PDF שלו.</p>
+		<h2 id="abc">תווים</h2>
+		<p>מנגינה בכתיב ABC מצוירת כתווים, ומשנה טונליות יחד עם השיר.</p>
 		<pre translate="no" dir="ltr"><code>{start_of_abc}
 X:1
 M:3/4
@@ -259,16 +246,14 @@ w:Oh, give me a home where the buf-fa-lo roam,
 			</picture></div></div>
 			<figcaption>מנגינה מצוירת כתווים, ליד הטאב והמילים של השיר.</figcaption>
 		</figure>
+
+		<h2 id="references">מדריכי עזר</h2>
 		<ul>
-			<li>המנגינה עוברת טונליות יחד עם השיר, וסימני האקורדים שלה מוצגים בכתיב האקורדים שבחרתם.</li>
-			<li>המנגינה מתנגנת במקומה ב<a href="../backing-tracks/#tabs">ליווי</a> של השיר, והלהקה מתחת לסימני האקורדים שלה.</li>
-			<li>קובץ ABC שמיובא לבדו הופך לשיר שמכיל את המנגינה שלו.</li>
-		</ul>
-		<h3>מדריכי עזר</h3>
-		<ul>
-			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">לימוד ABC</a>: מדריכים ודוגמאות מהאתר abcnotation.com.</li>
-			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">תקן ABC 2.1</a>: המפרט המלא של הכתיב.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_abc/" target="_blank" rel="noopener">ABC בתוך ChordPro</a>: איך מנגינה משולבת בקובץ ChordPro.</li>
+			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">הנחיות ChordPro</a></li>
+			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">גרידים ב־ChordPro</a>, התיבות שרצועות הליווי מנגנות</li>
+			<li><a href="../backing-format/">פורמט הליווי</a>, השורות של Campfire עצמו לרצועות ליווי</li>
+			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">לימוד ABC</a></li>
+			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">תקן ABC 2.1</a></li>
 		</ul>
 	</main>
 

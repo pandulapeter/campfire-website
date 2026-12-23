@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Liedtexte und Akkorde freihändig lesen – Campfire</title>
-	<meta name="description" content="Blättere mit einem Bluetooth-Pedal um oder lass den Song von selbst scrollen: wie du beides einrichtest, welcher Pedalmodus der richtige ist und wie du das Tempo findest.">
+	<title>Freihändig lesen – Campfire</title>
+	<meta name="description" content="Lass einen Song von selbst scrollen oder blättere mit einem Pedal um.">
 	<link rel="canonical" href="https://campfire-songbook.com/de/support/hands-free/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/hands-free/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/hands-free/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="de_DE">
 	<meta property="og:url" content="https://campfire-songbook.com/de/support/hands-free/">
-	<meta property="og:title" content="Liedtexte und Akkorde freihändig lesen – Campfire">
-	<meta property="og:description" content="Blättere mit einem Bluetooth-Pedal um oder lass den Song von selbst scrollen: wie du beides einrichtest, welcher Pedalmodus der richtige ist und wie du das Tempo findest.">
+	<meta property="og:title" content="Freihändig lesen – Campfire">
+	<meta property="og:description" content="Lass einen Song von selbst scrollen oder blättere mit einem Pedal um.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,56 +202,24 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Support</a></p>
-		<h1>So liest du Liedtexte und Akkorde freihändig, mit Pedal oder Auto-Scroll</h1>
-		<p class="answer">Kopple ein Bluetooth-Pedal und blättere mit dem Fuß um, oder lass den Song in seinem eigenen Tempo von selbst scrollen. Nimm das Pedal, wenn das Tempo oder die Zahl der Refrains von Abend zu Abend wechselt, und das Scrollen, wenn du den Song immer gleich spielst.</p>
-
-		<h2 id="pedal">Mit einem Pedal</h2>
-		<ol>
-			<li>Schalte das Pedal in den Kopplungsmodus und verbinde es in den Bluetooth-Einstellungen deines Geräts. Es erscheint dort als Tastatur.</li>
-			<li>Hat das Pedal mehrere Modi, wähle einen, der die Pfeiltasten oder Bild auf und Bild ab sendet. Sie stehen in seiner Anleitung.</li>
-			<li>Öffne in Campfire <em>Einstellungen → Song</em> und stell <em>Layout</em> auf <em>Seiten</em>. <em>Umblättern</em> legt fest, ob ein Tritt eine ganze Seite oder eine Spalte weitergeht.</li>
-			<li>Öffne einen Song und tritt auf das Pedal. In einer Setlist zeigt der erste Tritt nach der letzten Seite, welcher Song als Nächstes kommt, und der zweite öffnet ihn. Schalte <em>Nächsten Song bestätigen</em> aus, um mit einem einzigen Tritt weiterzugehen.</li>
-		</ol>
-		<div class="table"><table>
-			<thead><tr><th>Das Pedal sendet</th><th>Campfire</th></tr></thead>
-			<tbody>
-				<tr><td>Pfeil nach unten, Pfeil nach rechts oder Bild ab</td><td>geht eine Seite oder Spalte weiter</td></tr>
-				<tr><td>Pfeil nach oben, Pfeil nach links oder Bild auf</td><td>geht eine Seite oder Spalte zurück</td></tr>
-				<tr><td>Leertaste</td><td>startet und stoppt das Scrollen oder die Begleitspur</td></tr>
-			</tbody>
-		</table></div>
-
-		<h2 id="scroll">Mit Auto-Scroll</h2>
-		<ol>
-			<li>Öffne <em>Einstellungen → Song</em> und stell <em>Layout</em> auf <em>Fortlaufend</em>.</li>
-			<li>Öffne einen Song und wähle <em>Scrollen starten</em>, das Dreieck, das nach unten zeigt. Passt ein Song ganz auf den Bildschirm, gibt es diese Taste nicht. Der Anfang des Songs bleibt zuerst stehen: Wie lange, legt <em>Vorlauf vor dem Scrollen</em> fest.</li>
-			<li>Läuft dir der Song davon oder hinkt er hinterher, verschieb den senkrechten Regler, der beim Scrollen erscheint: das <em>Scroll-Tempo</em>. Es wird für jeden Song gemerkt.</li>
-			<li>In einer Setlist wartet der Song an seinem Ende, bis du mit dem Pedal oder durch Wischen zum nächsten gehst. Der scrollt dann ab seinem Anfang, solange <em>Durch die ganze Setlist scrollen</em> eingeschaltet ist, wie es voreingestellt ist.</li>
-		</ol>
-
-		<h2 id="speed">Das richtige Tempo finden</h2>
-		<p>Teil die Länge des Songs durch die Zahl seiner Zeilen. Ein Song von 3 Minuten und 20 Sekunden mit 40 Zeilen braucht 200 ÷ 40 = 5 Sekunden pro Zeile. Schreib in Campfire die Länge in den Song, als <code>{duration: 3:20}</code> im Bereich <em>Text</em> des Editors oder unter <em>Details bearbeiten</em> bei <em>Dauer</em>, und die Mitte des Reglers ist genau dieses Tempo. Ohne Länge rechnet Campfire mit zwei Takten pro Zeile im Tempo des Songs: 4 Sekunden bei 120 Schlägen pro Minute im 4/4-Takt.</p>
-
-		<h2 id="stage">Vor dem Auftritt</h2>
-		<ul>
-			<li>Mach die Schrift so groß, dass du sie von deinem Platz aus lesen kannst, und zähl dann, wie oft du umblätterst. Zwei Spalten auf einem quer gehaltenen Tablet sparen oft einmal.</li>
-			<li>Lade das Pedal auf und kopple es, bevor sich der Raum mit anderen Bluetooth-Geräten füllt.</li>
-			<li>Schalte <em>Nur lesen</em> in <em>Einstellungen → Allgemein</em> ein, damit ein versehentliches Tippen keinen Song verändert.</li>
-		</ul>
-
-		<div class="contact">
-			<h2>Probier es mit einem eigenen Song</h2>
-			<p>Campfire ist kostenlos für Android, iOS, iPadOS, macOS, Windows und Linux und läuft auch im Browser, ganz ohne Installation.</p>
-			<div class="actions">
-				<a class="button for-desktop" href="../../../app/" target="_blank" rel="noopener">Im Browser öffnen</a>
-				<a class="button tonal for-desktop" href="../../#download" data-native data-native-label>Download</a>
-				<a class="button for-mobile" href="../../#download" data-native data-native-label>App laden</a>
-				<a class="button tonal for-mobile" href="../../../app/" target="_blank" rel="noopener">Im Browser öffnen</a>
+		<h1>Freihändig lesen</h1>
+		<div class="quick">
+			<div>
+				<ol>
+					<li>Öffne <em>Einstellungen → Song</em> und stell <em>Layout</em> auf <em>Fortlaufend</em>.</li>
+					<li>Öffne einen Song und tippe auf das Dreieck, das nach unten zeigt.</li>
+					<li>Stell das Tempo mit dem Regler ein. Jeder Song merkt sich sein eigenes.</li>
+				</ol>
+				<p>Ein Bluetooth-Pedal zum Umblättern geht auch: Verbinde es mit deinem Gerät und tritt darauf, um dich durch den Song zu bewegen.</p>
 			</div>
+			<picture>
+				<source srcset="../../../assets/screenshots/de/guide-hands-free-dark.webp?v=bb07d867" media="(prefers-color-scheme: dark)">
+				<img src="../../../assets/screenshots/de/guide-hands-free-light.webp?v=86a2b4cf" width="720" height="1080" alt="Ein Song, der von selbst scrollt, mit einem Regler für das Tempo.">
+			</picture>
 		</div>
 		<nav class="guides" aria-label="Anleitungen">
-			<a href="../share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Setlist verschicken</strong> Ein Set zusammenstellen und mit der Band teilen.</span></a>
-			<a href="../practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Übungstrack erstellen</strong> Aus den Akkorden eines Songs, in deinem Tempo.</span></a>
+			<a href="../share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Setlist verschicken</strong> Ein Link für die ganze Band.</span></a>
+			<a href="../practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Übungstrack erstellen</strong> Eine Band, die die Akkorde deines Songs spielt.</span></a>
 		</nav>
 	</main>
 

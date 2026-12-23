@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Cum citești acorduri cu mâinile libere – Campfire</title>
-	<meta name="description" content="Întoarce paginile cu o pedală Bluetooth sau lasă cântecul să se deruleze singur: cum le configurezi, ce mod alegi la pedală și ce viteză e potrivită.">
+	<title>Citește cu mâinile libere – Campfire</title>
+	<meta name="description" content="Lasă un cântec să se deruleze singur sau întoarce-i paginile cu o pedală.">
 	<link rel="canonical" href="https://campfire-songbook.com/ro/support/hands-free/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/hands-free/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/hands-free/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="ro_RO">
 	<meta property="og:url" content="https://campfire-songbook.com/ro/support/hands-free/">
-	<meta property="og:title" content="Cum citești acorduri cu mâinile libere – Campfire">
-	<meta property="og:description" content="Întoarce paginile cu o pedală Bluetooth sau lasă cântecul să se deruleze singur: cum le configurezi, ce mod alegi la pedală și ce viteză e potrivită.">
+	<meta property="og:title" content="Citește cu mâinile libere – Campfire">
+	<meta property="og:description" content="Lasă un cântec să se deruleze singur sau întoarce-i paginile cu o pedală.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,56 +202,24 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Asistență</a></p>
-		<h1>Cum citești versuri și acorduri cu mâinile libere, cu o pedală sau cu derulare automată</h1>
-		<p class="answer">Asociază o pedală Bluetooth de întors pagini și întoarce pagina cu piciorul ori lasă cântecul să se deruleze singur, în ritmul lui. Alege pedala dacă tempoul sau numărul de refrene se schimbă de la o seară la alta, iar derularea automată dacă interpretezi cântecul mereu la fel.</p>
-
-		<h2 id="pedal">Cu o pedală</h2>
-		<ol>
-			<li>Pune pedala în modul de asociere și conecteaz-o din setările Bluetooth ale dispozitivului. Apare ca o tastatură.</li>
-			<li>Dacă pedala are mai multe moduri, alege unul care trimite tastele săgeți sau Page Up și Page Down. Le găsești în manualul ei.</li>
-			<li>În Campfire, deschide <em>Setări → Cântec</em> și setează <em>Dispunere</em> pe <em>Pagini</em>. <em>Întoarce câte</em> hotărăște dacă o apăsare trece peste o pagină întreagă sau peste o coloană.</li>
-			<li>Deschide un cântec și apasă pedala. Într-o listă, prima apăsare de după ultima pagină arată ce cântec urmează, iar a doua îl deschide. Oprește <em>Confirmă cântecul următor</em> ca să treci la el dintr-o singură apăsare.</li>
-		</ol>
-		<div class="table"><table>
-			<thead><tr><th>Pedala trimite</th><th>Campfire</th></tr></thead>
-			<tbody>
-				<tr><td>Jos, Dreapta sau Page Down</td><td>merge înainte cu o pagină sau o coloană</td></tr>
-				<tr><td>Sus, Stânga sau Page Up</td><td>merge înapoi cu o pagină sau o coloană</td></tr>
-				<tr><td>Spațiu</td><td>pornește și oprește derularea sau pista de acompaniament</td></tr>
-			</tbody>
-		</table></div>
-
-		<h2 id="scroll">Cu derulare automată</h2>
-		<ol>
-			<li>În <em>Setări → Cântec</em>, setează <em>Dispunere</em> pe <em>Continuu</em>.</li>
-			<li>Deschide un cântec și alege <em>Pornește derularea</em>, triunghiul cu vârful în jos. Un cântec care încape pe ecran nu are acest buton. La început, partea de sus a cântecului stă pe loc: asta se reglează la <em>Pauză înainte de derulare</em>.</li>
-			<li>Dacă cântecul o ia înaintea ta sau rămâne în urmă, mută cursorul vertical care apare în timpul derulării, adică <em>Viteza derulării</em>. Se păstrează pentru fiecare cântec.</li>
-			<li>Într-o listă, cântecul așteaptă la final până treci la următorul, cu pedala sau glisând. Următorul se derulează apoi de la început, cât timp <em>Derulare prin toată lista</em> e pornit, așa cum este din start.</li>
-		</ol>
-
-		<h2 id="speed">Găsește viteza potrivită</h2>
-		<p>Împarte durata cântecului la numărul de rânduri. Un cântec de 3 minute și 20 de secunde cu 40 de rânduri are nevoie de 200 ÷ 40 = 5 secunde pentru fiecare rând. În Campfire, scrie durata în cântec, ca <code>{duration: 3:20}</code> în panoul <em>Text</em> al editorului sau la <em>Durată</em>, în <em>Editează detaliile</em>, iar mijlocul cursorului corespunde acelui ritm. Fără durată, Campfire socotește două măsuri pentru fiecare rând, în tempoul cântecului: 4 secunde în 4/4 la 120 de bătăi pe minut.</p>
-
-		<h2 id="stage">Înainte să urci pe scenă</h2>
-		<ul>
-			<li>Mărește textul cât să-l poți citi bine de unde stai, apoi numără de câte ori se întoarce pagina. Două coloane pe o tabletă ținută pe orizontală îți economisesc adesea o întoarcere de pagină.</li>
-			<li>Încarcă pedala și asociaz-o înainte să se umple sala de alte dispozitive Bluetooth.</li>
-			<li>Pornește <em>Doar citire</em> în <em>Setări → General</em>, ca o atingere accidentală să nu schimbe un cântec.</li>
-		</ul>
-
-		<div class="contact">
-			<h2>Încearcă cu un cântec de-al tău</h2>
-			<p>Campfire este gratuit pe Android, iOS, iPadOS, macOS, Windows și Linux și funcționează în browser, fără nimic de instalat.</p>
-			<div class="actions">
-				<a class="button for-desktop" href="../../../app/" target="_blank" rel="noopener">Deschide în browser</a>
-				<a class="button tonal for-desktop" href="../../#download" data-native data-native-label>Descărcare</a>
-				<a class="button for-mobile" href="../../#download" data-native data-native-label>Descarcă aplicația</a>
-				<a class="button tonal for-mobile" href="../../../app/" target="_blank" rel="noopener">Deschide în browser</a>
+		<h1>Citește cu mâinile libere</h1>
+		<div class="quick">
+			<div>
+				<ol>
+					<li>În <em>Setări → Cântec</em>, setează <em>Dispunere</em> pe <em>Continuu</em>.</li>
+					<li>Deschide un cântec și atinge triunghiul cu vârful în jos.</li>
+					<li>Reglează viteza cu ajutorul cursorului. Fiecare cântec și-o ține minte pe a lui.</li>
+				</ol>
+				<p>Merge și o pedală Bluetooth de întors pagini: conecteaz-o la dispozitiv și apas-o ca să te deplasezi prin cântec.</p>
 			</div>
+			<picture>
+				<source srcset="../../../assets/screenshots/ro/guide-hands-free-dark.webp?v=d8cf249c" media="(prefers-color-scheme: dark)">
+				<img src="../../../assets/screenshots/ro/guide-hands-free-light.webp?v=e2a35c66" width="720" height="1080" alt="Un cântec care se derulează singur, cu un cursor pentru viteză.">
+			</picture>
 		</div>
 		<nav class="guides" aria-label="Ghiduri">
-			<a href="../share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Trimite o listă</strong> Pregătește setul și partajează-l cu trupa.</span></a>
-			<a href="../practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Fă o pistă pentru exersat</strong> Din acordurile unui cântec, în tempoul tău.</span></a>
+			<a href="../share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Trimite o listă</strong> Un singur link pentru toată trupa.</span></a>
+			<a href="../practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Fă o pistă pentru exersat</strong> O trupă care cântă acordurile cântecului tău.</span></a>
 		</nav>
 	</main>
 

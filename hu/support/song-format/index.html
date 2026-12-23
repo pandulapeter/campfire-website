@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -203,10 +203,10 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Támogatás</a></p>
 		<h1>Dalfájlok</h1>
-		<p>A Campfire minden dala egyszerű szövegfájl <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a> formátumban, amelyet sok más daloskönyv-alkalmazás is olvas. A szerkesztő <em>Szöveg</em> nézete a fájlt úgy mutatja, ahogy van, a <em>Vizuális</em> nézet pedig ugyanazt a fájlt szerkeszti anélkül, hogy bármit kézzel kellene írnod. Ez az oldal megmutatja, mi van egy fájlban, és a teljes referenciákra hivatkozik.</p>
+		<p>Minden dal egyszerű szövegfájl <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a> formátumban, amelyet sok más daloskönyv-alkalmazás is olvas. Sosem kell kézzel írnod, de megteheted a szerkesztő <em>Szöveg</em> nézetében.</p>
 
 		<h2 id="chordpro">ChordPro</h2>
-		<p>Az akkordok szögletes zárójelben állnak az előtt a szótag előtt, amelyre játszani kell őket, a kapcsos zárójeles sorok, azaz a direktívák pedig minden mást megadnak: a dal adatait, azt, hogy hol kezdődik és hol végződik egy versszak vagy refrén, és hogy mi megjegyzés.</p>
+		<p>Az akkordok szögletes zárójelben állnak a szótagjuk előtt. A kapcsos zárójeles sorok a dal adatait tartalmazzák, és a szakaszait jelölik.</p>
 		<pre translate="no" dir="ltr"><code>{title: Home on the Range}
 {artist: Traditional American}
 {key: G}
@@ -225,23 +225,10 @@ Where the [G/B]deer and the [Em]antelope [A7]play [D7]
 {end_of_chorus}
 
 {chorus}</code></pre>
-		<ul>
-			<li>A Campfire úgy olvassa a fájlt, ahogy a ChordPro szabvány, a szerkesztő pedig megjelöli azokat a sorokat, amelyeket nem tud értelmezni.</li>
-			<li>Az akkordok betűkként szerepelnek a fájlban. A német, a latin, a Nashville-számok, a római számok és a Sargam csak megjelenítési módok, és sosem módosítják a fájlt.</li>
-			<li>Az egy hangszernek írt direktíva vagy szakasz, például <code>{capo-guitar: 5}</code> vagy <code>{start_of_verse-ukulele}</code>, csak azoknak jelenik meg, akik a Campfire-ben ezt a hangszert választották, a fájl pedig mindet megőrzi.</li>
-			<li>A fájlok <em>.cho</em> végződésűek. A Campfire a <em>.chopro</em>, a <em>.chordpro</em>, a <em>.crd</em>, a <em>.chord</em> és a <em>.pro</em> fájlokat is importálja.</li>
-		</ul>
-		<h3>Referenciák</h3>
-		<ul>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">ChordPro-direktívák</a>: a szabvány minden direktívája, a dal adataitól a szakaszokig, a megjegyzésekig és az akkordfogásokig.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/#conditional-directives" target="_blank" rel="noopener">Feltételes ChordPro-direktívák</a>: egy hangszernek írt direktívák és szakaszok.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-chords/" target="_blank" rel="noopener">ChordPro-akkordok</a>: hogyan kell írni és olvasni az akkordneveket.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">ChordPro-rácsok</a>: ütemről ütemre leírt akkordok, amelyeket a Campfire kísérősávjai játszanak.</li>
-			<li><a href="../backing-format/">Kíséretformátum</a>: a Campfire saját direktívái a kísérősávokhoz, amelyeket más ChordPro-alkalmazások figyelmen kívül hagynak.</li>
-		</ul>
+		<p>Ha valami csak egy hangszernek szól, írd hozzá a nevét: <code>{capo-guitar: 5}</code> vagy <code>{start_of_verse-ukulele}</code>.</p>
 
-		<h2 id="abc">ABC-jelölés</h2>
-		<p>A <code>{start_of_abc}</code> és az <code>{end_of_abc}</code> között ABC-jelöléssel leírt dallam kottaként jelenik meg a dal oldalán és a PDF-jében.</p>
+		<h2 id="abc">Kotta</h2>
+		<p>Az ABC-jelöléssel írt dallam kottaként jelenik meg, és a dallal együtt transzponálódik.</p>
 		<pre translate="no" dir="ltr"><code>{start_of_abc}
 X:1
 M:3/4
@@ -257,16 +244,14 @@ w:Oh, give me a home where the buf-fa-lo roam,
 			</picture></div></div>
 			<figcaption>Egy dallam kottaként, a dal tabulatúrája és szövege mellett.</figcaption>
 		</figure>
+
+		<h2 id="references">Referenciák</h2>
 		<ul>
-			<li>A dallam a dallal együtt transzponálódik, az akkordjelei pedig a választott akkordjelölésben jelennek meg.</li>
-			<li>A dallam a helyén szól a dal <a href="../backing-tracks/#tabs">kíséretében</a>, az akkordjelei alatt a zenekarral.</li>
-			<li>Az önmagában importált ABC-fájlból a dallamát tartalmazó dal lesz.</li>
-		</ul>
-		<h3>Referenciák</h3>
-		<ul>
-			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Az ABC tanulása</a>: oktatóanyagok és példák az abcnotation.com oldalról.</li>
-			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">Az ABC 2.1 szabvány</a>: a jelölés teljes specifikációja.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_abc/" target="_blank" rel="noopener">ABC a ChordPróban</a>: hogyan kerül egy dallam egy ChordPro-fájlba.</li>
+			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">ChordPro-direktívák</a></li>
+			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">ChordPro-rácsok</a>, a kísérősávok által játszott ütemek</li>
+			<li><a href="../backing-format/">Kíséretformátum</a>, a Campfire saját sorai a kísérősávokhoz</li>
+			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Az ABC tanulása</a></li>
+			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">Az ABC 2.1 szabvány</a></li>
 		</ul>
 	</main>
 

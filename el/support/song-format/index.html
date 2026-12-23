@@ -108,7 +108,7 @@
 	<link rel="preload" href="../../../assets/fonts/inter_bold_greek.woff2?v=ab8d57af" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular_greek.woff2?v=bb4a55ea" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -205,10 +205,10 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Υποστήριξη</a></p>
 		<h1>Αρχεία τραγουδιών</h1>
-		<p>Κάθε τραγούδι στο Campfire είναι ένα απλό αρχείο κειμένου σε μορφή <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>, που τη διαβάζουν και πολλές άλλες εφαρμογές τραγουδιών. Η προβολή <em>Κείμενο</em> του επεξεργαστή δείχνει το αρχείο όπως είναι, και η προβολή <em>Οπτικά</em> επεξεργάζεται το ίδιο αρχείο χωρίς να γράψεις τίποτα με το χέρι. Αυτή η σελίδα δείχνει τι περιέχει ένα αρχείο και δίνει συνδέσμους προς τις πλήρεις αναφορές.</p>
+		<p>Κάθε τραγούδι είναι ένα απλό αρχείο κειμένου σε μορφή <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>, που τη διαβάζουν και πολλές άλλες εφαρμογές τραγουδιών. Δεν χρειάζεται ποτέ να γράψεις ένα με το χέρι, αλλά μπορείς, στην προβολή <em>Κείμενο</em> του επεξεργαστή.</p>
 
 		<h2 id="chordpro">ChordPro</h2>
-		<p>Οι συγχορδίες μπαίνουν σε αγκύλες μπροστά από τη συλλαβή στην οποία παίζονται, και οι γραμμές σε άγκιστρα, που λέγονται οδηγίες, λένε όλα τα υπόλοιπα: τα στοιχεία του τραγουδιού, πού αρχίζει και πού τελειώνει ένα κουπλέ ή ένα ρεφρέν, και τι είναι σχόλιο.</p>
+		<p>Οι συγχορδίες μπαίνουν σε αγκύλες πριν από τη συλλαβή τους. Οι γραμμές σε άγκιστρα περιέχουν τα στοιχεία του τραγουδιού και ορίζουν τα μέρη του.</p>
 		<pre translate="no" dir="ltr"><code>{title: Home on the Range}
 {artist: Traditional American}
 {key: G}
@@ -227,23 +227,10 @@ Where the [G/B]deer and the [Em]antelope [A7]play [D7]
 {end_of_chorus}
 
 {chorus}</code></pre>
-		<ul>
-			<li>Το Campfire διαβάζει ένα αρχείο όπως ορίζει το πρότυπο ChordPro, και ο επεξεργαστής σημειώνει τις γραμμές που δεν καταλαβαίνει.</li>
-			<li>Οι συγχορδίες γράφονται στο αρχείο με γράμματα. Η γερμανική και η λατινική γραφή, οι αριθμοί Nashville, οι λατινικοί αριθμοί και το Sargam είναι τρόποι εμφάνισής τους και δεν αλλάζουν ποτέ το αρχείο.</li>
-			<li>Μια οδηγία ή ένα μέρος γραμμένο για ένα όργανο, όπως <code>{capo-guitar: 5}</code> ή <code>{start_of_verse-ukulele}</code>, εμφανίζεται μόνο σε όσους έχουν διαλέξει εκείνο το όργανο στο Campfire, και το αρχείο τα κρατά όλα.</li>
-			<li>Τα αρχεία έχουν κατάληξη <em>.cho</em>. Το Campfire εισάγει επίσης <em>.chopro</em>, <em>.chordpro</em>, <em>.crd</em>, <em>.chord</em> και <em>.pro</em>.</li>
-		</ul>
-		<h3>Αναφορές</h3>
-		<ul>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">Οδηγίες ChordPro</a>: κάθε οδηγία του προτύπου, από τα στοιχεία του τραγουδιού ως τα μέρη, τα σχόλια και τα σχήματα συγχορδιών.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/#conditional-directives" target="_blank" rel="noopener">Οδηγίες υπό συνθήκη του ChordPro</a>: οδηγίες και μέρη γραμμένα για ένα όργανο.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-chords/" target="_blank" rel="noopener">Συγχορδίες ChordPro</a>: πώς γράφονται και πώς διαβάζονται τα ονόματα των συγχορδιών.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Πλέγματα ChordPro</a>: συγχορδίες γραμμένες μέτρο προς μέτρο, που τις παίζουν τα backing tracks του Campfire.</li>
-			<li><a href="../backing-format/">Μορφή συνοδείας</a>: οι οδηγίες του ίδιου του Campfire για τα backing tracks, που οι άλλες εφαρμογές ChordPro αγνοούν.</li>
-		</ul>
+		<p>Για ένα μόνο όργανο, πρόσθεσε το όνομά του: <code>{capo-guitar: 5}</code> ή <code>{start_of_verse-ukulele}</code>.</p>
 
-		<h2 id="abc">Σημειογραφία ABC</h2>
-		<p>Μια μελωδία γραμμένη σε σημειογραφία ABC ανάμεσα στο <code>{start_of_abc}</code> και το <code>{end_of_abc}</code> σχεδιάζεται ως παρτιτούρα στη σελίδα του τραγουδιού και στο PDF του.</p>
+		<h2 id="abc">Παρτιτούρες</h2>
+		<p>Μια μελωδία σε σημειογραφία ABC σχεδιάζεται ως παρτιτούρα και αλλάζει τόνο μαζί με το τραγούδι.</p>
 		<pre translate="no" dir="ltr"><code>{start_of_abc}
 X:1
 M:3/4
@@ -259,16 +246,14 @@ w:Oh, give me a home where the buf-fa-lo roam,
 			</picture></div></div>
 			<figcaption>Μια μελωδία σχεδιασμένη ως παρτιτούρα, δίπλα στην ταμπλατούρα και τους στίχους του τραγουδιού.</figcaption>
 		</figure>
+
+		<h2 id="references">Αναφορές</h2>
 		<ul>
-			<li>Η μελωδία αλλάζει τόνο μαζί με το τραγούδι, και τα σύμβολα συγχορδιών της εμφανίζονται στη γραφή συγχορδιών που διάλεξες.</li>
-			<li>Η μελωδία παίζει στη θέση της στη <a href="../backing-tracks/#tabs">συνοδεία</a> του τραγουδιού, με την μπάντα να ακολουθεί τα σύμβολα συγχορδιών της.</li>
-			<li>Ένα αρχείο ABC που εισάγεται μόνο του γίνεται ένα τραγούδι που περιέχει τη μελωδία του.</li>
-		</ul>
-		<h3>Αναφορές</h3>
-		<ul>
-			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Μάθε ABC</a>: μαθήματα και παραδείγματα από το abcnotation.com.</li>
-			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">Το πρότυπο ABC 2.1</a>: η πλήρης προδιαγραφή της σημειογραφίας.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_abc/" target="_blank" rel="noopener">ABC στο ChordPro</a>: πώς μπαίνει μια μελωδία μέσα σε ένα αρχείο ChordPro.</li>
+			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">Οδηγίες ChordPro</a></li>
+			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Πλέγματα ChordPro</a>, τα μέτρα που παίζουν τα backing tracks</li>
+			<li><a href="../backing-format/">Μορφή συνοδείας</a>, οι γραμμές του ίδιου του Campfire για τα backing tracks</li>
+			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Μάθε ABC</a></li>
+			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">Το πρότυπο ABC 2.1</a></li>
 		</ul>
 	</main>
 

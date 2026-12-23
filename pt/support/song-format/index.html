@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -203,10 +203,10 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Suporte</a></p>
 		<h1>Arquivos de música</h1>
-		<p>Cada música do Campfire é um arquivo de texto simples no formato <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>, que muitos outros apps de cancioneiro também leem. O painel <em>Texto</em> do editor mostra o arquivo como ele é, e o painel <em>Visual</em> edita o mesmo arquivo sem que você escreva nada à mão. Esta página mostra o que um arquivo contém e traz os links das referências completas.</p>
+		<p>Cada música é um arquivo de texto simples no formato <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>, que muitos outros apps de cancioneiro também leem. Você nunca precisa escrever um à mão, mas pode, no painel <em>Texto</em> do editor.</p>
 
 		<h2 id="chordpro">ChordPro</h2>
-		<p>Os acordes ficam entre colchetes, antes da sílaba em que são tocados, e as linhas entre chaves, chamadas diretivas, dizem todo o resto: os detalhes da música, onde uma estrofe ou um refrão começa e termina, e o que é comentário.</p>
+		<p>Os acordes ficam entre colchetes, antes da sua sílaba. As linhas entre chaves guardam os detalhes da música e marcam as seções dela.</p>
 		<pre translate="no" dir="ltr"><code>{title: Home on the Range}
 {artist: Traditional American}
 {key: G}
@@ -225,23 +225,10 @@ Where the [G/B]deer and the [Em]antelope [A7]play [D7]
 {end_of_chorus}
 
 {chorus}</code></pre>
-		<ul>
-			<li>O Campfire lê um arquivo como o padrão ChordPro manda, e o editor marca as linhas que ele não consegue entender.</li>
-			<li>Os acordes são escritos como letras no arquivo. Alemã, latina, números de Nashville, algarismos romanos e Sargam são formas de mostrá-los e nunca alteram o arquivo.</li>
-			<li>Uma diretiva ou uma seção escrita para um instrumento, como <code>{capo-guitar: 5}</code> ou <code>{start_of_verse-ukulele}</code>, só aparece para quem escolheu esse instrumento no Campfire, e o arquivo guarda todas.</li>
-			<li>Os arquivos terminam em <em>.cho</em>. O Campfire também importa <em>.chopro</em>, <em>.chordpro</em>, <em>.crd</em>, <em>.chord</em> e <em>.pro</em>.</li>
-		</ul>
-		<h3>Referências</h3>
-		<ul>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">Diretivas do ChordPro</a>: todas as diretivas do padrão, dos detalhes da música às seções, aos comentários e às formas de acordes.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/#conditional-directives" target="_blank" rel="noopener">Diretivas condicionais do ChordPro</a>: diretivas e seções escritas para um instrumento.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-chords/" target="_blank" rel="noopener">Acordes do ChordPro</a>: como os nomes dos acordes são escritos e lidos.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Grades do ChordPro</a>: acordes escritos compasso por compasso, que as bases de acompanhamento do Campfire tocam.</li>
-			<li><a href="../backing-format/">Formato das bases</a>: as diretivas próprias do Campfire para as bases de acompanhamento, que os outros apps de ChordPro ignoram.</li>
-		</ul>
+		<p>Para um instrumento só, acrescente o nome dele: <code>{capo-guitar: 5}</code> ou <code>{start_of_verse-ukulele}</code>.</p>
 
-		<h2 id="abc">Notação ABC</h2>
-		<p>Uma melodia escrita em notação ABC entre <code>{start_of_abc}</code> e <code>{end_of_abc}</code> é desenhada como partitura na página da música e no PDF dela.</p>
+		<h2 id="abc">Partituras</h2>
+		<p>Uma melodia em notação ABC é desenhada como partitura e transposta junto com a música.</p>
 		<pre translate="no" dir="ltr"><code>{start_of_abc}
 X:1
 M:3/4
@@ -257,16 +244,14 @@ w:Oh, give me a home where the buf-fa-lo roam,
 			</picture></div></div>
 			<figcaption>Uma melodia desenhada como partitura, ao lado da tablatura e da letra da música.</figcaption>
 		</figure>
+
+		<h2 id="references">Referências</h2>
 		<ul>
-			<li>A melodia é transposta com a música, e as cifras dela aparecem na notação de acordes que você escolheu.</li>
-			<li>A melodia toca no lugar dela na <a href="../backing-tracks/#tabs">base</a> da música, com a banda sob as cifras dela.</li>
-			<li>Um arquivo ABC importado sozinho vira uma música com a melodia dele.</li>
-		</ul>
-		<h3>Referências</h3>
-		<ul>
-			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Aprender ABC</a>: tutoriais e exemplos do abcnotation.com.</li>
-			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">O padrão ABC 2.1</a>: a especificação completa da notação.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_abc/" target="_blank" rel="noopener">ABC no ChordPro</a>: como uma melodia é colocada dentro de um arquivo ChordPro.</li>
+			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">Diretivas do ChordPro</a></li>
+			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Grades do ChordPro</a>, os compassos que as bases de acompanhamento tocam</li>
+			<li><a href="../backing-format/">Formato das bases</a>, as linhas próprias do Campfire para bases de acompanhamento</li>
+			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Aprender ABC</a></li>
+			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">O padrão ABC 2.1</a></li>
 		</ul>
 	</main>
 

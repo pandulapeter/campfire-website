@@ -70,7 +70,7 @@
 		}(document, location));
 	</script>
 	<title>Sprievodné stopy – Campfire</title>
-	<meta name="description" content="Ako si v Campfire pustiť pod pieseň kapelu: akordové mriežky, štýly sprievodu, obrazovka Sprievod a mixážny pult.">
+	<meta name="description" content="Pusti si v Campfire pod piesne kapelu: zmeň jej štýl, vynechaj svoj vlastný part a píš vlastné štýly.">
 	<link rel="canonical" href="https://campfire-songbook.com/sk/support/backing-tracks/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
@@ -96,7 +96,7 @@
 	<meta property="og:locale" content="sk_SK">
 	<meta property="og:url" content="https://campfire-songbook.com/sk/support/backing-tracks/">
 	<meta property="og:title" content="Sprievodné stopy – Campfire">
-	<meta property="og:description" content="Ako si v Campfire pustiť pod pieseň kapelu: akordové mriežky, štýly sprievodu, obrazovka Sprievod a mixážny pult.">
+	<meta property="og:description" content="Pusti si v Campfire pod piesne kapelu: zmeň jej štýl, vynechaj svoj vlastný part a píš vlastné štýly.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -203,7 +203,7 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Podpora</a></p>
 		<h1>Sprievodné stopy</h1>
-		<p>Pod akordmi piesne hrá v Campfire kapela syntetizovaná v tvojom zariadení: bicie, basa, gitara, klávesy a plochy. Potrebuje akordy zapísané v mriežke, takt po takte, a hrá ich v štýle sprievodu, ktorý si vyberieš. Sprievodné stopy sú súčasťou Campfire 6.0.0 a novších verzií.</p>
+		<p>Campfire vie pod tvojimi piesňami pustiť kapelu, ktorá hrá ich vlastné akordy. Ako ju k piesni pridať, ukazuje návod <a href="../practice-track/">Vytvor si sprievod na cvičenie</a>. Táto stránka je o tom, čo ďalšie sa s ňou dá robiť.</p>
 		<figure class="shot">
 			<div class="tablet"><div class="frame"><picture class="screen">
 				<source srcset="../../../assets/screenshots/sk/tablet-song-dark.webp?v=eb84b8fd" media="(prefers-color-scheme: dark)">
@@ -212,40 +212,17 @@
 			<figcaption>Intro je mriežka akordov, s tlačidlom prehrávania vedľa názvu.</figcaption>
 		</figure>
 
-		<h2 id="grid">Pridaj akordovú mriežku</h2>
-		<ul>
-			<li><em>Pridať sprievod</em> pod názvom slohy alebo refrénu na paneli <em>Vizuálne</em> v editore vytvorí mriežku z akordov, ktoré už sú nad textom. Mriežka zostane v piesni skrytá a hrajú sa na ňu aj ostatné časti s rovnakými akordmi.</li>
-			<li><em>Pridať sprievod ku každej časti</em> to urobí pre celú pieseň naraz. Ponúka sa na tom istom mieste, kým má pieseň akordy, ale žiadnu mriežku.</li>
-			<li>Pieseň s akordmi a bez sprievodu sa navyše otvorí s kartou, ktorá ho ponúka: <em>Otvoriť v editore</em> pridá sprievod ku každej časti a stačí ho skontrolovať a uložiť. <em>Rozumiem</em> kartu skryje pri všetkých piesňach.</li>
-			<li><em>Takty</em> v ponuke <em>Pridať</em> na tom istom paneli založia prázdnu mriežku, ktorú vyplníš takt po takte.</li>
-			<li>Na paneli <em>Text</em> sa mriežka píše takto:</li>
-		</ul>
-		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
-|: G . . . | C . . . | G . . . | D . . . :|
-{end_of_grid}</code></pre>
-		<p>Bunky taktu ho delia rovnomerne, <code>.</code> nechá predchádzajúci akord znieť ďalej a <code>|:</code> a <code>:|</code> opakujú to, čo je medzi nimi. Ostatné nájdeš v <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">prehľade mriežok ChordPro</a>.</p>
+		<h2 id="style">Zmeň štýl</h2>
+		<p>Na paneli <em>Vizuálne</em> v editore ťukni na názov štýlu vedľa tlačidla prehrávania časti. Vyber jeden z 22 vstavaných štýlov, svoj uložený alebo štýl z inej piesne. Každá časť môže mať vlastný.</p>
 
-		<h2 id="play">Prehraj ju</h2>
-		<p>Na obrazovke piesne ťukni na tlačidlo prehrávania vedľa názvu časti. Kapela nastúpi od tejto časti a hrá až do konca piesne, práve hraný takt sa rozsvieti a strana sa posúva s ňou. Kým žiadny takt neobsahuje akord, nie je čo hrať, a aplikácia to oznámi.</p>
-
-		<h2 id="style">Vyber štýl sprievodu</h2>
-		<p>Na paneli <em>Vizuálne</em> v editore je názov vedľa tlačidla prehrávania časti jej štýl sprievodu. Zvoľ ho a zobrazia sa štýly sprievodu piesne: vyber jeden pre túto časť alebo ho otvor cez <em>Upraviť štýl</em> a zmeň ho v hárku, kde sprievod, ktorý už hrá, pokračuje so zmenami od ďalšej taktovej čiary. <em>Nový štýl</em> založí štýl <em>Od nuly</em> alebo z východiskového bodu:</p>
-		<ul>
-			<li><em>Vstavané</em>: 22 štýlov v 4/4, 3/4 a 6/8, od boom-chuck a bluegrassu po reggae, swing a bossa novu.</li>
-			<li><em>Tvoje</em>: štýly uložené na obrazovke Sprievod. Ponuka pri riadku štýl premenuje alebo odstráni; piesne, ktoré ho hrajú, si ponechajú vlastnú kópiu.</li>
-			<li><em>Z piesní</em>: štýly ostatných piesní v tvojej knižnici.</li>
-		</ul>
-		<p>Časť bez vlastného štýlu hrá štýl piesne a pieseň bez štýlu hrá automatický štýl svojho taktového označenia, v editore nazvaný <em>Automatický</em>.</p>
-
-		<h2 id="sung">Hraj slohu na mriežku</h2>
-		<p>Sloha alebo refrén dostane sprievod tak, že sa hrá na takty mriežky: tie zaznejú na mieste tejto časti a akordy nad textom sa rozsvecujú, keď zaznejú. Na paneli <em>Vizuálne</em> v editore použije <em>Pridať sprievod</em> takty, ktoré obsahujú akordy časti. Keď je z čoho vyberať, vypíše ich a za nimi <em>Nové takty z akordov tejto časti</em> a takty s podobnými akordmi. Ceruzka vedľa názvu časti otvorí jej hárok, kde v poli <em>Hrá sa na</em> zmeníš takty a tiež to, koľkokrát zaznejú. Štýl časti vyberieš zo štítku vedľa jej tlačidla prehrávania.</p>
-		<p>Ak majú takty mriežky zostať skryté, vypni jej <em>Zobraziť v piesni</em>. Potom hrajú len pod časťami, ktoré sa na ne hrajú.</p>
+		<h2 id="mixer">Vynechaj svoj vlastný part</h2>
+		<p><em>Nastavenia → Sprievod</em> má prepínač a hlasitosť pre každý nástroj a tiež odpočítavanie.</p>
 
 		<h2 id="tabs">Tabulatúry a noty</h2>
-		<p>Tabulatúra zaznie raz na svojom mieste v piesni, jej noty tak, ako sú zapísané, na vlastnom nástroji a vo vlastnom ladení, a kapela pod ňou hrá v štýle piesne. Na paneli <em>Vizuálne</em> v editore vyberie štítok štýlu v jej záhlaví iný štýl alebo žiadny a <em>Nehrá sa v piesni</em> ju vynechá z poradia piesne: potom hrá len zo svojho vlastného tlačidla prehrávania, v slučke. Melódia zapísaná ako noty rovnako zaznie na svojom mieste nad kapelou. Slohu alebo refrén možno spievať na tabulatúru alebo melódiu rovnako ako na mriežku.</p>
+		<p>Hrajú tiež, na svojom mieste v piesni a s kapelou pod nimi. Ak chceš tabulatúru vynechať, zvoľ na paneli <em>Vizuálne</em> v editore <em>Nehrá sa v piesni</em>.</p>
 
-		<h2 id="backing-screen">Obrazovka Sprievod</h2>
-		<p>Obrazovka Sprievod slúži na písanie štýlu sprievodu a skúšanie akordov bez piesne. Kým upravuješ, hrá v slučke a každú zmenu počuješ od ďalšej doby.</p>
+		<h2 id="backing-screen">Napíš vlastný štýl</h2>
+		<p>Na obrazovke <em>Sprievod</em> ťukaj na kroky jednotlivých nástrojov, kým kapela hrá v slučke. <em>Uložiť ako nový štýl…</em> uchová štýl pre tvoje piesne.</p>
 		<figure class="shot">
 			<div class="tablet"><div class="frame"><picture class="screen">
 				<source srcset="../../../assets/screenshots/sk/tablet-backing-dark.webp?v=e9cbaf44" media="(prefers-color-scheme: dark)">
@@ -253,20 +230,8 @@
 			</picture></div></div>
 			<figcaption>Štýl ako mriežka krokov nad rozpisom akordov, ktoré hrá.</figcaption>
 		</figure>
-		<ul>
-			<li>Každý riadok mriežky krokov je stopa so svojím nástrojom a voľbami <em>Stlmiť</em>, <em>Sólo</em> a <em>Úroveň</em>.</li>
-			<li>Vyber hodnotu na lište nad mriežkou a ťuknutím ju zapíšeš do kroku; druhé ťuknutie z neho znova urobí pauzu. Dlhým stlačením alebo kliknutím pravým tlačidlom vyberieš pre jeden krok ľubovoľnú hodnotu: pauzu, úder, akcent, jeden tón akordu (základný tón, sekundu až septimu alebo oktávu), celý akord zahraný alebo držaný, alebo držanie.</li>
-			<li><em>Kroky</em> pri stope dajú jej hodnotu na každý krok alebo na každú dobu, alebo vymažú všetky kroky.</li>
-			<li>Vzor má 1 až 8 taktov zo štvrťových nôt, osmín, triol alebo šestnástin, rovno alebo so swingom.</li>
-			<li>Rozpis akordov je zoznam pomenovaných častí zložených z taktov, všetky sa hrajú v štýle nad ním. <em>Nahradiť…</em> prevezme bežný akordový postup, napríklad dvanásťtaktové blues, alebo rozpis akordov piesne z tvojej knižnice, a to časti, ktoré zaškrtneš; pieseň v inom taktovom označení je v zozname tiež, ale prevziať ju možno až potom, čo ho zmeníš.</li>
-			<li><em>Uložiť ako nový štýl…</em> uloží štýl do tvojej knižnice a <em>Uložiť ako pieseň…</em> z neho založí pieseň. V režime <em>Len na čítanie</em> tieto voľby chýbajú.</li>
-		</ul>
 
-		<h2 id="mixer">Mixážny pult</h2>
-		<p>Karta <em>Sprievod</em> v nastaveniach má prepínač a hlasitosť pre bicie, basu, brnkacie nástroje, plochu, klávesy, tabulatúry a melódiu, takže môžeš vynechať part, ktorý hráš ty. Nastavuje sa tam aj odpočítavanie a referenčné ladenie, v ktorom kapela hrá, rovnaké ako pri ladičke. Mixážny pult sa pamätá pre každé zariadenie zvlášť.</p>
-
-		<h2 id="storage">V súbore piesne</h2>
-		<p>Sprievod sa ukladá do súboru piesne, takže sa s piesňou synchronizuje, exportuje aj zdieľa, a iné aplikácie pre ChordPro ho ignorujú. Každý riadok opisuje <a href="../backing-format/">prehľad formátu sprievodu</a>.</p>
+		<p>Sprievod sa ukladá do súboru piesne a iné aplikácie pre ChordPro ho ignorujú. Ako sa zapisuje, opisuje <a href="../backing-format/">prehľad formátu sprievodu</a>.</p>
 	</main>
 
 	<footer class="site-footer">

@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Leggere testi e accordi a mani libere – Campfire</title>
-	<meta name="description" content="Gira pagina con un pedale Bluetooth o fai scorrere la canzone da sola: come si configurano, quale modalità del pedale scegliere e la velocità giusta.">
+	<title>Leggi a mani libere – Campfire</title>
+	<meta name="description" content="Lascia che una canzone scorra da sola, o gira pagina con un pedale.">
 	<link rel="canonical" href="https://campfire-songbook.com/it/support/hands-free/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/hands-free/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/hands-free/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="it_IT">
 	<meta property="og:url" content="https://campfire-songbook.com/it/support/hands-free/">
-	<meta property="og:title" content="Leggere testi e accordi a mani libere – Campfire">
-	<meta property="og:description" content="Gira pagina con un pedale Bluetooth o fai scorrere la canzone da sola: come si configurano, quale modalità del pedale scegliere e la velocità giusta.">
+	<meta property="og:title" content="Leggi a mani libere – Campfire">
+	<meta property="og:description" content="Lascia che una canzone scorra da sola, o gira pagina con un pedale.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,56 +202,24 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Assistenza</a></p>
-		<h1>Come leggere testi e accordi a mani libere, con un pedale o lo scorrimento automatico</h1>
-		<p class="answer">Abbina un pedale voltapagine Bluetooth e gira pagina con il piede, oppure lascia che la canzone scorra da sola al suo ritmo. Scegli il pedale se il tempo o il numero di ritornelli cambia da una sera all’altra, e lo scorrimento automatico se suoni la canzone sempre allo stesso modo.</p>
-
-		<h2 id="pedal">Con un pedale</h2>
-		<ol>
-			<li>Metti il pedale in modalità di abbinamento e connettilo nelle impostazioni Bluetooth del dispositivo. Compare come una tastiera.</li>
-			<li>Se il pedale ha più modalità, scegline una che invia i tasti freccia oppure Pagina su e Pagina giù. Le trovi elencate nel manuale.</li>
-			<li>In Campfire, apri <em>Impostazioni → Canzone</em> e imposta <em>Layout</em> su <em>Pagine</em>. <em>Avanza per</em> decide se ogni pressione sposta di una pagina intera o di una colonna.</li>
-			<li>Apri una canzone e premi il pedale. In una scaletta, la prima pressione dopo l’ultima pagina mostra quale canzone sta per arrivare, e la seconda la apre. Disattiva <em>Conferma la canzone successiva</em> per passarci con una sola pressione.</li>
-		</ol>
-		<div class="table"><table>
-			<thead><tr><th>Il pedale invia</th><th>Campfire</th></tr></thead>
-			<tbody>
-				<tr><td>Giù, Destra o Pagina giù</td><td>va avanti di una pagina o di una colonna</td></tr>
-				<tr><td>Su, Sinistra o Pagina su</td><td>torna indietro di una pagina o di una colonna</td></tr>
-				<tr><td>Spazio</td><td>avvia e ferma lo scorrimento, o la base di accompagnamento</td></tr>
-			</tbody>
-		</table></div>
-
-		<h2 id="scroll">Con lo scorrimento automatico</h2>
-		<ol>
-			<li>In <em>Impostazioni → Canzone</em>, imposta <em>Layout</em> su <em>Continuo</em>.</li>
-			<li>Apri una canzone e scegli <em>Avvia lo scorrimento</em>, il triangolo rivolto verso il basso. Una canzone che sta tutta sullo schermo non ha questo pulsante. All’inizio la parte alta della canzone resta ferma: lo regola <em>Attesa prima dello scorrimento</em>.</li>
-			<li>Se la canzone corre troppo o resta indietro, sposta il cursore verticale che compare durante lo scorrimento, la <em>Velocità di scorrimento</em>. Viene ricordata per ogni canzone.</li>
-			<li>In una scaletta, la canzone aspetta alla fine finché non passi alla successiva, con un pedale o scorrendo con il dito. Quella successiva scorre poi dall’inizio, purché <em>Continua a scorrere nella scaletta</em> sia attivo, come lo è in partenza.</li>
-		</ol>
-
-		<h2 id="speed">Trovare la velocità giusta</h2>
-		<p>Dividi la durata della canzone per il numero di righe. Una canzone di 3 minuti e 20 secondi con 40 righe richiede 200 ÷ 40 = 5 secondi per riga. In Campfire, scrivi la durata nella canzone, come <code>{duration: 3:20}</code> nel pannello <em>Testo</em> dell’editor oppure in <em>Durata</em>, dentro <em>Modifica i dettagli</em>, e il centro del cursore corrisponde a quel ritmo. Senza una durata, Campfire conta due battute per riga al tempo della canzone: 4 secondi in 4/4 a 120 battiti al minuto.</p>
-
-		<h2 id="stage">Prima di salire sul palco</h2>
-		<ul>
-			<li>Ingrandisci il testo finché non riesci a leggerlo bene da dove suoni, poi conta quante volte devi girare pagina. Due colonne su un tablet in orizzontale spesso ti risparmiano un cambio di pagina.</li>
-			<li>Carica il pedale, e abbinalo prima che la sala si riempia di altri dispositivi Bluetooth.</li>
-			<li>Attiva <em>Sola lettura</em> in <em>Impostazioni → Generali</em>, così un tocco accidentale non può cambiare una canzone.</li>
-		</ul>
-
-		<div class="contact">
-			<h2>Provalo con una tua canzone</h2>
-			<p>Campfire è gratuita su Android, iOS, iPadOS, macOS, Windows e Linux, e funziona nel browser senza installare nulla.</p>
-			<div class="actions">
-				<a class="button for-desktop" href="../../../app/" target="_blank" rel="noopener">Apri nel browser</a>
-				<a class="button tonal for-desktop" href="../../#download" data-native data-native-label>Download</a>
-				<a class="button for-mobile" href="../../#download" data-native data-native-label>Scarica l’app</a>
-				<a class="button tonal for-mobile" href="../../../app/" target="_blank" rel="noopener">Apri nel browser</a>
+		<h1>Leggi a mani libere</h1>
+		<div class="quick">
+			<div>
+				<ol>
+					<li>In <em>Impostazioni → Canzone</em>, imposta <em>Layout</em> su <em>Continuo</em>.</li>
+					<li>Apri una canzone e tocca il triangolo rivolto verso il basso.</li>
+					<li>Regola la velocità con il cursore. Ogni canzone ricorda la sua.</li>
+				</ol>
+				<p>Funziona anche un pedale voltapagine Bluetooth: connettilo al dispositivo e premilo per spostarti nella canzone.</p>
 			</div>
+			<picture>
+				<source srcset="../../../assets/screenshots/it/guide-hands-free-dark.webp?v=dc886018" media="(prefers-color-scheme: dark)">
+				<img src="../../../assets/screenshots/it/guide-hands-free-light.webp?v=3b5b2fa6" width="720" height="1080" alt="Una canzone che scorre da sola, con un cursore per la velocità.">
+			</picture>
 		</div>
 		<nav class="guides" aria-label="Guide">
-			<a href="../share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Invia una scaletta</strong> Preparala e condividila con la band.</span></a>
-			<a href="../practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Crea una base per esercitarti</strong> Dagli accordi di una canzone, al tempo che vuoi tu.</span></a>
+			<a href="../share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Invia una scaletta</strong> Un solo link per tutta la band.</span></a>
+			<a href="../practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Crea una base per esercitarti</strong> Una band che suona gli accordi della tua canzone.</span></a>
 		</nav>
 	</main>
 

@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -203,10 +203,10 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Asistență</a></p>
 		<h1>Fișierele cântecelor</h1>
-		<p>Fiecare cântec din Campfire este un fișier text simplu în formatul <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>, pe care îl citesc și multe alte aplicații de cântece. Panoul <em>Text</em> al editorului arată fișierul așa cum este, iar panoul <em>Vizual</em> editează același fișier fără să scrii nimic de mână. Această pagină arată ce conține un fișier și trimite la referințele complete.</p>
+		<p>Fiecare cântec este un fișier text simplu în formatul <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>, pe care îl citesc și multe alte aplicații de cântece. Nu trebuie să scrii niciodată unul de mână, dar poți, în panoul <em>Text</em> al editorului.</p>
 
 		<h2 id="chordpro">ChordPro</h2>
-		<p>Acordurile stau între paranteze drepte, în fața silabei pe care se cântă, iar rândurile dintre acolade, numite directive, spun tot restul: detaliile cântecului, unde începe și unde se termină o strofă sau un refren și ce este un comentariu.</p>
+		<p>Acordurile stau între paranteze drepte, în fața silabei lor. Rândurile dintre acolade conțin detaliile cântecului și îi marchează secțiunile.</p>
 		<pre translate="no" dir="ltr"><code>{title: Home on the Range}
 {artist: Traditional American}
 {key: G}
@@ -225,23 +225,10 @@ Where the [G/B]deer and the [Em]antelope [A7]play [D7]
 {end_of_chorus}
 
 {chorus}</code></pre>
-		<ul>
-			<li>Campfire citește un fișier așa cum o cere standardul ChordPro, iar editorul marchează rândurile pe care nu le poate înțelege.</li>
-			<li>În fișier, acordurile sunt scrise cu litere. Notația germană, cea latină, numerele Nashville, cifrele romane și Sargam sunt feluri de a le afișa și nu schimbă niciodată fișierul.</li>
-			<li>O directivă sau o secțiune scrisă pentru un instrument, cum ar fi <code>{capo-guitar: 5}</code> sau <code>{start_of_verse-ukulele}</code>, e afișată doar celor care au ales acel instrument în Campfire, iar fișierul le păstrează pe toate.</li>
-			<li>Fișierele au extensia <em>.cho</em>. Campfire importă și <em>.chopro</em>, <em>.chordpro</em>, <em>.crd</em>, <em>.chord</em> și <em>.pro</em>.</li>
-		</ul>
-		<h3>Referințe</h3>
-		<ul>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">Directivele ChordPro</a>: toate directivele standardului, de la detaliile cântecului la secțiuni, comentarii și poziții de acorduri.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/#conditional-directives" target="_blank" rel="noopener">Directivele condiționale ChordPro</a>: directive și secțiuni scrise pentru un instrument.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-chords/" target="_blank" rel="noopener">Acordurile ChordPro</a>: cum se scriu și cum se citesc numele acordurilor.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Grilele ChordPro</a>: acorduri scrise măsură cu măsură, pe care le cântă pistele de acompaniament din Campfire.</li>
-			<li><a href="../backing-format/">Formatul acompaniamentului</a>: directivele proprii ale Campfire pentru pistele de acompaniament, pe care alte aplicații ChordPro le ignoră.</li>
-		</ul>
+		<p>Pentru un singur instrument, adaugă-i numele: <code>{capo-guitar: 5}</code> sau <code>{start_of_verse-ukulele}</code>.</p>
 
-		<h2 id="abc">Notația ABC</h2>
-		<p>O melodie scrisă în notația ABC între <code>{start_of_abc}</code> și <code>{end_of_abc}</code> este desenată ca partitură pe pagina cântecului și în PDF-ul lui.</p>
+		<h2 id="abc">Partituri</h2>
+		<p>O melodie în notația ABC este desenată ca partitură și se transpune odată cu cântecul.</p>
 		<pre translate="no" dir="ltr"><code>{start_of_abc}
 X:1
 M:3/4
@@ -257,16 +244,14 @@ w:Oh, give me a home where the buf-fa-lo roam,
 			</picture></div></div>
 			<figcaption>O melodie desenată ca partitură, lângă tabulatura și versurile cântecului.</figcaption>
 		</figure>
+
+		<h2 id="references">Referințe</h2>
 		<ul>
-			<li>Melodia se transpune odată cu cântecul, iar simbolurile ei de acorduri sunt afișate în notația acordurilor pe care ai ales-o.</li>
-			<li>Melodia se cântă la locul ei în <a href="../backing-tracks/#tabs">acompaniamentul</a> cântecului, iar trupa o acompaniază după simbolurile ei de acorduri.</li>
-			<li>Un fișier ABC importat singur devine un cântec care îi conține melodia.</li>
-		</ul>
-		<h3>Referințe</h3>
-		<ul>
-			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Învață ABC</a>: tutoriale și exemple de pe abcnotation.com.</li>
-			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">Standardul ABC 2.1</a>: specificația completă a notației.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_abc/" target="_blank" rel="noopener">ABC în ChordPro</a>: cum se așază o melodie într-un fișier ChordPro.</li>
+			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">Directivele ChordPro</a></li>
+			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Grilele ChordPro</a>, măsurile pe care le cântă pistele de acompaniament</li>
+			<li><a href="../backing-format/">Formatul acompaniamentului</a>, rândurile proprii Campfire pentru pistele de acompaniament</li>
+			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Învață ABC</a></li>
+			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">Standardul ABC 2.1</a></li>
 		</ul>
 	</main>
 

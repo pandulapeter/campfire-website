@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -203,10 +203,10 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Assistance</a></p>
 		<h1>Fichiers de chansons</h1>
-		<p>Chaque chanson de Campfire est un simple fichier texte au format <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>, que beaucoup d’autres apps de recueil lisent aussi. Le volet <em>Texte</em> de l’éditeur montre le fichier tel qu’il est, et le volet <em>Visuel</em> modifie le même fichier sans que tu aies à en écrire quoi que ce soit à la main. Cette page montre ce que contient un fichier et renvoie aux références complètes.</p>
+		<p>Chaque chanson est un simple fichier texte au format <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>, que beaucoup d’autres apps de recueil lisent aussi. Tu n’as jamais besoin d’en écrire un à la main, mais tu peux le faire, dans le volet <em>Texte</em> de l’éditeur.</p>
 
 		<h2 id="chordpro">ChordPro</h2>
-		<p>Les accords se placent entre crochets devant la syllabe sur laquelle ils sont joués, et des lignes entre accolades, appelées directives, disent tout le reste : les infos de la chanson, où commence et où finit un couplet ou un refrain, et ce qui est un commentaire.</p>
+		<p>Les accords se placent entre crochets devant leur syllabe. Les lignes entre accolades contiennent les infos de la chanson et délimitent ses sections.</p>
 		<pre translate="no" dir="ltr"><code>{title: Home on the Range}
 {artist: Traditional American}
 {key: G}
@@ -225,23 +225,10 @@ Where the [G/B]deer and the [Em]antelope [A7]play [D7]
 {end_of_chorus}
 
 {chorus}</code></pre>
-		<ul>
-			<li>Campfire lit un fichier comme le fait le standard ChordPro, et l’éditeur signale les lignes qu’il ne comprend pas.</li>
-			<li>Les accords sont écrits en lettres dans le fichier. Les notations allemande et latine, les chiffres de Nashville, les chiffres romains et le Sargam sont des façons de les afficher, et ne modifient jamais le fichier.</li>
-			<li>Une directive ou une section écrite pour un instrument, comme <code>{capo-guitar: 5}</code> ou <code>{start_of_verse-ukulele}</code>, ne s’affiche que pour ceux qui ont choisi cet instrument dans Campfire, et le fichier les garde toutes.</li>
-			<li>Les fichiers se terminent par <em>.cho</em>. Campfire importe aussi les fichiers <em>.chopro</em>, <em>.chordpro</em>, <em>.crd</em>, <em>.chord</em> et <em>.pro</em>.</li>
-		</ul>
-		<h3>Références</h3>
-		<ul>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">Directives ChordPro</a> : toutes les directives du standard, des infos de la chanson aux sections, aux commentaires et aux doigtés d’accords.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/#conditional-directives" target="_blank" rel="noopener">Directives conditionnelles ChordPro</a> : directives et sections écrites pour un instrument.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-chords/" target="_blank" rel="noopener">Accords ChordPro</a> : comment les noms d’accords s’écrivent et se lisent.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Grilles ChordPro</a> : des accords écrits mesure par mesure, que jouent les pistes d’accompagnement de Campfire.</li>
-			<li><a href="../backing-format/">Format d’accompagnement</a> : les directives propres à Campfire pour les pistes d’accompagnement, que les autres apps ChordPro ignorent.</li>
-		</ul>
+		<p>Pour un seul instrument, ajoute son nom : <code>{capo-guitar: 5}</code> ou <code>{start_of_verse-ukulele}</code>.</p>
 
-		<h2 id="abc">Notation ABC</h2>
-		<p>Une mélodie écrite en notation ABC entre <code>{start_of_abc}</code> et <code>{end_of_abc}</code> est dessinée sous forme de partition sur la page de la chanson et dans son PDF.</p>
+		<h2 id="abc">Partitions</h2>
+		<p>Une mélodie en notation ABC est dessinée sous forme de partition, et transposée avec la chanson.</p>
 		<pre translate="no" dir="ltr"><code>{start_of_abc}
 X:1
 M:3/4
@@ -257,16 +244,14 @@ w:Oh, give me a home where the buf-fa-lo roam,
 			</picture></div></div>
 			<figcaption>Un air dessiné sous forme de partition, à côté de la tablature et des paroles de la chanson.</figcaption>
 		</figure>
+
+		<h2 id="references">Références</h2>
 		<ul>
-			<li>L’air est transposé avec la chanson, et ses symboles d’accords s’affichent dans la notation des accords que tu as choisie.</li>
-			<li>La mélodie de l’air est jouée à sa place dans l’<a href="../backing-tracks/#tabs">accompagnement</a> de la chanson, le groupe sous ses symboles d’accords.</li>
-			<li>Un fichier ABC importé seul devient une chanson qui contient son air.</li>
-		</ul>
-		<h3>Références</h3>
-		<ul>
-			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Apprendre ABC</a> : des tutoriels et des exemples d’abcnotation.com.</li>
-			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">Le standard ABC 2.1</a> : la spécification complète de la notation.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_abc/" target="_blank" rel="noopener">ABC dans ChordPro</a> : comment un air se place dans un fichier ChordPro.</li>
+			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">Directives ChordPro</a></li>
+			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Grilles ChordPro</a>, les mesures que jouent les pistes d’accompagnement</li>
+			<li><a href="../backing-format/">Format d’accompagnement</a>, les lignes propres à Campfire pour les pistes d’accompagnement</li>
+			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Apprendre ABC</a></li>
+			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">Le standard ABC 2.1</a></li>
 		</ul>
 	</main>
 

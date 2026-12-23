@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Añadir una canción desde una web o un archivo de texto – Campfire</title>
-	<meta name="description" content="Convierte los acordes y la letra de una página web, un texto, un PDF o un archivo de Word en una canción que puedes transponer: los pasos, qué revisar y un ejemplo.">
+	<title>Añade una canción – Campfire</title>
+	<meta name="description" content="Copia una canción con sus acordes de una web y pégala en Campfire, o importa un PDF o un archivo de Word.">
 	<link rel="canonical" href="https://campfire-songbook.com/es/support/add-songs/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/add-songs/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/add-songs/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="es_ES">
 	<meta property="og:url" content="https://campfire-songbook.com/es/support/add-songs/">
-	<meta property="og:title" content="Añadir una canción desde una web o un archivo de texto – Campfire">
-	<meta property="og:description" content="Convierte los acordes y la letra de una página web, un texto, un PDF o un archivo de Word en una canción que puedes transponer: los pasos, qué revisar y un ejemplo.">
+	<meta property="og:title" content="Añade una canción – Campfire">
+	<meta property="og:description" content="Copia una canción con sus acordes de una web y pégala en Campfire, o importa un PDF o un archivo de Word.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,56 +202,24 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Soporte</a></p>
-		<h1>Cómo pasar una canción de una web o un archivo de texto a tu cancionero</h1>
-		<p class="answer">Copia la letra junto con sus acordes, como texto, y pégala en la lista de canciones: en Campfire, pulsa el botón con el signo más (<em>Nueva canción</em>) y elige <em>Pegar del portapapeles</em>. Los acordes que hay sobre la letra pasan a estar unidos a sus sílabas, así que la canción se puede transponer y mostrar con cualquier tamaño de texto. No se guarda nada hasta que la hayas revisado.</p>
-
-		<h2 id="steps">En Campfire</h2>
-		<ol>
-			<li>En la página web o en el texto, selecciona la canción desde el título hasta la última línea y cópiala.</li>
-			<li>En la pantalla <em>Canciones</em>, pulsa el botón con el signo más (<em>Nueva canción</em>) y elige <em>Pegar del portapapeles</em>, o pulsa Ctrl+V (⌘V en un Mac). La canción se abre en el editor.</li>
-			<li>Revisa el título, el artista y las primeras y últimas líneas. Si ha quedado algo de la página, como un comentario, bórralo. Si se ha quitado demasiado, toca <em>Usar la página completa</em>.</li>
-			<li>Compara algunos acordes con el original. En la vista <em>Visual</em>, si un acorde está sobre la sílaba equivocada, puedes arrastrarlo hasta la correcta.</li>
-			<li>Toca <em>Guardar</em>.</li>
-		</ol>
-
-		<h2 id="other">Desde un archivo, un enlace o el teléfono</h2>
-		<ul>
-			<li><strong>Un archivo:</strong> elige <em>Importar archivos</em> en el mismo menú. Campfire lee ChordPro, texto sin formato, Word .docx y archivos PDF cuyo texto se pueda seleccionar, además de archivos zip que los contengan, y muestra lo que ha encontrado antes de añadir nada.</li>
-			<li><strong>Un enlace:</strong> las apps para Android, iOS, macOS, Windows y Linux pueden leer una página pública solo con su dirección: copia el enlace y pégalo del mismo modo. En la versión del navegador, o si una página no se puede leer, copia su texto.</li>
-			<li><strong>Un teléfono o una tableta:</strong> selecciona el texto de la canción en la página, toca <em>Compartir</em> y elige Campfire.</li>
-			<li><strong>Una foto o un escaneo:</strong> no contiene texto que leer, pero se puede mostrar como imagen en la página de una canción.</li>
-		</ul>
-
-		<h2 id="example">Qué pasa con los acordes</h2>
-		<p>La mayoría de las hojas de acordes colocan los acordes con espacios, en una línea aparte:</p>
-		<pre translate="no"><code>          G               D7      G
-From this valley they say you are going</code></pre>
-		<p>Eso solo funciona con un tipo de letra en el que todos los caracteres son igual de anchos. Si lo pegas en un mensaje o en un documento con otra letra, o agrandas el texto, los acordes se separan de sus palabras. ChordPro, el formato en el que Campfire guarda las canciones, escribe cada acorde dentro de la línea, justo antes de su sílaba:</p>
-		<pre translate="no"><code>{title: Red River Valley}
-{key: G}
-
-{start_of_verse: Verse 1}
-From this [G]valley they say [D7]you are [G]going
-We will miss your bright eyes and sweet [D7]smile
-For they [G]say you are [G7]taking the [C]sunshine
-That has [D7]brightened our path for [G]a while
-{end_of_verse}</code></pre>
-		<p>Así los acordes no se mueven, un programa puede transponerlos y el archivo sigue siendo texto sin formato que abre cualquier editor. Si pegas una hoja de acordes en otro sitio, elige un tipo de letra de ancho fijo, como Courier, para que se siga leyendo bien.</p>
-		<p>Tus canciones se quedan en tu dispositivo. En <a href="../song-format/">Archivos de canciones</a> se explica mejor qué contienen.</p>
-
-		<div class="contact">
-			<h2>Pruébalo con una canción tuya</h2>
-			<p>Campfire es gratis en Android, iOS, iPadOS, macOS, Windows y Linux, y funciona en el navegador sin instalar nada.</p>
-			<div class="actions">
-				<a class="button for-desktop" href="../../../app/" target="_blank" rel="noopener">Abrir en el navegador</a>
-				<a class="button tonal for-desktop" href="../../#download" data-native data-native-label>Descargar</a>
-				<a class="button for-mobile" href="../../#download" data-native data-native-label>Descargar la app</a>
-				<a class="button tonal for-mobile" href="../../../app/" target="_blank" rel="noopener">Abrir en el navegador</a>
+		<h1>Añade una canción</h1>
+		<div class="quick">
+			<div>
+				<ol>
+					<li>Copia la canción, con sus acordes, de cualquier web.</li>
+					<li>En la pantalla <em>Canciones</em>, pulsa el botón con el signo más y elige <em>Pegar del portapapeles</em>.</li>
+					<li>Revísala y toca <em>Guardar</em>.</li>
+				</ol>
+				<p>¿La tienes en PDF, en Word o en un archivo de texto? Elige <em>Importar archivos</em> en el mismo menú.</p>
 			</div>
+			<picture>
+				<source srcset="../../../assets/screenshots/es/guide-add-songs-dark.webp?v=c4feaf57" media="(prefers-color-scheme: dark)">
+				<img src="../../../assets/screenshots/es/guide-add-songs-light.webp?v=5c2e6ca9" width="720" height="1080" alt="La lista de canciones con el menú del botón con el signo más abierto.">
+			</picture>
 		</div>
 		<nav class="guides" aria-label="Guías">
 			<a href="../chord-sheet/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6Z"/><path d="M9 7h2M14 7h1M9 10h6M9 14h1M13 14h2M9 17h6"/></svg><span><strong>Haz una hoja de acordes</strong> Letra con acordes, lista para imprimir.</span></a>
-			<a href="../change-key/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><path d="M9.5 17.5V5M16 20V7M12.5 10.5 16 7l3.5 3.5"/></svg><span><strong>Cambia el tono de una canción</strong> Adáptala a la voz y encuentra el traste del capo.</span></a>
+			<a href="../change-key/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><path d="M9.5 17.5V5M16 20V7M12.5 10.5 16 7l3.5 3.5"/></svg><span><strong>Cambia el tono de una canción</strong> A la medida de tu voz, con capo o sin él.</span></a>
 		</nav>
 	</main>
 

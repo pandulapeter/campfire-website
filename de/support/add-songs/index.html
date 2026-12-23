@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Einen Song von einer Website oder aus einer Textdatei übernehmen – Campfire</title>
-	<meta name="description" content="Aus einer Webseite, einem Text, einer PDF- oder einer Word-Datei wird ein Song, den du transponieren kannst: die Schritte, was du prüfen solltest und ein Beispiel.">
+	<title>Song hinzufügen – Campfire</title>
+	<meta name="description" content="Kopiere einen Song mit seinen Akkorden von einer Website und füge ihn in Campfire ein, oder importiere ein PDF oder eine Word-Datei.">
 	<link rel="canonical" href="https://campfire-songbook.com/de/support/add-songs/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/add-songs/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/add-songs/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="de_DE">
 	<meta property="og:url" content="https://campfire-songbook.com/de/support/add-songs/">
-	<meta property="og:title" content="Einen Song von einer Website oder aus einer Textdatei übernehmen – Campfire">
-	<meta property="og:description" content="Aus einer Webseite, einem Text, einer PDF- oder einer Word-Datei wird ein Song, den du transponieren kannst: die Schritte, was du prüfen solltest und ein Beispiel.">
+	<meta property="og:title" content="Song hinzufügen – Campfire">
+	<meta property="og:description" content="Kopiere einen Song mit seinen Akkorden von einer Website und füge ihn in Campfire ein, oder importiere ein PDF oder eine Word-Datei.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,56 +202,24 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Support</a></p>
-		<h1>So kommt ein Song von einer Website oder aus einer Textdatei in dein Songbuch</h1>
-		<p class="answer">Kopiere den Liedtext samt Akkorden als Text und füge ihn in die Songliste ein: Drück in Campfire die Plus-Taste (<em>Neuer Song</em>) und wähle <em>Song einfügen</em>. Aus den Akkorden über dem Text werden Akkorde, die an ihrer Silbe hängen. So lässt sich der Song transponieren und in jeder Schriftgröße anzeigen. Gespeichert wird erst, wenn du ihn durchgesehen hast.</p>
-
-		<h2 id="steps">In Campfire</h2>
-		<ol>
-			<li>Markiere den Song auf der Webseite oder im Text vom Titel bis zur letzten Zeile und kopiere ihn.</li>
-			<li>Drück auf dem Bildschirm <em>Songs</em> die Plus-Taste (<em>Neuer Song</em>) und wähle <em>Song einfügen</em>, oder drücke Strg+V (⌘V auf einem Mac). Der Song öffnet sich im Editor.</li>
-			<li>Prüfe den Titel, den Interpreten und die ersten und letzten Zeilen. Ist etwas von der Seite stehen geblieben, etwa ein Kommentar, lösche es. Wurde zu viel weggelassen, tippe auf <em>Ganze Seite verwenden</em>.</li>
-			<li>Vergleiche ein paar Akkorde mit dem Original. Steht ein Akkord über der falschen Silbe, zieh ihn im Bereich <em>Visuell</em> auf die richtige.</li>
-			<li>Tippe auf <em>Speichern</em>.</li>
-		</ol>
-
-		<h2 id="other">Aus einer Datei, über einen Link oder am Handy</h2>
-		<ul>
-			<li><strong>Datei:</strong> Wähle im selben Menü <em>Dateien importieren</em>. Campfire liest ChordPro, reinen Text, Word-Dateien (.docx) und PDF-Dateien, deren Text sich markieren lässt, sowie Zip-Archive davon, und zeigt dir, was es gefunden hat, bevor etwas hinzugefügt wird.</li>
-			<li><strong>Link:</strong> Die Apps für Android, iOS, macOS, Windows und Linux können eine öffentliche Seite allein über ihre Adresse lesen: Kopiere den Link und füge ihn genauso ein. In der Browserversion, oder wenn sich eine Seite nicht lesen lässt, kopiere stattdessen ihren Text.</li>
-			<li><strong>Handy oder Tablet:</strong> Markiere den Text des Songs auf der Seite, tippe auf <em>Teilen</em> und wähle Campfire.</li>
-			<li><strong>Foto oder Scan:</strong> Darin steckt kein lesbarer Text, aber es lässt sich als Bild auf der Seite eines Songs zeigen.</li>
-		</ul>
-
-		<h2 id="example">Was mit den Akkorden passiert</h2>
-		<p>Die meisten Liedblätter setzen die Akkorde mit Leerzeichen in eine eigene Zeile:</p>
-		<pre translate="no"><code>          G               D7      G
-From this valley they say you are going</code></pre>
-		<p>Das hält nur in einer Schrift, deren Buchstaben alle gleich breit sind. Fügst du es in eine Nachricht oder ein Dokument mit einer anderen Schrift ein oder vergrößerst den Text, rutschen die Akkorde von ihren Wörtern weg. ChordPro, das Format, in dem Campfire Songs aufbewahrt, schreibt jeden Akkord in die Zeile, direkt vor seine Silbe:</p>
-		<pre translate="no"><code>{title: Red River Valley}
-{key: G}
-
-{start_of_verse: Verse 1}
-From this [G]valley they say [D7]you are [G]going
-We will miss your bright eyes and sweet [D7]smile
-For they [G]say you are [G7]taking the [C]sunshine
-That has [D7]brightened our path for [G]a while
-{end_of_verse}</code></pre>
-		<p>Jetzt kann nichts mehr verrutschen, ein Programm kann die Akkorde transponieren, und die Datei bleibt reiner Text, den jeder Editor öffnet. Fügst du ein Liedblatt woanders ein, nimm eine Schrift mit fester Zeichenbreite wie Courier, damit es lesbar bleibt.</p>
-		<p>Deine Songs bleiben auf deinem Gerät. Was in ihnen steht, erklärt die Seite über <a href="../song-format/">Song-Dateien</a>.</p>
-
-		<div class="contact">
-			<h2>Probier es mit einem eigenen Song</h2>
-			<p>Campfire ist kostenlos für Android, iOS, iPadOS, macOS, Windows und Linux und läuft auch im Browser, ganz ohne Installation.</p>
-			<div class="actions">
-				<a class="button for-desktop" href="../../../app/" target="_blank" rel="noopener">Im Browser öffnen</a>
-				<a class="button tonal for-desktop" href="../../#download" data-native data-native-label>Download</a>
-				<a class="button for-mobile" href="../../#download" data-native data-native-label>App laden</a>
-				<a class="button tonal for-mobile" href="../../../app/" target="_blank" rel="noopener">Im Browser öffnen</a>
+		<h1>Song hinzufügen</h1>
+		<div class="quick">
+			<div>
+				<ol>
+					<li>Kopiere den Song samt Akkorden von irgendeiner Website.</li>
+					<li>Drück auf dem Bildschirm <em>Songs</em> die Plus-Taste und wähle <em>Song einfügen</em>.</li>
+					<li>Sieh ihn durch und tippe auf <em>Speichern</em>.</li>
+				</ol>
+				<p>Hast du ihn als PDF, Word-Dokument oder Textdatei? Wähle im selben Menü <em>Dateien importieren</em>.</p>
 			</div>
+			<picture>
+				<source srcset="../../../assets/screenshots/de/guide-add-songs-dark.webp?v=fcb4df16" media="(prefers-color-scheme: dark)">
+				<img src="../../../assets/screenshots/de/guide-add-songs-light.webp?v=fac56473" width="720" height="1080" alt="Die Songliste mit dem geöffneten Menü der Plus-Taste.">
+			</picture>
 		</div>
 		<nav class="guides" aria-label="Anleitungen">
 			<a href="../chord-sheet/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6Z"/><path d="M9 7h2M14 7h1M9 10h6M9 14h1M13 14h2M9 17h6"/></svg><span><strong>Liedblatt schreiben</strong> Text mit Akkorden, fertig zum Ausdrucken.</span></a>
-			<a href="../change-key/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><path d="M9.5 17.5V5M16 20V7M12.5 10.5 16 7l3.5 3.5"/></svg><span><strong>Tonart ändern</strong> Den Song an die Stimme anpassen und den Capo-Bund finden.</span></a>
+			<a href="../change-key/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><path d="M9.5 17.5V5M16 20V7M12.5 10.5 16 7l3.5 3.5"/></svg><span><strong>Tonart ändern</strong> Passend zu deiner Stimme, mit oder ohne Capo.</span></a>
 		</nav>
 	</main>
 

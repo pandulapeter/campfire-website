@@ -12,17 +12,17 @@ Plain HTML and CSS served by GitHub Pages straight from the root of `main`, with
 
 ```
 index.html            the home page: the hero, then a tour in which a device beside the text shows the app as each chapter describes it, then the rest of the features and the downloads
-support/index.html    support: the list of guides, frequently asked questions, and how to get in touch
+support/index.html    support: the list of guides, how to get in touch, and frequently asked questions
 support/add-songs/index.html       a guide to one task: add a song from a website or a text file
-support/chord-sheet/index.html     a guide to one task: make a chord sheet with lyrics and print it
-support/change-key/index.html      a guide to one task: change a song's key and find the capo
+support/chord-sheet/index.html     a guide to one task: make a chord sheet and print it
+support/change-key/index.html      a guide to one task: change a song's key, with or without a capo
 support/hands-free/index.html      a guide to one task: read chord sheets hands-free
 support/practice-track/index.html  a guide to one task: make a practice track from a song's chords
 support/share-setlist/index.html   a guide to one task: make a setlist and send it to your band
 support/sync-devices/index.html    a guide to one task: keep the same songbook on every device
-support/backing-tracks/index.html  the guide to backing tracks and backing styles
+support/backing-tracks/index.html  what else backing tracks can do: styles, the mixer, and the Backing screen
 support/backing-format/index.html  the reference of the backing format, the app's x_campfire_ directives, written from documentation/BACKING_FORMAT.md in the app's repository
-support/song-format/index.html     what a song file holds, with links to the ChordPro and ABC references
+support/song-format/index.html     what a song file looks like, with links to the ChordPro and ABC references
 privacy/index.html    the privacy policy
 cs/ de/ el/ es/ fa/ fr/ he/ hu/ it/ nl/ pl/ pt/ ro/ sk/ uk/  the pages above in each of the other languages, written by localize.py, see Languages
 i18n/                 the translations of the English pages' texts, one file per language
@@ -48,7 +48,7 @@ share.py              writes the page of every short address in shared.json, suc
 assets/site.css       the one stylesheet every page shares
 assets/home.js        the placeholder of a hero screenshot that is missing, and the versions of the download section
 assets/fonts/         Inter and JetBrains Mono, the app's own files with the Hebrew and Arabic scripts merged into them, as WOFF2 cut down to Latin, Cyrillic, Greek, Hebrew, and Arabic, and abc2svg's music font, with their licenses
-assets/screenshots/   the screenshots of the hero's three devices and of the Backing screen for the help pages, in a light and a dark version, and the page of the tour's PDF export, those of the other languages in a folder per language
+assets/screenshots/   the screenshots of the hero's three devices, of the Backing screen, and of each guide for the help pages, in a light and a dark version, and the page of the tour's PDF export, those of the other languages in a folder per language
 assets/icon.svg       the app icon, for the header and the browser tab
 assets/paper-*.webp   the faint grain of paper on the home page's hero, a seamless tile for the light and one for the dark version
 assets/peter.webp     the photo of the author in the donation card, cropped square to 480 × 480
@@ -125,7 +125,7 @@ name, being white in both), which the tour's own Share song screen shows in its 
 Backing screen, is for the guide to backing tracks under `support/`, which also shows `tablet-song`, as the song files
 page does. Each is saved as WebP
 and named `<device>-<screen>-<theme>.webp`: the device is `laptop` (1200 × 753), `tablet` (1200 × 900, an iPad held
-sideways), or `phone` (450 × 978, an iPhone), about as wide as the page ever draws them on a 2x screen, and the theme
+sideways), `phone` (450 × 978, an iPhone), or `guide` (720 × 1080, a small phone screen with no frame, see [Guides](#guides)), about as wide as the page ever draws them on a 2x screen, and the theme
 `light` or `dark`. A hero screenshot that is missing keeps its place, striped and named after the file it waits for.
 The screenshots of the other languages are in `assets/screenshots/<language>/` under the same names. One that is not
 there is shown in English, which is how a screenshot with nothing translated in it is kept: once. `og-image.jpg`
@@ -278,9 +278,14 @@ own CDN and keeps it for a day or more.
 
 ## Guides
 
-A guide under `support/` that answers one problem starts with the answer (`.answer`), then has the steps in the app with
-the names of its buttons, then an example and the details. It speaks of released features only. A video would go between
-the answer and the steps, in a `<figure class="shot">`.
+A guide under `support/` helps with one task and is made to be skimmed: a picture of the app beside two to four steps of
+one line each, with the names of the app's buttons, and one tip (`.quick`). The picture takes the place of words, so
+there are no introductions, edge cases, theory, or general advice. It speaks of released features only.
+
+The pictures are `guide-<guide>-<theme>.webp`, one a guide, in every language. The app's screenshot tool takes them
+(`GuideShots.kt`), pressing the buttons by their names in the app, so that a step the app no longer has fails the render.
+A release that retakes the screenshots retakes them too. A changed step is changed in both places, and a new guide needs
+its shot there, or that release's commit to the site removes its picture.
 
 ## Languages
 

@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Handsfree akkoorden lezen met pedaal of scrollen – Campfire</title>
-	<meta name="description" content="Sla pagina’s om met een bluetoothpedaal of laat het nummer vanzelf scrollen: zo stel je het in, kies je de pedaalmodus en vind je de juiste snelheid.">
+	<title>Handsfree lezen – Campfire</title>
+	<meta name="description" content="Laat een nummer vanzelf scrollen, of sla de pagina’s om met een pedaal.">
 	<link rel="canonical" href="https://campfire-songbook.com/nl/support/hands-free/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/hands-free/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/hands-free/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="nl_NL">
 	<meta property="og:url" content="https://campfire-songbook.com/nl/support/hands-free/">
-	<meta property="og:title" content="Handsfree akkoorden lezen met pedaal of scrollen – Campfire">
-	<meta property="og:description" content="Sla pagina’s om met een bluetoothpedaal of laat het nummer vanzelf scrollen: zo stel je het in, kies je de pedaalmodus en vind je de juiste snelheid.">
+	<meta property="og:title" content="Handsfree lezen – Campfire">
+	<meta property="og:description" content="Laat een nummer vanzelf scrollen, of sla de pagina’s om met een pedaal.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,56 +202,24 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Ondersteuning</a></p>
-		<h1>Akkoorden en songteksten handsfree lezen, met een pedaal of automatisch scrollen</h1>
-		<p class="answer">Koppel een bladomslagpedaal via bluetooth en sla de pagina om met je voet, of laat het nummer vanzelf scrollen in zijn eigen tempo. Neem het pedaal als het tempo of het aantal refreinen per avond verschilt, en automatisch scrollen als je het nummer altijd op dezelfde manier speelt.</p>
-
-		<h2 id="pedal">Met een pedaal</h2>
-		<ol>
-			<li>Zet het pedaal in de koppelmodus en verbind het in de bluetoothinstellingen van je apparaat. Het verschijnt daar als toetsenbord.</li>
-			<li>Heeft het pedaal meerdere modi, kies er dan een die de pijltjestoetsen of Page Up en Page Down stuurt. Welke modi er zijn, staat in de handleiding van het pedaal.</li>
-			<li>Open in Campfire <em>Instellingen → Nummer</em> en zet <em>Indeling</em> op <em>Pagina’s</em>. <em>Omslaan per</em> bepaalt of je met één druk een hele pagina of één kolom verdergaat.</li>
-			<li>Open een nummer en druk op het pedaal. In een setlist laat de eerste druk na de laatste pagina zien welk nummer er komt, en de tweede opent het. Zet <em>Volgend nummer bevestigen</em> uit om er met één druk heen te gaan.</li>
-		</ol>
-		<div class="table"><table>
-			<thead><tr><th>Het pedaal stuurt</th><th>Campfire</th></tr></thead>
-			<tbody>
-				<tr><td>Omlaag, rechts of Page Down</td><td>gaat een pagina of kolom vooruit</td></tr>
-				<tr><td>Omhoog, links of Page Up</td><td>gaat een pagina of kolom terug</td></tr>
-				<tr><td>Spatie</td><td>start en stopt het scrollen of de begeleidingstrack</td></tr>
-			</tbody>
-		</table></div>
-
-		<h2 id="scroll">Met automatisch scrollen</h2>
-		<ol>
-			<li>Zet in <em>Instellingen → Nummer</em> de <em>Indeling</em> op <em>Doorlopend</em>.</li>
-			<li>Open een nummer en kies <em>Scrollen starten</em>, de driehoek die omlaag wijst. Bij een nummer dat op het scherm past, is die knop er niet. Het begin van het nummer blijft eerst even stilstaan: dat stel je in met <em>Wachten voor het scrollen</em>.</li>
-			<li>Loopt het nummer op je vooruit of blijft het achter, verschuif dan de verticale schuifregelaar die tijdens het scrollen verschijnt, de <em>Scrollsnelheid</em>. Die wordt per nummer onthouden.</li>
-			<li>In een setlist wacht het nummer aan het einde tot je naar het volgende gaat, met een pedaal of door te vegen. Dat scrolt dan vanaf het begin, zolang <em>Doorscrollen door de setlist</em> aanstaat, wat standaard zo is.</li>
-		</ol>
-
-		<h2 id="speed">De juiste snelheid vinden</h2>
-		<p>Deel de duur van het nummer door het aantal regels. Een nummer van 3 minuten en 20 seconden met 40 regels krijgt 200 ÷ 40 = 5 seconden per regel. Schrijf in Campfire de duur in het nummer, als <code>{duration: 3:20}</code> in de weergave <em>Tekst</em> van de editor of bij <em>Duur</em> onder <em>Gegevens bewerken</em>, dan staat het midden van de schuifregelaar voor precies dat tempo. Zonder duur rekent Campfire op twee maten per regel, in het tempo van het nummer: 4 seconden in 4/4 bij 120 tellen per minuut.</p>
-
-		<h2 id="stage">Voordat je het podium op gaat</h2>
-		<ul>
-			<li>Maak de tekst zo groot dat je hem kunt lezen vanaf de plek waar je staat, en tel dan hoe vaak je moet omslaan. Twee kolommen op een liggende tablet schelen vaak een keer omslaan.</li>
-			<li>Laad het pedaal op en koppel het voordat de zaal volloopt met andere bluetoothapparaten.</li>
-			<li>Zet <em>Alleen lezen</em> aan in <em>Instellingen → Algemeen</em>, zodat een verkeerde aanraking geen nummer kan veranderen.</li>
-		</ul>
-
-		<div class="contact">
-			<h2>Probeer het met een nummer van jezelf</h2>
-			<p>Campfire is gratis op Android, iOS, iPadOS, macOS, Windows en Linux, en werkt ook in de browser, zonder iets te installeren.</p>
-			<div class="actions">
-				<a class="button for-desktop" href="../../../app/" target="_blank" rel="noopener">Open in je browser</a>
-				<a class="button tonal for-desktop" href="../../#download" data-native data-native-label>Downloaden</a>
-				<a class="button for-mobile" href="../../#download" data-native data-native-label>Download de app</a>
-				<a class="button tonal for-mobile" href="../../../app/" target="_blank" rel="noopener">Open in je browser</a>
+		<h1>Handsfree lezen</h1>
+		<div class="quick">
+			<div>
+				<ol>
+					<li>Zet in <em>Instellingen → Nummer</em> de <em>Indeling</em> op <em>Doorlopend</em>.</li>
+					<li>Open een nummer en tik op de driehoek die omlaag wijst.</li>
+					<li>Stel de snelheid in met de schuifregelaar. Elk nummer onthoudt zijn eigen snelheid.</li>
+				</ol>
+				<p>Een bladomslagpedaal met bluetooth werkt ook: verbind het met je apparaat en druk het in om door het nummer te gaan.</p>
 			</div>
+			<picture>
+				<source srcset="../../../assets/screenshots/nl/guide-hands-free-dark.webp?v=99faed53" media="(prefers-color-scheme: dark)">
+				<img src="../../../assets/screenshots/nl/guide-hands-free-light.webp?v=abe34fce" width="720" height="1080" alt="Een nummer dat vanzelf scrolt, met een schuifregelaar voor de snelheid.">
+			</picture>
 		</div>
 		<nav class="guides" aria-label="Handleidingen">
-			<a href="../share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Een setlist versturen</strong> Stel een set samen en deel hem met de band.</span></a>
-			<a href="../practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Een oefentrack maken</strong> Van de akkoorden van een nummer, in je eigen tempo.</span></a>
+			<a href="../share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Een setlist versturen</strong> Eén link voor de hele band.</span></a>
+			<a href="../practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Een oefentrack maken</strong> Een band die de akkoorden van je nummer speelt.</span></a>
 		</nav>
 	</main>
 

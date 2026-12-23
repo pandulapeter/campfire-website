@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -203,10 +203,10 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Support</a></p>
 		<h1>Song files</h1>
-		<p>Every song in Campfire is a plain text file in the <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a> format, which many other songbook apps read too. The editor’s <em>Text</em> pane shows the file as it is, and the <em>Visual</em> pane edits the same file without writing any of it by hand. This page shows what a file holds and links the full references.</p>
+		<p>Every song is a plain text file in the <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a> format, which many other songbook apps read too. You never have to write one by hand, but you can, in the editor’s <em>Text</em> pane.</p>
 
 		<h2 id="chordpro">ChordPro</h2>
-		<p>Chords stand in square brackets in front of the syllable they are played on, and lines in braces, called directives, say everything else: the song’s details, where a verse or a chorus starts and ends, and what is a comment.</p>
+		<p>Chords stand in square brackets before their syllable. Lines in braces hold the song’s details and mark its sections.</p>
 		<pre translate="no" dir="ltr"><code>{title: Home on the Range}
 {artist: Traditional American}
 {key: G}
@@ -225,23 +225,10 @@ Where the [G/B]deer and the [Em]antelope [A7]play [D7]
 {end_of_chorus}
 
 {chorus}</code></pre>
-		<ul>
-			<li>Campfire reads a file the way the ChordPro standard does, and the editor marks the lines it cannot make sense of.</li>
-			<li>Chords are written as letters in the file. German, Latin, Nashville numbers, Roman numerals, and Sargam are ways of showing them, and never change the file.</li>
-			<li>A directive or a section written for one instrument, such as <code>{capo-guitar: 5}</code> or <code>{start_of_verse-ukulele}</code>, is shown only to those who picked that instrument in Campfire, and the file keeps every one.</li>
-			<li>Files end in <em>.cho</em>. Campfire also imports <em>.chopro</em>, <em>.chordpro</em>, <em>.crd</em>, <em>.chord</em>, and <em>.pro</em>.</li>
-		</ul>
-		<h3>References</h3>
-		<ul>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">ChordPro directives</a>: every directive of the standard, from the song’s details to sections, comments, and chord shapes.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/#conditional-directives" target="_blank" rel="noopener">ChordPro conditional directives</a>: directives and sections written for one instrument.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-chords/" target="_blank" rel="noopener">ChordPro chords</a>: how chord names are written and read.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">ChordPro grids</a>: chords written bar by bar, which Campfire’s backing tracks play.</li>
-			<li><a href="../backing-format/">Backing format</a>: Campfire’s own directives for backing tracks, which other ChordPro apps ignore.</li>
-		</ul>
+		<p>For one instrument only, add its name: <code>{capo-guitar: 5}</code> or <code>{start_of_verse-ukulele}</code>.</p>
 
-		<h2 id="abc">ABC notation</h2>
-		<p>A melody written in ABC notation between <code>{start_of_abc}</code> and <code>{end_of_abc}</code> is drawn as sheet music on the song’s page and in its PDF.</p>
+		<h2 id="abc">Sheet music</h2>
+		<p>A melody in ABC notation is drawn as sheet music, and transposed with the song.</p>
 		<pre translate="no" dir="ltr"><code>{start_of_abc}
 X:1
 M:3/4
@@ -257,16 +244,14 @@ w:Oh, give me a home where the buf-fa-lo roam,
 			</picture></div></div>
 			<figcaption>A tune drawn as sheet music, beside the song’s tab and lyrics.</figcaption>
 		</figure>
+
+		<h2 id="references">References</h2>
 		<ul>
-			<li>The tune is transposed with the song, and its chord symbols are shown in the chord notation you chose.</li>
-			<li>The tune’s melody plays at its place in the song’s <a href="../backing-tracks/#tabs">backing track</a>, with the band under its chord symbols.</li>
-			<li>An ABC file imported by itself becomes a song holding its tune.</li>
-		</ul>
-		<h3>References</h3>
-		<ul>
-			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Learning ABC</a>: tutorials and examples from abcnotation.com.</li>
-			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">The ABC standard 2.1</a>: the full specification of the notation.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_abc/" target="_blank" rel="noopener">ABC in ChordPro</a>: how a tune is placed inside a ChordPro file.</li>
+			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">ChordPro directives</a></li>
+			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">ChordPro grids</a>, the bars that backing tracks play</li>
+			<li><a href="../backing-format/">Backing format</a>, Campfire’s own lines for backing tracks</li>
+			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Learning ABC</a></li>
+			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">The ABC standard 2.1</a></li>
 		</ul>
 	</main>
 

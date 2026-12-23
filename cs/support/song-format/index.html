@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -203,10 +203,10 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Podpora</a></p>
 		<h1>Soubory písní</h1>
-		<p>Každá píseň v Campfire je prostý textový soubor ve formátu <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>, který čte i mnoho jiných zpěvníkových aplikací. Panel <em>Text</em> v editoru ukazuje soubor tak, jak je, a panel <em>Vizuálně</em> upravuje stejný soubor bez jakéhokoli ručního psaní. Tato stránka ukazuje, co soubor obsahuje, a odkazuje na úplnou dokumentaci.</p>
+		<p>Každá píseň je prostý textový soubor ve formátu <a href="https://www.chordpro.org/chordpro/chordpro-introduction/" target="_blank" rel="noopener">ChordPro</a>, který čte i mnoho jiných zpěvníkových aplikací. Ručně ho psát nikdy nemusíš, ale můžeš, v panelu <em>Text</em> v editoru.</p>
 
 		<h2 id="chordpro">ChordPro</h2>
-		<p>Akordy stojí v hranatých závorkách před slabikou, na které se hrají, a řádky ve složených závorkách, zvané direktivy, říkají všechno ostatní: údaje o písni, kde začíná a končí sloka nebo refrén a co je komentář.</p>
+		<p>Akordy stojí v hranatých závorkách před svou slabikou. Řádky ve složených závorkách obsahují údaje o písni a vyznačují její části.</p>
 		<pre translate="no" dir="ltr"><code>{title: Home on the Range}
 {artist: Traditional American}
 {key: G}
@@ -225,23 +225,10 @@ Where the [G/B]deer and the [Em]antelope [A7]play [D7]
 {end_of_chorus}
 
 {chorus}</code></pre>
-		<ul>
-			<li>Campfire čte soubor tak, jak to určuje standard ChordPro, a editor označí řádky, kterým nerozumí.</li>
-			<li>Akordy se v souboru zapisují písmeny. Německý zápis, latinský zápis, nashvillská čísla, římské číslice a Sargam jsou způsoby jejich zobrazení a soubor nikdy nemění.</li>
-			<li>Direktiva nebo část zapsaná pro jeden nástroj, například <code>{capo-guitar: 5}</code> nebo <code>{start_of_verse-ukulele}</code>, se zobrazí jen těm, kdo si v Campfire vybrali ten nástroj, a soubor si ponechá všechny.</li>
-			<li>Soubory mají příponu <em>.cho</em>. Campfire importuje také <em>.chopro</em>, <em>.chordpro</em>, <em>.crd</em>, <em>.chord</em> a <em>.pro</em>.</li>
-		</ul>
-		<h3>Dokumentace</h3>
-		<ul>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">Direktivy ChordPro</a>: všechny direktivy standardu, od údajů o písni po části, komentáře a hmaty akordů.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/#conditional-directives" target="_blank" rel="noopener">Podmíněné direktivy ChordPro</a>: direktivy a části zapsané pro jeden nástroj.</li>
-			<li><a href="https://www.chordpro.org/chordpro/chordpro-chords/" target="_blank" rel="noopener">Akordy v ChordPro</a>: jak se názvy akordů zapisují a čtou.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Mřížky ChordPro</a>: akordy zapsané takt po taktu, které hrají doprovodné stopy Campfire.</li>
-			<li><a href="../backing-format/">Formát doprovodu</a>: vlastní direktivy Campfire pro doprovodné stopy, které jiné aplikace pro ChordPro ignorují.</li>
-		</ul>
+		<p>Pokud je něco jen pro jeden nástroj, přidej jeho název: <code>{capo-guitar: 5}</code> nebo <code>{start_of_verse-ukulele}</code>.</p>
 
-		<h2 id="abc">Notace ABC</h2>
-		<p>Melodie zapsaná v notaci ABC mezi <code>{start_of_abc}</code> a <code>{end_of_abc}</code> se na stránce písně a v jejím PDF vykreslí jako noty.</p>
+		<h2 id="abc">Noty</h2>
+		<p>Melodie v notaci ABC se vykreslí jako noty a transponuje se spolu s písní.</p>
 		<pre translate="no" dir="ltr"><code>{start_of_abc}
 X:1
 M:3/4
@@ -257,16 +244,14 @@ w:Oh, give me a home where the buf-fa-lo roam,
 			</picture></div></div>
 			<figcaption>Melodie vykreslená jako noty, vedle tabulatury a textu písně.</figcaption>
 		</figure>
+
+		<h2 id="references">Dokumentace</h2>
 		<ul>
-			<li>Melodie se transponuje spolu s písní a její akordové značky se zobrazují ve zvoleném zápisu akordů.</li>
-			<li>Melodie zazní na svém místě v <a href="../backing-tracks/#tabs">doprovodu</a> písně, s kapelou pod svými akordovými značkami.</li>
-			<li>Samostatně importovaný soubor ABC se stane písní, která obsahuje jeho melodii.</li>
-		</ul>
-		<h3>Dokumentace</h3>
-		<ul>
-			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Učíme se ABC</a>: návody a příklady z abcnotation.com.</li>
-			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">Standard ABC 2.1</a>: úplná specifikace notace.</li>
-			<li><a href="https://www.chordpro.org/chordpro/directives-env_abc/" target="_blank" rel="noopener">ABC v ChordPro</a>: jak se melodie vkládá do souboru ChordPro.</li>
+			<li><a href="https://www.chordpro.org/chordpro/chordpro-directives/" target="_blank" rel="noopener">Direktivy ChordPro</a></li>
+			<li><a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Mřížky ChordPro</a>, takty, které hrají doprovodné stopy</li>
+			<li><a href="../backing-format/">Formát doprovodu</a>, vlastní řádky Campfire pro doprovodné stopy</li>
+			<li><a href="https://abcnotation.com/learn" target="_blank" rel="noopener">Učíme se ABC</a></li>
+			<li><a href="https://abcnotation.com/wiki/abc:standard:v2.1" target="_blank" rel="noopener">Standard ABC 2.1</a></li>
 		</ul>
 	</main>
 

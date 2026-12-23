@@ -70,7 +70,7 @@
 		}(document, location));
 	</script>
 	<title>Doprovodné stopy – Campfire</title>
-	<meta name="description" content="Jak v Campfire pustit pod píseň kapelu: akordové mřížky, styly doprovodu, obrazovka Doprovod a mixážní pult.">
+	<meta name="description" content="Pusť si v Campfire pod písně kapelu: změň její styl, vynech svůj vlastní part a piš vlastní styly.">
 	<link rel="canonical" href="https://campfire-songbook.com/cs/support/backing-tracks/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
@@ -96,7 +96,7 @@
 	<meta property="og:locale" content="cs_CZ">
 	<meta property="og:url" content="https://campfire-songbook.com/cs/support/backing-tracks/">
 	<meta property="og:title" content="Doprovodné stopy – Campfire">
-	<meta property="og:description" content="Jak v Campfire pustit pod píseň kapelu: akordové mřížky, styly doprovodu, obrazovka Doprovod a mixážní pult.">
+	<meta property="og:description" content="Pusť si v Campfire pod písně kapelu: změň její styl, vynech svůj vlastní part a piš vlastní styly.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=f8e88c48">
+	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -203,7 +203,7 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Podpora</a></p>
 		<h1>Doprovodné stopy</h1>
-		<p>Pod akordy písně hraje v Campfire kapela syntetizovaná ve tvém zařízení: bicí, basa, kytara, klávesy a plochy. Potřebuje akordy zapsané v mřížce, takt po taktu, a zahraje je ve stylu doprovodu, který zvolíš. Doprovodné stopy jsou součástí Campfire 6.0.0 a novějších verzí.</p>
+		<p>Campfire umí pod tvými písněmi pustit kapelu, která hraje jejich vlastní akordy. Jak ji k písni přidat, ukazuje návod <a href="../practice-track/">Vytvoř si doprovod na cvičení</a>. Tato stránka je o tom, co dalšího s ní jde dělat.</p>
 		<figure class="shot">
 			<div class="tablet"><div class="frame"><picture class="screen">
 				<source srcset="../../../assets/screenshots/cs/tablet-song-dark.webp?v=d7742724" media="(prefers-color-scheme: dark)">
@@ -212,40 +212,17 @@
 			<figcaption>Intro je mřížka akordů, s tlačítkem přehrávání vedle názvu.</figcaption>
 		</figure>
 
-		<h2 id="grid">Přidej akordovou mřížku</h2>
-		<ul>
-			<li><em>Přidat doprovod</em> pod názvem sloky nebo refrénu v panelu <em>Vizuálně</em> v editoru vytvoří mřížku z akordů, které už jsou nad textem. Mřížka zůstane v písni skrytá a hrají se na ni i ostatní části se stejnými akordy.</li>
-			<li><em>Přidat doprovod ke každé části</em> to udělá pro celou píseň najednou. Nabízí se tamtéž, dokud má píseň akordy, ale žádnou mřížku.</li>
-			<li>Píseň s akordy a bez doprovodu se navíc otevře s kartou, která ho nabízí: <em>Otevřít v editoru</em> přidá doprovod ke každé části a stačí ho zkontrolovat a uložit. <em>Rozumím</em> kartu skryje u všech písní.</li>
-			<li><em>Takty</em> v nabídce <em>Přidat</em> ve stejném panelu založí prázdnou mřížku, kterou vyplníš takt po taktu.</li>
-			<li>V panelu <em>Text</em> se mřížka zapisuje takto:</li>
-		</ul>
-		<pre translate="no" dir="ltr"><code>{start_of_grid: Chorus}
-|: G . . . | C . . . | G . . . | D . . . :|
-{end_of_grid}</code></pre>
-		<p>Buňky taktu ho dělí rovnoměrně, <code>.</code> nechá předchozí akord znít dál a <code>|:</code> a <code>:|</code> opakují to, co je mezi nimi. Zbytek najdeš v <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">přehledu mřížek ChordPro</a>.</p>
+		<h2 id="style">Změň styl</h2>
+		<p>V panelu <em>Vizuálně</em> v editoru klepni na název stylu vedle tlačítka přehrávání části. Vyber jeden z 22 vestavěných stylů, svůj uložený, nebo styl z jiné písně. Každá část může mít vlastní.</p>
 
-		<h2 id="play">Přehraj ji</h2>
-		<p>Na obrazovce písně klepni na tlačítko přehrávání vedle názvu části. Kapela nastoupí od té části a hraje až do konce písně, právě hraný takt se rozsvítí a stránka se posouvá s hudbou. Dokud žádný takt neobsahuje akord, není co hrát, a aplikace to oznámí.</p>
-
-		<h2 id="style">Vyber styl doprovodu</h2>
-		<p>V panelu <em>Vizuálně</em> v editoru je název vedle tlačítka přehrávání části její styl doprovodu. Zvol ho a zobrazí se styly doprovodu písně: vyber jeden pro tuto část, nebo ho otevři přes <em>Upravit styl</em> a změň ho v panelu, kde doprovod, který už hraje, pokračuje se změnami od další taktové čáry. <em>Nový styl</em> založí styl <em>Od nuly</em> nebo z výchozího bodu:</p>
-		<ul>
-			<li><em>Vestavěné</em>: 22 stylů ve 4/4, 3/4 a 6/8, od boom-chuck a bluegrassu po reggae, swing a bossa novu.</li>
-			<li><em>Tvoje</em>: styly, které máš uložené z obrazovky Doprovod. Nabídka u řádku styl přejmenuje nebo smaže; písně, které ho hrají, si ponechají vlastní kopii.</li>
-			<li><em>Z písní</em>: styly ostatních písní ve tvé knihovně.</li>
-		</ul>
-		<p>Část bez vlastního stylu hraje styl písně a píseň bez stylu hraje automatický styl svého taktového označení, v editoru nazvaný <em>Automatický</em>.</p>
-
-		<h2 id="sung">Hraj sloku na mřížku</h2>
-		<p>Sloka nebo refrén dostane doprovod tak, že se hraje na takty mřížky: ty zazní na místě té části a akordy nad textem se rozsvěcují, jak znějí. V panelu <em>Vizuálně</em> v editoru použije <em>Přidat doprovod</em> takty, které obsahují akordy části. Když je z čeho vybírat, vypíše je a za nimi <em>Nové takty z akordů této části</em> a takty s podobnými akordy. Tužka vedle názvu části otevře její panel, kde v poli <em>Hraje se na</em> změníš takty a také to, kolikrát zazní. Styl části vybereš ze štítku vedle jejího tlačítka přehrávání.</p>
-		<p>Vypni u mřížky <em>Zobrazit v písni</em>, aby její takty zůstaly skryté. Pak hrají jen pod částmi, které se na ně hrají.</p>
+		<h2 id="mixer">Vynech svůj vlastní part</h2>
+		<p><em>Nastavení → Doprovod</em> má přepínač a hlasitost pro každý nástroj a také odpočítání.</p>
 
 		<h2 id="tabs">Tabulatury a noty</h2>
-		<p>Tabulatura zazní jednou na svém místě v písni, její noty tak, jak jsou zapsané, na vlastním nástroji a ve vlastním ladění, a kapela pod ní hraje ve stylu písně. V panelu <em>Vizuálně</em> v editoru vybere štítek stylu v jejím záhlaví jiný styl nebo žádný a <em>Nehraje se v písni</em> ji vynechá z pořadí písně: pak hraje jen ze svého vlastního tlačítka přehrávání, ve smyčce. Melodie zapsaná jako noty stejně tak zahraje na svém místě nad kapelou. Sloku nebo refrén lze zpívat na tabulaturu nebo melodii stejně jako na mřížku.</p>
+		<p>Hrají také, na svém místě v písni a s kapelou pod nimi. Pokud chceš tabulaturu vynechat, zvol v panelu <em>Vizuálně</em> v editoru <em>Nehraje se v písni</em>.</p>
 
-		<h2 id="backing-screen">Obrazovka Doprovod</h2>
-		<p>Obrazovka Doprovod slouží k psaní stylu doprovodu a zkoušení akordů bez písně. Při úpravách hraje ve smyčce a každou změnu uslyšíš od další doby.</p>
+		<h2 id="backing-screen">Napiš vlastní styl</h2>
+		<p>Na obrazovce <em>Doprovod</em> klepej na kroky jednotlivých nástrojů, zatímco kapela hraje ve smyčce. <em>Uložit jako nový styl…</em> uchová styl pro tvoje písně.</p>
 		<figure class="shot">
 			<div class="tablet"><div class="frame"><picture class="screen">
 				<source srcset="../../../assets/screenshots/cs/tablet-backing-dark.webp?v=f2344d26" media="(prefers-color-scheme: dark)">
@@ -253,20 +230,8 @@
 			</picture></div></div>
 			<figcaption>Styl jako mřížka kroků, nad akordy, které hraje.</figcaption>
 		</figure>
-		<ul>
-			<li>Každý řádek mřížky kroků je stopa se svým nástrojem a volbami <em>Ztlumit</em>, <em>Sólo</em> a <em>Úroveň</em>.</li>
-			<li>Vyber hodnotu na liště nad mřížkou a klepnutím ji zapíšeš do kroku; druhé klepnutí z něj znovu udělá pauzu. Dlouhým stisknutím nebo kliknutím pravým tlačítkem vybereš pro jeden krok libovolnou hodnotu: pauzu, úder, akcent, jeden tón akordu (základní tón, sekundu až septimu nebo oktávu), celý akord zahraný nebo držený, nebo držení.</li>
-			<li><em>Kroky</em> u stopy dají její hodnotu na každý krok nebo na každou dobu, nebo vymažou všechny kroky.</li>
-			<li>Vzor má 1 až 8 taktů čtvrťových not, osmin, triol nebo šestnáctin, rovně nebo se swingem.</li>
-			<li>Rozpis akordů je seznam pojmenovaných částí s takty, všechny se hrají ve stylu nad ním. <em>Nahradit…</em> převezme běžný akordový postup, například dvanáctitaktové blues, nebo akordy písně z tvé knihovny, a to části, které zaškrtneš; píseň v jiném taktovém označení je v seznamu také, ale převzít ji jde až poté, co ho změníš.</li>
-			<li><em>Uložit jako nový styl…</em> uloží styl do tvé knihovny a <em>Uložit jako píseň…</em> z něj založí píseň. V režimu <em>Jen pro čtení</em> tyto volby chybí.</li>
-		</ul>
 
-		<h2 id="mixer">Mixážní pult</h2>
-		<p>Karta <em>Doprovod</em> v nastavení má přepínač a hlasitost pro bicí, basu, drnkací nástroje, plochu, klávesy, tabulatury a melodii, takže můžeš vynechat part, který hraješ ty. Nastavuje se tam i odpočítání a referenční ladění, ve kterém kapela hraje, stejné jako u ladičky. Mixážní pult se ukládá pro každé zařízení zvlášť.</p>
-
-		<h2 id="storage">V souboru písně</h2>
-		<p>Doprovod se ukládá do souboru písně, takže se synchronizuje, exportuje a sdílí spolu s písní, a jiné aplikace pro ChordPro ho ignorují. Každý řádek popisuje <a href="../backing-format/">přehled formátu doprovodu</a>.</p>
+		<p>Doprovod se ukládá do souboru písně a jiné aplikace pro ChordPro ho ignorují. Jak se zapisuje, popisuje <a href="../backing-format/">přehled formátu doprovodu</a>.</p>
 	</main>
 
 	<footer class="site-footer">
