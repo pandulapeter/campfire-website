@@ -210,7 +210,7 @@
 			<li>Włącz w pedale tryb parowania i połącz go w ustawieniach Bluetooth swojego urządzenia. Będzie widoczny jako klawiatura.</li>
 			<li>Jeśli pedał ma kilka trybów, wybierz taki, który wysyła klawisze strzałek albo Page Up i Page Down. Listę trybów znajdziesz w jego instrukcji.</li>
 			<li>W Campfire otwórz <em>Ustawienia → Piosenka</em> i w <em>Układ</em> wybierz <em>Strony</em>. <em>Przewracanie</em> decyduje, czy naciśnięcie przesuwa o całą stronę, czy o jedną kolumnę.</li>
-			<li>Otwórz piosenkę i naciśnij pedał. W setliście naciśnięcie po ostatniej stronie otwiera następną piosenkę. Gdy włączone jest <em>Potwierdzaj następną piosenkę</em>, najpierw widać, która będzie następna.</li>
+			<li>Otwórz piosenkę i naciśnij pedał. W setliście pierwsze naciśnięcie po ostatniej stronie pokazuje, która piosenka będzie następna, a drugie ją otwiera. Żeby przechodzić jednym naciśnięciem, wyłącz <em>Potwierdzaj następną piosenkę</em>.</li>
 		</ol>
 		<div class="table"><table>
 			<thead><tr><th>Pedał wysyła</th><th>Campfire</th></tr></thead>
@@ -224,13 +224,13 @@
 		<h2 id="scroll">Z autoprzewijaniem</h2>
 		<ol>
 			<li>W <em>Ustawienia → Piosenka</em> wybierz w <em>Układ</em> opcję <em>Ciągły</em>.</li>
-			<li>Otwórz piosenkę i stuknij <em>Włącz przewijanie</em>, czyli trójkąt skierowany w dół. Początek piosenki najpierw stoi w miejscu: ustawia to <em>Przerwa przed przewijaniem</em>.</li>
-			<li>Jeśli piosenka ci ucieka albo zostaje w tyle, przesuń suwak <em>Szybkość przewijania</em>. Szybkość jest zapamiętywana dla każdej piosenki.</li>
-			<li>Żeby zagrać cały set bez dotykania ekranu, włącz <em>Przewijanie przez całą setlistę</em>.</li>
+			<li>Otwórz piosenkę i wybierz <em>Włącz przewijanie</em>, czyli trójkąt skierowany w dół. Piosenka, która mieści się na ekranie, nie ma tego przycisku. Początek piosenki najpierw stoi w miejscu: ustawia to <em>Przerwa przed przewijaniem</em>.</li>
+			<li>Jeśli piosenka ci ucieka albo zostaje w tyle, przesuń pionowy suwak, który pojawia się podczas przewijania: to <em>Szybkość przewijania</em>. Jest zapamiętywana dla każdej piosenki.</li>
+			<li>W setliście piosenka czeka na końcu, aż przejdziesz do następnej pedałem albo przesunięciem palca. Następna przewija się wtedy od początku, o ile włączone jest <em>Przewijanie przez całą setlistę</em>, a domyślnie jest.</li>
 		</ol>
 
 		<h2 id="speed">Jak dobrać szybkość</h2>
-		<p>Podziel długość piosenki przez liczbę jej wierszy. Piosenka trwająca 3 minuty i 20 sekund, która ma 40 wierszy, potrzebuje 200 : 40 = 5 sekund na wiersz. W Campfire zapisz długość w piosence jako <code>{duration: 3:20}</code>, a środek suwaka będzie odpowiadał temu tempu. Bez podanej długości Campfire liczy dwa takty na wiersz w tempie piosenki: 4 sekundy w metrum 4/4 przy 120 uderzeniach na minutę.</p>
+		<p>Podziel długość piosenki przez liczbę jej wierszy. Piosenka trwająca 3 minuty i 20 sekund, która ma 40 wierszy, potrzebuje 200 : 40 = 5 sekund na wiersz. W Campfire zapisz długość w piosence, jako <code>{duration: 3:20}</code> w widoku <em>Tekst</em> edytora albo w polu <em>Czas trwania</em> w <em>Edytuj szczegóły</em>, a środek suwaka będzie odpowiadał temu tempu. Bez podanej długości Campfire liczy dwa takty na wiersz w tempie piosenki: 4 sekundy w metrum 4/4 przy 120 uderzeniach na minutę.</p>
 
 		<h2 id="stage">Zanim wyjdziesz na scenę</h2>
 		<ul>

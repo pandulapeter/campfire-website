@@ -210,7 +210,7 @@
 			<li>Přepni pedál do režimu párování a připoj ho v nastavení Bluetooth svého zařízení. Zobrazí se jako klávesnice.</li>
 			<li>Pokud má pedál víc režimů, vyber takový, který posílá šipky nebo Page Up a Page Down. Najdeš je v jeho návodu.</li>
 			<li>V Campfire otevři <em>Nastavení → Píseň</em> a u položky <em>Rozvržení</em> zvol <em>Stránky</em>. <em>Listování</em> určuje, jestli se sešlápnutím posuneš o celou stránku, nebo o jeden sloupec.</li>
-			<li>Otevři píseň a sešlápni pedál. V setlistu sešlápnutí za poslední stránkou otevře další píseň. Když je zapnuté <em>Potvrzovat další píseň</em>, nejdřív se ukáže, která to bude.</li>
+			<li>Otevři píseň a sešlápni pedál. V setlistu první sešlápnutí za poslední stránkou ukáže, která píseň přijde dál, a druhé ji otevře. Pokud chceš přejít jediným sešlápnutím, vypni <em>Potvrzovat další píseň</em>.</li>
 		</ol>
 		<div class="table"><table>
 			<thead><tr><th>Pedál posílá</th><th>Campfire</th></tr></thead>
@@ -224,13 +224,13 @@
 		<h2 id="scroll">S automatickým posouváním</h2>
 		<ol>
 			<li>V <em>Nastavení → Píseň</em> zvol u položky <em>Rozvržení</em> možnost <em>Plynulé</em>.</li>
-			<li>Otevři píseň a klepni na <em>Spustit posouvání</em>, trojúhelník mířící dolů. Začátek písně nejdřív stojí na místě: to nastavuje <em>Prodleva před posouváním</em>.</li>
-			<li>Když ti píseň utíká nebo se opožďuje, posuň jezdec <em>Rychlost posouvání</em>. Rychlost se pamatuje pro každou píseň.</li>
-			<li>Pokud chceš odehrát celý set bez dotyku obrazovky, zapni <em>Posouvat dál i v setlistu</em>.</li>
+			<li>Otevři píseň a zvol <em>Spustit posouvání</em>, trojúhelník mířící dolů. Píseň, která se vejde na obrazovku, toto tlačítko nemá. Začátek písně nejdřív stojí na místě: to nastavuje <em>Prodleva před posouváním</em>.</li>
+			<li>Když ti píseň utíká nebo se opožďuje, posuň svislý jezdec, který se při posouvání objeví: je to <em>Rychlost posouvání</em>. Pamatuje se pro každou píseň.</li>
+			<li>V setlistu píseň na konci počká, než přejdeš na další, pedálem nebo přejetím prstem. Ta se pak posouvá od začátku, pokud je zapnuté <em>Posouvat dál i v setlistu</em>, což je výchozí nastavení.</li>
 		</ol>
 
 		<h2 id="speed">Jak najít správnou rychlost</h2>
-		<p>Vyděl délku písně počtem řádků. Píseň dlouhá 3 minuty a 20 sekund se 40 řádky potřebuje 200 : 40 = 5 sekund na řádek. V Campfire zapiš délku do písně jako <code>{duration: 3:20}</code> a tomuto tempu bude odpovídat střed jezdce. Bez délky počítá Campfire dva takty na řádek v tempu písně: ve 4/4 při 120 úderech za minutu jsou to 4 sekundy.</p>
+		<p>Vyděl délku písně počtem řádků. Píseň dlouhá 3 minuty a 20 sekund se 40 řádky potřebuje 200 : 40 = 5 sekund na řádek. V Campfire zapiš délku do písně, jako <code>{duration: 3:20}</code> v panelu <em>Text</em> v editoru nebo do pole <em>Délka</em> v <em>Upravit údaje o písni</em>, a tomuto tempu bude odpovídat střed jezdce. Bez délky počítá Campfire dva takty na řádek v tempu písně: ve 4/4 při 120 úderech za minutu jsou to 4 sekundy.</p>
 
 		<h2 id="stage">Než půjdeš na pódium</h2>
 		<ul>

@@ -210,7 +210,7 @@
 			<li>Kapcsold a pedált párosítási módba, és csatlakoztasd az eszközöd Bluetooth-beállításaiban. Billentyűzetként jelenik meg.</li>
 			<li>Ha a pedálnak több módja van, olyat válassz, amely a nyílbillentyűket vagy a Page Up és Page Down billentyűt küldi. A módokat a használati útmutatója sorolja fel.</li>
 			<li>A Campfire-ben nyisd meg a <em>Beállítások → Dal</em> fület, és az <em>Elrendezés</em>nél válaszd az <em>Oldalak</em> lehetőséget. A <em>Lapozás</em> dönti el, hogy egy lenyomás egész oldalt vagy egy hasábot lép.</li>
-			<li>Nyiss meg egy dalt, és nyomd le a pedált. Listában az utolsó oldal utáni lenyomás a következő dalt nyitja meg. Ha a <em>Következő dal megerősítése</em> be van kapcsolva, előbb megmutatja, melyik következik.</li>
+			<li>Nyiss meg egy dalt, és nyomd le a pedált. Listában az utolsó oldal utáni első lenyomás megmutatja, melyik dal következik, a második pedig megnyitja. Ha egyetlen lenyomással lépnél tovább, kapcsold ki a <em>Következő dal megerősítése</em> beállítást.</li>
 		</ol>
 		<div class="table"><table>
 			<thead><tr><th>A pedál ezt küldi</th><th>Campfire</th></tr></thead>
@@ -224,13 +224,13 @@
 		<h2 id="scroll">Automatikus görgetéssel</h2>
 		<ol>
 			<li>A <em>Beállítások → Dal</em> alatt az <em>Elrendezés</em>nél válaszd a <em>Folyamatos</em> lehetőséget.</li>
-			<li>Nyiss meg egy dalt, és koppints a <em>Görgetés indítása</em> gombra, a lefelé mutató háromszögre. A dal eleje először egy ideig mozdulatlan marad: ezt a <em>Várakozás görgetés előtt</em> szabályozza.</li>
-			<li>Ha a dal elszalad előled, vagy lemarad, állíts a <em>Görgetési sebesség</em> csúszkán. A sebesség minden dalnál külön megmarad.</li>
-			<li>Ha egy egész listát végigjátszanál anélkül, hogy a képernyőhöz érnél, kapcsold be a <em>Görgetés a lista egészén át</em> beállítást.</li>
+			<li>Nyiss meg egy dalt, és válaszd a <em>Görgetés indítása</em> gombot, a lefelé mutató háromszöget. Ha a dal kifér a képernyőre, nincs ilyen gomb. A dal eleje először egy ideig mozdulatlan marad: ezt a <em>Várakozás görgetés előtt</em> szabályozza.</li>
+			<li>Ha a dal elszalad előled, vagy lemarad, húzd el a görgetés közben megjelenő függőleges csúszkát: ez a <em>Görgetési sebesség</em>. Minden dalnál külön megmarad.</li>
+			<li>Listában a dal a végén megvár, amíg pedállal vagy lapozó mozdulattal a következőre nem lépsz. Az aztán az elejétől görög tovább, ha a <em>Görgetés a lista egészén át</em> be van kapcsolva; alapból be van.</li>
 		</ol>
 
 		<h2 id="speed">A megfelelő sebesség</h2>
-		<p>Oszd el a dal hosszát a sorai számával. Egy 3 perc 20 másodperces, 40 soros dalnál 200 ÷ 40 = 5 másodperc jut egy sorra. A Campfire-ben írd be a hosszt a dalba így: <code>{duration: 3:20}</code>, és a csúszka közepe éppen ez a tempó lesz. Ha nincs megadva hossz, a Campfire a dal tempójában soronként két ütemmel számol: 4/4-ben, percenként 120 ütésnél ez 4 másodperc.</p>
+		<p>Oszd el a dal hosszát a sorai számával. Egy 3 perc 20 másodperces, 40 soros dalnál 200 ÷ 40 = 5 másodperc jut egy sorra. A Campfire-ben írd be a hosszt a dalba, a szerkesztő <em>Szöveg</em> nézetében így: <code>{duration: 3:20}</code>, vagy az <em>Adatok szerkesztése</em> lapon a <em>Hossz</em> mezőbe, és a csúszka közepe éppen ez a tempó lesz. Ha nincs megadva hossz, a Campfire a dal tempójában soronként két ütemmel számol: 4/4-ben, percenként 120 ütésnél ez 4 másodperc.</p>
 
 		<h2 id="stage">Mielőtt színpadra lépsz</h2>
 		<ul>

@@ -210,7 +210,7 @@
 			<li>Metti il pedale in modalità di abbinamento e connettilo nelle impostazioni Bluetooth del dispositivo. Compare come una tastiera.</li>
 			<li>Se il pedale ha più modalità, scegline una che invia i tasti freccia oppure Pagina su e Pagina giù. Le trovi elencate nel manuale.</li>
 			<li>In Campfire, apri <em>Impostazioni → Canzone</em> e imposta <em>Layout</em> su <em>Pagine</em>. <em>Avanza per</em> decide se ogni pressione sposta di una pagina intera o di una colonna.</li>
-			<li>Apri una canzone e premi il pedale. In una scaletta, la pressione dopo l’ultima pagina apre la canzone successiva. Con <em>Conferma la canzone successiva</em> attivo, mostra prima quale sta per arrivare.</li>
+			<li>Apri una canzone e premi il pedale. In una scaletta, la prima pressione dopo l’ultima pagina mostra quale canzone sta per arrivare, e la seconda la apre. Disattiva <em>Conferma la canzone successiva</em> per passarci con una sola pressione.</li>
 		</ol>
 		<div class="table"><table>
 			<thead><tr><th>Il pedale invia</th><th>Campfire</th></tr></thead>
@@ -224,13 +224,13 @@
 		<h2 id="scroll">Con lo scorrimento automatico</h2>
 		<ol>
 			<li>In <em>Impostazioni → Canzone</em>, imposta <em>Layout</em> su <em>Continuo</em>.</li>
-			<li>Apri una canzone e tocca <em>Avvia lo scorrimento</em>, il triangolo rivolto verso il basso. All’inizio la parte alta della canzone resta ferma: lo regola <em>Attesa prima dello scorrimento</em>.</li>
-			<li>Se la canzone corre troppo o resta indietro, sposta il cursore <em>Velocità di scorrimento</em>. La velocità viene ricordata per ogni canzone.</li>
-			<li>Per suonare un’intera scaletta senza toccare lo schermo, attiva <em>Continua a scorrere nella scaletta</em>.</li>
+			<li>Apri una canzone e scegli <em>Avvia lo scorrimento</em>, il triangolo rivolto verso il basso. Una canzone che sta tutta sullo schermo non ha questo pulsante. All’inizio la parte alta della canzone resta ferma: lo regola <em>Attesa prima dello scorrimento</em>.</li>
+			<li>Se la canzone corre troppo o resta indietro, sposta il cursore verticale che compare durante lo scorrimento, la <em>Velocità di scorrimento</em>. Viene ricordata per ogni canzone.</li>
+			<li>In una scaletta, la canzone aspetta alla fine finché non passi alla successiva, con un pedale o scorrendo con il dito. Quella successiva scorre poi dall’inizio, purché <em>Continua a scorrere nella scaletta</em> sia attivo, come lo è in partenza.</li>
 		</ol>
 
 		<h2 id="speed">Trovare la velocità giusta</h2>
-		<p>Dividi la durata della canzone per il numero di righe. Una canzone di 3 minuti e 20 secondi con 40 righe richiede 200 ÷ 40 = 5 secondi per riga. In Campfire, scrivi la durata nella canzone come <code>{duration: 3:20}</code>, e il centro del cursore corrisponde a quel ritmo. Senza una durata, Campfire conta due battute per riga al tempo della canzone: 4 secondi in 4/4 a 120 battiti al minuto.</p>
+		<p>Dividi la durata della canzone per il numero di righe. Una canzone di 3 minuti e 20 secondi con 40 righe richiede 200 ÷ 40 = 5 secondi per riga. In Campfire, scrivi la durata nella canzone, come <code>{duration: 3:20}</code> nel pannello <em>Testo</em> dell’editor oppure in <em>Durata</em>, dentro <em>Modifica i dettagli</em>, e il centro del cursore corrisponde a quel ritmo. Senza una durata, Campfire conta due battute per riga al tempo della canzone: 4 secondi in 4/4 a 120 battiti al minuto.</p>
 
 		<h2 id="stage">Prima di salire sul palco</h2>
 		<ul>

@@ -210,7 +210,7 @@
 			<li>Coloque o pedal em modo de pareamento e conecte-o nos ajustes de Bluetooth do seu dispositivo. Ele aparece como um teclado.</li>
 			<li>Se o pedal tiver vários modos, escolha um que envie as setas do teclado ou Page Up e Page Down. O manual dele traz a lista.</li>
 			<li>No Campfire, abra <em>Ajustes → Música</em> e coloque <em>Layout</em> em <em>Páginas</em>. <em>Virar por</em> define se cada pisada avança uma página inteira ou uma coluna.</li>
-			<li>Abra uma música e pise no pedal. Em um repertório, a pisada depois da última página abre a próxima música. Com <em>Confirmar a próxima música</em> ativado, ela mostra antes qual vem.</li>
+			<li>Abra uma música e pise no pedal. Em um repertório, a primeira pisada depois da última página mostra qual música vem, e a segunda a abre. Desative <em>Confirmar a próxima música</em> para ir até ela com uma pisada só.</li>
 		</ol>
 		<div class="table"><table>
 			<thead><tr><th>O pedal envia</th><th>Campfire</th></tr></thead>
@@ -224,13 +224,13 @@
 		<h2 id="scroll">Com rolagem automática</h2>
 		<ol>
 			<li>Em <em>Ajustes → Música</em>, coloque <em>Layout</em> em <em>Contínuo</em>.</li>
-			<li>Abra uma música e toque em <em>Iniciar rolagem</em>, o triângulo que aponta para baixo. No começo, a música fica parada: <em>Pausa antes de rolar</em> define quanto.</li>
-			<li>Se a música passar na sua frente ou ficar para trás, mova o controle <em>Velocidade da rolagem</em>. A velocidade fica guardada para cada música.</li>
-			<li>Para tocar um repertório inteiro sem encostar na tela, ative <em>Continuar rolando pelo repertório</em>.</li>
+			<li>Abra uma música e escolha <em>Iniciar rolagem</em>, o triângulo que aponta para baixo. Uma música que cabe na tela não tem esse botão. No começo, a música fica parada: <em>Pausa antes de rolar</em> define quanto.</li>
+			<li>Se a música passar na sua frente ou ficar para trás, mova o controle vertical que aparece durante a rolagem, a <em>Velocidade da rolagem</em>. Ela fica guardada para cada música.</li>
+			<li>Em um repertório, a música espera no fim até você passar para a próxima, com um pedal ou deslizando o dedo. A próxima então rola desde o começo, desde que <em>Continuar rolando pelo repertório</em> esteja ativado, como já vem de início.</li>
 		</ol>
 
 		<h2 id="speed">Encontre a velocidade certa</h2>
-		<p>Divida a duração da música pelo número de linhas. Uma música de 3 minutos e 20 segundos com 40 linhas precisa de 200 ÷ 40 = 5 segundos por linha. No Campfire, escreva a duração na música como <code>{duration: 3:20}</code>, e o meio do controle passa a ser esse ritmo. Sem duração, o Campfire conta dois compassos por linha no andamento da música: 4 segundos em 4/4 a 120 batidas por minuto.</p>
+		<p>Divida a duração da música pelo número de linhas. Uma música de 3 minutos e 20 segundos com 40 linhas precisa de 200 ÷ 40 = 5 segundos por linha. No Campfire, escreva a duração na música, como <code>{duration: 3:20}</code> no painel <em>Texto</em> do editor ou em <em>Duração</em>, dentro de <em>Editar detalhes</em>, e o meio do controle passa a ser esse ritmo. Sem duração, o Campfire conta dois compassos por linha no andamento da música: 4 segundos em 4/4 a 120 batidas por minuto.</p>
 
 		<h2 id="stage">Antes de subir ao palco</h2>
 		<ul>

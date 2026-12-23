@@ -210,7 +210,7 @@
 			<li>Schalte das Pedal in den Kopplungsmodus und verbinde es in den Bluetooth-Einstellungen deines Geräts. Es erscheint dort als Tastatur.</li>
 			<li>Hat das Pedal mehrere Modi, wähle einen, der die Pfeiltasten oder Bild auf und Bild ab sendet. Sie stehen in seiner Anleitung.</li>
 			<li>Öffne in Campfire <em>Einstellungen → Song</em> und stell <em>Layout</em> auf <em>Seiten</em>. <em>Umblättern</em> legt fest, ob ein Tritt eine ganze Seite oder eine Spalte weitergeht.</li>
-			<li>Öffne einen Song und tritt auf das Pedal. In einer Setlist öffnet der Tritt nach der letzten Seite den nächsten Song. Ist <em>Nächsten Song bestätigen</em> an, siehst du zuerst, welcher kommt.</li>
+			<li>Öffne einen Song und tritt auf das Pedal. In einer Setlist zeigt der erste Tritt nach der letzten Seite, welcher Song als Nächstes kommt, und der zweite öffnet ihn. Schalte <em>Nächsten Song bestätigen</em> aus, um mit einem einzigen Tritt weiterzugehen.</li>
 		</ol>
 		<div class="table"><table>
 			<thead><tr><th>Das Pedal sendet</th><th>Campfire</th></tr></thead>
@@ -224,13 +224,13 @@
 		<h2 id="scroll">Mit Auto-Scroll</h2>
 		<ol>
 			<li>Öffne <em>Einstellungen → Song</em> und stell <em>Layout</em> auf <em>Fortlaufend</em>.</li>
-			<li>Öffne einen Song und tippe auf <em>Scrollen starten</em>, das Dreieck, das nach unten zeigt. Der Anfang des Songs bleibt zuerst stehen: Wie lange, legt <em>Vorlauf vor dem Scrollen</em> fest.</li>
-			<li>Läuft dir der Song davon oder hinkt er hinterher, verschieb den Regler <em>Scroll-Tempo</em>. Das Tempo wird für jeden Song gemerkt.</li>
-			<li>Um ein ganzes Set zu spielen, ohne den Bildschirm zu berühren, schalte <em>Durch die ganze Setlist scrollen</em> ein.</li>
+			<li>Öffne einen Song und wähle <em>Scrollen starten</em>, das Dreieck, das nach unten zeigt. Passt ein Song ganz auf den Bildschirm, gibt es diese Taste nicht. Der Anfang des Songs bleibt zuerst stehen: Wie lange, legt <em>Vorlauf vor dem Scrollen</em> fest.</li>
+			<li>Läuft dir der Song davon oder hinkt er hinterher, verschieb den senkrechten Regler, der beim Scrollen erscheint: das <em>Scroll-Tempo</em>. Es wird für jeden Song gemerkt.</li>
+			<li>In einer Setlist wartet der Song an seinem Ende, bis du mit dem Pedal oder durch Wischen zum nächsten gehst. Der scrollt dann ab seinem Anfang, solange <em>Durch die ganze Setlist scrollen</em> eingeschaltet ist, wie es voreingestellt ist.</li>
 		</ol>
 
 		<h2 id="speed">Das richtige Tempo finden</h2>
-		<p>Teil die Länge des Songs durch die Zahl seiner Zeilen. Ein Song von 3 Minuten und 20 Sekunden mit 40 Zeilen braucht 200 ÷ 40 = 5 Sekunden pro Zeile. Schreib in Campfire die Länge als <code>{duration: 3:20}</code> in den Song, und die Mitte des Reglers ist genau dieses Tempo. Ohne Länge rechnet Campfire mit zwei Takten pro Zeile im Tempo des Songs: 4 Sekunden bei 120 Schlägen pro Minute im 4/4-Takt.</p>
+		<p>Teil die Länge des Songs durch die Zahl seiner Zeilen. Ein Song von 3 Minuten und 20 Sekunden mit 40 Zeilen braucht 200 ÷ 40 = 5 Sekunden pro Zeile. Schreib in Campfire die Länge in den Song, als <code>{duration: 3:20}</code> im Bereich <em>Text</em> des Editors oder unter <em>Details bearbeiten</em> bei <em>Dauer</em>, und die Mitte des Reglers ist genau dieses Tempo. Ohne Länge rechnet Campfire mit zwei Takten pro Zeile im Tempo des Songs: 4 Sekunden bei 120 Schlägen pro Minute im 4/4-Takt.</p>
 
 		<h2 id="stage">Vor dem Auftritt</h2>
 		<ul>
