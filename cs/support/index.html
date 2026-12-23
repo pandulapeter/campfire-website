@@ -109,30 +109,6 @@
 		"mainEntity": [
 			{
 				"@type": "Question",
-				"name": "Je Campfire zdarma?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Ano. Nemá reklamy, nákupy ani omezení a nemusíš si zakládat žádný účet. Je open source a jeho vývoj podporují dary."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "Funguje offline?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Ano, i webová aplikace, jakmile ji jednou otevřeš online. Připojení je potřeba jen pro synchronizaci, sdílené odkazy a vyhledávání."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "Můžu skrýt části, které nepoužívám?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Ano, v Nastavení → Funkce. Nic se nesmaže."
-				}
-			},
-			{
-				"@type": "Question",
 				"name": "Můžu přenést písně z jiné aplikace?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -145,46 +121,6 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Nejspíš je to sken, ve kterém žádný text není. PDF funguje, když se v něm dá označit text. Staré soubory .doc nejdřív ulož jako .docx."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "Můžu změnit víc písní najednou?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Ano. V nabídce písně zvol Vybrat více a pak písním přidej štítky, přidej je do setlistu nebo je nasdílej společně."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "Jak na pódiu zabránit náhodným změnám?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Zapni Jen pro čtení v Nastavení → Obecné."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "Změní transpozice soubor písně?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Ne. Tónina, kapodastr a tempo se pamatují zvlášť a každý setlist může mít vlastní."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "Která tónina se ukazuje u písně s kapodastrem?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Ta, kterou slyší kapela. Pokud má kapodastr měnit jen hmaty, které hraješ, zapni Kapodastr zachová tóninu v Nastavení → Akordy."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "Pro které nástroje jsou diagramy akordů?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Pro kytaru, ukulele, mandolínu, banjo a klávesy. Svůj nástroj a jeho ladění vyber na kartě Akordy."
 				}
 			},
 			{
@@ -205,10 +141,18 @@
 			},
 			{
 				"@type": "Question",
-				"name": "Nahrává mě ladička?",
+				"name": "Jak na pódiu zabránit náhodným změnám?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Ne. Zvuk nikdy neopustí tvoje zařízení a mikrofon je zapnutý, jen dokud je ladička na obrazovce."
+					"text": "Zapni Jen pro čtení v Nastavení → Obecné."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Funguje Campfire offline?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ano, i webová aplikace, jakmile ji jednou otevřeš online. Připojení je potřeba jen pro synchronizaci, sdílené odkazy a vyhledávání."
 				}
 			},
 			{
@@ -221,10 +165,10 @@
 			},
 			{
 				"@type": "Question",
-				"name": "Co Campfire vidí v mém cloudovém úložišti?",
+				"name": "Proč se neukazují písně, které vložím na Disk Google?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Na Dropboxu jen svou vlastní složku a na Disku Google jen soubory, které sám vytvořil. Proto se písně, které na Disk Google vložíš ručně, v aplikaci neobjeví."
+					"text": "Campfire vidí jen soubory, které sám vytvořil. Importuj písně do aplikace a ona je na Disk Google uloží za tebe."
 				}
 			},
 			{
@@ -237,18 +181,18 @@
 			},
 			{
 				"@type": "Question",
-				"name": "Proč se synchronizace ptá na mazání souborů?",
+				"name": "Můžu skrýt části, které nepoužívám?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Najednou chybí mnoho souborů, a to bývá omyl. Pokud je smazat nechceš, zvol, že se mají zachovat."
+					"text": "Ano, v Nastavení → Funkce. Nic se nesmaže."
 				}
 			},
 			{
 				"@type": "Question",
-				"name": "Jak smažu svá data?",
+				"name": "Můžu soubor písně napsat ručně?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "V Nastavení → Knihovna klepni na řádek s počtem písní a setlistů. Se zapnutou synchronizací se smažou i z cloudu a z ostatních zařízení, takže pokud chceš vyčistit jen toto, zvol nejdřív Odpojit."
+					"text": "Ano, v jakémkoli textovém editoru. Formát popisuje stránka Soubory písní a řádky pro doprovodné stopy Formát doprovodu."
 				}
 			}
 		]
@@ -258,7 +202,7 @@
 	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../assets/site.css?v=ebc6c3fb">
+	<link rel="stylesheet" href="../../assets/site.css?v=69753fab">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -354,39 +298,17 @@
 
 	<main class="document" id="main">
 		<h1>Podpora</h1>
-		<nav class="guides" aria-label="Krok za krokem">
+		<nav class="guides" aria-label="Návody">
 			<a href="add-songs/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v16h14V5h-3"/><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M12 10.5v7M8.5 14h7"/></svg><span><strong>Přidej píseň</strong> Z webu nebo ze souboru.</span></a>
 			<a href="chord-sheet/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6Z"/><path d="M9 7h2M14 7h1M9 10h6M9 14h1M13 14h2M9 17h6"/></svg><span><strong>Napiš text s akordy</strong> Slova a akordy připravené k tisku.</span></a>
-			<a href="change-key/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><path d="M9.5 17.5V5M16 20V7M12.5 10.5 16 7l3.5 3.5"/></svg><span><strong>Změň tóninu písně</strong> Ať sedí tvému hlasu, s kapodastrem i bez něj.</span></a>
-			<a href="hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Čti bez použití rukou</strong> Píseň, která se posouvá sama, nebo pedál.</span></a>
-			<a href="practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Vytvoř si doprovod na cvičení</strong> Kapela, která hraje akordy tvé písně.</span></a>
+			<a href="change-key/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><path d="M9.5 17.5V5M16 20V7M12.5 10.5 16 7l3.5 3.5"/></svg><span><strong>Změň tóninu písně</strong> Ať sedí tvému hlasu.</span></a>
+			<a href="hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Posouvej píseň bez použití rukou</strong> Automaticky, nebo pedálem.</span></a>
+			<a href="practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Přidej doprovodnou stopu</strong> Kapela, která hraje akordy tvé písně.</span></a>
+			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>Jak fungují doprovodné stopy</strong> Části, mřížky a styly.</span></a>
 			<a href="share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Pošli setlist</strong> Jeden odkaz pro celou kapelu.</span></a>
 			<a href="sync-devices/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3Z"/><rect x="15.5" y="9" width="6" height="11" rx="1.2"/><path d="M6 18h6"/></svg><span><strong>Jeden zpěvník na všech zařízeních</strong> Telefon, tablet i počítač se stejnými písněmi.</span></a>
 		</nav>
-		<nav class="guides" aria-label="Návody">
-			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>Doprovodné stopy</strong> Změň styl kapely, nebo napiš vlastní.</span></a>
-			<a href="song-format/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg><span><strong>Soubory písní</strong> ChordPro a notace ABC.</span></a>
-			<a href="backing-format/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4c-2 0-3 1-3 3v2c0 1.5-.7 3-2 3 1.3 0 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5.7 3 2 3-1.3 0-2 1.5-2 3v2c0 2-1 3-3 3"/></svg><span><strong>Formát doprovodu</strong> Přehled pro ruční psaní doprovodu.</span></a>
-		</nav>
-		<div class="contact">
-		<h2>Kontaktuj mě</h2>
-		<p>Máš otázku, problém nebo nápad? <a href="mailto:pandulapeter@gmail.com?Subject=Campfire%20support" target="_top">Napiš na pandulapeter@gmail.com</a> a uveď své zařízení a verzi z <em>Nastavení → O aplikaci</em>. Čtu každou zprávu. Můžeš také <a href="https://github.com/pandulapeter/campfire/issues" target="_blank" rel="noopener">nahlásit problém na GitHubu</a>.</p>
-		</div>
-		<h2 id="faq">Často kladené otázky</h2>
-		<h3 class="topic">Aplikace</h3>
-		<details>
-			<summary><h4>Je Campfire zdarma?</h4></summary>
-			<p>Ano. Nemá reklamy, nákupy ani omezení a nemusíš si zakládat žádný účet. Je <a href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener">open source</a> a jeho vývoj podporují dary.</p>
-		</details>
-		<details>
-			<summary><h4>Funguje offline?</h4></summary>
-			<p>Ano, i webová aplikace, jakmile ji jednou otevřeš online. Připojení je potřeba jen pro synchronizaci, sdílené odkazy a vyhledávání.</p>
-		</details>
-		<details>
-			<summary><h4>Můžu skrýt části, které nepoužívám?</h4></summary>
-			<p>Ano, v <em>Nastavení → Funkce</em>. Nic se nesmaže.</p>
-		</details>
-		<h3 class="topic">Písně</h3>
+		<h2 id="faq">Časté otázky</h2>
 		<details>
 			<summary><h4>Můžu přenést písně z jiné aplikace?</h4></summary>
 			<p>Ano. Exportuj je tam a soubor importuj v <em>Nastavení → Knihovna</em>. Campfire čte soubory většiny zpěvníkových aplikací, například <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong a ChordPro, a ze sad se stanou setlisty.</p>
@@ -396,62 +318,45 @@
 			<p>Nejspíš je to sken, ve kterém žádný text není. PDF funguje, když se v něm dá označit text. Staré soubory <em>.doc</em> nejdřív ulož jako <em>.docx</em>.</p>
 		</details>
 		<details>
-			<summary><h4>Můžu změnit víc písní najednou?</h4></summary>
-			<p>Ano. V nabídce písně zvol <em>Vybrat více</em> a pak písním přidej štítky, přidej je do setlistu nebo je nasdílej společně.</p>
-		</details>
-		<h3 class="topic">Hraní</h3>
-		<details>
-			<summary><h4>Jak na pódiu zabránit náhodným změnám?</h4></summary>
-			<p>Zapni <em>Jen pro čtení</em> v <em>Nastavení → Obecné</em>.</p>
-		</details>
-		<details>
-			<summary><h4>Změní transpozice soubor písně?</h4></summary>
-			<p>Ne. Tónina, kapodastr a tempo se pamatují zvlášť a každý setlist může mít vlastní.</p>
-		</details>
-		<details>
-			<summary><h4>Která tónina se ukazuje u písně s kapodastrem?</h4></summary>
-			<p>Ta, kterou slyší kapela. Pokud má kapodastr měnit jen hmaty, které hraješ, zapni <em>Kapodastr zachová tóninu</em> v <em>Nastavení → Akordy</em>.</p>
-		</details>
-		<details>
-			<summary><h4>Pro které nástroje jsou diagramy akordů?</h4></summary>
-			<p>Pro kytaru, ukulele, mandolínu, banjo a klávesy. Svůj nástroj a jeho ladění vyber na kartě <em>Akordy</em>.</p>
-		</details>
-		<details>
 			<summary><h4>Proč tabulatura vypadá jinak než v importovaném souboru?</h4></summary>
 			<p>Přenesla se na tvůj nástroj a ladění. Soubor písně zůstává, jak byl.</p>
 		</details>
-		<h3 class="topic">Ladička</h3>
 		<details>
 			<summary><h4>Proč mě ladička neslyší?</h4></summary>
 			<p>Povol Campfire používat mikrofon a zavři vše ostatní, co ho používá. Na počítači zkontroluj, který vstup je vybraný v nastavení zvuku systému. Ve Windows vypni pro mikrofon i Vylepšení zvuku.</p>
 		</details>
 		<details>
-			<summary><h4>Nahrává mě ladička?</h4></summary>
-			<p>Ne. Zvuk nikdy neopustí tvoje zařízení a mikrofon je zapnutý, jen dokud je ladička na obrazovce.</p>
+			<summary><h4>Jak na pódiu zabránit náhodným změnám?</h4></summary>
+			<p>Zapni <em>Jen pro čtení</em> v <em>Nastavení → Obecné</em>.</p>
 		</details>
-		<h3 class="topic">Úložiště a synchronizace</h3>
+		<details>
+			<summary><h4>Funguje Campfire offline?</h4></summary>
+			<p>Ano, i webová aplikace, jakmile ji jednou otevřeš online. Připojení je potřeba jen pro synchronizaci, sdílené odkazy a vyhledávání.</p>
+		</details>
 		<details>
 			<summary><h4>Kde jsou moje písně uložené?</h4></summary>
 			<p>Ve tvém zařízení. Opustí ho, jen když je nasdílíš nebo zapneš synchronizaci. Webová aplikace je uchovává v prohlížeči, kde je smaže vymazání dat webu, takže si je pro jistotu exportuj nebo zapni synchronizaci.</p>
 		</details>
 		<details>
-			<summary><h4>Co Campfire vidí v mém cloudovém úložišti?</h4></summary>
-			<p>Na Dropboxu jen svou vlastní složku a na Disku Google jen soubory, které sám vytvořil. Proto se písně, které na Disk Google vložíš ručně, v aplikaci neobjeví.</p>
+			<summary><h4>Proč se neukazují písně, které vložím na Disk Google?</h4></summary>
+			<p>Campfire vidí jen soubory, které sám vytvořil. Importuj písně do aplikace a ona je na Disk Google uloží za tebe.</p>
 		</details>
 		<details>
 			<summary><h4>Co když změním píseň na dvou zařízeních zároveň?</h4></summary>
 			<p>Zůstanou obě verze, jedna z nich s (2) za názvem.</p>
 		</details>
 		<details>
-			<summary><h4>Proč se synchronizace ptá na mazání souborů?</h4></summary>
-			<p>Najednou chybí mnoho souborů, a to bývá omyl. Pokud je smazat nechceš, zvol, že se mají zachovat.</p>
+			<summary><h4>Můžu skrýt části, které nepoužívám?</h4></summary>
+			<p>Ano, v <em>Nastavení → Funkce</em>. Nic se nesmaže.</p>
 		</details>
 		<details>
-			<summary><h4>Jak smažu svá data?</h4></summary>
-			<p>V <em>Nastavení → Knihovna</em> klepni na řádek s počtem písní a setlistů. Se zapnutou synchronizací se smažou i z cloudu a z ostatních zařízení, takže pokud chceš vyčistit jen toto, zvol nejdřív <em>Odpojit</em>.</p>
+			<summary><h4>Můžu soubor písně napsat ručně?</h4></summary>
+			<p>Ano, v jakémkoli textovém editoru. Formát popisuje stránka <a href="song-format/">Soubory písní</a> a řádky pro doprovodné stopy <a href="backing-format/">Formát doprovodu</a>.</p>
 		</details>
-		<h2>Soukromí</h2>
-		<p>Campfire neobsahuje žádné reklamy ani sledování. Podrobnosti najdeš v <a href="../privacy/">zásadách ochrany osobních údajů</a>.</p>
+		<div class="contact">
+		<h2>Kontaktuj mě</h2>
+		<p>Máš otázku, problém nebo nápad? <a href="mailto:pandulapeter@gmail.com?Subject=Campfire%20support" target="_top">Napiš na pandulapeter@gmail.com</a> a uveď své zařízení a verzi z <em>Nastavení → O aplikaci</em>. Čtu každou zprávu. Můžeš také <a href="https://github.com/pandulapeter/campfire/issues" target="_blank" rel="noopener">nahlásit problém na GitHubu</a>.</p>
+		</div>
 	</main>
 
 	<footer class="site-footer">

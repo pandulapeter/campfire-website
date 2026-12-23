@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Акомпанемент – Campfire</title>
-	<meta name="description" content="Додай до своїх пісень гурт у Campfire: змінюй його стиль, вимикай власну партію й пиши власні стилі.">
+	<title>Як працює акомпанемент – Campfire</title>
+	<meta name="description" content="Як частини, сітки й стилі складаються в акомпанемент у Campfire і як їх поєднувати.">
 	<link rel="canonical" href="https://campfire-songbook.com/uk/support/backing-tracks/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="uk_UA">
 	<meta property="og:url" content="https://campfire-songbook.com/uk/support/backing-tracks/">
-	<meta property="og:title" content="Акомпанемент – Campfire">
-	<meta property="og:description" content="Додай до своїх пісень гурт у Campfire: змінюй його стиль, вимикай власну партію й пиши власні стилі.">
+	<meta property="og:title" content="Як працює акомпанемент – Campfire">
+	<meta property="og:description" content="Як частини, сітки й стилі складаються в акомпанемент у Campfire і як їх поєднувати.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -108,7 +108,7 @@
 	<link rel="preload" href="../../../assets/fonts/inter_bold_cyrillic.woff2?v=60f31a76" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular_cyrillic.woff2?v=3dbe60c6" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
+	<link rel="stylesheet" href="../../../assets/site.css?v=69753fab">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -204,36 +204,77 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Підтримка</a></p>
-		<h1>Акомпанемент</h1>
-		<p>Campfire може супроводжувати твої пісні цілим гуртом за їхніми ж акордами. Як додати його до пісні, крок за кроком показує <a href="../practice-track/">Зробити мінусовку для занять</a>. Ця сторінка – про те, що ще з ним можна робити.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/uk/tablet-song-dark.webp?v=0eb60b13" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/uk/tablet-song-light.webp?v=42a9475f" width="1200" height="900" alt="Пісня на iPad: її вступ – це сітка акордів із кнопкою відтворення поруч із назвою.">
-			</picture></div></div>
-			<figcaption>Вступ – це сітка акордів, з кнопкою відтворення поруч із назвою.</figcaption>
-		</figure>
-
-		<h2 id="style">Зміни стиль</h2>
-		<p>На панелі <em>Візуально</em> редактора натисни назву стилю поруч із кнопкою відтворення частини. Вибери один із 22 вбудованих стилів, збережений власний або стиль з іншої пісні. Кожна частина може мати свій.</p>
-
-		<h2 id="mixer">Вимкни власну партію</h2>
-		<p>У <em>Параметри → Акомпанемент</em> є перемикач і гучність для кожного інструмента, а також відлік.</p>
-
-		<h2 id="tabs">Табулатури й ноти</h2>
-		<p>Вони теж звучать на своїх місцях у пісні, а гурт грає під ними. Щоб табулатура не звучала, вибери <em>Не грати в пісні</em> на панелі <em>Візуально</em> редактора.</p>
-
-		<h2 id="backing-screen">Напиши власний стиль</h2>
-		<p>На екрані <em>Акомпанемент</em> натискай кроки кожного інструмента, поки гурт грає по колу. <em>Зберегти як новий стиль…</em> збереже стиль для твоїх пісень.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/uk/tablet-backing-dark.webp?v=f5f3647d" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/uk/tablet-backing-light.webp?v=0ab227e0" width="1200" height="900" loading="lazy" alt="Екран «Акомпанемент» на iPad: сітка кроків із рядком на кожен інструмент, а під нею – акорди.">
-			</picture></div></div>
-			<figcaption>Стиль як сітка кроків над акордами, які він грає.</figcaption>
-		</figure>
-
-		<p>Акомпанемент зберігається у файлі пісні, а інші застосунки ChordPro його ігнорують. Як його записують, описує <a href="../backing-format/">довідник формату акомпанементу</a>.</p>
+		<h1>Як працює акомпанемент</h1>
+		<p>Campfire може супроводжувати твої пісні цілим гуртом. Акомпанемент складається з трьох шарів:</p>
+		<div class="layers">
+			<div>
+				<p><strong>Частина</strong> Слова, які ти співаєш.</p>
+				<div class="bars sung" dir="ltr" translate="no"><span lang="en">Amazing</span><span lang="en">grace, how</span><span lang="en">sweet the</span><span lang="en">sound</span></div>
+			</div>
+			<div>
+				<p><strong>Сітка</strong> Такти з акордами, під які виконується частина.</p>
+				<div class="bars grid" dir="ltr" translate="no"><span>G</span><span>G7</span><span>C</span><span>G</span></div>
+			</div>
+			<div>
+				<p><strong>Стиль</strong> Як гурт грає кожен такт. Тут це вальс: бас на першу долю, гітара на дві інші.</p>
+				<div class="bars style" aria-hidden="true" dir="ltr"><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+			</div>
+		</div>
+		<h2 id="mix">Поєднуй як завгодно</h2>
+		<p>Кожну сітку й кожен стиль можна використати кілька разів. Наприклад, у пісні в розмірі 4/4:</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Частина</th><th>Сітка</th><th>Стиль</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>Куплет 1</td><td>Сітка куплета</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Приспів</td><td>Сітка приспіву</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Куплет 2</td><td>Сітка куплета</td><td><span translate="no">Rock</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<ul>
+			<li><strong>Одна сітка, багато частин.</strong> Обидва куплети виконуються під ту саму сітку. Зміни в ній акорд, і гурт гратиме новий акорд в обох.</li>
+			<li><strong>Один стиль, багато сіток.</strong> У куплета й приспіву різні акорди, а Folk грає і ті, і ті. Стиль може зіграти будь-яку сітку в тому самому розмірі.</li>
+			<li><strong>Одна сітка, багато стилів.</strong> У другому куплеті ті самі акорди, що й у першому, але в стилі Rock він звучить інакше.</li>
+			<li><strong>Сітка може бути без слів.</strong> Вступ чи соло може складатися із самої сітки.</li>
+		</ul>
+		<h2 id="style">Змінити сітку або стиль</h2>
+		<p>Якщо пісня ще не має акомпанементу, спершу треба <a href="../practice-track/">додати акомпанемент</a>: так з акордів пісні з’являться сітки. Потім на панелі <em>Візуально</em> редактора:</p>
+		<ul>
+			<li><strong>Стиль усієї пісні.</strong> У розділі <em>Стилі</em> натисни кнопку з плюсом і вибери вбудований стиль, збережений власний або стиль з іншої пісні. Перший доданий стиль стає типовим для пісні.</li>
+			<li><strong>Стиль однієї частини.</strong> Натисни назву стилю поруч із кнопкою відтворення частини.</li>
+			<li><strong>Сітка однієї частини.</strong> Натисни олівець поруч із назвою частини з текстом і вибери інші такти в розділі <em>Виконується під</em>.</li>
+		</ul>
+		<p>Частина без власного стилю грає стиль своєї сітки, а сітка без стилю – типовий стиль пісні.</p>
+		<h2 id="more">Поширені запитання</h2>
+		<details>
+			<summary><h4>Чи можна вимкнути партію, яку я граю?</h4></summary>
+			<p>Так. У <em>Параметри → Акомпанемент</em> є перемикач і гучність для кожного інструмента.</p>
+		</details>
+		<details>
+			<summary><h4>Чи звучать також табулатури й ноти?</h4></summary>
+			<p>Так, на своїх місцях у пісні, а гурт грає під ними. Щоб табулатура не звучала, натисни в редакторі назву стилю поруч із нею та зміни <em>Грати в пісні</em> на <em>Не грати в пісні</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Чи можна написати власний стиль?</h4></summary>
+			<div class="quick">
+				<ol>
+					<li>Відкрий екран <em>Акомпанемент</em> і натисни кнопку відтворення.</li>
+					<li>Натискай кроки кожного інструмента, поки гурт грає по колу.</li>
+					<li>Відкрий меню й вибери <em>Зберегти як новий стиль…</em>, щоб використовувати стиль у своїх піснях.</li>
+				</ol>
+				<picture>
+					<source srcset="../../../assets/screenshots/uk/guide-backing-tracks-dark.webp?v=a543849d" media="(prefers-color-scheme: dark)">
+					<img src="../../../assets/screenshots/uk/guide-backing-tracks-light.webp?v=a5fd551b" width="720" height="1080" loading="lazy" alt="Екран «Акомпанемент»: сітка кроків із рядком для баса й рядком для гітари.">
+				</picture>
+			</div>
+		</details>
+		<details>
+			<summary><h4>Чи працює акомпанемент в інших застосунках?</h4></summary>
+			<p>Ні, але він там нічому не шкодить: акомпанемент зберігається у файлі пісні, а інші застосунки ChordPro його ігнорують. Як його записують, описує <a href="../backing-format/">довідник формату акомпанементу</a>.</p>
+		</details>
 	</main>
 
 	<footer class="site-footer">

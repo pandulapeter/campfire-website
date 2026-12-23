@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Podkłady – Campfire</title>
-	<meta name="description" content="Graj piosenki z zespołem w tle w Campfire: zmień jego styl, pomiń własną partię i pisz własne style.">
+	<title>Jak działają podkłady – Campfire</title>
+	<meta name="description" content="Jak sekcje, siatki i style tworzą podkład w Campfire i jak je łączyć.">
 	<link rel="canonical" href="https://campfire-songbook.com/pl/support/backing-tracks/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="pl_PL">
 	<meta property="og:url" content="https://campfire-songbook.com/pl/support/backing-tracks/">
-	<meta property="og:title" content="Podkłady – Campfire">
-	<meta property="og:description" content="Graj piosenki z zespołem w tle w Campfire: zmień jego styl, pomiń własną partię i pisz własne style.">
+	<meta property="og:title" content="Jak działają podkłady – Campfire">
+	<meta property="og:description" content="Jak sekcje, siatki i style tworzą podkład w Campfire i jak je łączyć.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
+	<link rel="stylesheet" href="../../../assets/site.css?v=69753fab">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,36 +202,77 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Pomoc</a></p>
-		<h1>Podkłady</h1>
-		<p>W Campfire w tle twoich piosenek może grać zespół, według ich własnych akordów. Jak dodać go do piosenki, pokazuje przewodnik <a href="../practice-track/">Zrób podkład do ćwiczeń</a>. Ta strona mówi, co jeszcze można z nim zrobić.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/pl/tablet-song-dark.webp?v=5fa474ac" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/pl/tablet-song-light.webp?v=24da3ac2" width="1200" height="900" alt="Piosenka na iPadzie: jej intro to siatka akordów z przyciskiem odtwarzania obok nazwy.">
-			</picture></div></div>
-			<figcaption>Intro to siatka akordów, z przyciskiem odtwarzania obok nazwy.</figcaption>
-		</figure>
-
-		<h2 id="style">Zmień styl</h2>
-		<p>W widoku <em>Wizualnie</em> edytora stuknij nazwę stylu obok przycisku odtwarzania sekcji. Wybierz jeden z 22 wbudowanych stylów, własny zapisany albo styl z innej piosenki. Każda sekcja może mieć własny.</p>
-
-		<h2 id="mixer">Pomiń własną partię</h2>
-		<p><em>Ustawienia → Podkład</em> ma przełącznik i głośność dla każdego instrumentu, a także odliczanie.</p>
-
-		<h2 id="tabs">Tabulatury i nuty</h2>
-		<p>Też grają, w swoim miejscu w piosence i na tle zespołu. Żeby pominąć tabulaturę, wybierz <em>Nie grana w piosence</em> w widoku <em>Wizualnie</em> edytora.</p>
-
-		<h2 id="backing-screen">Napisz własny styl</h2>
-		<p>Na ekranie <em>Podkład</em> stukaj kroki poszczególnych instrumentów, gdy zespół gra w pętli. <em>Zapisz jako nowy styl…</em> zachowuje styl dla twoich piosenek.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/pl/tablet-backing-dark.webp?v=f1cffeb8" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/pl/tablet-backing-light.webp?v=d07f50dc" width="1200" height="900" loading="lazy" alt="Ekran Podkład na iPadzie: siatka kroków z wierszem dla każdego instrumentu, a pod nią rozpisane akordy.">
-			</picture></div></div>
-			<figcaption>Styl jako siatka kroków, nad akordami, które gra.</figcaption>
-		</figure>
-
-		<p>Podkład jest zapisywany w pliku piosenki, a inne aplikacje ChordPro go ignorują. Jak się go pisze, wyjaśnia <a href="../backing-format/">opis formatu podkładu</a>.</p>
+		<h1>Jak działają podkłady</h1>
+		<p>W Campfire w tle twoich piosenek może grać zespół. Podkład składa się z trzech warstw:</p>
+		<div class="layers">
+			<div>
+				<p><strong>Sekcja</strong> Słowa, które śpiewasz.</p>
+				<div class="bars sung" dir="ltr" translate="no"><span lang="en">Amazing</span><span lang="en">grace, how</span><span lang="en">sweet the</span><span lang="en">sound</span></div>
+			</div>
+			<div>
+				<p><strong>Siatka</strong> Takty z akordami, na których śpiewana jest sekcja.</p>
+				<div class="bars grid" dir="ltr" translate="no"><span>G</span><span>G7</span><span>C</span><span>G</span></div>
+			</div>
+			<div>
+				<p><strong>Styl</strong> Jak zespół gra każdy takt. To jest walc: na pierwszą miarę bas, na dwie pozostałe gitara.</p>
+				<div class="bars style" aria-hidden="true" dir="ltr"><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+			</div>
+		</div>
+		<h2 id="mix">Łącz dowolnie</h2>
+		<p>Każdej siatki i każdego stylu można użyć więcej niż raz. Na przykład w piosence w metrum 4/4:</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Sekcja</th><th>Siatka</th><th>Styl</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>Zwrotka 1</td><td>Siatka zwrotki</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Refren</td><td>Siatka refrenu</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Zwrotka 2</td><td>Siatka zwrotki</td><td><span translate="no">Rock</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<ul>
+			<li><strong>Jedna siatka, wiele sekcji.</strong> Obie zwrotki są śpiewane na tej samej siatce. Zmień w niej akord, a zespół zagra nowy akord w obu.</li>
+			<li><strong>Jeden styl, wiele siatek.</strong> Zwrotka i refren mają różne akordy, a Folk gra jedne i drugie. Styl może zagrać każdą siatkę w tym samym metrum.</li>
+			<li><strong>Jedna siatka, wiele stylów.</strong> Druga zwrotka ma te same akordy co pierwsza, a w stylu Rock brzmi inaczej.</li>
+			<li><strong>Siatka nie potrzebuje słów.</strong> Intro lub solo może być samą siatką.</li>
+		</ul>
+		<h2 id="style">Zmień siatkę lub styl</h2>
+		<p>Jeśli piosenka nie ma jeszcze podkładu, najpierw <a href="../practice-track/">dodaj podkład</a>: siatki powstaną z akordów piosenki. Potem w widoku <em>Wizualnie</em> edytora:</p>
+		<ul>
+			<li><strong>Styl całej piosenki.</strong> Pod nagłówkiem <em>Style</em> naciśnij przycisk z plusem i wybierz styl wbudowany, własny zapisany albo z innej piosenki. Pierwszy, który dodasz, staje się domyślnym stylem piosenki.</li>
+			<li><strong>Styl jednej sekcji.</strong> Stuknij nazwę stylu obok przycisku odtwarzania sekcji.</li>
+			<li><strong>Siatka jednej sekcji.</strong> Stuknij ołówek obok nazwy sekcji z tekstem i pod nagłówkiem <em>Grana na</em> wybierz inne takty.</li>
+		</ul>
+		<p>Sekcja bez własnego stylu gra styl swojej siatki, a siatka bez własnego stylu gra domyślny styl piosenki.</p>
+		<h2 id="more">Częste pytania</h2>
+		<details>
+			<summary><h4>Czy mogę pominąć partię, którą gram?</h4></summary>
+			<p>Tak. <em>Ustawienia → Podkład</em> ma przełącznik i głośność dla każdego instrumentu.</p>
+		</details>
+		<details>
+			<summary><h4>Czy tabulatury i nuty też grają?</h4></summary>
+			<p>Tak, w swoim miejscu w piosence i na tle zespołu. Żeby pominąć tabulaturę, stuknij w edytorze nazwę stylu obok niej i zmień <em>Graj w piosence</em> na <em>Nie grana w piosence</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Czy mogę napisać własny styl?</h4></summary>
+			<div class="quick">
+				<ol>
+					<li>Otwórz ekran <em>Podkład</em> i naciśnij przycisk odtwarzania.</li>
+					<li>Stukaj kroki poszczególnych instrumentów, gdy zespół gra w pętli.</li>
+					<li>Otwórz menu i wybierz <em>Zapisz jako nowy styl…</em>, żeby używać go w swoich piosenkach.</li>
+				</ol>
+				<picture>
+					<source srcset="../../../assets/screenshots/pl/guide-backing-tracks-dark.webp?v=a1c8fe49" media="(prefers-color-scheme: dark)">
+					<img src="../../../assets/screenshots/pl/guide-backing-tracks-light.webp?v=0fb9c0d3" width="720" height="1080" loading="lazy" alt="Ekran Podkład: siatka kroków z wierszem dla basu i wierszem dla gitary.">
+				</picture>
+			</div>
+		</details>
+		<details>
+			<summary><h4>Czy podkłady działają w innych aplikacjach?</h4></summary>
+			<p>Nie, ale w niczym tam nie przeszkadzają: podkład jest zapisywany w pliku piosenki, a inne aplikacje ChordPro go ignorują. Jak się go pisze, wyjaśnia <a href="../backing-format/">opis formatu podkładu</a>.</p>
+		</details>
 	</main>
 
 	<footer class="site-footer">

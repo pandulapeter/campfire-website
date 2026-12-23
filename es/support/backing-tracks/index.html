@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Bases de acompañamiento – Campfire</title>
-	<meta name="description" content="Pon una banda bajo tus canciones en Campfire: cambia su estilo, deja fuera tu propia parte y escribe estilos propios.">
+	<title>Cómo funcionan las bases de acompañamiento – Campfire</title>
+	<meta name="description" content="Cómo las secciones, las cuadrículas y los estilos forman una base de acompañamiento en Campfire, y cómo combinarlos.">
 	<link rel="canonical" href="https://campfire-songbook.com/es/support/backing-tracks/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="es_ES">
 	<meta property="og:url" content="https://campfire-songbook.com/es/support/backing-tracks/">
-	<meta property="og:title" content="Bases de acompañamiento – Campfire">
-	<meta property="og:description" content="Pon una banda bajo tus canciones en Campfire: cambia su estilo, deja fuera tu propia parte y escribe estilos propios.">
+	<meta property="og:title" content="Cómo funcionan las bases de acompañamiento – Campfire">
+	<meta property="og:description" content="Cómo las secciones, las cuadrículas y los estilos forman una base de acompañamiento en Campfire, y cómo combinarlos.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
+	<link rel="stylesheet" href="../../../assets/site.css?v=69753fab">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,36 +202,77 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Soporte</a></p>
-		<h1>Bases de acompañamiento</h1>
-		<p>Campfire puede poner una banda bajo tus canciones, a partir de sus propios acordes. En <a href="../practice-track/">Haz una pista para practicar</a> están los pasos para añadirla a una canción. Esta página trata de lo demás que puedes hacer con ella.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/es/tablet-song-dark.webp?v=af742bc9" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/es/tablet-song-light.webp?v=019080b4" width="1200" height="900" alt="Una canción en un iPad: su intro es una cuadrícula de acordes con un botón de reproducción junto a su nombre.">
-			</picture></div></div>
-			<figcaption>La intro es una cuadrícula de acordes, con un botón de reproducción junto a su nombre.</figcaption>
-		</figure>
-
-		<h2 id="style">Cambia el estilo</h2>
-		<p>En la vista <em>Visual</em> del editor, toca el nombre del estilo junto al botón de reproducción de una sección. Elige uno de los 22 estilos incluidos, uno que hayas guardado o uno de otra canción. Cada sección puede tener el suyo.</p>
-
-		<h2 id="mixer">Deja fuera tu propia parte</h2>
-		<p>En <em>Ajustes → Bases</em> hay un interruptor y un volumen para cada instrumento, y también la cuenta previa.</p>
-
-		<h2 id="tabs">Tablaturas y partituras</h2>
-		<p>También suenan, en su lugar de la canción y con la banda debajo. Para dejar fuera una tablatura, elige <em>No se toca en la canción</em> en la vista <em>Visual</em> del editor.</p>
-
-		<h2 id="backing-screen">Escribe un estilo propio</h2>
-		<p>En la pantalla <em>Bases</em>, toca los pasos de cada instrumento mientras la banda suena en bucle. <em>Guardar como estilo nuevo…</em> conserva el estilo para tus canciones.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/es/tablet-backing-dark.webp?v=39158b52" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/es/tablet-backing-light.webp?v=c905e473" width="1200" height="900" loading="lazy" alt="La pantalla Bases en un iPad: una cuadrícula de pasos con una fila para cada instrumento y, debajo, una tabla de acordes.">
-			</picture></div></div>
-			<figcaption>Un estilo como cuadrícula de pasos, sobre la tabla de acordes que toca.</figcaption>
-		</figure>
-
-		<p>Una base se guarda en el archivo de la canción, y otras apps de ChordPro la ignoran. La <a href="../backing-format/">referencia del formato de las bases</a> describe cómo se escribe.</p>
+		<h1>Cómo funcionan las bases de acompañamiento</h1>
+		<p>Campfire puede poner una banda bajo tus canciones. Una base de acompañamiento tiene tres capas:</p>
+		<div class="layers">
+			<div>
+				<p><strong>Sección</strong> La letra que cantas.</p>
+				<div class="bars sung" dir="ltr" translate="no"><span lang="en">Amazing</span><span lang="en">grace, how</span><span lang="en">sweet the</span><span lang="en">sound</span></div>
+			</div>
+			<div>
+				<p><strong>Cuadrícula</strong> Los compases de acordes sobre los que se canta una sección.</p>
+				<div class="bars grid" dir="ltr" translate="no"><span>G</span><span>G7</span><span>C</span><span>G</span></div>
+			</div>
+			<div>
+				<p><strong>Estilo</strong> Cómo toca la banda cada compás. Este es un vals: el bajo en el primer pulso y la guitarra en los otros dos.</p>
+				<div class="bars style" aria-hidden="true" dir="ltr"><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+			</div>
+		</div>
+		<h2 id="mix">Combínalos</h2>
+		<p>Cada cuadrícula y cada estilo se pueden usar más de una vez. Por ejemplo, en una canción en 4/4:</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Sección</th><th>Cuadrícula</th><th>Estilo</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>Estrofa 1</td><td>Cuadrícula de la estrofa</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Estribillo</td><td>Cuadrícula del estribillo</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Estrofa 2</td><td>Cuadrícula de la estrofa</td><td><span translate="no">Rock</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<ul>
+			<li><strong>Una cuadrícula, muchas secciones.</strong> Las dos estrofas se cantan sobre la misma cuadrícula. Cambia un acorde en ella, y la banda toca el nuevo en las dos.</li>
+			<li><strong>Un estilo, muchas cuadrículas.</strong> La estrofa y el estribillo tienen acordes distintos, y Folk toca ambos. Un estilo puede tocar cualquier cuadrícula con la misma indicación de compás.</li>
+			<li><strong>Una cuadrícula, muchos estilos.</strong> La segunda estrofa tiene los mismos acordes que la primera, y en Rock suena distinta.</li>
+			<li><strong>Una cuadrícula no necesita letra.</strong> Una intro o un solo pueden ser únicamente una cuadrícula.</li>
+		</ul>
+		<h2 id="style">Cambia la cuadrícula o el estilo</h2>
+		<p>Si tu canción aún no tiene base, primero <a href="../practice-track/">añade una base de acompañamiento</a>: así se crean las cuadrículas a partir de los acordes de la canción. Después, en la vista <em>Visual</em> del editor:</p>
+		<ul>
+			<li><strong>El estilo de toda la canción.</strong> En <em>Estilos</em>, pulsa el botón con el signo más y elige un estilo incluido, uno que hayas guardado o uno de otra canción. El primero que añades pasa a ser el predeterminado de la canción.</li>
+			<li><strong>El estilo de una sección.</strong> Toca el nombre del estilo junto al botón de reproducción de la sección.</li>
+			<li><strong>La cuadrícula de una sección.</strong> Toca el lápiz junto al nombre de una sección con letra y elige otros compases en <em>Se toca sobre</em>.</li>
+		</ul>
+		<p>Una sección sin estilo propio suena con el de su cuadrícula, y una cuadrícula sin estilo propio, con el predeterminado de la canción.</p>
+		<h2 id="more">Preguntas frecuentes</h2>
+		<details>
+			<summary><h4>¿Puedo dejar fuera la parte que toco yo?</h4></summary>
+			<p>Sí. En <em>Ajustes → Bases</em> hay un interruptor y un volumen para cada instrumento.</p>
+		</details>
+		<details>
+			<summary><h4>¿También suenan las tablaturas y las partituras?</h4></summary>
+			<p>Sí, en su lugar de la canción y con la banda debajo. Para dejar fuera una tablatura, toca el nombre del estilo junto a ella en el editor y cambia <em>Tocar en la canción</em> por <em>No se toca en la canción</em>.</p>
+		</details>
+		<details>
+			<summary><h4>¿Puedo escribir un estilo propio?</h4></summary>
+			<div class="quick">
+				<ol>
+					<li>Abre la pantalla <em>Bases</em> y pulsa el botón de reproducción.</li>
+					<li>Toca los pasos de cada instrumento mientras la banda suena en bucle.</li>
+					<li>Abre el menú y elige <em>Guardar como estilo nuevo…</em> para usarlo en tus canciones.</li>
+				</ol>
+				<picture>
+					<source srcset="../../../assets/screenshots/es/guide-backing-tracks-dark.webp?v=850108f0" media="(prefers-color-scheme: dark)">
+					<img src="../../../assets/screenshots/es/guide-backing-tracks-light.webp?v=54df5ceb" width="720" height="1080" loading="lazy" alt="La pantalla Bases: una cuadrícula de pasos con una fila para el bajo y otra para la guitarra.">
+				</picture>
+			</div>
+		</details>
+		<details>
+			<summary><h4>¿Las bases de acompañamiento funcionan en otras apps?</h4></summary>
+			<p>No, pero allí no molestan: la base se guarda en el archivo de la canción, y otras apps de ChordPro la ignoran. La <a href="../backing-format/">referencia del formato de las bases</a> describe cómo se escribe.</p>
+		</details>
 	</main>
 
 	<footer class="site-footer">

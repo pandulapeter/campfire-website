@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Kísérősávok – Campfire</title>
-	<meta name="description" content="Játssz zenekart a dalaid alá a Campfire-ben: válts stílust, hagyd ki a saját szólamodat, és írj saját stílusokat.">
+	<title>Így működnek a kísérősávok – Campfire</title>
+	<meta name="description" content="Hogyan lesz a részekből, rácsokból és stílusokból kísérősáv a Campfire-ben, és hogyan kombinálhatod őket.">
 	<link rel="canonical" href="https://campfire-songbook.com/hu/support/backing-tracks/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="hu_HU">
 	<meta property="og:url" content="https://campfire-songbook.com/hu/support/backing-tracks/">
-	<meta property="og:title" content="Kísérősávok – Campfire">
-	<meta property="og:description" content="Játssz zenekart a dalaid alá a Campfire-ben: válts stílust, hagyd ki a saját szólamodat, és írj saját stílusokat.">
+	<meta property="og:title" content="Így működnek a kísérősávok – Campfire">
+	<meta property="og:description" content="Hogyan lesz a részekből, rácsokból és stílusokból kísérősáv a Campfire-ben, és hogyan kombinálhatod őket.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
+	<link rel="stylesheet" href="../../../assets/site.css?v=69753fab">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,36 +202,77 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Támogatás</a></p>
-		<h1>Kísérősávok</h1>
-		<p>A Campfire zenekart tud játszani a dalaid alá, a saját akkordjaikból. A <a href="../practice-track/">Kísérősáv gyakorláshoz</a> oldal lépései szerint adhatsz ilyet egy dalhoz. Ez az oldal arról szól, mi mindent kezdhetsz még vele.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/hu/tablet-song-dark.webp?v=23381f5f" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/hu/tablet-song-light.webp?v=437c7562" width="1200" height="900" alt="Egy dal iPaden: az intrója akkordrács, a neve mellett lejátszás gombbal.">
-			</picture></div></div>
-			<figcaption>Az intró egy akkordrács, a neve mellett lejátszás gombbal.</figcaption>
-		</figure>
-
-		<h2 id="style">Stílusváltás</h2>
-		<p>A szerkesztő <em>Vizuális</em> nézetében koppints a stílus nevére egy szakasz lejátszás gombja mellett. Válassz a 22 beépített stílusból, a mentett stílusaidból vagy egy másik dal stílusai közül. Minden szakasznak lehet sajátja.</p>
-
-		<h2 id="mixer">A saját szólamod kihagyása</h2>
-		<p>A <em>Beállítások → Kíséret</em> alatt minden hangszerhez kapcsoló és hangerő tartozik, és a beszámolást is itt állíthatod be.</p>
-
-		<h2 id="tabs">Tabulatúrák és kották</h2>
-		<p>Ezek is megszólalnak a helyükön a dalban, alattuk a zenekarral. Ha kihagynál egy tabulatúrát, válaszd a szerkesztő <em>Vizuális</em> nézetében a <em>Nem szól a dalban</em> lehetőséget.</p>
-
-		<h2 id="backing-screen">Saját stílus írása</h2>
-		<p>A <em>Kíséret</em> képernyőn koppints az egyes hangszerek lépéseire, miközben a zenekar ismétlődve játszik. A <em>Mentés új stílusként…</em> megőrzi a stílust a dalaidhoz.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/hu/tablet-backing-dark.webp?v=e0bfe3fe" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/hu/tablet-backing-light.webp?v=d6700671" width="1200" height="900" loading="lazy" alt="A Kíséret képernyő iPaden: lépésrács, hangszerenként egy sorral, alatta akkordtáblázat.">
-			</picture></div></div>
-			<figcaption>Egy stílus lépésrácsként, az általa játszott akkordtáblázat fölött.</figcaption>
-		</figure>
-
-		<p>A kíséret a dal fájljába mentődik, és más ChordPro-alkalmazások figyelmen kívül hagyják. A leírásának módját a <a href="../backing-format/">kíséretformátum referenciája</a> ismerteti.</p>
+		<h1>Így működnek a kísérősávok</h1>
+		<p>A Campfire zenekart tud játszani a dalaid alá. Egy kísérősáv három rétegből áll:</p>
+		<div class="layers">
+			<div>
+				<p><strong>Rész</strong> A szöveg, amelyet énekelsz.</p>
+				<div class="bars sung" dir="ltr" translate="no"><span lang="en">Amazing</span><span lang="en">grace, how</span><span lang="en">sweet the</span><span lang="en">sound</span></div>
+			</div>
+			<div>
+				<p><strong>Rács</strong> Az akkordok ütemekre osztva: erre énekled a részt.</p>
+				<div class="bars grid" dir="ltr" translate="no"><span>G</span><span>G7</span><span>C</span><span>G</span></div>
+			</div>
+			<div>
+				<p><strong>Stílus</strong> Ahogyan a zenekar az ütemeket játssza. Ez itt egy keringő: a basszus az első ütésre szól, a gitár a másik kettőre.</p>
+				<div class="bars style" aria-hidden="true" dir="ltr"><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+			</div>
+		</div>
+		<h2 id="mix">Kombináld szabadon</h2>
+		<p>Egy rácsot vagy stílust többször is felhasználhatsz. Egy 4/4-es dalban például:</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Rész</th><th>Rács</th><th>Stílus</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>1. versszak</td><td>A versszak rácsa</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Refrén</td><td>A refrén rácsa</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>2. versszak</td><td>A versszak rácsa</td><td><span translate="no">Rock</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<ul>
+			<li><strong>Egy rács, több rész.</strong> Mindkét versszakot ugyanarra a rácsra énekled. Ha átírsz benne egy akkordot, a zenekar mindkettőben az újat játssza.</li>
+			<li><strong>Egy stílus, több rács.</strong> A versszaknak és a refrénnek mások az akkordjai, a Folk mégis mindkettőt eljátssza. Egy stílus bármelyik azonos ütemmutatójú rácsot el tudja játszani.</li>
+			<li><strong>Egy rács, több stílus.</strong> A második versszak akkordjai ugyanazok, mint az elsőé, Rock stílusban mégis másképp szól.</li>
+			<li><strong>A rácshoz nem kell szöveg.</strong> Egy intró vagy egy szóló állhat csak rácsból is.</li>
+		</ul>
+		<h2 id="style">A rács vagy a stílus módosítása</h2>
+		<p>Ha a dalodnak még nincs kísérete, kezdd a <a href="../practice-track/">Kísérősáv hozzáadása</a> oldallal: így készülnek el a rácsok a dal akkordjaiból. Ezután a szerkesztő <em>Vizuális</em> nézetében:</p>
+		<ul>
+			<li><strong>Az egész dal stílusa.</strong> A <em>Stílusok</em> alatt nyomd meg a plusz gombot, és válassz egy beépített vagy egy elmentett stílust, vagy egyet egy másik dalból. Amelyiket elsőként adod hozzá, az lesz a dal alapértelmezett stílusa.</li>
+			<li><strong>Egy rész stílusa.</strong> Koppints a stílus nevére a rész lejátszás gombja mellett.</li>
+			<li><strong>Egy rész rácsa.</strong> Koppints a ceruzára egy dalszöveges rész neve mellett, és a megnyíló lapon, a <em>Kíséret</em> felirat alatt válassz más ütemeket.</li>
+		</ul>
+		<p>Ha egy résznek nincs saját stílusa, a rácsa stílusában szól, ha pedig a rácsnak sincs, akkor a dal alapértelmezett stílusában.</p>
+		<h2 id="more">Gyakori kérdések</h2>
+		<details>
+			<summary><h4>Kihagyhatom azt a szólamot, amelyet én játszom?</h4></summary>
+			<p>Igen. A <em>Beállítások → Kíséret</em> alatt minden hangszerhez kapcsoló és hangerő tartozik.</p>
+		</details>
+		<details>
+			<summary><h4>A tabulatúrák és a kották is megszólalnak?</h4></summary>
+			<p>Igen, a helyükön a dalban, alattuk a zenekarral. Ha kihagynál egy tabulatúrát, koppints a szerkesztőben a mellette lévő stílusnévre, és a <em>Lejátszás a dalban</em> helyett válaszd a <em>Nem szól a dalban</em> lehetőséget.</p>
+		</details>
+		<details>
+			<summary><h4>Írhatok saját stílust?</h4></summary>
+			<div class="quick">
+				<ol>
+					<li>Nyisd meg a <em>Kíséret</em> képernyőt, és nyomd meg a lejátszás gombot.</li>
+					<li>Koppints az egyes hangszerek lépéseire, miközben a zenekar ismétlődve játszik.</li>
+					<li>Nyisd meg a menüt, és válaszd a <em>Mentés új stílusként…</em> lehetőséget, hogy a dalaidban is használhasd.</li>
+				</ol>
+				<picture>
+					<source srcset="../../../assets/screenshots/hu/guide-backing-tracks-dark.webp?v=1779b677" media="(prefers-color-scheme: dark)">
+					<img src="../../../assets/screenshots/hu/guide-backing-tracks-light.webp?v=58c41254" width="720" height="1080" loading="lazy" alt="A Kíséret képernyő: lépésrács, egy sorral a basszusnak és eggyel a gitárnak.">
+				</picture>
+			</div>
+		</details>
+		<details>
+			<summary><h4>Más alkalmazásokban is működnek a kísérősávok?</h4></summary>
+			<p>Nem, de gondot sem okoznak: a kíséret a dal fájljába mentődik, és más ChordPro-alkalmazások figyelmen kívül hagyják. A leírásának módját a <a href="../backing-format/">kíséretformátum referenciája</a> ismerteti.</p>
+		</details>
 	</main>
 
 	<footer class="site-footer">

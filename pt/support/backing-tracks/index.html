@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Bases de acompanhamento – Campfire</title>
-	<meta name="description" content="Toque uma banda por baixo das suas músicas no Campfire: mude o estilo dela, deixe de fora a sua própria parte e escreva os seus próprios estilos.">
+	<title>Como funcionam as bases de acompanhamento – Campfire</title>
+	<meta name="description" content="Como as seções, as grades e os estilos formam uma base de acompanhamento no Campfire, e como combiná-los.">
 	<link rel="canonical" href="https://campfire-songbook.com/pt/support/backing-tracks/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="pt_BR">
 	<meta property="og:url" content="https://campfire-songbook.com/pt/support/backing-tracks/">
-	<meta property="og:title" content="Bases de acompanhamento – Campfire">
-	<meta property="og:description" content="Toque uma banda por baixo das suas músicas no Campfire: mude o estilo dela, deixe de fora a sua própria parte e escreva os seus próprios estilos.">
+	<meta property="og:title" content="Como funcionam as bases de acompanhamento – Campfire">
+	<meta property="og:description" content="Como as seções, as grades e os estilos formam uma base de acompanhamento no Campfire, e como combiná-los.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
+	<link rel="stylesheet" href="../../../assets/site.css?v=69753fab">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,36 +202,77 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Suporte</a></p>
-		<h1>Bases de acompanhamento</h1>
-		<p>O Campfire pode tocar uma banda por baixo das suas músicas, a partir dos acordes delas. Em <a href="../practice-track/">Faça uma faixa para praticar</a> estão os passos para adicioná-la a uma música. Esta página mostra o que mais você pode fazer com ela.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/pt/tablet-song-dark.webp?v=da47c837" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/pt/tablet-song-light.webp?v=2223bfbf" width="1200" height="900" alt="Uma música em um iPad: a introdução dela é uma grade de acordes com um botão de tocar ao lado do nome.">
-			</picture></div></div>
-			<figcaption>A introdução é uma grade de acordes, com um botão de tocar ao lado do nome.</figcaption>
-		</figure>
-
-		<h2 id="style">Mude o estilo</h2>
-		<p>No painel <em>Visual</em> do editor, toque no nome do estilo ao lado do botão de tocar de uma seção. Escolha um dos 22 estilos incluídos, um que você salvou ou um de outra música. Cada seção pode ter o seu.</p>
-
-		<h2 id="mixer">Deixe de fora a sua própria parte</h2>
-		<p>Em <em>Ajustes → Bases</em> há um interruptor e um volume para cada instrumento, além da contagem.</p>
-
-		<h2 id="tabs">Tablaturas e partituras</h2>
-		<p>Elas também tocam, no seu lugar na música, com a banda por baixo. Para deixar uma tablatura de fora, escolha <em>Não tocada na música</em> no painel <em>Visual</em> do editor.</p>
-
-		<h2 id="backing-screen">Escreva um estilo seu</h2>
-		<p>Na tela <em>Bases</em>, toque nos passos de cada instrumento enquanto a banda toca em loop. <em>Salvar como novo estilo…</em> guarda o estilo para as suas músicas.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/pt/tablet-backing-dark.webp?v=a56ade7f" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/pt/tablet-backing-light.webp?v=f5bae9b0" width="1200" height="900" loading="lazy" alt="A tela Bases em um iPad: uma grade de passos com uma linha para cada instrumento, e uma tabela de acordes embaixo dela.">
-			</picture></div></div>
-			<figcaption>Um estilo em uma grade de passos, acima da tabela de acordes que ele toca.</figcaption>
-		</figure>
-
-		<p>Uma base é salva no arquivo da música, e os outros apps de ChordPro a ignoram. A <a href="../backing-format/">referência do formato das bases</a> descreve como ela é escrita.</p>
+		<h1>Como funcionam as bases de acompanhamento</h1>
+		<p>O Campfire pode tocar uma banda por baixo das suas músicas. Uma base de acompanhamento tem três camadas:</p>
+		<div class="layers">
+			<div>
+				<p><strong>Seção</strong> A letra que você canta.</p>
+				<div class="bars sung" dir="ltr" translate="no"><span lang="en">Amazing</span><span lang="en">grace, how</span><span lang="en">sweet the</span><span lang="en">sound</span></div>
+			</div>
+			<div>
+				<p><strong>Grade</strong> Os compassos de acordes sobre os quais uma seção é cantada.</p>
+				<div class="bars grid" dir="ltr" translate="no"><span>G</span><span>G7</span><span>C</span><span>G</span></div>
+			</div>
+			<div>
+				<p><strong>Estilo</strong> Como a banda toca cada compasso. Este é uma valsa: o baixo no primeiro tempo e o violão nos outros dois.</p>
+				<div class="bars style" aria-hidden="true" dir="ltr"><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+			</div>
+		</div>
+		<h2 id="mix">Combine à vontade</h2>
+		<p>Cada grade e cada estilo podem ser usados mais de uma vez. Por exemplo, em uma música em 4/4:</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Seção</th><th>Grade</th><th>Estilo</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>Estrofe 1</td><td>Grade da estrofe</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Refrão</td><td>Grade do refrão</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Estrofe 2</td><td>Grade da estrofe</td><td><span translate="no">Rock</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<ul>
+			<li><strong>Uma grade, várias seções.</strong> As duas estrofes são cantadas sobre a mesma grade. Mude um acorde nela, e a banda toca o novo nas duas.</li>
+			<li><strong>Um estilo, várias grades.</strong> A estrofe e o refrão têm acordes diferentes, e o Folk toca os dois. Um estilo pode tocar qualquer grade com a mesma fórmula de compasso.</li>
+			<li><strong>Uma grade, vários estilos.</strong> A segunda estrofe tem os mesmos acordes da primeira, e soa diferente no Rock.</li>
+			<li><strong>Uma grade não precisa de letra.</strong> Uma introdução ou um solo pode ser só uma grade.</li>
+		</ul>
+		<h2 id="style">Mude a grade ou o estilo</h2>
+		<p>Se a sua música ainda não tem base, primeiro <a href="../practice-track/">adicione uma base de acompanhamento</a>: isso cria as grades a partir dos acordes da música. Depois, no painel <em>Visual</em> do editor:</p>
+		<ul>
+			<li><strong>O estilo da música inteira.</strong> Em <em>Estilos</em>, pressione o botão de mais e escolha um estilo incluído, um que você salvou ou um de outra música. O primeiro que você adiciona vira o padrão da música.</li>
+			<li><strong>O estilo de uma seção.</strong> Toque no nome do estilo ao lado do botão de tocar da seção.</li>
+			<li><strong>A grade de uma seção.</strong> Toque no lápis ao lado do nome de uma seção com letra e escolha outros compassos em <em>Tocada sobre</em>.</li>
+		</ul>
+		<p>Uma seção sem estilo próprio toca o da sua grade, e uma grade sem estilo próprio toca o padrão da música.</p>
+		<h2 id="more">Perguntas frequentes</h2>
+		<details>
+			<summary><h4>Posso deixar de fora a parte que eu toco?</h4></summary>
+			<p>Sim. Em <em>Ajustes → Bases</em> há um interruptor e um volume para cada instrumento.</p>
+		</details>
+		<details>
+			<summary><h4>As tablaturas e partituras também tocam?</h4></summary>
+			<p>Sim, no seu lugar na música, com a banda por baixo. Para deixar uma tablatura de fora, toque no nome do estilo ao lado dela no editor e mude <em>Tocar na música</em> para <em>Não tocada na música</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Posso escrever um estilo meu?</h4></summary>
+			<div class="quick">
+				<ol>
+					<li>Abra a tela <em>Bases</em> e pressione o botão de tocar.</li>
+					<li>Toque nos passos de cada instrumento enquanto a banda toca em loop.</li>
+					<li>Abra o menu e escolha <em>Salvar como novo estilo…</em> para usá-lo nas suas músicas.</li>
+				</ol>
+				<picture>
+					<source srcset="../../../assets/screenshots/pt/guide-backing-tracks-dark.webp?v=cdfd43c1" media="(prefers-color-scheme: dark)">
+					<img src="../../../assets/screenshots/pt/guide-backing-tracks-light.webp?v=49efde70" width="720" height="1080" loading="lazy" alt="A tela Bases: uma grade de passos com uma linha para o baixo e outra para o violão.">
+				</picture>
+			</div>
+		</details>
+		<details>
+			<summary><h4>As bases de acompanhamento funcionam em outros apps?</h4></summary>
+			<p>Não, mas também não atrapalham: a base é salva no arquivo da música, e os outros apps de ChordPro a ignoram. A <a href="../backing-format/">referência do formato das bases</a> descreve como ela é escrita.</p>
+		</details>
 	</main>
 
 	<footer class="site-footer">

@@ -16,11 +16,11 @@ support/index.html    support: the list of guides, how to get in touch, and freq
 support/add-songs/index.html       a guide to one task: add a song from a website or a text file
 support/chord-sheet/index.html     a guide to one task: make a chord sheet and print it
 support/change-key/index.html      a guide to one task: change a song's key, with or without a capo
-support/hands-free/index.html      a guide to one task: read chord sheets hands-free
-support/practice-track/index.html  a guide to one task: make a practice track from a song's chords
+support/hands-free/index.html      a guide to one task: scroll a song hands-free
+support/practice-track/index.html  a guide to one task: add a backing track to a song
 support/share-setlist/index.html   a guide to one task: make a setlist and send it to your band
 support/sync-devices/index.html    a guide to one task: keep the same songbook on every device
-support/backing-tracks/index.html  what else backing tracks can do: styles, the mixer, and the Backing screen
+support/backing-tracks/index.html  how backing tracks work: sections, grids, and styles
 support/backing-format/index.html  the reference of the backing format, the app's x_campfire_ directives, written from documentation/BACKING_FORMAT.md in the app's repository
 support/song-format/index.html     what a song file looks like, with links to the ChordPro and ABC references
 privacy/index.html    the privacy policy
@@ -121,10 +121,8 @@ The home page draws the device frames around its screenshots in CSS, so the scre
 are rendered by the app's own screenshot tool (`tools/screenshots` in its repository, the set in `Website.kt`), which
 its `website-screenshots` skill copies here: `laptop-setlists`, `tablet-song`, and `phone-songs` for the hero, and
 `page-export` for the tour's Print to PDF tab: the first page of the PDF alone (800 pixels wide, with no theme in its
-name, being white in both), which the tour's own Share song screen shows in its preview. `tablet-backing`, the app's
-Backing screen, is for the guide to backing tracks under `support/`, which also shows `tablet-song`, as the song files
-page does. Each is saved as WebP
-and named `<device>-<screen>-<theme>.webp`: the device is `laptop` (1200 × 753), `tablet` (1200 × 900, an iPad held
+name, being white in both), which the tour's own Share song screen shows in its preview. The song files page
+under `support/` shows `tablet-song` too. Each is saved as WebP and named `<device>-<screen>-<theme>.webp`: the device is `laptop` (1200 × 753), `tablet` (1200 × 900, an iPad held
 sideways), `phone` (450 × 978, an iPhone), or `guide` (720 × 1080, a small phone screen with no frame, see [Guides](#guides)), about as wide as the page ever draws them on a 2x screen, and the theme
 `light` or `dark`. A hero screenshot that is missing keeps its place, striped and named after the file it waits for.
 The screenshots of the other languages are in `assets/screenshots/<language>/` under the same names. One that is not

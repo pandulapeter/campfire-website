@@ -109,30 +109,6 @@
 		"mainEntity": [
 			{
 				"@type": "Question",
-				"name": "Ist Campfire kostenlos?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Ja. Es gibt keine Werbung, keine Käufe, keine Limits und kein Konto, für das du dich anmelden musst. Campfire ist Open Source und wird durch Spenden getragen."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "Funktioniert es offline?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Ja, auch die Web-App, sobald du sie einmal online geöffnet hast. Eine Verbindung brauchst du nur für die Synchronisierung, geteilte Links und das Nachschlagen im Internet."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "Kann ich ausblenden, was ich nicht nutze?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Ja, in Einstellungen → Funktionen. Gelöscht wird dabei nichts."
-				}
-			},
-			{
-				"@type": "Question",
 				"name": "Kann ich meine Songs aus einer anderen App übernehmen?",
 				"acceptedAnswer": {
 					"@type": "Answer",
@@ -145,46 +121,6 @@
 				"acceptedAnswer": {
 					"@type": "Answer",
 					"text": "Wahrscheinlich ist es ein Scan, der keinen Text enthält. Ein PDF funktioniert, wenn du seinen Text markieren kannst. Alte .doc-Dateien speicherst du vorher als .docx."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "Kann ich viele Songs auf einmal ändern?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Ja. Wähle im Menü eines Songs Mehrere auswählen. Dann kannst du die Songs taggen, zu einer Setlist hinzufügen oder gemeinsam teilen."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "Wie verhindere ich, dass ich auf der Bühne versehentlich etwas ändere?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Schalte Nur lesen in Einstellungen → Allgemein ein."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "Ändert das Transponieren die Datei eines Songs?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Nein. Tonart, Capo und Tempo werden getrennt gemerkt, und jede Setlist kann ihre eigenen haben."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "Welche Tonart wird bei einem Song mit Capo angezeigt?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Die, die die Band hört. Soll der Capo nur die Griffe ändern, die du spielst, schalte Capo behält die Tonart in Einstellungen → Akkorde ein."
-				}
-			},
-			{
-				"@type": "Question",
-				"name": "Für welche Instrumente gibt es Akkorddiagramme?",
-				"acceptedAnswer": {
-					"@type": "Answer",
-					"text": "Gitarre, Ukulele, Mandoline, Banjo und Keyboard. Dein Instrument und seine Stimmung wählst du im Tab Akkorde."
 				}
 			},
 			{
@@ -205,10 +141,18 @@
 			},
 			{
 				"@type": "Question",
-				"name": "Nimmt mich das Stimmgerät auf?",
+				"name": "Wie verhindere ich, dass ich auf der Bühne versehentlich etwas ändere?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Nein. Der Ton verlässt nie dein Gerät, und das Mikrofon ist nur an, solange das Stimmgerät auf dem Bildschirm ist."
+					"text": "Schalte Nur lesen in Einstellungen → Allgemein ein."
+				}
+			},
+			{
+				"@type": "Question",
+				"name": "Funktioniert Campfire offline?",
+				"acceptedAnswer": {
+					"@type": "Answer",
+					"text": "Ja, auch die Web-App, sobald du sie einmal online geöffnet hast. Eine Verbindung brauchst du nur für die Synchronisierung, geteilte Links und das Nachschlagen im Internet."
 				}
 			},
 			{
@@ -221,10 +165,10 @@
 			},
 			{
 				"@type": "Question",
-				"name": "Was sieht Campfire in meinem Cloud-Speicher?",
+				"name": "Warum erscheinen Songs nicht, die ich in Google Drive lege?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "In Dropbox nur seinen eigenen Ordner und in Google Drive nur die Dateien, die es selbst angelegt hat. Deshalb erscheinen Songs, die du selbst in Google Drive legst, nicht in der App."
+					"text": "Campfire sieht nur die Dateien, die es selbst angelegt hat. Importiere deine Songs stattdessen in die App, dann legt sie sie für dich in Google Drive ab."
 				}
 			},
 			{
@@ -237,18 +181,18 @@
 			},
 			{
 				"@type": "Question",
-				"name": "Warum fragt die Synchronisierung, ob Dateien gelöscht werden sollen?",
+				"name": "Kann ich ausblenden, was ich nicht nutze?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Es fehlen viele Dateien auf einmal, und das ist meist ein Versehen. Wenn du sie nicht gelöscht hast, wähle, dass sie behalten werden."
+					"text": "Ja, in Einstellungen → Funktionen. Gelöscht wird dabei nichts."
 				}
 			},
 			{
 				"@type": "Question",
-				"name": "Wie lösche ich meine Daten?",
+				"name": "Kann ich eine Song-Datei von Hand schreiben?",
 				"acceptedAnswer": {
 					"@type": "Answer",
-					"text": "Tipp in Einstellungen → Bibliothek auf die Zeile, die deine Songs und Setlists zählt. Ist die Synchronisierung an, löscht das sie auch aus der Cloud und von deinen anderen Geräten. Wähle also zuerst Trennen, um nur dieses Gerät zu leeren."
+					"text": "Ja, in jedem Texteditor. Song-Dateien beschreibt das Format und Begleitformat die Zeilen für Begleitspuren."
 				}
 			}
 		]
@@ -258,7 +202,7 @@
 	<link rel="apple-touch-icon" href="../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../assets/site.css?v=ebc6c3fb">
+	<link rel="stylesheet" href="../../assets/site.css?v=69753fab">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -354,39 +298,17 @@
 
 	<main class="document" id="main">
 		<h1>Support</h1>
-		<nav class="guides" aria-label="Schritt für Schritt">
+		<nav class="guides" aria-label="Anleitungen">
 			<a href="add-songs/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5H5v16h14V5h-3"/><rect x="8" y="3" width="8" height="4" rx="1"/><path d="M12 10.5v7M8.5 14h7"/></svg><span><strong>Song hinzufügen</strong> Von einer Website oder aus einer Datei.</span></a>
 			<a href="chord-sheet/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6Z"/><path d="M9 7h2M14 7h1M9 10h6M9 14h1M13 14h2M9 17h6"/></svg><span><strong>Liedblatt schreiben</strong> Text mit Akkorden, fertig zum Ausdrucken.</span></a>
-			<a href="change-key/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><path d="M9.5 17.5V5M16 20V7M12.5 10.5 16 7l3.5 3.5"/></svg><span><strong>Tonart ändern</strong> Passend zu deiner Stimme, mit oder ohne Capo.</span></a>
-			<a href="hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Freihändig lesen</strong> Songs, die von selbst scrollen, oder ein Pedal.</span></a>
-			<a href="practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Übungstrack erstellen</strong> Eine Band, die die Akkorde deines Songs spielt.</span></a>
+			<a href="change-key/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="17.5" r="2.5"/><path d="M9.5 17.5V5M16 20V7M12.5 10.5 16 7l3.5 3.5"/></svg><span><strong>Tonart ändern</strong> Passend zu deiner Stimme.</span></a>
+			<a href="hands-free/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v10H4ZM12 4v10M7 7.5h2M7 10.5h2M15 7.5h2M15 10.5h2M3 20.5 20 17v3.5Z"/></svg><span><strong>Freihändig scrollen</strong> Von selbst oder mit einem Pedal.</span></a>
+			<a href="practice-track/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4ZM9.3 6v12M14.7 6v12"/></svg><span><strong>Begleitspur hinzufügen</strong> Eine Band, die die Akkorde deines Songs spielt.</span></a>
+			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>So funktionieren Begleitspuren</strong> Abschnitte, Raster und Stile.</span></a>
 			<a href="share-setlist/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10M4 11h10M4 16h6M14 18.5h6M17.5 15.5l3 3-3 3"/></svg><span><strong>Setlist verschicken</strong> Ein Link für die ganze Band.</span></a>
 			<a href="sync-devices/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h12v9H3Z"/><rect x="15.5" y="9" width="6" height="11" rx="1.2"/><path d="M6 18h6"/></svg><span><strong>Ein Songbuch auf allen Geräten</strong> Handy, Tablet und Computer auf demselben Stand.</span></a>
 		</nav>
-		<nav class="guides" aria-label="Anleitungen">
-			<a href="backing-tracks/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M10 8.2v7.6l6-3.8Z"/></svg><span><strong>Begleitspuren</strong> Den Stil der Band ändern oder einen eigenen schreiben.</span></a>
-			<a href="song-format/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6Z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg><span><strong>Song-Dateien</strong> ChordPro und ABC-Notation.</span></a>
-			<a href="backing-format/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4c-2 0-3 1-3 3v2c0 1.5-.7 3-2 3 1.3 0 2 1.5 2 3v2c0 2 1 3 3 3M16 4c2 0 3 1 3 3v2c0 1.5.7 3 2 3-1.3 0-2 1.5-2 3v2c0 2-1 3-3 3"/></svg><span><strong>Begleitformat</strong> Eine Referenz, um Begleitungen von Hand zu schreiben.</span></a>
-		</nav>
-		<div class="contact">
-		<h2>Kontakt</h2>
-		<p>Hast du eine Frage, ein Problem oder eine Idee? <a href="mailto:pandulapeter@gmail.com?Subject=Campfire%20support" target="_top">Schreib an pandulapeter@gmail.com</a> und nenn dein Gerät und die Version aus <em>Einstellungen → Über</em>. Ich lese jede Nachricht. Du kannst auch <a href="https://github.com/pandulapeter/campfire/issues" target="_blank" rel="noopener">ein Problem auf GitHub melden</a>.</p>
-		</div>
 		<h2 id="faq">Häufige Fragen</h2>
-		<h3 class="topic">Die App</h3>
-		<details>
-			<summary><h4>Ist Campfire kostenlos?</h4></summary>
-			<p>Ja. Es gibt keine Werbung, keine Käufe, keine Limits und kein Konto, für das du dich anmelden musst. Campfire ist <a href="https://github.com/pandulapeter/campfire" target="_blank" rel="noopener">Open Source</a> und wird durch Spenden getragen.</p>
-		</details>
-		<details>
-			<summary><h4>Funktioniert es offline?</h4></summary>
-			<p>Ja, auch die Web-App, sobald du sie einmal online geöffnet hast. Eine Verbindung brauchst du nur für die Synchronisierung, geteilte Links und das Nachschlagen im Internet.</p>
-		</details>
-		<details>
-			<summary><h4>Kann ich ausblenden, was ich nicht nutze?</h4></summary>
-			<p>Ja, in <em>Einstellungen → Funktionen</em>. Gelöscht wird dabei nichts.</p>
-		</details>
-		<h3 class="topic">Songs</h3>
 		<details>
 			<summary><h4>Kann ich meine Songs aus einer anderen App übernehmen?</h4></summary>
 			<p>Ja. Exportiere sie dort und importiere die Datei in <em>Einstellungen → Bibliothek</em>. Campfire liest die Dateien der meisten Songbook-Apps, etwa <em>.sbpbackup</em>, <em>.onsong</em>, OpenSong und ChordPro, und Sets werden zu Setlists.</p>
@@ -396,62 +318,45 @@
 			<p>Wahrscheinlich ist es ein Scan, der keinen Text enthält. Ein PDF funktioniert, wenn du seinen Text markieren kannst. Alte <em>.doc</em>-Dateien speicherst du vorher als <em>.docx</em>.</p>
 		</details>
 		<details>
-			<summary><h4>Kann ich viele Songs auf einmal ändern?</h4></summary>
-			<p>Ja. Wähle im Menü eines Songs <em>Mehrere auswählen</em>. Dann kannst du die Songs taggen, zu einer Setlist hinzufügen oder gemeinsam teilen.</p>
-		</details>
-		<h3 class="topic">Spielen</h3>
-		<details>
-			<summary><h4>Wie verhindere ich, dass ich auf der Bühne versehentlich etwas ändere?</h4></summary>
-			<p>Schalte <em>Nur lesen</em> in <em>Einstellungen → Allgemein</em> ein.</p>
-		</details>
-		<details>
-			<summary><h4>Ändert das Transponieren die Datei eines Songs?</h4></summary>
-			<p>Nein. Tonart, Capo und Tempo werden getrennt gemerkt, und jede Setlist kann ihre eigenen haben.</p>
-		</details>
-		<details>
-			<summary><h4>Welche Tonart wird bei einem Song mit Capo angezeigt?</h4></summary>
-			<p>Die, die die Band hört. Soll der Capo nur die Griffe ändern, die du spielst, schalte <em>Capo behält die Tonart</em> in <em>Einstellungen → Akkorde</em> ein.</p>
-		</details>
-		<details>
-			<summary><h4>Für welche Instrumente gibt es Akkorddiagramme?</h4></summary>
-			<p>Gitarre, Ukulele, Mandoline, Banjo und Keyboard. Dein Instrument und seine Stimmung wählst du im Tab <em>Akkorde</em>.</p>
-		</details>
-		<details>
 			<summary><h4>Warum sieht eine Tabulatur anders aus als die importierte?</h4></summary>
 			<p>Sie wird auf dein Instrument und deine Stimmung übertragen. Die Datei des Songs bleibt, wie sie war.</p>
 		</details>
-		<h3 class="topic">Stimmgerät</h3>
 		<details>
 			<summary><h4>Warum hört mich das Stimmgerät nicht?</h4></summary>
 			<p>Erlaube Campfire, das Mikrofon zu verwenden, und schließ alles andere, was es gerade benutzt. Prüfe am Computer, welcher Eingang in den Toneinstellungen des Systems gewählt ist. Schalte unter Windows auch die Audioverbesserungen für das Mikrofon aus.</p>
 		</details>
 		<details>
-			<summary><h4>Nimmt mich das Stimmgerät auf?</h4></summary>
-			<p>Nein. Der Ton verlässt nie dein Gerät, und das Mikrofon ist nur an, solange das Stimmgerät auf dem Bildschirm ist.</p>
+			<summary><h4>Wie verhindere ich, dass ich auf der Bühne versehentlich etwas ändere?</h4></summary>
+			<p>Schalte <em>Nur lesen</em> in <em>Einstellungen → Allgemein</em> ein.</p>
 		</details>
-		<h3 class="topic">Speicher und Synchronisierung</h3>
+		<details>
+			<summary><h4>Funktioniert Campfire offline?</h4></summary>
+			<p>Ja, auch die Web-App, sobald du sie einmal online geöffnet hast. Eine Verbindung brauchst du nur für die Synchronisierung, geteilte Links und das Nachschlagen im Internet.</p>
+		</details>
 		<details>
 			<summary><h4>Wo werden meine Songs gespeichert?</h4></summary>
 			<p>Auf deinem Gerät. Sie verlassen es nur, wenn du sie teilst oder die Synchronisierung einschaltest. Die Web-App speichert sie in deinem Browser, und wenn du dort die Website-Daten löschst, sind sie weg. Exportiere sie also oder schalte die Synchronisierung ein, um eine Kopie zu haben.</p>
 		</details>
 		<details>
-			<summary><h4>Was sieht Campfire in meinem Cloud-Speicher?</h4></summary>
-			<p>In Dropbox nur seinen eigenen Ordner und in Google Drive nur die Dateien, die es selbst angelegt hat. Deshalb erscheinen Songs, die du selbst in Google Drive legst, nicht in der App.</p>
+			<summary><h4>Warum erscheinen Songs nicht, die ich in Google Drive lege?</h4></summary>
+			<p>Campfire sieht nur die Dateien, die es selbst angelegt hat. Importiere deine Songs stattdessen in die App, dann legt sie sie für dich in Google Drive ab.</p>
 		</details>
 		<details>
 			<summary><h4>Was passiert, wenn ich einen Song auf zwei Geräten gleichzeitig ändere?</h4></summary>
 			<p>Beide Fassungen bleiben erhalten, eine davon mit (2) hinter dem Namen.</p>
 		</details>
 		<details>
-			<summary><h4>Warum fragt die Synchronisierung, ob Dateien gelöscht werden sollen?</h4></summary>
-			<p>Es fehlen viele Dateien auf einmal, und das ist meist ein Versehen. Wenn du sie nicht gelöscht hast, wähle, dass sie behalten werden.</p>
+			<summary><h4>Kann ich ausblenden, was ich nicht nutze?</h4></summary>
+			<p>Ja, in <em>Einstellungen → Funktionen</em>. Gelöscht wird dabei nichts.</p>
 		</details>
 		<details>
-			<summary><h4>Wie lösche ich meine Daten?</h4></summary>
-			<p>Tipp in <em>Einstellungen → Bibliothek</em> auf die Zeile, die deine Songs und Setlists zählt. Ist die Synchronisierung an, löscht das sie auch aus der Cloud und von deinen anderen Geräten. Wähle also zuerst <em>Trennen</em>, um nur dieses Gerät zu leeren.</p>
+			<summary><h4>Kann ich eine Song-Datei von Hand schreiben?</h4></summary>
+			<p>Ja, in jedem Texteditor. <a href="song-format/">Song-Dateien</a> beschreibt das Format und <a href="backing-format/">Begleitformat</a> die Zeilen für Begleitspuren.</p>
 		</details>
-		<h2>Datenschutz</h2>
-		<p>Campfire hat keine Werbung und kein Tracking. Die Details stehen in der <a href="../privacy/">Datenschutzerklärung</a>.</p>
+		<div class="contact">
+		<h2>Kontakt</h2>
+		<p>Hast du eine Frage, ein Problem oder eine Idee? <a href="mailto:pandulapeter@gmail.com?Subject=Campfire%20support" target="_top">Schreib an pandulapeter@gmail.com</a> und nenn dein Gerät und die Version aus <em>Einstellungen → Über</em>. Ich lese jede Nachricht. Du kannst auch <a href="https://github.com/pandulapeter/campfire/issues" target="_blank" rel="noopener">ein Problem auf GitHub melden</a>.</p>
+		</div>
 	</main>
 
 	<footer class="site-footer">

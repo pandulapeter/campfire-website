@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Piste de acompaniament – Campfire</title>
-	<meta name="description" content="Pune o trupă să-ți acompanieze cântecele în Campfire: schimbă-i stilul, lasă deoparte partea ta și scrie-ți propriile stiluri.">
+	<title>Cum funcționează pistele de acompaniament – Campfire</title>
+	<meta name="description" content="Cum formează secțiunile, grilele și stilurile o pistă de acompaniament în Campfire și cum le poți combina.">
 	<link rel="canonical" href="https://campfire-songbook.com/ro/support/backing-tracks/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="ro_RO">
 	<meta property="og:url" content="https://campfire-songbook.com/ro/support/backing-tracks/">
-	<meta property="og:title" content="Piste de acompaniament – Campfire">
-	<meta property="og:description" content="Pune o trupă să-ți acompanieze cântecele în Campfire: schimbă-i stilul, lasă deoparte partea ta și scrie-ți propriile stiluri.">
+	<meta property="og:title" content="Cum funcționează pistele de acompaniament – Campfire">
+	<meta property="og:description" content="Cum formează secțiunile, grilele și stilurile o pistă de acompaniament în Campfire și cum le poți combina.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
+	<link rel="stylesheet" href="../../../assets/site.css?v=69753fab">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,36 +202,77 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Asistență</a></p>
-		<h1>Piste de acompaniament</h1>
-		<p>Campfire poate pune o trupă să-ți acompanieze cântecele, pornind de la acordurile lor. <a href="../practice-track/">Fă o pistă pentru exersat</a> are pașii prin care adaugi una la un cântec. Această pagină arată ce altceva mai poți face cu ea.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/ro/tablet-song-dark.webp?v=735e8864" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/ro/tablet-song-light.webp?v=bb912ae8" width="1200" height="900" alt="Un cântec pe un iPad: introul lui e o grilă de acorduri, cu un buton de redare lângă nume.">
-			</picture></div></div>
-			<figcaption>Introul e o grilă de acorduri, cu un buton de redare lângă numele lui.</figcaption>
-		</figure>
-
-		<h2 id="style">Schimbă stilul</h2>
-		<p>În panoul <em>Vizual</em> al editorului, atinge numele stilului de lângă butonul de redare al unei secțiuni. Alege unul dintre cele 22 de stiluri predefinite, unul salvat de tine sau unul din alt cântec. Fiecare secțiune îl poate avea pe al ei.</p>
-
-		<h2 id="mixer">Lasă deoparte partea ta</h2>
-		<p><em>Setări → Acompaniament</em> are un comutator și un volum pentru fiecare instrument și pentru numărătoare.</p>
-
-		<h2 id="tabs">Tabulaturi și partituri</h2>
-		<p>Se cântă și ele, la locul lor în cântec, acompaniate de trupă. Ca să lași deoparte o tabulatură, alege <em>Nu se cântă în cântec</em> în panoul <em>Vizual</em> al editorului.</p>
-
-		<h2 id="backing-screen">Scrie-ți propriul stil</h2>
-		<p>Pe ecranul <em>Acompaniament</em>, atinge pașii fiecărui instrument în timp ce trupa cântă în buclă. <em>Salvează ca stil nou…</em> păstrează stilul pentru cântecele tale.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/ro/tablet-backing-dark.webp?v=827416e5" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/ro/tablet-backing-light.webp?v=ae9d91ab" width="1200" height="900" loading="lazy" alt="Ecranul Acompaniament pe un iPad: o grilă de pași cu un rând pentru fiecare instrument și, sub ea, o grilă de acorduri.">
-			</picture></div></div>
-			<figcaption>Un stil ca grilă de pași, deasupra grilei de acorduri pe care o cântă.</figcaption>
-		</figure>
-
-		<p>Un acompaniament este salvat în fișierul cântecului, iar alte aplicații ChordPro îl ignoră. <a href="../backing-format/">Referința formatului de acompaniament</a> descrie cum se scrie.</p>
+		<h1>Cum funcționează pistele de acompaniament</h1>
+		<p>Campfire poate pune o trupă să-ți acompanieze cântecele. O pistă de acompaniament are trei straturi:</p>
+		<div class="layers">
+			<div>
+				<p><strong>Secțiune</strong> Versurile pe care le cânți.</p>
+				<div class="bars sung" dir="ltr" translate="no"><span lang="en">Amazing</span><span lang="en">grace, how</span><span lang="en">sweet the</span><span lang="en">sound</span></div>
+			</div>
+			<div>
+				<p><strong>Grilă</strong> Măsurile de acorduri peste care se cântă o secțiune.</p>
+				<div class="bars grid" dir="ltr" translate="no"><span>G</span><span>G7</span><span>C</span><span>G</span></div>
+			</div>
+			<div>
+				<p><strong>Stil</strong> Felul în care trupa cântă fiecare măsură. Acesta e un vals: basul pe primul timp, chitara pe ceilalți doi.</p>
+				<div class="bars style" aria-hidden="true" dir="ltr"><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+			</div>
+		</div>
+		<h2 id="mix">Combină-le</h2>
+		<p>Fiecare grilă și fiecare stil se pot folosi de mai multe ori. De exemplu, într-un cântec în 4/4:</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Secțiune</th><th>Grilă</th><th>Stil</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>Strofa 1</td><td>Grila strofei</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Refren</td><td>Grila refrenului</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Strofa 2</td><td>Grila strofei</td><td><span translate="no">Rock</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<ul>
+			<li><strong>O grilă, mai multe secțiuni.</strong> Ambele strofe se cântă peste aceeași grilă. Schimbă un acord în ea, iar trupa cântă noul acord în amândouă.</li>
+			<li><strong>Un stil, mai multe grile.</strong> Strofa și refrenul au acorduri diferite, iar Folk le cântă pe amândouă. Un stil poate cânta orice grilă cu aceeași indicație de măsură.</li>
+			<li><strong>O grilă, mai multe stiluri.</strong> A doua strofă are aceleași acorduri ca prima și sună altfel în Rock.</li>
+			<li><strong>O grilă nu are nevoie de versuri.</strong> Un intro sau un solo poate fi doar o grilă.</li>
+		</ul>
+		<h2 id="style">Schimbă grila sau stilul</h2>
+		<p>Dacă un cântec nu are încă acompaniament, mai întâi <a href="../practice-track/">adaugă o pistă de acompaniament</a>: grilele se fac din acordurile cântecului. Apoi, în panoul <em>Vizual</em> al editorului:</p>
+		<ul>
+			<li><strong>Stilul întregului cântec.</strong> Sub <em>Stiluri</em>, apasă butonul plus și alege un stil predefinit, unul salvat de tine sau unul din alt cântec. Primul pe care îl adaugi devine stilul implicit al cântecului.</li>
+			<li><strong>Stilul unei secțiuni.</strong> Atinge numele stilului de lângă butonul de redare al secțiunii.</li>
+			<li><strong>Grila unei secțiuni.</strong> Atinge creionul de lângă numele unei secțiuni cu versuri și alege alte măsuri sub <em>Acompaniată de</em>.</li>
+		</ul>
+		<p>O secțiune fără un stil propriu cântă stilul grilei ei, iar o grilă fără stil îl cântă pe cel implicit al cântecului.</p>
+		<h2 id="more">Întrebări frecvente</h2>
+		<details>
+			<summary><h4>Pot lăsa deoparte partea pe care o cânt eu?</h4></summary>
+			<p>Da. <em>Setări → Acompaniament</em> are un comutator și un volum pentru fiecare instrument.</p>
+		</details>
+		<details>
+			<summary><h4>Se cântă și tabulaturile și partiturile?</h4></summary>
+			<p>Da, la locul lor în cântec, acompaniate de trupă. Ca să lași deoparte o tabulatură, atinge numele stilului de lângă ea în editor și schimbă <em>Se cântă în cântec</em> în <em>Nu se cântă în cântec</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Pot scrie un stil propriu?</h4></summary>
+			<div class="quick">
+				<ol>
+					<li>Deschide ecranul <em>Acompaniament</em> și apasă butonul de redare.</li>
+					<li>Atinge pașii fiecărui instrument în timp ce trupa cântă în buclă.</li>
+					<li>Deschide meniul și alege <em>Salvează ca stil nou…</em> ca să-l folosești în cântecele tale.</li>
+				</ol>
+				<picture>
+					<source srcset="../../../assets/screenshots/ro/guide-backing-tracks-dark.webp?v=caf5fdf2" media="(prefers-color-scheme: dark)">
+					<img src="../../../assets/screenshots/ro/guide-backing-tracks-light.webp?v=c486932f" width="720" height="1080" loading="lazy" alt="Ecranul Acompaniament: o grilă de pași cu un rând pentru bas și unul pentru chitară.">
+				</picture>
+			</div>
+		</details>
+		<details>
+			<summary><h4>Funcționează pistele de acompaniament în alte aplicații?</h4></summary>
+			<p>Nu, dar nici nu deranjează acolo: acompaniamentul este salvat în fișierul cântecului, iar alte aplicații ChordPro îl ignoră. <a href="../backing-format/">Referința formatului de acompaniament</a> descrie cum se scrie.</p>
+		</details>
 	</main>
 
 	<footer class="site-footer">

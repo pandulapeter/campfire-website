@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Begleitspuren – Campfire</title>
-	<meta name="description" content="Lass in Campfire eine Band zu deinen Songs spielen: Ändere ihren Stil, lass deinen eigenen Part weg und schreib eigene Stile.">
+	<title>So funktionieren Begleitspuren – Campfire</title>
+	<meta name="description" content="Wie in Campfire aus Abschnitten, Rastern und Stilen eine Begleitspur wird und wie du sie kombinierst.">
 	<link rel="canonical" href="https://campfire-songbook.com/de/support/backing-tracks/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="de_DE">
 	<meta property="og:url" content="https://campfire-songbook.com/de/support/backing-tracks/">
-	<meta property="og:title" content="Begleitspuren – Campfire">
-	<meta property="og:description" content="Lass in Campfire eine Band zu deinen Songs spielen: Ändere ihren Stil, lass deinen eigenen Part weg und schreib eigene Stile.">
+	<meta property="og:title" content="So funktionieren Begleitspuren – Campfire">
+	<meta property="og:description" content="Wie in Campfire aus Abschnitten, Rastern und Stilen eine Begleitspur wird und wie du sie kombinierst.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
+	<link rel="stylesheet" href="../../../assets/site.css?v=69753fab">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,36 +202,77 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Support</a></p>
-		<h1>Begleitspuren</h1>
-		<p>Campfire kann eine Band zu deinen Songs spielen lassen, nach deren eigenen Akkorden. Wie du sie zu einem Song hinzufügst, steht unter <a href="../practice-track/">Übungstrack erstellen</a>. Auf dieser Seite geht es darum, was du sonst noch damit machen kannst.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/de/tablet-song-dark.webp?v=e9021324" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/de/tablet-song-light.webp?v=99811cce" width="1200" height="900" alt="Ein Song auf einem iPad: Sein Intro ist ein Akkordraster mit einer Wiedergabetaste neben dem Namen.">
-			</picture></div></div>
-			<figcaption>Das Intro ist ein Akkordraster, mit einer Wiedergabetaste neben dem Namen.</figcaption>
-		</figure>
-
-		<h2 id="style">Den Stil ändern</h2>
-		<p>Tippe im Bereich <em>Visuell</em> des Editors auf den Namen des Stils neben der Wiedergabetaste eines Abschnitts. Wähle einen der 22 mitgelieferten Stile, einen gespeicherten oder einen aus einem anderen Song. Jeder Abschnitt kann seinen eigenen haben.</p>
-
-		<h2 id="mixer">Den eigenen Part weglassen</h2>
-		<p>In <em>Einstellungen → Begleitung</em> findest du einen Schalter und eine Lautstärke für jedes Instrument, dazu den Einzähler.</p>
-
-		<h2 id="tabs">Tabulaturen und Noten</h2>
-		<p>Sie spielen auch mit, an ihrer Stelle im Song, mit der Band darunter. Um eine Tabulatur wegzulassen, wähle im Bereich <em>Visuell</em> des Editors <em>Nicht im Song gespielt</em>.</p>
-
-		<h2 id="backing-screen">Einen eigenen Stil schreiben</h2>
-		<p>Tippe auf dem Bildschirm <em>Begleitung</em> die Schritte jedes Instruments an, während die Band in Schleife spielt. <em>Als neuen Stil speichern…</em> bewahrt den Stil für deine Songs auf.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/de/tablet-backing-dark.webp?v=38897f90" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/de/tablet-backing-light.webp?v=2a9b65af" width="1200" height="900" loading="lazy" alt="Der Bildschirm „Begleitung“ auf einem iPad: ein Schrittraster mit einer Zeile für jedes Instrument, darunter die Akkorde als Raster.">
-			</picture></div></div>
-			<figcaption>Ein Stil als Schrittraster, über den Akkorden, die er spielt.</figcaption>
-		</figure>
-
-		<p>Eine Begleitung wird in der Datei des Songs gespeichert, und andere ChordPro-Apps ignorieren sie. Wie sie geschrieben wird, steht in der <a href="../backing-format/">Referenz zum Begleitformat</a>.</p>
+		<h1>So funktionieren Begleitspuren</h1>
+		<p>Campfire kann eine Band zu deinen Songs spielen lassen. Eine Begleitspur besteht aus drei Ebenen:</p>
+		<div class="layers">
+			<div>
+				<p><strong>Abschnitt</strong> Der Text, den du singst.</p>
+				<div class="bars sung" dir="ltr" translate="no"><span lang="en">Amazing</span><span lang="en">grace, how</span><span lang="en">sweet the</span><span lang="en">sound</span></div>
+			</div>
+			<div>
+				<p><strong>Raster</strong> Die Takte mit Akkorden, über die ein Abschnitt gesungen wird.</p>
+				<div class="bars grid" dir="ltr" translate="no"><span>G</span><span>G7</span><span>C</span><span>G</span></div>
+			</div>
+			<div>
+				<p><strong>Stil</strong> Wie die Band jeden Takt spielt. Dieser hier ist ein Walzer: der Bass auf dem ersten Schlag, die Gitarre auf den anderen beiden.</p>
+				<div class="bars style" aria-hidden="true" dir="ltr"><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+			</div>
+		</div>
+		<h2 id="mix">Frei kombinieren</h2>
+		<p>Jedes Raster und jeder Stil lässt sich mehrfach verwenden. In einem Song im 4/4-Takt zum Beispiel:</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Abschnitt</th><th>Raster</th><th>Stil</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>Strophe 1</td><td>Strophenraster</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Refrain</td><td>Refrainraster</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Strophe 2</td><td>Strophenraster</td><td><span translate="no">Rock</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<ul>
+			<li><strong>Ein Raster, viele Abschnitte.</strong> Beide Strophen werden über dasselbe Raster gesungen. Änderst du darin einen Akkord, spielt die Band den neuen in beiden.</li>
+			<li><strong>Ein Stil, viele Raster.</strong> Strophe und Refrain haben verschiedene Akkorde, und Folk spielt beide. Ein Stil kann jedes Raster in derselben Taktart spielen.</li>
+			<li><strong>Ein Raster, viele Stile.</strong> Die zweite Strophe hat dieselben Akkorde wie die erste und klingt in Rock anders.</li>
+			<li><strong>Ein Raster braucht keinen Text.</strong> Ein Intro oder ein Solo kann ein Raster allein sein.</li>
+		</ul>
+		<h2 id="style">Raster oder Stil ändern</h2>
+		<p>Hat dein Song noch keine Begleitung, beginne mit <a href="../practice-track/">Begleitspur hinzufügen</a>: Dabei entstehen die Raster aus den Akkorden des Songs. Dann geht es im Bereich <em>Visuell</em> des Editors weiter:</p>
+		<ul>
+			<li><strong>Der Stil des ganzen Songs.</strong> Drück unter <em>Stile</em> die Plus-Taste und wähle einen mitgelieferten Stil, einen gespeicherten oder einen aus einem anderen Song. Der erste, den du hinzufügst, wird zum Standardstil des Songs.</li>
+			<li><strong>Der Stil eines Abschnitts.</strong> Tippe auf den Namen des Stils neben der Wiedergabetaste des Abschnitts.</li>
+			<li><strong>Das Raster eines Abschnitts.</strong> Tippe auf den Stift neben dem Namen eines Abschnitts mit Text und wähle unter <em>Gespielt über</em> andere Takte.</li>
+		</ul>
+		<p>Ein Abschnitt ohne eigenen Stil spielt den Stil seines Rasters, und ein Raster ohne eigenen Stil spielt den Standardstil des Songs.</p>
+		<h2 id="more">Häufige Fragen</h2>
+		<details>
+			<summary><h4>Kann ich den Part weglassen, den ich selbst spiele?</h4></summary>
+			<p>Ja. In <em>Einstellungen → Begleitung</em> gibt es für jedes Instrument einen Schalter und eine Lautstärke.</p>
+		</details>
+		<details>
+			<summary><h4>Werden Tabulaturen und Noten auch gespielt?</h4></summary>
+			<p>Ja, an ihrer Stelle im Song, mit der Band darunter. Um eine Tabulatur wegzulassen, tippe im Editor auf den Namen des Stils daneben und ändere <em>Im Song spielen</em> in <em>Nicht im Song gespielt</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Kann ich einen eigenen Stil schreiben?</h4></summary>
+			<div class="quick">
+				<ol>
+					<li>Öffne den Bildschirm <em>Begleitung</em> und drück die Wiedergabetaste.</li>
+					<li>Tippe die Schritte jedes Instruments an, während die Band in Schleife spielt.</li>
+					<li>Öffne das Menü und wähle <em>Als neuen Stil speichern…</em>, um ihn in deinen Songs zu verwenden.</li>
+				</ol>
+				<picture>
+					<source srcset="../../../assets/screenshots/de/guide-backing-tracks-dark.webp?v=831dac89" media="(prefers-color-scheme: dark)">
+					<img src="../../../assets/screenshots/de/guide-backing-tracks-light.webp?v=cbca8244" width="720" height="1080" loading="lazy" alt="Der Bildschirm „Begleitung“: ein Schrittraster mit einer Zeile für den Bass und einer für die Gitarre.">
+				</picture>
+			</div>
+		</details>
+		<details>
+			<summary><h4>Funktionieren Begleitspuren auch in anderen Apps?</h4></summary>
+			<p>Nein, aber sie stören dort auch nicht: Die Begleitung wird in der Datei des Songs gespeichert, und andere ChordPro-Apps ignorieren sie. Wie sie geschrieben wird, steht in der <a href="../backing-format/">Referenz zum Begleitformat</a>.</p>
+		</details>
 	</main>
 
 	<footer class="site-footer">

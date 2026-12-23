@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Doprovodné stopy – Campfire</title>
-	<meta name="description" content="Pusť si v Campfire pod písně kapelu: změň její styl, vynech svůj vlastní part a piš vlastní styly.">
+	<title>Jak fungují doprovodné stopy – Campfire</title>
+	<meta name="description" content="Jak z částí, mřížek a stylů vzniká v Campfire doprovodná stopa a jak je kombinovat.">
 	<link rel="canonical" href="https://campfire-songbook.com/cs/support/backing-tracks/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="cs_CZ">
 	<meta property="og:url" content="https://campfire-songbook.com/cs/support/backing-tracks/">
-	<meta property="og:title" content="Doprovodné stopy – Campfire">
-	<meta property="og:description" content="Pusť si v Campfire pod písně kapelu: změň její styl, vynech svůj vlastní part a piš vlastní styly.">
+	<meta property="og:title" content="Jak fungují doprovodné stopy – Campfire">
+	<meta property="og:description" content="Jak z částí, mřížek a stylů vzniká v Campfire doprovodná stopa a jak je kombinovat.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
+	<link rel="stylesheet" href="../../../assets/site.css?v=69753fab">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,36 +202,77 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Podpora</a></p>
-		<h1>Doprovodné stopy</h1>
-		<p>Campfire umí pod tvými písněmi pustit kapelu, která hraje jejich vlastní akordy. Jak ji k písni přidat, ukazuje návod <a href="../practice-track/">Vytvoř si doprovod na cvičení</a>. Tato stránka je o tom, co dalšího s ní jde dělat.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/cs/tablet-song-dark.webp?v=d7742724" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/cs/tablet-song-light.webp?v=ec0e494f" width="1200" height="900" alt="Píseň na iPadu: její intro je mřížka akordů s tlačítkem přehrávání vedle názvu.">
-			</picture></div></div>
-			<figcaption>Intro je mřížka akordů, s tlačítkem přehrávání vedle názvu.</figcaption>
-		</figure>
-
-		<h2 id="style">Změň styl</h2>
-		<p>V panelu <em>Vizuálně</em> v editoru klepni na název stylu vedle tlačítka přehrávání části. Vyber jeden z 22 vestavěných stylů, svůj uložený, nebo styl z jiné písně. Každá část může mít vlastní.</p>
-
-		<h2 id="mixer">Vynech svůj vlastní part</h2>
-		<p><em>Nastavení → Doprovod</em> má přepínač a hlasitost pro každý nástroj a také odpočítání.</p>
-
-		<h2 id="tabs">Tabulatury a noty</h2>
-		<p>Hrají také, na svém místě v písni a s kapelou pod nimi. Pokud chceš tabulaturu vynechat, zvol v panelu <em>Vizuálně</em> v editoru <em>Nehraje se v písni</em>.</p>
-
-		<h2 id="backing-screen">Napiš vlastní styl</h2>
-		<p>Na obrazovce <em>Doprovod</em> klepej na kroky jednotlivých nástrojů, zatímco kapela hraje ve smyčce. <em>Uložit jako nový styl…</em> uchová styl pro tvoje písně.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/cs/tablet-backing-dark.webp?v=f2344d26" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/cs/tablet-backing-light.webp?v=6871c469" width="1200" height="900" loading="lazy" alt="Obrazovka Doprovod na iPadu: mřížka kroků s řádkem pro každý nástroj a pod ní akordy rozepsané do částí.">
-			</picture></div></div>
-			<figcaption>Styl jako mřížka kroků, nad akordy, které hraje.</figcaption>
-		</figure>
-
-		<p>Doprovod se ukládá do souboru písně a jiné aplikace pro ChordPro ho ignorují. Jak se zapisuje, popisuje <a href="../backing-format/">přehled formátu doprovodu</a>.</p>
+		<h1>Jak fungují doprovodné stopy</h1>
+		<p>Campfire umí pod tvými písněmi pustit kapelu. Doprovodná stopa má tři vrstvy:</p>
+		<div class="layers">
+			<div>
+				<p><strong>Část</strong> Slova, která zpíváš.</p>
+				<div class="bars sung" dir="ltr" translate="no"><span lang="en">Amazing</span><span lang="en">grace, how</span><span lang="en">sweet the</span><span lang="en">sound</span></div>
+			</div>
+			<div>
+				<p><strong>Mřížka</strong> Takty s akordy, na které se část zpívá.</p>
+				<div class="bars grid" dir="ltr" translate="no"><span>G</span><span>G7</span><span>C</span><span>G</span></div>
+			</div>
+			<div>
+				<p><strong>Styl</strong> Jak kapela hraje každý takt. Tohle je valčík: na první dobu basa, na další dvě kytara.</p>
+				<div class="bars style" aria-hidden="true" dir="ltr"><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+			</div>
+		</div>
+		<h2 id="mix">Kombinuj</h2>
+		<p>Každou mřížku i styl můžeš použít víckrát. Třeba v písni ve 4/4:</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Část</th><th>Mřížka</th><th>Styl</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>Sloka 1</td><td>Mřížka sloky</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Refrén</td><td>Mřížka refrénu</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Sloka 2</td><td>Mřížka sloky</td><td><span translate="no">Rock</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<ul>
+			<li><strong>Jedna mřížka, víc částí.</strong> Obě sloky se zpívají na stejnou mřížku. Změň v ní akord a kapela zahraje nový akord v obou.</li>
+			<li><strong>Jeden styl, víc mřížek.</strong> Sloka a refrén mají různé akordy a Folk zahraje obojí. Styl umí zahrát každou mřížku ve stejném taktu.</li>
+			<li><strong>Jedna mřížka, víc stylů.</strong> Druhá sloka má stejné akordy jako první, ale ve stylu Rock zní jinak.</li>
+			<li><strong>Mřížka nepotřebuje slova.</strong> Intro nebo sólo může být jen mřížka.</li>
+		</ul>
+		<h2 id="style">Změň mřížku nebo styl</h2>
+		<p>Pokud píseň ještě nemá doprovod, nejdřív <a href="../practice-track/">přidej doprovodnou stopu</a>: mřížky se vytvoří z akordů písně. Potom v panelu <em>Vizuálně</em> v editoru:</p>
+		<ul>
+			<li><strong>Styl celé písně.</strong> Pod nadpisem <em>Styly</em> stiskni tlačítko plus a vyber vestavěný styl, svůj uložený nebo styl z jiné písně. První, který přidáš, se stane výchozím stylem písně.</li>
+			<li><strong>Styl jedné části.</strong> Klepni na název stylu vedle tlačítka přehrávání části.</li>
+			<li><strong>Mřížka jedné části.</strong> Klepni na tužku vedle názvu části s textem a pod nadpisem <em>Hraje se na</em> vyber jiné takty.</li>
+		</ul>
+		<p>Část bez vlastního stylu hraje styl své mřížky a mřížka bez vlastního stylu hraje výchozí styl písně.</p>
+		<h2 id="more">Časté otázky</h2>
+		<details>
+			<summary><h4>Můžu vynechat part, který hraju?</h4></summary>
+			<p>Ano. <em>Nastavení → Doprovod</em> má přepínač a hlasitost pro každý nástroj.</p>
+		</details>
+		<details>
+			<summary><h4>Hrají i tabulatury a noty?</h4></summary>
+			<p>Ano, na svém místě v písni a s kapelou pod nimi. Pokud chceš tabulaturu vynechat, klepni v editoru na název stylu vedle ní a změň <em>Hrát v písni</em> na <em>Nehraje se v písni</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Můžu napsat vlastní styl?</h4></summary>
+			<div class="quick">
+				<ol>
+					<li>Otevři obrazovku <em>Doprovod</em> a stiskni tlačítko přehrávání.</li>
+					<li>Klepej na kroky jednotlivých nástrojů, zatímco kapela hraje ve smyčce.</li>
+					<li>Otevři nabídku a zvol <em>Uložit jako nový styl…</em>, ať ho můžeš použít ve svých písních.</li>
+				</ol>
+				<picture>
+					<source srcset="../../../assets/screenshots/cs/guide-backing-tracks-dark.webp?v=9fe77272" media="(prefers-color-scheme: dark)">
+					<img src="../../../assets/screenshots/cs/guide-backing-tracks-light.webp?v=4430b47e" width="720" height="1080" loading="lazy" alt="Obrazovka Doprovod: mřížka kroků s řádkem pro basu a řádkem pro kytaru.">
+				</picture>
+			</div>
+		</details>
+		<details>
+			<summary><h4>Fungují doprovodné stopy v jiných aplikacích?</h4></summary>
+			<p>Ne, ale nijak tam nevadí: doprovod se ukládá do souboru písně a jiné aplikace pro ChordPro ho ignorují. Jak se zapisuje, popisuje <a href="../backing-format/">přehled formátu doprovodu</a>.</p>
+		</details>
 	</main>
 
 	<footer class="site-footer">

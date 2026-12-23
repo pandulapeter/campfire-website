@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Basi di accompagnamento – Campfire</title>
-	<meta name="description" content="Fai suonare una band sotto le tue canzoni in Campfire: cambiane lo stile, escludi la tua parte e scrivi stili tuoi.">
+	<title>Come funzionano le basi di accompagnamento – Campfire</title>
+	<meta name="description" content="Come sezioni, griglie e stili formano una base di accompagnamento in Campfire, e come combinarli.">
 	<link rel="canonical" href="https://campfire-songbook.com/it/support/backing-tracks/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="it_IT">
 	<meta property="og:url" content="https://campfire-songbook.com/it/support/backing-tracks/">
-	<meta property="og:title" content="Basi di accompagnamento – Campfire">
-	<meta property="og:description" content="Fai suonare una band sotto le tue canzoni in Campfire: cambiane lo stile, escludi la tua parte e scrivi stili tuoi.">
+	<meta property="og:title" content="Come funzionano le basi di accompagnamento – Campfire">
+	<meta property="og:description" content="Come sezioni, griglie e stili formano una base di accompagnamento in Campfire, e come combinarli.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
+	<link rel="stylesheet" href="../../../assets/site.css?v=69753fab">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,36 +202,77 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Assistenza</a></p>
-		<h1>Basi di accompagnamento</h1>
-		<p>Campfire può far suonare una band sotto le tue canzoni, a partire dai loro accordi. <a href="../practice-track/">Crea una base per esercitarti</a> spiega i passaggi per aggiungerla a una canzone. Questa pagina mostra cos’altro puoi farci.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/it/tablet-song-dark.webp?v=f6245ca7" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/it/tablet-song-light.webp?v=b9e7cab3" width="1200" height="900" alt="Una canzone su un iPad: la sua intro è una griglia di accordi con un pulsante di riproduzione accanto al nome.">
-			</picture></div></div>
-			<figcaption>L’intro è una griglia di accordi, con un pulsante di riproduzione accanto al nome.</figcaption>
-		</figure>
-
-		<h2 id="style">Cambia lo stile</h2>
-		<p>Nel pannello <em>Visivo</em> dell’editor, tocca il nome dello stile accanto al pulsante di riproduzione di una sezione. Scegli uno dei 22 stili inclusi, uno che hai salvato o uno di un’altra canzone. Ogni sezione può avere il suo.</p>
-
-		<h2 id="mixer">Escludi la tua parte</h2>
-		<p><em>Impostazioni → Basi</em> ha un interruttore e un volume per ogni strumento e per il conteggio iniziale.</p>
-
-		<h2 id="tabs">Intavolature e spartiti</h2>
-		<p>Suonano anche loro, al loro posto nella canzone, con la band sotto. Per escludere un’intavolatura, scegli <em>Non suonata nella canzone</em> nel pannello <em>Visivo</em> dell’editor.</p>
-
-		<h2 id="backing-screen">Scrivi uno stile tuo</h2>
-		<p>Nella schermata <em>Basi</em>, tocca i passi di ogni strumento mentre la band suona in loop. <em>Salva come nuovo stile…</em> conserva lo stile per le tue canzoni.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/it/tablet-backing-dark.webp?v=e2c1bb85" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/it/tablet-backing-light.webp?v=e7b7ce54" width="1200" height="900" loading="lazy" alt="La schermata Basi su un iPad: una griglia di passi con una riga per ogni strumento, e sotto un giro di accordi.">
-			</picture></div></div>
-			<figcaption>Uno stile come griglia di passi, sopra il giro di accordi che suona.</figcaption>
-		</figure>
-
-		<p>Una base è salvata nel file della canzone, e le altre app ChordPro la ignorano. Il <a href="../backing-format/">riferimento del formato delle basi</a> descrive come si scrive.</p>
+		<h1>Come funzionano le basi di accompagnamento</h1>
+		<p>Campfire può far suonare una band sotto le tue canzoni. Una base di accompagnamento è fatta di tre livelli:</p>
+		<div class="layers">
+			<div>
+				<p><strong>Sezione</strong> Le parole che canti.</p>
+				<div class="bars sung" dir="ltr" translate="no"><span lang="en">Amazing</span><span lang="en">grace, how</span><span lang="en">sweet the</span><span lang="en">sound</span></div>
+			</div>
+			<div>
+				<p><strong>Griglia</strong> Le battute di accordi su cui si canta una sezione.</p>
+				<div class="bars grid" dir="ltr" translate="no"><span>G</span><span>G7</span><span>C</span><span>G</span></div>
+			</div>
+			<div>
+				<p><strong>Stile</strong> Come la band suona ogni battuta. Questo è un valzer: il basso sul primo movimento, la chitarra sugli altri due.</p>
+				<div class="bars style" aria-hidden="true" dir="ltr"><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+			</div>
+		</div>
+		<h2 id="mix">Combinali come vuoi</h2>
+		<p>Ogni griglia e ogni stile si possono usare più volte. Per esempio, in una canzone in 4/4:</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Sezione</th><th>Griglia</th><th>Stile</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>Strofa 1</td><td>Griglia della strofa</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Ritornello</td><td>Griglia del ritornello</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Strofa 2</td><td>Griglia della strofa</td><td><span translate="no">Rock</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<ul>
+			<li><strong>Una griglia, tante sezioni.</strong> Entrambe le strofe si cantano sulla stessa griglia. Cambia un accordo lì, e la band suona quello nuovo in tutte e due.</li>
+			<li><strong>Uno stile, tante griglie.</strong> La strofa e il ritornello hanno accordi diversi, e Folk li suona entrambi. Uno stile può suonare qualsiasi griglia con la stessa indicazione di tempo.</li>
+			<li><strong>Una griglia, tanti stili.</strong> La seconda strofa ha gli stessi accordi della prima, e in Rock suona diversa.</li>
+			<li><strong>Una griglia non ha bisogno di parole.</strong> Un’intro o un assolo può essere solo una griglia.</li>
+		</ul>
+		<h2 id="style">Cambia la griglia o lo stile</h2>
+		<p>Se la tua canzone non ha ancora una base, prima <a href="../practice-track/">aggiungi una base di accompagnamento</a>: le griglie nascono dagli accordi della canzone. Poi, nel pannello <em>Visivo</em> dell’editor:</p>
+		<ul>
+			<li><strong>Lo stile di tutta la canzone.</strong> Sotto <em>Stili</em>, premi il pulsante più e scegli uno stile incluso, uno che hai salvato o uno di un’altra canzone. Il primo che aggiungi diventa lo stile predefinito della canzone.</li>
+			<li><strong>Lo stile di una sezione.</strong> Tocca il nome dello stile accanto al pulsante di riproduzione della sezione.</li>
+			<li><strong>La griglia di una sezione.</strong> Tocca la matita accanto al nome di una sezione con testo, e scegli altre battute sotto <em>Suonata su</em>.</li>
+		</ul>
+		<p>Una sezione senza uno stile proprio suona quello della sua griglia, e una griglia senza stile suona quello predefinito della canzone.</p>
+		<h2 id="more">Domande frequenti</h2>
+		<details>
+			<summary><h4>Posso escludere la parte che suono io?</h4></summary>
+			<p>Sì. <em>Impostazioni → Basi</em> ha un interruttore e un volume per ogni strumento.</p>
+		</details>
+		<details>
+			<summary><h4>Suonano anche le intavolature e gli spartiti?</h4></summary>
+			<p>Sì, al loro posto nella canzone, con la band sotto. Per escludere un’intavolatura, tocca il nome dello stile accanto a essa nell’editor, e cambia <em>Suona nella canzone</em> in <em>Non suonata nella canzone</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Posso scrivere uno stile mio?</h4></summary>
+			<div class="quick">
+				<ol>
+					<li>Apri la schermata <em>Basi</em> e premi il pulsante di riproduzione.</li>
+					<li>Tocca i passi di ogni strumento mentre la band suona in loop.</li>
+					<li>Apri il menu e scegli <em>Salva come nuovo stile…</em> per usarlo nelle tue canzoni.</li>
+				</ol>
+				<picture>
+					<source srcset="../../../assets/screenshots/it/guide-backing-tracks-dark.webp?v=b1a3f417" media="(prefers-color-scheme: dark)">
+					<img src="../../../assets/screenshots/it/guide-backing-tracks-light.webp?v=d1eff638" width="720" height="1080" loading="lazy" alt="La schermata Basi: una griglia di passi con una riga per il basso e una per la chitarra.">
+				</picture>
+			</div>
+		</details>
+		<details>
+			<summary><h4>Le basi di accompagnamento funzionano in altre app?</h4></summary>
+			<p>No, ma non danno fastidio: la base è salvata nel file della canzone, e le altre app ChordPro la ignorano. Il <a href="../backing-format/">riferimento del formato delle basi</a> descrive come si scrive.</p>
+		</details>
 	</main>
 
 	<footer class="site-footer">

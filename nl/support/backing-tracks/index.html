@@ -69,8 +69,8 @@
 			if (preferred && preferred !== "en") l.replace("/" + preferred + l.pathname + l.search + l.hash);
 		}(document, location));
 	</script>
-	<title>Begeleidingstracks – Campfire</title>
-	<meta name="description" content="Laat in Campfire een band onder je nummers spelen: verander de stijl, laat je eigen partij weg en schrijf je eigen stijlen.">
+	<title>Zo werken begeleidingstracks – Campfire</title>
+	<meta name="description" content="Hoe secties, rasters en stijlen in Campfire samen een begeleidingstrack vormen, en hoe je ze combineert.">
 	<link rel="canonical" href="https://campfire-songbook.com/nl/support/backing-tracks/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-tracks/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-tracks/">
@@ -95,8 +95,8 @@
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:locale" content="nl_NL">
 	<meta property="og:url" content="https://campfire-songbook.com/nl/support/backing-tracks/">
-	<meta property="og:title" content="Begeleidingstracks – Campfire">
-	<meta property="og:description" content="Laat in Campfire een band onder je nummers spelen: verander de stijl, laat je eigen partij weg en schrijf je eigen stijlen.">
+	<meta property="og:title" content="Zo werken begeleidingstracks – Campfire">
+	<meta property="og:description" content="Hoe secties, rasters en stijlen in Campfire samen een begeleidingstrack vormen, en hoe je ze combineert.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=ebc6c3fb">
+	<link rel="stylesheet" href="../../../assets/site.css?v=69753fab">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -202,36 +202,77 @@
 
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Ondersteuning</a></p>
-		<h1>Begeleidingstracks</h1>
-		<p>Campfire kan een band onder je nummers laten spelen, op basis van hun eigen akkoorden. In <a href="../practice-track/">Een oefentrack maken</a> staat hoe je die aan een nummer toevoegt. Deze pagina gaat over wat je er nog meer mee kunt.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/nl/tablet-song-dark.webp?v=12a7e452" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/nl/tablet-song-light.webp?v=3911dd34" width="1200" height="900" alt="Een nummer op een iPad: het intro is een raster van akkoorden met een afspeelknop naast de naam.">
-			</picture></div></div>
-			<figcaption>Het intro is een raster van akkoorden, met een afspeelknop naast de naam.</figcaption>
-		</figure>
-
-		<h2 id="style">De stijl veranderen</h2>
-		<p>Tik in de weergave <em>Visueel</em> van de editor op de naam van de stijl naast de afspeelknop van een sectie. Kies een van de 22 ingebouwde stijlen, een stijl die je hebt opgeslagen of een uit een ander nummer. Elke sectie kan zijn eigen stijl hebben.</p>
-
-		<h2 id="mixer">Je eigen partij weglaten</h2>
-		<p><em>Instellingen → Begeleiding</em> heeft een schakelaar en een volume voor elk instrument, en het aftellen.</p>
-
-		<h2 id="tabs">Tabs en bladmuziek</h2>
-		<p>Ze spelen ook mee, op hun plek in het nummer, met de band eronder. Wil je een tab weglaten, kies dan <em>Niet gespeeld in het nummer</em> in de weergave <em>Visueel</em> van de editor.</p>
-
-		<h2 id="backing-screen">Een eigen stijl schrijven</h2>
-		<p>Tik op het scherm <em>Begeleiding</em> op de stappen van elk instrument terwijl de band in een lus speelt. <em>Opslaan als nieuwe stijl…</em> bewaart de stijl voor je nummers.</p>
-		<figure class="shot">
-			<div class="tablet"><div class="frame"><picture class="screen">
-				<source srcset="../../../assets/screenshots/nl/tablet-backing-dark.webp?v=b9065dfd" media="(prefers-color-scheme: dark)">
-				<img src="../../../assets/screenshots/nl/tablet-backing-light.webp?v=60e07612" width="1200" height="900" loading="lazy" alt="Het scherm Begeleiding op een iPad: een stappenraster met een rij voor elk instrument, en daaronder een akkoordenschema.">
-			</picture></div></div>
-			<figcaption>Een stijl als stappenraster, boven het akkoordenschema dat hij speelt.</figcaption>
-		</figure>
-
-		<p>Een begeleiding wordt in het bestand van het nummer opgeslagen, en andere ChordPro-apps negeren ze. De <a href="../backing-format/">naslag van het begeleidingsformaat</a> beschrijft hoe je ze schrijft.</p>
+		<h1>Zo werken begeleidingstracks</h1>
+		<p>Campfire kan een band onder je nummers laten spelen. Een begeleidingstrack bestaat uit drie lagen:</p>
+		<div class="layers">
+			<div>
+				<p><strong>Sectie</strong> De woorden die je zingt.</p>
+				<div class="bars sung" dir="ltr" translate="no"><span lang="en">Amazing</span><span lang="en">grace, how</span><span lang="en">sweet the</span><span lang="en">sound</span></div>
+			</div>
+			<div>
+				<p><strong>Raster</strong> De maten met akkoorden waarover een sectie wordt gezongen.</p>
+				<div class="bars grid" dir="ltr" translate="no"><span>G</span><span>G7</span><span>C</span><span>G</span></div>
+			</div>
+			<div>
+				<p><strong>Stijl</strong> Hoe de band elke maat speelt. Dit is een wals: de bas op de eerste tel, de gitaar op de andere twee.</p>
+				<div class="bars style" aria-hidden="true" dir="ltr"><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span><span><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+			</div>
+		</div>
+		<h2 id="mix">Combineer ze</h2>
+		<p>Je kunt elk raster en elke stijl meer dan één keer gebruiken. In een nummer in 4/4 bijvoorbeeld:</p>
+		<div class="table">
+		<table>
+			<thead>
+				<tr><th>Sectie</th><th>Raster</th><th>Stijl</th></tr>
+			</thead>
+			<tbody>
+				<tr><td>Couplet 1</td><td>Coupletraster</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Refrein</td><td>Refreinraster</td><td><span translate="no">Folk</span></td></tr>
+				<tr><td>Couplet 2</td><td>Coupletraster</td><td><span translate="no">Rock</span></td></tr>
+			</tbody>
+		</table>
+		</div>
+		<ul>
+			<li><strong>Eén raster, veel secties.</strong> Beide coupletten worden over hetzelfde raster gezongen. Verander er een akkoord in, en de band speelt het nieuwe akkoord in allebei.</li>
+			<li><strong>Eén stijl, veel rasters.</strong> Het couplet en het refrein hebben verschillende akkoorden, en Folk speelt ze allebei. Een stijl kan elk raster in dezelfde maatsoort spelen.</li>
+			<li><strong>Eén raster, veel stijlen.</strong> Het tweede couplet heeft dezelfde akkoorden als het eerste, en klinkt anders in Rock.</li>
+			<li><strong>Een raster heeft geen tekst nodig.</strong> Een intro of een solo kan uit alleen een raster bestaan.</li>
+		</ul>
+		<h2 id="style">Het raster of de stijl veranderen</h2>
+		<p>Heeft je nummer nog geen begeleiding, begin dan met <a href="../practice-track/">Een begeleidingstrack toevoegen</a>: zo ontstaan de rasters uit de akkoorden van het nummer. Daarna, in de weergave <em>Visueel</em> van de editor:</p>
+		<ul>
+			<li><strong>De stijl van het hele nummer.</strong> Druk onder <em>Stijlen</em> op de plusknop en kies een ingebouwde stijl, een stijl die je hebt opgeslagen of een uit een ander nummer. De eerste die je toevoegt, wordt de standaardstijl van het nummer.</li>
+			<li><strong>De stijl van één sectie.</strong> Tik op de naam van de stijl naast de afspeelknop van de sectie.</li>
+			<li><strong>Het raster van één sectie.</strong> Tik op het potlood naast de naam van een sectie met songtekst, en kies andere maten onder <em>Gespeeld over</em>.</li>
+		</ul>
+		<p>Een sectie zonder eigen stijl speelt de stijl van zijn raster, en een raster zonder eigen stijl speelt de standaardstijl van het nummer.</p>
+		<h2 id="more">Veelgestelde vragen</h2>
+		<details>
+			<summary><h4>Kan ik de partij weglaten die ik zelf speel?</h4></summary>
+			<p>Ja. <em>Instellingen → Begeleiding</em> heeft een schakelaar en een volume voor elk instrument.</p>
+		</details>
+		<details>
+			<summary><h4>Spelen tabs en bladmuziek ook mee?</h4></summary>
+			<p>Ja, op hun plek in het nummer, met de band eronder. Wil je een tab weglaten, tik dan in de editor op de naam van de stijl naast de tab, en verander <em>Spelen in het nummer</em> in <em>Niet gespeeld in het nummer</em>.</p>
+		</details>
+		<details>
+			<summary><h4>Kan ik zelf een stijl schrijven?</h4></summary>
+			<div class="quick">
+				<ol>
+					<li>Open het scherm <em>Begeleiding</em> en druk op de afspeelknop.</li>
+					<li>Tik op de stappen van elk instrument terwijl de band in een lus speelt.</li>
+					<li>Open het menu en kies <em>Opslaan als nieuwe stijl…</em> om hem in je nummers te gebruiken.</li>
+				</ol>
+				<picture>
+					<source srcset="../../../assets/screenshots/nl/guide-backing-tracks-dark.webp?v=10b87b13" media="(prefers-color-scheme: dark)">
+					<img src="../../../assets/screenshots/nl/guide-backing-tracks-light.webp?v=4d702fde" width="720" height="1080" loading="lazy" alt="Het scherm Begeleiding: een stappenraster met een rij voor de bas en een voor de gitaar.">
+				</picture>
+			</div>
+		</details>
+		<details>
+			<summary><h4>Werken begeleidingstracks in andere apps?</h4></summary>
+			<p>Nee, maar ze kunnen daar geen kwaad: de begeleiding wordt in het bestand van het nummer opgeslagen, en andere ChordPro-apps negeren die. De <a href="../backing-format/">naslag van het begeleidingsformaat</a> beschrijft hoe je die schrijft.</p>
+		</details>
 	</main>
 
 	<footer class="site-footer">
