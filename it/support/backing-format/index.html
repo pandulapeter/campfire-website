@@ -277,7 +277,7 @@
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_style}</code></pre>
-		<p>Ogni riga di traccia e di fill tra la riga di apertura e la riga di chiusura appartiene allo stile. Così come ogni altra riga <code>x_campfire_</code> che si trova lì, tranne una riga dello stile, over o hidden: quella di una versione successiva, conservata così com’è scritta e portata con lo stile ovunque venga spostato, copiato o rimosso. Ogni altra riga tra le due appartiene alla canzone. Uno stile lasciato aperto termina alla riga di apertura successiva, al <code>{new_song}</code> successivo o alla fine del file.</p>
+		<p>Ogni riga di traccia e di fill tra la riga di apertura e la riga di chiusura appartiene allo stile. Lo stesso vale per ogni altra riga <code>x_campfire_</code> che si trova lì, scritta da una versione successiva: viene conservata così com’è e portata con lo stile quando questo viene spostato, copiato o rimosso. Fanno eccezione le righe dello stile, over e hidden. Ogni altra riga tra le due appartiene alla canzone. Uno stile lasciato aperto termina alla riga di apertura successiva, al <code>{new_song}</code> successivo o alla fine del file.</p>
 		<p>Una canzone può contenere un numero qualsiasi di stili. Campfire li scrive in cima, dopo i dettagli della canzone, e in un file con più canzoni (<code>{new_song}</code>) in cima alla canzone che li suona, così che dividendo il file ogni canzone conservi i propri stili.</p>
 		<div class="table">
 		<table>
@@ -330,7 +330,7 @@
 				<tr><td translate="no"><code>.</code></td><td>Una pausa.</td></tr>
 				<tr><td translate="no"><code>x</code></td><td>Un colpo: il colpo di un tamburo, o l’accordo intero suonato.</td></tr>
 				<tr><td translate="no"><code>X</code></td><td>Un colpo accentato.</td></tr>
-				<tr><td translate="no"><code>R</code></td><td>La nota più grave dell’accordo: la fondamentale, o il basso di un accordo con basso alternato.</td></tr>
+				<tr><td translate="no"><code>R</code></td><td>La nota più grave dell’accordo: la fondamentale o, in un accordo come C/G, il basso scritto dopo la barra.</td></tr>
 				<tr><td translate="no"><code>2</code> <code>3</code> <code>4</code> <code>5</code> <code>6</code> <code>7</code></td><td>La seconda, la terza, la quarta, la quinta, la sesta o la settima dell’accordo (vedi <a href="#notes">Quale nota suona un passo</a>).</td></tr>
 				<tr><td translate="no"><code>8</code></td><td>La fondamentale un’ottava sopra.</td></tr>
 				<tr><td translate="no"><code>-</code></td><td>Il suono precedente dura anche per questo passo, oltre la stanghetta quando una battuta inizia con esso (vedi <a href="#holds">Tenute oltre la stanghetta</a>). Dopo una pausa, una pausa.</td></tr>
@@ -369,7 +369,7 @@
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>Dentro una strofa o un ritornello, questa riga indica la griglia su cui viene suonata la sezione: la base suona le battute di quella griglia al posto della sezione. Una riga dello stile subito dopo indica lo stile proprio della sezione.</p>
+		<p>Dentro una strofa o un ritornello, questa riga indica la griglia su cui viene suonata la sezione: la base suona le battute di quella griglia nel punto in cui si trova la sezione. Una riga dello stile subito dopo indica lo stile proprio della sezione.</p>
 		<div class="table">
 		<table>
 			<thead>
