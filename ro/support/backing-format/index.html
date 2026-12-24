@@ -265,8 +265,8 @@
 		<ul>
 			<li>În antet sau între secțiuni, numește stilul cântecului.</li>
 			<li>În interiorul unei grile, al unei strofe sau al unui refren, numește stilul acelei secțiuni.</li>
-			<li>În interiorul unei tabulaturi, numește stilul pe care trupa o cântă sub tabulatură, în locul celui al cântecului; <code>none</code> lasă tabulatura să cânte singură.</li>
-			<li>În interiorul unei melodii ABC, scris ca primul rând după rândul ei de început, numește stilul pe care trupa o cântă sub simbolurile de acord ale melodiei, cu melodia deasupra.</li>
+			<li>În interiorul unei tabulaturi, numește stilul pe care trupa îl cântă sub tabulatură, în locul celui al cântecului; <code>none</code> lasă tabulatura să cânte singură.</li>
+			<li>În interiorul unei melodii ABC, scris ca primul rând după rândul ei de început, numește stilul pe care trupa îl cântă sub simbolurile de acord ale melodiei, cu melodia deasupra.</li>
 			<li>După <a href="#over">rândul over</a> care precedă o secțiune, numește stilul acelei secțiuni, la orice distanță, până se deschide secțiunea. Așa primește un stil propriu un paragraf fără bloc propriu.</li>
 		</ul>
 		<p>O grilă fără rând de stil cântă stilul cântecului, iar o strofă sau un refren fără un astfel de rând îl cântă pe cel al grilei sale. <code>{x_campfire_style: none}</code> nu numește niciun stil: măsurile secțiunii trec în liniște.</p>
@@ -335,7 +335,7 @@
 				<tr><td translate="no"><code>8</code></td><td>Fundamentala cu o octavă mai sus.</td></tr>
 				<tr><td translate="no"><code>-</code></td><td>Sunetul dinainte durează și pe acest pas, peste bara de măsură acolo unde o măsură începe cu el (vezi <a href="#holds">Prelungiri peste bara de măsură</a>). După o pauză, o pauză.</td></tr>
 				<tr><td translate="no"><code>~</code></td><td>Acordul întreg, ținut până la următorul pas care sună sau până la sfârșitul măsurii, și mai departe pe <code>-</code> de la începutul măsurii următoare.</td></tr>
-				<tr><td translate="no"><code>u</code></td><td>O lovitură în sus: acordul întreg lovit în sus, mai încet.</td></tr>
+				<tr><td translate="no"><code>u</code></td><td>O lovitură în sus: acordul întreg lovit în sus, mai slab.</td></tr>
 				<tr><td translate="no"><code>m</code></td><td>O lovitură înăbușită: un sunet sec, scurt și încet.</td></tr>
 			</tbody>
 		</table>
@@ -361,7 +361,7 @@
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
-		<p>O grilă care conține acest rând nu e nici afișată, nici cântată în locul ei, ci doar acolo unde acompaniază o secțiune. O strofă sau un refren care nu numește nicio grilă e acompaniat de grila ascunsă care îi poartă eticheta: <code>{start_of_verse}</code> găsește grila ascunsă cu eticheta <code>Verse</code>.</p>
+		<p>O grilă care conține acest rând nu e nici afișată, nici cântată la locul ei, ci doar acolo unde acompaniază o secțiune. O strofă sau un refren care nu numește nicio grilă e acompaniat de grila ascunsă care îi poartă eticheta: <code>{start_of_verse}</code> găsește grila ascunsă cu eticheta <code>Verse</code>.</p>
 		<p>Campfire scrie rândul fără valoare. Orice valoare ascunde și ea grila, inclusiv <code>false</code>: scoate rândul ca s-o afișezi.</p>
 
 		<h2 id="over">Acompaniată de o grilă</h2>
@@ -369,7 +369,7 @@
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>În interiorul unei strofe sau al unui refren, acest rând numește grila care acompaniază secțiunea: acompaniamentul cântă măsurile acelei grile în locul secțiunii. Un rând de stil aflat imediat după el numește stilul propriu al secțiunii.</p>
+		<p>În interiorul unei strofe sau al unui refren, acest rând numește grila care acompaniază secțiunea: acompaniamentul cântă măsurile acelei grile acolo unde se află secțiunea. Un rând de stil aflat imediat după el numește stilul propriu al secțiunii.</p>
 		<div class="table">
 		<table>
 			<thead>
