@@ -173,7 +173,10 @@ fades its line in. A channel the file does not name, or a file that does not arr
 keeps its room while hidden, so the buttons never change size; without JavaScript no version shows.
 
 The same workflow also writes files under `latest/<platform>/` (`latest/android/5.8.1.json`, …), which the apps ask for at most
-once a day to learn whether they are current. Those requests, with the web app's first check of each day for its current
+once a day to learn whether they are current. Each holds the version to offer and the oldest operating system it
+installs on (`{"version": "6.4.0", "minimumOs": "16.0"}`, no `minimumOs` for Linux), which an app compares with its own
+before offering it. A version whose operating systems the newest one no longer supports is told of the last release that
+still does. Those requests, with the web app's first check of each day for its current
 build, are counted, in daily totals, as the devices using the app. The site must never ask for
 any of them: `/latest/versions.json` is the only file under `latest/` it may request.
 
