@@ -345,7 +345,7 @@
 		<p>Todo passo, exceto <code>R</code>, é contado para cima a partir da própria fundamental do acorde, dentro da oitava acima dela, então <code>R 2 3 4 5 6 7 8</code> sobe. Um passo toca a nota do próprio acorde nesse grau: uma nona é a sua segunda, uma décima primeira a sua quarta e uma décima terceira a sua sexta. Quando o acorde não tem essa nota:</p>
 		<ul>
 			<li><code>3</code> e <code>5</code> tocam o que <code>R</code> toca, e <code>7</code> toca a fundamental uma oitava acima.</li>
-			<li><code>2</code>, <code>4</code> e <code>6</code> tocam a nota que a qualidade do acorde torna mais provável, nunca a fundamental: em C, elas tocam D, F e A; em Am, B, D e F; em G7, A, C e E; em Bdim, C, E e G.</li>
+			<li><code>2</code>, <code>4</code> e <code>6</code> tocam a nota que a qualidade do acorde torna mais provável, nunca a fundamental: em C, tocam D, F e A; em Am, tocam B, D e F; em G7, tocam A, C e E; em Bdim, tocam C, E e G.</li>
 		</ul>
 		<p>Um passo nunca olha a tonalidade da música, então um estilo toca as mesmas notas no mesmo acorde em todas as músicas. Um baixo toca primeiro a fundamental de cada acorde novo, seja qual for a nota que o passo indica.</p>
 		<h3 id="holds">Sustentações através da barra de compasso</h3>
@@ -369,7 +369,7 @@
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>Dentro de uma estrofe ou de um refrão, esta linha indica a grade sobre a qual a seção é tocada: a base toca os compassos dessa grade no lugar da seção. Uma linha de estilo logo depois dela indica o estilo próprio da seção.</p>
+		<p>Dentro de uma estrofe ou de um refrão, esta linha indica a grade sobre a qual a seção é tocada: a base toca os compassos dessa grade no ponto da música em que está a seção. Uma linha de estilo logo depois dela indica o estilo próprio da seção.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -385,7 +385,7 @@
 			<li><code>{x_campfire_over: none}</code> deixa a seção sem base.</li>
 			<li>Os acordes sobre a letra não tocam nada por si: eles se acendem à medida que os acordes da grade são ouvidos.</li>
 		</ul>
-		<p>Quando nenhuma grade tem o rótulo e o rótulo próprio de uma tablatura é esse (<code>{start_of_tab: Riff}</code>), a seção é tocada sobre essa tablatura: as notas dela soam sob a letra, no estilo da seção ou, sem ele, no da própria tablatura. Um rótulo sozinho, sem linha over, nunca liga uma tablatura.</p>
+		<p>Quando nenhuma grade tem o rótulo e o rótulo próprio de uma tablatura é esse (<code>{start_of_tab: Riff}</code>), a seção é tocada sobre essa tablatura: as notas dela soam sob a letra, no estilo da seção ou, sem ele, no da própria tablatura. Um rótulo sozinho, sem linha over, nunca associa uma tablatura à seção.</p>
 
 		<h2 id="tab">Tablaturas</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
