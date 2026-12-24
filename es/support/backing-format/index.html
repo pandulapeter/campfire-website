@@ -296,8 +296,8 @@
 		<h3 id="step">El paso del estilo</h3>
 		<p>El paso del estilo es la celda más fina sobre la que se dibujan sus pistas: negras, corcheas, tresillos o semicorcheas, según en qué se dividan los compases de la mayoría de sus pistas, y la más gruesa en caso de empate. Solo cuentan las pistas de instrumentos que Campfire toca, con todos sus pasos legibles.</p>
 		<h3 id="swing">Swing</h3>
-		<p>El swing retrasa los contratiempos. Contando desde el inicio del compás, la primera de cada dos subdivisiones se alarga <code>swing</code> veces un tercio de subdivisión, y la segunda se acorta lo mismo, y cada sonido dentro de ellas se desplaza en proporción. Con <code>swing="1"</code>, el contratiempo cae donde cae la última nota de un tresillo, y un tiempo fuerte nunca se mueve.</p>
-		<p>La subdivisión que se swinguea es el paso del estilo, duplicado mientras ningún paso tocado por las propias pistas del estilo caiga en uno de sus contratiempos, y nunca más largo que medio tiempo: unas semicorcheas con todas sus notas en corcheas swinguean sus corcheas. Los fills nunca lo deciden, pero se swinguean con él. Donde un tiempo contiene tres pasos, nada se swinguea.</p>
+		<p>El swing retrasa los contratiempos. Contando desde el inicio del compás, la primera de cada dos subdivisiones se alarga <code>swing</code> veces un tercio de subdivisión, y la segunda se acorta lo mismo, y cada sonido dentro de ellas se desplaza en proporción. Con <code>swing="1"</code>, el contratiempo cae donde cae la última nota de un tresillo, y lo que cae en el pulso nunca se mueve.</p>
+		<p>La subdivisión que se swinguea es el paso del estilo, duplicado mientras ningún paso tocado por las propias pistas del estilo caiga en uno de sus contratiempos, y nunca más largo que medio pulso: unas semicorcheas con todas sus notas en corcheas swinguean sus corcheas. Los fills nunca lo deciden, pero se swinguean con él. Donde un pulso contiene tres pasos, nada se swinguea.</p>
 
 		<h2 id="track">Pistas</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
