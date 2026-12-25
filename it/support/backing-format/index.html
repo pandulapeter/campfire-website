@@ -297,7 +297,7 @@
 		<p>Il passo dello stile è la cella più fine su cui sono disegnate le sue tracce: semiminime, crome, terzine o semicrome, a seconda di come si dividono le battute della maggior parte delle sue tracce, la più grossa in caso di parità. Contano solo le tracce degli strumenti che Campfire suona, con tutti i passi leggibili.</p>
 		<h3 id="swing">Swing</h3>
 		<p>Lo swing ritarda i levare. Contando dall’inizio della battuta, la prima di ogni due suddivisioni viene allungata di <code>swing</code> volte un terzo di suddivisione, e la seconda accorciata di altrettanto, e ogni suono al loro interno si sposta in proporzione. Con <code>swing="1"</code> il levare cade dove cade l’ultima nota di una terzina, e un battere non si sposta mai.</p>
-		<p>La suddivisione swingata è il passo dello stile, raddoppiato finché nessun passo suonato dalle tracce dello stile stesso cade su un suo levare, e mai più lungo di mezzo movimento: semicrome con tutte le note su crome swingano le loro crome. I fill non lo decidono mai, ma vengono swingati insieme. Dove un movimento contiene tre passi, non swinga nulla.</p>
+		<p>La suddivisione swingata è il passo dello stile, raddoppiato fintanto che nessun passo suonato dalle tracce dello stile stesso cade su un suo levare, e mai più lungo di mezzo movimento: uno stile a semicrome in cui tutte le note cadono su crome swinga le crome. I fill non la determinano mai, ma vengono swingati insieme al resto. Dove un movimento contiene tre passi, non swinga nulla.</p>
 
 		<h2 id="track">Tracce</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
@@ -393,7 +393,7 @@
 e|-----0-----0---|
 B|---1-----1-----|
 {end_of_tab}</code></pre>
-		<p>Un’intavolatura suona una volta al suo posto nella canzone, con le note come sono scritte, sul proprio strumento e nella propria accordatura. Questa riga, ovunque dentro l’intavolatura, la lascia fuori dall’ordine della canzone: allora suona solo da sola. Una battuta le cui colonne non dicono quando cadono le note non suona nessuna nota, ma conserva la sua durata e i suoi accordi. Un’intavolatura scritta per uno strumento (<code>{start_of_tab-bass}</code>) suona solo per chi suona quello strumento.</p>
+		<p>Un’intavolatura suona una volta al suo posto nella canzone, con le note come sono scritte, sul proprio strumento e nella propria accordatura. Questa riga, ovunque dentro l’intavolatura, la lascia fuori dall’ordine della canzone: in quel caso si sente solo quando la si riproduce da sola. Una battuta le cui colonne non dicono quando cadono le note non suona nessuna nota, ma conserva la sua durata e i suoi accordi. Un’intavolatura scritta per uno strumento (<code>{start_of_tab-bass}</code>) suona solo per chi suona quello strumento.</p>
 		<div class="table">
 		<table>
 			<thead>
