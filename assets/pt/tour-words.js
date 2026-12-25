@@ -143,12 +143,12 @@ CAMPFIRE.ui = {
 	"setlists_move_up": "Mover para cima",
 	"setlists_move_down": "Mover para baixo",
 	"setlists_remove_song": "Remover do repertório",
-	"backing_section_times": "Vezes tocada",
+	"backing_section_times": "Vezes que toca",
 	"backing_sung_suggestion": {
 		"one": "%1$d seção tem os acordes de %2$s",
 		"other": "%1$d seções têm os acordes de %2$s"
 	},
-	"backing_sung_suggestion_action": "Tocá-las sobre %1$s",
+	"backing_sung_suggestion_action": "Tocar sobre %1$s",
 	"style_plays_in": "Toca em %1$s",
 	"print_font_size": "%1$d pt",
 	"print_margin": "%1$d mm"

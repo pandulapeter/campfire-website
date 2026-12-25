@@ -121,7 +121,7 @@ CAMPFIRE.ui = {
 	"song_editor_section_abc": "תווים",
 	"backing_style_automatic": "אוטומטי",
 	"song_editor_section_tab": "טאב",
-	"style_play": "לנגן את הסגנון הזה בלולאה",
+	"style_play": "לנגן את הסגנון הזה בלופ",
 	"backing_songs_style_automatic_note": "לשיר אין סגנון ברירת מחדל, ולכן קטעים ללא סגנון משלהם מנגנים את הסגנון האוטומטי.",
 	"backing_new_style": "סגנון חדש",
 	"backing_chart_replace": "החלפה…",
@@ -150,7 +150,7 @@ CAMPFIRE.ui = {
 		"two": "בשני קטעים האקורדים זהים לאלה של %2$s",
 		"other": "ב־%1$d קטעים האקורדים זהים לאלה של %2$s"
 	},
-	"backing_sung_suggestion_action": "לנגן אותם על %1$s",
+	"backing_sung_suggestion_action": "לנגן על %1$s",
 	"style_plays_in": "נשמע בקטעים: %1$s",
 	"print_font_size": "%1$d נק׳",
 	"print_margin": "%1$d מ״מ"

@@ -40,7 +40,7 @@ CAMPFIRE.ui = {
 	"instrument_guitar": "Гітара",
 	"instrument_bass": "Бас-гітара",
 	"instrument_ukulele": "Укулеле",
-	"instrument_tuning_standard": "Стандарт",
+	"instrument_tuning_standard": "Стандартний",
 	"metronome_sound_hi_hat": "Хай-хет",
 	"backing_organ": "Орган",
 	"song_details_section_abc": "Ноти",
@@ -151,7 +151,7 @@ CAMPFIRE.ui = {
 		"few": "%1$d частини мають ті самі акорди, що й %2$s",
 		"other": "%1$d частин мають ті самі акорди, що й %2$s"
 	},
-	"backing_sung_suggestion_action": "Виконувати їх під: %1$s",
+	"backing_sung_suggestion_action": "Виконувати під: %1$s",
 	"style_plays_in": "Звучить у частинах: %1$s",
 	"print_font_size": "%1$d пт",
 	"print_margin": "%1$d мм"

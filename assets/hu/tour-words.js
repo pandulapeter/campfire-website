@@ -11,7 +11,7 @@ CAMPFIRE.ui = {
 	"import_files": "Fájlok importálása",
 	"import_preview_import": "Importálás",
 	"songs_paste_from_clipboard": "Beillesztés a vágólapról",
-	"song_details_dock_key_short": "Hn. %1$s",
+	"song_details_dock_key_short": "%1$s hangnem",
 	"song_details_tempo": "%1$s BPM",
 	"song_details_text_size": "Szövegméret",
 	"backing_view_text": "Szöveg",
@@ -149,7 +149,7 @@ CAMPFIRE.ui = {
 		"other": "%1$d rész a(z) %2$s akkordjaira épül"
 	},
 	"backing_sung_suggestion_action": "Kíséret ezzel: %1$s",
-	"style_plays_in": "Ezekben szól: %1$s",
+	"style_plays_in": "Itt szól: %1$s",
 	"print_font_size": "%1$d pt",
 	"print_margin": "%1$d mm"
 };

@@ -75,8 +75,8 @@ CAMPFIRE.ui = {
 	"songs_artist_and_title": "%1$s - %2$s",
 	"print_format_link_description": "Aanbevolen voor huidige en toekomstige Campfire-gebruikers",
 	"print_format_chordpro": "ChordPro",
-	"print_format_chordpro_description": "Standaard bestandsformaat dat werkt met de meeste songbook-apps",
-	"print_format_pdf_description": "Het best om te printen, en voor iedereen zonder songbook-app",
+	"print_format_chordpro_description": "Standaard bestandsformaat dat werkt met de meeste songboek-apps",
+	"print_format_pdf_description": "Het best om te printen, en voor iedereen zonder songboek-app",
 	"share_not_shared_song": "Iedereen met de link kan dit nummer direct in Campfire openen, of in een browser zonder iets te installeren. Je wijzigingen bereiken iedereen die de link volgt, terwijl al geïmporteerde kopieën blijven zoals ze zijn.",
 	"share_creating": "Link maken…",
 	"share_shared_on": "Gedeeld op %1$s",
@@ -148,7 +148,7 @@ CAMPFIRE.ui = {
 		"one": "%1$d sectie heeft de akkoorden van %2$s",
 		"other": "%1$d secties hebben de akkoorden van %2$s"
 	},
-	"backing_sung_suggestion_action": "Speel ze over %1$s",
+	"backing_sung_suggestion_action": "Over %1$s spelen",
 	"style_plays_in": "Speelt in %1$s",
 	"print_font_size": "%1$d pt",
 	"print_margin": "%1$d mm"

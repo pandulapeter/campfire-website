@@ -151,7 +151,7 @@ CAMPFIRE.ui = {
 		"few": "%1$d secțiuni au acordurile din %2$s",
 		"other": "%1$d de secțiuni au acordurile din %2$s"
 	},
-	"backing_sung_suggestion_action": "Cântă-le peste %1$s",
+	"backing_sung_suggestion_action": "Acompaniază cu %1$s",
 	"style_plays_in": "Se aude în %1$s",
 	"print_font_size": "%1$d pt",
 	"print_margin": "%1$d mm"

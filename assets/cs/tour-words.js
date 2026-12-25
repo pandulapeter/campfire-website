@@ -28,7 +28,7 @@ CAMPFIRE.ui = {
 	"backing_style": "Styl doprovodu",
 	"backing_styles": "Styly",
 	"backing_chart": "Akordy",
-	"backing_pad": "Plocha",
+	"backing_pad": "Pad",
 	"backing_keys": "Klávesy",
 	"scales_chords": "Akordy v této stupnici",
 	"scales_relative_minor": "Paralelní moll: %1$s",
@@ -40,7 +40,7 @@ CAMPFIRE.ui = {
 	"instrument_guitar": "Kytara",
 	"instrument_bass": "Baskytara",
 	"instrument_ukulele": "Ukulele",
-	"instrument_tuning_standard": "Standard",
+	"instrument_tuning_standard": "Standardní",
 	"metronome_sound_hi_hat": "Hi-hat",
 	"backing_organ": "Varhany",
 	"song_details_section_abc": "Noty",
@@ -151,7 +151,7 @@ CAMPFIRE.ui = {
 		"few": "%1$d části mají akordy mřížky %2$s",
 		"other": "%1$d částí má akordy mřížky %2$s"
 	},
-	"backing_sung_suggestion_action": "Zahrát je na %1$s",
+	"backing_sung_suggestion_action": "Hrát na mřížku %1$s",
 	"style_plays_in": "Zní v částech: %1$s",
 	"print_font_size": "%1$d pt",
 	"print_margin": "%1$d mm"

@@ -42,7 +42,7 @@ CAMPFIRE.ui = {
 	"instrument_ukulele": "Γιουκαλίλι",
 	"instrument_tuning_standard": "Κανονικό",
 	"metronome_sound_hi_hat": "Hi-hat",
-	"backing_organ": "Όργανο",
+	"backing_organ": "Hammond",
 	"song_details_section_abc": "Παρτιτούρα",
 	"song_details_section_tab": "Ταμπλατούρα",
 	"song_editor_section_intro": "Εισαγωγή",
@@ -148,7 +148,7 @@ CAMPFIRE.ui = {
 		"one": "%1$d μέρος έχει τις ίδιες συγχορδίες με: %2$s",
 		"other": "%1$d μέρη έχουν τις ίδιες συγχορδίες με: %2$s"
 	},
-	"backing_sung_suggestion_action": "Παίξε τα πάνω σε %1$s",
+	"backing_sung_suggestion_action": "Παίξιμο πάνω σε: %1$s",
 	"style_plays_in": "Παίζει σε: %1$s",
 	"print_font_size": "%1$d pt",
 	"print_margin": "%1$d mm"

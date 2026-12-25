@@ -148,7 +148,7 @@ CAMPFIRE.ui = {
 		"one": "%1$d sección tiene los acordes de %2$s",
 		"other": "%1$d secciones tienen los acordes de %2$s"
 	},
-	"backing_sung_suggestion_action": "Tocarlas sobre %1$s",
+	"backing_sung_suggestion_action": "Tocar sobre %1$s",
 	"style_plays_in": "Suena en %1$s",
 	"print_font_size": "%1$d pt",
 	"print_margin": "%1$d mm"
@@ -182,8 +182,8 @@ CAMPFIRE.scaleNames = {
 	"hungarian_major": "húngara mayor",
 	"neapolitan_major": "napolitana mayor",
 	"leading_whole_tone": "de tonos enteros con sensible",
-	"lydian_minor": "lidia menor",
-	"major_locrian": "locria mayor",
+	"lydian_minor": "lidio menor",
+	"major_locrian": "locrio mayor",
 	"neapolitan_minor": "napolitana menor",
 	"major_pentatonic": "pentatónica mayor",
 	"minor_pentatonic": "pentatónica menor",

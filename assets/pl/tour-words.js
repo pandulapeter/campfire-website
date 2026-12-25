@@ -151,7 +151,7 @@ CAMPFIRE.ui = {
 		"few": "%1$d sekcje mają te same akordy co %2$s",
 		"other": "%1$d sekcji ma te same akordy co %2$s"
 	},
-	"backing_sung_suggestion_action": "Zagraj je na: %1$s",
+	"backing_sung_suggestion_action": "Zagraj na tle: %1$s",
 	"style_plays_in": "Grany w sekcjach: %1$s",
 	"print_font_size": "%1$d pt",
 	"print_margin": "%1$d mm"
@@ -179,7 +179,7 @@ CAMPFIRE.scaleNames = {
 	"locrian_natural_2": "lokrycka ♮2",
 	"altered": "alterowana",
 	"harmonic_major": "dur harmoniczny",
-	"double_harmonic": "podwójna harmoniczna",
+	"double_harmonic": "podwójnie harmoniczna",
 	"hungarian_minor": "węgierska molowa",
 	"oriental": "orientalna",
 	"hungarian_major": "węgierska durowa",

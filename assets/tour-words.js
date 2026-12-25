@@ -148,7 +148,7 @@ CAMPFIRE.ui = {
 		"one": "%1$d section has %2$s’s chords",
 		"other": "%1$d sections have %2$s’s chords"
 	},
-	"backing_sung_suggestion_action": "Play them over %1$s",
+	"backing_sung_suggestion_action": "Play over %1$s",
 	"style_plays_in": "Plays in %1$s",
 	"print_font_size": "%1$d pt",
 	"print_margin": "%1$d mm"

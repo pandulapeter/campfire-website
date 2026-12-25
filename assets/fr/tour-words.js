@@ -79,7 +79,7 @@ CAMPFIRE.ui = {
 	"print_format_pdf_description": "Idéal pour imprimer, et pour qui n'a pas d'app de recueil de chansons",
 	"share_not_shared_song": "Toute personne disposant du lien peut ouvrir cette chanson directement dans Campfire, ou dans un navigateur sans rien installer. Tes modifications parviennent à tous ceux qui suivent le lien, tandis que les copies déjà importées restent telles quelles.",
 	"share_creating": "Création du lien…",
-	"share_shared_on": "Partagé le %1$s",
+	"share_shared_on": "Partagée le %1$s",
 	"share_save_qr_code": "Enregistrer le code QR",
 	"share_stop": "Arrêter le partage",
 	"backing_steps_triplets": "Triolets",
@@ -146,10 +146,10 @@ CAMPFIRE.ui = {
 	"setlists_remove_song": "Retirer de la setlist",
 	"backing_section_times": "Nombre de fois jouée",
 	"backing_sung_suggestion": {
-		"one": "%1$d section a les accords de %2$s",
-		"other": "%1$d sections ont les accords de %2$s"
+		"one": "%1$d section a les accords de « %2$s »",
+		"other": "%1$d sections ont les accords de « %2$s »"
 	},
-	"backing_sung_suggestion_action": "Les jouer sur %1$s",
+	"backing_sung_suggestion_action": "Jouer sur « %1$s »",
 	"style_plays_in": "Joué dans %1$s",
 	"print_font_size": "%1$d pt",
 	"print_margin": "%1$d mm"

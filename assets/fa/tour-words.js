@@ -148,7 +148,7 @@ CAMPFIRE.ui = {
 		"one": "%1$d بخش آکوردهای %2$s را دارد",
 		"other": "%1$d بخش آکوردهای %2$s را دارند"
 	},
-	"backing_sung_suggestion_action": "نواختنشان روی %1$s",
+	"backing_sung_suggestion_action": "نواختن روی %1$s",
 	"style_plays_in": "در %1$s نواخته می‌شود",
 	"print_font_size": "⁦%1$d pt⁩",
 	"print_margin": "%1$d میلی‌متر"

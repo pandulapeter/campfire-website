@@ -70,7 +70,7 @@
 		}(document, location));
 	</script>
 	<title>Kíséretformátum – Campfire</title>
-	<meta name="description" content="Azoknak a ChordPro-direktíváknak a referenciája, amelyekkel a Campfire egy dal kísérősávját leírja: stílusok, sávok, lépések, átvezetések és rácsok által kísért szakaszok.">
+	<meta name="description" content="Azoknak a ChordPro-direktíváknak a referenciája, amelyekkel a Campfire egy dal kísérősávját leírja: stílusok, sávok, lépések, átvezetések és rácsok által kísért részek.">
 	<link rel="canonical" href="https://campfire-songbook.com/hu/support/backing-format/">
 	<link rel="alternate" hreflang="en" href="https://campfire-songbook.com/support/backing-format/">
 	<link rel="alternate" hreflang="cs" href="https://campfire-songbook.com/cs/support/backing-format/">
@@ -96,7 +96,7 @@
 	<meta property="og:locale" content="hu_HU">
 	<meta property="og:url" content="https://campfire-songbook.com/hu/support/backing-format/">
 	<meta property="og:title" content="Kíséretformátum – Campfire">
-	<meta property="og:description" content="Azoknak a ChordPro-direktíváknak a referenciája, amelyekkel a Campfire egy dal kísérősávját leírja: stílusok, sávok, lépések, átvezetések és rácsok által kísért szakaszok.">
+	<meta property="og:description" content="Azoknak a ChordPro-direktíváknak a referenciája, amelyekkel a Campfire egy dal kísérősávját leírja: stílusok, sávok, lépések, átvezetések és rácsok által kísért részek.">
 	<meta property="og:image" content="https://campfire-songbook.com/assets/og-image.jpg?v=f202fbfe">
 	<meta property="og:image:width" content="1200">
 	<meta property="og:image:height" content="630">
@@ -245,10 +245,10 @@
 				<tr><th>Direktíva</th><th>Mit csinál</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><a href="#style"><code>x_campfire_style</code></a></td><td>Megnevezi azt a stílust, amelyet a dal vagy egy szakasz játszik.</td></tr>
+				<tr><td translate="no"><a href="#style"><code>x_campfire_style</code></a></td><td>Megnevezi azt a stílust, amelyet a dal vagy egy része játszik.</td></tr>
 				<tr><td translate="no"><a href="#start-of-style"><code>x_campfire_start_of_style</code></a><br><code>x_campfire_end_of_style</code></td><td>Megnyit és lezár egy stílust: a nevét, az ütemmutatóját és a swingjét.</td></tr>
 				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Egy hangszer mintája egy stílusban.</td></tr>
-				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Amit egy sáv egy szakasz utolsó ütemében játszik.</td></tr>
+				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Amit egy sáv egy rész utolsó ütemében játszik.</td></tr>
 				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Nem engedi megjelenni a rácsot az oldalon, így az csak dalszöveg alatt szól.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Megnevezi azt a rácsot, amelynek ütemei egy versszakot vagy refrént kísérnek.</td></tr>
 				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Kihagy egy tabulatúrát a dal sorrendjéből.</td></tr>
@@ -263,15 +263,15 @@
 		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
 		<p>A név egy ugyanabban a fájlban leírt stílus neve, vagy egy <a href="#built-in-styles">beépített stílus</a> azonosítója, például <code>boom-chuck</code>. Az, hogy a sor hol áll, eldönti, mi játssza:</p>
 		<ul>
-			<li>A fejlécben vagy szakaszok között a dal stílusát nevezi meg.</li>
-			<li>Egy rácson, versszakon vagy refrénen belül annak a szakasznak a stílusát nevezi meg.</li>
+			<li>A fejlécben vagy részek között a dal stílusát nevezi meg.</li>
+			<li>Egy rácson, versszakon vagy refrénen belül annak a résznek a stílusát nevezi meg.</li>
 			<li>Egy tabulatúrán belül azt a stílust nevezi meg, amelyet a zenekar a tabulatúra alatt játszik a dal stílusa helyett; a <code>none</code> egyedül hagyja szólni a tabulatúrát.</li>
 			<li>Egy ABC-dallamon belül, a kezdősora utáni első sorként írva azt a stílust nevezi meg, amelyet a zenekar a dallam akkordjelei alatt játszik, fölötte a dallammal.</li>
-			<li>Egy szakasz előtt álló <a href="#over">over sor</a> után annak a szakasznak a stílusát nevezi meg, bármilyen távolságban, amíg a szakasz el nem kezdődik. Így kap stílust egy olyan bekezdés is, amelynek nincs saját blokkja.</li>
+			<li>Egy rész előtt álló <a href="#over">over sor</a> után annak a résznek a stílusát nevezi meg, bármilyen távolságban, amíg a rész el nem kezdődik. Így kap stílust egy olyan bekezdés is, amelynek nincs saját blokkja.</li>
 		</ul>
-		<p>Az a rács, amelyben nincs stílussor, a dal stílusát játssza, az a versszak vagy refrén pedig, amelyben nincs, a rácsáét. A <code>{x_campfire_style: none}</code> nem nevez meg stílust: a szakasz ütemei csendben telnek el.</p>
+		<p>Az a rács, amelyben nincs stílussor, a dal stílusát játssza, az a versszak vagy refrén pedig, amelyben nincs, a rácsáét. A <code>{x_campfire_style: none}</code> nem nevez meg stílust: a rész ütemei csendben telnek el.</p>
 		<h3 id="resolving">Melyik stílus szól</h3>
-		<p>Egy szakasz az alábbi stílusok közül az elsőt játssza, amely meg tud szólalni: a sajátját, annak a rácsnak a stílusát, amely kíséri, és a dalét. Egy név a fájl saját, ilyen nevű stílusát találja meg, ennek híján az ilyen azonosítójú beépített stílust. Az a név, amely egyiket sem találja, a szakaszétól eltérő ütemmutatóra írt stílus, és az, amelynek <code>requires</code> attribútuma a program számára ismeretlen funkciót nevez meg, kimarad, és a következő jön. Ha egy sem marad, az ütemmutató automatikus stílusa szól.</p>
+		<p>Egy rész az alábbi stílusok közül az elsőt játssza, amely meg tud szólalni: a sajátját, annak a rácsnak a stílusát, amely kíséri, és a dalét. Egy név a fájl saját, ilyen nevű stílusát találja meg, ennek híján az ilyen azonosítójú beépített stílust. Az a név, amely egyiket sem találja, a rész ütemmutatójától eltérő ütemmutatóra írt stílus, és az, amelynek <code>requires</code> attribútuma a program számára ismeretlen funkciót nevez meg, kimarad, és a következő jön. Ha egy sem marad, az ütemmutató automatikus stílusa szól.</p>
 
 		<h2 id="start-of-style">Egy stílus</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
@@ -354,14 +354,14 @@
 
 		<h2 id="fill">Átvezetések</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
-		<p>Az átvezetés ugyanúgy íródik, mint egy sáv, annak a sávnak a fejléce alá, amelyet helyettesít. A szakasz utolsó ütemében szól, a sáv mintája helyett.</p>
+		<p>Az átvezetés ugyanúgy íródik, mint egy sáv, annak a sávnak a fejléce alá, amelyet helyettesít. A rész utolsó ütemében szól, a sáv mintája helyett.</p>
 
 		<h2 id="hidden">Rejtett rácsok</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_grid: Verse}
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
-		<p>Az a rács, amelyben ez a sor szerepel, a saját helyén nem látszik és nem szól, csak ott, ahol egy szakaszt kísér. Azt a versszakot vagy refrént, amely nem nevez meg rácsot, a vele azonos nevű rejtett rács kíséri: a <code>{start_of_verse}</code> a <code>Verse</code> nevű rejtett rácsot találja meg.</p>
+		<p>Az a rács, amelyben ez a sor szerepel, a saját helyén nem látszik és nem szól, csak ott, ahol egy részt kísér. Azt a versszakot vagy refrént, amely nem nevez meg rácsot, a vele azonos nevű rejtett rács kíséri: a <code>{start_of_verse}</code> a <code>Verse</code> nevű rejtett rácsot találja meg.</p>
 		<p>A Campfire érték nélkül írja ezt a sort. Bármilyen érték, a <code>false</code> is, ugyanúgy elrejti a rácsot: a megjelenítéshez töröld a sort.</p>
 
 		<h2 id="over">Ráccsal kísérve</h2>
@@ -369,23 +369,23 @@
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>Versszakon vagy refrénen belül ez a sor megnevezi azt a rácsot, amely a szakaszt kíséri: a kíséret annak a rácsnak az ütemeit játssza a szakasz helyén. A közvetlenül utána álló stílussor a szakasz saját stílusát nevezi meg.</p>
+		<p>Versszakon vagy refrénen belül ez a sor megnevezi azt a rácsot, amely a részt kíséri: a kíséret annak a rácsnak az ütemeit játssza a rész helyén. A közvetlenül utána álló stílussor a rész saját stílusát nevezi meg.</p>
 		<div class="table">
 		<table>
 			<thead>
 				<tr><th>Attribútum</th><th>Érték</th><th>Alapértelmezés</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>A rács neve, vagy név nélküli rácsnál annak a szakasznak a neve, amelyben áll, ennek híján a szakasz típusa (<code>intro</code>). A <code>{x_campfire_over: Intro}</code> a rövid alak.</td><td>Nincs</td></tr>
-				<tr><td translate="no"><code>times</code></td><td>Hányszor szól a rács a szakasz alatt, 1-től 16-ig: a kisebb számot 1-nek, a nagyobbat 16-nak veszi.</td><td>Ahányszor a szakasz akkordjai megkívánják</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>A rács neve, vagy név nélküli rácsnál annak a résznek a neve, amelyben áll, ennek híján a rész típusa (<code>intro</code>). A <code>{x_campfire_over: Intro}</code> a rövid alak.</td><td>Nincs</td></tr>
+				<tr><td translate="no"><code>times</code></td><td>Hányszor szól a rács a rész alatt, 1-től 16-ig: a kisebb számot 1-nek, a nagyobbat 16-nak veszi.</td><td>Ahányszor a rész akkordjai megkívánják</td></tr>
 			</tbody>
 		</table>
 		</div>
 		<ul>
-			<li>A <code>{x_campfire_over: none}</code> hatására a szakasz nem kap kíséretet.</li>
+			<li>A <code>{x_campfire_over: none}</code> hatására a rész nem kap kíséretet.</li>
 			<li>A dalszöveg fölötti akkordok maguk semmit sem játszanak: akkor látszanak kiemelve, amikor a rács akkordjai megszólalnak.</li>
 		</ul>
-		<p>Ha egyik rácsnak sincs ilyen neve, de egy tabulatúra saját neve ez (<code>{start_of_tab: Riff}</code>), a szakaszt ez a tabulatúra kíséri: a hangjai a dalszöveg alatt szólnak, a szakasz stílusában, ennek híján a tabulatúra sajátjában. Önmagában a név, over sor nélkül, sosem köt a szakaszhoz tabulatúrát.</p>
+		<p>Ha egyik rácsnak sincs ilyen neve, de egy tabulatúra saját neve ez (<code>{start_of_tab: Riff}</code>), a részt ez a tabulatúra kíséri: a hangjai a dalszöveg alatt szólnak, a rész stílusában, ennek híján a tabulatúra sajátjában. Önmagában a név, over sor nélkül, sosem köt a részhez tabulatúrát.</p>
 
 		<h2 id="tab">Tabulatúrák</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
@@ -414,7 +414,7 @@ L:1/4
 K:G
 "G"B2 A G|"D7"A4|"G"G4|]
 {end_of_abc}</code></pre>
-		<p>Egy ABC-dallam a dalban elfoglalt helyén szólal meg, alatta a zenekarral, majd újra annak a szakasznak a szövege alatt, amelyet kísér. Ez a sor, bárhol a dallamon belül, azt a hangszert nevezi meg, amelyen a dallam szól. Azt, hogy a dallam mennyire hangos a zenekarhoz képest, az alkalmazásban lehet beállítani, nem a fájlban.</p>
+		<p>Egy ABC-dallam a dalban elfoglalt helyén szólal meg, alatta a zenekarral, majd újra annak a résznek a szövege alatt, amelyet kísér. Ez a sor, bárhol a dallamon belül, azt a hangszert nevezi meg, amelyen a dallam szól. Azt, hogy a dallam mennyire hangos a zenekarhoz képest, az alkalmazásban lehet beállítani, nem a fájlban.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -468,7 +468,7 @@ K:G
 		<ul>
 			<li>Tartsd meg, amit nem tudsz olvasni. Az ismeretlen attribútumot, lépést, hangszert vagy direktívát úgy kell visszaírni, ahogy volt, a stíluson belüli direktíva pedig a stílussal együtt mozog.</li>
 			<li>Az a stílus, amelynek a <code>requires</code> attribútuma számodra ismeretlen funkciót nevez meg, úgy marad meg, ahogy le van írva, és nem szólal meg: a neve kimarad, mintha semmit sem találna.</li>
-			<li>Soha ne nevezz el rácsot, szakaszt vagy stílust <code>none</code> néven, mert az azt jelenti: nincs rács és nincs stílus.</li>
+			<li>Soha ne nevezz el rácsot, részt vagy stílust <code>none</code> néven, mert az azt jelenti: nincs rács és nincs stílus.</li>
 		</ul>
 		<p>A sáv végén <code>;</code> után álló attribútumok, a lépés utáni módosítók, például <code>x@60</code>, és a zárójeles csoportok fenntartottak: a Campfire 6.0.0 megtartja őket, de még nem játssza le.</p>
 		<p>A teljes specifikáció, minden szélső esettel, <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">az alkalmazás repójában, a BACKING_FORMAT.md fájlban</a> található.</p>
