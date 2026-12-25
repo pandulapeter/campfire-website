@@ -32,7 +32,7 @@ CAMPFIRE.ui = {
 	"backing_keys": "Tastiere",
 	"scales_chords": "Accordi della scala",
 	"scales_relative_minor": "Relativa minore: %1$s",
-	"scales_also_called": "Nota anche come %1$s",
+	"scales_also_called": "Altri nomi: %1$s",
 	"backing_kick": "Cassa",
 	"backing_snare": "Rullante",
 	"backing_steps_quarters": "Semiminime",

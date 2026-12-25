@@ -32,7 +32,7 @@ CAMPFIRE.ui = {
 	"backing_keys": "Clape",
 	"scales_chords": "Acordurile gamei",
 	"scales_relative_minor": "Relativa minoră: %1$s",
-	"scales_also_called": "Numită și %1$s",
+	"scales_also_called": "Alte denumiri: %1$s",
 	"backing_kick": "Toba mare",
 	"backing_snare": "Toba mică",
 	"backing_steps_quarters": "Pătrimi",
