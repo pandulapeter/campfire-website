@@ -181,7 +181,7 @@
 	"Contact me": "צרו קשר",
 	"Have a question, a problem, or an idea? <a href=\"mailto:pandulapeter@gmail.com?Subject=Campfire%20support\" target=\"_top\">Write to pandulapeter@gmail.com</a>, and mention your device and the version in <em>Settings → About</em>. I read every message. You can also <a href=\"https://github.com/pandulapeter/campfire/issues\" target=\"_blank\" rel=\"noopener\">report a problem on GitHub</a>.": "יש לכם שאלה, בעיה או רעיון? <a href=\"mailto:pandulapeter@gmail.com?Subject=Campfire%20support\" target=\"_top\">כתבו לכתובת pandulapeter@gmail.com</a>, וציינו את המכשיר ואת הגרסה שמופיעה ב<em>הגדרות ← אודות</em>. אני קורא כל הודעה. אפשר גם <a href=\"https://github.com/pandulapeter/campfire/issues\" target=\"_blank\" rel=\"noopener\">לדווח על בעיה ב־GitHub</a>.",
 	"Yes, the web app too once you have opened it online. Only sync, shared links, and fetching a song, a cover, or song details from the web need a connection.": "כן, וגם גרסת הדפדפן, אחרי שנפתחה פעם אחת עם חיבור. רק סנכרון, קישורי שיתוף והורדה מהרשת של שיר, תמונת עטיפה או פרטי שיר דורשים חיבור.",
-	"Can I hide the parts I don’t use?": "אפשר להסתיר חלקים שלא משתמשים בהם?",
+	"Can I hide the features I don’t use?": "אפשר להסתיר תכונות שלא משתמשים בהן?",
 	"Yes, in <em>Settings → Features</em>. Nothing is deleted.": "כן, ב<em>הגדרות ← תכונות</em>. שום דבר לא נמחק.",
 	"Can I write a song file by hand?": "אפשר לכתוב קובץ שיר ביד?",
 	"Yes, in any text editor. <a href=\"song-format/\">Song files</a> describes the format, and <a href=\"backing-format/\">Backing format</a> the lines for backing tracks.": "כן, בכל עורך טקסט. העמוד <a href=\"song-format/\">קובצי שירים</a> מתאר את הפורמט, והעמוד <a href=\"backing-format/\">פורמט הליווי</a> את השורות של רצועות הליווי.",
