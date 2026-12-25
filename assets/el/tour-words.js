@@ -54,7 +54,7 @@ CAMPFIRE.ui = {
 	"song_details_chord_shape_choose": "Επιλογή σχήματος συγχορδίας - %1$s",
 	"song_details_chord_scales": "Κλίμακες για αυτή τη συγχορδία",
 	"scales_sevenths": "Συγχορδίες εβδόμης",
-	"scales_mode_of": "%1$sος τρόπος στην κλίμακα %2$s",
+	"scales_mode_of": "%1$sος τρόπος της κλίμακας %2$s",
 	"song_details_dock_tempo": "Τέμπο",
 	"tuner_strings": "Χορδές",
 	"tuner_mode_chromatic": "Χρωματικό",
