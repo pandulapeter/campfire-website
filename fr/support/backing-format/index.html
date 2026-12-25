@@ -364,7 +364,7 @@
 		<p>Une grille qui contient cette ligne n’est ni affichée ni jouée à son propre emplacement, seulement là où une section est jouée dessus. Un couplet ou un refrain qui ne nomme aucune grille est joué sur la grille masquée qui porte son libellé : <code>{start_of_verse}</code> trouve la grille masquée dont le libellé est <code>Verse</code>.</p>
 		<p>Campfire écrit la ligne sans valeur. Toute valeur masque aussi la grille, <code>false</code> compris : retire la ligne pour l’afficher.</p>
 
-		<h2 id="over">Joué sur une grille</h2>
+		<h2 id="over">Jouée sur une grille</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
@@ -385,7 +385,7 @@
 			<li><code>{x_campfire_over: none}</code> ne donne aucun accompagnement à la section.</li>
 			<li>Les accords placés au-dessus des paroles ne jouent rien eux-mêmes : ils s’allument à mesure qu’on entend les accords de la grille.</li>
 		</ul>
-		<p>Si aucune grille ne porte ce libellé et que le libellé propre d’une tablature est celui-là (<code>{start_of_tab: Riff}</code>), la section est jouée sur cette tablature : ses notes sonnent sous les paroles, dans le style de la section, sinon dans celui de la tablature. Un libellé seul, sans ligne over, ne lie jamais une tablature.</p>
+		<p>Si aucune grille ne porte ce libellé mais qu’une tablature le porte elle-même (<code>{start_of_tab: Riff}</code>), la section est jouée sur cette tablature : ses notes sonnent sous les paroles, dans le style de la section, sinon dans celui de la tablature. Un libellé seul, sans ligne over, ne lie jamais une tablature.</p>
 
 		<h2 id="tab">Tablatures</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
@@ -414,7 +414,7 @@ L:1/4
 K:G
 "G"B2 A G|"D7"A4|"G"G4|]
 {end_of_abc}</code></pre>
-		<p>Un air ABC joue sa mélodie à sa place dans la chanson, avec le groupe en dessous, puis de nouveau sous les paroles d’une section jouée par-dessus. Cette ligne, n’importe où dans l’air, nomme l’instrument qui joue la mélodie. Le volume de la mélodie par rapport au groupe se règle dans l’app, pas dans le fichier.</p>
+		<p>Un air ABC joue sa mélodie à sa place dans la chanson, accompagné par le groupe, puis de nouveau sous les paroles d’une section jouée par-dessus. Cette ligne, n’importe où dans l’air, nomme l’instrument qui joue la mélodie. Le volume de la mélodie par rapport au groupe se règle dans l’app, pas dans le fichier.</p>
 		<div class="table">
 		<table>
 			<thead>
