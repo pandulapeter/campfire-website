@@ -261,7 +261,7 @@
 
 		<h2 id="style">De stijl noemen die speelt</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
-		<p>De naam is die van een stijl die in hetzelfde bestand is geschreven, of de id van een <a href="#built-in-styles">ingebouwde stijl</a>, zoals <code>boom-chuck</code>. Waar de regel staat, bepaalt wat de stijl speelt:</p>
+		<p>De naam is die van een stijl die in hetzelfde bestand is geschreven, of de id van een <a href="#built-in-styles">ingebouwde stijl</a>, zoals <code>boom-chuck</code>. Waar de regel staat, bepaalt wat er in die stijl wordt gespeeld:</p>
 		<ul>
 			<li>In de kop, of tussen secties, noemt de regel de stijl van het nummer.</li>
 			<li>Binnen een raster, of binnen een couplet of een refrein, noemt de regel de stijl van die sectie.</li>
@@ -271,7 +271,7 @@
 		</ul>
 		<p>Een raster zonder stijlregel speelt de stijl van het nummer, en een couplet of een refrein zonder stijlregel speelt die van zijn raster. <code>{x_campfire_style: none}</code> noemt geen stijl: de maten van de sectie gaan in stilte voorbij.</p>
 		<h3 id="resolving">Welke stijl speelt</h3>
-		<p>Een sectie speelt de eerste van deze stijlen die kan spelen: haar eigen stijl, die van het raster waarover ze wordt gespeeld, en die van het nummer. Een naam vindt de stijl met die naam in het bestand zelf, en anders de ingebouwde stijl met die id. Een naam die geen van beide vindt, een stijl die voor een andere maatsoort is geschreven dan die van de sectie, of een stijl waarvan <code>requires</code> een functie noemt die het programma niet kent, wordt overgeslagen voor de volgende. Waar er geen meer over is, speelt de automatische stijl van de maatsoort.</p>
+		<p>Een sectie speelt de eerste van deze stijlen die kan spelen: haar eigen stijl, die van het raster waarover ze wordt gespeeld, en die van het nummer. Een naam vindt de stijl met die naam in het bestand zelf, en anders de ingebouwde stijl met die id. Een naam die geen van beide vindt, een stijl die voor een andere maatsoort is geschreven dan die van de sectie, of een stijl waarvan <code>requires</code> een functie noemt die het programma niet kent, wordt overgeslagen, en dan is de volgende aan de beurt. Waar er geen meer over is, speelt de automatische stijl van de maatsoort.</p>
 
 		<h2 id="start-of-style">Een stijl</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
@@ -294,7 +294,7 @@
 		</div>
 
 		<h3 id="step">De stap van de stijl</h3>
-		<p>De stap van de stijl is het fijnste vak waarop zijn sporen zijn getekend: kwartnoten, achtsten, triolen of zestienden, afhankelijk van waarin de maten van de meeste sporen zich verdelen, en bij gelijkspel de grofste. Alleen de sporen van instrumenten die Campfire speelt en waarvan elke stap leesbaar is, tellen mee.</p>
+		<p>De stap van de stijl is het fijnste vak waarop zijn sporen zijn getekend: kwartnoten, achtsten, triolen of zestienden, afhankelijk van waarin de maten van de meeste sporen zich verdelen, en als er meerdere even vaak voorkomen, de grofste daarvan. Alleen de sporen van instrumenten die Campfire speelt en waarvan elke stap leesbaar is, tellen mee.</p>
 		<h3 id="swing">Swing</h3>
 		<p>Swing schuift de offbeats naar achteren. Geteld vanaf het begin van de maat wordt de eerste van elke twee onderverdelingen verlengd met <code>swing</code> maal een derde van een onderverdeling, en de tweede met evenveel ingekort, waarbij elke klank daarbinnen naar verhouding meeschuift. Bij <code>swing="1"</code> valt de offbeat waar de laatste noot van een triool valt, en een noot op de tel schuift nooit op.</p>
 		<p>De onderverdeling die swingt, is de stap van de stijl, verdubbeld zolang geen stap die de eigen sporen van de stijl aanslaan op een offbeat ervan valt, en nooit langer dan een halve tel: zestienden met elke noot op een achtste swingen hun achtsten. Fills bepalen het nooit, maar swingen wel mee. Waar een tel drie stappen bevat, swingt er niets.</p>
