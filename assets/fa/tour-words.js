@@ -193,7 +193,7 @@ CAMPFIRE.scaleNames = {
 	"minor_6_pentatonic": "پنتاتونیک مینور 6",
 	"dominant_pentatonic": "پنتاتونیک دومینانت",
 	"hirajoshi": "هیراجوشی",
-	"in": "این",
+	"in": "این (In)",
 	"insen": "اینسن",
 	"iwato": "ایواتو",
 	"kumoi": "کومویی",
