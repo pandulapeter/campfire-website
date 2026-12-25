@@ -249,7 +249,7 @@
 				<tr><td translate="no"><a href="#start-of-style"><code>x_campfire_start_of_style</code></a><br><code>x_campfire_end_of_style</code></td><td>Öffnen und schließen einen Stil: Name, Taktart und Swing.</td></tr>
 				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Das Muster eines Instruments in einem Stil.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Was eine Spur im letzten Takt eines Abschnitts spielt.</td></tr>
-				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Hält ein Raster von der Seite fern, damit es nur unter dem Songtext gespielt wird.</td></tr>
+				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Blendet ein Raster auf der Seite aus, sodass es nur unter dem Liedtext gespielt wird.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Nennt das Raster, über das eine Strophe oder ein Refrain gespielt wird.</td></tr>
 				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Nimmt eine Tabulatur aus der Abfolge des Songs.</td></tr>
 				<tr><td translate="no"><a href="#tune"><code>x_campfire_tune</code></a></td><td>Nennt das Instrument, das eine ABC-Melodie spielt.</td></tr>
@@ -356,13 +356,13 @@
 		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
 		<p>Ein Fill wird wie eine Spur geschrieben, unter dem Kopf der Spur, für die es einspringt. Es spielt im letzten Takt eines Abschnitts anstelle des Musters dieser Spur.</p>
 
-		<h2 id="hidden">Verborgene Raster</h2>
+		<h2 id="hidden">Ausgeblendete Raster</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_grid: Verse}
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
-		<p>Ein Raster mit dieser Zeile wird an seiner eigenen Stelle weder angezeigt noch gespielt, nur dort, wo ein Abschnitt darüber gespielt wird. Eine Strophe oder ein Refrain, die kein Raster nennen, werden über das verborgene Raster mit ihrem Namen gespielt: <code>{start_of_verse}</code> findet das verborgene Raster mit dem Namen <code>Verse</code>.</p>
-		<p>Campfire schreibt die Zeile ohne Wert. Jeder Wert verbirgt das Raster ebenfalls, auch <code>false</code>: Entferne die Zeile, um es anzuzeigen.</p>
+		<p>Ein Raster mit dieser Zeile wird an seiner eigenen Stelle weder angezeigt noch gespielt, nur dort, wo ein Abschnitt darüber gespielt wird. Eine Strophe oder ein Refrain, die kein Raster nennen, werden über das ausgeblendete Raster mit ihrem Namen gespielt: <code>{start_of_verse}</code> findet das ausgeblendete Raster mit dem Namen <code>Verse</code>.</p>
+		<p>Campfire schreibt die Zeile ohne Wert. Jeder Wert blendet das Raster ebenfalls aus, auch <code>false</code>: Entferne die Zeile, um es anzuzeigen.</p>
 
 		<h2 id="over">Über ein Raster gespielt</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
@@ -385,7 +385,7 @@
 			<li><code>{x_campfire_over: none}</code> gibt dem Abschnitt keine Begleitung.</li>
 			<li>Die Akkorde über dem Text spielen selbst nichts: Sie leuchten auf, wenn die Akkorde des Rasters zu hören sind.</li>
 		</ul>
-		<p>Hat kein Raster diesen Namen und trägt eine Tabulatur ihn selbst (<code>{start_of_tab: Riff}</code>), wird der Abschnitt über diese Tabulatur gespielt: Ihre Noten erklingen unter dem Text, im Stil des Abschnitts, sonst im eigenen Stil der Tabulatur. Ein Name allein, ohne Over-Zeile, verbindet nie eine Tabulatur.</p>
+		<p>Hat kein Raster diesen Namen und trägt eine Tabulatur ihn selbst (<code>{start_of_tab: Riff}</code>), wird der Abschnitt über diese Tabulatur gespielt: Ihre Noten erklingen unter dem Text, im Stil des Abschnitts, sonst im eigenen Stil der Tabulatur. Ein Name allein, ohne Over-Zeile, verknüpft den Abschnitt nie mit einer Tabulatur.</p>
 
 		<h2 id="tab">Tabulaturen</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
