@@ -294,10 +294,10 @@
 		</div>
 
 		<h3 id="step">Krok stylu</h3>
-		<p>Krok stylu je nejjemnější buňka, na které jsou jeho stopy nakreslené: čtvrťové noty, osminy, trioly nebo šestnáctiny, podle toho, na co se dělí takty většiny jeho stop, a při shodě ta hrubší. Počítají se jen stopy nástrojů, které Campfire hraje, a jen ty, jejichž každý krok jde přečíst.</p>
+		<p>Krok stylu je nejjemnější buňka, na které jsou jeho stopy nakreslené: čtvrtiny, osminy, trioly nebo šestnáctiny, podle toho, na co se dělí takty většiny jeho stop, a při shodě ta hrubší. Počítají se jen stopy nástrojů, které Campfire hraje, a jen ty, jejichž každý krok jde přečíst.</p>
 		<h3 id="swing">Swing</h3>
 		<p>Swing posouvá místa mimo dobu později. Počítáno od začátku taktu se první z každých dvou dílů prodlouží o <code>swing</code> třetiny dílu a druhý se o stejně zkrátí, přičemž se každý zvuk uvnitř nich posune úměrně. Při <code>swing="1"</code> padne místo mimo dobu tam, kam poslední nota trioly, a místo na době se nikdy neposune.</p>
-		<p>Swingovaný díl je krok stylu, zdvojovaný tak dlouho, dokud žádný krok zahraný vlastními stopami stylu nepadne mimo dobu takového dílu, a nikdy delší než polovina doby: šestnáctiny, které mají každou notu na osmině, swingují své osminy. Přechody o něm nikdy nerozhodují, ale swingují s ním. Kde doba obsahuje tři kroky, nic neswinguje.</p>
+		<p>Swingovaný díl je krok stylu, zdvojovaný tak dlouho, dokud žádný krok zahraný vlastními stopami stylu nepadá mimo dobu takového dílu, a nikdy delší než polovina doby: šestnáctiny, které mají každou notu na osmině, swingují své osminy. Přechody o něm nikdy nerozhodují, ale swingují s ním. Kde doba obsahuje tři kroky, nic neswinguje.</p>
 
 		<h2 id="track">Stopy</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
@@ -414,7 +414,7 @@ L:1/4
 K:G
 "G"B2 A G|"D7"A4|"G"G4|]
 {end_of_abc}</code></pre>
-		<p>Melodie ABC zazní na svém místě v písni s kapelou pod sebou a znovu pod textem části, která se na ni hraje. Tento řádek, kdekoli uvnitř melodie, určuje nástroj, na který se hraje. Jak hlasitá je melodie oproti kapele, se nastavuje v aplikaci, ne v souboru.</p>
+		<p>Melodie ABC zazní na svém místě v písni s doprovodem kapely a znovu pod textem části, která se na ni hraje. Tento řádek, kdekoli uvnitř melodie, určuje nástroj, na který se hraje. Jak hlasitá je melodie oproti kapele, se nastavuje v aplikaci, ne v souboru.</p>
 		<div class="table">
 		<table>
 			<thead>
