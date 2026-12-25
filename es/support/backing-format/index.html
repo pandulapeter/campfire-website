@@ -297,7 +297,7 @@
 		<p>El paso del estilo es la celda más fina sobre la que se dibujan sus pistas: negras, corcheas, tresillos o semicorcheas, según en qué se dividan los compases de la mayoría de sus pistas, y la más gruesa en caso de empate. Solo cuentan las pistas de instrumentos que Campfire toca, con todos sus pasos legibles.</p>
 		<h3 id="swing">Swing</h3>
 		<p>El swing retrasa los contratiempos. Contando desde el inicio del compás, la primera de cada dos subdivisiones se alarga <code>swing</code> veces un tercio de subdivisión, y la segunda se acorta lo mismo, y cada sonido dentro de ellas se desplaza en proporción. Con <code>swing="1"</code>, el contratiempo cae donde cae la última nota de un tresillo, y lo que cae en el pulso nunca se mueve.</p>
-		<p>La subdivisión que se swinguea es el paso del estilo, duplicado mientras ningún paso tocado por las propias pistas del estilo caiga en uno de sus contratiempos, y nunca más largo que medio pulso: unas semicorcheas con todas sus notas en corcheas swinguean sus corcheas. Los fills nunca lo deciden, pero se swinguean con él. Donde un pulso contiene tres pasos, nada se swinguea.</p>
+		<p>La subdivisión a la que se aplica el swing es el paso del estilo, duplicado mientras ningún paso tocado por las propias pistas del estilo caiga en uno de sus contratiempos, y nunca más largo que medio pulso: en unas semicorcheas con todas sus notas en corcheas, el swing se aplica a las corcheas. Los fills nunca lo deciden, pero llevan el mismo swing. Donde un pulso contiene tres pasos, no hay swing.</p>
 
 		<h2 id="track">Pistas</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
@@ -333,7 +333,7 @@
 				<tr><td translate="no"><code>R</code></td><td>La nota más grave del acorde: su fundamental, o el bajo de un acorde con barra.</td></tr>
 				<tr><td translate="no"><code>2</code> <code>3</code> <code>4</code> <code>5</code> <code>6</code> <code>7</code></td><td>La segunda, la tercera, la cuarta, la quinta, la sexta o la séptima del acorde (consulta <a href="#notes">Qué nota toca un paso</a>).</td></tr>
 				<tr><td translate="no"><code>8</code></td><td>La fundamental una octava más arriba.</td></tr>
-				<tr><td translate="no"><code>-</code></td><td>El sonido anterior dura también durante este paso, más allá de la barra de compás cuando un compás empieza con él (consulta <a href="#holds">Sostenidos más allá de la barra de compás</a>). Después de un silencio, un silencio.</td></tr>
+				<tr><td translate="no"><code>-</code></td><td>El sonido anterior dura también durante este paso, más allá de la barra de compás cuando un compás empieza con él (consulta <a href="#holds">Sostener el sonido más allá de la barra de compás</a>). Después de un silencio, un silencio.</td></tr>
 				<tr><td translate="no"><code>~</code></td><td>El acorde completo, sostenido hasta el siguiente paso que suena o hasta el final del compás, y a través de los <code>-</code> con los que empieza el compás siguiente.</td></tr>
 				<tr><td translate="no"><code>u</code></td><td>Un rasgueo hacia arriba: el acorde completo tocado hacia arriba, más suave.</td></tr>
 				<tr><td translate="no"><code>m</code></td><td>Un rasgueo apagado: un golpe seco, corto y suave.</td></tr>
@@ -348,9 +348,9 @@
 			<li><code>2</code>, <code>4</code> y <code>6</code> tocan la nota que la calidad del acorde hace más probable, nunca la fundamental: sobre C tocan D, F y A; sobre Am, B, D y F; sobre G7, A, C y E; sobre Bdim, C, E y G.</li>
 		</ul>
 		<p>Un paso nunca mira la tonalidad de la canción, así que un estilo toca las mismas notas sobre el mismo acorde en cualquier canción. Un bajo toca primero la fundamental de cada acorde nuevo, indique lo que indique su paso.</p>
-		<h3 id="holds">Sostenidos más allá de la barra de compás</h3>
+		<h3 id="holds">Sostener el sonido más allá de la barra de compás</h3>
 		<p>Un compás que empieza con <code>-</code> sostiene el sonido que llegó al final del compás que la misma pista tocó justo antes, como si la barra de compás no estuviera: sobre el mismo acorde el sonido continúa, sobre otro se vuelve a tocar en la barra de compás. El compás anterior es el que se oyó justo antes, también al dar la vuelta al bucle. Donde empieza la reproducción, después de un compás que termina en silencio, y a través de un fill o de un cambio de estilo, de indicación de compás o de tempo, no se arrastra nada y los <code>-</code> iniciales son silencios. Un golpe de batería dura lo que su propio sonido.</p>
-		<p>Un sonido sostenido, con <code>-</code> o <code>~</code>, termina en cada cambio de acorde al que llega, donde el nuevo acorde se toca igual que el sostenido.</p>
+		<p>Un sonido sostenido, con <code>-</code> o <code>~</code>, termina en cada cambio de acorde al que llega, donde el nuevo acorde se toca igual que el anterior.</p>
 
 		<h2 id="fill">Fills</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
