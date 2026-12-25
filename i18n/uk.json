@@ -209,7 +209,7 @@
 	"Why don’t songs I put into Google Drive show up?": "Чому не з’являються пісні, які я кладу на Google Диск?",
 	"Campfire can see only the files it made itself. Import your songs into the app instead, and it puts them into Google Drive for you.": "Campfire бачить лише ті файли, які створив сам. Натомість імпортуй пісні в застосунок, і він сам покладе їх на твій Google Диск.",
 	"What if I change a song on two devices at once?": "Що, як змінити пісню на двох пристроях одночасно?",
-	"Both versions are kept, one of them with (2) after its name.": "Зберігаються обидві версії, одна з них – із (2) після назви.",
+	"Both versions are kept, one of them with (2) at the end of its file name.": "Зберігаються обидві версії, одна з них – із (2) у кінці назви файлу.",
 	"What is the difference between importing and following a shared link?": "Чим відрізняється імпорт спільного посилання від стеження за ним?",
 	"<em>Import</em> adds a copy of your own, which stays as it is. <em>Follow</em> shows the sender’s version, and their changes as they make them. You can’t edit that one, but you can still set its key, capo, and tempo, and <em>Save a copy</em> makes one you can edit.": "<em>Імпортувати</em> додає твою власну копію, яка залишається без змін. <em>Стежити</em> показує версію відправника та його зміни, щойно він їх робить. Її не можна редагувати, але можна задати свою тональність, каподастр і темп, а <em>Зберегти копію</em> створює копію, яку можна редагувати.",
 	"Does my shared link have my latest changes?": "Чи є в моєму спільному посиланні останні зміни?",
