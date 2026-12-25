@@ -265,8 +265,8 @@
 		<ul>
 			<li>În antet sau între secțiuni, numește stilul cântecului.</li>
 			<li>În interiorul unei grile, al unei strofe sau al unui refren, numește stilul acelei secțiuni.</li>
-			<li>În interiorul unei tabulaturi, numește stilul pe care trupa îl cântă sub tabulatură, în locul celui al cântecului; <code>none</code> lasă tabulatura să cânte singură.</li>
-			<li>În interiorul unei melodii ABC, scris ca primul rând după rândul ei de început, numește stilul pe care trupa îl cântă sub simbolurile de acord ale melodiei, cu melodia deasupra.</li>
+			<li>În interiorul unei tabulaturi, numește stilul pe care formația îl cântă sub tabulatură, în locul celui al cântecului; <code>none</code> lasă tabulatura să cânte singură.</li>
+			<li>În interiorul unei melodii ABC, scris ca primul rând după rândul ei de început, numește stilul pe care formația îl cântă sub simbolurile de acord ale melodiei, cu melodia deasupra.</li>
 			<li>După <a href="#over">rândul over</a> care precedă o secțiune, numește stilul acelei secțiuni, la orice distanță, până se deschide secțiunea. Așa primește un stil propriu un paragraf fără bloc propriu.</li>
 		</ul>
 		<p>O grilă fără rând de stil cântă stilul cântecului, iar o strofă sau un refren fără un astfel de rând îl cântă pe cel al grilei sale. <code>{x_campfire_style: none}</code> nu numește niciun stil: măsurile secțiunii trec în liniște.</p>
@@ -285,10 +285,10 @@
 				<tr><th>Atribut</th><th>Valoare</th><th>Implicit</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Numele stilului, prin care îl numește un rând de stil.</td><td>Niciuna</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Numele stilului, prin care îl numește un rând de stil.</td><td>Nicio valoare</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Indicația de măsură pentru care sunt scrise pistele, cum ar fi <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
-				<tr><td translate="no"><code>swing</code></td><td>Cât de mult sunt întârziați contratimpii (vezi <a href="#swing">Swing</a>): o zecimală de la 0, drept, până la 1, swing complet de triolet.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>Funcțiile pe care un program trebuie să le cunoască pentru a cânta stilul, separate prin virgule. Campfire 6.0.0 nu definește niciuna.</td><td>Niciuna</td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>Cât de mult sunt întârziați contratimpii (vezi <a href="#swing">Swing</a>): un număr zecimal de la 0, drept, până la 1, swing complet de triolet.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Funcțiile pe care un program trebuie să le cunoască pentru a cânta stilul, separate prin virgule. Campfire 6.0.0 nu definește niciuna.</td><td>Nicio valoare</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -376,7 +376,7 @@
 				<tr><th>Atribut</th><th>Valoare</th><th>Implicit</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Eticheta grilei sau, pentru o grilă fără etichetă, eticheta secțiunii în care se află, altfel tipul acelei secțiuni (<code>intro</code>). <code>{x_campfire_over: Intro}</code> este forma scurtă.</td><td>Niciuna</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Eticheta grilei sau, pentru o grilă fără etichetă, eticheta secțiunii în care se află, altfel tipul acelei secțiuni (<code>intro</code>). <code>{x_campfire_over: Intro}</code> este forma scurtă.</td><td>Nicio valoare</td></tr>
 				<tr><td translate="no"><code>times</code></td><td>De câte ori se cântă grila sub secțiune, de la 1 la 16: un număr mai mic se citește ca 1, iar unul mai mare ca 16.</td><td>De atâtea ori cât cer acordurile secțiunii</td></tr>
 			</tbody>
 		</table>
@@ -414,7 +414,7 @@ L:1/4
 K:G
 "G"B2 A G|"D7"A4|"G"G4|]
 {end_of_abc}</code></pre>
-		<p>O melodie ABC se aude la locul ei în cântec, acompaniată de trupă, și din nou sub versurile unei secțiuni cântate peste ea. Acest rând, oriunde în interiorul melodiei, numește instrumentul la care este cântată. Cât de tare se aude melodia față de trupă se reglează în aplicație, nu în fișier.</p>
+		<p>O melodie ABC se aude la locul ei în cântec, acompaniată de formație, și din nou sub versurile unei secțiuni cântate peste ea. Acest rând, oriunde în interiorul melodiei, numește instrumentul la care este cântată. Cât de tare se aude melodia față de formație se reglează în aplicație, nu în fișier.</p>
 		<div class="table">
 		<table>
 			<thead>
