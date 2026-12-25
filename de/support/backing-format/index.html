@@ -277,7 +277,7 @@
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_style}</code></pre>
-		<p>Jede Spur- und Fill-Zeile zwischen der Startzeile und der Endzeile gehört zum Stil. Ebenso jede andere <code>x_campfire_</code>-Zeile dort, außer einer Stil-, Over- oder Hidden-Zeile: die einer späteren Version, so behalten, wie sie geschrieben ist, und mit dem Stil mitgenommen, wohin er auch verschoben, kopiert oder entfernt wird. Jede andere Zeile dazwischen gehört zum Song. Ein offen gelassener Stil endet an der nächsten Startzeile, am nächsten <code>{new_song}</code> oder am Ende der Datei.</p>
+		<p>Jede Spur- und Fill-Zeile zwischen der Startzeile und der Endzeile gehört zum Stil. Ebenso jede <code>#</code>-Zeile und jede andere <code>x_campfire_</code>-Zeile dort, außer einer Stil-, Over- oder Hidden-Zeile: Diese Zeilen bleiben so erhalten, wie sie geschrieben sind, und werden mit dem Stil verschoben, kopiert oder entfernt. Jede andere Zeile dazwischen gehört zum Song. Ein offen gelassener Stil endet an der nächsten Startzeile, am nächsten <code>{new_song}</code> oder am Ende der Datei und umfasst nur seine Spur- und Fill-Zeilen.</p>
 		<p>Ein Song kann beliebig viele Stile enthalten. Campfire schreibt sie an den Anfang, nach den Angaben zum Song, und in einer Datei mit mehreren Songs (<code>{new_song}</code>) an den Anfang des Songs, der sie spielt, sodass beim Aufteilen der Datei jeder Song seine Stile behält.</p>
 		<div class="table">
 		<table>

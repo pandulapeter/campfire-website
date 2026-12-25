@@ -277,7 +277,7 @@
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_style}</code></pre>
-		<p>Every track and fill line between the start line and the end line belongs to the style. So does every other <code>x_campfire_</code> line there, but a style, over, or hidden line: a later version’s, kept as written and carried with the style wherever it is moved, copied, or removed. Any other line between them is the song’s. A style left open ends at the next start line, the next <code>{new_song}</code>, or the end of the file.</p>
+		<p>Every track and fill line between the start line and the end line belongs to the style. So does every <code>#</code> line, and every other <code>x_campfire_</code> line there but a style, over, or hidden line: these are kept as written and carried with the style wherever it is moved, copied, or removed. Any other line between them is the song’s. A style left open ends at the next start line, the next <code>{new_song}</code>, or the end of the file, and holds only its track and fill lines.</p>
 		<p>A song can hold any number of styles. Campfire writes them at the top, after the song’s details, and in a file of several songs (<code>{new_song}</code>) at the top of the song that plays them, so that splitting the file keeps each song’s styles with it.</p>
 		<div class="table">
 		<table>

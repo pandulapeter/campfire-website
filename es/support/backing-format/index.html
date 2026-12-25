@@ -277,7 +277,7 @@
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_style}</code></pre>
-		<p>Cada línea de pista y de fill entre la línea de inicio y la línea de fin pertenece al estilo. También cualquier otra línea <code>x_campfire_</code> que haya ahí, salvo una línea de estilo, over o hidden: la de una versión posterior, que se conserva tal como está escrita y viaja con el estilo dondequiera que se mueva, se copie o se elimine. Cualquier otra línea entre ellas es de la canción. Un estilo que queda abierto termina en la siguiente línea de inicio, en el siguiente <code>{new_song}</code> o al final del archivo.</p>
+		<p>Cada línea de pista y de fill entre la línea de inicio y la línea de fin pertenece al estilo. También cada línea <code>#</code> y cualquier otra línea <code>x_campfire_</code> que haya ahí, salvo una línea de estilo, over o hidden: se conservan tal como están escritas y viajan con el estilo siempre que este se mueva, se copie o se elimine. Cualquier otra línea entre ellas es de la canción. Un estilo que queda abierto termina en la siguiente línea de inicio, en el siguiente <code>{new_song}</code> o al final del archivo, y contiene solo sus líneas de pista y de fill.</p>
 		<p>Una canción puede contener cualquier número de estilos. Campfire los escribe al principio, después de los datos de la canción, y en un archivo con varias canciones (<code>{new_song}</code>) al principio de la canción que los toca, para que al dividir el archivo cada canción conserve sus estilos.</p>
 		<div class="table">
 		<table>

@@ -277,7 +277,7 @@
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_style}</code></pre>
-		<p>Każda linia ścieżki i przejścia między linią początkową a końcową należy do stylu. Tak samo każda inna linia <code>x_campfire_</code> w tym miejscu, poza linią stylu, over lub hidden: to linia z późniejszej wersji, zachowana tak, jak ją zapisano, i przenoszona razem ze stylem, gdziekolwiek zostanie przeniesiony, skopiowany lub usunięty. Każda inna linia między nimi należy do piosenki. Styl pozostawiony otwarty kończy się na następnej linii początkowej, następnym <code>{new_song}</code> albo na końcu pliku.</p>
+		<p>Każdy wiersz ścieżki i przejścia między wierszem początkowym a końcowym należy do stylu. Tak samo każdy wiersz <code>#</code> i każdy inny wiersz <code>x_campfire_</code> w tym miejscu, poza wierszem stylu, over lub hidden: takie wiersze są zachowywane tak, jak je zapisano, i przenoszone, kopiowane lub usuwane razem ze stylem. Każdy inny wiersz między nimi należy do piosenki. Styl pozostawiony otwarty kończy się na następnym wierszu początkowym, następnym <code>{new_song}</code> albo na końcu pliku i obejmuje tylko swoje wiersze ścieżek i przejść.</p>
 		<p>Piosenka może zawierać dowolną liczbę stylów. Campfire zapisuje je na górze, po danych piosenki, a w pliku z kilkoma piosenkami (<code>{new_song}</code>) na górze piosenki, która je gra, żeby po podzieleniu pliku style każdej piosenki zostały przy niej.</p>
 		<div class="table">
 		<table>

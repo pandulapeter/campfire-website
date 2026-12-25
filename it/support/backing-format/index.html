@@ -277,7 +277,7 @@
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_style}</code></pre>
-		<p>Ogni riga di traccia e di fill tra la riga di apertura e la riga di chiusura appartiene allo stile. Lo stesso vale per ogni altra riga <code>x_campfire_</code> che si trova lì, scritta da una versione successiva: viene conservata così com’è e portata con lo stile quando questo viene spostato, copiato o rimosso. Fanno eccezione le righe dello stile, over e hidden. Ogni altra riga tra le due appartiene alla canzone. Uno stile lasciato aperto termina alla riga di apertura successiva, al <code>{new_song}</code> successivo o alla fine del file.</p>
+		<p>Ogni riga di traccia e di fill tra la riga di apertura e la riga di chiusura appartiene allo stile. Lo stesso vale per ogni riga <code>#</code> e per ogni altra riga <code>x_campfire_</code> che si trova lì (tranne le righe style, over e hidden): vengono conservate così come sono scritte e seguono lo stile ovunque venga spostato, copiato o rimosso. Ogni altra riga tra le due appartiene alla canzone. Uno stile lasciato aperto termina alla riga di apertura successiva, al <code>{new_song}</code> successivo o alla fine del file, e comprende solo le sue righe di traccia e di fill.</p>
 		<p>Una canzone può contenere un numero qualsiasi di stili. Campfire li scrive in cima, dopo i dettagli della canzone, e in un file con più canzoni (<code>{new_song}</code>) in cima alla canzone che li suona, così che dividendo il file ogni canzone conservi i propri stili.</p>
 		<div class="table">
 		<table>

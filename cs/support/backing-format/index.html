@@ -277,7 +277,7 @@
 		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_style}</code></pre>
-		<p>Každý řádek stopy a přechodu mezi úvodním a závěrečným řádkem patří ke stylu. Stejně tak každý další řádek <code>x_campfire_</code> tam, kromě řádků se stylem, over a hidden: patří pozdější verzi, zachová se tak, jak je zapsaný, a přesouvá, kopíruje i odstraňuje se spolu se stylem. Jakýkoli jiný řádek mezi nimi patří písni. Neuzavřený styl končí u dalšího úvodního řádku, u dalšího <code>{new_song}</code> nebo na konci souboru.</p>
+		<p>Každý řádek stopy a přechodu mezi úvodním a závěrečným řádkem patří ke stylu. Stejně tak každý řádek <code>#</code> a každý další řádek <code>x_campfire_</code> tam, kromě řádků se stylem, over a hidden: zachovají se tak, jak jsou zapsané, a přesouvají, kopírují i odstraňují se spolu se stylem. Jakýkoli jiný řádek mezi nimi patří písni. Neuzavřený styl končí u dalšího úvodního řádku, u dalšího <code>{new_song}</code> nebo na konci souboru a patří k němu jen řádky stop a přechodů.</p>
 		<p>Píseň může obsahovat libovolný počet stylů. Campfire je zapisuje nahoru, za údaje o písni, a v souboru s více písněmi (<code>{new_song}</code>) na začátek písně, která je hraje, aby si při rozdělení souboru každá píseň ponechala své styly.</p>
 		<div class="table">
 		<table>
