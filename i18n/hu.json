@@ -51,7 +51,7 @@
 	"Copy chords and lyrics from anywhere and paste them in. The chords stay above the right syllables, and the sections keep their names.": "Másolj ki akkordokat és dalszöveget bárhonnan, és illeszd be. Az akkordok a megfelelő szótagok fölött maradnak, a részek pedig megtartják a nevüket.",
 	"ChordPro files come in as they are, since every Campfire song is one: a plain text file nothing is locked into.": "A ChordPro-fájlok változatlanul érkeznek meg, hiszen minden Campfire-dal maga is az: egyszerű szövegfájl, amely semmihez sem köt.",
 	"Move a whole library from another songbook app’s backup, such as .sbpbackup and .onsong files, with its sets.": "Költöztess át egy teljes könyvtárat egy másik daloskönyv-alkalmazás biztonsági mentéséből, például .sbpbackup vagy .onsong fájlból, a listáival együtt.",
-	"Import many files at once, or a whole zip archive.": "Importálj egyszerre sok fájlt, vagy egy teljes zip archívumot.",
+	"Import many files at once, or a whole zip archive.": "Importálj egyszerre sok fájlt, vagy egy teljes zip-archívumot.",
 	"Review what comes in first: duplicates are caught, and name clashes are yours to settle.": "Előbb átnézed, mi kerül be: a duplikátumok kiderülnek, a névütközésekről pedig te döntesz.",
 	"Tag the whole import in one go.": "Az egész importot egyszerre felcímkézheted.",
 	"A report afterward lists anything worth a look, and anything left out.": "A végén egy jelentés felsorolja, mit érdemes megnézni, és mi maradt ki.",
