@@ -287,7 +287,7 @@
 			<tbody>
 				<tr><td translate="no"><code>label</code></td><td>O nome do estilo, pelo qual uma linha de estilo o indica.</td><td>Nenhum</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>A fórmula de compasso para a qual as faixas são escritas, como <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
-				<tr><td translate="no"><code>swing</code></td><td>Quanto os contratempos são atrasados (veja <a href="#swing">Swing</a>): um decimal de 0, reto, a 1, uma levada totalmente atercinada.</td><td translate="no"><code>0</code></td></tr>
+				<tr><td translate="no"><code>swing</code></td><td>Quanto os contratempos são atrasados (veja <a href="#swing">Swing</a>): um número decimal de 0 (reto) a 1 (uma levada totalmente atercinada).</td><td translate="no"><code>0</code></td></tr>
 				<tr><td translate="no"><code>requires</code></td><td>Os recursos que um programa precisa conhecer para tocar o estilo, separados por vírgulas. O Campfire 6.0.0 não define nenhum.</td><td>Nenhum</td></tr>
 			</tbody>
 		</table>
@@ -347,7 +347,7 @@
 			<li><code>3</code> e <code>5</code> tocam o que <code>R</code> toca, e <code>7</code> toca a fundamental uma oitava acima.</li>
 			<li><code>2</code>, <code>4</code> e <code>6</code> tocam a nota que a qualidade do acorde torna mais provável, nunca a fundamental: em C, tocam D, F e A; em Am, tocam B, D e F; em G7, tocam A, C e E; em Bdim, tocam C, E e G.</li>
 		</ul>
-		<p>Um passo nunca olha a tonalidade da música, então um estilo toca as mesmas notas no mesmo acorde em todas as músicas. Um baixo toca primeiro a fundamental de cada acorde novo, seja qual for a nota que o passo indica.</p>
+		<p>Um passo nunca leva em conta o tom da música, então um estilo toca as mesmas notas no mesmo acorde em todas as músicas. Um baixo toca primeiro a fundamental de cada acorde novo, seja qual for a nota que o passo indica.</p>
 		<h3 id="holds">Sustentações através da barra de compasso</h3>
 		<p>Um compasso que começa com <code>-</code> sustenta o som que chegou ao fim do compasso que a mesma faixa tocou logo antes, como se a barra de compasso não existisse: sobre o mesmo acorde, o som continua; sobre outro, ele é tocado de novo na barra de compasso. O compasso anterior é o que foi ouvido logo antes, também na volta do loop. Onde a reprodução começa, depois de um compasso que termina em pausa, e através de uma virada ou de uma mudança de estilo, de fórmula de compasso ou de andamento, nada é levado adiante, e os <code>-</code> do início são pausas. A batida de uma peça da bateria dura o seu próprio som.</p>
 		<p>Um som sustentado, por <code>-</code> ou <code>~</code>, termina em cada mudança de acorde que alcança, onde o novo acorde é tocado do mesmo jeito que o sustentado.</p>
