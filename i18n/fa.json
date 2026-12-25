@@ -576,7 +576,7 @@
 	"Can I leave out the part I play?": "می‌توانم بخش ساز خودم را کنار بگذارم؟",
 	"Yes. <em>Settings → Backing</em> has a switch and a volume for each instrument.": "بله. در <em>تنظیمات ← همراهی</em> برای هر ساز یک کلید روشن و خاموش و یک تنظیم بلندی صدا هست.",
 	"Do tabs and sheet music play too?": "آیا تبلچرها و نت‌نوشت‌ها هم نواخته می‌شوند؟",
-	"Yes, at their place in the song, with the band under them. To leave a tab out, tap the style’s name beside the tab in the editor, and change <em>Play in the song</em> to <em>Not played in the song</em>.": "بله، در جای خودشان در آهنگ، و گروه همراهی‌شان می‌کند. برای کنار گذاشتن یک تبلچر، در ویرایشگر نام سبک کنار آن را لمس کنید و <em>نواختن در آهنگ</em> را به <em>در آهنگ نواخته نمی‌شود</em> تغییر دهید.",
+	"Yes, at their place in the song, with the band under them. To leave a tab out, tap the style’s name beside the tab in the editor, and change <em>Played in the song</em> to <em>Not played in the song</em>.": "بله، در جای خودشان در آهنگ، و گروه همراهی‌شان می‌کند. برای کنار گذاشتن یک تبلچر، در ویرایشگر نام سبک کنار آن را لمس کنید و <em>در آهنگ نواخته می‌شود</em> را به <em>در آهنگ نواخته نمی‌شود</em> تغییر دهید.",
 	"Can I write a style of my own?": "می‌توانم سبک خودم را بنویسم؟",
 	"Open the <em>Backing</em> screen and press the play button.": "صفحهٔ <em>همراهی</em> را باز کنید و دکمهٔ پخش را بزنید.",
 	"Tap the steps of each instrument while the band plays in a loop.": "در حالی که گروه پیوسته تکرار می‌کند، قدم‌های هر ساز را لمس کنید.",

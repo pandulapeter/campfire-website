@@ -576,7 +576,7 @@
 	"Can I leave out the part I play?": "אפשר להשאיר בחוץ את התפקיד שלי?",
 	"Yes. <em>Settings → Backing</em> has a switch and a volume for each instrument.": "כן. ב<em>הגדרות ← ליווי</em> יש מתג ועוצמת קול לכל כלי.",
 	"Do tabs and sheet music play too?": "גם טאבים ותווים מתנגנים?",
-	"Yes, at their place in the song, with the band under them. To leave a tab out, tap the style’s name beside the tab in the editor, and change <em>Play in the song</em> to <em>Not played in the song</em>.": "כן, במקומם בשיר, והלהקה מלווה אותם. כדי להשאיר טאב בחוץ, הקישו בעורך על שם הסגנון שליד הטאב, ובמקום <em>לנגן בשיר</em> בחרו <em>לא מנוגן בשיר</em>.",
+	"Yes, at their place in the song, with the band under them. To leave a tab out, tap the style’s name beside the tab in the editor, and change <em>Played in the song</em> to <em>Not played in the song</em>.": "כן, במקומם בשיר, והלהקה מלווה אותם. כדי להשאיר טאב בחוץ, הקישו בעורך על שם הסגנון שליד הטאב, ובמקום <em>מנוגן בשיר</em> בחרו <em>לא מנוגן בשיר</em>.",
 	"Can I write a style of my own?": "אפשר לכתוב סגנון משלי?",
 	"Open the <em>Backing</em> screen and press the play button.": "פתחו את המסך <em>ליווי</em> ולחצו על כפתור ההפעלה.",
 	"Tap the steps of each instrument while the band plays in a loop.": "הקישו על הצעדים של כל כלי בזמן שהלהקה מנגנת בלופ.",

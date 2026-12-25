@@ -576,7 +576,7 @@
 	"Can I leave out the part I play?": "Můžu vynechat part, který hraju?",
 	"Yes. <em>Settings → Backing</em> has a switch and a volume for each instrument.": "Ano. <em>Nastavení → Doprovod</em> má přepínač a hlasitost pro každý nástroj.",
 	"Do tabs and sheet music play too?": "Hrají i tabulatury a noty?",
-	"Yes, at their place in the song, with the band under them. To leave a tab out, tap the style’s name beside the tab in the editor, and change <em>Play in the song</em> to <em>Not played in the song</em>.": "Ano, na svém místě v písni a s doprovodem kapely. Pokud chceš tabulaturu vynechat, klepni v editoru na název stylu vedle ní a změň <em>Hrát v písni</em> na <em>Nehraje se v písni</em>.",
+	"Yes, at their place in the song, with the band under them. To leave a tab out, tap the style’s name beside the tab in the editor, and change <em>Played in the song</em> to <em>Not played in the song</em>.": "Ano, na svém místě v písni a s doprovodem kapely. Pokud chceš tabulaturu vynechat, klepni v editoru na název stylu vedle ní a změň <em>Hraje se v písni</em> na <em>Nehraje se v písni</em>.",
 	"Can I write a style of my own?": "Můžu napsat vlastní styl?",
 	"Open the <em>Backing</em> screen and press the play button.": "Otevři obrazovku <em>Doprovod</em> a stiskni tlačítko přehrávání.",
 	"Tap the steps of each instrument while the band plays in a loop.": "Klepej na kroky jednotlivých nástrojů, zatímco kapela hraje ve smyčce.",

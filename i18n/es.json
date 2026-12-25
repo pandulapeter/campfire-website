@@ -576,7 +576,7 @@
 	"Can I leave out the part I play?": "¿Puedo dejar fuera la parte que toco yo?",
 	"Yes. <em>Settings → Backing</em> has a switch and a volume for each instrument.": "Sí. En <em>Ajustes → Bases</em> hay un interruptor y un volumen para cada instrumento.",
 	"Do tabs and sheet music play too?": "¿También suenan las tablaturas y las partituras?",
-	"Yes, at their place in the song, with the band under them. To leave a tab out, tap the style’s name beside the tab in the editor, and change <em>Play in the song</em> to <em>Not played in the song</em>.": "Sí, en su lugar de la canción y con la banda debajo. Para dejar fuera una tablatura, toca el nombre del estilo junto a ella en el editor y cambia <em>Tocar en la canción</em> por <em>No se toca en la canción</em>.",
+	"Yes, at their place in the song, with the band under them. To leave a tab out, tap the style’s name beside the tab in the editor, and change <em>Played in the song</em> to <em>Not played in the song</em>.": "Sí, en su lugar de la canción y con la banda debajo. Para dejar fuera una tablatura, toca el nombre del estilo junto a ella en el editor y cambia <em>Se toca en la canción</em> por <em>No se toca en la canción</em>.",
 	"Can I write a style of my own?": "¿Puedo escribir un estilo propio?",
 	"Open the <em>Backing</em> screen and press the play button.": "Abre la pantalla <em>Bases</em> y pulsa el botón de reproducción.",
 	"Tap the steps of each instrument while the band plays in a loop.": "Toca los pasos de cada instrumento mientras la banda suena en bucle.",

@@ -576,7 +576,7 @@
 	"Can I leave out the part I play?": "Kihagyhatom azt a szólamot, amelyet én játszom?",
 	"Yes. <em>Settings → Backing</em> has a switch and a volume for each instrument.": "Igen. A <em>Beállítások → Kíséret</em> alatt minden hangszerhez kapcsoló és hangerő tartozik.",
 	"Do tabs and sheet music play too?": "A tabulatúrák és a kották is megszólalnak?",
-	"Yes, at their place in the song, with the band under them. To leave a tab out, tap the style’s name beside the tab in the editor, and change <em>Play in the song</em> to <em>Not played in the song</em>.": "Igen, a helyükön a dalban, alattuk a zenekarral. Ha kihagynál egy tabulatúrát, koppints a szerkesztőben a mellette lévő stílusnévre, és a <em>Lejátszás a dalban</em> helyett válaszd a <em>Nem szól a dalban</em> lehetőséget.",
+	"Yes, at their place in the song, with the band under them. To leave a tab out, tap the style’s name beside the tab in the editor, and change <em>Played in the song</em> to <em>Not played in the song</em>.": "Igen, a helyükön a dalban, alattuk a zenekarral. Ha kihagynál egy tabulatúrát, koppints a szerkesztőben a mellette lévő stílusnévre, és a <em>Szól a dalban</em> helyett válaszd a <em>Nem szól a dalban</em> lehetőséget.",
 	"Can I write a style of my own?": "Írhatok saját stílust?",
 	"Open the <em>Backing</em> screen and press the play button.": "Nyisd meg a <em>Kíséret</em> képernyőt, és nyomd meg a lejátszás gombot.",
 	"Tap the steps of each instrument while the band plays in a loop.": "Koppints az egyes hangszerek lépéseire, miközben a zenekar ismétlődve játszik.",
