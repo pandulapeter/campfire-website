@@ -249,7 +249,7 @@
 				<tr><td translate="no"><a href="#start-of-style"><code>x_campfire_start_of_style</code></a><br><code>x_campfire_end_of_style</code></td><td>Otvárajú a zatvárajú štýl: jeho názov, taktové označenie a swing.</td></tr>
 				<tr><td translate="no"><a href="#track"><code>x_campfire_track</code></a></td><td>Vzor jedného nástroja v štýle.</td></tr>
 				<tr><td translate="no"><a href="#fill"><code>x_campfire_fill</code></a></td><td>Čo stopa hrá v poslednom takte časti.</td></tr>
-				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Nechá mriežku mimo strany, aby hrala len pod textom.</td></tr>
+				<tr><td translate="no"><a href="#hidden"><code>x_campfire_hidden</code></a></td><td>Skryje mriežku v piesni, aby hrala len pod textom.</td></tr>
 				<tr><td translate="no"><a href="#over"><code>x_campfire_over</code></a></td><td>Určuje mriežku, na ktorú sa hrá sloha alebo refrén.</td></tr>
 				<tr><td translate="no"><a href="#tab"><code>x_campfire_tab</code></a></td><td>Vynechá tabulatúru z poradia piesne.</td></tr>
 				<tr><td translate="no"><a href="#tune"><code>x_campfire_tune</code></a></td><td>Určuje nástroj, ktorý hrá melódiu ABC.</td></tr>
@@ -294,10 +294,10 @@
 		</div>
 
 		<h3 id="step">Krok štýlu</h3>
-		<p>Krok štýlu je najjemnejšia bunka, na ktorej sú nakreslené jeho stopy: štvrťové noty, osminy, trioly alebo šestnástiny, podľa toho, na čo sa delia takty väčšiny jeho stôp, a pri zhode tá hrubšia. Počítajú sa len stopy nástrojov, ktoré Campfire hrá, a len tie, ktorých každý krok sa dá prečítať.</p>
+		<p>Krok štýlu je najjemnejšia bunka, na ktorej sú nakreslené jeho stopy: štvrtiny, osminy, trioly alebo šestnástiny, podľa toho, na čo sa delia takty väčšiny jeho stôp, a pri zhode tá hrubšia. Počítajú sa len stopy nástrojov, ktoré Campfire hrá, a len tie, ktorých každý krok sa dá prečítať.</p>
 		<h3 id="swing">Swing</h3>
-		<p>Swing posúva miesta mimo doby neskôr. Počítané od začiatku taktu sa prvý z každých dvoch dielov predĺži o <code>swing</code> tretiny dielu a druhý sa o rovnako skráti, pričom sa každý zvuk v nich posunie úmerne. Pri <code>swing="1"</code> padne miesto mimo doby tam, kam posledná nota trioly, a miesto na dobe sa nikdy neposunie.</p>
-		<p>Swingovaný diel je krok štýlu, zdvojovaný dovtedy, kým žiadny krok zahraný vlastnými stopami štýlu nepadne mimo doby takého dielu, a nikdy dlhší než polovica doby: šestnástiny, ktoré majú každú notu na osmine, swingujú svoje osminy. Prechody o ňom nikdy nerozhodujú, ale swingujú s ním. Kde doba obsahuje tri kroky, nič neswinguje.</p>
+		<p>Swing posúva miesta mimo doby neskôr. Počítané od začiatku taktu sa prvý z každých dvoch dielov predĺži o <code>swing</code>-násobok tretiny dielu a druhý sa o rovnakú hodnotu skráti, pričom sa každý zvuk v nich posunie úmerne. Pri <code>swing="1"</code> padne miesto mimo doby tam, kam posledná nota trioly, a miesto na dobe sa nikdy neposunie.</p>
+		<p>Swingovaný diel je krok štýlu, ktorý sa zdvojnásobuje, pokiaľ na miesto mimo doby takého dielu nepripadá žiadny krok zahraný vlastnými stopami štýlu, a nikdy nie je dlhší než polovica doby: ak v šestnástinách každá nota pripadá na osminu, swingujú osminy. Prechody o ňom nikdy nerozhodujú, ale swingujú s ním. Kde doba obsahuje tri kroky, nič neswinguje.</p>
 
 		<h2 id="track">Stopy</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
@@ -333,7 +333,7 @@
 				<tr><td translate="no"><code>R</code></td><td>Najnižší tón akordu: jeho základný tón alebo bas akordu s lomkou.</td></tr>
 				<tr><td translate="no"><code>2</code> <code>3</code> <code>4</code> <code>5</code> <code>6</code> <code>7</code></td><td>Sekunda, tercia, kvarta, kvinta, sexta alebo septima akordu (pozri <a href="#notes">Ktorý tón krok hrá</a>).</td></tr>
 				<tr><td translate="no"><code>8</code></td><td>Základný tón o oktávu vyššie.</td></tr>
-				<tr><td translate="no"><code>-</code></td><td>Predchádzajúci zvuk znie aj počas tohto kroku, a ak ním takt začína, aj cez taktovú čiaru (pozri <a href="#holds">Držanie cez taktovú čiaru</a>). Po pauze je to pauza.</td></tr>
+				<tr><td translate="no"><code>-</code></td><td>Predchádzajúci zvuk znie aj počas tohto kroku, a ak ním takt začína, aj cez taktovú čiaru (pozri <a href="#holds">Výdrž cez taktovú čiaru</a>). Po pauze je to pauza.</td></tr>
 				<tr><td translate="no"><code>~</code></td><td>Celý akord, držaný do ďalšieho kroku, ktorý znie, alebo do konca taktu a ďalej cez úvodné <code>-</code> nasledujúceho taktu.</td></tr>
 				<tr><td translate="no"><code>u</code></td><td>Úder nahor: celý akord zahraný smerom nahor, tichšie.</td></tr>
 				<tr><td translate="no"><code>m</code></td><td>Tlmený úder: krátky, tichý úder do zatlmených strún.</td></tr>
@@ -348,7 +348,7 @@
 			<li><code>2</code>, <code>4</code> a <code>6</code> hrajú tón, ktorý je podľa typu akordu najpravdepodobnejší, nikdy nie základný tón: na C hrajú D, F a A; na Am B, D a F; na G7 A, C a E; na Bdim C, E a G.</li>
 		</ul>
 		<p>Krok sa nikdy neriadi tóninou piesne, takže štýl hrá na rovnakom akorde rovnaké tóny v každej piesni. Basa hrá pri každom novom akorde najprv základný tón, nech krok určuje čokoľvek.</p>
-		<h3 id="holds">Držanie cez taktovú čiaru</h3>
+		<h3 id="holds">Výdrž cez taktovú čiaru</h3>
 		<p>Takt začínajúci na <code>-</code> drží zvuk, ktorý dozvučal až na koniec taktu, ktorý tá istá stopa hrala tesne pred ním, akoby tam taktová čiara nebola: na rovnakom akorde zvuk znie ďalej, na inom sa na taktovej čiare zahrá znova. Predchádzajúci takt je ten, ktorý zaznel tesne predtým, a to aj cez začiatok slučky. Kde sa prehrávanie začína, po takte končiacom pauzou a cez prechod alebo zmenu štýlu, taktového označenia či tempa sa nič neprenáša a úvodné <code>-</code> sú pauzy. Úder bubna trvá tak dlho ako jeho vlastný zvuk.</p>
 		<p>Zvuk držaný pomocou <code>-</code> alebo <code>~</code> končí pri každej zmene akordu, ku ktorej dôjde, a nový akord sa tam zahrá rovnako, ako bol zahraný ten držaný.</p>
 
