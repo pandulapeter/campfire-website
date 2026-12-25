@@ -257,19 +257,19 @@
 		</table>
 		</div>
 		<p>Nazwy dyrektyw i atrybutów są odczytywane bez względu na wielkość liter, a wartość dyrektywy może, jak pozwala ChordPro, następować po nazwie po spacji zamiast dwukropka: <code>{x_campfire_style folk}</code>. Campfire zapisuje je małymi literami, z dwukropkiem.</p>
-		<p>Same takty to standardowa siatka ChordPro, między <code>{start_of_grid}</code> a <code>{end_of_grid}</code>, opisana w <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">opisie siatek ChordPro</a>. Tempo i metrum to <code>{tempo}</code> i <code>{time}</code> piosenki: 120 i 4/4, gdy ich nie ma.</p>
+		<p>Same takty to standardowa siatka ChordPro, między <code>{start_of_grid}</code> a <code>{end_of_grid}</code>, opisana w <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">dokumentacji siatek ChordPro</a>. Tempo i metrum to <code>{tempo}</code> i <code>{time}</code> piosenki: 120 i 4/4, gdy ich nie ma.</p>
 
 		<h2 id="style">Wskazywanie stylu do zagrania</h2>
 		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
-		<p>Nazwa to nazwa stylu zapisanego w tym samym pliku albo identyfikator <a href="#built-in-styles">wbudowanego stylu</a>, na przykład <code>boom-chuck</code>. Miejsce, w którym stoi linia, decyduje o tym, co go gra:</p>
+		<p>Nazwa to nazwa stylu zapisanego w tym samym pliku albo identyfikator <a href="#built-in-styles">wbudowanego stylu</a>, na przykład <code>boom-chuck</code>. Miejsce, w którym stoi wiersz, decyduje o tym, co go gra:</p>
 		<ul>
 			<li>W nagłówku albo między sekcjami wskazuje styl piosenki.</li>
 			<li>Wewnątrz siatki albo wewnątrz zwrotki lub refrenu wskazuje styl tej sekcji.</li>
 			<li>Wewnątrz tabulatury wskazuje styl, który zespół gra pod tabulaturą, zamiast stylu piosenki; <code>none</code> pozwala tabulaturze grać samej.</li>
-			<li>Wewnątrz melodii ABC, zapisana jako pierwsza linia po jej linii początkowej, wskazuje styl, który zespół gra pod symbolami akordów melodii, z melodią nad nim.</li>
-			<li>Po <a href="#over">linii over</a> poprzedzającej sekcję wskazuje styl tej sekcji, w dowolnej odległości, aż do otwarcia sekcji. W ten sposób akapit bez własnego bloku dostaje własny styl.</li>
+			<li>Wewnątrz melodii ABC, w pierwszym wierszu po jej wierszu początkowym, wskazuje styl, który zespół gra pod symbolami akordów melodii, z melodią nad nim.</li>
+			<li>Po <a href="#over">wierszu over</a> poprzedzającym sekcję wskazuje styl tej sekcji, w dowolnej odległości, aż do otwarcia sekcji. W ten sposób akapit bez własnego bloku dostaje własny styl.</li>
 		</ul>
-		<p>Siatka bez linii stylu gra styl piosenki, a zwrotka lub refren bez niej gra styl swojej siatki. <code>{x_campfire_style: none}</code> nie wskazuje żadnego stylu: takty sekcji mijają w ciszy.</p>
+		<p>Siatka bez wiersza stylu gra styl piosenki, a zwrotka lub refren bez niego gra styl swojej siatki. <code>{x_campfire_style: none}</code> nie wskazuje żadnego stylu: takty sekcji mijają w ciszy.</p>
 		<h3 id="resolving">Który styl gra</h3>
 		<p>Sekcja gra pierwszy z tych stylów, który może zagrać: własny, styl siatki, na tle której jest grana, i styl piosenki. Nazwa znajduje styl o tej nazwie w tym samym pliku, a jeśli go nie ma, wbudowany styl o tym identyfikatorze. Nazwa, która nie znajduje żadnego z nich, styl napisany dla innego metrum niż metrum sekcji lub styl, którego <code>requires</code> wymienia funkcję nieznaną programowi, jest pomijany na rzecz następnego. Gdy nie zostaje żaden, gra automatyczny styl danego metrum.</p>
 
@@ -278,14 +278,14 @@
 …
 {x_campfire_end_of_style}</code></pre>
 		<p>Każdy wiersz ścieżki i przejścia między wierszem początkowym a końcowym należy do stylu. Tak samo każdy wiersz <code>#</code> i każdy inny wiersz <code>x_campfire_</code> w tym miejscu, poza wierszem stylu, over lub hidden: takie wiersze są zachowywane tak, jak je zapisano, i przenoszone, kopiowane lub usuwane razem ze stylem. Każdy inny wiersz między nimi należy do piosenki. Styl pozostawiony otwarty kończy się na następnym wierszu początkowym, następnym <code>{new_song}</code> albo na końcu pliku i obejmuje tylko swoje wiersze ścieżek i przejść.</p>
-		<p>Piosenka może zawierać dowolną liczbę stylów. Campfire zapisuje je na górze, po danych piosenki, a w pliku z kilkoma piosenkami (<code>{new_song}</code>) na górze piosenki, która je gra, żeby po podzieleniu pliku style każdej piosenki zostały przy niej.</p>
+		<p>Piosenka może zawierać dowolną liczbę stylów. Campfire zapisuje je na górze, po szczegółach piosenki, a w pliku z kilkoma piosenkami (<code>{new_song}</code>) na górze piosenki, która je gra, żeby po podzieleniu pliku style każdej piosenki zostały przy niej.</p>
 		<div class="table">
 		<table>
 			<thead>
 				<tr><th>Atrybut</th><th>Wartość</th><th>Domyślnie</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>label</code></td><td>Nazwa stylu, po której wskazuje go linia stylu.</td><td>Brak</td></tr>
+				<tr><td translate="no"><code>label</code></td><td>Nazwa stylu, po której wskazuje go wiersz stylu.</td><td>Brak</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Metrum, dla którego napisane są ścieżki, na przykład <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>O ile opóźnione są offbeaty (zobacz <a href="#swing">Swing</a>): ułamek dziesiętny od 0, równo, do 1, pełny puls triolowy.</td><td translate="no"><code>0</code></td></tr>
 				<tr><td translate="no"><code>requires</code></td><td>Funkcje, które program musi znać, żeby zagrać styl, oddzielone przecinkami. Campfire 6.0.0 nie definiuje żadnej.</td><td>Brak</td></tr>
@@ -318,7 +318,7 @@
 			</tbody>
 		</table>
 		</div>
-		<p>Ścieżka instrumentu, którego Campfire nie zna, pozostaje cicha i jest zachowywana tak, jak ją zapisano.</p>
+		<p>Ścieżka instrumentu, którego Campfire nie zna, milczy i jest zachowywana tak, jak ją zapisano.</p>
 		<h3 id="steps">Kroki</h3>
 		<p>Kroki są oddzielone spacjami, a <code>|</code> stoi między taktami wzoru dłuższego niż jeden takt. Liczba kroków w takcie to jego podział: osiem kroków w 4/4 to ósemki, a dwanaście to triole.</p>
 		<div class="table">
@@ -361,15 +361,15 @@
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
-		<p>Siatka zawierająca tę linię ani nie jest pokazywana, ani nie gra w swoim miejscu, tylko tam, gdzie sekcja jest grana na jej tle. Zwrotka lub refren, który nie wskazuje żadnej siatki, jest grany na tle ukrytej siatki o tej samej etykiecie: <code>{start_of_verse}</code> znajduje ukrytą siatkę z etykietą <code>Verse</code>.</p>
-		<p>Campfire zapisuje tę linię bez wartości. Każda wartość też ukrywa siatkę, łącznie z <code>false</code>: usuń linię, żeby ją pokazać.</p>
+		<p>Siatka zawierająca ten wiersz ani nie jest pokazywana, ani nie gra w swoim miejscu, tylko tam, gdzie sekcja jest grana na jej tle. Zwrotka lub refren, który nie wskazuje żadnej siatki, jest grany na tle ukrytej siatki o tej samej etykiecie: <code>{start_of_verse}</code> znajduje ukrytą siatkę z etykietą <code>Verse</code>.</p>
+		<p>Campfire zapisuje ten wiersz bez wartości. Każda wartość też ukrywa siatkę, łącznie z <code>false</code>: usuń wiersz, żeby ją pokazać.</p>
 
 		<h2 id="over">Grana na tle siatki</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
-		<p>Wewnątrz zwrotki lub refrenu ta linia wskazuje siatkę, na tle której sekcja jest grana: podkład gra takty tej siatki w miejscu sekcji. Linia stylu tuż po niej wskazuje własny styl sekcji.</p>
+		<p>Wewnątrz zwrotki lub refrenu ten wiersz wskazuje siatkę, na tle której sekcja jest grana: podkład gra takty tej siatki w miejscu sekcji. Wiersz stylu tuż po nim wskazuje własny styl sekcji.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -385,7 +385,7 @@
 			<li><code>{x_campfire_over: none}</code> zostawia sekcję bez podkładu.</li>
 			<li>Akordy nad tekstem same nic nie grają: podświetlają się, gdy słychać akordy siatki.</li>
 		</ul>
-		<p>Gdy żadna siatka nie ma tej etykiety, a własna etykieta tabulatury jest właśnie nią (<code>{start_of_tab: Riff}</code>), sekcja jest grana na tle tej tabulatury: jej nuty brzmią pod tekstem, w stylu sekcji, a jeśli go nie ma, w stylu tabulatury. Sama etykieta, bez linii over, nigdy nie wiąże tabulatury.</p>
+		<p>Gdy żadna siatka nie ma tej etykiety, a własna etykieta tabulatury jest właśnie nią (<code>{start_of_tab: Riff}</code>), sekcja jest grana na tle tej tabulatury: jej nuty brzmią pod tekstem, w stylu sekcji, a jeśli go nie ma, w stylu tabulatury. Sama etykieta, bez wiersza over, nigdy nie wiąże tabulatury.</p>
 
 		<h2 id="tab">Tabulatury</h2>
 		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
@@ -393,14 +393,14 @@
 e|-----0-----0---|
 B|---1-----1-----|
 {end_of_tab}</code></pre>
-		<p>Tabulatura brzmi raz w swoim miejscu w piosence, dokładnie tak, jak ją zapisano, na własnym instrumencie i we własnym stroju. Ta linia, w dowolnym miejscu tabulatury, wyłącza ją z kolejności piosenki: wtedy gra tylko osobno. Takt, którego kolumny nie mówią, kiedy padają jego nuty, nie gra żadnej nuty, ale zachowuje swoją długość i akordy. Tabulatura zapisana dla jednego instrumentu (<code>{start_of_tab-bass}</code>) gra tylko dla grających na tym instrumencie.</p>
+		<p>Tabulatura brzmi raz w swoim miejscu w piosence, dokładnie tak, jak ją zapisano, na własnym instrumencie i we własnym stroju. Ten wiersz, w dowolnym miejscu tabulatury, wyłącza ją z kolejności piosenki: wtedy gra tylko osobno. Takt, którego kolumny nie mówią, kiedy padają jego nuty, nie gra żadnej nuty, ale zachowuje swoją długość i akordy. Tabulatura zapisana dla jednego instrumentu (<code>{start_of_tab-bass}</code>) gra tylko dla grających na tym instrumencie.</p>
 		<div class="table">
 		<table>
 			<thead>
 				<tr><th>Atrybut</th><th>Wartość</th><th>Domyślnie</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>play</code></td><td><code>false</code> wyłącza tabulaturę z kolejności piosenki. Campfire nie zapisuje innej wartości: zamiast tego usuwa linię.</td><td>Grana</td></tr>
+				<tr><td translate="no"><code>play</code></td><td><code>false</code> wyłącza tabulaturę z kolejności piosenki. Campfire nie zapisuje innej wartości: zamiast tego usuwa wiersz.</td><td>Grana</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -414,20 +414,20 @@ L:1/4
 K:G
 "G"B2 A G|"D7"A4|"G"G4|]
 {end_of_abc}</code></pre>
-		<p>Melodia ABC rozbrzmiewa na swoim miejscu w piosence, na tle zespołu, i ponownie pod tekstem sekcji granej na jej tle. Ta linia, w dowolnym miejscu melodii, wskazuje instrument, na którym jest grana. Głośność melodii względem zespołu ustawia się w aplikacji, a nie w pliku.</p>
+		<p>Melodia ABC rozbrzmiewa na swoim miejscu w piosence, na tle zespołu, i ponownie pod tekstem sekcji granej na jej tle. Ten wiersz, w dowolnym miejscu melodii, wskazuje instrument, na którym jest grana. Głośność melodii względem zespołu ustawia się w aplikacji, a nie w pliku.</p>
 		<div class="table">
 		<table>
 			<thead>
 				<tr><th>Atrybut</th><th>Wartość</th><th>Domyślnie</th></tr>
 			</thead>
 			<tbody>
-				<tr><td translate="no"><code>instrument</code></td><td>Instrument: dowolny z <a href="#instruments">instrumentów</a> oprócz perkusji. Instrument, którego Campfire nie zna, pozostaje tak, jak go zapisano, a melodię gra wibrafon. Campfire nigdy nie zapisuje wibrafonu: zamiast tego usuwa linię.</td><td translate="no"><code>vibraphone</code></td></tr>
+				<tr><td translate="no"><code>instrument</code></td><td>Instrument: dowolny z <a href="#instruments">instrumentów</a> oprócz perkusji. Instrument, którego Campfire nie zna, pozostaje tak, jak go zapisano, a melodię gra wibrafon. Campfire nigdy nie zapisuje wibrafonu: zamiast tego usuwa wiersz.</td><td translate="no"><code>vibraphone</code></td></tr>
 			</tbody>
 		</table>
 		</div>
 
 		<h2 id="built-in-styles">Wbudowane style</h2>
-		<p>Linia stylu wskazuje wbudowany styl po jego identyfikatorze, który zawsze gra ten sam styl.</p>
+		<p>Wiersz stylu wskazuje wbudowany styl po identyfikatorze, a ten sam identyfikator zawsze oznacza ten sam styl.</p>
 		<div class="table">
 		<table>
 			<thead>
@@ -461,7 +461,7 @@ K:G
 		</div>
 
 		<h2 id="files">Pliki stylów</h2>
-		<p>Styl zapisany w bibliotece to plik tekstowy z rozszerzeniem <em>.style</em>, który zawiera jeden styl, od linii początkowej do końcowej, z każdą linią, którą późniejsza wersja zapisze w jego wnętrzu.</p>
+		<p>Styl zapisany w bibliotece to plik tekstowy z rozszerzeniem <em>.style</em>, który zawiera jeden styl, od wiersza początkowego do końcowego, z każdym wierszem, który późniejsza wersja zapisze w jego wnętrzu.</p>
 
 		<h2 id="later-versions">Dla innych programów</h2>
 		<p>Format nie ma numeru wersji. Program, który zapisuje te pliki, trzyma się zamiast tego tych zasad:</p>
