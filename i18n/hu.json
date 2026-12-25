@@ -502,7 +502,7 @@
 	"Tap <em>Save</em>, then <em>Close</em>.": "Koppints a <em>Mentés</em>, majd a <em>Bezárás</em> gombra.",
 	"In the song’s file, so sync takes them to your other devices. They stay on the words, notes, and bars you drew them on when you change the text size, the line spacing, or the key.": "A dal fájljában, így a szinkronizálás a többi eszközödre is elviszi őket. Azoknál a szavaknál, hangoknál és ütemeknél maradnak, amelyekre rajzoltad őket, ha módosítod a szövegméretet, a sorközt vagy a hangnemet.",
 	"Are my drawings printed?": "Kinyomtatódnak a rajzaim?",
-	"Yes, the PDF has them in color. To print a song without them, untick <em>Drawings</em> among the PDF’s options.": "Igen, a PDF-ben színesben szerepelnek. Ha nélkülük nyomtatnál ki egy dalt, vedd ki a pipát a <em>Rajzok</em> mellől a PDF beállításainál.",
+	"Yes, the PDF has them in color. To print a song without them, uncheck <em>Drawings</em> among the PDF’s options.": "Igen, a PDF-ben színesben szerepelnek. Ha nélkülük nyomtatnál ki egy dalt, vedd ki a pipát a <em>Rajzok</em> mellől a PDF beállításainál.",
 	"Does a shared link include my drawings?": "Benne vannak a rajzaim egy megosztott linkben?",
 	"Yes. To leave them out, switch off <em>Include drawings</em> on the screen where you share the link.": "Igen. Ha kihagynád őket, kapcsold ki a <em>Rajzok megosztása</em> beállítást azon a képernyőn, ahol a linket megosztod.",
 	"Why can’t I see one of my drawings?": "Miért nem látom az egyik rajzomat?",

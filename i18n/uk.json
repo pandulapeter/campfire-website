@@ -502,7 +502,7 @@
 	"Tap <em>Save</em>, then <em>Close</em>.": "Натисни <em>Зберегти</em>, а потім <em>Закрити</em>.",
 	"In the song’s file, so sync takes them to your other devices. They stay on the words, notes, and bars you drew them on when you change the text size, the line spacing, or the key.": "У файлі пісні, тож синхронізація переносить їх і на інші твої пристрої. Коли ти змінюєш розмір тексту, міжрядковий інтервал чи тональність, вони лишаються на тих словах, нотах і тактах, на яких їх намальовано.",
 	"Are my drawings printed?": "Чи друкуються мої малюнки?",
-	"Yes, the PDF has them in color. To print a song without them, untick <em>Drawings</em> among the PDF’s options.": "Так, у PDF вони кольорові. Щоб надрукувати пісню без них, зніми позначку <em>Малюнки</em> в параметрах PDF.",
+	"Yes, the PDF has them in color. To print a song without them, uncheck <em>Drawings</em> among the PDF’s options.": "Так, у PDF вони кольорові. Щоб надрукувати пісню без них, зніми позначку <em>Малюнки</em> в параметрах PDF.",
 	"Does a shared link include my drawings?": "Чи є мої малюнки у спільному посиланні?",
 	"Yes. To leave them out, switch off <em>Include drawings</em> on the screen where you share the link.": "Так. Щоб не ділитися ними, вимкни <em>Додати малюнки</em> на екрані, на якому ділишся посиланням.",
 	"Why can’t I see one of my drawings?": "Чому я не бачу одного зі своїх малюнків?",
