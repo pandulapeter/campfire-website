@@ -173,7 +173,7 @@
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold_cyrillic.woff2?v=147d68cb" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
-	<link rel="stylesheet" href="../assets/tour.css?v=1d7516ff">
+	<link rel="stylesheet" href="../assets/tour.css?v=79901d06">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -330,6 +330,8 @@
 				<svg class="wire" id="wire" aria-hidden="true"><path id="wire-line"/></svg>
 				<div class="ring" id="ring"></div>
 			</div>
+			<!-- What a control changed in the device, said to a screen reader, which is not shown the device. -->
+			<p class="said" id="said" role="status"></p>
 	
 			<div class="tour-copy">
 				<ul class="highlights">
@@ -360,19 +362,37 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="laptop">
-					<h2>Колонки, що підлаштовуються під розмір тексту</h2>
+				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="size">
+					<h2>Під час гри</h2>
 					<div class="tabs" role="tablist" data-tabs="read">
-						<button type="button" role="tab" data-tab="laptop" aria-selected="true">Ноутбук</button>
-						<button type="button" role="tab" data-tab="tablet" aria-selected="false">Планшет</button>
-						<button type="button" role="tab" data-tab="phone" aria-selected="false">Телефон</button>
+						<button type="button" role="tab" data-tab="size" aria-selected="true">Розмір тексту</button>
+						<button type="button" role="tab" data-tab="draw" aria-selected="false">Малювання</button>
+						<button type="button" role="tab" data-tab="audience" aria-selected="false">Екран для глядачів</button>
 					</div>
-					<p class="lead">Збільш текст настільки, щоб його було видно з пюпітра, і пісня розкладеться на стільки колонок, скільки вміститься за такого розміру, хоч би на якому екрані вона була відкрита.</p>
-					<ul class="points">
-						<li>Гортай дотиком або педаллю – по цілій сторінці чи по одній колонці.</li>
-						<li>Автопрокрутка веде пісню однією колонкою, у темпі, розрахованому за її тривалістю.</li>
-						<li>Режим «Лише текст» ховає акорди для вокалістів.</li>
-					</ul>
+					<div class="panel" data-panel="size">
+						<p class="lead">Збільш текст настільки, щоб його було видно з пюпітра, і пісня розкладеться на стільки колонок, скільки вміститься за такого розміру, хоч би на якому екрані вона була відкрита.</p>
+						<ul class="points">
+							<li>Гортай дотиком або педаллю – по цілій сторінці чи по одній колонці.</li>
+							<li>Автопрокрутка веде пісню однією колонкою, у темпі, розрахованому за її тривалістю.</li>
+							<li>Показуй акорди над текстом чи просто в ньому або сховай їх для вокалістів.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="draw" hidden>
+						<p class="lead">Обведи слово чи виділи рядок. Коли змінюєш розмір тексту або тональність, малюнки лишаються біля своїх слів.</p>
+						<ul class="points">
+							<li>Малюй на тексті, табулатурах, сітках акордів і нотах.</li>
+							<li>Малюнки зберігаються у файлі пісні, тож синхронізуються разом із нею і друкуються в її PDF.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="audience" hidden>
+						<p class="lead">Підключи телевізор, проєктор або другий монітор, і глядачі побачать слова, написані великим шрифтом. Коли ти гортаєш сторінку, вона гортається і на їхньому екрані.</p>
+						<ul class="points">
+							<li>Можна показати й акорди та вибрати білі літери на чорному тлі або чорні на білому.</li>
+							<li>Затемнюй екран, коли захочеш. Він чорний і тоді, коли жодної пісні не відкрито.</li>
+							<li>Поки грає акомпанемент, частини пісні, які зараз не звучать, приглушено.</li>
+							<li>Працює на комп’ютерах, на багатьох телефонах і планшетах Android, а також на iPhone та iPad з iOS 27, iPadOS 27 або новішими версіями.</li>
+						</ul>
+					</div>
 				</article>
 	
 				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
@@ -522,14 +542,14 @@
 					<p>Шукай пісні за назвою, виконавцем, текстом чи власними кольоровими тегами – найближчі збіги будуть першими.</p>
 				</li>
 				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg>
-					<h3>Малювання на піснях</h3>
-					<p>Обведи слово чи виділи рядок – у тексті, табулатурах і нотах.</p>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 14.5A8 8 0 1 0 6 6.8L4 10M12 8v4.5l3 2"/></svg>
+					<h3>Відновлення видалених пісень</h3>
+					<p>Скасуй видалення одразу. Пізніше відкрий <em>Нещодавно видалені</em> в <em>Параметри → Бібліотека</em>: пристрій, на якому видалено пісню чи сетлист, зберігає їх 30 днів.</p>
 				</li>
 				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg>
-					<h3>Екран для глядачів</h3>
-					<p>Покажи текст великим шрифтом на проєкторі чи телевізорі, поки читаєш зі своєї сторінки.</p>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg>
+					<h3>Віджети на головному екрані</h3>
+					<p>На Android та iOS віджет на головному екрані показує випадкові пісні або сетлист: найближчий чи той, який ти вибереш.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>
@@ -631,7 +651,7 @@
 	<span data-word="source-cho">Файл ChordPro</span>
 	<span data-word="source-backup">Резервна копія іншого застосунку</span>
 	<span data-word="source-phone">Твій телефон, через Dropbox</span>
-	<span data-word="backup-file">Резервна копія SongbookPro · пісень: {songs} · 1 сет</span>
+	<span data-word="backup-file">Резервна копія пісенника · пісень: {songs} · 1 сетлист</span>
 	<span data-word="copied-text">Текст пісні скопійовано</span>
 	<span data-word="copied-url">URL-адресу сайту скопійовано</span>
 	<span data-word="notes">Нотатки</span>
@@ -653,6 +673,12 @@
 	<span data-word="stop">Зупинити</span>
 	<span data-word="columns-fit">Стільки колонок, скільки вміститься</span>
 	<span data-word="columns-fewer">Менше колонок, але більших</span>
+	<span data-word="draw">Малюй на цьому рядку</span>
+	<span data-word="draw-line">«{line}» з твоїми малюнками</span>
+	<span data-word="draw-stays">Розмір тексту: {size}. Твої малюнки й далі на тих самих словах.</span>
+	<span data-word="turn-page">Гортай сторінки</span>
+	<span data-word="page-previous">Попередня сторінка</span>
+	<span data-word="page-next">Наступна сторінка</span>
 	<span data-word="smaller">Менший текст</span>
 	<span data-word="larger">Більший текст</span>
 	<span data-word="transpose-down">Транспонувати нижче</span>
@@ -669,11 +695,11 @@
 	<span data-word="metronome-start">Запустити метроном</span>
 	<span data-word="metronome-stop">Зупинити метроном</span>
 </template>
-<script src="../assets/tour-data.js?v=27c919ab"></script>
-<script src="../assets/uk/tour-words.js?v=cc7a3d5c"></script>
+<script src="../assets/tour-data.js?v=f455156f"></script>
+<script src="../assets/uk/tour-words.js?v=a7fcea4e"></script>
 <script src="../assets/tour-staves.js?v=ea64344d"></script>
 <script src="../assets/tour-ui.js?v=277d6efb"></script>
-<script src="../assets/tour.js?v=fbd97bcf"></script>
+<script src="../assets/tour.js?v=0e23d1fc"></script>
 <script src="../assets/home.js?v=2687f926"></script>
 </body>
 </html>

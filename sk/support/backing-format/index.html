@@ -203,7 +203,7 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Podpora</a></p>
 		<h1>Formát sprievodu</h1>
-		<p>Campfire zapisuje sprievodnú stopu piesne do jej vlastného súboru ChordPro ako direktívy, ktoré sa začínajú na <code>x_campfire_</code>. Každý iný program pre ChordPro ich ignoruje. Táto stránka opisuje každú z nich, ak chceš sprievod napísať ručne na paneli <em>Text</em> v editore alebo ho čítať v inom programe. Aplikácia to všetko zapíše za teba: pozri <a href="../backing-tracks/">Ako fungujú sprievodné stopy</a>.</p>
+		<p>Campfire zapisuje sprievodnú stopu piesne do jej vlastného súboru ChordPro ako direktívy, ktoré sa začínajú na <code>x_campfire_</code>. Každý iný program pre ChordPro ich ignoruje. Táto stránka ti pomôže, ak chceš sprievod napísať ručne na paneli <em>Text</em> v editore alebo ho čítať v inom programe. Opisuje všetky tieto direktívy okrem <code>x_campfire_mark</code>, ktorá obsahuje kresbu. Aplikácia to všetko zapíše za teba: pozri <a href="../backing-tracks/">Ako fungujú sprievodné stopy</a>.</p>
 		<pre translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
@@ -288,7 +288,7 @@
 				<tr><td translate="no"><code>label</code></td><td>Názov štýlu, ktorým naň odkazuje riadok so štýlom.</td><td>Žiadne</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Taktové označenie, pre ktoré sú stopy napísané, napríklad <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>O koľko neskôr zaznejú miesta mimo doby (pozri <a href="#swing">Swing</a>): desatinné číslo od 0, rovno, po 1, plný triolový feeling.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>Funkcie, ktoré program musí poznať, aby štýl zahral, oddelené čiarkami. Campfire 6.0.0 nedefinuje žiadne.</td><td>Žiadne</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Funkcie, ktoré program musí poznať, aby štýl zahral, oddelené čiarkami. Campfire zatiaľ nedefinuje žiadne.</td><td>Žiadne</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -470,7 +470,7 @@ K:G
 			<li>Štýl, ktorého <code>requires</code> uvádza funkciu, ktorú nepoznáš, sa zachová tak, ako je zapísaný, a nehrá sa: jeho názov sa preskočí, akoby nič nenašiel.</li>
 			<li>Nikdy nepomenuj mriežku, časť ani štýl <code>none</code>, čo znamená žiadnu mriežku a žiadny štýl.</li>
 		</ul>
-		<p>Atribúty za <code>;</code> na konci stopy, modifikátory za krokom, napríklad <code>x@60</code>, a skupiny v zátvorkách sú vyhradené: Campfire 6.0.0 ich zachová, ale zatiaľ ich nehrá.</p>
+		<p>Atribúty za <code>;</code> na konci stopy, modifikátory za krokom, napríklad <code>x@60</code>, a skupiny v zátvorkách sú vyhradené: Campfire ich zachová, ale zatiaľ ich nehrá.</p>
 		<p>Úplná špecifikácia so všetkými okrajovými prípadmi je <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md v repozitári aplikácie</a>.</p>
 	</main>
 

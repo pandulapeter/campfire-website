@@ -144,6 +144,8 @@ CAMPFIRE.ui = {
 	"setlists_move_down": "Μετακίνηση κάτω",
 	"setlists_remove_song": "Αφαίρεση από τη setlist",
 	"backing_section_times": "Φορές που παίζεται",
+	"drawing_pen": "Στυλό",
+	"drawing_highlighter": "Μαρκαδόρος",
 	"backing_sung_suggestion": {
 		"one": "%1$d μέρος έχει τις ίδιες συγχορδίες με: %2$s",
 		"other": "%1$d μέρη έχουν τις ίδιες συγχορδίες με: %2$s"

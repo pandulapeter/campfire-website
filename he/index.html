@@ -173,7 +173,7 @@
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold_hebrew.woff2?v=bf118e79" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
-	<link rel="stylesheet" href="../assets/tour.css?v=1d7516ff">
+	<link rel="stylesheet" href="../assets/tour.css?v=79901d06">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -330,6 +330,8 @@
 				<svg class="wire" id="wire" aria-hidden="true"><path id="wire-line"/></svg>
 				<div class="ring" id="ring"></div>
 			</div>
+			<!-- What a control changed in the device, said to a screen reader, which is not shown the device. -->
+			<p class="said" id="said" role="status"></p>
 	
 			<div class="tour-copy">
 				<ul class="highlights">
@@ -360,19 +362,37 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="laptop">
-					<h2>טורים שמתאימים את עצמם לגודל הטקסט</h2>
+				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="size">
+					<h2>תוך כדי נגינה</h2>
 					<div class="tabs" role="tablist" data-tabs="read">
-						<button type="button" role="tab" data-tab="laptop" aria-selected="true">מחשב נייד</button>
-						<button type="button" role="tab" data-tab="tablet" aria-selected="false">טאבלט</button>
-						<button type="button" role="tab" data-tab="phone" aria-selected="false">טלפון</button>
+						<button type="button" role="tab" data-tab="size" aria-selected="true">גודל טקסט</button>
+						<button type="button" role="tab" data-tab="draw" aria-selected="false">ציור</button>
+						<button type="button" role="tab" data-tab="audience" aria-selected="false">מסך לקהל</button>
 					</div>
-					<p class="lead">הגדילו את הטקסט כמה שצריך כדי לקרוא אותו מהכן, והשיר יתפרס על כמה טורים שנכנסים בגודל הזה, בכל מסך שבו הוא פתוח.</p>
-					<ul class="points">
-						<li>דפדוף בהקשה או בדוושת דפדוף, עמוד שלם או טור אחד בכל פעם.</li>
-						<li>גלילה אוטומטית מציגה את השיר בטור אחד, מתוזמנת לאורך שלו.</li>
-						<li>מצב מילים בלבד מסתיר את האקורדים בשביל מי שרק שרים.</li>
-					</ul>
+					<div class="panel" data-panel="size">
+						<p class="lead">הגדילו את הטקסט כמה שצריך כדי לקרוא אותו מהכן, והשיר יתפרס על כמה טורים שנכנסים בגודל הזה, בכל מסך שבו הוא פתוח.</p>
+						<ul class="points">
+							<li>דפדוף בהקשה או בדוושת דפדוף, עמוד שלם או טור אחד בכל פעם.</li>
+							<li>גלילה אוטומטית מציגה את השיר בטור אחד, מתוזמנת לאורך שלו.</li>
+							<li>הציגו את האקורדים מעל המילים או בתוך המילים, או הסתירו אותם בשביל מי שרק שרים.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="draw" hidden>
+						<p class="lead">הקיפו מילה או הדגישו שורה. הציורים שלכם נשארים צמודים למילים גם כשמשנים את גודל הטקסט או את הטונליות.</p>
+						<ul class="points">
+							<li>ציירו על המילים, על הטאבים, על גריד האקורדים ועל התווים.</li>
+							<li>הציורים שלכם נשמרים בקובץ של השיר, ולכן הם מסתנכרנים יחד איתו ומודפסים ב־PDF שלו.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="audience" hidden>
+						<p class="lead">חברו טלוויזיה, מקרן או מסך נוסף, והקהל יראה את המילים באותיות גדולות. כשאתם מעבירים עמוד, גם העמוד במסך של הקהל מתחלף.</p>
+						<ul class="points">
+							<li>אפשר להציג גם את האקורדים, ולבחור בין אותיות לבנות על שחור לאותיות שחורות על לבן.</li>
+							<li>החשיכו את המסך מתי שתרצו. הוא שחור גם כשאף שיר לא פתוח.</li>
+							<li>כשרצועת ליווי מתנגנת, הקטעים בעמוד שלא מתנגנים באותו רגע מעומעמים.</li>
+							<li>זה עובד במחשבים, בהרבה טלפונים וטאבלטים עם Android, ובמכשירי iPhone ו־iPad החל מ־iOS 27 ומ־iPadOS 27.</li>
+						</ul>
+					</div>
 				</article>
 	
 				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
@@ -522,14 +542,14 @@
 					<p>מוצאים שירים לפי שם, אמן, מילים או תגיות צבעוניות משלכם, וההתאמות הקרובות ביותר מופיעות ראשונות.</p>
 				</li>
 				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg>
-					<h3>ציור על שירים</h3>
-					<p>הקיפו מילה או הדגישו שורה, על המילים, על הטאבים ועל התווים.</p>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 14.5A8 8 0 1 0 6 6.8L4 10M12 8v4.5l3 2"/></svg>
+					<h3>שחזור שירים שנמחקו</h3>
+					<p>בטלו מחיקה מיד. מאוחר יותר, פתחו את <em>נמחקו לאחרונה</em> ב<em>הגדרות ← ספרייה</em>: המכשיר שבו מחקתם שיר או סט־ליסט שומר אותם למשך 30 יום.</p>
 				</li>
 				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg>
-					<h3>מסך לקהל</h3>
-					<p>הציגו את המילים באותיות גדולות על מקרן או טלוויזיה, בזמן שאתם קוראים מהעמוד שלכם.</p>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg>
+					<h3>ווידג׳טים למסך הבית</h3>
+					<p>ב־Android וב־iOS, ווידג׳ט במסך הבית מציג שירים אקראיים או סט־ליסט: הסט־ליסט הקרוב שלכם, או אחד שתבחרו.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>
@@ -631,7 +651,7 @@
 	<span data-word="source-cho">קובץ ChordPro</span>
 	<span data-word="source-backup">גיבוי של אפליקציה אחרת</span>
 	<span data-word="source-phone">הטלפון שלכם, דרך Dropbox</span>
-	<span data-word="backup-file">גיבוי של SongbookPro‏ · {songs} שירים · סט אחד</span>
+	<span data-word="backup-file">גיבוי של שירון · {songs} שירים · סט־ליסט אחד</span>
 	<span data-word="copied-text">טקסט השיר הועתק</span>
 	<span data-word="copied-url">כתובת האתר הועתקה</span>
 	<span data-word="notes">פתקים</span>
@@ -653,6 +673,12 @@
 	<span data-word="stop">עצירה</span>
 	<span data-word="columns-fit">כמה טורים שנכנסים</span>
 	<span data-word="columns-fewer">פחות טורים, גדולים יותר</span>
+	<span data-word="draw">ציירו על השורה הזאת</span>
+	<span data-word="draw-line">“{line}”, עם הציורים שלכם עליה</span>
+	<span data-word="draw-stays">גודל טקסט {size}. הציורים שלכם עדיין על אותן מילים.</span>
+	<span data-word="turn-page">העבירו עמוד</span>
+	<span data-word="page-previous">העמוד הקודם</span>
+	<span data-word="page-next">העמוד הבא</span>
 	<span data-word="smaller">טקסט קטן יותר</span>
 	<span data-word="larger">טקסט גדול יותר</span>
 	<span data-word="transpose-down">הורדת טונליות</span>
@@ -669,11 +695,11 @@
 	<span data-word="metronome-start">הפעלת המטרונום</span>
 	<span data-word="metronome-stop">עצירת המטרונום</span>
 </template>
-<script src="../assets/tour-data.js?v=27c919ab"></script>
-<script src="../assets/he/tour-words.js?v=cf48fd7b"></script>
+<script src="../assets/tour-data.js?v=f455156f"></script>
+<script src="../assets/he/tour-words.js?v=b27a9440"></script>
 <script src="../assets/tour-staves.js?v=ea64344d"></script>
 <script src="../assets/tour-ui.js?v=277d6efb"></script>
-<script src="../assets/tour.js?v=fbd97bcf"></script>
+<script src="../assets/tour.js?v=0e23d1fc"></script>
 <script src="../assets/home.js?v=2687f926"></script>
 </body>
 </html>

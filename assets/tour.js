@@ -562,7 +562,7 @@ function qrSVG(text) {
 			'<span class="ap-ib">' + APP.icon("back") + '</span><span class="ap-cover" style="background-image:url(' + songCover + ')"></span>' +
 			'<span class="ap-title"><b>' + esc(meta.title) + APP.icon("expand", "chev") + '</b><span>' + esc(meta.artist) + '</span></span>' +
 			'<span class="ap-key sv-key">' + keyChip(songKey, "k") + '<small class="kt" dir="ltr"></small></span>' +
-			'<span class="ap-ib ap-star">' + APP.icon("setlists_outline") + '</span><span class="ap-ib sv-size" id="sv-more">' + APP.icon("more") + '</span>' + menuHTML() + '</div>' +
+			'<span class="ap-ib ap-star">' + APP.icon("setlists_outline") + '</span><span class="ap-ib sv-size" id="sv-more">' + APP.icon("more") + '</span>' + menuHTML() + '</div>' + drawBarHTML() +
 			'<div class="ap-main"><div class="ap-left"><div class="sv-body"><div class="sv-clip"><div class="sv-cols" id="sv-cols" data-live="read">';
 		var counts = {}, seen = {};
 		amazing.sections.forEach(function (sec) { counts[sec.kind] = (counts[sec.kind] || 0) + 1; });
@@ -571,11 +571,11 @@ function qrSVG(text) {
 			seen[sec.kind] = (seen[sec.kind] || 0) + 1;
 			var n = counts[sec.kind] > 1 ? " " + seen[sec.kind] : "";
 			if (sec.kind === "grid") {
-				h += '<div class="sv-sec">' + sectionHead(UI.song_editor_section_intro, "first") + APP.gridHTML(gridBars, gridRepeat, gridPerRow) + '</div>';
+				h += '<div class="sv-sec sv-wordless">' + sectionHead(UI.song_editor_section_intro, "first") + APP.gridHTML(gridBars, gridRepeat, gridPerRow) + '</div>';
 			} else if (sec.kind === "abc") {
-				h += '<div class="sv-sec">' + sectionHead(UI.song_details_section_abc) + '<div class="staff sv-staff" id="sv-staff" translate="no"></div></div>';
+				h += '<div class="sv-sec sv-wordless">' + sectionHead(UI.song_details_section_abc) + '<div class="staff sv-staff" id="sv-staff" translate="no"></div></div>';
 			} else if (sec.kind === "tab") {
-				h += '<div class="sv-sec">' + sectionHead(sec.label || UI.song_details_section_tab) + '<div class="sv-tab" data-tab="' + esc(sec.lines.join("\n")) + '"></div></div>';
+				h += '<div class="sv-sec sv-wordless">' + sectionHead(sec.label || UI.song_details_section_tab) + '<div class="sv-tab" data-tab="' + esc(sec.lines.join("\n")) + '"></div></div>';
 			} else if (sec.kind === "verse") {
 				h += '<div class="sv-sec">' + sectionHead((sec.label || UI.song_editor_section_verse) + n, false);
 				sec.lines.filter(function (l) { return l.trim(); }).forEach(function (line) { h += lyricLine(line); });
@@ -590,6 +590,15 @@ function qrSVG(text) {
 		h += sheetsHTML();
 		h += shareHTML();
 		return h + '</div>';
+	}
+
+	// What the song is drawn with, in the app bar's place while it is drawn on (SongDrawingBar.kt): the tools, the colors,
+	// and what a stroke can be taken back with. A narrow bar has the tool and the color in use alone.
+	function drawBarHTML() {
+		var button = function (ic, cls, tool) { return '<span class="ap-ib' + (cls ? " " + cls : "") + '"' + (tool ? ' data-tool="' + tool + '"' : '') + '>' + APP.icon(ic) + '</span>'; };
+		return '<div class="ap-bar dr-bar">' + button("clear", "dr-close") + button("draw", "dr-tool", "pen") + button("highlighter", "dr-tool", "highlighter") + button("eraser", "dr-tool") +
+			'<span class="dr-colors">' + ["red", "yellow", "green", "blue"].map(function (c) { return '<span class="ap-ib"><i data-color="' + c + '"></i></span>'; }).join("") + '</span>' +
+			button("undo", "dr-undo") + button("redo", "off") + button("delete", "dr-tool dr-all") + button("save", "dr-undo") + '</div>';
 	}
 
 	// The song's menu (SongActions.kt, OverflowMenu.kt) and the Share song screen it opens (feature-export): the formats as
@@ -948,6 +957,181 @@ function qrSVG(text) {
 	}
 	function stopTuner() { clearInterval(tunerTimer); tunerTimer = null; }
 
+	// ---------- Drawing on the song ----------
+	// The first line sung is there to draw on in the loupe, larger, and the same strokes are on it in the device. As in the
+	// app (ui/drawing), a stroke belongs to the words: one on a single word keeps its shape and hangs from the letter in its
+	// middle, any other runs from letter to letter, stretched and cut with the words as they wrap. A stroke's points are in
+	// ems from the middle of the letters' height, those of one that runs along the words counted in letters across.
+	var drawnText = lineModel(verses[0][0]).text, tool = "pen", strokes = [circled("grace"), highlighted("sweet the sound")];
+	function circled(name) {
+		var at = drawnText.indexOf(name), points = [], reach = name.length * 0.3 + 0.1;
+		for (var a = -2.3; a < 4.5; a += 0.25) points.push([Math.cos(a) * reach * (1 + 0.02 * a), Math.sin(a) * (0.7 + 0.03 * a) - 0.02 * a]);
+		return { tool: "pen", at: at + name.length / 2, points: points };
+	}
+	function highlighted(name) {
+		var at = drawnText.indexOf(name), points = [];
+		for (var i = 0; i <= name.length; i++) points.push([at + i, 0.05 * Math.sin(i / 3)]);
+		return { tool: "highlighter", points: points };
+	}
+	// Where each letter of a line stands in it, in its own pixels, however the device is scaled: its rows are found by it.
+	function lettersOf(line, words) {
+		var box = line.getBoundingClientRect(), k = box.width / line.offsetWidth || 1, range = d.createRange(), all = [];
+		words.forEach(function (el) {
+			var node = el.firstChild;
+			for (var i = 0; node && i < node.length; i++) {
+				range.setStart(node, i); range.setEnd(node, i + 1);
+				var r = range.getClientRects()[0], last = all[all.length - 1];
+				// A space at the end of a row takes no room.
+				all.push(r ? { left: (r.left - box.left) / k, right: (r.right - box.left) / k, middle: ((r.top + r.bottom) / 2 - box.top) / k } : { left: last ? last.right : 0, right: last ? last.right : 0, middle: last ? last.middle : 0 });
+			}
+		});
+		return { all: all, em: words.length ? parseFloat(getComputedStyle(words[0]).fontSize) : 0 };
+	}
+	function curve(points) {
+		var path = "M" + points[0].map(px);
+		for (var i = 1; i < points.length - 1; i++) path += "Q" + points[i].map(px) + " " + px((points[i][0] + points[i + 1][0]) / 2) + "," + px((points[i][1] + points[i + 1][1]) / 2);
+		return path + "L" + points[points.length - 1].map(px);
+	}
+	function px(n) { return n.toFixed(1); }
+	function strokePath(stroke, letters) {
+		var all = letters.all, em = letters.em, last = all.length - 1;
+		function across(at) { var i = clamp(Math.floor(at), 0, last), l = all[i]; return at < 0 ? l.left + at * em : at > last + 1 ? l.right + (at - last - 1) * em : l.left + (l.right - l.left) * (at - i); }
+		if (stroke.at !== undefined) {
+			var x = across(stroke.at), y = all[clamp(Math.floor(stroke.at), 0, last)].middle;
+			return curve(stroke.points.map(function (p) { return [x + p[0] * em, y + p[1] * em]; }));
+		}
+		// Between two points a letter or more apart there is one at every letter, so that each row has its own share.
+		var rows = [], row = null, middle;
+		function add(at, up) {
+			var l = all[clamp(Math.floor(at), 0, last)];
+			if (!row || Math.abs(l.middle - middle) > em / 2) { row = []; rows.push(row); middle = l.middle; }
+			row.push([across(at), l.middle + up * em]);
+		}
+		stroke.points.forEach(function (p, i) {
+			var from = i ? stroke.points[i - 1] : p, steps = Math.max(1, Math.ceil(Math.abs(p[0] - from[0])));
+			for (var s = i ? 1 : steps; s <= steps; s++) add(from[0] + (p[0] - from[0]) * s / steps, from[1] + (p[1] - from[1]) * s / steps);
+		});
+		return rows.filter(function (r) { return r.length > 1; }).map(curve).join("");
+	}
+	// A highlighter's strokes are behind the words, a pen's over them.
+	function drawStrokes(line, words, list) {
+		line.querySelectorAll(":scope > .dr-strokes").forEach(function (el) { el.remove(); });
+		var letters = lettersOf(line, words);
+		if (!letters.all.length) return;
+		["highlighter", "pen"].forEach(function (kind) {
+			var paths = list.filter(function (s) { return s.tool === kind; }).map(function (s) { return '<path d="' + strokePath(s, letters) + '"/>'; }).join("");
+			if (paths) line.insertAdjacentHTML("beforeend", '<svg class="dr-strokes ' + kind + '" style="--em:' + px(letters.em) + 'px" aria-hidden="true">' + paths + '</svg>');
+		});
+	}
+	function drawnLine() { return cols.querySelector(".ap-line"); }
+	function drawOnDevice() {
+		var line = drawnLine();
+		line.classList.add("drawn");
+		drawStrokes(line, [].slice.call(line.querySelectorAll(".ap-seg > span")), strokes);
+		sv.querySelectorAll(".dr-bar [data-tool]").forEach(function (el) { el.classList.toggle("on", el.dataset.tool === tool); });
+		sv.querySelectorAll(".dr-bar [data-color]").forEach(function (el) { el.classList.toggle("on", el.dataset.color === (tool === "pen" ? "red" : "yellow")); });
+		sv.querySelectorAll(".dr-undo").forEach(function (el) { el.classList.toggle("off", !strokes.length); });
+	}
+	// The loupe's line, drawn on with the pointer. A finger moving up or down scrolls the page, one moving sideways draws.
+	function bindDrawing() {
+		var line = $("dr-line"), words = [line.querySelector(".dr-words")];
+		drawStrokes(line, words, strokes);
+		line.addEventListener("pointerdown", function (e) {
+			if (e.button || !e.isPrimary) return;
+			var letters = lettersOf(line, words), all = letters.all, em = letters.em, points = [], box = line.getBoundingClientRect(), kind = tool;
+			line.setPointerCapture(e.pointerId);
+			// The letter nearest to a point, in the row nearest to it, and how far along it the point is.
+			function placed(p) {
+				var row = all.reduce(function (best, l) { return Math.abs(l.middle - p[1]) < Math.abs(best - p[1]) ? l.middle : best; }, all[0].middle), at = 0, near = Infinity;
+				all.forEach(function (l, i) { var off = Math.max(l.left - p[0], p[0] - l.right, 0); if (Math.abs(l.middle - row) < em / 2 && l.right > l.left && off < near) { near = off; at = i; } });
+				var l = all[at], along = (p[0] - l.left) / (l.right - l.left);
+				return [at === 0 && along < 0 ? (p[0] - l.left) / em : at === all.length - 1 && along > 1 ? at + 1 + (p[0] - l.right) / em : at + clamp(along, 0, 1), (p[1] - row) / em];
+			}
+			function stroke() {
+				var xs = points.map(function (p) { return p[0]; }), ys = points.map(function (p) { return p[1]; });
+				var left = Math.min.apply(null, xs), right = Math.max.apply(null, xs), middle = [(left + right) / 2, (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2], at = placed(middle);
+				var word = clamp(Math.floor(at[0]), 0, all.length - 1), from = word, to = word;
+				while (from > 0 && drawnText.charAt(from - 1) !== " ") from--;
+				while (to < all.length - 1 && drawnText.charAt(to + 1) !== " ") to++;
+				if (left < all[from].left - em * 0.8 || right > all[to].right + em * 0.8) return { tool: kind, points: points.map(placed) };
+				var x = all[word].left + (all[word].right - all[word].left) * clamp(at[0] - word, 0, 1);
+				return { tool: kind, at: word + clamp(at[0] - word, 0, 0.999), points: points.map(function (p) { return [(p[0] - x) / em, (p[1] - all[word].middle) / em]; }) };
+			}
+			function move(ev) {
+				if (ev.pointerId !== e.pointerId) return;
+				var p = [ev.clientX - box.left, ev.clientY - box.top], last = points[points.length - 1];
+				if (last && Math.hypot(p[0] - last[0], p[1] - last[1]) < 2) return;
+				points.push(p);
+				if (points.length > 2) drawStrokes(line, words, strokes.concat(stroke()));
+			}
+			function end(ev) {
+				if (ev.pointerId !== e.pointerId) return;
+				["pointermove", "pointerup", "pointercancel"].forEach(function (name) { line.removeEventListener(name, name === "pointermove" ? move : end); });
+				if (ev.type === "pointerup" && points.length > 2) { strokes.push(stroke()); drawOnDevice(); }
+				refreshLoupe();
+			}
+			move(e);
+			line.addEventListener("pointermove", move); line.addEventListener("pointerup", end); line.addEventListener("pointercancel", end);
+		});
+	}
+
+	// ---------- The audience screen ----------
+	// The words of the page the player is on, on a television beside the player's own screen: white on black, as large as
+	// they fit (FitAudiencePage.kt, AudienceRowStyle.kt), the song's title over its first page. The song is shown without
+	// its chord grid, sheet music, and tab there, as the Preferences can have it, so that every page has words to sing.
+	var tv = d.createElement("div"), tvShown = "", tvSize = 0, pen2d = d.createElement("canvas").getContext("2d");
+	tv.className = "tv"; tv.innerHTML = '<div class="tv-face"><div class="tv-page" dir="ltr"></div></div>';
+	device.appendChild(tv);
+	function inTab(tab) { return !!current && current.dataset.key === "read" && current.dataset.tab === tab; }
+	function wordsOnPage() {
+		var box = cols.getBoundingClientRect(), k = box.width / cols.offsetWidth || 1, from = (cols.clientWidth + gapOf()) * page, to = from + cols.clientWidth;
+		function isOn(el) { var r = el.getBoundingClientRect(), x = ((r.left + r.right) / 2 - box.left) / k; return r.width > 0 && x >= from && x <= to; }
+		return [].map.call(cols.querySelectorAll(".sv-sec:not(.sv-wordless)"), function (sec) {
+			var lines = [].filter.call(sec.querySelectorAll(".ap-line"), isOn).map(function (l) { return [].map.call(l.querySelectorAll(".ap-seg > span"), function (s) { return s.textContent; }).join("").trim(); });
+			return lines.length || isOn(sec.querySelector(".ap-pill")) ? { name: sec.querySelector(".ap-pill").textContent, lines: lines } : null;
+		}).filter(Boolean);
+	}
+	function widthOf(text, weight) { pen2d.font = weight + " 100px Inter, sans-serif"; return pen2d.measureText(text).width / 100; }
+	function drawAudience(turned) {
+		var parts = wordsOnPage(), first = page === 0, says = JSON.stringify([parts, first]);
+		if (!parts.length || says === tvShown) return;
+		tvShown = says;
+		// A screen of 16 by 9, measured in hundredths of its height.
+		var W = 1600 / 9, H = 100, title = Math.min(H / 26, W / 30), titleRoom = H * 0.035 + title * 1.7;
+		var width = W * 0.91 * 0.99, height = H - (first ? titleRoom + H * 0.05 : H * 0.1), best = null;
+		parts.forEach(function (p) {
+			p.width = Math.max.apply(null, [widthOf(p.name, 700) / 2].concat(p.lines.map(function (l) { return widthOf(l, 500); })));
+			p.height = 0.76 + 1.26 * p.lines.length;
+		});
+		// As many columns as let the text be largest, each section whole.
+		for (var n = 1; n <= Math.min(3, parts.length); n++) {
+			var per = Math.ceil(parts.length / n), columns = [];
+			for (var i = 0; i < parts.length; i += per) columns.push(parts.slice(i, i + per));
+			var wide = columns.reduce(function (sum, c) { return sum + Math.max.apply(null, c.map(function (p) { return p.width; })); }, 1.6 * (columns.length - 1));
+			var tall = Math.max.apply(null, columns.map(function (c) { return c.reduce(function (sum, p) { return sum + p.height; }, 0.75 * (c.length - 1)); }));
+			var size = Math.min(width / wide, height / tall, H * 0.105), rating = size * Math.pow(0.96, n - 1);
+			if (!best || rating > best.rating) best = { size: size, rating: rating, columns: columns };
+		}
+		// A song keeps to one size where the page nearly fits it.
+		if (turned && tvSize && tvSize <= best.size && tvSize >= best.size * 0.88) best.size = tvSize;
+		tvSize = best.size;
+		var el = tv.querySelector(".tv-page"), html = (first ? '<p class="tv-title" style="font-size:' + title.toFixed(2) + 'cqh"><b>' + esc(meta.title) + '</b> ' + esc(meta.artist) + '</p>' : '') +
+			'<div class="tv-words" style="font-size:' + best.size.toFixed(2) + 'cqh">' + best.columns.map(function (c) {
+				return '<div>' + c.map(function (p) { return '<div class="tv-part"><h6>' + esc(p.name) + '</h6>' + p.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join("") + '</div>'; }).join("") + '</div>';
+			}).join("") + '</div>';
+		el.getAnimations && el.getAnimations().forEach(function (a) { a.cancel(); });
+		if (!turned || reduced.matches || !el.animate) { el.innerHTML = html; return; }
+		// One page is gone before the next one comes (AudiencePageTurn.kt).
+		el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 110 }).onfinish = function () {
+			el.innerHTML = html;
+			el.animate([{ opacity: 0, transform: "translateY(1.2%)" }, { opacity: 1, transform: "none" }], { duration: 210, easing: "cubic-bezier(.4,0,.2,1)" });
+		};
+	}
+	// The step button the loupe stands for; on a narrow window the television is over it.
+	function nextPage() { return narrowQuery.matches ? null : sv.querySelector(".sv-page .st.dn"); }
+	function pageName() { return UI.print_page.replace("%1$d", page + 1).replace("%2$d", pageCount()); }
+	function turnPage(by) { var n = pageCount(); page = (page + by + n) % n; showPage(true); }
+
 	// ---------- Page turns ----------
 	var page = 0;
 	function gapOf() { return parseFloat(getComputedStyle(cols).columnGap) || 0; }
@@ -979,21 +1163,6 @@ function qrSVG(text) {
 		var spare = cols.clientHeight - bottom;
 		return bottom && spare > 12 ? Math.round(spare * 0.45) : 0;
 	}
-	// The grid's rows as the app breaks them (GridBarLayout.barsPerRow): where the bars of a line do not fit the column,
-	// as few rows as hold them, the bars shared out evenly, so that four bars slightly too wide are two and two.
-	function fitGrid() {
-		var grid = cols.querySelector(".ap-grid"), rows = grid && grid.firstChild;
-		if (!rows) return;
-		var width = function (el) { return parseFloat(getComputedStyle(el).width) || 0; };
-		grid.classList.remove("broken");
-		for (var n = 1; n <= gridPerRow; n++) {
-			rows.style.setProperty("--gc", Math.ceil(gridPerRow / n));
-			if (width(rows) <= width(grid) + 0.5) break;
-		}
-		if (n === 1) return;
-		rows.style.setProperty("--gw", (width(rows.firstChild) / parseFloat(getComputedStyle(rows).fontSize)).toFixed(3) + "em");
-		grid.classList.add("broken");
-	}
 	// A section never leaves its head alone at the foot of a column: Safari does not keep the two together when asked to
 	// (break-after), so a section whose first line is in another column than its head starts in that column.
 	function keepHeads(list) {
@@ -1004,19 +1173,34 @@ function qrSVG(text) {
 			if (head && first && first.getBoundingClientRect().top < head.getBoundingClientRect().top) sec.style.breakBefore = "column";
 		});
 	}
-	function showPage() {
+	function showPage(turned) {
+		// The audience's page turns with the player's, so there the text is large enough for the song to have a second one,
+		// and a size up from the usual one, as for reading off a stand, where the screen is tall enough for it.
+		if (inTab("audience")) audienceSizes.slice(screen.dataset.low === "1" ? 0 : 1).some(function (ts) { sv.style.setProperty("--ts", ts); setPages(); return pageCount() > 1; });
+		else setPages();
+		var n = pageCount();
+		// The line drawn on stays in sight as the song is set anew, unless the visitor turned its page.
+		if (inTab("draw") && turned !== true) page = pageOf(drawnLine());
+		page = Math.min(page, n - 1);
+		var drop = pageDrop();
+		cols.style.transform = page || drop ? "translate(" + (-(cols.clientWidth + gapOf()) * page) + "px," + drop + "px)" : "";
+		$("sv-page").innerHTML = stepperHTML(n, page);
+		if (inTab("draw")) drawOnDevice();
+		if (inTab("audience")) { drawAudience(turned === true); if ($("lv-page")) $("lv-page").textContent = pageName(); if (loupeTarget) loupeTarget = nextPage(); placeLoupe(); }
+	}
+	function pageOf(el) {
+		var box = cols.getBoundingClientRect(), k = box.width / cols.offsetWidth || 1;
+		return Math.max(0, Math.floor((el.getBoundingClientRect().left - box.left) / k / (cols.clientWidth + gapOf()) + 0.01));
+	}
+	var audienceSizes = [1, 1.1, 1.25, 1.6, 2, 2.5];
+	function setPages() {
 		framePage();
-		fitGrid();
 		// A song read whole on one page keeps its sections whole, its columns evened out; one that is stepped through
 		// is set like a magazine, its columns filled and its sections running on.
 		cols.classList.remove("even"); cols.classList.add("whole");
 		if (pageCount() > 1) cols.classList.remove("whole");
 		else { cols.classList.add("even"); if (pageCount() > 1 || cols.scrollHeight > cols.clientHeight + 1) cols.classList.remove("even"); }
 		keepHeads(cols);
-		var n = pageCount(); page = Math.min(page, n - 1);
-		var drop = pageDrop();
-		cols.style.transform = page || drop ? "translate(" + (-(cols.clientWidth + gapOf()) * page) + "px," + drop + "px)" : "";
-		$("sv-page").innerHTML = stepperHTML(n, page);
 	}
 
 	// ---------- Sound: the app's own, rendered from its engine (tour-sound.sh) ----------
@@ -1110,10 +1294,10 @@ function qrSVG(text) {
 		var t = e.target, key = current && current.dataset.key;
 		// A tap on the song's top half steps back a page, on its bottom half forward, as the step buttons do; the last page
 		// goes on to the first, so that the tour can be stepped through again.
-		if (key === "read") {
-			var n = pageCount(), cl = t.closest(".sv-clip"), by = t.closest(".st.up") ? -1 : t.closest(".st.dn") ? 1 : 0;
+		if (key === "read" && !inTab("draw")) {
+			var cl = t.closest(".sv-clip"), by = t.closest(".st.up") ? -1 : t.closest(".st.dn") ? 1 : 0;
 			if (!by && cl) { var r = cl.getBoundingClientRect(); by = e.clientY < r.top + r.height / 2 ? -1 : 1; }
-			if (by) { page = by > 0 ? (page + 1) % n : Math.max(0, page - 1); showPage(); }
+			if (by && (by > 0 || page)) { turnPage(by); if (inTab("audience")) say(pageName()); }
 		}
 		if (key === "tools") {
 			var ch = t.closest("b.c");
@@ -1133,7 +1317,7 @@ function qrSVG(text) {
 	// ---------- The loupe ----------
 	// What a chapter lets the visitor try, magnified, under that chapter's copy: a ring marks its place in the device, and a
 	// wire runs from one to the other. Every chapter keeps its own, so the copy never jumps as chapters change.
-	var ring = $("ring"), wire = $("wire"), wireLine = $("wire-line"), loupeTarget = null, loupeEl = null, loupes = {};
+	var ring = $("ring"), wire = $("wire"), wireLine = $("wire-line"), loupeTarget = null, loupeEl = null, loupeBare = false, loupes = {};
 	chapters.forEach(function (ch) {
 		var el = d.createElement("div"); el.className = "loupe"; el.hidden = true;
 		var panels = ch.querySelectorAll(".panel"), before = panels.length ? panels[panels.length - 1] : ch.querySelector(".lead");
@@ -1141,7 +1325,7 @@ function qrSVG(text) {
 		loupes[ch.dataset.key] = el;
 	});
 	// What each button does, for a screen reader, which would otherwise read only its sign.
-	var actNames = { "size-": "smaller", "size+": "larger", "key-": "transpose-down", "key+": "transpose-up", "bpm-": "slower", "bpm+": "faster", "hz-": "pitch-lower", "hz+": "pitch-higher", "style-": "style-previous", "style+": "style-next", "rep-": "times-fewer", "rep+": "times-more" };
+	var actNames = { "size-": "smaller", "size+": "larger", "key-": "transpose-down", "key+": "transpose-up", "bpm-": "slower", "bpm+": "faster", "hz-": "pitch-lower", "hz+": "pitch-higher", "style-": "style-previous", "style+": "style-next", "rep-": "times-fewer", "rep+": "times-more", "page-": "page-previous", "page+": "page-next" };
 	function lbtn(act, label, cls, name) {
 		name = name || (actNames[act] && word(actNames[act]));
 		return '<button type="button" class="lbtn' + (cls ? " " + cls : "") + '" data-act="' + act + '"' + (name ? ' aria-label="' + name + '"' : '') + '>' + label + '</button>';
@@ -1156,7 +1340,11 @@ function qrSVG(text) {
 		if (key === "editor" && tab === "styles") return { key: "styles", target: screen.querySelector(".ed .ae-style"), wide: true, html: '<p class="loupe-label">' + UI.backing_style + ' · ' + esc(UI.song_editor_section_intro) + '</p><div class="lchips">' + edStyles().map(function (name, i) { return '<button type="button" data-act="style" data-i="' + i + '" aria-pressed="' + (i === edStyle) + '">' + esc(name) + '</button>'; }).join("") + '</div>' };
 		if (key === "editor" && tab === "sync") return { key: "sync", target: $("ed-save"), html: '<p class="loupe-label">' + word("sync-try") + '</p><div class="loupe-row">' + lbtn("sync", UI.save, "primary") + '</div>' };
 		if (key === "editor") return { key: "editor", target: $("ed-line1"), wide: true, html: '<p class="loupe-label">' + word("drag") + '</p><div class="ld-line" id="ld-line"></div>', bind: bindEditor };
-		if (key === "read") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">' + UI.song_details_text_size + '</p><div class="loupe-row">' + lbtn("size-", '<bdi dir="ltr">A−</bdi>') + '<span class="lval" id="lv">' + Math.round(textSizes[sizeIndex] * 100) + '%<small>' + textCols() + '</small></span>' + lbtn("size+", '<bdi dir="ltr">A+</bdi>') + '</div>' };
+		if (key === "read" && tab === "size") return { key: "size", target: sv.querySelector(".sv-size"), html: '<p class="loupe-label">' + UI.song_details_text_size + '</p><div class="loupe-row">' + sizeButton(-1) + '<span class="lval" id="lv">' + sizeName() + '<small>' + textCols() + '</small></span>' + sizeButton(1) + '</div>' };
+		if (key === "read" && tab === "draw") return { key: "draw", target: sv.querySelector('.dr-bar [data-tool="' + tool + '"]'), wide: true, bare: true, bind: bindDrawing, html: '<p class="loupe-label">' + word("draw") + '</p><div class="dr-line" id="dr-line" dir="ltr" role="img" aria-label="' + (strokes.length ? word("draw-line", { line: esc(drawnText) }) : esc(drawnText)) + '" style="--ts:' + textSizes[sizeIndex] + '"><span class="dr-words">' + esc(drawnText) + '</span></div>' +
+			'<div class="loupe-row dr-row"><span>' + [["pen", "draw", UI.drawing_pen], ["highlighter", "highlighter", UI.drawing_highlighter]].map(function (t) { return '<button type="button" class="lbtn" data-act="' + t[0] + '" aria-label="' + esc(t[2]) + '" aria-pressed="' + (tool === t[0]) + '">' + APP.icon(t[1]) + '</button>'; }).join("") +
+			'<button type="button" class="lbtn" data-act="undo" aria-label="' + esc(UI.song_editor_undo) + '" aria-disabled="' + !strokes.length + '">' + APP.icon("undo") + '</button></span><span>' + sizeButton(-1) + '<b class="dr-size">' + sizeName() + '</b>' + sizeButton(1) + '</span></div>' };
+		if (key === "read") return { key: "audience", target: nextPage(), html: '<p class="loupe-label">' + word("turn-page") + '</p><div class="loupe-row">' + lbtn("page-", "‹") + '<span class="lval" id="lv-page">' + pageName() + '</span>' + lbtn("page+", "›") + '</div>' };
 		if (key === "tools" && tab === "chords") return { key: "key", target: sv.querySelector(barCovered ? ".sheet.chords .cs-t" : ".sv-key"), html: '<p class="loupe-label">' + word("transpose") + '</p><div class="loupe-row">' + lbtn("key-", "−") + '<span class="lval">' + ui("song_details_dock_key_short", '<b>' + nameOf(keyIndex()) + '</b>') + '<small>' + (offset ? word("written-in", { key: keyName(meta.key) }) : word("as-written")) + '</small></span>' + lbtn("key+", "+") + '</div>' +
 			'<p class="loupe-label" style="margin-top:14px">' + word("chords-as") + '</p><div class="lchips three">' + notations.map(function (n) { return '<button type="button" data-act="notation" data-n="' + n[0] + '" aria-pressed="' + (n[0] === chordNotation) + '">' + n[1] + '</button>'; }).join("") + '</div>' };
 		if (key === "tools" && tab === "scales") return { key: "scales", target: sv.querySelector(".sheet.scales .cs-t"), wide: true, html: '<p class="loupe-label">' + word("scales-fit") + '</p><div class="lchips">' + scaleDefs().map(function (s, i) { return '<button type="button" data-act="scale" data-i="' + i + '" aria-pressed="' + (i === scaleKind) + '">' + s.name + '</button>'; }).join("") + '</div>' };
@@ -1166,6 +1354,19 @@ function qrSVG(text) {
 		// The code is there from the start, so that the copy keeps its place; the ring finds it once the device shows its own.
 		return null;
 	}
+	function sizeButton(by) {
+		var end = sizeIndex === (by < 0 ? 0 : largestSize());
+		return lbtn(by < 0 ? "size-" : "size+", '<bdi dir="ltr">' + (by < 0 ? "A−" : "A+") + '</bdi>').replace("<button ", '<button aria-disabled="' + end + '" ');
+	}
+	// On a phone held sideways that is low even for one, the largest text would part a section's name from its first line.
+	function largestSize() { return textSizes.length - (ownMode() && ownWindow().h < 400 ? 2 : 1); }
+	// A window turned or resized may have room for a smaller one only.
+	function fitSize() {
+		if (sizeIndex > largestSize()) { sizeIndex = largestSize(); page = 0; applySize(); }
+		if (inTab("draw") || inTab("size")) refreshLoupe(true);
+	}
+	function sizeName() { return Math.round(textSizes[sizeIndex] * 100) + "%"; }
+	function say(text) { $("said").textContent = text; }
 	function textCols() { return word(textSizes[sizeIndex] === 1 ? "columns-fit" : "columns-fewer"); }
 	var metroOn = false;
 	// The click and the beats that light with it start together, from the bar's first beat.
@@ -1185,7 +1386,10 @@ function qrSVG(text) {
 	d.querySelector(".tour-copy").addEventListener("click", function (e) {
 		var b = e.target.closest(".loupe [data-act]"); if (!b || b.closest(".chapter") !== current) return;
 		var a = b.dataset.act;
-		if (a === "size-" || a === "size+") { sizeIndex = clamp(sizeIndex + (a === "size+" ? 1 : -1), 0, textSizes.length - 1); page = 0; applySize(); }
+		if (a === "size-" || a === "size+") { sizeIndex = clamp(sizeIndex + (a === "size+" ? 1 : -1), 0, largestSize()); page = 0; applySize(); say(inTab("draw") ? WORDS["draw-stays"].replace("{size}", sizeName()) : sizeName()); }
+		if (a === "pen" || a === "highlighter") { tool = a; drawOnDevice(); }
+		if (a === "undo") { strokes.pop(); drawOnDevice(); }
+		if (a === "page-" || a === "page+") { turnPage(a === "page+" ? 1 : -1); say(pageName()); }
 		if (a === "key-" || a === "key+") { offset = clamp(offset + (a === "key+" ? 1 : -1), -11, 11); retranspose(); }
 		if (a === "notation") { chordNotation = b.dataset.n; retranspose(); }
 		if (a === "scale") { scaleKind = +b.dataset.i; renderScale(); }
@@ -1223,7 +1427,7 @@ function qrSVG(text) {
 	function refreshLoupe(force) {
 		var spec = current && renderLoupe(current, force);
 		var tied = spec && spec.target && spec.ready !== false && morphT >= 0.98;
-		loupeTarget = tied ? spec.target : null; loupeEl = tied ? loupes[current.dataset.key] : null;
+		loupeTarget = tied ? spec.target : null; loupeBare = !!(spec && spec.bare); loupeEl = tied ? loupes[current.dataset.key] : null;
 		ring.classList.toggle("on", !!tied);
 		if (!tied) wire.classList.remove("on");
 		placeLoupe();
@@ -1235,7 +1439,7 @@ function qrSVG(text) {
 	function putVar(el, name, value) { value = Math.round(value * 2) / 2 + "px"; if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value); }
 	function placeLoupe() {
 		if (!loupeTarget) return;
-		var c = col.getBoundingClientRect(), t = loupeTarget.getBoundingClientRect(), l = loupeEl.getBoundingClientRect(), pad = 6, dv = screen.getBoundingClientRect();
+		var c = col.getBoundingClientRect(), t = loupeTarget.getBoundingClientRect(), l = loupeEl.getBoundingClientRect(), pad = loupeBare ? 1 : 6, dv = screen.getBoundingClientRect();
 		// The ring keeps to what the screen shows of its target.
 		t = { left: Math.max(t.left, dv.left), top: Math.max(t.top, dv.top), right: Math.min(t.right, dv.right), bottom: Math.min(t.bottom, dv.bottom) };
 		t.width = Math.max(0, t.right - t.left); t.height = Math.max(0, t.bottom - t.top);
@@ -1247,8 +1451,9 @@ function qrSVG(text) {
 		// A target scrolled out of the screen, as a short phone cuts off the bottom of a sheet, has no ring.
 		var inside = t.width > 0 && t.height > 0;
 		ring.classList.toggle("out", !inside);
+		// Where the song is drawn on there is none: across it, it would look like a stroke.
 		// The wire leaves the loupe's side and bends into the ring's, while the loupe is on screen.
-		var seen = inside && !narrowQuery.matches && l.bottom > 73 + 24 && l.top < innerHeight - 24;
+		var seen = inside && !loupeBare && !narrowQuery.matches && l.bottom > 73 + 24 && l.top < innerHeight - 24;
 		wire.classList.toggle("on", seen);
 		if (!seen) return;
 		var x1 = (rtl ? l.left - 2 : l.right + 2) - c.left, y1 = l.top + l.height / 2 - c.top;
@@ -1659,7 +1864,6 @@ function qrSVG(text) {
 	// ---------- Tabs ----------
 	function setTabUI(chKey, tab, running) {
 		var ch = byKey[chKey]; ch.dataset.tab = tab;
-		if (chKey === "read") ch.dataset.shape = tab;
 		var bar = ch.querySelector(".tabs");
 		bar.querySelectorAll("button").forEach(function (b) {
 			var on = b.dataset.tab === tab; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
@@ -1768,10 +1972,6 @@ function qrSVG(text) {
 		ch.appendChild(stick);
 		ch.style.setProperty("--n", tabNames(ch).length);
 	});
-	// The chapter about columns has a tab for each screen. A narrow window opens it on the visitor's own kind of device, until one is picked.
-	var shapePicked = false;
-	function syncShapePills() { if (!shapePicked) setTabUI("read", ownMode() ? narrowShape() : "laptop", false); }
-	byKey.read.querySelector(".tabs").addEventListener("click", function () { shapePicked = true; });
 
 	// ---------- The site's colors: Campfire's own at the top and the bottom, an accent of its own for each chapter ----------
 	// The app's own palettes (tour-data.js), each role as the app's Material scheme names it, the chords in its second accent.
@@ -1780,7 +1980,7 @@ function qrSVG(text) {
 		return "--primary:" + c.primary + ";--on-primary:" + c.onPrimary + ";--primary-container:" + c.primaryContainer + ";--on-primary-container:" + c.onPrimaryContainer +
 			";--background:" + c.surface + ";--container-low:" + c.surfaceContainerLow + ";--container:" + c.surfaceContainer + ";--container-high:" + c.surfaceContainerHigh +
 			";--secondary-container:" + c.secondaryContainer + ";--on-secondary-container:" + c.onSecondaryContainer + ";--container-highest:" + c.surfaceContainerHighest + ";--outline:" + c.outline +
-			";--chord:" + pal.chord[dark ? 1 : 0] + ";--on-background:" + c.onSurface + ";--muted:" + c.onSurfaceVariant + ";--outline-variant:" + c.outlineVariant +
+			";--tv-accent:" + pal.chord[1] + ";--chord:" + pal.chord[dark ? 1 : 0] + ";--on-background:" + c.onSurface + ";--muted:" + c.onSurfaceVariant + ";--outline-variant:" + c.outlineVariant +
 			";--band:color-mix(in srgb," + c.primaryContainer + " " + (dark ? 30 : 60) + "%," + c.surface + ");";
 	}
 	var accentNow;
@@ -1880,6 +2080,7 @@ function qrSVG(text) {
 		// beside the preview from 760 by 480 dp, 260 dp wide from 520 dp, and over the preview in anything narrower.
 		screenEl.dataset.share = w >= 760 && h - 64 >= 480 ? "wide" : w >= 520 ? "mid" : "";
 		// The song's bar (SongDetailsAppBarLayout.kt): under 408 dp the star goes into the menu, under 372 dp the cover goes.
+		screenEl.dataset.draw = w < 456 ? "one" : w < 632 ? "tools" : "";
 		screenEl.dataset.bar = w < 372 ? "tiny" : w < 408 ? "small" : "";
 		var rail = w < 600 ? 0 : w < 1332 ? 96 + 8 : 220 + 8, room = w - rail - 24, fitting = Math.max(1, Math.floor(room / 360));
 		screenEl.style.setProperty("--cols", Math.max(Math.min(fitting, 4), Math.min(Math.ceil(room / 540), fitting)));
@@ -1953,7 +2154,8 @@ function qrSVG(text) {
 		device.dataset.bare = bare ? "1" : "";
 		logicalOf(screen, isOwn);
 		if (narrow) { var sz = narrowSize(name, isOwn); W = sz[0]; H = sz[1]; tour.style.setProperty("--dock", dockHeight() + "px"); }
-		else { W = col.clientWidth - 16; if (name === "laptop" && !isOwn) W = W / 1.1; H = view().low - 73 - 104; }
+		else { W = col.clientWidth - 16; if (name === "laptop" && !isOwn) W = W / 1.1; H = view().low - 73 - 104; if (device.dataset.tv && !isOwn) H *= 0.78; }
+		var beside = !!device.dataset.tv && !narrow && !isOwn && name === "phone", behind = !!device.dataset.tv && !beside;
 		var w = W - 2 * pad, h = H - 2 * pad;
 		if (!narrow) { if (w / h > a) w = h * a; else h = w / a; }
 		if (!narrow && w > shape.max[0]) { w = shape.max[0]; h = w / a; }
@@ -1962,6 +2164,14 @@ function qrSVG(text) {
 		device.style.setProperty("--pad", pad + "px");
 		device.style.setProperty("--r", bare ? "14px" : name === "laptop" ? shape.r + "px " + shape.r + "px 0 0" : shape.r + "px");
 		device.style.setProperty("--sr", (bare ? 13 : shape.sr) + "px");
+		// A television stands beside a phone, a smaller one than elsewhere, in the room the two have together.
+		// Any other screen gives it half of its own room: the screen in the lower corner where the page begins, the
+		// television in the other, in front.
+		var W0 = w + 2 * pad, H0 = h + 2 * pad, tvWidth = beside ? Math.min(col.clientWidth - 16 - W0 - 20, 560) : Math.min(0.64 * W0, H0 * 0.8 * 16 / 9);
+		if (behind) { w *= 0.54; h *= 0.54; }
+		var apart = [(W0 - w - 2 * pad) / 2, (H0 - h - 2 * pad) / 2];
+		device.dataset.beside = beside ? "1" : "";
+		device.style.setProperty("--tv", tvWidth.toFixed(1) + "px"); device.style.setProperty("--dx", apart[0].toFixed(1) + "px"); device.style.setProperty("--dy", apart[1].toFixed(1) + "px");
 		device.style.width = Math.round(w + 2 * pad) + "px";
 		device.style.height = Math.round(h + pad + bottom) + "px";
 		if (was && !narrow && !reduced.matches && !device.classList.contains("landing") && !d.documentElement.classList.contains("booting")) resizeFrom(was); else settle();
@@ -2000,7 +2210,8 @@ function qrSVG(text) {
 			copy.querySelectorAll(".layer").forEach(function (l) { l.classList.add("on"); });
 			copy.querySelectorAll(".sheet.on, .scrim.on, .menu-open, .share-open, .im-open").forEach(function (el) { el.classList.remove("on", "menu-open", "share-open", "im-open"); });
 			var sz = narrowSize(sc[1], sc[2]), w = sz[0], h = sz[1];
-			copy.dataset.own = sc[2] ? "1" : ""; copy.dataset.bare = "1";
+			copy.dataset.own = sc[2] ? "1" : ""; copy.dataset.bare = "1"; copy.dataset.tv = "";
+			copy.querySelectorAll(".sv").forEach(function (el) { el.classList.remove("drawing", "performing"); });
 			logicalOf(copy.querySelector(".screen"), sc[2]);
 			// The song's columns and its staff, for the room this screen has: less the dock where it is at the side, the
 			// page's margins, and its page buttons.
@@ -2119,12 +2330,12 @@ function qrSVG(text) {
 	}
 	function screenFor(ch) {
 		var key = ch.dataset.key, tab = ch.dataset.tab;
-		// The visitor's own screen, where it is the one shown (ownQuery), but for the chapter about columns. Beside
+		// The visitor's own screen, where it is the one shown (ownQuery). Beside
 		// the text it is so once the tour has begun: before that the device is the hero's tablet, leaving it.
 		var mine = ownMode() && (narrowQuery.matches || morphT >= 0.98) ? narrowShape() : null;
 		if (key === "backing") return tab === "style" ? ["style", mine || "phone", !!mine] : ["song", mine || "tablet", !!mine];
 		if (key === "share") return tab === "pdf" ? ["pdf", mine || "tablet", !!mine] : tab === "link" ? ["song", mine || "phone", !!mine] : ["setlist", mine || "tablet", !!mine];
-		if (key === "read") return ["song", ch.dataset.shape];
+		if (key === "read") return ["song", mine || { size: "laptop", draw: "tablet", audience: "phone" }[tab], !!mine];
 		return [ch.dataset.screen, mine || ch.dataset.shape, !!mine];
 	}
 	// The next screen is laid out a moment after the ghost, which is seen until then, so that no frame has to do both.
@@ -2135,6 +2346,8 @@ function qrSVG(text) {
 		requestAnimationFrame(function () { requestAnimationFrame(function () {
 			if (mine !== turn) return;
 			layer.style.opacity = "0"; layer.style.contentVisibility = "";
+			// What is drawn over the song's words, or shown of them, is placed by where they are, which is known only now.
+			if (inTab("draw") || inTab("audience")) showPage();
 			requestAnimationFrame(function () {
 				if (mine !== turn) return;
 				layer.style.opacity = ""; waiting = null;
@@ -2149,17 +2362,19 @@ function qrSVG(text) {
 		layer.leaving = layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 350, easing: "ease-out" });
 		layer.leaving.onfinish = function () { layer.classList.remove("out"); };
 	}
+	function sizedBy() { return [device.dataset.shape, device.dataset.own || "", device.dataset.tv || ""].join(); }
 	function render() {
 		if (!current) return;
 		chapters.forEach(function (c) { c.classList.toggle("active", c === current); });
-		var key = current.dataset.key, sc = screenFor(current), was = narrowQuery.matches ? null : frameBox(), sized = device.dataset.shape + device.dataset.own;
-		if (was && sized !== sc[1] + (sc[2] ? "1" : "")) was.ghost = ghostOf();
+		var key = current.dataset.key, sc = screenFor(current), was = narrowQuery.matches ? null : frameBox(), sized = sizedBy();
+		var tv = inTab("audience") ? "1" : "";
+		if (was && sized !== [sc[1], sc[2] ? "1" : "", tv].join()) was.ghost = ghostOf();
 		screen.dataset.ch = key;
 		if (key === "share") screen.querySelectorAll('img[loading="lazy"]:not([src*="/covers/"])').forEach(function (img) { img.loading = "eager"; });
 		if (device.dataset.shape !== sc[1]) { device.dataset.shape = sc[1]; page = 0; }
-		device.dataset.own = sc[2] ? "1" : "";
+		device.dataset.own = sc[2] ? "1" : ""; device.dataset.tv = tv;
 		// A device on its way to the same shape keeps going.
-		var resized = sized !== device.dataset.shape + device.dataset.own;
+		var resized = sized !== sizedBy();
 		if (resized) fit(was); else if (!resizing.length) fit();
 		if (key === "share" && current.dataset.tab === "setlist" && !slTimers.length) slPlay();
 		screen.querySelectorAll(".layer:not(.hero-shot)").forEach(function (l) {
@@ -2185,10 +2400,13 @@ function qrSVG(text) {
 			edBody.scrollTop = edAt;
 		}
 		var tsWas = sv.style.getPropertyValue("--ts") || "1";
-		sv.style.setProperty("--ts", key === "read" ? textSizes[sizeIndex] : 1);
+		if (!inTab("audience")) sv.style.setProperty("--ts", key === "read" ? textSizes[sizeIndex] : 1);
+		sv.classList.toggle("drawing", inTab("draw")); sv.classList.toggle("performing", inTab("audience"));
 		if (sv.style.getPropertyValue("--ts") !== tsWas) framePage();
 		if (key !== "read") page = 0;
 		if (sc[0] === "song") requestAnimationFrame(showPage);
+		// The strokes and the audience's page are there with the screen itself, not a moment after it.
+		if (inTab("draw") || inTab("audience")) showPage();
 		refreshLoupe(true);
 		followLoupe(750);
 	}
@@ -2204,8 +2422,8 @@ function qrSVG(text) {
 		if (coarse.matches && innerWidth === sizedFor && view().low === was.low && view().tall === was.tall) { pick(); followLoupe(700); return; }
 		sizedFor = innerWidth; morphEnd = null;
 		var kind = ownMode() && narrowShape();
-		if (kind !== kindWas) { kindWas = kind; syncShapePills(); fitTabs(); fitWalks(); render(); fillDocks(); pick(); return; }
-		fitTabs(); fitWalks(); fit(); fitActs(); fillDocks(); pick(); showPage(); followLoupe(700);
+		if (kind !== kindWas) { kindWas = kind; fitTabs(); fitWalks(); render(); fitSize(); fillDocks(); pick(); return; }
+		fitTabs(); fitWalks(); fit(); fitActs(); fitSize(); fillDocks(); pick(); showPage(); followLoupe(700);
 	});
 	// ---------- Sections are checkpoints ----------
 	// The page is the hero, the tour's opening points, its chapters, and the sections after it. Turning a phone, folding or
@@ -2248,12 +2466,11 @@ function qrSVG(text) {
 	function hold(ms) { clearTimeout(restoring); restoring = setTimeout(restore, ms); }
 	// Some browsers tell of a turn before the window is resized, and move the page first.
 	if (window.screen.orientation) window.screen.orientation.addEventListener("change", function () { hold(500); });
-	function arranged() { kindWas = ownMode() && narrowShape(); syncShapePills(); fitWalks(); seat(); render(); fillDocks(); pick(); }
+	function arranged() { kindWas = ownMode() && narrowShape(); fitWalks(); seat(); render(); fitSize(); fillDocks(); pick(); }
 	narrowQuery.addEventListener("change", arranged);
 	ownQuery.addEventListener("change", arranged);
 	setBpm(songTempo);
 	setTabUI("import", srcOrder[0], false);
-	syncShapePills();
 	chapters.forEach(function (ch) { renderLoupe(ch, true); });
 	fitTabs(); fitWalks(); fit(); pick();
 	// The device, and the chapters' copies of it on a narrow window, which are made then, stay hidden over the hero's own tablet until the page has settled and its copy of the hero's screenshot
@@ -2269,6 +2486,11 @@ function qrSVG(text) {
 	// The hero's tablet moves when anything above or beside it is laid out again; the device follows it.
 	if (window.ResizeObserver) { var heroWatch = new ResizeObserver(function () { morphEnd = null; morph(); }); heroWatch.observe(heroFrame); heroWatch.observe(d.body); }
 	if (d.fonts) d.fonts.ready.then(function () { fitWalks(); morphEnd = null; pick(); });
+	// The strokes and the television's words are placed by their letters, whose own font may come only as they are shown.
+	if (d.fonts && d.fonts.addEventListener) d.fonts.addEventListener("loadingdone", function () {
+		if (!inTab("draw") && !inTab("audience")) return;
+		tvShown = ""; showPage(); refreshLoupe(true);
+	});
 
 	// For looking at one chapter: ?ch=N (1 to 6) opens the page there, and &tab=name on one of its tabs.
 	var q = new URLSearchParams(location.search);

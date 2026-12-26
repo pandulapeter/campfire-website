@@ -203,7 +203,7 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Support</a></p>
 		<h1>Backing format</h1>
-		<p>Campfire writes a song’s backing track into the song’s own ChordPro file, as directives that start with <code>x_campfire_</code>. Every other ChordPro program ignores them. This page describes each one, for writing a backing by hand in the editor’s <em>Text</em> pane or reading one in another program. The app writes all of it for you: see <a href="../backing-tracks/">How backing tracks work</a>.</p>
+		<p>Campfire writes a song’s backing track into the song’s own ChordPro file, as directives that start with <code>x_campfire_</code>. Every other ChordPro program ignores them. This page is for writing a backing by hand in the editor’s <em>Text</em> pane, or for reading one in another program. It describes all of them except <code>x_campfire_mark</code>, which holds a drawing. The app writes all of this for you: see <a href="../backing-tracks/">How backing tracks work</a>.</p>
 		<pre translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
@@ -288,7 +288,7 @@
 				<tr><td translate="no"><code>label</code></td><td>The style’s name, which a style line names it by.</td><td>None</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>The time signature the tracks are written for, such as <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>How far the off-beats are moved later (see <a href="#swing">Swing</a>): a decimal from 0, straight, to 1, a full triplet feel.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>The features a program must know to play the style, separated by commas. Campfire 6.0.0 defines none.</td><td>None</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>The features a program must know to play the style, separated by commas. Campfire defines none so far.</td><td>None</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -470,7 +470,7 @@ K:G
 			<li>A style whose <code>requires</code> names a feature you do not know is kept as written and not played: its name is passed over, as one that finds nothing.</li>
 			<li>Never call a grid, a section, or a style <code>none</code>, which means no grid and no style.</li>
 		</ul>
-		<p>Attributes after a <code>;</code> at the end of a track, modifiers after a step such as <code>x@60</code>, and groups in parentheses are reserved: Campfire 6.0.0 keeps them and does not play them yet.</p>
+		<p>Attributes after a <code>;</code> at the end of a track, modifiers after a step such as <code>x@60</code>, and groups in parentheses are reserved: Campfire keeps them but does not play them yet.</p>
 		<p>The full specification, with every edge case, is <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md in the app’s repository</a>.</p>
 	</main>
 

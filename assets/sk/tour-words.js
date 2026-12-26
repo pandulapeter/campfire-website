@@ -146,6 +146,8 @@ CAMPFIRE.ui = {
 	"setlists_move_down": "Posunúť nadol",
 	"setlists_remove_song": "Odobrať zo setlistu",
 	"backing_section_times": "Koľkokrát zaznie",
+	"drawing_pen": "Pero",
+	"drawing_highlighter": "Zvýrazňovač",
 	"backing_sung_suggestion": {
 		"one": "%1$d časť má akordy mriežky %2$s",
 		"few": "%1$d časti majú akordy mriežky %2$s",

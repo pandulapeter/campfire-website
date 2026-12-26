@@ -144,6 +144,8 @@ CAMPFIRE.ui = {
 	"setlists_move_down": "Sposta giù",
 	"setlists_remove_song": "Rimuovi dalla scaletta",
 	"backing_section_times": "Quante volte suona",
+	"drawing_pen": "Penna",
+	"drawing_highlighter": "Evidenziatore",
 	"backing_sung_suggestion": {
 		"one": "%1$d sezione ha gli accordi di %2$s",
 		"other": "%1$d sezioni hanno gli accordi di %2$s"

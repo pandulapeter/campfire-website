@@ -100,7 +100,7 @@ CAMPFIRE.ui = {
 	"import_preview_title": "תצוגה מקדימה: עדיין לא בספרייה",
 	"cancel": "ביטול",
 	"setlists_total_duration": "משך ההופעה: %1$s",
-	"setlists_total_duration_minimum": "%1$s+",
+	"setlists_total_duration_minimum": "⁦%1$s+⁩",
 	"setlists_countdown_tomorrow": "מחר",
 	"setlists_choose_songs": "בחירת שירים",
 	"tools": "כלים",
@@ -145,6 +145,8 @@ CAMPFIRE.ui = {
 	"setlists_move_down": "העברה למטה",
 	"setlists_remove_song": "הסרה מהסט־ליסט",
 	"backing_section_times": "מספר הפעמים שמתנגן",
+	"drawing_pen": "עט",
+	"drawing_highlighter": "מדגיש",
 	"backing_sung_suggestion": {
 		"one": "בקטע אחד האקורדים זהים לאלה של %2$s",
 		"two": "בשני קטעים האקורדים זהים לאלה של %2$s",

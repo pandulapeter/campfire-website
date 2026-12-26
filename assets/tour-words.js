@@ -144,6 +144,8 @@ CAMPFIRE.ui = {
 	"setlists_move_down": "Move down",
 	"setlists_remove_song": "Remove from setlist",
 	"backing_section_times": "Times played",
+	"drawing_pen": "Pen",
+	"drawing_highlighter": "Highlighter",
 	"backing_sung_suggestion": {
 		"one": "%1$d section has %2$s’s chords",
 		"other": "%1$d sections have %2$s’s chords"

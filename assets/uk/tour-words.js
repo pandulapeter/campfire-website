@@ -146,6 +146,8 @@ CAMPFIRE.ui = {
 	"setlists_move_down": "Перемістити вниз",
 	"setlists_remove_song": "Вилучити із сетлиста",
 	"backing_section_times": "Скільки разів звучить",
+	"drawing_pen": "Ручка",
+	"drawing_highlighter": "Маркер",
 	"backing_sung_suggestion": {
 		"one": "%1$d частина має ті самі акорди, що й %2$s",
 		"few": "%1$d частини мають ті самі акорди, що й %2$s",

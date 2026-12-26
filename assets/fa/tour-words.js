@@ -100,7 +100,7 @@ CAMPFIRE.ui = {
 	"import_preview_title": "پیش‌نمایش: هنوز در کتابخانهٔ شما نیست",
 	"cancel": "لغو",
 	"setlists_total_duration": "مدت اجرا: %1$s",
-	"setlists_total_duration_minimum": "%1$s+",
+	"setlists_total_duration_minimum": "⁦%1$s+⁩",
 	"setlists_countdown_tomorrow": "فردا",
 	"setlists_choose_songs": "انتخاب آهنگ‌ها",
 	"tools": "ابزارها",
@@ -144,6 +144,8 @@ CAMPFIRE.ui = {
 	"setlists_move_down": "انتقال به پایین",
 	"setlists_remove_song": "برداشتن از فهرست اجرا",
 	"backing_section_times": "دفعات نواختن",
+	"drawing_pen": "قلم",
+	"drawing_highlighter": "ماژیک هایلایت",
 	"backing_sung_suggestion": {
 		"one": "%1$d بخش آکوردهای %2$s را دارد",
 		"other": "%1$d بخش آکوردهای %2$s را دارند"

@@ -170,7 +170,7 @@
 	<link rel="preload" href="assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="assets/site.css?v=bc529ee4">
-	<link rel="stylesheet" href="assets/tour.css?v=1d7516ff">
+	<link rel="stylesheet" href="assets/tour.css?v=79901d06">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -327,6 +327,8 @@
 				<svg class="wire" id="wire" aria-hidden="true"><path id="wire-line"/></svg>
 				<div class="ring" id="ring"></div>
 			</div>
+			<!-- What a control changed in the device, said to a screen reader, which is not shown the device. -->
+			<p class="said" id="said" role="status"></p>
 	
 			<div class="tour-copy">
 				<ul class="highlights">
@@ -357,19 +359,37 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="laptop">
-					<h2>Columns that follow your text size</h2>
+				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="size">
+					<h2>While you play</h2>
 					<div class="tabs" role="tablist" data-tabs="read">
-						<button type="button" role="tab" data-tab="laptop" aria-selected="true">Laptop</button>
-						<button type="button" role="tab" data-tab="tablet" aria-selected="false">Tablet</button>
-						<button type="button" role="tab" data-tab="phone" aria-selected="false">Phone</button>
+						<button type="button" role="tab" data-tab="size" aria-selected="true">Text size</button>
+						<button type="button" role="tab" data-tab="draw" aria-selected="false">Drawing</button>
+						<button type="button" role="tab" data-tab="audience" aria-selected="false">Audience screen</button>
 					</div>
-					<p class="lead">Set the text as large as you need to read it from the stand, and the song is laid out in as many columns as fit at that size, on whatever screen it is open.</p>
-					<ul class="points">
-						<li>Turn pages with a tap or a page-turner pedal, a whole page or one column at a time.</li>
-						<li>Auto-scroll plays the song in one column, timed to its length.</li>
-						<li>A lyrics-only mode hides the chords for singers.</li>
-					</ul>
+					<div class="panel" data-panel="size">
+						<p class="lead">Set the text as large as you need to read it from the stand, and the song is laid out in as many columns as fit at that size, on whatever screen it is open.</p>
+						<ul class="points">
+							<li>Turn pages with a tap or a page-turner pedal, a whole page or one column at a time.</li>
+							<li>Auto-scroll plays the song in one column, timed to its length.</li>
+							<li>Show the chords above the lyrics or in line with them, or hide the chords for singers.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="draw" hidden>
+						<p class="lead">Circle a word or highlight a line. Your drawings stay with the words when you change the text size or the key.</p>
+						<ul class="points">
+							<li>Draw on the lyrics, the tabs, the chord grids, and the sheet music.</li>
+							<li>Your drawings are saved in the song’s file, so they sync with the song and are printed in its PDF.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="audience" hidden>
+						<p class="lead">Connect a TV, a projector, or a second monitor, and your audience sees the words in big letters. When you turn a page, their screen follows.</p>
+						<ul class="points">
+							<li>Show the chords too, and choose white letters on black or black letters on white.</li>
+							<li>Black out the screen whenever you like. It is also black while no song is open.</li>
+							<li>While a backing track plays, the sections that are not being played are dimmed.</li>
+							<li>It works on computers, on many Android phones and tablets, and on iPhones and iPads with iOS 27, iPadOS 27, or later.</li>
+						</ul>
+					</div>
 				</article>
 	
 				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
@@ -519,14 +539,14 @@
 					<p>Find songs by title, artist, lyrics, or your own color-coded tags, with the closest matches first.</p>
 				</li>
 				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg>
-					<h3>Drawing on songs</h3>
-					<p>Circle a word or highlight a line, on the lyrics, the tabs, and the sheet music.</p>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 14.5A8 8 0 1 0 6 6.8L4 10M12 8v4.5l3 2"/></svg>
+					<h3>Restoring deleted songs</h3>
+					<p>Undo a deletion right away. Later, open <em>Recently deleted</em> in <em>Settings → Library</em>: the device where you deleted a song or setlist keeps it for 30 days.</p>
 				</li>
 				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg>
-					<h3>Audience screen</h3>
-					<p>Show the lyrics in big letters on a projector or a TV, while you read your own page.</p>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg>
+					<h3>Home screen widgets</h3>
+					<p>On Android and iOS, a widget on your home screen shows random songs or a setlist: your next one, or one you pick.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>
@@ -628,7 +648,7 @@
 	<span data-word="source-cho">A ChordPro file</span>
 	<span data-word="source-backup">Another app’s backup</span>
 	<span data-word="source-phone">Your phone, through Dropbox</span>
-	<span data-word="backup-file">SongbookPro backup · {songs} songs · 1 set</span>
+	<span data-word="backup-file">Songbook backup · {songs} songs · 1 setlist</span>
 	<span data-word="copied-text">Copied the song text</span>
 	<span data-word="copied-url">Copied the website URL</span>
 	<span data-word="notes">Notes</span>
@@ -650,6 +670,12 @@
 	<span data-word="stop">Stop</span>
 	<span data-word="columns-fit">As many columns as fit</span>
 	<span data-word="columns-fewer">Fewer, larger columns</span>
+	<span data-word="draw">Draw on this line</span>
+	<span data-word="draw-line">“{line}”, with your drawings on it</span>
+	<span data-word="draw-stays">Text size {size}. Your drawings are still on the same words.</span>
+	<span data-word="turn-page">Turn the page</span>
+	<span data-word="page-previous">Previous page</span>
+	<span data-word="page-next">Next page</span>
 	<span data-word="smaller">Smaller text</span>
 	<span data-word="larger">Larger text</span>
 	<span data-word="transpose-down">Transpose down</span>
@@ -666,11 +692,11 @@
 	<span data-word="metronome-start">Start the metronome</span>
 	<span data-word="metronome-stop">Stop the metronome</span>
 </template>
-<script src="assets/tour-data.js?v=27c919ab"></script>
-<script src="assets/tour-words.js?v=95b388f3"></script>
+<script src="assets/tour-data.js?v=f455156f"></script>
+<script src="assets/tour-words.js?v=45871608"></script>
 <script src="assets/tour-staves.js?v=ea64344d"></script>
 <script src="assets/tour-ui.js?v=277d6efb"></script>
-<script src="assets/tour.js?v=fbd97bcf"></script>
+<script src="assets/tour.js?v=0e23d1fc"></script>
 <script src="assets/home.js?v=2687f926"></script>
 </body>
 </html>

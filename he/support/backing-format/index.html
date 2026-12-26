@@ -205,7 +205,7 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">תמיכה</a></p>
 		<h1>פורמט הליווי</h1>
-		<p>Campfire כותב את רצועת הליווי של שיר בקובץ ה־ChordPro של השיר עצמו, כהנחיות שמתחילות ב־<code>x_campfire_</code>. כל תוכנת ChordPro אחרת מתעלמת מהן. הדף הזה מתאר כל אחת מהן, למי שרוצה לכתוב ליווי ביד בתצוגה <em>טקסט</em> של העורך או לקרוא ליווי בתוכנה אחרת. האפליקציה כותבת את כל זה בשבילכם: ראו <a href="../backing-tracks/">איך רצועות ליווי עובדות</a>.</p>
+		<p>Campfire כותב את רצועת הליווי של שיר בקובץ ה־ChordPro של השיר עצמו, כהנחיות שמתחילות ב־<code>x_campfire_</code>. כל תוכנת ChordPro אחרת מתעלמת מהן. הדף הזה מיועד למי שרוצה לכתוב ליווי ביד בתצוגה <em>טקסט</em> של העורך או לקרוא ליווי בתוכנה אחרת. הוא מתאר את כל ההנחיות חוץ מ־<code>x_campfire_mark</code>, ששומרת ציור. האפליקציה כותבת את כל זה בשבילכם: ראו <a href="../backing-tracks/">איך רצועות ליווי עובדות</a>.</p>
 		<pre translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
@@ -290,7 +290,7 @@
 				<tr><td translate="no"><code>label</code></td><td>שם הסגנון, שלפיו שורת סגנון מציינת אותו.</td><td>אין</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>המשקל שעבורו נכתבו הערוצים, כמו <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>כמה מאוחר יותר מגיעים האוף־ביטים (ראו <a href="#swing">סווינג</a>): מספר עשרוני מ־0, ישר, עד 1, תחושת טריולות מלאה.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>התכונות שתוכנה חייבת להכיר כדי לנגן את הסגנון, מופרדות בפסיקים. Campfire 6.0.0 לא מגדיר אף אחת.</td><td>אין</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>התכונות שתוכנה חייבת להכיר כדי לנגן את הסגנון, מופרדות בפסיקים. בינתיים Campfire לא מגדיר אף אחת.</td><td>אין</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -472,7 +472,7 @@ K:G
 			<li>סגנון שה־<code>requires</code> שלו מציין תכונה שאתם לא מכירים נשמר כפי שנכתב ולא מתנגן: מדלגים על השם שלו, כמו על שם שלא מוצא כלום.</li>
 			<li>לעולם אל תקראו לגריד, לקטע או לסגנון <code>none</code>, שפירושו אין גריד ואין סגנון.</li>
 		</ul>
-		<p>מאפיינים אחרי <code>;</code> בסוף ערוץ, תוספות אחרי צעד כמו <code>x@60</code>, וקבוצות בסוגריים שמורים לשימוש עתידי: Campfire 6.0.0 שומר אותם ועדיין לא מנגן אותם.</p>
+		<p>מאפיינים אחרי <code>;</code> בסוף ערוץ, תוספות אחרי צעד כמו <code>x@60</code>, וקבוצות בסוגריים שמורים לשימוש עתידי: Campfire שומר אותם אבל עדיין לא מנגן אותם.</p>
 		<p>המפרט המלא, עם כל מקרי הקצה, נמצא ב<a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">קובץ BACKING_FORMAT.md במאגר של האפליקציה</a>.</p>
 	</main>
 

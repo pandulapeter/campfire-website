@@ -203,7 +203,7 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Támogatás</a></p>
 		<h1>Kíséretformátum</h1>
-		<p>A Campfire a dal kísérősávját a dal saját ChordPro-fájljába írja, <code>x_campfire_</code> kezdetű direktívákként. Minden más ChordPro-program figyelmen kívül hagyja őket. Ez az oldal mindegyiket leírja, ha kézzel írnál kíséretet a szerkesztő <em>Szöveg</em> nézetében, vagy egy másik programban olvasnál be egyet. Az alkalmazás mindezt megírja helyetted: lásd az <a href="../backing-tracks/">Így működnek a kísérősávok</a> oldalt.</p>
+		<p>A Campfire a dal kísérősávját a dal saját ChordPro-fájljába írja, <code>x_campfire_</code> kezdetű direktívákként. Minden más ChordPro-program figyelmen kívül hagyja őket. Ez az oldal akkor hasznos, ha kézzel írnál kíséretet a szerkesztő <em>Szöveg</em> nézetében, vagy egy másik programban olvasnál egyet. Mindegyik direktívát leírja, kivéve az <code>x_campfire_mark</code> direktívát, amely egy rajzot tárol. Az alkalmazás mindezt megírja helyetted: lásd az <a href="../backing-tracks/">Így működnek a kísérősávok</a> oldalt.</p>
 		<pre translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
@@ -288,7 +288,7 @@
 				<tr><td translate="no"><code>label</code></td><td>A stílus neve, amellyel egy stílussor megnevezi.</td><td>Nincs</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Az ütemmutató, amelyre a sávok íródtak, például <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>Mennyivel kerülnek későbbre a súlytalan részek (lásd <a href="#swing">Swing</a>): tizedes szám 0-tól, ami egyenes, 1-ig, ami teljes triolás lüktetés.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>Azok a funkciók, amelyeket egy programnak ismernie kell a stílus lejátszásához, vesszővel elválasztva. A Campfire 6.0.0 egyet sem határoz meg.</td><td>Nincs</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Azok a funkciók, amelyeket egy programnak ismernie kell a stílus lejátszásához, vesszővel elválasztva. A Campfire egyelőre egyet sem határoz meg.</td><td>Nincs</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -470,7 +470,7 @@ K:G
 			<li>Az a stílus, amelynek a <code>requires</code> attribútuma számodra ismeretlen funkciót nevez meg, úgy marad meg, ahogy le van írva, és nem szólal meg: a neve kimarad, mintha semmit sem találna.</li>
 			<li>Soha ne nevezz el rácsot, részt vagy stílust <code>none</code> néven, mert az azt jelenti: nincs rács és nincs stílus.</li>
 		</ul>
-		<p>A sáv végén <code>;</code> után álló attribútumok, a lépés utáni módosítók, például <code>x@60</code>, és a zárójeles csoportok fenntartottak: a Campfire 6.0.0 megtartja őket, de még nem játssza le.</p>
+		<p>A sáv végén <code>;</code> után álló attribútumok, a lépés utáni módosítók, például <code>x@60</code>, és a zárójeles csoportok fenntartottak: a Campfire megtartja őket, de még nem játssza le.</p>
 		<p>A teljes specifikáció, minden szélső esettel, <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">az alkalmazás repójában, a BACKING_FORMAT.md fájlban</a> található.</p>
 	</main>
 

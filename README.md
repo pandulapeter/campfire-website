@@ -31,7 +31,7 @@ i18n/                 the translations of the English pages' texts, one file per
 tests/                the tests, see Testing
 404.html              the page GitHub Pages serves for an address that does not exist
 assets/tour.css       the tour's styles, on top of site.css
-assets/tour.js        the tour: the device, its chapters and tabs, and the controls that drive it. The screens in the device are HTML stand-ins of the app, not the app
+assets/tour.js        the tour: the device, its chapters and tabs, the television beside it, and the controls that drive it. The screens in the device are HTML stand-ins of the app, not the app
 assets/tour-ui.js     the app's icons, chord diagrams, and tablature as the stand-ins draw them
 assets/tour-data.js   what the stand-ins show of the app (colors, songs, backing styles, chord shapes, scales, icons), written by tour-extract.py from the app's repository: only the icons the tour's scripts name and the colors its chapters are in
 assets/tour-words.js  the app's own words in the stand-ins, written by tour-extract.py from the app's strings, those of the other languages in assets/<language>/tour-words.js, see Languages
@@ -138,8 +138,7 @@ would look on the visitor's own screen, a CSS pixel for each of the app's dp, wi
 as the app lays them out there, scaled down whole to fit, small text and all. Beside the text it is in the frame of the
 hero's tablet, which comes down the page to it. On a window narrower than 861 pixels or
 shorter than 501, each chapter shows that screen under its heading, without a frame, at most half the window tall, and an upright
-screen is shown held sideways, so that it fills the column's width and leaves room for its text. The chapter about
-columns draws a laptop, a tablet, and a phone instead. The song
+screen is shown held sideways, so that it fills the column's width and leaves room for its text. The song
 screen's dock follows the app's rules for that window (`DockLayout.kt`): a side panel 840 dp wide and up, else rows
 under the song, one row of chord chips under 480 dp tall and in an import preview. The other rules it follows are the
 app's as well, each by the window's size in dp and never by the kind of device: a navigation bar under 600 dp wide and
@@ -148,7 +147,10 @@ group stands at the foot of the Backing screen; the song's page in columns of 38
 fits one page keeping its sections whole; sheets up to the window's height, the tuner's compact under 480 dp; and the
 share screen's options beside its preview from 520 dp. A grid is drawn a row for each line it was written in. The backing and the metronome are heard
 only once a play button is pressed, and stop when their chapter or tab is left, or the page goes out of sight; what they play is the app's own sound, see
-The tour's sound. Run `tour-extract.py` and then
+The tour's sound. The strokes of the Drawing tab are the visitor's own: `tour.js` keeps each on
+its words, as the app does, in the line beside the device and in the song on it, and nothing of them leaves the page. The
+Audience screen tab sets the words of the page on the device on a television, by the app's own rules
+(`FitAudiencePage.kt`). Run `tour-extract.py` and then
 `tour-engrave.js` after the app changes what the tour shows. The extractor stops if the tour's scripts name a string
 the app no longer has. `?ch=4&tab=scales` opens the page on a chapter (1 to 6) and one of its tabs, for looking at one.
 
@@ -371,7 +373,7 @@ file in `assets/` ends in `?v=` and the start of the file's hash, which `stamp.p
 file asks for it anew within 10 minutes, while the files that did not change stay cached.
 
 `stamp.py` first writes the pages of the other languages with `localize.py`, then marks the links of every page. It also
-writes the questions and answers under *Frequently asked questions* on each support page into the structured data
+writes the questions and answers under *Common questions* on each support page into the structured data
 (FAQPage JSON-LD) in that page's head, so edit the visible text only and let it follow.
 
 The pre-commit hook in `.githooks/` runs `stamp.py` and stages the pages it updates. Git runs it once a clone is told

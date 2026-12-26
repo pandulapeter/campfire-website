@@ -145,6 +145,8 @@ CAMPFIRE.ui = {
 	"setlists_move_down": "Descendre",
 	"setlists_remove_song": "Retirer de la setlist",
 	"backing_section_times": "Nombre de fois jouée",
+	"drawing_pen": "Stylo",
+	"drawing_highlighter": "Surligneur",
 	"backing_sung_suggestion": {
 		"one": "%1$d section a les accords de « %2$s »",
 		"other": "%1$d sections ont les accords de « %2$s »"

@@ -173,7 +173,7 @@
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold_arabic.woff2?v=a80efff3" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
-	<link rel="stylesheet" href="../assets/tour.css?v=1d7516ff">
+	<link rel="stylesheet" href="../assets/tour.css?v=79901d06">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -330,6 +330,8 @@
 				<svg class="wire" id="wire" aria-hidden="true"><path id="wire-line"/></svg>
 				<div class="ring" id="ring"></div>
 			</div>
+			<!-- What a control changed in the device, said to a screen reader, which is not shown the device. -->
+			<p class="said" id="said" role="status"></p>
 	
 			<div class="tour-copy">
 				<ul class="highlights">
@@ -360,19 +362,37 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="laptop">
-					<h2>ستون‌هایی متناسب با اندازهٔ متن</h2>
+				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="size">
+					<h2>هنگام نواختن</h2>
 					<div class="tabs" role="tablist" data-tabs="read">
-						<button type="button" role="tab" data-tab="laptop" aria-selected="true">لپ‌تاپ</button>
-						<button type="button" role="tab" data-tab="tablet" aria-selected="false">تبلت</button>
-						<button type="button" role="tab" data-tab="phone" aria-selected="false">گوشی</button>
+						<button type="button" role="tab" data-tab="size" aria-selected="true">اندازهٔ متن</button>
+						<button type="button" role="tab" data-tab="draw" aria-selected="false">نقاشی</button>
+						<button type="button" role="tab" data-tab="audience" aria-selected="false">صفحهٔ تماشاگران</button>
 					</div>
-					<p class="lead">متن را آن‌قدر بزرگ کنید که از روی پایهٔ نت راحت خوانده شود. آهنگ روی هر نمایشگری که باز باشد، در هر چند ستونی که با آن اندازه جا شود چیده می‌شود.</p>
-					<ul class="points">
-						<li>با یک لمس یا با پدال ورق بزنید، یک صفحهٔ کامل یا یک ستون در هر بار.</li>
-						<li>پیمایش خودکار آهنگ را در یک ستون و هماهنگ با مدت آن پیش می‌برد.</li>
-						<li>حالت «فقط متن» آکوردها را برای خواننده‌ها پنهان می‌کند.</li>
-					</ul>
+					<div class="panel" data-panel="size">
+						<p class="lead">متن را آن‌قدر بزرگ کنید که از روی پایهٔ نت راحت خوانده شود. آهنگ روی هر نمایشگری که باز باشد، در هر چند ستونی که با آن اندازه جا شود چیده می‌شود.</p>
+						<ul class="points">
+							<li>با یک لمس یا با پدال ورق بزنید، یک صفحهٔ کامل یا یک ستون در هر بار.</li>
+							<li>پیمایش خودکار آهنگ را در یک ستون و هماهنگ با مدت آن پیش می‌برد.</li>
+							<li>آکوردها را بالای متن ترانه یا درون آن نشان دهید، یا برای خواننده‌ها پنهانشان کنید.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="draw" hidden>
+						<p class="lead">دور یک کلمه خط بکشید یا سطری را هایلایت کنید. اندازهٔ متن یا گام را هم که عوض کنید، نقاشی‌هایتان کنار همان کلمه‌ها می‌مانند.</p>
+						<ul class="points">
+							<li>روی متن ترانه، تبلچرها، جدول‌های آکورد و نت‌نوشت‌ها بکشید.</li>
+							<li>نقاشی‌هایتان در فایل خود آهنگ ذخیره می‌شوند؛ برای همین همراه آهنگ همگام می‌شوند و در PDF آن هم چاپ می‌شوند.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="audience" hidden>
+						<p class="lead">یک تلویزیون، پروژکتور یا نمایشگر دوم وصل کنید تا تماشاگران متن ترانه را با حروف درشت ببینند. وقتی ورق می‌زنید، صفحهٔ آن‌ها هم ورق می‌خورد.</p>
+						<ul class="points">
+							<li>می‌توانید آکوردها را هم نشان دهید و بین حروف سفید روی زمینهٔ سیاه و حروف سیاه روی زمینهٔ سفید انتخاب کنید.</li>
+							<li>هر وقت خواستید، صفحهٔ تماشاگران را سیاه کنید. وقتی هیچ آهنگی باز نیست هم این صفحه سیاه است.</li>
+							<li>وقتی ترک همراهی پخش می‌شود، بخش‌هایی از صفحه که در حال پخش نیستند کم‌رنگ می‌شوند.</li>
+							<li>روی رایانه‌ها، بسیاری از گوشی‌ها و تبلت‌های Android، و iPhone و iPad با iOS 27 و iPadOS 27 یا جدیدتر کار می‌کند.</li>
+						</ul>
+					</div>
 				</article>
 	
 				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
@@ -522,14 +542,14 @@
 					<p>آهنگ‌ها را با عنوان، هنرمند، متن یا برچسب‌های رنگی خودتان پیدا کنید؛ نزدیک‌ترین نتیجه‌ها اول می‌آیند.</p>
 				</li>
 				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg>
-					<h3>نقاشی روی آهنگ‌ها</h3>
-					<p>دور یک کلمه خط بکشید یا سطری را هایلایت کنید، روی متن ترانه، تبلچرها و نت‌نوشت‌ها.</p>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 14.5A8 8 0 1 0 6 6.8L4 10M12 8v4.5l3 2"/></svg>
+					<h3>بازگرداندن آهنگ‌های حذف‌شده</h3>
+					<p>حذف را همان لحظه واگرد کنید. بعداً، <em>حذف‌شده‌های اخیر</em> را در <em>تنظیمات ← کتابخانه</em> باز کنید: دستگاهی که آهنگ یا فهرست اجرا را روی آن حذف کرده‌اید، آن را 30 روز نگه می‌دارد.</p>
 				</li>
 				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg>
-					<h3>صفحهٔ تماشاگران</h3>
-					<p>متن ترانه را با حروف درشت روی پروژکتور یا تلویزیون نشان دهید، در حالی که خودتان از صفحهٔ خودتان می‌خوانید.</p>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg>
+					<h3>ابزارک‌های صفحهٔ اصلی</h3>
+					<p>در Android و iOS، ابزارکی روی صفحهٔ اصلی دستگاهتان آهنگ‌های تصادفی یا یک فهرست اجرا را نشان می‌دهد: فهرست اجرای بعدی‌تان یا فهرستی که خودتان انتخاب می‌کنید.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>
@@ -631,7 +651,7 @@
 	<span data-word="source-cho">یک فایل ChordPro</span>
 	<span data-word="source-backup">نسخهٔ پشتیبان برنامه‌ای دیگر</span>
 	<span data-word="source-phone">گوشی شما، از راه Dropbox</span>
-	<span data-word="backup-file">نسخهٔ پشتیبان SongbookPro‏ · {songs} آهنگ · 1 فهرست اجرا</span>
+	<span data-word="backup-file">نسخهٔ پشتیبان آهنگ‌نامه · {songs} آهنگ · 1 فهرست اجرا</span>
 	<span data-word="copied-text">متن آهنگ کپی شد</span>
 	<span data-word="copied-url">نشانی سایت کپی شد</span>
 	<span data-word="notes">یادداشت‌ها</span>
@@ -653,6 +673,12 @@
 	<span data-word="stop">توقف</span>
 	<span data-word="columns-fit">هر چند ستون که جا شود</span>
 	<span data-word="columns-fewer">ستون‌های کمتر و بزرگ‌تر</span>
+	<span data-word="draw">روی این سطر بکشید</span>
+	<span data-word="draw-line">«{line}»، با نقاشی‌های شما روی آن</span>
+	<span data-word="draw-stays">اندازهٔ متن {size}. نقاشی‌هایتان هنوز روی همان کلمه‌ها هستند.</span>
+	<span data-word="turn-page">ورق بزنید</span>
+	<span data-word="page-previous">صفحهٔ قبلی</span>
+	<span data-word="page-next">صفحهٔ بعدی</span>
 	<span data-word="smaller">متن کوچک‌تر</span>
 	<span data-word="larger">متن بزرگ‌تر</span>
 	<span data-word="transpose-down">تغییر گام به پایین</span>
@@ -669,11 +695,11 @@
 	<span data-word="metronome-start">شروع مترونوم</span>
 	<span data-word="metronome-stop">توقف مترونوم</span>
 </template>
-<script src="../assets/tour-data.js?v=27c919ab"></script>
-<script src="../assets/fa/tour-words.js?v=28013526"></script>
+<script src="../assets/tour-data.js?v=f455156f"></script>
+<script src="../assets/fa/tour-words.js?v=19122cd5"></script>
 <script src="../assets/tour-staves.js?v=ea64344d"></script>
 <script src="../assets/tour-ui.js?v=277d6efb"></script>
-<script src="../assets/tour.js?v=fbd97bcf"></script>
+<script src="../assets/tour.js?v=0e23d1fc"></script>
 <script src="../assets/home.js?v=2687f926"></script>
 </body>
 </html>

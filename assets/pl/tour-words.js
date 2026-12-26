@@ -146,6 +146,8 @@ CAMPFIRE.ui = {
 	"setlists_move_down": "Przenieś niżej",
 	"setlists_remove_song": "Usuń z setlisty",
 	"backing_section_times": "Ile razy grana",
+	"drawing_pen": "Pióro",
+	"drawing_highlighter": "Zakreślacz",
 	"backing_sung_suggestion": {
 		"one": "%1$d sekcja ma te same akordy co %2$s",
 		"few": "%1$d sekcje mają te same akordy co %2$s",

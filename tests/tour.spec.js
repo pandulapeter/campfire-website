@@ -13,7 +13,13 @@ const goTo = (page, key) => page.evaluate(key => {
 // What is wrong with how the tour stands: an empty list, once everything has settled.
 const faults = (page, key) => page.evaluate(key => {
 	const faults = [], box = el => el.getBoundingClientRect(), narrow = matchMedia("(max-width: 860px), (max-height: 500px)").matches;
-	const device = document.getElementById("device"), shown = box(device), screen = box(document.getElementById("screen"));
+	const together = el => {
+		const r = box(el), tv = el.dataset.tv === "1" && el.querySelector(":scope > .tv"), t = tv ? box(tv) : r;
+		const [left, top, right, bottom] = [Math.min(r.left, t.left), Math.min(r.top, t.top), Math.max(r.right, t.right), Math.max(r.bottom, t.bottom)];
+		return { left, top, right, bottom, width: right - left, height: bottom - top };
+	};
+	// With a television, the device and it are one picture.
+	const device = document.getElementById("device"), shown = together(device), screen = box(document.getElementById("screen"));
 	const active = document.querySelector(".chapter.active");
 	if (active.dataset.key !== key) faults.push(`the chapter being read is ${active.dataset.key}`);
 	const within = (what, inner, outer, slack = 2) => {
@@ -31,7 +37,7 @@ const faults = (page, key) => page.evaluate(key => {
 		document.querySelectorAll(".dock").forEach(dock => {
 			const el = dock.querySelector(".device"), name = `the device of ${dock.closest(".chapter").dataset.key}`;
 			if (!el) { faults.push(`${name} is missing`); return; }
-			within(name, box(el), box(dock)); centered(name, box(el), box(dock));
+			within(name, together(el), box(dock)); centered(name, together(el), box(dock));
 		});
 	} else {
 		const room = { left: 0, right: innerWidth, top: box(document.querySelector(".site-header")).bottom, bottom: innerHeight };
@@ -93,7 +99,7 @@ test.describe("folding", () => {
 });
 
 test.describe("text size", () => {
-	test.use(windows.phone);
+	test.use(windows["small phone"]);
 	test("the sheet music and the grid stay within their room at every size", async ({ page }) => {
 		await open(page, "/");
 		await goTo(page, "read");
@@ -118,7 +124,7 @@ test.describe("text size", () => {
 
 test.describe("text size", () => {
 	test.use(windows.desktop);
-	test("the size chosen is the columns chapter's alone", async ({ page }) => {
+	test("the size chosen is its own chapter's alone", async ({ page }) => {
 		await open(page, "/");
 		// How large the sheet music is drawn, 1 being the size of the app's usual text.
 		const scale = () => page.evaluate(() => {
@@ -134,23 +140,6 @@ test.describe("text size", () => {
 		await goTo(page, "read");
 		await expect.poll(scale).toBeGreaterThan(1.6);
 	});
-	test("a grid too tall for the phone goes on on its next page between two rows", async ({ page }) => {
-		await open(page, "/");
-		await goTo(page, "read");
-		await expect.poll(() => faults(page, "read")).toEqual([]);
-		await page.evaluate(() => document.querySelector('[data-tabs="read"] [data-tab="phone"]').click());
-		for (let size = 1; size < 4; size++) await page.evaluate(() => document.querySelector('[data-key="read"] [data-act="size+"]').click());
-		await expect.poll(() => page.evaluate(() => {
-			const cols = document.querySelector("#device .sv-cols"), box = cols.getBoundingClientRect(), rows = {};
-			const head = cols.querySelector(".ap-pill").getBoundingClientRect(), bars = [...cols.querySelectorAll(".ap-gbar")];
-			bars.forEach(bar => { const r = bar.getBoundingClientRect(), page = Math.floor((r.left - box.left) / box.width); (rows[page + ":" + Math.round(r.top)] ||= []).push(r); });
-			return {
-				perRow: [...new Set(Object.values(rows).map(row => row.length))],
-				cut: bars.filter(bar => bar.getClientRects().length > 1 || bar.getBoundingClientRect().bottom > box.bottom + 1).length,
-				underItsHead: bars[0].getBoundingClientRect().left < head.right,
-			};
-		})).toEqual({ perRow: [2], cut: 0, underItsHead: true });
-	});
 });
 
 test.describe("on a phone", () => {
@@ -159,14 +148,11 @@ test.describe("on a phone", () => {
 		await open(page, "/");
 		await goTo(page, "read");
 		await expect.poll(() => faults(page, "read")).toEqual([]);
-		for (const tab of ["laptop", "tablet"]) {
-			await page.evaluate(tab => document.querySelector(`[data-tabs="read"] [data-tab="${tab}"]`).click(), tab);
-			for (let size = 0; size < 3; size++) await page.evaluate(() => document.querySelector('[data-key="read"] [data-act="size+"]').click());
-			await expect.poll(() => page.evaluate(() => {
-				const width = id => document.getElementById(id).clientWidth;
-				return [width("sv-staff") / width("sv-cols") > 0.98, document.querySelector("#sv-staff svg").viewBox.baseVal.width];
-			}), { message: tab }).toEqual([true, 560]);
-		}
+		for (let size = 0; size < 3; size++) await page.evaluate(() => document.querySelector('[data-key="read"] [data-act="size+"]').click());
+		await expect.poll(() => page.evaluate(() => {
+			const width = id => document.getElementById(id).clientWidth;
+			return width("sv-staff") / width("sv-cols") > 0.98;
+		})).toBe(true);
 	});
 	test("every tab about sharing is on the same screen", async ({ page }) => {
 		await open(page, "/");
@@ -241,21 +227,18 @@ for (const name of ["small phone", "phone"]) {
 			await open(page, "/");
 			await goTo(page, "read");
 			await expect.poll(() => faults(page, "read")).toEqual([]);
-			for (const tab of ["laptop", "tablet", "phone"]) {
-				await page.evaluate(tab => document.querySelector(`[data-tabs="read"] [data-tab="${tab}"]`).click(), tab);
-				for (let step = 0; step < 3; step++) await page.evaluate(() => document.querySelector('[data-key="read"] [data-act="size-"]').click());
-				for (let size = 0; size < 4; size++) {
-					if (size) await page.evaluate(() => document.querySelector('[data-key="read"] [data-act="size+"]').click());
-					await expect.poll(() => page.evaluate(() => {
-						const faults = [], cols = document.querySelector("#device .sv-cols"), box = cols.getBoundingClientRect(), step = box.width * (1 + parseFloat(getComputedStyle(cols).columnGap) / cols.clientWidth);
-						cols.querySelectorAll(".sv-sec").forEach(sec => {
-							const head = sec.querySelector(".ap-pill"), first = sec.querySelector(".ap-gbar, .sv-staff > svg, .tab, .ap-line");
-							if (first.getBoundingClientRect().top < head.getBoundingClientRect().top) faults.push(`${head.textContent} is alone at the foot of its column`);
-							sec.querySelectorAll(".ap-seg").forEach(word => { const r = word.getBoundingClientRect(); if ((r.right - box.left) % step > box.width + 2) faults.push(`"${word.textContent}" is cut off`); });
-						});
-						return faults;
-					}), { message: `${tab} at size ${size}` }).toEqual([]);
-				}
+			for (let step = 0; step < 3; step++) await page.evaluate(() => document.querySelector('[data-key="read"] [data-act="size-"]').click());
+			for (let size = 0; size < 4; size++) {
+				if (size) await page.evaluate(() => document.querySelector('[data-key="read"] [data-act="size+"]').click());
+				await expect.poll(() => page.evaluate(() => {
+					const faults = [], cols = document.querySelector("#device .sv-cols"), box = cols.getBoundingClientRect(), step = box.width * (1 + parseFloat(getComputedStyle(cols).columnGap) / cols.clientWidth);
+					cols.querySelectorAll(".sv-sec").forEach(sec => {
+						const head = sec.querySelector(".ap-pill"), first = sec.querySelector(".ap-gbar, .sv-staff > svg, .tab, .ap-line");
+						if (first.getBoundingClientRect().top < head.getBoundingClientRect().top) faults.push(`${head.textContent} is alone at the foot of its column`);
+						sec.querySelectorAll(".ap-seg").forEach(word => { const r = word.getBoundingClientRect(); if ((r.right - box.left) % step > box.width + 2) faults.push(`"${word.textContent}" is cut off`); });
+					});
+					return faults;
+				}), { message: `at size ${size}` }).toEqual([]);
 			}
 		});
 		test("the editor shows what its controls change", async ({ page }) => {
@@ -347,3 +330,89 @@ test.describe("keyboard", () => {
 		});
 	}
 });
+
+// The chapter on playing: what is drawn stays on its words, and the audience's screen follows the player's page.
+for (const name of ["small phone", "tablet held sideways", "desktop"]) {
+	test.describe(name, () => {
+		test.use(windows[name]);
+		// Where the strokes are, in the loupe's line and in the device's: under the letters of the words they are on.
+		const strays = page => page.evaluate(() => {
+			const faults = [], text = line => [...line.querySelectorAll(".dr-words, .ap-seg > span")].map(el => el.firstChild);
+			for (const line of document.querySelectorAll("#dr-line, #device .ap-line.drawn")) {
+				const letters = [];
+				text(line).forEach(node => { for (let i = 0; i < node.length; i++) { const r = document.createRange(); r.setStart(node, i); r.setEnd(node, i + 1); letters.push([node.data[i], r.getClientRects()[0]]); } });
+				const all = letters.map(l => l[0]).join("");
+				for (const [words, kind] of [["grace", "pen"], ["sweet the sound", "highlighter"]]) {
+					const stroke = line.querySelector(`.dr-strokes.${kind} path`);
+					if (!stroke) { faults.push(`${kind} is missing in ${line.className}`); continue; }
+					const s = stroke.getBoundingClientRect(), at = all.indexOf(words), rects = letters.slice(at, at + words.length).map(l => l[1]).filter(Boolean);
+					const left = Math.min(...rects.map(r => r.left)), right = Math.max(...rects.map(r => r.right)), top = Math.min(...rects.map(r => r.top)), bottom = Math.max(...rects.map(r => r.bottom)), em = rects[0].height;
+					if (Math.abs(s.left - left) > em || Math.abs(s.right - right) > em || s.top < top - em || s.bottom > bottom + em || s.bottom < top) faults.push(`${kind} is off its words in ${line.className}`);
+				}
+				const page = document.getElementById("screen").getBoundingClientRect(), r = line.getBoundingClientRect();
+				if (line.classList.contains("drawn") && (r.left < page.left || r.right > page.right || r.top < page.top || r.bottom > page.bottom)) faults.push("the line drawn on is out of sight");
+			}
+			return faults;
+		});
+		test("strokes stay on their words at every text size, and undo takes them back", async ({ page }) => {
+			await open(page, "/");
+			await goTo(page, "read");
+			await expect(page.locator('[data-key="read"]')).toHaveClass(/active/);
+			const press = act => page.evaluate(act => document.querySelector(`[data-key="read"] [data-act="${act}"]`).click(), act);
+			await page.evaluate(() => document.querySelector('[data-tabs="read"] [data-tab="draw"]').click());
+			await expect(page.locator('[data-key="read"]')).toHaveAttribute("data-tab", "draw");
+			for (let size = 0; size < 4; size++) {
+				if (size) await press("size+");
+				await expect.poll(() => strays(page), { message: `at size ${size}` }).toEqual([]);
+			}
+			await expect(page.locator("#said")).toContainText(name === "small phone" ? "160%" : "200%");
+			await expect(page.locator('[data-key="read"] [data-act="size+"]')).toHaveAttribute("aria-disabled", "true");
+			// In another window the words wrap elsewhere, and the strokes go with them. Beside the text, a new size takes the
+			// visitor to the chapter's start, and so to its first tab.
+			if (name === "small phone") {
+				const size = page.viewportSize();
+				for (const width of [size.width + 80, size.width]) {
+					await page.setViewportSize({ width, height: size.height });
+					await expect.poll(() => strays(page), { message: `at ${width}` }).toEqual([]);
+				}
+			}
+			// A stroke along the line, in the highlighter's color.
+			await press("highlighter");
+			await page.locator("#dr-line").scrollIntoViewIfNeeded();
+			const box = await page.locator(".dr-words").boundingBox();
+			await page.mouse.move(box.x + 4, box.y + 14); await page.mouse.down();
+			for (let step = 1; step <= 10; step++) await page.mouse.move(box.x + 4 + step * 12, box.y + 14);
+			await page.mouse.up();
+			for (const line of ["#dr-line", "#device .ap-line.drawn"]) await expect(page.locator(`${line} .highlighter path`)).toHaveCount(2);
+			for (let left = 2; left >= 0; left--) {
+				await press("undo");
+				for (const line of ["#dr-line", "#device .ap-line.drawn"]) await expect(page.locator(`${line} .dr-strokes path`)).toHaveCount(left);
+			}
+			await expect(page.locator('[data-key="read"] [data-act="undo"]')).toHaveAttribute("aria-disabled", "true");
+		});
+		test("the audience's screen shows the words of the player's page, whole", async ({ page }) => {
+			await open(page, "/");
+			await goTo(page, "read");
+			await expect(page.locator('[data-key="read"]')).toHaveClass(/active/);
+			await page.evaluate(() => document.querySelector('[data-tabs="read"] [data-tab="audience"]').click());
+			const shown = () => page.evaluate(() => {
+				const face = document.querySelector("#device .tv-face").getBoundingClientRect(), lines = [...document.querySelectorAll("#device .tv-words p")];
+				const cut = lines.filter(p => { const r = document.createRange(); r.selectNodeContents(p); const b = r.getBoundingClientRect(); return b.left < face.left || b.right > face.right || b.top < face.top || b.bottom > face.bottom; }).length;
+				return { said: document.getElementById("lv-page").textContent, lines: lines.map(p => p.textContent), cut };
+			});
+			await expect.poll(async () => (await shown()).lines[0]).toBe("Amazing grace, how sweet the sound");
+			const pages = +(await shown()).said.match(/(\d+)$/)[1], all = [];
+			expect(pages).toBeGreaterThan(1);
+			for (let at = 1; at <= pages; at++) {
+				await expect.poll(async () => { const now = await shown(); return [now.said, now.cut, now.lines.length > 0 && !all.includes(now.lines[0])]; }).toEqual([`Page ${at} of ${pages}`, 0, true]);
+				all.push(...(await shown()).lines);
+				await page.evaluate(() => document.querySelector('[data-key="read"] [data-act="page+"]').click());
+			}
+			expect(all.length).toBe(16);
+			await expect(page.locator("#said")).toHaveText(`Page 1 of ${pages}`);
+			// Another chapter's device has no television.
+			await goTo(page, "tools");
+			await expect(page.locator("#device .tv")).toBeHidden();
+		});
+	});
+}

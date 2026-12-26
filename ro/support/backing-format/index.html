@@ -203,7 +203,7 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Asistență</a></p>
 		<h1>Formatul acompaniamentului</h1>
-		<p>Campfire scrie pista de acompaniament a unui cântec în propriul fișier ChordPro al cântecului, ca directive care încep cu <code>x_campfire_</code>. Orice alt program ChordPro le ignoră. Această pagină o descrie pe fiecare, pentru a scrie de mână un acompaniament în panoul <em>Text</em> al editorului sau pentru a citi unul în alt program. Aplicația scrie totul în locul tău: vezi <a href="../backing-tracks/">Cum funcționează pistele de acompaniament</a>.</p>
+		<p>Campfire scrie pista de acompaniament a unui cântec în propriul fișier ChordPro al cântecului, ca directive care încep cu <code>x_campfire_</code>. Orice alt program ChordPro le ignoră. Această pagină te ajută să scrii de mână un acompaniament în panoul <em>Text</em> al editorului sau să citești unul în alt program. Descrie toate directivele, în afară de <code>x_campfire_mark</code>, care conține un desen. Aplicația scrie totul în locul tău: vezi <a href="../backing-tracks/">Cum funcționează pistele de acompaniament</a>.</p>
 		<pre translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
@@ -288,7 +288,7 @@
 				<tr><td translate="no"><code>label</code></td><td>Numele stilului, prin care îl numește un rând de stil.</td><td>Nicio valoare</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Indicația de măsură pentru care sunt scrise pistele, cum ar fi <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>Cât de mult sunt întârziați contratimpii (vezi <a href="#swing">Swing</a>): un număr zecimal de la 0, drept, până la 1, swing complet de triolet.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>Funcțiile pe care un program trebuie să le cunoască pentru a cânta stilul, separate prin virgule. Campfire 6.0.0 nu definește niciuna.</td><td>Nicio valoare</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Funcțiile pe care un program trebuie să le cunoască pentru a cânta stilul, separate prin virgule. Campfire nu definește niciuna deocamdată.</td><td>Nicio valoare</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -470,7 +470,7 @@ K:G
 			<li>Un stil al cărui <code>requires</code> numește o funcție pe care nu o cunoști este păstrat așa cum e scris și nu se cântă: numele lui este sărit, ca unul care nu găsește nimic.</li>
 			<li>Nu numi niciodată o grilă, o secțiune sau un stil <code>none</code>, care înseamnă nicio grilă și niciun stil.</li>
 		</ul>
-		<p>Atributele de după un <code>;</code> de la sfârșitul unei piste, modificatorii de după un pas, cum ar fi <code>x@60</code>, și grupurile dintre paranteze sunt rezervate: Campfire 6.0.0 le păstrează și încă nu le cântă.</p>
+		<p>Atributele de după un <code>;</code> de la sfârșitul unei piste, modificatorii de după un pas, cum ar fi <code>x@60</code>, și grupurile dintre paranteze sunt rezervate: Campfire le păstrează, dar încă nu le cântă.</p>
 		<p>Specificația completă, cu toate cazurile-limită, este <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md din depozitul aplicației</a>.</p>
 	</main>
 

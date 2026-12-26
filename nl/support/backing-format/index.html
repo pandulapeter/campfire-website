@@ -203,7 +203,7 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Ondersteuning</a></p>
 		<h1>Begeleidingsformaat</h1>
-		<p>Campfire schrijft de begeleidingstrack van een nummer in het ChordPro-bestand van het nummer zelf, als directieven die met <code>x_campfire_</code> beginnen. Elk ander ChordPro-programma negeert ze. Deze pagina beschrijft ze een voor een, om een begeleiding met de hand te schrijven in de weergave <em>Tekst</em> van de editor of er een te lezen in een ander programma. De app schrijft het allemaal voor je: zie <a href="../backing-tracks/">Zo werken begeleidingstracks</a>.</p>
+		<p>Campfire schrijft de begeleidingstrack van een nummer in het ChordPro-bestand van het nummer zelf, als directieven die met <code>x_campfire_</code> beginnen. Elk ander ChordPro-programma negeert ze. Deze pagina is bedoeld om een begeleiding met de hand te schrijven in de weergave <em>Tekst</em> van de editor, of om er een te lezen in een ander programma. Ze beschrijft alle directieven behalve <code>x_campfire_mark</code>, dat een tekening bevat. De app schrijft het allemaal voor je: zie <a href="../backing-tracks/">Zo werken begeleidingstracks</a>.</p>
 		<pre translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
@@ -288,7 +288,7 @@
 				<tr><td translate="no"><code>label</code></td><td>De naam van de stijl, waarmee een stijlregel hem noemt.</td><td>Geen</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>De maatsoort waarvoor de sporen zijn geschreven, zoals <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>Hoe ver de offbeats naar achteren worden geschoven (zie <a href="#swing">Swing</a>): een decimaal getal van 0, recht, tot 1, een volledig triolengevoel.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>De functies die een programma moet kennen om de stijl te spelen, gescheiden door komma’s. Campfire 6.0.0 definieert er geen.</td><td>Geen</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>De functies die een programma moet kennen om de stijl te spelen, gescheiden door komma’s. Campfire definieert er tot nu toe geen.</td><td>Geen</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -470,7 +470,7 @@ K:G
 			<li>Een stijl waarvan <code>requires</code> een functie noemt die je niet kent, wordt bewaard zoals hij is geschreven en niet gespeeld: zijn naam wordt overgeslagen, als een naam die niets vindt.</li>
 			<li>Noem een raster, een sectie of een stijl nooit <code>none</code>, want dat betekent geen raster en geen stijl.</li>
 		</ul>
-		<p>Attributen na een <code>;</code> aan het einde van een spoor, toevoegingen na een stap zoals <code>x@60</code>, en groepen tussen haakjes zijn gereserveerd: Campfire 6.0.0 bewaart ze en speelt ze nog niet.</p>
+		<p>Attributen na een <code>;</code> aan het einde van een spoor, toevoegingen na een stap zoals <code>x@60</code>, en groepen tussen haakjes zijn gereserveerd: Campfire bewaart ze, maar speelt ze nog niet.</p>
 		<p>De volledige specificatie, met elk randgeval, is <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md in de repository van de app</a>.</p>
 	</main>
 

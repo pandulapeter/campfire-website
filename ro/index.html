@@ -170,7 +170,7 @@
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
-	<link rel="stylesheet" href="../assets/tour.css?v=1d7516ff">
+	<link rel="stylesheet" href="../assets/tour.css?v=79901d06">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -327,6 +327,8 @@
 				<svg class="wire" id="wire" aria-hidden="true"><path id="wire-line"/></svg>
 				<div class="ring" id="ring"></div>
 			</div>
+			<!-- What a control changed in the device, said to a screen reader, which is not shown the device. -->
+			<p class="said" id="said" role="status"></p>
 	
 			<div class="tour-copy">
 				<ul class="highlights">
@@ -357,19 +359,37 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="laptop">
-					<h2>Coloane care se adaptează mărimii textului</h2>
+				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="size">
+					<h2>În timp ce cânți</h2>
 					<div class="tabs" role="tablist" data-tabs="read">
-						<button type="button" role="tab" data-tab="laptop" aria-selected="true">Laptop</button>
-						<button type="button" role="tab" data-tab="tablet" aria-selected="false">Tabletă</button>
-						<button type="button" role="tab" data-tab="phone" aria-selected="false">Telefon</button>
+						<button type="button" role="tab" data-tab="size" aria-selected="true">Mărimea textului</button>
+						<button type="button" role="tab" data-tab="draw" aria-selected="false">Desenare</button>
+						<button type="button" role="tab" data-tab="audience" aria-selected="false">Ecranul publicului</button>
 					</div>
-					<p class="lead">Mărește textul cât ai nevoie ca să-l citești de pe stativ, iar cântecul se așază pe atâtea coloane câte încap la mărimea aceea, pe orice ecran ar fi deschis.</p>
-					<ul class="points">
-						<li>Întorci pagina cu o atingere sau cu o pedală, o pagină întreagă sau câte o coloană.</li>
-						<li>Derularea automată trece prin cântec pe o singură coloană, după durata lui.</li>
-						<li>Un mod doar cu versuri ascunde acordurile pentru vocaliști.</li>
-					</ul>
+					<div class="panel" data-panel="size">
+						<p class="lead">Mărește textul cât ai nevoie ca să-l citești de pe stativ, iar cântecul se așază pe atâtea coloane câte încap la mărimea aceea, pe orice ecran ar fi deschis.</p>
+						<ul class="points">
+							<li>Întorci pagina cu o atingere sau cu o pedală, o pagină întreagă sau câte o coloană.</li>
+							<li>Derularea automată trece prin cântec pe o singură coloană, după durata lui.</li>
+							<li>Arată acordurile deasupra versurilor sau pe același rând cu ele ori ascunde-le pentru vocaliști.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="draw" hidden>
+						<p class="lead">Încercuiește un cuvânt sau evidențiază un rând. Desenele tale rămân pe aceleași cuvinte și când schimbi mărimea textului sau tonalitatea.</p>
+						<ul class="points">
+							<li>Desenează pe versuri, pe tabulaturi, pe grilele de acorduri și pe partituri.</li>
+							<li>Desenele tale se salvează în fișierul cântecului, așa că se sincronizează odată cu el și apar și în PDF-ul lui.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="audience" hidden>
+						<p class="lead">Conectează un televizor, un proiector sau un al doilea monitor, iar publicul vede versurile cu litere mari. Când întorci pagina, se întoarce și pe ecranul lui.</p>
+						<ul class="points">
+							<li>Arată și acordurile, dacă vrei, și alege litere albe pe negru sau litere negre pe alb.</li>
+							<li>Fă ecranul negru oricând vrei. E negru și cât timp nu e deschis niciun cântec.</li>
+							<li>Cât timp cântă o pistă de acompaniament, secțiunile care nu se cântă în acel moment sunt estompate.</li>
+							<li>Funcționează pe computere, pe multe telefoane și tablete Android și pe iPhone-uri și iPaduri cu iOS 27, iPadOS 27 sau o versiune mai nouă.</li>
+						</ul>
+					</div>
 				</article>
 	
 				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
@@ -519,14 +539,14 @@
 					<p>Găsește cântece după titlu, artist, versuri sau propriile etichete colorate, cu cele mai apropiate rezultate primele.</p>
 				</li>
 				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg>
-					<h3>Desene pe cântece</h3>
-					<p>Încercuiește un cuvânt sau evidențiază un rând, pe versuri, pe tabulaturi și pe partituri.</p>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 14.5A8 8 0 1 0 6 6.8L4 10M12 8v4.5l3 2"/></svg>
+					<h3>Restaurarea cântecelor șterse</h3>
+					<p>Anulează o ștergere imediat. Mai târziu, deschide <em>Șterse recent</em> din <em>Setări → Bibliotecă</em>: dispozitivul de pe care ai șters un cântec sau o listă le păstrează 30 de zile.</p>
 				</li>
 				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg>
-					<h3>Ecranul publicului</h3>
-					<p>Arată versurile cu litere mari pe un proiector sau un televizor, în timp ce tu îți citești propria pagină.</p>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg>
+					<h3>Widgeturi pe ecranul principal</h3>
+					<p>Pe Android și iOS, un widget de pe ecranul principal îți arată cântece aleatorii sau o listă: următoarea sau una aleasă de tine.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>
@@ -628,7 +648,7 @@
 	<span data-word="source-cho">Un fișier ChordPro</span>
 	<span data-word="source-backup">Backupul altei aplicații</span>
 	<span data-word="source-phone">Telefonul tău, prin Dropbox</span>
-	<span data-word="backup-file">Backup SongbookPro · Cântece: {songs} · Liste: 1</span>
+	<span data-word="backup-file">Backupul unui caiet de cântece · Cântece: {songs} · Liste: 1</span>
 	<span data-word="copied-text">Textul cântecului a fost copiat</span>
 	<span data-word="copied-url">Adresa URL a site-ului a fost copiată</span>
 	<span data-word="notes">Notițe</span>
@@ -650,6 +670,12 @@
 	<span data-word="stop">Oprește</span>
 	<span data-word="columns-fit">Atâtea coloane câte încap</span>
 	<span data-word="columns-fewer">Coloane mai puține și mai mari</span>
+	<span data-word="draw">Desenează pe acest rând</span>
+	<span data-word="draw-line">„{line}”, cu desenele tale pe text</span>
+	<span data-word="draw-stays">Mărimea textului: {size}. Desenele tale sunt tot pe aceleași cuvinte.</span>
+	<span data-word="turn-page">Întoarce pagina</span>
+	<span data-word="page-previous">Pagina anterioară</span>
+	<span data-word="page-next">Pagina următoare</span>
 	<span data-word="smaller">Text mai mic</span>
 	<span data-word="larger">Text mai mare</span>
 	<span data-word="transpose-down">Transpune în jos</span>
@@ -666,11 +692,11 @@
 	<span data-word="metronome-start">Pornește metronomul</span>
 	<span data-word="metronome-stop">Oprește metronomul</span>
 </template>
-<script src="../assets/tour-data.js?v=27c919ab"></script>
-<script src="../assets/ro/tour-words.js?v=5d2de6b3"></script>
+<script src="../assets/tour-data.js?v=f455156f"></script>
+<script src="../assets/ro/tour-words.js?v=48b66d4f"></script>
 <script src="../assets/tour-staves.js?v=ea64344d"></script>
 <script src="../assets/tour-ui.js?v=277d6efb"></script>
-<script src="../assets/tour.js?v=fbd97bcf"></script>
+<script src="../assets/tour.js?v=0e23d1fc"></script>
 <script src="../assets/home.js?v=2687f926"></script>
 </body>
 </html>

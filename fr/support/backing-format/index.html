@@ -203,7 +203,7 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Assistance</a></p>
 		<h1>Format d’accompagnement</h1>
-		<p>Campfire écrit la piste d’accompagnement d’une chanson dans le fichier ChordPro de la chanson elle-même, sous forme de directives qui commencent par <code>x_campfire_</code>. Tous les autres programmes ChordPro les ignorent. Cette page décrit chacune d’elles, pour écrire un accompagnement à la main dans le volet <em>Texte</em> de l’éditeur ou en lire un dans un autre programme. L’app écrit tout cela pour toi : vois <a href="../backing-tracks/">Comment fonctionnent les pistes d’accompagnement</a>.</p>
+		<p>Campfire écrit la piste d’accompagnement d’une chanson dans le fichier ChordPro de la chanson elle-même, sous forme de directives qui commencent par <code>x_campfire_</code>. Tous les autres programmes ChordPro les ignorent. Cette page sert à écrire un accompagnement à la main dans le volet <em>Texte</em> de l’éditeur, ou à en lire un dans un autre programme. Elle décrit toutes ces directives sauf <code>x_campfire_mark</code>, qui contient un dessin. L’app écrit tout cela pour toi : vois <a href="../backing-tracks/">Comment fonctionnent les pistes d’accompagnement</a>.</p>
 		<pre translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
@@ -288,7 +288,7 @@
 				<tr><td translate="no"><code>label</code></td><td>Le nom du style, par lequel une ligne de style le désigne.</td><td>Aucune</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>La signature rythmique pour laquelle les pistes sont écrites, comme <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>De combien les contretemps sont retardés (voir <a href="#swing">Swing</a>) : un nombre décimal de 0, droit, à 1, un ternaire complet.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>Les fonctionnalités qu’un programme doit connaître pour jouer le style, séparées par des virgules. Campfire 6.0.0 n’en définit aucune.</td><td>Aucune</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Les fonctionnalités qu’un programme doit connaître pour jouer le style, séparées par des virgules. Campfire n’en définit aucune pour l’instant.</td><td>Aucune</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -470,7 +470,7 @@ K:G
 			<li>Un style dont le <code>requires</code> nomme une fonctionnalité que tu ne connais pas est conservé tel qu’écrit et n’est pas joué : son nom est ignoré, comme un nom qui ne trouve rien.</li>
 			<li>N’appelle jamais une grille, une section ou un style <code>none</code>, qui signifie « aucune grille et aucun style ».</li>
 		</ul>
-		<p>Les attributs après un <code>;</code> à la fin d’une piste, les modificateurs après un pas, comme <code>x@60</code>, et les groupes entre parenthèses sont réservés : Campfire 6.0.0 les conserve et ne les joue pas encore.</p>
+		<p>Les attributs après un <code>;</code> à la fin d’une piste, les modificateurs après un pas, comme <code>x@60</code>, et les groupes entre parenthèses sont réservés : Campfire les conserve mais ne les joue pas encore.</p>
 		<p>La spécification complète, avec tous les cas limites, est <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md dans le dépôt de l’app</a>.</p>
 	</main>
 

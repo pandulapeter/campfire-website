@@ -203,7 +203,7 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Pomoc</a></p>
 		<h1>Format podkładu</h1>
-		<p>Campfire zapisuje podkład piosenki w jej własnym pliku ChordPro, jako dyrektywy zaczynające się od <code>x_campfire_</code>. Każdy inny program ChordPro je ignoruje. Ta strona opisuje każdą z nich, na potrzeby ręcznego pisania podkładu w widoku <em>Tekst</em> edytora albo odczytywania go w innym programie. Aplikacja zapisuje to wszystko za ciebie: zobacz <a href="../backing-tracks/">Jak działają podkłady</a>.</p>
+		<p>Campfire zapisuje podkład piosenki w jej własnym pliku ChordPro, jako dyrektywy zaczynające się od <code>x_campfire_</code>. Każdy inny program ChordPro je ignoruje. Ta strona przyda się, jeśli chcesz ręcznie napisać podkład w widoku <em>Tekst</em> edytora albo odczytać go w innym programie. Opisuje wszystkie te dyrektywy oprócz <code>x_campfire_mark</code>, która przechowuje rysunek. Aplikacja zapisuje to wszystko za ciebie: zobacz <a href="../backing-tracks/">Jak działają podkłady</a>.</p>
 		<pre translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
@@ -288,7 +288,7 @@
 				<tr><td translate="no"><code>label</code></td><td>Nazwa stylu, po której wskazuje go wiersz stylu.</td><td>Brak</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Metrum, dla którego napisane są ścieżki, na przykład <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>O ile opóźnione są offbeaty (zobacz <a href="#swing">Swing</a>): ułamek dziesiętny od 0, równo, do 1, pełny puls triolowy.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>Funkcje, które program musi znać, żeby zagrać styl, oddzielone przecinkami. Campfire 6.0.0 nie definiuje żadnej.</td><td>Brak</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Funkcje, które program musi znać, żeby zagrać styl, oddzielone przecinkami. Campfire na razie nie definiuje żadnej.</td><td>Brak</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -470,7 +470,7 @@ K:G
 			<li>Styl, którego <code>requires</code> wymienia nieznaną ci funkcję, jest zachowywany tak, jak go zapisano, i nie jest grany: jego nazwa jest pomijana jak nazwa, która nic nie znajduje.</li>
 			<li>Nigdy nie nazywaj siatki, sekcji ani stylu <code>none</code>, bo oznacza to brak siatki i brak stylu.</li>
 		</ul>
-		<p>Atrybuty po <code>;</code> na końcu ścieżki, modyfikatory po kroku, takie jak <code>x@60</code>, i grupy w nawiasach są zarezerwowane: Campfire 6.0.0 je zachowuje i jeszcze ich nie gra.</p>
+		<p>Atrybuty po <code>;</code> na końcu ścieżki, modyfikatory po kroku, takie jak <code>x@60</code>, i grupy w nawiasach są zarezerwowane: Campfire je zachowuje, ale jeszcze ich nie gra.</p>
 		<p>Pełna specyfikacja, ze wszystkimi przypadkami brzegowymi, to <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md w repozytorium aplikacji</a>.</p>
 	</main>
 

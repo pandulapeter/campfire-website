@@ -144,6 +144,8 @@ CAMPFIRE.ui = {
 	"setlists_move_down": "Nach unten",
 	"setlists_remove_song": "Aus Setlist entfernen",
 	"backing_section_times": "Wie oft gespielt",
+	"drawing_pen": "Stift",
+	"drawing_highlighter": "Textmarker",
 	"backing_sung_suggestion": {
 		"one": "%1$d Abschnitt hat die Akkorde von %2$s",
 		"other": "%1$d Abschnitte haben die Akkorde von %2$s"

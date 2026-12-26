@@ -170,7 +170,7 @@
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
-	<link rel="stylesheet" href="../assets/tour.css?v=1d7516ff">
+	<link rel="stylesheet" href="../assets/tour.css?v=79901d06">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -327,6 +327,8 @@
 				<svg class="wire" id="wire" aria-hidden="true"><path id="wire-line"/></svg>
 				<div class="ring" id="ring"></div>
 			</div>
+			<!-- What a control changed in the device, said to a screen reader, which is not shown the device. -->
+			<p class="said" id="said" role="status"></p>
 	
 			<div class="tour-copy">
 				<ul class="highlights">
@@ -357,19 +359,37 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="laptop">
-					<h2>Columnas que se adaptan al tamaño del texto</h2>
+				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="size">
+					<h2>Mientras tocas</h2>
 					<div class="tabs" role="tablist" data-tabs="read">
-						<button type="button" role="tab" data-tab="laptop" aria-selected="true">Portátil</button>
-						<button type="button" role="tab" data-tab="tablet" aria-selected="false">Tableta</button>
-						<button type="button" role="tab" data-tab="phone" aria-selected="false">Teléfono</button>
+						<button type="button" role="tab" data-tab="size" aria-selected="true">Tamaño del texto</button>
+						<button type="button" role="tab" data-tab="draw" aria-selected="false">Dibujar</button>
+						<button type="button" role="tab" data-tab="audience" aria-selected="false">Pantalla para el público</button>
 					</div>
-					<p class="lead">Pon el texto tan grande como lo necesites para leerlo desde el atril, y la canción se distribuye en tantas columnas como quepan a ese tamaño, en la pantalla en la que esté abierta.</p>
-					<ul class="points">
-						<li>Pasa las páginas con un toque o con un pedal, una página entera o una columna cada vez.</li>
-						<li>El desplazamiento automático recorre la canción en una sola columna, según su duración.</li>
-						<li>Un modo solo letra oculta los acordes para quien canta.</li>
-					</ul>
+					<div class="panel" data-panel="size">
+						<p class="lead">Pon el texto tan grande como lo necesites para leerlo desde el atril, y la canción se distribuye en tantas columnas como quepan a ese tamaño, en la pantalla en la que esté abierta.</p>
+						<ul class="points">
+							<li>Pasa las páginas con un toque o con un pedal, una página entera o una columna cada vez.</li>
+							<li>El desplazamiento automático recorre la canción en una sola columna, según su duración.</li>
+							<li>Muestra los acordes encima de la letra o dentro de ella, u ocúltalos para quien canta.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="draw" hidden>
+						<p class="lead">Rodea una palabra o resalta una línea. Tus dibujos siguen junto a las palabras cuando cambias el tamaño del texto o la tonalidad.</p>
+						<ul class="points">
+							<li>Dibuja en la letra, las tablaturas, las cuadrículas de acordes y las partituras.</li>
+							<li>Tus dibujos se guardan en el archivo de la canción, así que se sincronizan con ella y se imprimen en su PDF.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="audience" hidden>
+						<p class="lead">Conecta un televisor, un proyector o un segundo monitor, y el público verá la letra en grande. Cuando pasas de página, su pantalla también lo hace.</p>
+						<ul class="points">
+							<li>Muestra también los acordes, y elige letras blancas sobre negro o letras negras sobre blanco.</li>
+							<li>Deja la pantalla en negro cuando quieras. También está en negro mientras no hay ninguna canción abierta.</li>
+							<li>Mientras suena una base de acompañamiento, las secciones que no están sonando se atenúan.</li>
+							<li>Funciona en computadoras, en muchos teléfonos y tabletas Android, y en iPhone y iPad con iOS 27, iPadOS 27 o posterior.</li>
+						</ul>
+					</div>
 				</article>
 	
 				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
@@ -519,14 +539,14 @@
 					<p>Encuentra canciones por título, artista, letra o tus propias etiquetas de colores, con los resultados más parecidos primero.</p>
 				</li>
 				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg>
-					<h3>Dibujos en las canciones</h3>
-					<p>Rodea una palabra o resalta una línea, en la letra, en las tablaturas y en las partituras.</p>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 14.5A8 8 0 1 0 6 6.8L4 10M12 8v4.5l3 2"/></svg>
+					<h3>Restaurar canciones eliminadas</h3>
+					<p>Deshaz una eliminación al momento. Más tarde, abre <em>Eliminado recientemente</em> en <em>Ajustes → Biblioteca</em>: el dispositivo en el que eliminaste una canción o un repertorio los conserva durante 30 días.</p>
 				</li>
 				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg>
-					<h3>Pantalla para el público</h3>
-					<p>Muestra la letra en grande en un proyector o un televisor mientras tú lees tu propia página.</p>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg>
+					<h3>Widgets para la pantalla de inicio</h3>
+					<p>En Android y iOS, un widget en la pantalla de inicio muestra canciones al azar o un repertorio: el próximo o uno que elijas.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>
@@ -628,7 +648,7 @@
 	<span data-word="source-cho">Un archivo ChordPro</span>
 	<span data-word="source-backup">La copia de seguridad de otra app</span>
 	<span data-word="source-phone">Tu teléfono, a través de Dropbox</span>
-	<span data-word="backup-file">Copia de seguridad de SongbookPro · {songs} canciones · 1 repertorio</span>
+	<span data-word="backup-file">Copia de seguridad del cancionero · {songs} canciones · 1 repertorio</span>
 	<span data-word="copied-text">Texto de la canción copiado</span>
 	<span data-word="copied-url">URL del sitio web copiada</span>
 	<span data-word="notes">Notas</span>
@@ -650,6 +670,12 @@
 	<span data-word="stop">Detener</span>
 	<span data-word="columns-fit">Tantas columnas como quepan</span>
 	<span data-word="columns-fewer">Menos columnas, más grandes</span>
+	<span data-word="draw">Dibuja en esta línea</span>
+	<span data-word="draw-line">«{line}», con tus dibujos encima</span>
+	<span data-word="draw-stays">Tamaño del texto: {size}. Tus dibujos siguen en las mismas palabras.</span>
+	<span data-word="turn-page">Pasa la página</span>
+	<span data-word="page-previous">Página anterior</span>
+	<span data-word="page-next">Página siguiente</span>
 	<span data-word="smaller">Texto más pequeño</span>
 	<span data-word="larger">Texto más grande</span>
 	<span data-word="transpose-down">Transponer hacia abajo</span>
@@ -666,11 +692,11 @@
 	<span data-word="metronome-start">Iniciar el metrónomo</span>
 	<span data-word="metronome-stop">Detener el metrónomo</span>
 </template>
-<script src="../assets/tour-data.js?v=27c919ab"></script>
-<script src="../assets/es/tour-words.js?v=4cdd2990"></script>
+<script src="../assets/tour-data.js?v=f455156f"></script>
+<script src="../assets/es/tour-words.js?v=46071f88"></script>
 <script src="../assets/tour-staves.js?v=ea64344d"></script>
 <script src="../assets/tour-ui.js?v=277d6efb"></script>
-<script src="../assets/tour.js?v=fbd97bcf"></script>
+<script src="../assets/tour.js?v=0e23d1fc"></script>
 <script src="../assets/home.js?v=2687f926"></script>
 </body>
 </html>

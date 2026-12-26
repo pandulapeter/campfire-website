@@ -146,6 +146,8 @@ CAMPFIRE.ui = {
 	"setlists_move_down": "Mută în jos",
 	"setlists_remove_song": "Elimină din listă",
 	"backing_section_times": "De câte ori se cântă",
+	"drawing_pen": "Stilou",
+	"drawing_highlighter": "Evidențiator",
 	"backing_sung_suggestion": {
 		"one": "%1$d secțiune are acordurile din %2$s",
 		"few": "%1$d secțiuni au acordurile din %2$s",
@@ -206,7 +208,7 @@ CAMPFIRE.scaleNames = {
 	"major_hexatonic": "hexatonic major",
 	"minor_hexatonic": "hexatonic minor",
 	"prometheus": "Prometeu",
-	"tritone": "tritonic",
+	"tritone": "triton",
 	"whole_tone": "hexatonal (tonuri întregi)",
 	"augmented": "mărit",
 	"diminished": "micșorat (ton–semiton)",

@@ -144,6 +144,8 @@ CAMPFIRE.ui = {
 	"setlists_move_down": "Mozgatás lejjebb",
 	"setlists_remove_song": "Eltávolítás a listáról",
 	"backing_section_times": "Ennyiszer szól",
+	"drawing_pen": "Toll",
+	"drawing_highlighter": "Szövegkiemelő",
 	"backing_sung_suggestion": {
 		"one": "%1$d rész a(z) %2$s akkordjaira épül",
 		"other": "%1$d rész a(z) %2$s akkordjaira épül"

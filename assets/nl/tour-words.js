@@ -75,7 +75,7 @@ CAMPFIRE.ui = {
 	"songs_artist_and_title": "%1$s - %2$s",
 	"print_format_link_description": "Aanbevolen voor huidige en toekomstige Campfire-gebruikers",
 	"print_format_chordpro": "ChordPro",
-	"print_format_chordpro_description": "Standaard bestandsformaat dat werkt met de meeste songboek-apps",
+	"print_format_chordpro_description": "Standaardformaat dat werkt met de meeste songboek-apps",
 	"print_format_pdf_description": "Het best om te printen, en voor iedereen zonder songboek-app",
 	"share_not_shared_song": "Iedereen met de link kan dit nummer direct in Campfire openen, of in een browser zonder iets te installeren. Je wijzigingen bereiken iedereen die de link volgt, terwijl al geïmporteerde kopieën blijven zoals ze zijn.",
 	"share_creating": "Link maken…",
@@ -144,6 +144,8 @@ CAMPFIRE.ui = {
 	"setlists_move_down": "Omlaag",
 	"setlists_remove_song": "Uit setlist verwijderen",
 	"backing_section_times": "Aantal keer gespeeld",
+	"drawing_pen": "Pen",
+	"drawing_highlighter": "Markeerstift",
 	"backing_sung_suggestion": {
 		"one": "%1$d sectie heeft de akkoorden van %2$s",
 		"other": "%1$d secties hebben de akkoorden van %2$s"
@@ -199,7 +201,7 @@ CAMPFIRE.scaleNames = {
 	"kumoi": "Kumoi",
 	"chinese": "Chinees",
 	"blues": "blues",
-	"major_blues": "majeur-blues",
+	"major_blues": "majeurblues",
 	"major_hexatonic": "majeur hexatonisch",
 	"minor_hexatonic": "mineur hexatonisch",
 	"prometheus": "Prometheus",

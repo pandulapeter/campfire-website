@@ -144,6 +144,8 @@ CAMPFIRE.ui = {
 	"setlists_move_down": "Mover para baixo",
 	"setlists_remove_song": "Remover do repertório",
 	"backing_section_times": "Vezes que toca",
+	"drawing_pen": "Caneta",
+	"drawing_highlighter": "Marca-texto",
 	"backing_sung_suggestion": {
 		"one": "%1$d seção tem os acordes de %2$s",
 		"other": "%1$d seções têm os acordes de %2$s"

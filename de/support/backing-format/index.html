@@ -203,7 +203,7 @@
 	<main class="document" id="main">
 		<p class="crumb"><a href="../">Support</a></p>
 		<h1>Begleitformat</h1>
-		<p>Campfire schreibt die Begleitspur eines Songs in die ChordPro-Datei des Songs selbst, als Direktiven, die mit <code>x_campfire_</code> beginnen. Jedes andere ChordPro-Programm ignoriert sie. Diese Seite beschreibt jede einzelne, damit du eine Begleitung im Bereich <em>Text</em> des Editors von Hand schreiben oder in einem anderen Programm lesen kannst. Die App schreibt alles für dich: siehe <a href="../backing-tracks/">So funktionieren Begleitspuren</a>.</p>
+		<p>Campfire schreibt die Begleitspur eines Songs in die ChordPro-Datei des Songs selbst, als Direktiven, die mit <code>x_campfire_</code> beginnen. Jedes andere ChordPro-Programm ignoriert sie. Diese Seite hilft dir, eine Begleitung im Bereich <em>Text</em> des Editors von Hand zu schreiben oder in einem anderen Programm zu lesen. Sie beschreibt alle Direktiven außer <code>x_campfire_mark</code>, die eine Zeichnung enthält. Die App schreibt alles für dich: siehe <a href="../backing-tracks/">So funktionieren Begleitspuren</a>.</p>
 		<pre translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
@@ -288,7 +288,7 @@
 				<tr><td translate="no"><code>label</code></td><td>Der Name des Stils, mit dem eine Stil-Zeile ihn nennt.</td><td>Keiner</td></tr>
 				<tr><td translate="no"><code>time</code></td><td>Die Taktart, für die die Spuren geschrieben sind, etwa <code>time="6/8"</code>.</td><td translate="no"><code>4/4</code></td></tr>
 				<tr><td translate="no"><code>swing</code></td><td>Wie weit die Off-Beats nach hinten verschoben werden (siehe <a href="#swing">Swing</a>): eine Dezimalzahl von 0, gerade, bis 1, volles Triolen-Feeling.</td><td translate="no"><code>0</code></td></tr>
-				<tr><td translate="no"><code>requires</code></td><td>Die Funktionen, die ein Programm kennen muss, um den Stil zu spielen, durch Kommas getrennt. Campfire 6.0.0 definiert keine.</td><td>Keiner</td></tr>
+				<tr><td translate="no"><code>requires</code></td><td>Die Funktionen, die ein Programm kennen muss, um den Stil zu spielen, durch Kommas getrennt. Campfire definiert bisher keine.</td><td>Keiner</td></tr>
 			</tbody>
 		</table>
 		</div>
@@ -470,7 +470,7 @@ K:G
 			<li>Ein Stil, dessen <code>requires</code> eine Funktion nennt, die du nicht kennst, wird so behalten, wie er geschrieben ist, und nicht gespielt: Sein Name wird übergangen wie einer, der nichts findet.</li>
 			<li>Nenne nie ein Raster, einen Abschnitt oder einen Stil <code>none</code>, was „kein Raster und kein Stil“ bedeutet.</li>
 		</ul>
-		<p>Attribute nach einem <code>;</code> am Ende einer Spur, Zusätze nach einem Schritt wie <code>x@60</code> und Gruppen in Klammern sind reserviert: Campfire 6.0.0 behält sie und spielt sie noch nicht.</p>
+		<p>Attribute nach einem <code>;</code> am Ende einer Spur, Zusätze nach einem Schritt wie <code>x@60</code> und Gruppen in Klammern sind reserviert: Campfire behält sie, spielt sie aber noch nicht.</p>
 		<p>Die vollständige Spezifikation mit allen Sonderfällen ist <a href="https://github.com/pandulapeter/campfire/blob/main/documentation/BACKING_FORMAT.md" target="_blank" rel="noopener">BACKING_FORMAT.md im Repository der App</a>.</p>
 	</main>
 

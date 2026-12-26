@@ -173,7 +173,7 @@
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold_greek.woff2?v=9d968132" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
-	<link rel="stylesheet" href="../assets/tour.css?v=1d7516ff">
+	<link rel="stylesheet" href="../assets/tour.css?v=79901d06">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -330,6 +330,8 @@
 				<svg class="wire" id="wire" aria-hidden="true"><path id="wire-line"/></svg>
 				<div class="ring" id="ring"></div>
 			</div>
+			<!-- What a control changed in the device, said to a screen reader, which is not shown the device. -->
+			<p class="said" id="said" role="status"></p>
 	
 			<div class="tour-copy">
 				<ul class="highlights">
@@ -360,19 +362,37 @@
 					</ul>
 				</article>
 	
-				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="laptop">
-					<h2>Στήλες που ακολουθούν το μέγεθος του κειμένου</h2>
+				<article class="chapter" data-key="read" data-accent="Blue" data-shape="laptop" data-screen="song" data-tab="size">
+					<h2>Την ώρα που παίζεις</h2>
 					<div class="tabs" role="tablist" data-tabs="read">
-						<button type="button" role="tab" data-tab="laptop" aria-selected="true">Laptop</button>
-						<button type="button" role="tab" data-tab="tablet" aria-selected="false">Tablet</button>
-						<button type="button" role="tab" data-tab="phone" aria-selected="false">Κινητό</button>
+						<button type="button" role="tab" data-tab="size" aria-selected="true">Μέγεθος κειμένου</button>
+						<button type="button" role="tab" data-tab="draw" aria-selected="false">Σχεδίαση</button>
+						<button type="button" role="tab" data-tab="audience" aria-selected="false">Οθόνη κοινού</button>
 					</div>
-					<p class="lead">Κάνε το κείμενο όσο μεγάλο χρειάζεται για να το διαβάζεις από το αναλόγιο, και το τραγούδι μοιράζεται σε όσες στήλες χωράνε σε αυτό το μέγεθος, σε όποια οθόνη κι αν είναι ανοιχτό.</p>
-					<ul class="points">
-						<li>Γύρνα σελίδα με ένα άγγιγμα ή με πεντάλ αλλαγής σελίδας, μία ολόκληρη σελίδα ή μία στήλη τη φορά.</li>
-						<li>Η αυτόματη κύλιση δείχνει το τραγούδι σε μία στήλη, με ρυθμό ανάλογο με τη διάρκειά του.</li>
-						<li>Η προβολή μόνο με στίχους κρύβει τις συγχορδίες για όσους τραγουδούν.</li>
-					</ul>
+					<div class="panel" data-panel="size">
+						<p class="lead">Κάνε το κείμενο όσο μεγάλο χρειάζεται για να το διαβάζεις από το αναλόγιο, και το τραγούδι μοιράζεται σε όσες στήλες χωράνε σε αυτό το μέγεθος, σε όποια οθόνη κι αν είναι ανοιχτό.</p>
+						<ul class="points">
+							<li>Γύρνα σελίδα με ένα άγγιγμα ή με πεντάλ αλλαγής σελίδας, μία ολόκληρη σελίδα ή μία στήλη τη φορά.</li>
+							<li>Η αυτόματη κύλιση δείχνει το τραγούδι σε μία στήλη, με ρυθμό ανάλογο με τη διάρκειά του.</li>
+							<li>Δείξε τις συγχορδίες πάνω από τους στίχους ή μέσα σε αυτούς, ή κρύψε τις για όσους τραγουδούν.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="draw" hidden>
+						<p class="lead">Κύκλωσε μια λέξη ή επισήμανε μια γραμμή. Τα σχέδιά σου μένουν στις ίδιες λέξεις όταν αλλάζεις το μέγεθος κειμένου ή τον τόνο.</p>
+						<ul class="points">
+							<li>Σχεδίασε πάνω στους στίχους, στις ταμπλατούρες, στα πλέγματα συγχορδιών και στις παρτιτούρες.</li>
+							<li>Τα σχέδιά σου αποθηκεύονται στο αρχείο του τραγουδιού, οπότε συγχρονίζονται μαζί του και τυπώνονται στο PDF του.</li>
+						</ul>
+					</div>
+					<div class="panel" data-panel="audience" hidden>
+						<p class="lead">Σύνδεσε μια τηλεόραση, έναν προβολέα ή μια δεύτερη οθόνη, και το κοινό σου βλέπει τους στίχους με μεγάλα γράμματα. Όταν γυρνάς σελίδα, γυρνάει και η σελίδα στη δική του οθόνη.</p>
+						<ul class="points">
+							<li>Δείξε και τις συγχορδίες, και διάλεξε λευκά γράμματα σε μαύρο φόντο ή μαύρα γράμματα σε λευκό.</li>
+							<li>Κάνε την οθόνη μαύρη όποτε θέλεις. Μαύρη είναι και όσο δεν έχεις ανοιχτό κάποιο τραγούδι.</li>
+							<li>Όσο παίζει ένα backing track, τα μέρη που δεν παίζονται εκείνη τη στιγμή ξεθωριάζουν.</li>
+							<li>Λειτουργεί σε υπολογιστές, σε πολλά κινητά και tablet Android, και σε iPhone και iPad με iOS 27, iPadOS 27 ή νεότερο.</li>
+						</ul>
+					</div>
 				</article>
 	
 				<article class="chapter" data-key="editor" data-accent="Pink" data-shape="laptop" data-screen="editor" data-tab="chords">
@@ -522,14 +542,14 @@
 					<p>Βρες τραγούδια με τίτλο, καλλιτέχνη, στίχους ή τις δικές σου χρωματιστές ετικέτες, με τα πιο κοντινά αποτελέσματα πρώτα.</p>
 				</li>
 				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-1 5 5-1L20 8l-4-4ZM13.5 6.5l4 4M12 21h9"/></svg>
-					<h3>Σχεδίαση πάνω στα τραγούδια</h3>
-					<p>Κύκλωσε μια λέξη ή επισήμανε μια γραμμή, στους στίχους, στις ταμπλατούρες και στις παρτιτούρες.</p>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 14.5A8 8 0 1 0 6 6.8L4 10M12 8v4.5l3 2"/></svg>
+					<h3>Επαναφορά διαγραμμένων τραγουδιών</h3>
+					<p>Αναίρεσε μια διαγραφή αμέσως. Αργότερα, άνοιξε τα <em>Πρόσφατα διαγραμμένα</em> στις <em>Ρυθμίσεις → Βιβλιοθήκη</em>: η συσκευή όπου διέγραψες ένα τραγούδι ή μια setlist τα κρατά για 30 ημέρες.</p>
 				</li>
 				<li>
-					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h19v12.5h-19ZM12 16.5V21M8 21h8M7 8.5h10M8.5 12h7"/></svg>
-					<h3>Οθόνη κοινού</h3>
-					<p>Δείξε τους στίχους με μεγάλα γράμματα σε προβολέα ή τηλεόραση, ενώ εσύ διαβάζεις τη δική σου σελίδα.</p>
+					<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/></svg>
+					<h3>Γραφικά στοιχεία αρχικής οθόνης</h3>
+					<p>Σε Android και iOS, ένα γραφικό στοιχείο στην αρχική σου οθόνη δείχνει τυχαία τραγούδια ή μια setlist: την επόμενη ή όποια διαλέξεις.</p>
 				</li>
 				<li>
 					<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 11-8.6 8.6a5.5 5.5 0 0 1-7.8-7.8l8.9-8.9a3.7 3.7 0 0 1 5.2 5.2l-8.9 8.9a1.8 1.8 0 0 1-2.6-2.6L15.4 6.2"/></svg>
@@ -631,7 +651,7 @@
 	<span data-word="source-cho">Ένα αρχείο ChordPro</span>
 	<span data-word="source-backup">Αντίγραφο ασφαλείας άλλης εφαρμογής</span>
 	<span data-word="source-phone">Το κινητό σου, μέσω Dropbox</span>
-	<span data-word="backup-file">Αντίγραφο ασφαλείας SongbookPro · {songs} τραγούδια · 1 setlist</span>
+	<span data-word="backup-file">Αντίγραφο ασφαλείας τετραδίου τραγουδιών · {songs} τραγούδια · 1 setlist</span>
 	<span data-word="copied-text">Το κείμενο του τραγουδιού αντιγράφηκε</span>
 	<span data-word="copied-url">Η διεύθυνση του ιστότοπου αντιγράφηκε</span>
 	<span data-word="notes">Σημειώσεις</span>
@@ -653,6 +673,12 @@
 	<span data-word="stop">Διακοπή</span>
 	<span data-word="columns-fit">Όσες στήλες χωράνε</span>
 	<span data-word="columns-fewer">Λιγότερες, μεγαλύτερες στήλες</span>
+	<span data-word="draw">Σχεδίασε σε αυτή τη γραμμή</span>
+	<span data-word="draw-line">«{line}», με τα σχέδιά σου επάνω</span>
+	<span data-word="draw-stays">Μέγεθος κειμένου {size}. Τα σχέδιά σου είναι ακόμα στις ίδιες λέξεις.</span>
+	<span data-word="turn-page">Γύρνα σελίδα</span>
+	<span data-word="page-previous">Προηγούμενη σελίδα</span>
+	<span data-word="page-next">Επόμενη σελίδα</span>
 	<span data-word="smaller">Μικρότερο κείμενο</span>
 	<span data-word="larger">Μεγαλύτερο κείμενο</span>
 	<span data-word="transpose-down">Κατέβασμα τόνου</span>
@@ -669,11 +695,11 @@
 	<span data-word="metronome-start">Έναρξη μετρονόμου</span>
 	<span data-word="metronome-stop">Διακοπή μετρονόμου</span>
 </template>
-<script src="../assets/tour-data.js?v=27c919ab"></script>
-<script src="../assets/el/tour-words.js?v=c2bf7e86"></script>
+<script src="../assets/tour-data.js?v=f455156f"></script>
+<script src="../assets/el/tour-words.js?v=e8f4baed"></script>
 <script src="../assets/tour-staves.js?v=ea64344d"></script>
 <script src="../assets/tour-ui.js?v=277d6efb"></script>
-<script src="../assets/tour.js?v=fbd97bcf"></script>
+<script src="../assets/tour.js?v=0e23d1fc"></script>
 <script src="../assets/home.js?v=2687f926"></script>
 </body>
 </html>
