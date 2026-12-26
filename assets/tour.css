@@ -402,6 +402,8 @@ html, body { overflow-x: clip; }
 	.chapter[data-key="share"] .steps { margin: 12px 0; gap: 6px; }
 	.chapter[data-key="share"] .steps li { font-size: 15px; }
 }
+/* In a low window the link's last line would make the text too tall to stay in place. */
+@media (min-width: 861px) and (min-height: 501px) and (max-height: 799px) { .chapter[data-key="share"] #share-steps + .points { display: none; } }
 
 /* The library, as the app shows it */
 .lib { position: absolute; inset: 0; display: flex; background: var(--background); color: var(--on-background); font-family: var(--sans); }

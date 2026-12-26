@@ -173,7 +173,7 @@
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold_cyrillic.woff2?v=147d68cb" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
-	<link rel="stylesheet" href="../assets/tour.css?v=79901d06">
+	<link rel="stylesheet" href="../assets/tour.css?v=eee77e9e">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -513,12 +513,15 @@
 					</div>
 					<div class="panel" data-panel="link" hidden>
 						<h3 class="pick"><button type="button" data-pick="link">Поділитися як посиланням</button></h3>
-						<p class="lead">Поділися піснею чи сетом як посиланням або QR-кодом, що зберігаються у твоєму власному Dropbox чи Google Диску. Щоб відкрити, обліковий запис не потрібен, а хто стежить за посиланням, бачить твої зміни.</p>
+						<p class="lead">Поділися піснею чи сетом як посиланням або QR-кодом, що зберігається у твоєму власному Dropbox чи Google Диску. Будь-хто може відкрити його без облікового запису й імпортувати копію або стежити за твоїми змінами.</p>
 						<ol class="steps" id="share-steps">
 							<li>Поділися піснею як посиланням</li>
 							<li>Надішли його або покажи код</li>
 							<li>Відскануй його: Amazing Grace відкриється в Campfire або в браузері</li>
 						</ol>
+						<ul class="points">
+							<li>Хто стежить за посиланням, не може нічого редагувати, але може задати свою тональність, каподастр і темп.</li>
+						</ul>
 					</div>
 					<div class="panel" data-panel="pdf" hidden>
 						<h3 class="pick"><button type="button" data-pick="pdf">Друк у PDF</button></h3>

@@ -170,7 +170,7 @@
 	<link rel="preload" href="../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../assets/fonts/jetbrains_mono_bold.woff2?v=cc118f65" as="font" type="font/woff2" crossorigin>
 	<link rel="stylesheet" href="../assets/site.css?v=bc529ee4">
-	<link rel="stylesheet" href="../assets/tour.css?v=79901d06">
+	<link rel="stylesheet" href="../assets/tour.css?v=eee77e9e">
 	<!-- Without scripts there is no device and no tabs: the tour is its text, every tab's part of it one under the other. -->
 	<noscript><style>.tour .device-col, .tour .tabs, .tour .pick { display: none !important; } .tour .panel[hidden] { display: block !important; } .tour .panel + .panel { margin-top: 16px; } .tour { display: block; } .tour .chapter { min-height: 0; margin-bottom: 72px; opacity: 1; } .tour-copy .highlights { margin-bottom: 72px; }</style></noscript>
 	<style id="theme-style"></style>
@@ -510,12 +510,15 @@
 					</div>
 					<div class="panel" data-panel="link" hidden>
 						<h3 class="pick"><button type="button" data-pick="link">Condividi come link</button></h3>
-						<p class="lead">Condividi una canzone o una scaletta come link o codice QR, conservato nel tuo Dropbox o Google Drive. Per aprirlo non serve un account, e chi lo segue vede le tue modifiche.</p>
+						<p class="lead">Condividi una canzone o una scaletta come link o codice QR, conservato nel tuo Dropbox o Google Drive. Chiunque può aprirlo senza account e importare una copia o seguire le tue modifiche.</p>
 						<ol class="steps" id="share-steps">
 							<li>Condividi la canzone come link</li>
 							<li>Invialo, o mostra il codice</li>
 							<li>Scansionalo: Amazing Grace si apre in Campfire o nel browser</li>
 						</ol>
+						<ul class="points">
+							<li>Chi lo segue non può modificarlo, ma può impostare la propria tonalità, il capotasto e il tempo.</li>
+						</ul>
 					</div>
 					<div class="panel" data-panel="pdf" hidden>
 						<h3 class="pick"><button type="button" data-pick="pdf">Stampa in PDF</button></h3>
