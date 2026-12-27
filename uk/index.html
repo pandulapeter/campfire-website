@@ -304,7 +304,7 @@
 				</picture></div></div>
 			</div>
 		</div>
-		<!-- The Christmas setlist, shown in December, before the page is first drawn so that nothing moves. -->
+		<!-- The Christmas setlist, shown from December 1 to 27, before the page is first drawn so that nothing moves. -->
 		<aside class="seasonal" id="christmas-band" aria-labelledby="christmas-band-title" hidden>
 			<picture>
 				<source srcset="../assets/christmas-tree.webp?v=69cd9aa7" media="(max-width: 600px)" width="800" height="651">
@@ -316,7 +316,7 @@
 				<a class="button small" href="../christmas/">Отримати сетлист безкоштовно</a>
 			</div>
 		</aside>
-		<script>if (new Date().getMonth() === 11) document.getElementById("christmas-band").hidden = false;</script>
+		<script>{ const today = new Date(); if (today.getMonth() === 11 && today.getDate() <= 27) document.getElementById("christmas-band").hidden = false; }</script>
 		<div class="tour" id="tour">
 			<div class="device-col" id="device-col">
 				<div class="device-slot" id="device-slot">

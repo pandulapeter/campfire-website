@@ -185,8 +185,8 @@ any of them: `/latest/versions.json` is the only file under `latest/` it may req
 ## The Christmas band
 
 The band under the hero (`#christmas-band`) offers the Christmas setlist. It is hidden in the page, and a line of script
-right after it shows it in December, before the page is first drawn, so that nothing moves. Its words stay on the side of
-the tour's copy, so that the device coming down from the hero only ever crosses its painting. The painting, Viggo
+right after it shows it from December 1 to 27, before the page is first drawn, so that nothing moves. Its words stay on
+the side of the tour's copy, so that the device coming down from the hero only ever crosses its painting. The painting, Viggo
 Johansen's Glade jul, is in the public domain and is the cover of Silent Night in the setlist. It is brightened, and cut
 twice: a wide strip for larger screens (`assets/christmas-tree-wide.webp`), and most of it for phones
 (`assets/christmas-tree.webp`).

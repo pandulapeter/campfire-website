@@ -1,4 +1,4 @@
-// The Christmas setlist's band under the hero: in December only, and never with its words under the tour's device.
+// The Christmas setlist's band under the hero: from December 1 to 27 only, and never with its words under the tour's device.
 import { test, expect, open, windows } from "./site.js";
 
 const visit = async (page, url = "/", date = "2026-12-17T12:00:00") => {
@@ -7,11 +7,15 @@ const visit = async (page, url = "/", date = "2026-12-17T12:00:00") => {
 	return page.locator("#christmas-band");
 };
 
-test("the band stays hidden outside December, and its paintings are not downloaded", async ({ page }) => {
+for (const date of ["2026-11-30T23:59:00", "2026-12-28T00:00:00", "2027-01-02T12:00:00"]) test(`the band stays hidden on ${date}, and its paintings are not downloaded`, async ({ page }) => {
 	const paintings = [];
 	page.on("request", request => { if (request.url().includes("/assets/christmas-")) paintings.push(request.url()); });
-	await expect(await visit(page, "/", "2027-01-02T12:00:00")).toBeHidden();
+	await expect(await visit(page, "/", date)).toBeHidden();
 	expect(paintings).toEqual([]);
+});
+
+for (const date of ["2026-12-01T00:00:00", "2026-12-27T23:59:00"]) test(`the band is shown on ${date}`, async ({ page }) => {
+	await expect(await visit(page, "/", date)).toBeVisible();
 });
 
 for (const name of Object.keys(windows)) test.describe(name, () => {
