@@ -1982,10 +1982,21 @@ function qrSVG(text) {
 		ch.style.setProperty("--walk", 0.05);
 		if (ch === current) selectTab(ch.dataset.key, tab); else setTabUI(ch.dataset.key, tab, false);
 		// The tabs on the way are not shown while the page scrolls there.
-		clearTimeout(walkHold); walkHold = setTimeout(function () { walkHold = 0; walk(true); }, 1000);
+		holdWalk(1000);
 		scrollTo({ top: Math.max(0, y), behavior: reduced.matches ? "auto" : "smooth" });
 	}
-	addEventListener("scroll", function () { if (walkHold) { clearTimeout(walkHold); walkHold = setTimeout(function () { walkHold = 0; walk(true); }, 150); } }, { passive: true });
+	// The scroll is over once nothing has moved for a while, and for a few frames too: a busy browser can take longer than
+	// that over a single one, still on its way.
+	var holdFrames = 0;
+	function holdWalk(ms) {
+		var held = walkHold;
+		walkHold = performance.now() + ms; holdFrames = 5;
+		if (!held) requestAnimationFrame(function wait() {
+			if (--holdFrames > 0 || performance.now() < walkHold) { requestAnimationFrame(wait); return; }
+			walkHold = 0; walk(true);
+		});
+	}
+	addEventListener("scroll", function () { if (walkHold) holdWalk(150); }, { passive: true });
 	walked.forEach(function (ch) {
 		var stick = d.createElement("div"); stick.className = "stick";
 		while (ch.firstChild) stick.appendChild(ch.firstChild);

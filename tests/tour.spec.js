@@ -332,6 +332,28 @@ test.describe("desktop", () => {
 		expect(await pass(3)).toEqual(["size", "audience"]);
 		expect(await pass(0.4)).toEqual(["size", "draw", "audience"]);
 	});
+
+	// A busy machine draws the smooth scroll to a clicked tab in a few late frames.
+	test("a clicked tab stays on show while the page stutters on its way to it", async ({ page }) => {
+		await open(page, "/");
+		await goTo(page, "read");
+		await expect(page.locator('[data-key="read"]')).toHaveClass(/active/);
+		const seen = await page.evaluate(() => new Promise(done => {
+			const chapter = document.querySelector('[data-key="read"]'), seen = [], jump = window.scrollTo.bind(window);
+			new MutationObserver(() => { if (seen.at(-1) !== chapter.dataset.tab) seen.push(chapter.dataset.tab); }).observe(chapter, { attributeFilter: ["data-tab"] });
+			window.scrollTo = ({ top }) => {
+				const from = scrollY, steps = 5;
+				let i = 0;
+				(function step() {
+					jump({ top: from + (top - from) * ++i / steps, behavior: "instant" });
+					if (i < steps) setTimeout(() => requestAnimationFrame(() => { const end = performance.now() + 220; while (performance.now() < end); step(); }), 0);
+					else setTimeout(() => done(seen), 1500);
+				})();
+			};
+			document.querySelector('[data-tabs="read"] [data-tab="audience"]').click();
+		}));
+		expect(seen).toEqual(["audience"]);
+	});
 });
 
 test.describe("keyboard", () => {
