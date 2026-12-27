@@ -307,6 +307,30 @@ test.describe("desktop", () => {
 		});
 		expect(wrong).toEqual([]);
 	});
+
+	// A tab can bring another device, so only a scroll slow enough to see it shows the tabs on its way.
+	test("a fast scroll leaves out the tabs it passes, and a slow one shows each", async ({ page }) => {
+		await open(page, "/");
+		const pass = speed => page.evaluate(async speed => {
+			const chapter = document.querySelector('[data-key="read"]'), wait = ms => new Promise(done => setTimeout(done, ms));
+			const from = scrollY + chapter.getBoundingClientRect().top - 108, way = innerHeight * 1.15;
+			scrollTo({ top: from, behavior: "instant" });
+			await wait(1200);
+			const seen = [chapter.dataset.tab], watch = new MutationObserver(() => { if (seen.at(-1) !== chapter.dataset.tab) seen.push(chapter.dataset.tab); });
+			watch.observe(chapter, { attributeFilter: ["data-tab"] });
+			const start = performance.now();
+			for (let gone = 0; gone < way;) {
+				await new Promise(requestAnimationFrame);
+				gone = Math.min(way, Math.max(0, performance.now() - start) * speed);
+				scrollTo({ top: from + gone, behavior: "instant" });
+			}
+			await wait(400);
+			watch.disconnect();
+			return seen;
+		}, speed);
+		expect(await pass(3)).toEqual(["size", "audience"]);
+		expect(await pass(0.4)).toEqual(["size", "draw", "audience"]);
+	});
 });
 
 test.describe("keyboard", () => {

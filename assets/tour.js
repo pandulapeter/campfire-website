@@ -1949,11 +1949,23 @@ function qrSVG(text) {
 	}
 	// Where the scroll stands in a chapter, in tabs: 0 at its first tab, 1.5 halfway from its second to its third.
 	function walkAt(ch) { return clamp((stickTop(ch) - ch.getBoundingClientRect().top) / stretch() + 0.25, 0, tabNames(ch).length - 0.001); }
-	function walk() {
-		if (!current || !walking(current) || walkHold) return;
-		var at = walkAt(current), names = tabNames(current), i = Math.floor(at);
+	// A tab can bring another device, which takes 600 ms to change its shape. So a scroll that would be past the tab sooner
+	// than that shows it only where it slows down or stops, and the tabs on its way are left out.
+	var walkTimer = 0, walkY = 0, walkTime = 0;
+	function walk(settled) {
+		var y = scrollY, now = performance.now(), fast = Math.abs(y - walkY) / clamp(now - walkTime, 1, 50) > stretch() / 600;
+		walkY = y; walkTime = now;
+		clearTimeout(walkTimer); walkTimer = 0;
+		// A chapter about to give way to another (pick) keeps its tab, and the next one opens on the tab the scroll is at.
+		if (!current || !walking(current) || walkHold || pickTimer) return;
+		var at = walkAt(current), names = tabNames(current), i = Math.floor(at), on = names.indexOf(current.dataset.tab);
+		if (i !== on && fast && !settled) {
+			current.style.setProperty("--walk", i > on ? 1 : 0);
+			walkTimer = setTimeout(function () { walk(true); }, 120);
+			return;
+		}
 		current.style.setProperty("--walk", i < names.length - 1 ? (at - i).toFixed(3) : 1);
-		if (names[i] !== current.dataset.tab) selectTab(current.dataset.key, names[i]);
+		if (i !== on) selectTab(current.dataset.key, names[i]);
 	}
 	function walkTo(ch, tab) {
 		var i = tabNames(ch).indexOf(tab);
@@ -1962,10 +1974,10 @@ function qrSVG(text) {
 		ch.style.setProperty("--walk", 0.05);
 		if (ch === current) selectTab(ch.dataset.key, tab); else setTabUI(ch.dataset.key, tab, false);
 		// The tabs on the way are not shown while the page scrolls there.
-		clearTimeout(walkHold); walkHold = setTimeout(function () { walkHold = 0; walk(); }, 1000);
+		clearTimeout(walkHold); walkHold = setTimeout(function () { walkHold = 0; walk(true); }, 1000);
 		scrollTo({ top: Math.max(0, y), behavior: reduced.matches ? "auto" : "smooth" });
 	}
-	addEventListener("scroll", function () { if (walkHold) { clearTimeout(walkHold); walkHold = setTimeout(function () { walkHold = 0; walk(); }, 150); } }, { passive: true });
+	addEventListener("scroll", function () { if (walkHold) { clearTimeout(walkHold); walkHold = setTimeout(function () { walkHold = 0; walk(true); }, 150); } }, { passive: true });
 	walked.forEach(function (ch) {
 		var stick = d.createElement("div"); stick.className = "stick";
 		while (ch.firstChild) stick.appendChild(ch.firstChild);
@@ -2304,9 +2316,10 @@ function qrSVG(text) {
 		if (importLive && !importRunning) importStart(byKey.import.dataset.tab);
 		if (!importLive && importRunning) importStop();
 		var tied = morphT >= 0.98;
-		if (active !== current) { leave(current); current = active; seat(); render(); walk(); }
+		if (active !== current) { leave(current); current = active; seat(); render(); }
 		else if (tied !== tiedWas) { if (ownMode() && !narrowQuery.matches) render(); else refreshLoupe(true); }
 		tiedWas = tied;
+		walk(true);
 	}
 	// While the page scrolls, the device follows on every frame, which is cheap. A change of chapter is not: it redraws the
 	// screen and recolors the page. So it waits a moment for the scrolling to settle on a chapter, and a fast scroll past
