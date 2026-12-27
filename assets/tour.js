@@ -1076,7 +1076,8 @@ function qrSVG(text) {
 	}
 
 	// ---------- The audience screen ----------
-	// The words of the page the player is on, on a television beside the player's own screen: white on black, as large as
+	// The words of the page the player is on, on a television beside the player's own screen: black on white, or white on
+	// black where the page is dark, each as the app can have it (AudienceColors.kt), as large as
 	// they fit (FitAudiencePage.kt, AudienceRowStyle.kt), the song's title over its first page. The song is shown without
 	// its chord grid, sheet music, and tab there, as the Preferences can have it, so that every page has words to sing.
 	var tv = d.createElement("div"), tvShown = "", tvSize = 0, pen2d = d.createElement("canvas").getContext("2d");
@@ -1992,7 +1993,7 @@ function qrSVG(text) {
 		return "--primary:" + c.primary + ";--on-primary:" + c.onPrimary + ";--primary-container:" + c.primaryContainer + ";--on-primary-container:" + c.onPrimaryContainer +
 			";--background:" + c.surface + ";--container-low:" + c.surfaceContainerLow + ";--container:" + c.surfaceContainer + ";--container-high:" + c.surfaceContainerHigh +
 			";--secondary-container:" + c.secondaryContainer + ";--on-secondary-container:" + c.onSecondaryContainer + ";--container-highest:" + c.surfaceContainerHighest + ";--outline:" + c.outline +
-			";--tv-accent:" + pal.chord[1] + ";--chord:" + pal.chord[dark ? 1 : 0] + ";--on-background:" + c.onSurface + ";--muted:" + c.onSurfaceVariant + ";--outline-variant:" + c.outlineVariant +
+			";--chord:" + pal.chord[dark ? 1 : 0] + ";--on-background:" + c.onSurface + ";--muted:" + c.onSurfaceVariant + ";--outline-variant:" + c.outlineVariant +
 			";--band:color-mix(in srgb," + c.primaryContainer + " " + (dark ? 30 : 60) + "%," + c.surface + ");";
 	}
 	var accentNow;

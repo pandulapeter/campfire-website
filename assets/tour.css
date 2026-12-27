@@ -1214,17 +1214,18 @@ html, body { overflow-x: clip; }
 
 /* ---------- The audience screen: a television that shows the words of the player's page ---------- */
 .sv.performing .sv-wordless { display: none; }
-.tv { display: none; position: absolute; z-index: 41; box-sizing: border-box; width: var(--tv); aspect-ratio: 16 / 9; padding: 5px; border-radius: 8px; background: #26242A; box-shadow: 0 0 0 1px #000, 0 24px 48px -18px rgb(0 0 0 / 0.55); }
-@media (prefers-color-scheme: dark) { .tv { box-shadow: 0 0 0 1px #56525E, 0 24px 48px -18px rgb(0 0 0 / 0.8); } }
+.tv { display: none; position: absolute; z-index: 41; box-sizing: border-box; width: var(--tv); aspect-ratio: 16 / 9; padding: 5px; border-radius: 8px; background: #ECEBEF; box-shadow: 0 0 0 1px #D3D1D8, 0 4px 8px -2px rgb(29 26 35 / 0.2), 0 24px 48px -18px rgb(29 26 35 / 0.45); }
+@media (prefers-color-scheme: dark) { .tv { background: #26242A; box-shadow: 0 0 0 1px #56525E, 0 24px 48px -18px rgb(0 0 0 / 0.8); } }
 .device[data-tv="1"] > .tv { display: block; }
 .device.ghost > .tv, .device.landing > .tv { display: none; }
-.tv-face { height: 100%; container-type: size; overflow: hidden; border-radius: 4px; background: #000; color: #fff; }
+.tv-face { height: 100%; container-type: size; overflow: hidden; border-radius: 4px; background: #fff; color: var(--tv-words); --tv-words: #000; --tv-dim: #595959; }
+@media (prefers-color-scheme: dark) { .tv-face { background: #000; --tv-words: #fff; --tv-dim: #B4B4B4; } }
 .tv-page { position: relative; display: flex; flex-direction: column; height: 100%; font-family: var(--sans); }
-.tv-title { flex: none; margin: 0; padding-top: 3.5cqh; line-height: 1.3; text-align: center; color: #B4B4B4; }
-.tv-title b { font-weight: 700; color: #fff; }
+.tv-title { flex: none; margin: 0; padding-top: 3.5cqh; line-height: 1.3; text-align: center; color: var(--tv-dim); }
+.tv-title b { font-weight: 700; color: var(--tv-words); }
 .tv-words { flex: 1; display: flex; align-items: center; justify-content: center; gap: 1.6em; font-weight: 500; white-space: nowrap; }
 .tv-part + .tv-part { margin-top: 0.75em; }
-.tv-words h6 { margin: 0; font-size: 0.5em; line-height: 1.52; font-weight: 700; letter-spacing: 0; color: var(--tv-accent); }
+.tv-words h6 { margin: 0; font-size: 0.5em; line-height: 1.52; font-weight: 700; letter-spacing: 0; color: var(--chord); }
 .tv-words p { margin: 0; font-size: 1em; line-height: 1.26; }
 .device[data-beside="1"] > .tv { left: calc(100% + 20px); top: 50%; translate: 0 -50%; }
 [dir="rtl"] .device[data-beside="1"] > .tv { left: auto; right: calc(100% + 20px); }
