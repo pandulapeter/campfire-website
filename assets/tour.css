@@ -533,6 +533,8 @@ html, body { overflow-x: clip; }
 .ap-song .sv-cols { height: 100%; column-width: calc(var(--u) * 384 * var(--ts)); column-gap: calc(var(--u) * 16); column-fill: auto; font-size: calc(var(--u) * 16 * var(--ts)); line-height: 1.5; letter-spacing: 0.031em; color: var(--on-background); }
 /* A section runs on into the next column between its lines and systems, as the app's do, never from its head. */
 .ap-song .sv-sec { break-inside: auto; margin: 0 0 calc(var(--u) * 16 * var(--ts)); }
+/* Safari gives the space under the last section a page of its own where it does not fit under it. */
+.ap-song .sv-sec:last-child { margin-bottom: 0; }
 .ap-song .sv-sec > :not(.sv-staff, .sv-tab), .ap-song .sv-staff > svg, .ap-song .sv-tab > * { break-inside: avoid; }
 #sv-cols.even { column-fill: balance; }
 #sv-cols.whole .sv-sec { break-inside: avoid; }
@@ -557,6 +559,11 @@ html, body { overflow-x: clip; }
 .ap-gseg + .ap-gseg { box-shadow: inset 1px 0 0 var(--container-highest); }
 .ap-gbar .rpt { flex: none; width: 0.3em; height: 100%; fill: var(--outline); margin-inline-start: 0.08em; }
 .ap-gbar .rpt.end { margin: 0 0.08em 0 0; }
+/* A grid too tall for the page (keepHeads) goes on in the next column between two of its rows. They are lines of text
+   then, as Safari never breaks a flexbox or a grid across columns. */
+.ap-song .sv-sec > .ap-grid.broken { display: block; break-inside: auto; }
+.ap-grid.broken .ap-grows { display: block; width: calc(var(--gc) * (var(--gw) + 0.3em) + 0.1em); }
+.ap-grid.broken .ap-gbar { display: inline-flex; width: var(--gw); margin: 0 0 0.3em; margin-inline-end: 0.3em; vertical-align: top; }
 .ap-gx { margin-inline-start: 0.28em; color: var(--muted); }
 /* Sheet music and tabs */
 /* The staff is engraved for the column it is in (tour-engrave.js) and fills it: a wider column has more measures in a

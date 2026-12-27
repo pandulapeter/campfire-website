@@ -235,6 +235,7 @@ for (const name of ["small phone", "phone"]) {
 					cols.querySelectorAll(".sv-sec").forEach(sec => {
 						const head = sec.querySelector(".ap-pill"), first = sec.querySelector(".ap-gbar, .sv-staff > svg, .tab, .ap-line");
 						if (first.getBoundingClientRect().top < head.getBoundingClientRect().top) faults.push(`${head.textContent} is alone at the foot of its column`);
+						sec.querySelectorAll(".ap-gbar").forEach(bar => { if (bar.getClientRects().length > 1) faults.push(`the bar "${bar.textContent}" is cut in two`); });
 						sec.querySelectorAll(".ap-seg").forEach(word => { const r = word.getBoundingClientRect(); if ((r.right - box.left) % step > box.width + 2) faults.push(`"${word.textContent}" is cut off`); });
 					});
 					return faults;

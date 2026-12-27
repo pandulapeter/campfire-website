@@ -1168,10 +1168,17 @@ function qrSVG(text) {
 	// (break-after), so a section whose first line is in another column than its head starts in that column.
 	function keepHeads(list) {
 		var secs = [].slice.call(list.querySelectorAll(".sv-sec"));
-		secs.forEach(function (sec) { sec.style.breakBefore = ""; });
+		secs.forEach(function (sec) { sec.style.breakBefore = ""; var grid = sec.querySelector(".ap-grid"); if (grid) grid.classList.remove("broken"); });
 		secs.forEach(function (sec) {
 			var head = sec.querySelector(".ap-pill"), first = sec.querySelector(".ap-gbar, .sv-staff > svg, .tab, .ap-line");
-			if (head && first && first.getBoundingClientRect().top < head.getBoundingClientRect().top) sec.style.breakBefore = "column";
+			function parted() { return head && first && first.getBoundingClientRect().left > head.getBoundingClientRect().right; }
+			if (parted()) sec.style.breakBefore = "column";
+			// A chord grid too tall for a page with its head goes on in the next column between two of its rows. Safari would
+			// leave the head alone, or, where the grid is taller than the page by itself, cut through a row.
+			var grid = sec.querySelector(".ap-grid");
+			if (!grid || !parted() && grid.getClientRects().length < 2) return;
+			grid.style.setProperty("--gw", (parseFloat(getComputedStyle(first).width) / parseFloat(getComputedStyle(grid).fontSize)).toFixed(3) + "em");
+			grid.classList.add("broken");
 		});
 	}
 	function showPage(turned) {
