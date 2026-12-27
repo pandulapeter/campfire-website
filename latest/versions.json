@@ -3,6 +3,6 @@
 	"ios": {"version": "6.2.0"},
 	"macos": {"version": "6.2.0"},
 	"windows": {"version": "6.2.0"},
-	"linux": {"version": "6.2.0"},
-	"web": {"version": "6.2.0"}
+	"linux": {"version": "6.3.0"},
+	"web": {"version": "6.3.0"}
 }
