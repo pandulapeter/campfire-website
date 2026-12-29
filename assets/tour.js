@@ -1590,7 +1590,7 @@ function qrSVG(text) {
 		$("im").style.setProperty("--ts", ts);
 		var secs = [].slice.call(c.querySelectorAll(".sv-sec")), u = $("im").clientWidth / (parseFloat(getComputedStyle(screen).getPropertyValue("--logical")) || 1);
 		// The clip's width holds the 12 dp the section names reach out by.
-		var width = c.clientWidth / u, tall = c.clientHeight / u, gap = 16, between = 16 * ts, row = 48 * ts;
+		var width = c.clientWidth / u, tall = c.clientHeight / u, gap = 16, between = 16 * ts;
 		if (!u || !tall || !secs.length) return false;
 		function measure(w) {
 			c.style.width = w ? "calc(var(--u) * " + w + ")" : "max-content";
@@ -1641,21 +1641,15 @@ function qrSVG(text) {
 		}
 		c.classList.remove("measured"); c.style.width = "";
 		if (!best) return false;
-		// The room beside the columns is shared out evenly, up to 128 dp between two of them. The room under a column first
-		// widens the gaps between its sections, up to a line's height; what the fullest one then leaves is above and under
-		// them all, a little less of it above.
+		// The columns stand together, up to 32 dp between two of them, and the room they leave is around them: what the
+		// fullest one leaves is above and under them all, a little less of it above.
 		var free = width - sum(best.columns.map(function (col) { return col.width; })), count = best.columns.length;
-		var spares = best.columns.map(function (col) {
-			var spare = tall - col.height, gaps = col.to - col.from - 1;
-			col.extra = Math.min(row, spare / (gaps + 2));
-			return spare - col.extra * gaps;
-		});
-		c.style.setProperty("--gap", clamp(free / (count + 1), gap, 128).toFixed(2));
-		c.style.setProperty("--drop", (Math.min.apply(null, spares) * 0.45).toFixed(2));
+		c.style.setProperty("--gap", clamp(free / (count + 1), gap, 32).toFixed(2));
+		c.style.setProperty("--drop", ((tall - best.height) * 0.45).toFixed(2));
 		c.classList.add("set");
 		best.columns.forEach(function (col) {
 			var el = d.createElement("div");
-			el.className = "im-col"; el.style.setProperty("--w", col.width.toFixed(2)); el.style.setProperty("--between", (between + col.extra).toFixed(2));
+			el.className = "im-col"; el.style.setProperty("--w", col.width.toFixed(2)); el.style.setProperty("--between", between.toFixed(2));
 			secs.slice(col.from, col.to).forEach(function (sec) { el.appendChild(sec); });
 			c.appendChild(el);
 		});
