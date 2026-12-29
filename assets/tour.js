@@ -562,7 +562,7 @@ function qrSVG(text) {
 			'<span class="ap-ib">' + APP.icon("back") + '</span><span class="ap-cover" style="background-image:url(' + songCover + ')"></span>' +
 			'<span class="ap-title"><b>' + esc(meta.title) + APP.icon("expand", "chev") + '</b><span>' + esc(meta.artist) + '</span></span>' +
 			'<span class="ap-key sv-key">' + keyChip(songKey, "k") + '<small class="kt" dir="ltr"></small></span>' +
-			'<span class="ap-ib ap-star">' + APP.icon("setlists_outline") + '</span><span class="ap-ib sv-size" id="sv-more">' + APP.icon("more") + '</span>' + menuHTML() + '</div>' + drawBarHTML() +
+			'<span class="ap-ib ap-star">' + APP.icon("setlists_outline") + '</span><span class="ap-ib ap-full">' + APP.icon("fullscreen") + '</span><span class="ap-ib sv-size" id="sv-more">' + APP.icon("more") + '</span>' + menuHTML() + '</div>' + drawBarHTML() +
 			'<div class="ap-main"><div class="ap-left"><div class="sv-body"><div class="sv-clip"><div class="sv-cols" id="sv-cols" data-live="read">';
 		var counts = {}, seen = {};
 		amazing.sections.forEach(function (sec) { counts[sec.kind] = (counts[sec.kind] || 0) + 1; });
@@ -605,7 +605,7 @@ function qrSVG(text) {
 	// choice cards with Link chosen, then what the link is, its making, and the code with the link under it.
 	function menuHTML() {
 		var item = function (ic, label, id) { return '<span class="xm-item"' + (id ? ' id="' + id + '"' : '') + '>' + APP.icon(ic) + label + '</span>'; };
-		return '<div class="xm" id="xm">' + item("setlists_outline", UI.songs_choose_setlists, "xm-star") + item("tune", UI.settings) + item("info", UI.song_details_song_info) + item("edit", UI.songs_edit_song) +
+		return '<div class="xm" id="xm">' + item("setlists_outline", UI.songs_choose_setlists, "xm-star") + item("tune", UI.settings) + item("fullscreen", UI.song_details_fullscreen, "xm-full") + item("info", UI.song_details_song_info) + item("edit", UI.songs_edit_song) +
 			item("export", UI.share_or_export, "xm-share") + item("delete", UI.songs_delete_song) +
 			'<span class="xm-foot">' + UI.song_details_text_size + '<span class="cs-step">' + APP.icon("subtract") + '<b>100%</b>' + APP.icon("add") + '</span></span></div>';
 	}
@@ -641,6 +641,9 @@ function qrSVG(text) {
 			shareCard(UI.print_format_link, UI.print_format_link_description) + shareCard(UI.print_format_chordpro, UI.print_format_chordpro_description) + shareCard(UI.print_format_pdf, UI.print_format_pdf_description, true) + '</div>' +
 			sec(UI.print_section_page) + seg(UI.print_a4, UI.print_letter) + seg(UI.print_portrait, UI.print_landscape) +
 			step(UI.song_details_text_size, "text_decrease", ui("print_font_size", 12), "text_increase") + step(UI.print_margins, "subtract", ui("print_margin", 15), "add") + check(UI.print_page_numbers) +
+			sec(UI.print_section_player) + '<p class="xs-msg xp-msg">' + UI.print_section_player_description + '</p>' +
+			'<div class="xp-row">' + UI.settings_instrument + '<span class="gb-chip xp-inst">' + UI.instrument_guitar + '<i></i>' + UI.instrument_tuning_standard + '</span></div>' +
+			'<div class="xp-row">' + UI.settings_notation + '<span class="gb-chip">' + UI.settings_notation_standard + '</span></div>' +
 			sec(UI.print_song_sheet) + step(UI.print_columns, "subtract", 2, "add") + [UI.print_title, UI.print_metadata, UI.print_key, UI.print_tempo].map(check).join("") + '</div>' +
 			'<div class="xp-view"><span class="xp-pages">' + APP.icon("previous", "off") + '<b>' + UI.print_page.replace("%1$d", 1).replace("%2$d", 2) + '</b>' + APP.icon("next") + '</span>' +
 			'<span class="xp-page">' + $("tour-export").innerHTML + '</span></div></div>' +
@@ -2110,9 +2113,10 @@ function qrSVG(text) {
 		// The share screen (ExportScreenDecisions.kt) by the room under its 64 dp bar: its options in a column 330 dp wide
 		// beside the preview from 760 by 480 dp, 260 dp wide from 520 dp, and over the preview in anything narrower.
 		screenEl.dataset.share = w >= 760 && h - 64 >= 480 ? "wide" : w >= 520 ? "mid" : "";
-		// The song's bar (SongDetailsAppBarLayout.kt): under 408 dp the star goes into the menu, under 372 dp the cover goes.
+		// The song's bar (SongDetailsAppBarLayout.kt): under 444 dp the fullscreen button goes into the menu, under 408 dp the
+		// star too, and under 372 dp the cover goes.
 		screenEl.dataset.draw = w < 456 ? "one" : w < 632 ? "tools" : "";
-		screenEl.dataset.bar = w < 372 ? "tiny" : w < 408 ? "small" : "";
+		screenEl.dataset.bar = w < 372 ? "tiny" : w < 408 ? "small" : w < 444 ? "mid" : "";
 		var rail = w < 600 ? 0 : w < 1332 ? 96 + 8 : 220 + 8, room = w - rail - 24, fitting = Math.max(1, Math.floor(room / 360));
 		screenEl.style.setProperty("--cols", Math.max(Math.min(fitting, 4), Math.min(Math.ceil(room / 540), fitting)));
 	}
