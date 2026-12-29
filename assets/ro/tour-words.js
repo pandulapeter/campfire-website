@@ -67,7 +67,6 @@ CAMPFIRE.ui = {
 	"tuner_reference_pitch_value": "%1$d Hz",
 	"close": "Închide",
 	"songs_choose_setlists": "Alege listele",
-	"settings_preferences": "Preferințe",
 	"song_details_song_info": "Despre cântec",
 	"songs_edit_song": "Editează fișierul",
 	"songs_delete_song": "Șterge cântecul",

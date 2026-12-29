@@ -78,7 +78,7 @@ wanted = [
 	"tuner_reference_pitch_value", "close", "tuner_play_a_note",
 	"settings_sync_connect_dropbox", "settings_sync_connect_google_drive", "settings_sync_last_synced_moments_ago",
 	# The song's menu and the Share song screen
-	"songs_choose_setlists", "settings_preferences", "song_details_song_info", "songs_edit_song", "songs_delete_song",
+	"songs_choose_setlists", "song_details_song_info", "songs_edit_song", "songs_delete_song",
 	"songs_share_song", "songs_artist_and_title", "share_send", "print_format_link_description", "print_format_chordpro",
 	"print_format_chordpro_description", "print_format_pdf_description", "share_not_shared_song", "share_creating",
 	"share_shared_on", "share_save_qr_code", "share_stop", "share_link_copied",

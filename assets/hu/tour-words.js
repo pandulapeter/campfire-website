@@ -67,7 +67,6 @@ CAMPFIRE.ui = {
 	"tuner_reference_pitch_value": "%1$d Hz",
 	"close": "Bezárás",
 	"songs_choose_setlists": "Listák kiválasztása",
-	"settings_preferences": "Preferenciák",
 	"song_details_song_info": "A dalról",
 	"songs_edit_song": "Dalfájl szerkesztése",
 	"songs_delete_song": "Dal törlése",

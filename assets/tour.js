@@ -605,7 +605,7 @@ function qrSVG(text) {
 	// choice cards with Link chosen, then what the link is, its making, and the code with the link under it.
 	function menuHTML() {
 		var item = function (ic, label, id) { return '<span class="xm-item"' + (id ? ' id="' + id + '"' : '') + '>' + APP.icon(ic) + label + '</span>'; };
-		return '<div class="xm" id="xm">' + item("setlists_outline", UI.songs_choose_setlists, "xm-star") + item("tune", UI.settings_preferences) + item("info", UI.song_details_song_info) + item("edit", UI.songs_edit_song) +
+		return '<div class="xm" id="xm">' + item("setlists_outline", UI.songs_choose_setlists, "xm-star") + item("tune", UI.settings) + item("info", UI.song_details_song_info) + item("edit", UI.songs_edit_song) +
 			item("export", UI.share_or_export, "xm-share") + item("delete", UI.songs_delete_song) +
 			'<span class="xm-foot">' + UI.song_details_text_size + '<span class="cs-step">' + APP.icon("subtract") + '<b>100%</b>' + APP.icon("add") + '</span></span></div>';
 	}

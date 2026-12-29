@@ -67,7 +67,6 @@ CAMPFIRE.ui = {
 	"tuner_reference_pitch_value": "%1$d Гц",
 	"close": "Закрити",
 	"songs_choose_setlists": "Вибрати сетлисти",
-	"settings_preferences": "Налаштування",
 	"song_details_song_info": "Про пісню",
 	"songs_edit_song": "Редагувати файл пісні",
 	"songs_delete_song": "Видалити пісню",

@@ -67,7 +67,6 @@ CAMPFIRE.ui = {
 	"tuner_reference_pitch_value": "⁦%1$d Hz⁩",
 	"close": "סגירה",
 	"songs_choose_setlists": "בחירת סט־ליסטים",
-	"settings_preferences": "העדפות",
 	"song_details_song_info": "על השיר",
 	"songs_edit_song": "עריכת קובץ השיר",
 	"songs_delete_song": "מחיקת השיר",

@@ -67,7 +67,6 @@ CAMPFIRE.ui = {
 	"tuner_reference_pitch_value": "%1$d Hz",
 	"close": "Fechar",
 	"songs_choose_setlists": "Escolher repertórios",
-	"settings_preferences": "Preferências",
 	"song_details_song_info": "Sobre a música",
 	"songs_edit_song": "Editar arquivo da música",
 	"songs_delete_song": "Excluir música",

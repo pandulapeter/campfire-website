@@ -67,7 +67,6 @@ CAMPFIRE.ui = {
 	"tuner_reference_pitch_value": "%1$d هرتز",
 	"close": "بستن",
 	"songs_choose_setlists": "انتخاب فهرست‌های اجرا",
-	"settings_preferences": "ترجیحات",
 	"song_details_song_info": "دربارهٔ آهنگ",
 	"songs_edit_song": "ویرایش فایل آهنگ",
 	"songs_delete_song": "حذف آهنگ",

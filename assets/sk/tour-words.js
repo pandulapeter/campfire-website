@@ -67,7 +67,6 @@ CAMPFIRE.ui = {
 	"tuner_reference_pitch_value": "%1$d Hz",
 	"close": "Zavrieť",
 	"songs_choose_setlists": "Vybrať setlisty",
-	"settings_preferences": "Predvoľby",
 	"song_details_song_info": "O piesni",
 	"songs_edit_song": "Upraviť súbor piesne",
 	"songs_delete_song": "Odstrániť pieseň",
