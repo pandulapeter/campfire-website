@@ -21,7 +21,8 @@ export const test = base.extend({
 	// app's builds are, the site may only ever ask for the list of versions.
 	problems: [async ({ page, baseURL }, use) => {
 		const problems = [];
-		page.on("pageerror", error => problems.push("script error: " + error.message));
+		// A browser's note that it puts off some of a page's size changes to the next frame is no error.
+		page.on("pageerror", error => { if (!error.message.startsWith("ResizeObserver loop")) problems.push("script error: " + error.message); });
 		page.on("response", response => { if (response.status() >= 400) problems.push(response.status() + " " + response.url()); });
 		page.on("request", request => {
 			const path = new URL(request.url()).pathname;
