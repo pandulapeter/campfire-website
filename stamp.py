@@ -44,8 +44,7 @@ def stamped(page, text):
 
 def with_faq(text):
 	section = re.search(r'<h2 id="faq">.*?</h2>(.*?)<h2', text, re.S)[1]
-	section = re.sub(r"<h3\b[^>]*>.*?</h3>", "", section)
-	parts = re.split(r"<h4>(.*?)</h4>", section)[1:]
+	parts = re.split(r"<h3>(.*?)</h3>", section)[1:]
 	def plain(fragment):
 		fragment = re.sub(r"</?(?:p|ul|ol|li|br)\b[^>]*>", " ", fragment)
 		return " ".join(html.unescape(re.sub(r"<[^>]+>", "", fragment)).split())
