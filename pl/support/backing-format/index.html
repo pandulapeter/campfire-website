@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=046670b9">
+	<link rel="stylesheet" href="../../../assets/site.css?v=a6b311b5">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -206,7 +206,7 @@
 		<p class="crumb"><a href="../">Pomoc</a></p>
 		<h1>Format podkładu</h1>
 		<p>Campfire zapisuje podkład piosenki w jej własnym pliku ChordPro, jako dyrektywy zaczynające się od <code>x_campfire_</code>. Każdy inny program ChordPro je ignoruje. Ta strona przyda się, jeśli chcesz ręcznie napisać podkład w widoku <em>Tekst</em> edytora albo odczytać go w innym programie. Opisuje wszystkie te dyrektywy oprócz <code>x_campfire_mark</code>, która przechowuje rysunek. Aplikacja zapisuje to wszystko za ciebie: zobacz <a href="../backing-tracks/">Jak działają podkłady</a>.</p>
-		<pre translate="no" dir="ltr"><code>{title: Example}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
 {x_campfire_style: Driving rock}
@@ -262,7 +262,7 @@
 		<p>Same takty to standardowa siatka ChordPro, między <code>{start_of_grid}</code> a <code>{end_of_grid}</code>, opisana w <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">dokumentacji siatek ChordPro</a>. Tempo i metrum to <code>{tempo}</code> i <code>{time}</code> piosenki: 120 i 4/4, gdy ich nie ma.</p>
 
 		<h2 id="style">Wskazywanie stylu do zagrania</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
 		<p>Nazwa to nazwa stylu zapisanego w tym samym pliku albo identyfikator <a href="#built-in-styles">wbudowanego stylu</a>, na przykład <code>boom-chuck</code>. Miejsce, w którym stoi wiersz, decyduje o tym, co go gra:</p>
 		<ul>
 			<li>W nagłówku albo między sekcjami wskazuje styl piosenki.</li>
@@ -276,7 +276,7 @@
 		<p>Sekcja gra pierwszy z tych stylów, który może zagrać: własny, styl siatki, na tle której jest grana, i styl piosenki. Nazwa znajduje styl o tej nazwie w tym samym pliku, a jeśli go nie ma, wbudowany styl o tym identyfikatorze. Nazwa, która nie znajduje żadnego z nich, styl napisany dla innego metrum niż metrum sekcji lub styl, którego <code>requires</code> wymienia funkcję nieznaną programowi, jest pomijany na rzecz następnego. Gdy nie zostaje żaden, gra automatyczny styl danego metrum.</p>
 
 		<h2 id="start-of-style">Styl</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_style}</code></pre>
 		<p>Każdy wiersz ścieżki i przejścia między wierszem początkowym a końcowym należy do stylu. Tak samo każdy wiersz <code>#</code> i każdy inny wiersz <code>x_campfire_</code> w tym miejscu, poza wierszem stylu, over lub hidden: takie wiersze są zachowywane tak, jak je zapisano, i przenoszone, kopiowane lub usuwane razem ze stylem. Każdy inny wiersz między nimi należy do piosenki. Styl pozostawiony otwarty kończy się na następnym wierszu początkowym, następnym <code>{new_song}</code> albo na końcu pliku i obejmuje tylko swoje wiersze ścieżek i przejść.</p>
@@ -302,7 +302,7 @@
 		<p>Podział, który swinguje, to krok stylu, podwajany tak długo, jak żaden krok uderzany przez własne ścieżki stylu nie wypada na jego offbeacie, i nigdy dłuższy niż pół miary: szesnastki z każdą nutą na ósemce swingują swoje ósemki. Przejścia nigdy o tym nie decydują, ale swingują razem z nim. Tam, gdzie miara zawiera trzy kroki, nic nie swinguje.</p>
 
 		<h2 id="track">Ścieżki</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
 {x_campfire_track: &lt;name&gt; &lt;instrument&gt;: &lt;steps&gt;}</code></pre>
 		<p>Ścieżka to nagłówek zakończony dwukropkiem, a po nim jej kroki. Ostatnie słowo nagłówka to instrument, a słowa przed nim nazywają ścieżkę: <code>rhythm guitar:</code>, <code>lead guitar:</code>.</p>
 		<h3 id="instruments">Instrumenty</h3>
@@ -355,11 +355,11 @@
 		<p>Dźwięk przetrzymany przez <code>-</code> lub <code>~</code> kończy się na każdej zmianie akordu, do której dotrze, a nowy akord jest tam uderzany tak samo jak przetrzymany.</p>
 
 		<h2 id="fill">Przejścia</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
 		<p>Przejście zapisuje się tak jak ścieżkę, pod nagłówkiem ścieżki, którą zastępuje. Gra zamiast wzoru tej ścieżki w ostatnim takcie sekcji.</p>
 
 		<h2 id="hidden">Ukryte siatki</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_grid: Verse}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_grid: Verse}
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
@@ -367,7 +367,7 @@
 		<p>Campfire zapisuje ten wiersz bez wartości. Każda wartość też ukrywa siatkę, łącznie z <code>false</code>: usuń wiersz, żeby ją pokazać.</p>
 
 		<h2 id="over">Grana na tle siatki</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_verse}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
@@ -390,7 +390,7 @@
 		<p>Gdy żadna siatka nie ma tej etykiety, a własna etykieta tabulatury jest właśnie nią (<code>{start_of_tab: Riff}</code>), sekcja jest grana na tle tej tabulatury: jej nuty brzmią pod tekstem, w stylu sekcji, a jeśli go nie ma, w stylu tabulatury. Sama etykieta, bez wiersza over, nigdy nie wiąże tabulatury.</p>
 
 		<h2 id="tab">Tabulatury</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_tab: Riff}
 {x_campfire_tab: play="false"}
 e|-----0-----0---|
 B|---1-----1-----|
@@ -408,7 +408,7 @@ B|---1-----1-----|
 		</div>
 
 		<h2 id="tune">Melodie ABC</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_abc: Intro}
 {x_campfire_tune: instrument="organ"}
 X:1
 M:4/4

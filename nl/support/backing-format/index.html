@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=046670b9">
+	<link rel="stylesheet" href="../../../assets/site.css?v=a6b311b5">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -206,7 +206,7 @@
 		<p class="crumb"><a href="../">Ondersteuning</a></p>
 		<h1>Begeleidingsformaat</h1>
 		<p>Campfire schrijft de begeleidingstrack van een nummer in het ChordPro-bestand van het nummer zelf, als directieven die met <code>x_campfire_</code> beginnen. Elk ander ChordPro-programma negeert ze. Deze pagina is bedoeld om een begeleiding met de hand te schrijven in de weergave <em>Tekst</em> van de editor, of om er een te lezen in een ander programma. Ze beschrijft alle directieven behalve <code>x_campfire_mark</code>, dat een tekening bevat. De app schrijft het allemaal voor je: zie <a href="../backing-tracks/">Zo werken begeleidingstracks</a>.</p>
-		<pre translate="no" dir="ltr"><code>{title: Example}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
 {x_campfire_style: Driving rock}
@@ -262,7 +262,7 @@
 		<p>De maten zelf zijn een standaard ChordPro-raster, tussen <code>{start_of_grid}</code> en <code>{end_of_grid}</code>, beschreven in <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">de ChordPro-naslag over rasters</a>. Het tempo en de maatsoort zijn de <code>{tempo}</code> en <code>{time}</code> van het nummer: 120 en 4/4 als het er geen heeft.</p>
 
 		<h2 id="style">De stijl noemen die speelt</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
 		<p>De naam is die van een stijl die in hetzelfde bestand is geschreven, of de id van een <a href="#built-in-styles">ingebouwde stijl</a>, zoals <code>boom-chuck</code>. Waar de regel staat, bepaalt wat er in die stijl wordt gespeeld:</p>
 		<ul>
 			<li>In de kop, of tussen secties, noemt de regel de stijl van het nummer.</li>
@@ -276,7 +276,7 @@
 		<p>Een sectie speelt de eerste van deze stijlen die kan spelen: haar eigen stijl, die van het raster waarover ze wordt gespeeld, en die van het nummer. Een naam vindt de stijl met die naam in het bestand zelf, en anders de ingebouwde stijl met die id. Een naam die geen van beide vindt, een stijl die voor een andere maatsoort is geschreven dan die van de sectie, of een stijl waarvan <code>requires</code> een functie noemt die het programma niet kent, wordt overgeslagen, en dan is de volgende aan de beurt. Waar er geen meer over is, speelt de automatische stijl van de maatsoort.</p>
 
 		<h2 id="start-of-style">Een stijl</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_style}</code></pre>
 		<p>Elke spoor- en fillregel tussen de beginregel en de eindregel hoort bij de stijl. Dat geldt daar ook voor elke <code>#</code>-regel en voor elke andere <code>x_campfire_</code>-regel die geen stijl-, over- of hidden-regel is: die regels worden bewaard zoals ze zijn geschreven en gaan met de stijl mee, waarheen die ook wordt verplaatst of gekopieerd, en ook wanneer die wordt verwijderd. Elke andere regel ertussen hoort bij het nummer. Een stijl die open blijft, eindigt bij de volgende beginregel, de volgende <code>{new_song}</code> of het einde van het bestand, en bevat dan alleen zijn spoor- en fillregels.</p>
@@ -302,7 +302,7 @@
 		<p>De onderverdeling die swingt, is de stap van de stijl, verdubbeld zolang geen stap die de eigen sporen van de stijl aanslaan op een offbeat ervan valt, en nooit langer dan een halve tel: zestienden met elke noot op een achtste swingen hun achtsten. Fills bepalen het nooit, maar swingen wel mee. Waar een tel drie stappen bevat, swingt er niets.</p>
 
 		<h2 id="track">Sporen</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
 {x_campfire_track: &lt;name&gt; &lt;instrument&gt;: &lt;steps&gt;}</code></pre>
 		<p>Een spoor is een kop die op een dubbele punt eindigt, gevolgd door zijn stappen. Het laatste woord van de kop is het instrument, en de woorden ervoor geven het spoor een naam: <code>rhythm guitar:</code>, <code>lead guitar:</code>.</p>
 		<h3 id="instruments">Instrumenten</h3>
@@ -355,11 +355,11 @@
 		<p>Een klank die wordt aangehouden, door <code>-</code> of <code>~</code>, eindigt bij elke akkoordwissel die hij bereikt, waar het nieuwe akkoord op dezelfde manier wordt aangeslagen als het aangehouden akkoord.</p>
 
 		<h2 id="fill">Fills</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
 		<p>Een fill wordt geschreven zoals een spoor, onder de kop van het spoor waarvoor hij invalt. Hij speelt in plaats van het patroon van dat spoor in de laatste maat van een sectie.</p>
 
 		<h2 id="hidden">Verborgen rasters</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_grid: Verse}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_grid: Verse}
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
@@ -367,7 +367,7 @@
 		<p>Campfire schrijft de regel zonder waarde. Elke waarde verbergt het raster ook, <code>false</code> inbegrepen: haal de regel weg om het te tonen.</p>
 
 		<h2 id="over">Gespeeld over een raster</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_verse}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
@@ -390,7 +390,7 @@
 		<p>Waar geen raster het label heeft en het eigen label van een tab het wel is (<code>{start_of_tab: Riff}</code>), wordt de sectie over die tab gespeeld: de noten klinken onder de tekst, in de stijl van de sectie, anders in die van de tab zelf. Een label alleen, zonder over-regel, koppelt nooit een tab.</p>
 
 		<h2 id="tab">Tabs</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_tab: Riff}
 {x_campfire_tab: play="false"}
 e|-----0-----0---|
 B|---1-----1-----|
@@ -408,7 +408,7 @@ B|---1-----1-----|
 		</div>
 
 		<h2 id="tune">ABC-melodieën</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_abc: Intro}
 {x_campfire_tune: instrument="organ"}
 X:1
 M:4/4

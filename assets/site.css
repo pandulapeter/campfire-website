@@ -397,7 +397,7 @@ section > .lead { max-width: none; text-wrap: wrap; }
 .document summary::after { content: ""; flex: none; width: 8px; height: 8px; margin-inline-end: 12px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: translateY(-3px) rotate(45deg); transition: transform 0.2s; }
 .document details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
 .document summary h3 { margin: 0; }
-.document summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
+.document :is(summary, pre):focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; border-radius: 4px; }
 @media (hover: hover) and (pointer: fine) { .document summary:hover h3 { color: var(--primary); } }
 .document .contact { background: var(--container); border-radius: 20px; padding: 24px; margin: 32px 0; }
 .document .contact h2 { margin-top: 0; }

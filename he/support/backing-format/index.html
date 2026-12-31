@@ -108,7 +108,7 @@
 	<link rel="preload" href="../../../assets/fonts/inter_bold_hebrew.woff2?v=c1720b7d" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular_hebrew.woff2?v=b9ededb2" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=046670b9">
+	<link rel="stylesheet" href="../../../assets/site.css?v=a6b311b5">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -208,7 +208,7 @@
 		<p class="crumb"><a href="../">תמיכה</a></p>
 		<h1>פורמט הליווי</h1>
 		<p>Campfire כותב את רצועת הליווי של שיר בקובץ ה־ChordPro של השיר עצמו, כהנחיות שמתחילות ב־<code>x_campfire_</code>. כל תוכנת ChordPro אחרת מתעלמת מהן. הדף הזה מיועד למי שרוצה לכתוב ליווי ביד בתצוגה <em>טקסט</em> של העורך או לקרוא ליווי בתוכנה אחרת. הוא מתאר את כל ההנחיות חוץ מ־<code>x_campfire_mark</code>, ששומרת ציור. האפליקציה כותבת את כל זה בשבילכם: ראו <a href="../backing-tracks/">איך רצועות ליווי עובדות</a>.</p>
-		<pre translate="no" dir="ltr"><code>{title: Example}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
 {x_campfire_style: Driving rock}
@@ -264,7 +264,7 @@
 		<p>התיבות עצמן הן גריד ChordPro רגיל, בין <code>{start_of_grid}</code> ל־<code>{end_of_grid}</code>, שמתואר ב<a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">מדריך הגרידים של ChordPro</a>. הטמפו והמשקל הם <code>{tempo}</code> ו־<code>{time}</code> של השיר: 120 ו־4/4 כשאין לו כאלה.</p>
 
 		<h2 id="style">ציון הסגנון שמתנגן</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
 		<p>השם הוא של סגנון שכתוב באותו קובץ, או המזהה של <a href="#built-in-styles">סגנון מובנה</a>, כמו <code>boom-chuck</code>. המקום של השורה קובע מה מתנגן בו:</p>
 		<ul>
 			<li>בראש הקובץ, או בין קטעים, היא מציינת את הסגנון של השיר.</li>
@@ -278,7 +278,7 @@
 		<p>קטע מתנגן בסגנון הראשון מבין אלה שיכול להתנגן: הסגנון שלו, הסגנון של הגריד שהוא מנוגן עליו והסגנון של השיר. שם מוצא את הסגנון של הקובץ עצמו שנושא את השם הזה, ואם אין כזה, את הסגנון המובנה עם המזהה הזה. שם שלא מוצא אף אחד מהם, סגנון שנכתב למשקל אחר משל הקטע, או סגנון שה־<code>requires</code> שלו מציין תכונה שהתוכנה לא מכירה, מדולגים לטובת הבא. כשלא נשאר אף אחד, מתנגן הסגנון האוטומטי של המשקל.</p>
 
 		<h2 id="start-of-style">סגנון</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_style}</code></pre>
 		<p>כל שורת ערוץ ומילוי בין שורת הפתיחה לשורת הסיום שייכת לסגנון. כך גם כל שורת <code>#</code> וכל שורת <code>x_campfire_</code> אחרת שם שאינה שורת סגנון, over או hidden: כולן נשמרות כפי שנכתבו ועוברות, מועתקות או נמחקות יחד עם הסגנון. כל שורה אחרת ביניהן שייכת לשיר. סגנון שנשאר פתוח מסתיים בשורת הפתיחה הבאה, ב־<code>{new_song}</code> הבא או בסוף הקובץ, וכולל רק את שורות הערוץ והמילוי שלו.</p>
@@ -304,7 +304,7 @@
 		<p>יחידת החלוקה שמקבלת סווינג היא הצעד של הסגנון, מוכפל כל עוד אף צעד שמשמיע צליל בערוצים של הסגנון עצמו לא נופל על אוף־ביט שלה, והיא לעולם לא ארוכה מחצי פעמה: שש־עשריות שכל הצלילים שלהן על שמיניות מקבלות סווינג בשמיניות. מילויים אף פעם לא קובעים אותה, אבל מקבלים סווינג יחד איתה. כשבפעמה יש שלושה צעדים, שום דבר לא מקבל סווינג.</p>
 
 		<h2 id="track">ערוצים</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
 {x_campfire_track: &lt;name&gt; &lt;instrument&gt;: &lt;steps&gt;}</code></pre>
 		<p>ערוץ הוא כותרת שמסתיימת בנקודתיים, ואחריה הצעדים שלו. המילה האחרונה בכותרת היא הכלי, והמילים שלפניה הן שם הערוץ: <code>rhythm guitar:</code>, <code>lead guitar:</code>.</p>
 		<h3 id="instruments">כלים</h3>
@@ -357,11 +357,11 @@
 		<p>צליל שמוחזק, באמצעות <code>-</code> או <code>~</code>, מסתיים בכל חילוף אקורד שהוא מגיע אליו, ושם האקורד החדש מושמע באותו אופן שבו הושמע המוחזק.</p>
 
 		<h2 id="fill">מילויים</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
 		<p>מילוי נכתב כמו ערוץ, תחת הכותרת של הערוץ שהוא ממלא את מקומו. הוא מתנגן במקום התבנית של הערוץ הזה בתיבה האחרונה של קטע.</p>
 
 		<h2 id="hidden">גרידים מוסתרים</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_grid: Verse}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_grid: Verse}
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
@@ -369,7 +369,7 @@
 		<p>Campfire כותב את השורה בלי ערך. כל ערך מסתיר גם הוא את הגריד, כולל <code>false</code>: כדי להציג אותו, הסירו את השורה.</p>
 
 		<h2 id="over">מנוגן על גריד</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_verse}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
@@ -392,7 +392,7 @@
 		<p>כשאף גריד לא נושא את התווית והתווית של טאב היא זו (<code>{start_of_tab: Riff}</code>), הקטע מנוגן על הטאב הזה: התווים שלו מתנגנים מתחת למילים, בסגנון של הקטע, ואם אין, בסגנון של הטאב עצמו. תווית לבדה, בלי שורת over, אף פעם לא מקשרת לטאב.</p>
 
 		<h2 id="tab">טאבים</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_tab: Riff}
 {x_campfire_tab: play="false"}
 e|-----0-----0---|
 B|---1-----1-----|
@@ -410,7 +410,7 @@ B|---1-----1-----|
 		</div>
 
 		<h2 id="tune">מנגינות ABC</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_abc: Intro}
 {x_campfire_tune: instrument="organ"}
 X:1
 M:4/4

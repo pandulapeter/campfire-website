@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=046670b9">
+	<link rel="stylesheet" href="../../../assets/site.css?v=a6b311b5">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -206,7 +206,7 @@
 		<p class="crumb"><a href="../">Support</a></p>
 		<h1>Begleitformat</h1>
 		<p>Campfire schreibt die Begleitspur eines Songs in die ChordPro-Datei des Songs selbst, als Direktiven, die mit <code>x_campfire_</code> beginnen. Jedes andere ChordPro-Programm ignoriert sie. Diese Seite hilft dir, eine Begleitung im Bereich <em>Text</em> des Editors von Hand zu schreiben oder in einem anderen Programm zu lesen. Sie beschreibt alle Direktiven außer <code>x_campfire_mark</code>, die eine Zeichnung enthält. Die App schreibt alles für dich: siehe <a href="../backing-tracks/">So funktionieren Begleitspuren</a>.</p>
-		<pre translate="no" dir="ltr"><code>{title: Example}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
 {x_campfire_style: Driving rock}
@@ -262,7 +262,7 @@
 		<p>Die Takte selbst sind ein normales ChordPro-Raster zwischen <code>{start_of_grid}</code> und <code>{end_of_grid}</code>, beschrieben in der <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">Raster-Referenz von ChordPro</a>. Tempo und Taktart sind <code>{tempo}</code> und <code>{time}</code> des Songs: 120 und 4/4, wo er keine hat.</p>
 
 		<h2 id="style">Einen Stil zum Spielen nennen</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
 		<p>Der Name ist der eines Stils, der in derselben Datei steht, oder die ID eines <a href="#built-in-styles">mitgelieferten Stils</a>, etwa <code>boom-chuck</code>. Wo die Zeile steht, entscheidet, was ihn spielt:</p>
 		<ul>
 			<li>Im Kopf der Datei oder zwischen Abschnitten nennt sie den Stil des Songs.</li>
@@ -276,7 +276,7 @@
 		<p>Ein Abschnitt spielt den ersten dieser Stile, der spielen kann: seinen eigenen, den des Rasters, über das er gespielt wird, und den des Songs. Ein Name findet den gleichnamigen Stil der Datei selbst, sonst den mitgelieferten Stil mit dieser ID. Ein Name, der keinen von beiden findet, ein Stil, der für eine andere Taktart als die des Abschnitts geschrieben ist, oder einer, dessen <code>requires</code> eine Funktion verlangt, die das Programm nicht kennt, wird zugunsten des nächsten übergangen. Bleibt keiner übrig, spielt der automatische Stil der Taktart.</p>
 
 		<h2 id="start-of-style">Ein Stil</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_style}</code></pre>
 		<p>Jede Spur- und Fill-Zeile zwischen der Startzeile und der Endzeile gehört zum Stil. Ebenso jede <code>#</code>-Zeile und jede andere <code>x_campfire_</code>-Zeile dort, außer einer Stil-, Over- oder Hidden-Zeile: Diese Zeilen bleiben so erhalten, wie sie geschrieben sind, und werden mit dem Stil verschoben, kopiert oder entfernt. Jede andere Zeile dazwischen gehört zum Song. Ein offen gelassener Stil endet an der nächsten Startzeile, am nächsten <code>{new_song}</code> oder am Ende der Datei und umfasst nur seine Spur- und Fill-Zeilen.</p>
@@ -302,7 +302,7 @@
 		<p>Die geswingte Unterteilung ist der Schritt des Stils, verdoppelt, solange kein von den eigenen Spuren des Stils angeschlagener Schritt auf einen ihrer Off-Beats fällt, und nie länger als ein halber Schlag: Sechzehntel, deren Töne alle auf Achteln liegen, swingen ihre Achtel. Fills entscheiden das nie, werden aber mitgeswingt. Wo ein Schlag drei Schritte enthält, swingt nichts.</p>
 
 		<h2 id="track">Spuren</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
 {x_campfire_track: &lt;name&gt; &lt;instrument&gt;: &lt;steps&gt;}</code></pre>
 		<p>Eine Spur besteht aus einem Kopf, der mit einem Doppelpunkt endet, und danach ihren Schritten. Das letzte Wort des Kopfs ist das Instrument, und die Wörter davor benennen die Spur: <code>rhythm guitar:</code>, <code>lead guitar:</code>.</p>
 		<h3 id="instruments">Instrumente</h3>
@@ -355,11 +355,11 @@
 		<p>Ein gehaltener Klang, ob durch <code>-</code> oder <code>~</code>, endet an jedem Akkordwechsel, den er erreicht, wo der neue Akkord so angeschlagen wird wie der gehaltene.</p>
 
 		<h2 id="fill">Fills</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
 		<p>Ein Fill wird wie eine Spur geschrieben, unter dem Kopf der Spur, für die es einspringt. Es spielt im letzten Takt eines Abschnitts anstelle des Musters dieser Spur.</p>
 
 		<h2 id="hidden">Ausgeblendete Raster</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_grid: Verse}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_grid: Verse}
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
@@ -367,7 +367,7 @@
 		<p>Campfire schreibt die Zeile ohne Wert. Jeder Wert blendet das Raster ebenfalls aus, auch <code>false</code>: Entferne die Zeile, um es anzuzeigen.</p>
 
 		<h2 id="over">Über ein Raster gespielt</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_verse}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
@@ -390,7 +390,7 @@
 		<p>Hat kein Raster diesen Namen und trägt eine Tabulatur ihn selbst (<code>{start_of_tab: Riff}</code>), wird der Abschnitt über diese Tabulatur gespielt: Ihre Noten erklingen unter dem Text, im Stil des Abschnitts, sonst im eigenen Stil der Tabulatur. Ein Name allein, ohne Over-Zeile, verknüpft den Abschnitt nie mit einer Tabulatur.</p>
 
 		<h2 id="tab">Tabulaturen</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_tab: Riff}
 {x_campfire_tab: play="false"}
 e|-----0-----0---|
 B|---1-----1-----|
@@ -408,7 +408,7 @@ B|---1-----1-----|
 		</div>
 
 		<h2 id="tune">ABC-Melodien</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_abc: Intro}
 {x_campfire_tune: instrument="organ"}
 X:1
 M:4/4

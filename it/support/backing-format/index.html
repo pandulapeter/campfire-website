@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=046670b9">
+	<link rel="stylesheet" href="../../../assets/site.css?v=a6b311b5">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -206,7 +206,7 @@
 		<p class="crumb"><a href="../">Assistenza</a></p>
 		<h1>Formato delle basi</h1>
 		<p>Campfire scrive la base di accompagnamento di una canzone nel file ChordPro della canzone stessa, come direttive che iniziano con <code>x_campfire_</code>. Ogni altro programma ChordPro le ignora. Questa pagina serve a scrivere una base a mano nel pannello <em>Testo</em> dell’editor o a leggerne una in un altro programma. Descrive tutte le direttive tranne <code>x_campfire_mark</code>, che contiene un disegno. L’app scrive tutto al posto tuo: vedi <a href="../backing-tracks/">Come funzionano le basi di accompagnamento</a>.</p>
-		<pre translate="no" dir="ltr"><code>{title: Example}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
 {x_campfire_style: Driving rock}
@@ -262,7 +262,7 @@
 		<p>Le battute sono una normale griglia ChordPro, tra <code>{start_of_grid}</code> e <code>{end_of_grid}</code>, descritta nel <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">riferimento delle griglie di ChordPro</a>. Il tempo e l’indicazione di tempo sono <code>{tempo}</code> e <code>{time}</code> della canzone: 120 e 4/4 dove non li ha.</p>
 
 		<h2 id="style">Indicare uno stile da suonare</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
 		<p>Il nome è quello di uno stile scritto nello stesso file, o l’id di uno <a href="#built-in-styles">stile incluso</a>, come <code>boom-chuck</code>. La posizione della riga decide chi lo suona:</p>
 		<ul>
 			<li>Nell’intestazione, o tra le sezioni, indica lo stile della canzone.</li>
@@ -276,7 +276,7 @@
 		<p>Una sezione suona il primo di questi stili che può suonare: il proprio, quello della griglia su cui è suonata e quello della canzone. Un nome trova lo stile del file stesso con quel nome, altrimenti lo stile incluso con quell’id. Un nome che non trova né l’uno né l’altro, uno stile scritto per un’indicazione di tempo diversa da quella della sezione, o uno il cui <code>requires</code> richiede una funzionalità che il programma non conosce viene saltato a favore del successivo. Se non ne resta nessuno, suona lo stile automatico dell’indicazione di tempo.</p>
 
 		<h2 id="start-of-style">Uno stile</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_style}</code></pre>
 		<p>Ogni riga di traccia e di fill tra la riga di apertura e la riga di chiusura appartiene allo stile. Lo stesso vale per ogni riga <code>#</code> e per ogni altra riga <code>x_campfire_</code> che si trova lì (tranne le righe style, over e hidden): vengono conservate così come sono scritte e seguono lo stile ovunque venga spostato, copiato o rimosso. Ogni altra riga tra le due appartiene alla canzone. Uno stile lasciato aperto termina alla riga di apertura successiva, al <code>{new_song}</code> successivo o alla fine del file, e comprende solo le sue righe di traccia e di fill.</p>
@@ -302,7 +302,7 @@
 		<p>La suddivisione swingata è il passo dello stile, raddoppiato fintanto che nessun passo suonato dalle tracce dello stile stesso cade su un suo levare, e mai più lungo di mezzo movimento: uno stile a semicrome in cui tutte le note cadono su crome swinga le crome. I fill non la determinano mai, ma vengono swingati insieme al resto. Dove un movimento contiene tre passi, non swinga nulla.</p>
 
 		<h2 id="track">Tracce</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
 {x_campfire_track: &lt;name&gt; &lt;instrument&gt;: &lt;steps&gt;}</code></pre>
 		<p>Una traccia è un’intestazione che termina con i due punti, seguita dai suoi passi. L’ultima parola dell’intestazione è lo strumento, e le parole che la precedono danno il nome alla traccia: <code>rhythm guitar:</code>, <code>lead guitar:</code>.</p>
 		<h3 id="instruments">Strumenti</h3>
@@ -355,11 +355,11 @@
 		<p>Un suono tenuto, con <code>-</code> o <code>~</code>, termina a ogni cambio di accordo che raggiunge, dove il nuovo accordo viene suonato come quello tenuto.</p>
 
 		<h2 id="fill">Fill</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
 		<p>Un fill si scrive come una traccia, sotto l’intestazione della traccia che sostituisce. Suona al posto del pattern di quella traccia nell’ultima battuta di una sezione.</p>
 
 		<h2 id="hidden">Griglie nascoste</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_grid: Verse}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_grid: Verse}
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
@@ -367,7 +367,7 @@
 		<p>Campfire scrive la riga senza valore. Qualsiasi valore nasconde comunque la griglia, <code>false</code> compreso: togli la riga per mostrarla.</p>
 
 		<h2 id="over">Suonata su una griglia</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_verse}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
@@ -390,7 +390,7 @@
 		<p>Se nessuna griglia ha l’etichetta e l’etichetta propria di un’intavolatura è quella (<code>{start_of_tab: Riff}</code>), la sezione viene suonata su quell’intavolatura: le sue note suonano sotto il testo, nello stile della sezione, altrimenti in quello dell’intavolatura. Un’etichetta da sola, senza riga over, non lega mai un’intavolatura.</p>
 
 		<h2 id="tab">Intavolature</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_tab: Riff}
 {x_campfire_tab: play="false"}
 e|-----0-----0---|
 B|---1-----1-----|
@@ -408,7 +408,7 @@ B|---1-----1-----|
 		</div>
 
 		<h2 id="tune">Melodie ABC</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_abc: Intro}
 {x_campfire_tune: instrument="organ"}
 X:1
 M:4/4

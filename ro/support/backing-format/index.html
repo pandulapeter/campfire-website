@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=046670b9">
+	<link rel="stylesheet" href="../../../assets/site.css?v=a6b311b5">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -206,7 +206,7 @@
 		<p class="crumb"><a href="../">Asistență</a></p>
 		<h1>Formatul acompaniamentului</h1>
 		<p>Campfire scrie pista de acompaniament a unui cântec în propriul fișier ChordPro al cântecului, ca directive care încep cu <code>x_campfire_</code>. Orice alt program ChordPro le ignoră. Această pagină te ajută să scrii de mână un acompaniament în panoul <em>Text</em> al editorului sau să citești unul în alt program. Descrie toate directivele, în afară de <code>x_campfire_mark</code>, care conține un desen. Aplicația scrie totul în locul tău: vezi <a href="../backing-tracks/">Cum funcționează pistele de acompaniament</a>.</p>
-		<pre translate="no" dir="ltr"><code>{title: Example}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
 {x_campfire_style: Driving rock}
@@ -262,7 +262,7 @@
 		<p>Măsurile propriu-zise sunt o grilă ChordPro standard, între <code>{start_of_grid}</code> și <code>{end_of_grid}</code>, descrisă în <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">referința ChordPro pentru grile</a>. Tempoul și indicația de măsură sunt <code>{tempo}</code> și <code>{time}</code> ale cântecului: 120 și 4/4 acolo unde lipsesc.</p>
 
 		<h2 id="style">Numirea stilului care se cântă</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
 		<p>Numele este cel al unui stil scris în același fișier sau id-ul unui <a href="#built-in-styles">stil predefinit</a>, cum ar fi <code>boom-chuck</code>. Locul în care stă rândul hotărăște cine îl cântă:</p>
 		<ul>
 			<li>În antet sau între secțiuni, numește stilul cântecului.</li>
@@ -276,7 +276,7 @@
 		<p>O secțiune cântă primul dintre aceste stiluri care se poate cânta: al ei, cel al grilei care o acompaniază și cel al cântecului. Un nume găsește stilul cu acel nume din fișierul însuși, altfel stilul predefinit cu acel id. Un nume care nu găsește niciunul dintre ele, un stil scris pentru altă indicație de măsură decât a secțiunii sau un stil al cărui <code>requires</code> numește o funcție pe care programul nu o cunoaște este sărit în favoarea următorului. Acolo unde nu mai rămâne niciunul, se cântă stilul automat al indicației de măsură.</p>
 
 		<h2 id="start-of-style">Un stil</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_style}</code></pre>
 		<p>Fiecare rând de pistă și de fill dintre rândul de început și rândul de sfârșit aparține stilului. La fel și orice rând <code>#</code> și orice alt rând <code>x_campfire_</code> de acolo, în afară de un rând de stil, over sau hidden: acestea sunt păstrate așa cum sunt scrise și urmează stilul oriunde e mutat, copiat sau eliminat. Orice alt rând dintre ele ține de cântec. Un stil lăsat deschis se termină la următorul rând de început, la următorul <code>{new_song}</code> sau la sfârșitul fișierului și cuprinde doar rândurile lui de pistă și de fill.</p>
@@ -302,7 +302,7 @@
 		<p>Subdiviziunea cu swing este pasul stilului, dublat atâta timp cât niciun pas lovit de pistele proprii ale stilului nu cade pe un contratimp al ei, și niciodată mai lungă de o jumătate de timp: șaisprezecimile cu fiecare notă pe o optime aplică swingul optimilor. Fillurile nu o decid niciodată, dar primesc swing odată cu ea. Acolo unde un timp conține trei pași, nimic nu are swing.</p>
 
 		<h2 id="track">Piste</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
 {x_campfire_track: &lt;name&gt; &lt;instrument&gt;: &lt;steps&gt;}</code></pre>
 		<p>O pistă este un antet care se termină cu două puncte, urmat de pașii ei. Ultimul cuvânt al antetului este instrumentul, iar cuvintele dinaintea lui numesc pista: <code>rhythm guitar:</code>, <code>lead guitar:</code>.</p>
 		<h3 id="instruments">Instrumente</h3>
@@ -355,11 +355,11 @@
 		<p>Un sunet prelungit, prin <code>-</code> sau <code>~</code>, se termină la fiecare schimbare de acord la care ajunge, unde noul acord este lovit la fel ca cel prelungit.</p>
 
 		<h2 id="fill">Filluri</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
 		<p>Un fill se scrie la fel ca o pistă, sub antetul pistei pe care o înlocuiește. Sună în locul modelului acelei piste în ultima măsură a unei secțiuni.</p>
 
 		<h2 id="hidden">Grile ascunse</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_grid: Verse}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_grid: Verse}
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
@@ -367,7 +367,7 @@
 		<p>Campfire scrie rândul fără valoare. Orice valoare ascunde și ea grila, inclusiv <code>false</code>: scoate rândul ca s-o afișezi.</p>
 
 		<h2 id="over">Acompaniată de o grilă</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_verse}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
@@ -390,7 +390,7 @@
 		<p>Acolo unde nicio grilă nu are eticheta, iar eticheta proprie a unei tabulaturi este aceasta (<code>{start_of_tab: Riff}</code>), secțiunea e cântată peste acea tabulatură: notele ei sună sub versuri, în stilul secțiunii, altfel în cel al tabulaturii. O etichetă singură, fără rând over, nu leagă niciodată o tabulatură.</p>
 
 		<h2 id="tab">Tabulaturi</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_tab: Riff}
 {x_campfire_tab: play="false"}
 e|-----0-----0---|
 B|---1-----1-----|
@@ -408,7 +408,7 @@ B|---1-----1-----|
 		</div>
 
 		<h2 id="tune">Melodii ABC</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_abc: Intro}
 {x_campfire_tune: instrument="organ"}
 X:1
 M:4/4

@@ -106,7 +106,7 @@
 	<link rel="apple-touch-icon" href="../../../assets/icon-192.png?v=0f2be8ac">
 	<link rel="preload" href="../../../assets/fonts/inter_bold.woff2?v=1b781c5f" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../../assets/fonts/inter_regular.woff2?v=a9dabc9e" as="font" type="font/woff2" crossorigin>
-	<link rel="stylesheet" href="../../../assets/site.css?v=046670b9">
+	<link rel="stylesheet" href="../../../assets/site.css?v=a6b311b5">
 	<script>
 		// Every visitor is offered two versions: a phone or a tablet the app from its store first and the web app second,
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
@@ -206,7 +206,7 @@
 		<p class="crumb"><a href="../">Soporte</a></p>
 		<h1>Formato de las bases</h1>
 		<p>Campfire escribe la base de acompañamiento de una canción en el propio archivo ChordPro de la canción, como directivas que empiezan por <code>x_campfire_</code>. Todos los demás programas de ChordPro las ignoran. Esta página es para escribir una base a mano en la vista <em>Texto</em> del editor o para leerla en otro programa. Describe todas las directivas menos <code>x_campfire_mark</code>, que contiene un dibujo. La app lo escribe todo por ti: consulta <a href="../backing-tracks/">Cómo funcionan las bases de acompañamiento</a>.</p>
-		<pre translate="no" dir="ltr"><code>{title: Example}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{title: Example}
 {tempo: 96}
 {time: 4/4}
 {x_campfire_style: Driving rock}
@@ -262,7 +262,7 @@
 		<p>Los compases en sí son una cuadrícula estándar de ChordPro, entre <code>{start_of_grid}</code> y <code>{end_of_grid}</code>, descrita en la <a href="https://www.chordpro.org/chordpro/directives-env_grid/" target="_blank" rel="noopener">referencia de cuadrículas de ChordPro</a>. El tempo y la indicación de compás son el <code>{tempo}</code> y el <code>{time}</code> de la canción: 120 y 4/4 cuando no los tiene.</p>
 
 		<h2 id="style">Indicar qué estilo suena</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_style: &lt;name&gt;}</code></pre>
 		<p>El nombre es el de un estilo escrito en el mismo archivo, o el id de un <a href="#built-in-styles">estilo incluido</a>, como <code>boom-chuck</code>. El lugar donde está la línea decide qué lo toca:</p>
 		<ul>
 			<li>En el encabezado, o entre secciones, indica el estilo de la canción.</li>
@@ -276,7 +276,7 @@
 		<p>Una sección suena con el primero de estos estilos que pueda sonar: el suyo, el de la cuadrícula sobre la que se toca y el de la canción. Un nombre encuentra el estilo del propio archivo con ese nombre o, si no, el estilo incluido con ese id. Un nombre que no encuentra ninguno de los dos, un estilo escrito para una indicación de compás distinta de la de la sección o uno cuyo <code>requires</code> exige una función que el programa no conoce se salta en favor del siguiente. Cuando no queda ninguno, suena el estilo automático de la indicación de compás.</p>
 
 		<h2 id="start-of-style">Un estilo</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_start_of_style: label="Driving rock" time="4/4" swing="0.6"}
 …
 {x_campfire_end_of_style}</code></pre>
 		<p>Cada línea de pista y de fill entre la línea de inicio y la línea de fin pertenece al estilo. También cada línea <code>#</code> y cualquier otra línea <code>x_campfire_</code> que haya ahí, salvo una línea de estilo, over o hidden: se conservan tal como están escritas y viajan con el estilo siempre que este se mueva, se copie o se elimine. Cualquier otra línea entre ellas es de la canción. Un estilo que queda abierto termina en la siguiente línea de inicio, en el siguiente <code>{new_song}</code> o al final del archivo, y contiene solo sus líneas de pista y de fill.</p>
@@ -302,7 +302,7 @@
 		<p>La subdivisión a la que se aplica el swing es el paso del estilo, duplicado mientras ningún paso tocado por las propias pistas del estilo caiga en uno de sus contratiempos, y nunca más largo que medio pulso: en unas semicorcheas con todas sus notas en corcheas, el swing se aplica a las corcheas. Los fills nunca lo deciden, pero llevan el mismo swing. Donde un pulso contiene tres pasos, no hay swing.</p>
 
 		<h2 id="track">Pistas</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_track: &lt;instrument&gt;: &lt;steps&gt;}
 {x_campfire_track: &lt;name&gt; &lt;instrument&gt;: &lt;steps&gt;}</code></pre>
 		<p>Una pista es un encabezado que termina en dos puntos, seguido de sus pasos. La última palabra del encabezado es el instrumento, y las palabras anteriores dan nombre a la pista: <code>rhythm guitar:</code>, <code>lead guitar:</code>.</p>
 		<h3 id="instruments">Instrumentos</h3>
@@ -355,11 +355,11 @@
 		<p>Un sonido mantenido, con <code>-</code> o <code>~</code>, termina en cada cambio de acorde al que llega, donde el nuevo acorde se toca igual que el anterior.</p>
 
 		<h2 id="fill">Fills</h2>
-		<pre translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
+		<pre tabindex="0" translate="no" dir="ltr"><code>{x_campfire_fill: snare: . . X . x x X X}</code></pre>
 		<p>Un fill se escribe igual que una pista, bajo el encabezado de la pista a la que sustituye. Suena en lugar del patrón de esa pista en el último compás de una sección.</p>
 
 		<h2 id="hidden">Cuadrículas ocultas</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_grid: Verse}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_grid: Verse}
 {x_campfire_hidden}
 | G . . . | C . . . | G . . . | D . . . |
 {end_of_grid}</code></pre>
@@ -367,7 +367,7 @@
 		<p>Campfire escribe la línea sin valor. Cualquier valor también oculta la cuadrícula, incluido <code>false</code>: quita la línea para mostrarla.</p>
 
 		<h2 id="over">Tocada sobre una cuadrícula</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_verse}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_verse}
 {x_campfire_over: label="Chorus" times="2"}
 [G]Words of the [C]verse
 {end_of_verse}</code></pre>
@@ -390,7 +390,7 @@
 		<p>Si ninguna cuadrícula lleva la etiqueta y la etiqueta propia de una tablatura es esa (<code>{start_of_tab: Riff}</code>), la sección se toca sobre esa tablatura: sus notas suenan bajo la letra, en el estilo de la sección o, si no, en el de la tablatura. Una etiqueta sola, sin línea over, nunca enlaza una tablatura.</p>
 
 		<h2 id="tab">Tablaturas</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_tab: Riff}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_tab: Riff}
 {x_campfire_tab: play="false"}
 e|-----0-----0---|
 B|---1-----1-----|
@@ -408,7 +408,7 @@ B|---1-----1-----|
 		</div>
 
 		<h2 id="tune">Melodías ABC</h2>
-		<pre translate="no" dir="ltr"><code>{start_of_abc: Intro}
+		<pre tabindex="0" translate="no" dir="ltr"><code>{start_of_abc: Intro}
 {x_campfire_tune: instrument="organ"}
 X:1
 M:4/4
