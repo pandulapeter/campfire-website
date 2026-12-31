@@ -221,7 +221,9 @@ html:not([data-mobile]) .for-mobile, html[data-mobile] .for-desktop { display: n
 	.hero { grid-template-rows: auto 1fr; }
 	.hero > .cue { grid-row: 1; max-width: calc(100% - (100% - 32px) * 10 / 19 * 0.856 - 16px); }
 	.hero > .cue + div { grid-row: 2; }
-	.hero > .stage { grid-area: 1 / 2 / span 2; align-self: start; }
+	/* Where the copy is taller, the devices spread down to its end, as far apart as they still stand in layers. What room
+	   the longest texts leave beyond that is shared: as much above the devices as below them, the hero's padding included. */
+	.hero > .stage { --low: calc((min(1080px, 100vw) - 80px) * 10 / 19 + var(--reach, 0px)); --room: calc(100% - var(--low) / 1.1); grid-area: 1 / 2 / span 2; align-self: start; min-width: 0; width: 100%; height: clamp(var(--low) / 1.35, 100%, var(--low) / 1.1); top: max(0px, min(var(--room), var(--room) / 2 + 14px)); }
 }
 @media (min-width: 1280px) { .hero > .cue { max-width: calc(100% - (100% - 32px) * 10 / 19 * 0.856 - 2px); } }
 .hero h1 { font-size: clamp(36px, 5.2vw, 58px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 24px; }
@@ -310,7 +312,7 @@ html:not([data-os]) .all-platforms { display: none; }
    its lower left, and the phone at the front, across them both. Where the window leaves room beside the page, the stage
    reaches out into it, so that the screenshots are shown larger. */
 .stage { position: relative; aspect-ratio: 1.35; isolation: isolate; }
-@media (min-width: 1280px) { .stage { width: calc(100% + 96px); margin-inline-end: -96px; } }
+@media (min-width: 1280px) { .hero > .stage { --reach: 96px; width: calc(100% + var(--reach)); margin-inline-end: calc(-1 * var(--reach)); } }
 .stage .laptop { position: absolute; top: 0; inset-inline-end: 0; width: 92%; }
 .stage .tablet { position: absolute; bottom: 6%; inset-inline-start: 0; width: 64%; }
 .stage .phone { position: absolute; bottom: 0; inset-inline-start: 55%; width: 22%; }
