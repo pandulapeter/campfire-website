@@ -41,7 +41,7 @@ html, body { overflow-x: clip; }
    device, which begins as the hero's laptop. The band has a faint grain of paper: a tile of gray relief, twice as dense
    as it is drawn, which soft light leaves the band's own color under. */
 .hero { position: relative; clip-path: none; box-shadow: none; background: none; }
-.hero::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vmax; background: url("paper-light.webp?v=6b3160ad") 50% 0 / 320px var(--band); background-blend-mode: soft-light; }
+.hero::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vmax; background: url("paper-light.webp?v=8b9e6fed") 50% 0 / 320px var(--band); background-blend-mode: soft-light; }
 @media (prefers-color-scheme: dark) { .hero::before { background-image: url("paper-dark.webp?v=af6ca5c3"); } }
 .hero .stage { isolation: auto; }
 .stage .tablet, .stage .phone { z-index: 30; }
