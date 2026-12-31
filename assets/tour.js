@@ -1927,6 +1927,8 @@ function qrSVG(text) {
 	// is in sight; where even the tabs would leave the top of the window, the chapter keeps plain tabs and scrolls as
 	// any other text does.
 	function fitWalks() {
+		// The page is shorter while its chapters are measured, and Safari moves one that is scrolled to its end up with it.
+		var at = scrollY;
 		walked.forEach(function (ch) {
 			var stick = ch.querySelector(".stick"), loupe = loupes[ch.dataset.key], tab = ch.dataset.tab, tall = 0;
 			ch.classList.remove("walked"); stick.style.minHeight = ""; stick.style.top = "";
@@ -1951,6 +1953,7 @@ function qrSVG(text) {
 			ch.classList.add("walked");
 			stick.style.minHeight = Math.ceil(tall) + "px"; stick.style.top = Math.floor(top) + "px";
 		});
+		if (scrollY !== at) scrollTo({ top: at, behavior: "instant" });
 	}
 	// Where the scroll stands in a chapter, in tabs: 0 at its first tab, 1.5 halfway from its second to its third.
 	function walkAt(ch) { return clamp((stickTop(ch) - ch.getBoundingClientRect().top) / stretch() + 0.25, 0, tabNames(ch).length - 0.001); }

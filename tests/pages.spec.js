@@ -44,3 +44,16 @@ for (const language of languages) {
 		expect([...fallen]).toEqual([]);
 	});
 }
+
+test("a language picked at the end of the home page opens it at its end", async ({ page }) => {
+	const left = () => page.evaluate(() => document.documentElement.scrollHeight - innerHeight - scrollY);
+	await page.setViewportSize({ width: 1440, height: 900 });
+	await open(page, "/");
+	await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+	await expect.poll(left).toBeLessThan(2);
+	await page.locator(".legal a[hreflang=de]").click();
+	await page.waitForURL("**/de/");
+	await page.waitForFunction(() => document.readyState === "complete" && !document.documentElement.classList.contains("booting"));
+	await page.evaluate(() => document.fonts.ready.then(() => {}));
+	expect(await left()).toBeLessThan(2);
+});
