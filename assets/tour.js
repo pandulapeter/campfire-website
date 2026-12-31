@@ -1084,7 +1084,7 @@ function qrSVG(text) {
 	// they fit (FitAudiencePage.kt, AudienceRowStyle.kt), the song's title over its first page. The song is shown without
 	// its chord grid, sheet music, and tab there, as the Preferences can have it, so that every page has words to sing.
 	var tv = d.createElement("div"), tvShown = "", tvSize = 0, pen2d = d.createElement("canvas").getContext("2d");
-	tv.className = "tv"; tv.innerHTML = '<div class="tv-face"><div class="tv-page" dir="ltr"></div></div>';
+	tv.className = "tv"; tv.setAttribute("aria-hidden", "true"); tv.innerHTML = '<div class="tv-face"><div class="tv-page" dir="ltr"></div></div>';
 	device.appendChild(tv);
 	function inTab(tab) { return !!current && current.dataset.key === "read" && current.dataset.tab === tab; }
 	function wordsOnPage() {
