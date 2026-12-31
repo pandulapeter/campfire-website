@@ -1,5 +1,6 @@
-/* The colors are the app's own (CampfireColorScheme.kt in the app's repository): a lavender paper in the light scheme,
-   a violet night in the dark one, purple for the interface and orange for the chords. */
+/* The brand's colors are the app's, purple for the interface and orange for the chords, on surfaces of the site's own:
+   almost neutral, with a hint of the violet, and each a clear step from the one under it. The app in the devices keeps
+   its own scheme (CampfireColorScheme.kt in the app's repository). */
 
 /* The fonts are cut down to the Latin letters, punctuation and arrows, and compressed as WOFF2. Cyrillic,
    Greek, Hebrew, and the Arabic script, which the app's own files hold too, are cut into faces of their own, each with
@@ -38,40 +39,40 @@
 
 :root {
 	color-scheme: light dark;
-	--background: #FAF8FE;
-	--on-background: #2B2733;
-	--muted: #625C6E;
-	--primary: #5A49CA;
+	--background: #FBFBFD;
+	--on-background: #1D1C23;
+	--muted: #51505A;
+	--primary: #5B3FD4;
 	--on-primary: #FFFFFF;
-	--primary-container: #E7DEFE;
-	--on-primary-container: #573190;
-	--container-low: #F5F2FB;
-	--container: #EFEDF5;
-	--container-high: #E9E7F0;
-	--outline: #7A7488;
-	--outline-variant: #C9C3D9;
-	--chord: #A04F03;
-	--band: #E9E1FC;
+	--primary-container: #E4DEFF;
+	--on-primary-container: #411F8B;
+	--container-low: #F5F4F8;
+	--container: #EFEEF3;
+	--container-high: #E7E6EB;
+	--outline: #74737F;
+	--outline-variant: #D1D0D8;
+	--chord: #AA4900;
+	--band: #ECE6FF;
 	--sans: Inter, "Inter's room", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 	--mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--background: #15121C;
-		--on-background: #D6D2DE;
-		--muted: #A8A2B6;
-		--primary: #D0BCFF;
-		--on-primary: #3D2068;
-		--primary-container: #573190;
-		--on-primary-container: #E7DEFE;
-		--container-low: #1D1A25;
-		--container: #211E29;
-		--container-high: #2C2834;
-		--outline: #938EA2;
-		--outline-variant: #494456;
-		--chord: #FE851E;
-		--band: #2A2140;
+		--background: #100F12;
+		--on-background: #EAE9EC;
+		--muted: #BDBBC2;
+		--primary: #C7B0FF;
+		--on-primary: #2B0D56;
+		--primary-container: #502591;
+		--on-primary-container: #EDE8FA;
+		--container-low: #1B1A1E;
+		--container: #222125;
+		--container-high: #312F35;
+		--outline: #8A888F;
+		--outline-variant: #403E45;
+		--chord: #FF8F31;
+		--band: #271641;
 	}
 }
 
@@ -242,8 +243,8 @@ html:not([data-os]) .all-platforms { display: none; }
 /* A band across the whole window under the hero, such as the Christmas setlist's in December, in the colors of the other
    scheme: dark on the light page, and light on the dark one. Its words keep to the side of the tour's copy, where the
    device coming down from the hero never crosses them; a painting, fading into the band, takes the rest. */
-.seasonal { --banner: #2A2140; --banner-title: #D6D2DE; --banner-text: #A8A2B6; --banner-button: #D0BCFF; --on-banner-button: #3D2068; position: relative; isolation: isolate; color: var(--banner-title); }
-@media (prefers-color-scheme: dark) { .seasonal { --banner: #E9E1FC; --banner-title: #2B2733; --banner-text: #625C6E; --banner-button: #5A49CA; --on-banner-button: #FFFFFF; } }
+.seasonal { --banner: #271641; --banner-title: #EAE9EC; --banner-text: #BDBBC2; --banner-button: #C7B0FF; --on-banner-button: #2B0D56; position: relative; isolation: isolate; color: var(--banner-title); }
+@media (prefers-color-scheme: dark) { .seasonal { --banner: #ECE6FF; --banner-title: #1D1C23; --banner-text: #51505A; --banner-button: #5B3FD4; --on-banner-button: #FFFFFF; } }
 .seasonal[hidden] { display: none; }
 /* The hero ends closer to its devices above the band. */
 .hero:has(+ .seasonal:not([hidden])) { padding-bottom: 32px; }

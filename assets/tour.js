@@ -1478,7 +1478,7 @@ function qrSVG(text) {
 	// The song is laid out for the size its page has, which the device reaches only once it has changed its shape.
 	var pageWatch = null;
 	if (window.ResizeObserver) new ResizeObserver(function () { clearTimeout(pageWatch); pageWatch = setTimeout(showPage, 80); }).observe(sv);
-	device.addEventListener("transitionend", function () { placeLoupe(); placeSync(); });
+	device.addEventListener("transitionend", function (e) { if (e.propertyName.indexOf("--") === 0) return; placeLoupe(); placeSync(); });
 	screen.addEventListener("transitionend", function () { placeLoupe(); placeSync(); });
 	var wirePath = "", rtl = getComputedStyle(d.documentElement).direction === "rtl";
 	function followLoupe(ms) { var end = performance.now() + ms; (function f() { placeLoupe(); placeCard(); if (performance.now() < end) requestAnimationFrame(f); }()); }
@@ -2004,22 +2004,27 @@ function qrSVG(text) {
 		ch.style.setProperty("--n", tabNames(ch).length);
 	});
 
-	// ---------- The site's colors: Campfire's own at the top and the bottom, an accent of its own for each chapter ----------
+	// ---------- The colors: Campfire's own at the top and the bottom, an accent of its own for each chapter ----------
 	// The app's own palettes (tour-data.js), each role as the app's Material scheme names it, the chords in its second accent.
-	function vars(name, scheme) {
-		var pal = CAMPFIRE.schemes[name], c = pal[scheme], dark = scheme === "dark";
+	function accents(name, scheme) {
+		var pal = CAMPFIRE.schemes[name], c = pal[scheme];
 		return "--primary:" + c.primary + ";--on-primary:" + c.onPrimary + ";--primary-container:" + c.primaryContainer + ";--on-primary-container:" + c.onPrimaryContainer +
-			";--background:" + c.surface + ";--container-low:" + c.surfaceContainerLow + ";--container:" + c.surfaceContainer + ";--container-high:" + c.surfaceContainerHigh +
-			";--secondary-container:" + c.secondaryContainer + ";--on-secondary-container:" + c.onSecondaryContainer + ";--container-highest:" + c.surfaceContainerHighest + ";--outline:" + c.outline +
-			";--chord:" + pal.chord[dark ? 1 : 0] + ";--on-background:" + c.onSurface + ";--muted:" + c.onSurfaceVariant + ";--outline-variant:" + c.outlineVariant +
-			";--band:color-mix(in srgb," + c.primaryContainer + " " + (dark ? 30 : 60) + "%," + c.surface + ");";
+			";--secondary-container:" + c.secondaryContainer + ";--on-secondary-container:" + c.onSecondaryContainer + ";--chord:" + pal.chord[scheme === "dark" ? 1 : 0] + ";";
+	}
+	function vars(name, scheme) {
+		var c = CAMPFIRE.schemes[name][scheme];
+		return accents(name, scheme) + "--background:" + c.surface + ";--container-low:" + c.surfaceContainerLow + ";--container:" + c.surfaceContainer + ";--container-high:" + c.surfaceContainerHigh +
+			";--container-highest:" + c.surfaceContainerHighest + ";--outline:" + c.outline + ";--on-background:" + c.onSurface + ";--muted:" + c.onSurfaceVariant + ";--outline-variant:" + c.outlineVariant + ";";
 	}
 	var accentNow;
 	function applyAccent(name) {
 		if (name === accentNow) return;
 		accentNow = name;
 		var n = name || "Campfire";
-		$("theme-style").textContent = ":root{" + vars(n, "light") + "}@media (prefers-color-scheme: dark){:root{" + vars(n, "dark") + "}}";
+		// The app in the devices is always in its whole palette. The page around it takes a chapter's whole one in the light
+		// scheme, whose papers are barely tinted, and in the dark one its accent alone, on the page's own near black.
+		function css(scheme, page) { return "@media (prefers-color-scheme:" + scheme + "){" + (name ? ":root{" + page(n, scheme) + "}" : "") + ".device,.sync-phone{" + vars(n, scheme) + "}}"; }
+		$("theme-style").textContent = css("light", vars) + css("dark", accents);
 	}
 
 	// ---------- Sizing the device to its shape ----------
