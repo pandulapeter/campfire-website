@@ -181,9 +181,10 @@
 <script>
 	(function (d) {
 		var agent = navigator.userAgent;
-		// iPadOS presents itself as a Mac, so an iPad is told apart by its touch screen.
+		// iPadOS presents itself as a Mac, so an iPad is told apart by its touch screen, and a large Android tablet as
+		// Linux, so it is told apart by being worked with a finger first, which a Linux laptop with a touch screen is not.
 		var ipad = /iPad/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1);
-		var os = /Android/.test(agent) ? "android" : /iPhone|iPod/.test(agent) || ipad ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+		var os = /Android/.test(agent) || (/Linux/.test(agent) && matchMedia("(pointer: coarse)").matches) ? "android" : /iPhone|iPod/.test(agent) || ipad ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
 		var mobile = os === "android" || os === "ios";
 		// The browsers inside other apps, which often keep a custom scheme or an intent:// address from opening anything.
 		var inAppBrowser = /FBAN|FBAV|FB_IAB|Instagram|Messenger|MicroMessenger|Line\/|Snapchat|TikTok|musical_ly|Bytedance|LinkedInApp|Pinterest|Twitter|; wv\)/.test(agent);

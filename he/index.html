@@ -182,10 +182,12 @@
 		// a computer the other way around. The script names the system: the stylesheet shows the elements marked
 		// for-mobile instead of for-desktop on a phone or a tablet, every link marked data-native goes to the system's own
 		// version, and one marked data-native-label is also named after it. iPadOS presents itself as a Mac, so an iPad is
-		// told apart by its touch screen. Without a match, the links lead to the list of every platform.
+		// told apart by its touch screen, and a large Android tablet as Linux, so it is told apart by being worked with
+		// a finger first, which a Linux laptop with a touch screen is not. Without a match, the links lead to the list
+		// of every platform.
 		(function (d) {
 			var agent = navigator.userAgent;
-			var os = /Android/.test(agent) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
+			var os = /Android/.test(agent) || (/Linux/.test(agent) && matchMedia("(pointer: coarse)").matches) ? "android" : /iPhone|iPad|iPod/.test(agent) || (/Macintosh/.test(agent) && navigator.maxTouchPoints > 1) ? "ios" : /Windows/.test(agent) ? "windows" : /Macintosh/.test(agent) ? "macos" : /Linux/.test(agent) ? "linux" : "";
 			var native = {
 				android: ["https://play.google.com/store/apps/details?id=com.pandulapeter.campfire", "זמין ב־Google Play"],
 				ios: ["https://apps.apple.com/app/id6815160850", "להורדה מה־App Store"],
