@@ -211,7 +211,7 @@ html:not([data-mobile]) .for-mobile, html[data-mobile] .for-desktop { display: n
 .cue span { color: var(--muted); font-weight: 400; }
 
 /* The hero stands on a band across the whole window, drawn by a shadow beyond its sides that is cut to its height. */
-.hero { display: grid; grid-template-columns: 9fr 10fr; gap: 32px; align-items: center; padding: 44px 0 72px; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
+.hero { display: grid; grid-template-columns: 9fr 10fr; gap: 32px; align-items: center; padding: 44px 0; background: var(--band); box-shadow: 0 0 0 100vmax var(--band); clip-path: inset(0 -100vmax); }
 /* The cue runs 14px above the heading, past the copy's column where it needs to. */
 .hero > .cue { grid-column: 1 / -1; margin-bottom: -18px; }
 /* The copy starts right under the cue, however much taller the devices beside it are. */
@@ -222,9 +222,12 @@ html:not([data-mobile]) .for-mobile, html[data-mobile] .for-desktop { display: n
 	.hero { grid-template-rows: auto 1fr; }
 	.hero > .cue { grid-row: 1; max-width: calc(100% - (100% - 32px) * 10 / 19 * 0.856 - 16px); }
 	.hero > .cue + div { grid-row: 2; }
-	/* Where the copy is taller, the devices spread down to its end, as far apart as they still stand in layers. What room
-	   the longest texts leave beyond that is shared: as much above the devices as below them, the hero's padding included. */
-	.hero > .stage { --low: calc((min(1080px, 100vw) - 80px) * 10 / 19 + var(--reach, 0px)); --room: calc(100% - var(--low) / 1.1); grid-area: 1 / 2 / span 2; align-self: start; min-width: 0; width: 100%; height: clamp(var(--low) / 1.35, 100%, var(--low) / 1.1); top: max(0px, min(var(--room), var(--room) / 2 + 14px)); }
+	/* The devices end where the copy does, or the copy where they do. Where the window leaves room beside the page, the
+	   stage reaches out into it, so that they are shown larger. Beside a taller copy they spread down to its end, the
+	   laptop following a third of the way, as far apart as they still stand in layers; of what room the longest texts
+	   leave beyond that, two thirds go above them, as the laptop and the tablet end higher than the phone already. */
+	.hero > .stage { --reach: clamp(0px, 50vw - 544px, 128px); --low: calc((min(1080px, 100vw) - 80px) * 10 / 19 + var(--reach)); --room: calc(100% - var(--low) / 1.1); grid-area: 1 / 2 / span 2; align-self: start; min-width: 0; width: calc(100% + var(--reach)); margin-inline-end: calc(-1 * var(--reach)); height: clamp(var(--low) / 1.42, 100%, var(--low) / 1.1); top: max(0px, var(--room) * 2 / 3); }
+	.hero .stage .laptop { top: calc((100% - var(--low) / 1.42) / 3); }
 }
 @media (min-width: 1280px) { .hero > .cue { max-width: calc(100% - (100% - 32px) * 10 / 19 * 0.856 - 2px); } }
 .hero h1 { font-size: clamp(36px, 5.2vw, 58px); line-height: 1.02; letter-spacing: -0.035em; margin: 0 0 24px; }
@@ -310,10 +313,8 @@ html:not([data-os]) .all-platforms { display: none; }
 .screen.missing::before { content: attr(data-file); position: absolute; inset: 0; display: grid; place-items: center; padding: 8%; font: 700 12px/1.4 var(--mono); color: var(--muted); text-align: center; overflow-wrap: anywhere; }
 
 /* Three devices in layers, each nearer one smaller and standing lower: the laptop at the back, the tablet in front of
-   its lower left, and the phone at the front, across them both. Where the window leaves room beside the page, the stage
-   reaches out into it, so that the screenshots are shown larger. */
+   its lower left, and the phone at the front, across them both. */
 .stage { position: relative; aspect-ratio: 1.35; isolation: isolate; }
-@media (min-width: 1280px) { .hero > .stage { --reach: 96px; width: calc(100% + var(--reach)); margin-inline-end: calc(-1 * var(--reach)); } }
 .stage .laptop { position: absolute; top: 0; inset-inline-end: 0; width: 92%; }
 .stage .tablet { position: absolute; bottom: 6%; inset-inline-start: 0; width: 64%; }
 .stage .phone { position: absolute; bottom: 0; inset-inline-start: 55%; width: 22%; }
