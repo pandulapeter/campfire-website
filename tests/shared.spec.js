@@ -30,6 +30,7 @@ for (const [browser, userAgent, start] of [
 			await page.goto(`/s/#${payload}`);
 			const href = await page.locator(".choice.main").getAttribute("href");
 			expect(href.startsWith(start + "package=com.pandulapeter.campfire;S.browser_fallback_url=")).toBe(true);
+			await expect(page.locator(".fallback")).toHaveText("Not installed? Get it on Google Play. Campfire opens the link once it’s installed.");
 		});
 	});
 }

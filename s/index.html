@@ -761,7 +761,7 @@
 		if (os !== "") external(store);
 		fallback.appendChild(store);
 		actions.appendChild(fallback);
-		if (readable && os === "android") fallback.appendChild(d.createTextNode(" " + text.afterInstall));
+		if (readable && os === "android") fallback.appendChild(d.createTextNode(". " + text.afterInstall));
 		if (readable && os === "ios") {
 			// Campfire looks for a link on the clipboard on its first launch, so the store link copies it first, inside
 			// the tap that the clipboard requires, and then goes on to the App Store as an ordinary link.
@@ -769,7 +769,7 @@
 				if (!navigator.clipboard) return;
 				navigator.clipboard.writeText(landing).then(function () {
 					var copied = fallback.querySelector(".copied") || fallback.appendChild(element("span", "copied"));
-					copied.textContent = " " + text.copied;
+					copied.textContent = ". " + text.copied;
 				}, function () {});
 			});
 		}
