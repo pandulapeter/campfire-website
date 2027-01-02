@@ -44,7 +44,7 @@ html, body { overflow-x: clip; }
 /* The chords' orange is too close to the purple in brightness to be read on it, so the cue is in a paler one. */
 .hero > .cue { color: #FFD0A0; }
 .hero .button { background: #FFFFFF; color: #411F8B; }
-.hero .button.tonal { background: #2B1A5E; color: #FFFFFF; }
+.hero .button.tonal { background: rgb(0 0 0 / 0.28); border: 1px solid rgb(255 255 255 / 0.35); color: #FFFFFF; }
 .hero a:focus-visible { outline-color: #FFFFFF; }
 .hero .stage { isolation: auto; }
 .stage .tablet, .stage .phone { z-index: 30; }
