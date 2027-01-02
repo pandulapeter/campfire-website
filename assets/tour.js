@@ -2006,14 +2006,11 @@ function qrSVG(text) {
 
 	// ---------- The colors: Campfire's own at the top and the bottom, an accent of its own for each chapter ----------
 	// The app's own palettes (tour-data.js), each role as the app's Material scheme names it, the chords in its second accent.
-	function accents(name, scheme) {
+	function vars(name, scheme) {
 		var pal = CAMPFIRE.schemes[name], c = pal[scheme];
 		return "--primary:" + c.primary + ";--on-primary:" + c.onPrimary + ";--primary-container:" + c.primaryContainer + ";--on-primary-container:" + c.onPrimaryContainer +
-			";--secondary-container:" + c.secondaryContainer + ";--on-secondary-container:" + c.onSecondaryContainer + ";--chord:" + pal.chord[scheme === "dark" ? 1 : 0] + ";";
-	}
-	function vars(name, scheme) {
-		var c = CAMPFIRE.schemes[name][scheme];
-		return accents(name, scheme) + "--background:" + c.surface + ";--container-low:" + c.surfaceContainerLow + ";--container:" + c.surfaceContainer + ";--container-high:" + c.surfaceContainerHigh +
+			";--secondary-container:" + c.secondaryContainer + ";--on-secondary-container:" + c.onSecondaryContainer + ";--chord:" + pal.chord[scheme === "dark" ? 1 : 0] +
+			";--background:" + c.surface + ";--container-low:" + c.surfaceContainerLow + ";--container:" + c.surfaceContainer + ";--container-high:" + c.surfaceContainerHigh +
 			";--container-highest:" + c.surfaceContainerHighest + ";--outline:" + c.outline + ";--on-background:" + c.onSurface + ";--muted:" + c.onSurfaceVariant + ";--outline-variant:" + c.outlineVariant + ";";
 	}
 	var accentNow;
@@ -2021,10 +2018,9 @@ function qrSVG(text) {
 		if (name === accentNow) return;
 		accentNow = name;
 		var n = name || "Campfire";
-		// The app in the devices is always in its whole palette. The page around it takes a chapter's whole one in the light
-		// scheme, whose papers are barely tinted, and in the dark one its accent alone, on the page's own dark violet.
-		function css(scheme, page) { return "@media (prefers-color-scheme:" + scheme + "){" + (name ? ":root{" + page(n, scheme) + "}" : "") + ".device,.sync-phone{" + vars(n, scheme) + "}}"; }
-		$("theme-style").textContent = css("light", vars) + css("dark", accents);
+		// The app in the devices is always in its whole palette, and so is the page around it beside a chapter.
+		function css(scheme) { return "@media (prefers-color-scheme:" + scheme + "){" + (name ? ":root{" + vars(n, scheme) + "}" : "") + ".device,.sync-phone{" + vars(n, scheme) + "}}"; }
+		$("theme-style").textContent = css("light") + css("dark");
 	}
 
 	// ---------- Sizing the device to its shape ----------
