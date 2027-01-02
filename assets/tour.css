@@ -41,8 +41,8 @@ html, body { overflow-x: clip; }
 [dir="rtl"] .hero { --gradient: linear-gradient(to bottom left, #5A49CA 30%, #F57C00); }
 .hero::before { background-image: url("paper-dark.webp?v=af6ca5c3"), var(--gradient); background-size: 320px, 100vw 100%; background-position: 50% 0; background-blend-mode: soft-light, normal; }
 .hero :is(h1, .lede, .all-platforms a), .hero > .cue span { color: #FFFFFF; }
-/* The chords' orange is too close to the purple in brightness to be read on it, so the cue is in a paler one. */
-.hero > .cue { color: #FFD0A0; }
+/* The cue is in the chords' orange of the dark scheme in both, as the light one's would be lost on the purple. */
+.hero > .cue { color: #FF8F31; }
 .hero .button { background: #FFFFFF; color: #411F8B; }
 .hero .button.tonal { background: rgb(0 0 0 / 0.28); border: 1px solid rgb(255 255 255 / 0.35); color: #FFFFFF; }
 .hero a:focus-visible { outline-color: #FFFFFF; }

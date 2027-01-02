@@ -160,7 +160,7 @@ html { scroll-padding-top: 73px; }
 .site-header nav .menu .language-links a[aria-current] { color: var(--on-background); }
 
 .site-footer { margin-top: 72px; padding-bottom: 32px; }
-.coffee { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; padding: 32px 40px; border-radius: 20px; background: var(--primary-container); color: var(--on-primary-container); }
+.coffee { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; padding: 32px 40px; border-radius: 20px; background: var(--band); color: var(--on-primary-container); }
 .coffee h2 { font-size: 24px; margin: 0 0 8px; }
 .coffee p { margin: 0; max-width: 40em; }
 /* The photo is a link to the author's own site. */
