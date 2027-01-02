@@ -2022,7 +2022,7 @@ function qrSVG(text) {
 		accentNow = name;
 		var n = name || "Campfire";
 		// The app in the devices is always in its whole palette. The page around it takes a chapter's whole one in the light
-		// scheme, whose papers are barely tinted, and in the dark one its accent alone, on the page's own near black.
+		// scheme, whose papers are barely tinted, and in the dark one its accent alone, on the page's own dark violet.
 		function css(scheme, page) { return "@media (prefers-color-scheme:" + scheme + "){" + (name ? ":root{" + page(n, scheme) + "}" : "") + ".device,.sync-phone{" + vars(n, scheme) + "}}"; }
 		$("theme-style").textContent = css("light", vars) + css("dark", accents);
 	}

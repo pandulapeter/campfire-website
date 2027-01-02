@@ -5,16 +5,16 @@
 html, body { overflow-x: clip; }
 
 /* The page's accent, and with it every color of the app in the device, glides from one chapter's to the next's. */
-@property --background { syntax: "<color>"; inherits: true; initial-value: #FBFBFD; }
+@property --background { syntax: "<color>"; inherits: true; initial-value: #FAF8FE; }
 @property --on-background { syntax: "<color>"; inherits: true; initial-value: #1D1C23; }
 @property --muted { syntax: "<color>"; inherits: true; initial-value: #51505A; }
 @property --primary { syntax: "<color>"; inherits: true; initial-value: #5B3FD4; }
 @property --on-primary { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
 @property --primary-container { syntax: "<color>"; inherits: true; initial-value: #E4DEFF; }
 @property --on-primary-container { syntax: "<color>"; inherits: true; initial-value: #411F8B; }
-@property --container-low { syntax: "<color>"; inherits: true; initial-value: #F5F4F8; }
-@property --container { syntax: "<color>"; inherits: true; initial-value: #EFEEF3; }
-@property --container-high { syntax: "<color>"; inherits: true; initial-value: #E7E6EB; }
+@property --container-low { syntax: "<color>"; inherits: true; initial-value: #F5F2FB; }
+@property --container { syntax: "<color>"; inherits: true; initial-value: #EFEDF5; }
+@property --container-high { syntax: "<color>"; inherits: true; initial-value: #E9E7F0; }
 @property --outline-variant { syntax: "<color>"; inherits: true; initial-value: #D1D0D8; }
 @property --chord { syntax: "<color>"; inherits: true; initial-value: #AA4900; }
 @property --band { syntax: "<color>"; inherits: true; initial-value: #ECE6FF; }

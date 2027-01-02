@@ -29,8 +29,8 @@ template = """<!doctype html>
 	<meta http-equiv="refresh" content="0; url={target}">
 	<meta name="robots" content="noindex">
 	<meta name="description" content="{description}">
-	<meta name="theme-color" content="#FBFBFD" media="(prefers-color-scheme: light)">
-	<meta name="theme-color" content="#100F12" media="(prefers-color-scheme: dark)">
+	<meta name="theme-color" content="#FAF8FE" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#15121C" media="(prefers-color-scheme: dark)">
 	<meta property="og:type" content="website">
 	<meta property="og:site_name" content="Campfire">
 	<meta property="og:url" content="https://campfire-songbook.com/{address}/">

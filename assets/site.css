@@ -1,6 +1,5 @@
-/* The brand's colors are the app's, purple for the interface and orange for the chords, on surfaces of the site's own:
-   almost neutral, with a hint of the violet, and each a clear step from the one under it. The app in the devices keeps
-   its own scheme (CampfireColorScheme.kt in the app's repository). */
+/* The brand's colors are the app's, purple for the interface and orange for the chords, on the surfaces of its own
+   scheme (CampfireColorScheme.kt in the app's repository), with text and lines of the site's own. */
 
 /* The fonts are cut down to the Latin letters, punctuation and arrows, and compressed as WOFF2. Cyrillic,
    Greek, Hebrew, and the Arabic script, which the app's own files hold too, are cut into faces of their own, each with
@@ -39,16 +38,16 @@
 
 :root {
 	color-scheme: light dark;
-	--background: #FBFBFD;
+	--background: #FAF8FE;
 	--on-background: #1D1C23;
 	--muted: #51505A;
 	--primary: #5B3FD4;
 	--on-primary: #FFFFFF;
 	--primary-container: #E4DEFF;
 	--on-primary-container: #411F8B;
-	--container-low: #F5F4F8;
-	--container: #EFEEF3;
-	--container-high: #E7E6EB;
+	--container-low: #F5F2FB;
+	--container: #EFEDF5;
+	--container-high: #E9E7F0;
 	--outline: #74737F;
 	--outline-variant: #D1D0D8;
 	--chord: #AA4900;
@@ -59,16 +58,16 @@
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--background: #100F12;
+		--background: #15121C;
 		--on-background: #EAE9EC;
 		--muted: #BDBBC2;
 		--primary: #C7B0FF;
 		--on-primary: #2B0D56;
 		--primary-container: #502591;
 		--on-primary-container: #EDE8FA;
-		--container-low: #1B1A1E;
-		--container: #222125;
-		--container-high: #312F35;
+		--container-low: #1D1A25;
+		--container: #211E29;
+		--container-high: #2C2834;
 		--outline: #8A888F;
 		--outline-variant: #403E45;
 		--chord: #FF8F31;
