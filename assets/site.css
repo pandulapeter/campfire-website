@@ -160,8 +160,10 @@ html { scroll-padding-top: 73px; }
 .site-header nav .menu .language-links a[aria-current] { color: var(--on-background); }
 
 .site-footer { margin-top: 72px; padding-bottom: 32px; }
-.coffee { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; padding: 32px 40px; border-radius: 20px; background: var(--container-high); color: var(--muted); }
-.coffee h2 { font-size: 24px; margin: 0 0 8px; color: var(--on-background); }
+/* The donation card is in the muted violet of the app's secondary container, a little darker than the app's in the dark scheme. */
+.coffee { --card: #E6DEFB; --card-title: #342C48; --card-text: #4B4260; display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; padding: 32px 40px; border-radius: 20px; background: var(--card); color: var(--card-text); }
+@media (prefers-color-scheme: dark) { .coffee { --card: #3A3250; --card-title: #F0EAFD; --card-text: #D5CCE8; } }
+.coffee h2 { font-size: 24px; margin: 0 0 8px; color: var(--card-title); }
 .coffee p { margin: 0; max-width: 40em; }
 /* The photo is a link to the author's own site. */
 .coffee > a:first-child { flex-shrink: 0; border-radius: 16px; }
