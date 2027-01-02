@@ -44,7 +44,7 @@ html, body { overflow-x: clip; }
 /* The cue is in the chords' orange of the dark scheme in both, as the light one's would be lost on the purple. */
 .hero > .cue { color: #FF8F31; }
 .hero .button { background: #FFFFFF; color: #411F8B; }
-.hero .button.tonal { background: rgb(0 0 0 / 0.28); border: 1px solid rgb(255 255 255 / 0.35); color: #FFFFFF; }
+.hero .button.tonal { background: rgb(0 0 0 / 0.28); color: #FFFFFF; }
 .hero a:focus-visible { outline-color: #FFFFFF; }
 .hero .stage { isolation: auto; }
 .stage .tablet, .stage .phone { z-index: 30; }

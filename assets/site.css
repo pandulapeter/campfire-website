@@ -160,8 +160,8 @@ html { scroll-padding-top: 73px; }
 .site-header nav .menu .language-links a[aria-current] { color: var(--on-background); }
 
 .site-footer { margin-top: 72px; padding-bottom: 32px; }
-.coffee { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; padding: 32px 40px; border-radius: 20px; background: var(--band); color: var(--on-primary-container); }
-.coffee h2 { font-size: 24px; margin: 0 0 8px; }
+.coffee { display: flex; align-items: center; justify-content: space-between; gap: 24px 48px; padding: 32px 40px; border-radius: 20px; background: var(--container-high); color: var(--muted); }
+.coffee h2 { font-size: 24px; margin: 0 0 8px; color: var(--on-background); }
 .coffee p { margin: 0; max-width: 40em; }
 /* The photo is a link to the author's own site. */
 .coffee > a:first-child { flex-shrink: 0; border-radius: 16px; }
@@ -372,7 +372,7 @@ section > .lead { max-width: none; text-wrap: wrap; }
    computers in the second */
 
 .platforms { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-.platforms > * { display: flex; align-items: center; gap: 16px; min-height: 80px; padding: 12px 20px; border-radius: 16px; background: var(--container-low); border: 1px solid var(--outline-variant); color: var(--on-background); text-decoration: none; font-size: 14px; line-height: 1.4; }
+.platforms > * { display: flex; align-items: center; gap: 16px; min-height: 80px; padding: 12px 20px; border-radius: 16px; background: var(--container); color: var(--on-background); text-decoration: none; font-size: 14px; line-height: 1.4; }
 .platforms svg, .platforms img { flex-shrink: 0; width: 40px; height: 40px; }
 .platforms .github { fill: currentColor; }
 .platforms span { color: var(--muted); }
@@ -384,8 +384,8 @@ section > .lead { max-width: none; text-wrap: wrap; }
 @media (prefers-reduced-motion: reduce) { .platforms .version { transition: none; } }
 .platforms a::after { content: "↗"; content: "↗" / ""; margin-inline-start: auto; color: var(--muted); font-size: 18px; }
 [dir="rtl"] .platforms a::after { content: "↖"; content: "↖" / ""; }
-@media (hover: hover) and (pointer: fine) { .platforms a:hover { background: color-mix(in srgb, var(--primary) 8%, var(--container-low)); border-color: var(--outline); } }
-@media (hover: none) { .platforms a:active { background: color-mix(in srgb, var(--primary) 18%, var(--container-low)); border-color: var(--primary); transform: scale(0.98); } }
+@media (hover: hover) and (pointer: fine) { .platforms a:hover { background: color-mix(in srgb, var(--primary) 8%, var(--container)); } }
+@media (hover: none) { .platforms a:active { background: color-mix(in srgb, var(--primary) 18%, var(--container)); transform: scale(0.98); } }
 
 /* Privacy policy, support and the 404 page */
 
@@ -419,11 +419,11 @@ section > .lead { max-width: none; text-wrap: wrap; }
    heading, a screenshot in its device, and what a reference is made of. A song's text and its directives read from the
    left on every page. */
 .guides { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 28px 0 0; }
-.guides a { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; border-radius: 16px; background: var(--container-low); border: 1px solid var(--outline-variant); color: var(--muted); text-decoration: none; font-size: 15px; line-height: 1.4; }
+.guides a { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; border-radius: 16px; background: var(--container); color: var(--muted); text-decoration: none; font-size: 15px; line-height: 1.4; }
 .guides svg { flex: none; width: 28px; height: 28px; color: var(--primary); fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .guides strong { display: block; margin-bottom: 2px; font-size: 16px; line-height: 1.3; }
-@media (hover: hover) and (pointer: fine) { .guides a:hover { background: color-mix(in srgb, var(--primary) 8%, var(--container-low)); border-color: var(--outline); } }
-@media (hover: none) { .guides a:active { background: color-mix(in srgb, var(--primary) 18%, var(--container-low)); border-color: var(--primary); transform: scale(0.98); } }
+@media (hover: hover) and (pointer: fine) { .guides a:hover { background: color-mix(in srgb, var(--primary) 8%, var(--container)); } }
+@media (hover: none) { .guides a:active { background: color-mix(in srgb, var(--primary) 18%, var(--container)); transform: scale(0.98); } }
 .guides + .guides { margin-top: 12px; }
 @media (max-width: 560px) { .guides { grid-template-columns: 1fr; } }
 @media (min-width: 561px) { .guides a:last-child:nth-child(odd) { grid-column: 1 / -1; } }
